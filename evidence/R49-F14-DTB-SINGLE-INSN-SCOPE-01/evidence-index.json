@@ -1,0 +1,84 @@
+{
+  "schema": "f14-evidence-only-v1",
+  "package_id": "R49-F14-DTB-SINGLE-INSN-SCOPE-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "f01f5efd-112c-8326-a9db-5d6b58cb62ed",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "afe945f988adc757e8ccde7092403ca8cd1fc194",
+  "base_tree": "2275c2ff1b5d058681fa48b96113f8dd61e9a88e",
+  "hal_ci_preview": "59fff35c8addec1b9732f89a8c58eaae6f758a26",
+  "hal_tree": "6ce299bfb77a02d08c726e7e7fa5fcb033296f3e",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 1.2/2.1",
+    "F12 main 3.5",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.6/11.6.1"
+  ],
+  "classification": "FOCUSED_INITIAL_DTB_CAPTURE_ONLY_NOT_FULL_TRACE_OR_INTEGRATION_CANDIDATE",
+  "archive": {
+    "path": "evidence/R49-F14-DTB-SINGLE-INSN-SCOPE-01/focus.tar.xz.b64",
+    "bytes": 7356,
+    "sha256": "bbf02bd75e65faeb8d23e902d286c29009b2e18b9101b510399edec0742d5867",
+    "encoding": "base64",
+    "decoded_bytes": 5516,
+    "decoded_sha256": "9bebad62fcaf72ceae289cf6fc265ebe17a28574c6a9a758fa52ea7bb8727b55"
+  },
+  "members": [
+    {
+      "path": "SHA256SUMS",
+      "bytes": 658,
+      "sha256": null
+    },
+    {
+      "path": "base-single.dtb",
+      "bytes": 1048576,
+      "sha256": "8d9d3d4025a775245809bc64207a5c3eaf337fce9fbfd4c9a33f5429f76168cc"
+    },
+    {
+      "path": "base-single.qmp-prefix.jsonl",
+      "bytes": 2181,
+      "sha256": "525565666e3d55feb4c220bedb0dd312a2d4e93aa9006a3b78a974148b12c976"
+    },
+    {
+      "path": "green.log",
+      "bytes": 474,
+      "sha256": "f95bd95bf73372b12971cd75d49b48b0e91d83b6d95c168196966b0b6ef6a481"
+    },
+    {
+      "path": "hal-single.dtb",
+      "bytes": 1048576,
+      "sha256": "ee2f09064ed8d0659e3fd088c90683535a935ac492354968f05435395375c826"
+    },
+    {
+      "path": "hal-single.qmp-prefix.jsonl",
+      "bytes": 2179,
+      "sha256": "0a4184e206a1dc9b0c5f6e239decfa1091a2fd488b8fe1c2542c6396ebab3790"
+    },
+    {
+      "path": "identity.json",
+      "bytes": 2952,
+      "sha256": "7d54e9d8fe4370beedae70289ed7a5dcaae83ef3665f143bc62bd4b10a18b8e0"
+    },
+    {
+      "path": "red.log",
+      "bytes": 313,
+      "sha256": "e08d268a7b9a91d423dd0ff4b16b786718884e97aeb9be370734a266d0f3a9c8"
+    },
+    {
+      "path": "replay.py",
+      "bytes": 3183,
+      "sha256": "646b89b2f25314d755b0d8e3622c775a627555778752ceb46c58304364cbc661"
+    }
+  ],
+  "replay": "base64 decode; tar -xJf; sha256sum -c SHA256SUMS; F14_RED=1 python -B replay.py (exit 1); python -B replay.py (exit 0)",
+  "results": "Two actual initial DTBs, each 1 MiB, differ in two entropy seed properties and one stdout-path alignment padding byte; comparison projection only, no guest entropy or security changes. Four full single-insn traces and six full QEMU logs are NOT in this focused archive. No patch or product authority. Physical NOT_RUN. Not formal acceptance.",
+  "artifact_ids": [
+    15423253561,
+    15422849781,
+    15424150587,
+    15424175832,
+    15423823573,
+    15278310146
+  ]
+}
