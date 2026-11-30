@@ -1,0 +1,1549 @@
+{
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "supplement_id": "R43-HAL-EXACT-HEAD-REPLAY-01",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "base_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "candidate_tree": "096e72c6ca726c8b8888aa8e2d400bb56734397d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 2.1.2/2.2.1",
+    "F08 8.6, SEC-D02",
+    "F09 8.7"
+  ],
+  "source_artifact": 15381287722,
+  "stock_artifact": 15380759456,
+  "patched_artifact": 15383255884,
+  "arm_artifact": 15381832215,
+  "x86_artifact": 15382750899,
+  "offline_toolchain_artifacts": [
+    15278195601,
+    15277573558,
+    15277982468,
+    15278156269,
+    15278056906,
+    15278310146
+  ],
+  "test_results": {
+    "RED": {
+      "pass": 23,
+      "fail": 8,
+      "ignore": 0,
+      "exit": 101
+    },
+    "GREEN": {
+      "pass": 180,
+      "fail": 0,
+      "ignore": 0,
+      "exit": 0
+    },
+    "x86_host": {
+      "pass": 43,
+      "exit": 0
+    },
+    "native_256m": {
+      "four_cpu_exit": 0,
+      "single_cpu_exit": 1,
+      "single_cpu_expected_reject": true
+    },
+    "native_1g": {
+      "baseline": 3,
+      "stock_candidate": 7,
+      "patched_candidate": 7,
+      "runs": 21,
+      "uart_frames": 105,
+      "qmp_requests": 252,
+      "recheck_exit": 0,
+      "incomplete_attempt": "TIMEOUT; separate continuation"
+    },
+    "signed_production": "NOT_RUN",
+    "x86_native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "file_manifest": [
+    {
+      "path": "ev/base-commit.txt",
+      "bytes": 41,
+      "sha256": "34ef877af39a3c3721a52b74c916d55296158744c5ef2189e7c1d251e33cee3f"
+    },
+    {
+      "path": "ev/base-tree.txt",
+      "bytes": 41,
+      "sha256": "d7c96c801ad94d7d369237181d4db23f24ccae7baedc50c0dff102ae26e24941"
+    },
+    {
+      "path": "ev/baseline-arm-1g-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/baseline-arm-1g-build.log",
+      "bytes": 1420,
+      "sha256": "35ea945e5f2f7bab460e5cbd927ff7e8f586d688bf222731dd571bff87a86df2"
+    },
+    {
+      "path": "ev/candidate-arm-1g-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/candidate-arm-1g-build.log",
+      "bytes": 3045,
+      "sha256": "41e19773f2cc10b2c74de26d6d529b08b5736b1306b17c2033b68f8e92a1f309"
+    },
+    {
+      "path": "ev/candidate-blobs.txt",
+      "bytes": 82,
+      "sha256": "80e46b306ea5cce851e725b3acbd4dfafc7ae1f591ef577983371451b1ee92eb"
+    },
+    {
+      "path": "ev/candidate-tree.txt",
+      "bytes": 41,
+      "sha256": "15325b26740fd8e1a0d5899ea4c2c77d17c05a5beec23b2d153adde90526d693"
+    },
+    {
+      "path": "ev/control.dtb",
+      "bytes": 1048576,
+      "sha256": "88e19dae4659393116bc218482c9be59709d017eb7465449e0d7e280025d7eb7"
+    },
+    {
+      "path": "ev/design.json",
+      "bytes": 595,
+      "sha256": "c315b13d05dabf1a878d5bf9f91b0d6f1a5c97b9122edcab2329631667a01a46"
+    },
+    {
+      "path": "ev/dtb_probe_1g.py",
+      "bytes": 9438,
+      "sha256": "5b1ffdee20379e6c205e690139b345b7b8ea24307a40196bdfb815605c2a6236"
+    },
+    {
+      "path": "ev/green.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/green.log",
+      "bytes": 16461,
+      "sha256": "b87917cb58a57b234cf00f3079079b96a8c28c5b42bd36ba8b33ff4d88643b0f"
+    },
+    {
+      "path": "ev/native-baseline.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/native-baseline.log",
+      "bytes": 1643,
+      "sha256": "4c90f6eba1c2eaee9bd20dddd88a930dc4cbf898d3601e571d568a58877377c3"
+    },
+    {
+      "path": "ev/native-candidate-resume.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/native-candidate-resume.log",
+      "bytes": 552,
+      "sha256": "e7ea72cae4f81b6f2a76ec539ee559d08eb941f30dc6940804f9c9ff573b903d"
+    },
+    {
+      "path": "ev/native-candidate.log",
+      "bytes": 1303,
+      "sha256": "23836227b5e2f306502ea4e4be1d711592a869cec2cc23ac9fde8b683f13bd76"
+    },
+    {
+      "path": "ev/native-candidate.timeout",
+      "bytes": 158,
+      "sha256": "1fde4f4534695edf02f261b6f6fc1a43dca843498041dcfd1578b4f75657fca3"
+    },
+    {
+      "path": "ev/native-patched.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/native-patched.log",
+      "bytes": 1855,
+      "sha256": "17cd3caf1e1df6b57d580025f23bbc3f1e4b03e17e2c2d0599c0327e1228498b"
+    },
+    {
+      "path": "ev/original-candidate.patch",
+      "bytes": 13906,
+      "sha256": "4d8aef713768733f1108f2b097b14fdf5210123b3332024f98f90a04b759a068"
+    },
+    {
+      "path": "ev/patch-check.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/patch-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ev/patch-stat.log",
+      "bytes": 211772,
+      "sha256": "14dcde630b1f43923b233b9e12ad895f0a88a1ddbdb6bae59055b9775ddb62ae"
+    },
+    {
+      "path": "ev/patch.sha256",
+      "bytes": 112,
+      "sha256": "ef0c9d3b67ea51440f1720033ef157392afe4946b29b45865157e4c5d034204b"
+    },
+    {
+      "path": "ev/recheck-1g.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/recheck-1g.json",
+      "bytes": 26381,
+      "sha256": "f11d742ede662b2fcab249ad56dfde85937d705476139da4f4c93fb0a7e01e7a"
+    },
+    {
+      "path": "ev/recheck-1g.log",
+      "bytes": 396,
+      "sha256": "1ebd38d268d33c7c2d0d58b8b5b56123ecdaf69d6549262bd0206ec99070a5bf"
+    },
+    {
+      "path": "ev/recheck_1g.py",
+      "bytes": 7033,
+      "sha256": "e2157c940eeba5618c35d4485a0325ad5a78ea7b1cb689dee0acaf81d60aba97"
+    },
+    {
+      "path": "ev/red.exit",
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+    },
+    {
+      "path": "ev/red.log",
+      "bytes": 115720,
+      "sha256": "7f468578b5c4bcc855ae1d769e0feef9f2a84750c2e524113cfbc17d3c5bb3fd"
+    },
+    {
+      "path": "ev/smp-1/qemu-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ev/smp-1/qmp.jsonl",
+      "bytes": 1819,
+      "sha256": "8e35d30127425df8905b761dbd4c98fe9670f4a17b2113d6dd37504f93f283b9"
+    },
+    {
+      "path": "ev/smp-1/serial.bin",
+      "bytes": 358,
+      "sha256": "1950a3d16e673f6c7c676327c02e25f558b77a0fb13d6d88256bac408cd855d9"
+    },
+    {
+      "path": "ev/smp-1/serial.txt",
+      "bytes": 190,
+      "sha256": "18603b1f1cfaef3cfb899d44a7325770e32be7dd1c8bde502dd586c62236ad36"
+    },
+    {
+      "path": "ev/smp-1/source-manifest.json",
+      "bytes": 395159,
+      "sha256": "c4471ec32d67900ddc10864045308eab78c7a76d6fed4edb1b75980251933399"
+    },
+    {
+      "path": "ev/smp-1/summary.json",
+      "bytes": 2236,
+      "sha256": "290b83ca45965f09de45e83546b7edfa324500ea188d790bfddaf105532136fc"
+    },
+    {
+      "path": "ev/smp-1.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "ev/smp-1.log",
+      "bytes": 2236,
+      "sha256": "290b83ca45965f09de45e83546b7edfa324500ea188d790bfddaf105532136fc"
+    },
+    {
+      "path": "ev/smp-4/native-page.bin",
+      "bytes": 4096,
+      "sha256": "d971d564af89113522662cd9b4dffe6c7f5f1d89e4228958786f914f94a5e9ba"
+    },
+    {
+      "path": "ev/smp-4/qemu-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ev/smp-4/qmp.jsonl",
+      "bytes": 4269,
+      "sha256": "669f19785002de920e18b106bc90197c3694f95cf22fa90253c054f3b545bf35"
+    },
+    {
+      "path": "ev/smp-4/serial.bin",
+      "bytes": 910,
+      "sha256": "c764587d87da075c88abe0dd9209da3030e20f851494eaf00175d8f304a988b8"
+    },
+    {
+      "path": "ev/smp-4/serial.txt",
+      "bytes": 490,
+      "sha256": "558096ef9ce99e648c52beb63bd3b08369f00acee63b0ef4dcae3efb2a774a03"
+    },
+    {
+      "path": "ev/smp-4/source-manifest.json",
+      "bytes": 395159,
+      "sha256": "c4471ec32d67900ddc10864045308eab78c7a76d6fed4edb1b75980251933399"
+    },
+    {
+      "path": "ev/smp-4/summary.json",
+      "bytes": 3548,
+      "sha256": "021b08d81b877bf3db605b5b7fd3699c672a51b4d7624879af06ed3dd16f3320"
+    },
+    {
+      "path": "ev/smp-4.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/smp-4.log",
+      "bytes": 3548,
+      "sha256": "021b08d81b877bf3db605b5b7fd3699c672a51b4d7624879af06ed3dd16f3320"
+    },
+    {
+      "path": "ev/x86-host.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "ev/x86-host.log",
+      "bytes": 142,
+      "sha256": "f6dfca445a7df586cc92dfe99834918feb27ad143088de6ce45bf0d23bdd38a3"
+    },
+    {
+      "path": "arm/baseline-1g.elf",
+      "bytes": 1614384,
+      "sha256": "2f472886b1f8d0d803b57363ae3b80b202015ce3e6609d081d17d8e62ffeda70"
+    },
+    {
+      "path": "arm/candidate-1g.elf",
+      "bytes": 1621456,
+      "sha256": "ac427b90253f7190ba965501a0d8a336c678e8e16be04cf31c8e914ec1898f48"
+    },
+    {
+      "path": "arm/smp.elf",
+      "bytes": 1614416,
+      "sha256": "ff18cd2c409397be2571db11422ebf0c88243f34f74aed2f652e0a759b4908ce"
+    },
+    {
+      "path": "arm/SHA256SUMS",
+      "bytes": 234,
+      "sha256": "a453c1800bf78043db4d40107501bbbbc1ca6adcd65a8c3b8380f21b621f4539"
+    },
+    {
+      "path": "arm/rust.txt",
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    {
+      "path": "arm/commit.txt",
+      "bytes": 41,
+      "sha256": "34ef877af39a3c3721a52b74c916d55296158744c5ef2189e7c1d251e33cee3f"
+    },
+    {
+      "path": "native-baseline/control/before.dtb",
+      "bytes": 1048576,
+      "sha256": "e992a8ea66df8ec1549de0644fde20ab8546279309751b36aea68d3743722931"
+    },
+    {
+      "path": "native-baseline/control/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "e992a8ea66df8ec1549de0644fde20ab8546279309751b36aea68d3743722931"
+    },
+    {
+      "path": "native-baseline/control/input.dtb",
+      "bytes": 1048576,
+      "sha256": "88e19dae4659393116bc218482c9be59709d017eb7465449e0d7e280025d7eb7"
+    },
+    {
+      "path": "native-baseline/control/native-page.bin",
+      "bytes": 4096,
+      "sha256": "b392c0f8a0600f0b874b1390cec78f5950e5e2208bec7c91a5a8cc8076596a87"
+    },
+    {
+      "path": "native-baseline/control/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "e992a8ea66df8ec1549de0644fde20ab8546279309751b36aea68d3743722931"
+    },
+    {
+      "path": "native-baseline/control/qmp.json",
+      "bytes": 5458,
+      "sha256": "66b9a23572001f7fda4dfaccc5881b8c5911e0d022474ac5c8cd2f9b1716d4ff"
+    },
+    {
+      "path": "native-baseline/control/serial.bin",
+      "bytes": 910,
+      "sha256": "c764587d87da075c88abe0dd9209da3030e20f851494eaf00175d8f304a988b8"
+    },
+    {
+      "path": "native-baseline/control/serial.txt",
+      "bytes": 490,
+      "sha256": "558096ef9ce99e648c52beb63bd3b08369f00acee63b0ef4dcae3efb2a774a03"
+    },
+    {
+      "path": "native-baseline/control/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-baseline/control/summary.json",
+      "bytes": 4800,
+      "sha256": "9d199687eadad3262747ca5e29f13714a1666839ede2286f2d28b5d54895f0a1"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/before.dtb",
+      "bytes": 1048576,
+      "sha256": "cea56acc286d72aaf21b8f3783bb7391930b1000c84cf58cb21a106e5a09ac27"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "6daeafc5f76054dd15dffb047c0905394ead47500e5bda220da898e8a8dee96c"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "ddb79c23f59e7c65136cdf9904043d618da959e3d27b1e702a77fd89429a7bde"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/input.dtb",
+      "bytes": 1048576,
+      "sha256": "47b7933dca185ded9b6c67fa66f5b40644dbc9108530849c3e52240949ff385f"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/native-page.bin",
+      "bytes": 4096,
+      "sha256": "f90515418df61f5092f5a60f503ba5e8e93cb007201dbb5dc2845eecc6381257"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "ddb79c23f59e7c65136cdf9904043d618da959e3d27b1e702a77fd89429a7bde"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/qmp.json",
+      "bytes": 5484,
+      "sha256": "80453c37f821a3b087b87cf64dfb8a4879e013fa9284f28f3c94d26b4fe11e05"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/serial.bin",
+      "bytes": 910,
+      "sha256": "98bc0dd089eab55cfb422cca415627c9689741e8d2bbc993c67255bc8f55a743"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/serial.txt",
+      "bytes": 490,
+      "sha256": "2f22d2c5ca52763ae8f11517100b14d4d78523c3c1a8f2f430ed58573d11109c"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-baseline/duplicate-spi/summary.json",
+      "bytes": 4979,
+      "sha256": "1e9d1c9bc40c68940ce7521eb4c4425eaca09656e42e30604350058747484e7d"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/before.dtb",
+      "bytes": 1048576,
+      "sha256": "085e026853436c0d153565a98b67d7b20fc3059e25523f138ba6c14885b3f363"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "620f583cf80b0d32f3fa461b8f8cfdd0bf72616aefdafa805274961f13a981d1"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "a411da70463397d987d374a2b58b00c84c9cfa026e5e2c65e63d23c3af372915"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/input.dtb",
+      "bytes": 1048576,
+      "sha256": "7677b34d4f055d28728c6e38134f02c4b7ab98e5280afc5272dcfe811846d400"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/native-page.bin",
+      "bytes": 4096,
+      "sha256": "914773292277ba83266083b1d9454dd65a9ac32a3fc2296420d593fc893a1496"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "a411da70463397d987d374a2b58b00c84c9cfa026e5e2c65e63d23c3af372915"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/qmp.json",
+      "bytes": 5476,
+      "sha256": "7a7ae7faf1fd9d81bf7741f6089a3585d26577071613021ef772bbd4a7f4235e"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/serial.bin",
+      "bytes": 910,
+      "sha256": "6f8b01226df09ea9fda2aab17e48fb4f0b2aff7c4ce9bc66fac8fdfd906355b0"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/serial.txt",
+      "bytes": 490,
+      "sha256": "b5b6bf5b63cb1610696395af86cb49c8deeab2657895ff738730fa29beb14239"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-baseline/gic-cells-2/summary.json",
+      "bytes": 4965,
+      "sha256": "dd2827a9340e376466a164288cc2ae08077ed9a03f5fec6a8bf97ff391d7908c"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/before.dtb",
+      "bytes": 1048576,
+      "sha256": "bfb9d8b94236e4b855dea3aed2690cdd0ac6239c927ffc65cf6bda9d3b4b08e7"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "86b38f8a059c218d752a97cc0353b8850e7caddd341d187f529281cc77e9508f"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "eb8dee522529b3c468bd00e13e9be74c7fdde7989ee11045d1459f032d23088c"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/input.dtb",
+      "bytes": 1048576,
+      "sha256": "9f221603fa566333bf898222391c1f4bf95484b8ca607eeaad06d38a29437fe7"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/native-page.bin",
+      "bytes": 4096,
+      "sha256": "b60c2f26fc73f9784820744825c6e5a4463d941b2da6aa3c861dc7fa8ddeb915"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "eb8dee522529b3c468bd00e13e9be74c7fdde7989ee11045d1459f032d23088c"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/qmp.json",
+      "bytes": 5512,
+      "sha256": "9e8b595d263d6af01c5d77e952ae9bf4673f40de62efdf3b0ae1c7620aa478cb"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/serial.bin",
+      "bytes": 910,
+      "sha256": "c764587d87da075c88abe0dd9209da3030e20f851494eaf00175d8f304a988b8"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/serial.txt",
+      "bytes": 490,
+      "sha256": "558096ef9ce99e648c52beb63bd3b08369f00acee63b0ef4dcae3efb2a774a03"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-baseline/gic-phandle-mismatch/summary.json",
+      "bytes": 5014,
+      "sha256": "917238bfa34551238979f42f27f2857ce50b19963508ee90af2aaa516981143f"
+    },
+    {
+      "path": "native-baseline/native-results-all.json",
+      "bytes": 36424,
+      "sha256": "69136f87b052a3deef3a61c5640e7f927186079980047546f84361ed034aee2c"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/before.dtb",
+      "bytes": 1048576,
+      "sha256": "8608fe6e3ec271aba5b6c9c83e2de5fa8b6e852361c04e120c0635e01f31302a"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "766f5936b66a775abd50dc5ff25e72104cc58b093dd9a3dca61f6a3e7e27866a"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "d670fa658b3f8f8d15ece3b3a9b85e67d4a832ffe12f6217320ef9df73bc7ba6"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/input.dtb",
+      "bytes": 1048576,
+      "sha256": "f14fe95f8a210004098f793114b2bb40ec4cfdc7ad1de19994516300610783ad"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/native-page.bin",
+      "bytes": 4096,
+      "sha256": "cc4dcc9b2dc86e34f5a9388293519e3bcf3cd7bbb7f81db7ce4b80eedc6b18a8"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "d670fa658b3f8f8d15ece3b3a9b85e67d4a832ffe12f6217320ef9df73bc7ba6"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/qmp.json",
+      "bytes": 5510,
+      "sha256": "8384e06b8abc71f868acb035a094d7d71266419636223e538c55a370c27fc535"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/serial.bin",
+      "bytes": 910,
+      "sha256": "1738659c5ba929d8d3acbca0a1a7c5c3b3985e8278f0069e7a41c127c861bb58"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/serial.txt",
+      "bytes": 490,
+      "sha256": "301440928b183b8b2e0c9ca391d766b2955848f02e641dad731275c2bfae82a3"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-baseline/root-parent-dangling/summary.json",
+      "bytes": 5010,
+      "sha256": "90963d7f0fc7c32028d80a367cf10feccc70ff66e583f72f0ddadae1d0684857"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/before.dtb",
+      "bytes": 1048576,
+      "sha256": "8ea05d0e09d825b46785c392785be7acf3792934763db26c15c471340b942388"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "37189302109a9279dfea66668ad89d8e1fa67688cc450d30b9e5702b6da49a4b"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "5acfcb10fb941b5a844976ec6a9a48d5ce2455bafe827e2c989202e35c2239e9"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/input.dtb",
+      "bytes": 1048576,
+      "sha256": "59d355d405b6587a45fd52822ac736b562545abcb530847c04a48916d0f2472e"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "5acfcb10fb941b5a844976ec6a9a48d5ce2455bafe827e2c989202e35c2239e9"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/qmp.json",
+      "bytes": 5496,
+      "sha256": "6d853f9439579ae0d78866f5bed6355b921b57f59a420886bdf7da680c8e65b8"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-baseline/spi-988-negative/summary.json",
+      "bytes": 4705,
+      "sha256": "55605501b72eb4540774465d5ec3d3a441ea9c49f64c6a19e1beb00c0db23e17"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/before.dtb",
+      "bytes": 1048576,
+      "sha256": "345bdf637ddc40dfee0b62eddb7c76b1f11a5eb2c5222d020215848a21387c63"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "8be28345b0d561c78aded005cb3e1767b7c97c76d22c5c460c9e1219f8f7fef8"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "6831fdeb773b6401d329328181dfbd4b95fd05fc5673ece0b367593d0609103d"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/input.dtb",
+      "bytes": 1048576,
+      "sha256": "469e73db26a051f12b19943fb1a11a7ec921e648bb27e4cfdff085e8f8e5dec9"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "6831fdeb773b6401d329328181dfbd4b95fd05fc5673ece0b367593d0609103d"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/qmp.json",
+      "bytes": 5520,
+      "sha256": "69f37755f14ddbe0763c7528ce3435ee2e4d4c2e21ff7e8375aad4a07096cde1"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-baseline/timer-not-ppi-negative/summary.json",
+      "bytes": 4719,
+      "sha256": "1b7d8fe635af951a99ab8f668d97342829b8377e577d51d933f62d4f7cf0999f"
+    },
+    {
+      "path": "native-candidate/control/before.dtb",
+      "bytes": 1048576,
+      "sha256": "8682952ce88abd6cd0e661a48191bf8eacc1b701c04ba949dadbd393a7f14680"
+    },
+    {
+      "path": "native-candidate/control/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "8682952ce88abd6cd0e661a48191bf8eacc1b701c04ba949dadbd393a7f14680"
+    },
+    {
+      "path": "native-candidate/control/input.dtb",
+      "bytes": 1048576,
+      "sha256": "88e19dae4659393116bc218482c9be59709d017eb7465449e0d7e280025d7eb7"
+    },
+    {
+      "path": "native-candidate/control/native-page.bin",
+      "bytes": 4096,
+      "sha256": "6ad82d8587ed14cfa5e984c6b8abcb5331754fc94ef3ca5b25ed4159ec284276"
+    },
+    {
+      "path": "native-candidate/control/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "8682952ce88abd6cd0e661a48191bf8eacc1b701c04ba949dadbd393a7f14680"
+    },
+    {
+      "path": "native-candidate/control/qmp.json",
+      "bytes": 5464,
+      "sha256": "bfda91ae2fc40a2211c443a6090a845ef32216c3fdd428052b843aa06276d099"
+    },
+    {
+      "path": "native-candidate/control/serial.bin",
+      "bytes": 910,
+      "sha256": "c764587d87da075c88abe0dd9209da3030e20f851494eaf00175d8f304a988b8"
+    },
+    {
+      "path": "native-candidate/control/serial.txt",
+      "bytes": 490,
+      "sha256": "558096ef9ce99e648c52beb63bd3b08369f00acee63b0ef4dcae3efb2a774a03"
+    },
+    {
+      "path": "native-candidate/control/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-candidate/control/summary.json",
+      "bytes": 4801,
+      "sha256": "f2f5afea239c852e752957e35c8c31c56cfc67675a31e1ee96cef3922febe12f"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/before.dtb",
+      "bytes": 1048576,
+      "sha256": "09bef89d4016a48b33d8c1da742ee9fbad1383411ba14286422254cefcdd2edf"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "6daeafc5f76054dd15dffb047c0905394ead47500e5bda220da898e8a8dee96c"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "ac775697f73da84abc308bdf9da2f07614dc13691d8bcd38c379f9368fc6d864"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/input.dtb",
+      "bytes": 1048576,
+      "sha256": "47b7933dca185ded9b6c67fa66f5b40644dbc9108530849c3e52240949ff385f"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "ac775697f73da84abc308bdf9da2f07614dc13691d8bcd38c379f9368fc6d864"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/qmp.json",
+      "bytes": 5488,
+      "sha256": "82034be6352eb0b9745472f980be1b38e97ac98e241ce6434cd46f41c696542b"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-candidate/duplicate-spi/summary.json",
+      "bytes": 4692,
+      "sha256": "79b7bcb803b0f648c809eab09ac1583d0a934ab85c64b789adc0543cd50228a3"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/before.dtb",
+      "bytes": 1048576,
+      "sha256": "dc8f1c807389451af68d748502b61854ba1f8429a784fd49ddd773f48b96d6de"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "620f583cf80b0d32f3fa461b8f8cfdd0bf72616aefdafa805274961f13a981d1"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "dc6ff435bec7c7adc014563531ad5af88d8527d39fc5bd6b169f6bf9cf393da2"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/input.dtb",
+      "bytes": 1048576,
+      "sha256": "7677b34d4f055d28728c6e38134f02c4b7ab98e5280afc5272dcfe811846d400"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "dc6ff435bec7c7adc014563531ad5af88d8527d39fc5bd6b169f6bf9cf393da2"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/qmp.json",
+      "bytes": 5480,
+      "sha256": "cd21de2230163871afc9ebe8735dbf64c4f2562fcb221b4f76aaf802dd6852ee"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-candidate/gic-cells-2/summary.json",
+      "bytes": 4680,
+      "sha256": "288deee9bc54fd8422e133c02a0e39c41d03ebdd8d5e48e0cd71b5a21254e581"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/before.dtb",
+      "bytes": 1048576,
+      "sha256": "44be11e96301ecb0ff26b44d72df889b1701151f020447d83333b67077c4d736"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "86b38f8a059c218d752a97cc0353b8850e7caddd341d187f529281cc77e9508f"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "ac9bc9346712e78b0c42e183b041f46173dd2b88a0a8f92e098f417b76e4c03b"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/input.dtb",
+      "bytes": 1048576,
+      "sha256": "9f221603fa566333bf898222391c1f4bf95484b8ca607eeaad06d38a29437fe7"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "ac9bc9346712e78b0c42e183b041f46173dd2b88a0a8f92e098f417b76e4c03b"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/qmp.json",
+      "bytes": 5516,
+      "sha256": "34e23c18141878c507c7fa9140251307b7288e6b77e4d8ea4fe8010e0dedfb43"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-candidate/gic-phandle-mismatch/summary.json",
+      "bytes": 4729,
+      "sha256": "2c5d9287c9c4480449dea05c5c54f1ef1d4c1f1a389b62dd7ec06ab2efc13d65"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/before.dtb",
+      "bytes": 1048576,
+      "sha256": "6777cec094e4bde115c9b866dd554ed377e250ea9a784609705ef7cf4ed97bb6"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "766f5936b66a775abd50dc5ff25e72104cc58b093dd9a3dca61f6a3e7e27866a"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "a4e7b738f10942478f20ba6e933a3aef531aff5d1b5ae9347bdc3b2857a3c78b"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/input.dtb",
+      "bytes": 1048576,
+      "sha256": "f14fe95f8a210004098f793114b2bb40ec4cfdc7ad1de19994516300610783ad"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "a4e7b738f10942478f20ba6e933a3aef531aff5d1b5ae9347bdc3b2857a3c78b"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/qmp.json",
+      "bytes": 5514,
+      "sha256": "fde47b61322ebb276e925f186d55a621ba427e29bbe451eb0d37056ca2ae99b1"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-candidate/root-parent-dangling/summary.json",
+      "bytes": 4723,
+      "sha256": "a2e33d464ff88f10d7ae3a008855f1af4c1838b3e35d774746f35926096dbfad"
+    },
+    {
+      "path": "native-candidate/spi-988-negative/before.dtb",
+      "bytes": 1048576,
+      "sha256": "553be6b69a0f67c58e8d5a9857b47e54ca922fcaad454ccd2b1a5fd866606d63"
+    },
+    {
+      "path": "native-candidate/spi-988-negative/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "37189302109a9279dfea66668ad89d8e1fa67688cc450d30b9e5702b6da49a4b"
+    },
+    {
+      "path": "native-candidate/spi-988-negative/input.dtb",
+      "bytes": 1048576,
+      "sha256": "59d355d405b6587a45fd52822ac736b562545abcb530847c04a48916d0f2472e"
+    },
+    {
+      "path": "native-candidate/spi-988-negative/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "b259fd4d2f0dbbb69e9387bfed687a66273789ce7770cab37bd4c9b69d629b18"
+    },
+    {
+      "path": "native-candidate/spi-988-negative/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate/spi-988-negative/stderr.log",
+      "bytes": 139,
+      "sha256": "9b6abaf534bf7f80715a902983f0460390e69dc1e6e97ffdf977edc17eb028b4"
+    },
+    {
+      "path": "native-candidate-resume/native-results-spi-988-negative_timer-not-ppi-negative.json",
+      "bytes": 10043,
+      "sha256": "7afadd49efdb23be16b207025060ec931a12ab8da36966fdc5304cb851d98ee2"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/before.dtb",
+      "bytes": 1048576,
+      "sha256": "ee7d275969121f060653306f0fb8356ada57c8aef5c7c7053629e2d93453f043"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "37189302109a9279dfea66668ad89d8e1fa67688cc450d30b9e5702b6da49a4b"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "9b0147ae10e0e083687eed290c8880a676ce7fd1d972060fd371d2bba22dd53e"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/input.dtb",
+      "bytes": 1048576,
+      "sha256": "59d355d405b6587a45fd52822ac736b562545abcb530847c04a48916d0f2472e"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "9b0147ae10e0e083687eed290c8880a676ce7fd1d972060fd371d2bba22dd53e"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/qmp.json",
+      "bytes": 5528,
+      "sha256": "d03bcb0863df50b663fb11486dfdc5ae0dfcfbfd20d73ef3db435c00fc9caf8c"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-candidate-resume/spi-988-negative/summary.json",
+      "bytes": 4722,
+      "sha256": "7851af274d08ac873412c16183c5efafb97326d0bfca7e28a868fc2329ada0a0"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/before.dtb",
+      "bytes": 1048576,
+      "sha256": "82f53b5ae606c9915f5b96c2f5b9fa13295c8f32e9c7364bee9b93e702fa24ee"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "8be28345b0d561c78aded005cb3e1767b7c97c76d22c5c460c9e1219f8f7fef8"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "540f2b48f18b31c010c0497d4cc637fc4ffd4b6282cc46323e533c75cdb5b6ad"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/input.dtb",
+      "bytes": 1048576,
+      "sha256": "469e73db26a051f12b19943fb1a11a7ec921e648bb27e4cfdff085e8f8e5dec9"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "540f2b48f18b31c010c0497d4cc637fc4ffd4b6282cc46323e533c75cdb5b6ad"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/qmp.json",
+      "bytes": 5552,
+      "sha256": "b0e892504896d529020230360701ac51d20c03b16d000f77378046532d1192dd"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-candidate-resume/timer-not-ppi-negative/summary.json",
+      "bytes": 4735,
+      "sha256": "763c32021951da240bdbc4bcac49881531149ef915bbd8344a40aa314b832de0"
+    },
+    {
+      "path": "native-patched/control/before.dtb",
+      "bytes": 1048576,
+      "sha256": "4614831e121cc0ec8f8efe87823d868e6062948ac05959734f861da6a9bf31c5"
+    },
+    {
+      "path": "native-patched/control/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "4614831e121cc0ec8f8efe87823d868e6062948ac05959734f861da6a9bf31c5"
+    },
+    {
+      "path": "native-patched/control/input.dtb",
+      "bytes": 1048576,
+      "sha256": "88e19dae4659393116bc218482c9be59709d017eb7465449e0d7e280025d7eb7"
+    },
+    {
+      "path": "native-patched/control/native-page.bin",
+      "bytes": 4096,
+      "sha256": "d05f86e2198c561216b35c424503dc3b5d6b738ca414b26aca68b28513860d78"
+    },
+    {
+      "path": "native-patched/control/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "4614831e121cc0ec8f8efe87823d868e6062948ac05959734f861da6a9bf31c5"
+    },
+    {
+      "path": "native-patched/control/qmp.json",
+      "bytes": 5462,
+      "sha256": "4e7d33ac859a7898046e5152756bcd0c509fcf857536cb16d32d048c29f7011f"
+    },
+    {
+      "path": "native-patched/control/serial.bin",
+      "bytes": 910,
+      "sha256": "a47861bb408f834d2eaa617c42d78cca7374793246f315fd169941d459b89b90"
+    },
+    {
+      "path": "native-patched/control/serial.txt",
+      "bytes": 490,
+      "sha256": "b9116fadf9a73f6200c1065b2d16b18a58220fc185397e8816b291f502f7088a"
+    },
+    {
+      "path": "native-patched/control/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-patched/control/summary.json",
+      "bytes": 4799,
+      "sha256": "ee85cfbea6176d2c295c9c7cd984e60e8f4a3f7d666cdb68f6b57f7b9d9cafa2"
+    },
+    {
+      "path": "native-patched/duplicate-spi/before.dtb",
+      "bytes": 1048576,
+      "sha256": "6c499738784801b774c561745ef10e5206aa6df8595a7dd46ed1285e7b52f359"
+    },
+    {
+      "path": "native-patched/duplicate-spi/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "6daeafc5f76054dd15dffb047c0905394ead47500e5bda220da898e8a8dee96c"
+    },
+    {
+      "path": "native-patched/duplicate-spi/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "59c43235719ffc1885a2d6aefda11019ac490826a6e46240db41cc584e5fc20b"
+    },
+    {
+      "path": "native-patched/duplicate-spi/input.dtb",
+      "bytes": 1048576,
+      "sha256": "47b7933dca185ded9b6c67fa66f5b40644dbc9108530849c3e52240949ff385f"
+    },
+    {
+      "path": "native-patched/duplicate-spi/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-patched/duplicate-spi/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "59c43235719ffc1885a2d6aefda11019ac490826a6e46240db41cc584e5fc20b"
+    },
+    {
+      "path": "native-patched/duplicate-spi/qmp.json",
+      "bytes": 5486,
+      "sha256": "79acf14b1bcbeafbd9cd4da5fbb8beebcf6b0e3a43beb74a8fe2f4a706406596"
+    },
+    {
+      "path": "native-patched/duplicate-spi/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/duplicate-spi/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/duplicate-spi/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-patched/duplicate-spi/summary.json",
+      "bytes": 4690,
+      "sha256": "099d3c3a6f9ddc90b58a383d598c47c7e4ad7799a18c02842aea1481b0f5f85c"
+    },
+    {
+      "path": "native-patched/gic-cells-2/before.dtb",
+      "bytes": 1048576,
+      "sha256": "adbb3b29e3439ba8572049600f0c1413d6fa7ca22831c6efde241d9c9e065ad1"
+    },
+    {
+      "path": "native-patched/gic-cells-2/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "620f583cf80b0d32f3fa461b8f8cfdd0bf72616aefdafa805274961f13a981d1"
+    },
+    {
+      "path": "native-patched/gic-cells-2/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "ad86ac4904a88762f652262ae3628d975c841ab592824a44eab34d8b96c8d9b9"
+    },
+    {
+      "path": "native-patched/gic-cells-2/input.dtb",
+      "bytes": 1048576,
+      "sha256": "7677b34d4f055d28728c6e38134f02c4b7ab98e5280afc5272dcfe811846d400"
+    },
+    {
+      "path": "native-patched/gic-cells-2/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-patched/gic-cells-2/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "ad86ac4904a88762f652262ae3628d975c841ab592824a44eab34d8b96c8d9b9"
+    },
+    {
+      "path": "native-patched/gic-cells-2/qmp.json",
+      "bytes": 5478,
+      "sha256": "482f8fda957640d15544a417ab066990d45300f9c68af3b7a50f9cbe14ee9053"
+    },
+    {
+      "path": "native-patched/gic-cells-2/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/gic-cells-2/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/gic-cells-2/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-patched/gic-cells-2/summary.json",
+      "bytes": 4678,
+      "sha256": "1ea0be366bd59dfaba09e025534d694852acd67fc3d9f05367b8c8a3a5c11db5"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/before.dtb",
+      "bytes": 1048576,
+      "sha256": "94c30078c6f190cf6d33371b45d15ba3184777b9649e497094e75a14a4800f39"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "86b38f8a059c218d752a97cc0353b8850e7caddd341d187f529281cc77e9508f"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "bcd47d13287c2be9e7e0ba66e7e5c3307646c0cc4b93db4b22077269d6012b7b"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/input.dtb",
+      "bytes": 1048576,
+      "sha256": "9f221603fa566333bf898222391c1f4bf95484b8ca607eeaad06d38a29437fe7"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "bcd47d13287c2be9e7e0ba66e7e5c3307646c0cc4b93db4b22077269d6012b7b"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/qmp.json",
+      "bytes": 5514,
+      "sha256": "7baf03eed6943ac67f4a3207191ac1b248c9647aa6055f0854cbf9a2b933308d"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-patched/gic-phandle-mismatch/summary.json",
+      "bytes": 4727,
+      "sha256": "efd52f33c53d8ec8b504a70e7f7cd5fc1ff0b53560704ffda8c8180170052da6"
+    },
+    {
+      "path": "native-patched/native-results-all.json",
+      "bytes": 35113,
+      "sha256": "f5ac82bec19a91069c4e84f3293e9801745943dbb842b9d8a523608ac2c177ff"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/before.dtb",
+      "bytes": 1048576,
+      "sha256": "621de963e58bc17eda9e5d47fb048f64fdf8062780173168abcaa7df2c49456c"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "766f5936b66a775abd50dc5ff25e72104cc58b093dd9a3dca61f6a3e7e27866a"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "ad6fb181c63384ae8c684d16914219a1494dc9d85b66b0275885972f20b53ee9"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/input.dtb",
+      "bytes": 1048576,
+      "sha256": "f14fe95f8a210004098f793114b2bb40ec4cfdc7ad1de19994516300610783ad"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "ad6fb181c63384ae8c684d16914219a1494dc9d85b66b0275885972f20b53ee9"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/qmp.json",
+      "bytes": 5514,
+      "sha256": "eda0ba6001ac2c9b4a06f60aa994e33d615e8483ee5b995953bdc82bfbb2103b"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-patched/root-parent-dangling/summary.json",
+      "bytes": 4721,
+      "sha256": "4e7bf44fc0baafe7ba42b0fed4de8b473dc7435b50612bab4959f1be1aa56109"
+    },
+    {
+      "path": "native-patched/spi-988-negative/before.dtb",
+      "bytes": 1048576,
+      "sha256": "de48a1d2ee3bbbbe823349e3f7bb2fa80b879db98dcc24294c6a5449cb7e5a58"
+    },
+    {
+      "path": "native-patched/spi-988-negative/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "37189302109a9279dfea66668ad89d8e1fa67688cc450d30b9e5702b6da49a4b"
+    },
+    {
+      "path": "native-patched/spi-988-negative/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "b770258dbe8d88504fab91369df2481f01a1ff7f270b392f03373fac695fbe45"
+    },
+    {
+      "path": "native-patched/spi-988-negative/input.dtb",
+      "bytes": 1048576,
+      "sha256": "59d355d405b6587a45fd52822ac736b562545abcb530847c04a48916d0f2472e"
+    },
+    {
+      "path": "native-patched/spi-988-negative/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-patched/spi-988-negative/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "b770258dbe8d88504fab91369df2481f01a1ff7f270b392f03373fac695fbe45"
+    },
+    {
+      "path": "native-patched/spi-988-negative/qmp.json",
+      "bytes": 5497,
+      "sha256": "dff6a805d77479ecd9f9be45c213ae186627bad81f1fa0c0fafb7923e7a02535"
+    },
+    {
+      "path": "native-patched/spi-988-negative/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/spi-988-negative/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/spi-988-negative/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-patched/spi-988-negative/summary.json",
+      "bytes": 4706,
+      "sha256": "acb4bda60f7b9d93bf2fdf0bf3055b01e76a3e386e8b78cec05ec79163c641f6"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/before.dtb",
+      "bytes": 1048576,
+      "sha256": "035c839e4ba89d11e0a1885c014e1fe13aea819b057f0fd93ec47ebde3e9dca2"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/gdb-rsp.json",
+      "bytes": 242,
+      "sha256": "8be28345b0d561c78aded005cb3e1767b7c97c76d22c5c460c9e1219f8f7fef8"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/guest.dtb",
+      "bytes": 1048576,
+      "sha256": "f5b9b9a790be5c486c97cb2de4da3a492ef41b09cc184415cd6b1361193ce083"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/input.dtb",
+      "bytes": 1048576,
+      "sha256": "469e73db26a051f12b19943fb1a11a7ec921e648bb27e4cfdff085e8f8e5dec9"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/native-page.bin",
+      "bytes": 4096,
+      "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/preboot-mutated.dtb",
+      "bytes": 1048576,
+      "sha256": "f5b9b9a790be5c486c97cb2de4da3a492ef41b09cc184415cd6b1361193ce083"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/qmp.json",
+      "bytes": 5522,
+      "sha256": "2109b2cdcde21eade05ac180f1a828a8afd227a4e8e00c447318206b8305db16"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/serial.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/serial.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/stderr.log",
+      "bytes": 69,
+      "sha256": "3b546b77401439bd3a3ddd4fcb31d118a200aa3bff46dff9dbf80c13fc1d4550"
+    },
+    {
+      "path": "native-patched/timer-not-ppi-negative/summary.json",
+      "bytes": 4720,
+      "sha256": "77848239ed476fa1e5334314f7caa165e98924f50c876064a74ede305539df48"
+    },
+    {
+      "path": "x86/image/kernel.elf",
+      "bytes": 1603576,
+      "sha256": "a13410ff44d6ea11e057d7a6ce3fa0e7967f869239b91c978b3e6adea503791b"
+    },
+    {
+      "path": "x86/image/boot.bin",
+      "bytes": 73728,
+      "sha256": "baa0e3fd2b2a4226ed2817c7dd889f16dde56ba5d0dd98d655845fc29716a325"
+    },
+    {
+      "path": "x86/image/build-manifest.json",
+      "bytes": 166024,
+      "sha256": "71df81e2bf5b1c3f03418d9fa2d430ef692f1b4336f312d5298d5487315c7a88"
+    }
+  ]
+}
