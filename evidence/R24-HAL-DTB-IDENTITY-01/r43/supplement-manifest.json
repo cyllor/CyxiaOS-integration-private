@@ -1,0 +1,131 @@
+{
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "supplement_id": "R43-HAL-EXACT-HEAD-REPLAY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "011d4705-eb08-832f-ba8c-29efd35642eb",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "base_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "candidate_tree": "096e72c6ca726c8b8888aa8e2d400bb56734397d",
+  "observed_end_dev": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "observed_end_target": "4012b9d9398ec10f49063077af73d2d3256753c2",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 2.1.2,2.2.1",
+    "F08 8.6,SEC-D02",
+    "F09 8.7"
+  ],
+  "authority": "Original assigned parser and tests only; unchanged patch; no authorization or acceptance",
+  "patch_sha256": "4d8aef713768733f1108f2b097b14fdf5210123b3332024f98f90a04b759a068",
+  "candidate_blobs": {
+    "crates/platform-virt/src/fdt.rs": "b568578a9c68c94d5654362e3ffe56aeed4f694d",
+    "crates/platform-virt/tests/fdt.rs": "130d545bb022aa1b803f013634c63df4bc09e4b5"
+  },
+  "artifacts": {
+    "source": {
+      "id": 15381287722,
+      "sha256": "3b47e84355956cbb47478757930d3d6351a53c794a1925afad925562da687959"
+    },
+    "arm": {
+      "id": 15381832215,
+      "sha256": "ae7830684b948544bc0dbc06492718d0452982468585ec2966821eba192db293"
+    },
+    "x86": {
+      "id": 15382750899,
+      "sha256": "e9c1ea2e459b3273bb02926a283e67329ccd4aaa339ed76320d7174db1ef5338"
+    },
+    "stock": {
+      "id": 15380759456,
+      "sha256": "45c9e1a15e847006652824b5947e3810d5bfbb82b9ab5c6182ceba60cf658232"
+    },
+    "patched": {
+      "id": 15383255884,
+      "sha256": "f3287f8f45087af1141be1eed3c05d64dbb79a89de9b5d8efaab1fdd49255949"
+    },
+    "toolchain": [
+      15278195601,
+      15277573558,
+      15277982468,
+      15278156269,
+      15278056906,
+      15278310146
+    ]
+  },
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-platform-virt --test fdt (tests-only RED)",
+      "exit": 101,
+      "pass": 23,
+      "fail": 8,
+      "ignored": 0,
+      "log_sha256": "7f468578b5c4bcc855ae1d769e0feef9f2a84750c2e524113cfbc17d3c5bb3fd"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-platform-virt -p cyxia-driver-gicv2 -p cyxia-driver-virtio",
+      "exit": 0,
+      "pass": 180,
+      "fail": 0,
+      "ignored": 0,
+      "log_sha256": "b87917cb58a57b234cf00f3079079b96a8c28c5b42bd36ba8b33ff4d88643b0f"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features smp-selftest,prototype-memory (baseline and candidate)",
+      "exit": 0,
+      "baseline_elf": {
+        "bytes": 1614384,
+        "sha256": "2f472886b1f8d0d803b57363ae3b80b202015ce3e6609d081d17d8e62ffeda70"
+      },
+      "candidate_elf": {
+        "bytes": 1621456,
+        "sha256": "ac427b90253f7190ba965501a0d8a336c678e8e16be04cf31c8e914ec1898f48"
+      }
+    },
+    {
+      "command": "HAL_QEMU_KIND={stock,patched} HAL_ELF=<exact-built-elf> HAL_RUN_DIR=<independent-output> python -B ev/dtb_probe_1g.py",
+      "baseline_exit": 0,
+      "stock_initial": "TIMEOUT after five complete cases",
+      "stock_resume_exit": 0,
+      "patched_exit": 0
+    },
+    {
+      "command": "python -B ev/recheck_1g.py",
+      "exit": 0,
+      "baseline_correct": 3,
+      "stock_correct": 7,
+      "patched_correct": 7,
+      "runs": 21,
+      "uart_frames": 105,
+      "qmp_requests": 252,
+      "log_sha256": "1ebd38d268d33c7c2d0d58b8b5b56123ecdaf69d6549262bd0206ec99070a5bf"
+    },
+    {
+      "command": "PYTHONPATH=tools:. python -B -m unittest tools.test_x86_64 tools.test_x86_smp tools.test_os_x86 tools.test_check_v020_el1_stack",
+      "exit": 0,
+      "pass": 43,
+      "fail": 0
+    }
+  ],
+  "private_log": {
+    "path": "evidence/R24-HAL-DTB-IDENTITY-01/r43/native-build-run-logs.tar.xz.b64",
+    "commit": "28a429776f7d52a2ccc34fed6d82979c90f9a808",
+    "stored_bytes": 2893,
+    "stored_sha256": "a51654174f5562d0a311c57391fedc62a0f51e3d498b83f47bc8169109b384b2",
+    "decoded_bytes": 2168,
+    "decoded_sha256": "4e029d0c5df339e3996c04d30cf590a13cdace871cd7c0fde5afb15c50f1c402",
+    "original_files": 14
+  },
+  "full_local_evidence": {
+    "name": "CyxiaOS-R43-HAL-EXACT-HEAD-REPLAY-01-evidence.zip",
+    "bytes": 2403971,
+    "sha256": "87afca15b1858e37c9da8e4538f7f7ed602b09052087c59a4d687d66e3b95d68",
+    "files": 298,
+    "cross_task_read": "UNCONFIRMED; full ELF, raw QMP/UART and full host logs not stored in private GitHub"
+  },
+  "scope": "SMP fixture only; signed production, native x86 and physical NOT_RUN; no public writes, no new patch or formal closures",
+  "ci": {
+    "run_id": 46427063802,
+    "head": "908c6d1b230e73c0da524da33626bc5096503e17",
+    "conclusion": "7 jobs success on baseline only"
+  },
+  "state": "REPLAY_VERIFIED_LOCALLY_PARTIAL_PRIVATE_HANDOFF_PENDING_MAIN"
+}
