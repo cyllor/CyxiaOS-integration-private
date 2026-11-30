@@ -1,0 +1,142 @@
+{
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "supplement_id": "R48-HAL-R47-FULL-EVIDENCE-TRANSFER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "9117d21b-3654-832b-a854-d980641a4775",
+  "date": "2026-12-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "candidate_tree_reported_and_main_reconstructed": "06e8a266db013fe8da570c73bf46afede9667d36",
+  "pr": 121,
+  "pr_head": "40568226503ce5f38e237111a35469e031d0fb43",
+  "pr_state": "open at readback",
+  "ci_merge_sha": "3bffd5586ea9eb493c553cf0e77a0b0b3c3fa977",
+  "compare_pr_head_to_ci_merge": {
+    "ahead_by": 1,
+    "behind_by": 0,
+    "changed_files": 0
+  },
+  "whitelist": [
+    {
+      "path": "crates/platform-virt/src/fdt.rs",
+      "base_blob": "d682fafb8282e16c0b3bcf92a711bc0be08592e8",
+      "candidate_blob": "6603207d5e86072b817225a7f676e7cc711b5411"
+    },
+    {
+      "path": "crates/platform-virt/tests/fdt.rs",
+      "base_blob": "b3b4342eb794bcf926f7113ccaac01f2ce7b7de7",
+      "candidate_blob": "130d545bb022aa1b803f013634c63df4bc09e4b5"
+    }
+  ],
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 2.1.2, 2.2.1, 13.2",
+    "F08 SEC-D02 / A01",
+    "F09 main 8.7"
+  ],
+  "design_readback": {
+    "raw_sha256_matches": 5,
+    "docx_crc_entries": 75,
+    "migrated_blocks": 984,
+    "tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "archive": {
+    "private_commit": "a2562d5210e459857884f525469a829358b83321",
+    "manifest_path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/manifest.json",
+    "manifest_bytes": 5584,
+    "manifest_sha256": "f3853d46b7c191a3d5b6aaeca1009752e6a0e645917684294fe166b2c68f36fb",
+    "bytes": 1185264,
+    "sha256": "cbc74c53c78f172edb8d2bd772ad58fda3795ac6cab3537242d2ae548271173a",
+    "remote_parts_verified": 13,
+    "remote_reassembled_sha256_verified": true,
+    "local_zip_members": 204,
+    "local_member_sha256_matches": 203,
+    "combined_patch_bytes": 17872,
+    "combined_patch_sha256": "d2d02886a532b2f60ac4db5f2198b44e85f0d37dd893a5b15988b2fa7f7d16d1"
+  },
+  "ci": {
+    "run_id": 46501283521,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "exact-source",
+        "id": 142139688037,
+        "conclusion": "success"
+      },
+      {
+        "name": "host-tests",
+        "id": 142139688040,
+        "conclusion": "success"
+      },
+      {
+        "name": "arm-build",
+        "id": 142139687967,
+        "conclusion": "success"
+      },
+      {
+        "name": "x86-build",
+        "id": 142139687362,
+        "conclusion": "success"
+      },
+      {
+        "name": "native-qemu (stock)",
+        "id": 142140644958,
+        "conclusion": "success"
+      },
+      {
+        "name": "native-qemu (cyxia-patched)",
+        "id": 142140644991,
+        "conclusion": "success"
+      },
+      {
+        "name": "evidence-summary",
+        "id": 142144030980,
+        "conclusion": "success"
+      }
+    ],
+    "native_scope": "existing native verifiers (fixture evidence only)",
+    "artifacts": [
+      {
+        "id": 15419471074,
+        "name": "source"
+      },
+      {
+        "id": 15417482732,
+        "name": "arm"
+      },
+      {
+        "id": 15419830677,
+        "name": "x86"
+      },
+      {
+        "id": 15417218506,
+        "name": "qemu-stock"
+      },
+      {
+        "id": 15418446781,
+        "name": "qemu-cyxia-patched"
+      },
+      {
+        "id": 15417183529,
+        "name": "host"
+      }
+    ]
+  },
+  "local_this_round": {
+    "new_production_changes": 0,
+    "new_builds": 0,
+    "new_guest_boots": 0,
+    "archive_recheck_exit": 0,
+    "archive_recheck_log_sha256": "4823ac44bd39fe64c69dd924bd2297389cf8d2fe8b8986c2c629b385e7f8d63d"
+  },
+  "remaining": [
+    "Main independently consumes full evidence and checks latest PR head/base before L1",
+    "No x86 native boot or physical acceptance",
+    "Formal STATIC_EL1 not closed; historical subcheck formal_verdict=false",
+    "Signed production startup NOT_RUN",
+    "No new assignment for unrelated known DTB/PL011/timer gaps"
+  ],
+  "formal_closed": 0
+}

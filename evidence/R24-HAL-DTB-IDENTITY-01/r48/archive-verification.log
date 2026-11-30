@@ -1,0 +1,6 @@
+Archive SHA256: cbc74c53c78f172edb8d2bd772ad58fda3795ac6cab3537242d2ae548271173a
+Manifest entries verified: 203
+Patch SHA256: d2d02886a532b2f60ac4db5f2198b44e85f0d37dd893a5b15988b2fa7f7d16d1
+Candidate tree (as recorded in original manifest): 06e8a266db013fe8da570c73bf46afede9667d36
+RED/GREEN logs and exit code files verified; no new guest execution.
+Exit 0
