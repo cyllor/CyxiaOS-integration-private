@@ -1,0 +1,53 @@
+{
+  "package_id": "R42-FS-CARRIER-EMPTY-PAYLOAD-REVIEW-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "kind": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_base": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "reviewed_main_candidate": "R42-MAIN-CARRIER-METADATA-01",
+  "reviewed_candidate_commit": "ecb29416a183648abb9b700127f76ae10b57907f",
+  "reviewed_candidate_tree": "8c9abc7342a26a93fb179a18edcde00dacfa4234",
+  "patch": null,
+  "diagnosis": "Independent review: existing candidate 46/46 PASS, 4/4 observational cases, normative RED exit 1 for seed residual bytes in newly allocated empty RecoveryProof carrier; native and physical NOT_RUN. No production edits.",
+  "archive": {
+    "format": "tar.gz",
+    "bytes": 7697,
+    "sha256": "5eb099aa941fef01b16233e2783f4a8e15e74ca40811a38d8d3fa6a0200380f2",
+    "reassembly": "Concatenate raw binary parts in numeric order; check each SHA256 and archive SHA256 before extracting.",
+    "parts": [
+      {
+        "path": "evidence/R42-FS-CARRIER-EMPTY-PAYLOAD-REVIEW-01/evidence.tar.gz.part000",
+        "bytes": 1600,
+        "sha256": "7d1e6ffffa16d27ce3594641d19181e7ab083e8e9ab7dcc8eee8d915a2b2d297",
+        "blob": "6699259c896c60820f9516ee61e918e9baac0b15"
+      },
+      {
+        "path": "evidence/R42-FS-CARRIER-EMPTY-PAYLOAD-REVIEW-01/evidence.tar.gz.part001",
+        "bytes": 1600,
+        "sha256": "85ee1ff1e0a46228bff7317bef134a73cc45f48755cba36f9fc0fa7c5700a6a5",
+        "blob": "693b6ef6935206ba1b7b12e5efe4bd3c1fe59f33"
+      },
+      {
+        "path": "evidence/R42-FS-CARRIER-EMPTY-PAYLOAD-REVIEW-01/evidence.tar.gz.part002",
+        "bytes": 1600,
+        "sha256": "437b4df38d59296340f6531e63b59dcb8f685c9fdb7da72003d0f980c3f2ddc2",
+        "blob": "a8b8be09e3d9dd90955069e5b5bc872587874d97"
+      },
+      {
+        "path": "evidence/R42-FS-CARRIER-EMPTY-PAYLOAD-REVIEW-01/evidence.tar.gz.part003",
+        "bytes": 1600,
+        "sha256": "7d520766380672f7d8f0fc80da53901541b3b87f23d013ebd832a86c76ffbfb7",
+        "blob": "f9b6059f2dfed584ef932271dcfb84ea39918363"
+      },
+      {
+        "path": "evidence/R42-FS-CARRIER-EMPTY-PAYLOAD-REVIEW-01/evidence.tar.gz.part004",
+        "bytes": 1297,
+        "sha256": "01f2dae9579a7c6b78d119842940e1c0fb3a44a95285ab69598ec28ae6717e25",
+        "blob": "028dd54f59656cbcc4ba8f82290a0eeedc759ba7"
+      }
+    ]
+  },
+  "internal_handoff_sha256": "db76cea03ffdcbad1d6f1cb423a07616e34301cc0614dfef9789740978121a06"
+}
