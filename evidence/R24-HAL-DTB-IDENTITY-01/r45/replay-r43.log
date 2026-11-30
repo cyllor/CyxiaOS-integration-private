@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "baseline": {
+      "correct": 3,
+      "total": 7
+    },
+    "stock": {
+      "correct": 7,
+      "total": 7
+    },
+    "patched": {
+      "correct": 7,
+      "total": 7
+    }
+  },
+  "runs": 21,
+  "uart_frames": 105,
+  "qmp_requests": 252,
+  "scope": "1 GiB native SMP fixture with disposable block, isolated net and host rng; no signed production or physical acceptance"
+}
+{"archive_files_verified": 297, "original_archive_sha256": "87afca15b1858e37c9da8e4538f7f7ed602b09052087c59a4d687d66e3b95d68", "replay_result_matches_original": true, "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c", "stock_first_complete": 5, "stock_resumed_complete": 2}
