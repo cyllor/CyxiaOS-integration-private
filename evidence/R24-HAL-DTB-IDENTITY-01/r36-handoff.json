@@ -1,0 +1,118 @@
+{
+  "package": "R36-HAL-HANDOFF-READINESS-01",
+  "head": "a65b4639e18dd3d65213925bdcf6ba1d17c98833",
+  "target_head": "4012b9d9398ec10f49063077af73d2d3256753c2",
+  "original_candidate_base": "dc931f1ff31d9ff37bef32cf4e0bba6843c2bdaa",
+  "dispatch_base": "c430498ee80dea5d0808ca3eb188f1c995bf698e",
+  "current_run": "f1d0ea14-bdc8-8333-b814-5e3407d4b73a",
+  "last_part_run": "f719a23d-b248-8333-8685-8da7afc4d00a",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 \u4e3b\u00a72.1.2\u30012.2.1",
+    "F08 \u4e3b\u00a78.6\u3001\u5b89\u00a75 SEC-D02",
+    "F09 \u4e3b\u00a78.7"
+  ],
+  "current_head_blobs": {
+    "crates/platform-virt/src/fdt.rs": "d682fafb8282e16c0b3bcf92a711bc0be08592e8",
+    "crates/platform-virt/tests/fdt.rs": "b3b4342eb794bcf926f7113ccaac01f2ce7b7de7"
+  },
+  "source_artifact_id": 15349716130,
+  "source_commit": "e360eb5cd8f5b90d00261e97a20aea7478c9eb37",
+  "core": {
+    "bytes": 26084,
+    "sha256": "d0d4f9537d6f497b493d582dc16890d46a0102306e3e2bb77b3235a8bb931e98",
+    "parts": [
+      {
+        "part": 1,
+        "start": 0,
+        "end_exclusive": 6521,
+        "bytes": 6521,
+        "base64_chars": 8696,
+        "sha256": "ce33474e88678d8a5f9b9c7bde698018af754d9e78d3c671c618516be171d8a3",
+        "file": "r26-native-core.part01.bin"
+      },
+      {
+        "part": 2,
+        "start": 6521,
+        "end_exclusive": 13042,
+        "bytes": 6521,
+        "base64_chars": 8696,
+        "sha256": "744a114df3999c2de8cd3445fe68057035880fd6f4fbac8d3a87dcb15d27c41a",
+        "file": "r26-native-core.part02.bin"
+      },
+      {
+        "part": 3,
+        "start": 13042,
+        "end_exclusive": 19563,
+        "bytes": 6521,
+        "base64_chars": 8696,
+        "sha256": "346b0f8a7885cdaa472593cb51f52c681efbe9bd370be3d5af47ec6100cea6d9",
+        "file": "r26-native-core.part03.bin"
+      },
+      {
+        "part": 4,
+        "start": 19563,
+        "end_exclusive": 26084,
+        "bytes": 6521,
+        "base64_chars": 8696,
+        "sha256": "2c9871097a75cf97098e5b54ca599ff2dfe7058d2f8e9a895334e4d050a6931f",
+        "file": "r26-native-core.part04.bin"
+      }
+    ],
+    "verified_files": 216,
+    "verified_raw_bytes": 77954382,
+    "scope": "not full original archive; lacks ELF, build and independent validator files"
+  },
+  "patch": {
+    "bytes": 13906,
+    "sha256": "4d8aef713768733f1108f2b097b14fdf5210123b3332024f98f90a04b759a068"
+  },
+  "logs": {
+    "bytes": 7092,
+    "sha256": "49620363d1b53dbb41eacd835edd4475eb32dede16b75f5f77497a79c0fa9494",
+    "files": 6
+  },
+  "full_r26": {
+    "bytes": 4026461,
+    "sha256": "25c9c5970f33073e7b4631ec5f7f4e1cb1501ceb8dd95d217b15aa8c39c95a9e",
+    "files": 340,
+    "missing_from_core": {
+      "arm/baseline-1g.elf": {
+        "bytes": 1614400,
+        "sha256": "f092c7d7b637f417e603f33d5e2a0cfa600bf3446ac7e1a12fd890b1a2e6e600"
+      },
+      "arm/smp-1g.elf": {
+        "bytes": 1621464,
+        "sha256": "6e2b61a6cbc1da77c1410ae8351ffb8a59c0e49d676e679e12fbe217affc2dbb"
+      },
+      "ev/recheck_1g.py": {
+        "bytes": 7033,
+        "sha256": "e2157c940eeba5618c35d4485a0325ad5a78ea7b1cb689dee0acaf81d60aba97"
+      },
+      "ev/arm-build-1g.log": {
+        "bytes": 1428,
+        "sha256": "f8a493c269dff8c8f7bdb5e4e2810a274e4daa725835c12c016c39054124d349"
+      },
+      "ev/arm-baseline-1g.log": {
+        "bytes": 1428,
+        "sha256": "cc974dc53fbee6a92a5262d62b53737bd935a349428571b24501a5c9d8320c4b"
+      },
+      "ev/handoff.json": {
+        "bytes": 7426,
+        "sha256": "75a62d5d338e4de726499e0d15fbcd12ca70c6220f15b467b968ce2e50977b29"
+      }
+    }
+  },
+  "historical_offline_recheck": {
+    "runs": 21,
+    "uart_frames": 105,
+    "qmp_requests": 252,
+    "exit": 0
+  },
+  "new_native": "NOT_RUN",
+  "new_red_green": "NOT_RUN",
+  "new_production_lines": 0,
+  "remote_writes": 0,
+  "formal_closed": 0,
+  "main_receipt": "UNCONFIRMED"
+}

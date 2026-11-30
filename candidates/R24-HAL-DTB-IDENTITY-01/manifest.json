@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "dc931f1ff31d9ff37bef32cf4e0bba6843c2bdaa",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/platform-virt/src/fdt.rs",
+    "crates/platform-virt/tests/fdt.rs"
+  ],
+  "patch_sha256": "4d8aef713768733f1108f2b097b14fdf5210123b3332024f98f90a04b759a068",
+  "evidence_sha256": "49620363d1b53dbb41eacd835edd4475eb32dede16b75f5f77497a79c0fa9494",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-platform-virt",
+      "exit_code": 0,
+      "source_tree_sha": "0fbfb8690bf5fdba954bfa100a4bc050f3655bae",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-platform-virt -p cyxia-driver-gicv2 -p cyxia-driver-virtio",
+      "exit_code": 0,
+      "source_tree_sha": "0fbfb8690bf5fdba954bfa100a4bc050f3655bae",
+      "result": "PASS"
+    }
+  ]
+}

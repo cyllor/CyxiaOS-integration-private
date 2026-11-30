@@ -1,0 +1,105 @@
+{
+  "state": "PARTIAL_EVIDENCE_HANDOFF_NOT_AUTHORIZATION_NOT_INTEGRATION_READY",
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "source_repo": "cyllor/CyxiaOS",
+  "original_base": "dc931f1ff31d9ff37bef32cf4e0bba6843c2bdaa",
+  "original_base_tree": "b3e15504b7b338d9330873f1ec6740f85231d124",
+  "original_candidate_tree": "0fbfb8690bf5fdba954bfa100a4bc050f3655bae",
+  "ledger_blob": "079e62958dc7d832e886304a01000dfe269217d8",
+  "observed_current_head": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§2.1.2、2.2.1",
+    "F08 主§8.6、安§5 SEC-D02"
+  ],
+  "authority": "DTB parser and tests only",
+  "dependencies": [],
+  "historical_tests": {
+    "red": {
+      "command": "cargo test --locked --offline -p cyxia-platform-virt --test fdt (tests-only RED)",
+      "exit_code": 101,
+      "passed": 23,
+      "failed": 5,
+      "ignored": 0,
+      "tree": "not independently recovered in this run"
+    },
+    "green": {
+      "exit_code": 0,
+      "passed": 35,
+      "failed": 0,
+      "ignored": 0
+    },
+    "adjacent": {
+      "exit_code": 0,
+      "passed": 180,
+      "failed": 0,
+      "ignored": 0,
+      "includes_green": true
+    },
+    "r26_native": {
+      "base": "89e78307d6f711fd8ee689430d3d2c59df463c3c",
+      "candidate_tree": "3a17241ea89194c24ed0d1181826828f8c206e41",
+      "baseline_correct": 3,
+      "stock_correct": 7,
+      "patched_correct": 7,
+      "total": 21,
+      "scope": "1 GiB SMP fixture only",
+      "source_artifact": 15329488026
+    }
+  },
+  "current_validation": {
+    "r34_source_artifact": 15351509336,
+    "r34_source_tree": "16dc50b439457fd3c99d8d7bc8d9b83573f6d3a4",
+    "git_apply_check_exit": 0,
+    "git_apply_reverse_check_exit": 0,
+    "base_blobs": [
+      "d682fafb8282e16c0b3bcf92a711bc0be08592e8",
+      "b3b4342eb794bcf926f7113ccaac01f2ce7b7de7"
+    ],
+    "candidate_blobs": [
+      "b568578a9c68c94d5654362e3ffe56aeed4f694d",
+      "130d545bb022aa1b803f013634c63df4bc09e4b5"
+    ],
+    "head_ci": "UNKNOWN; PR-only query and combined status returned empty",
+    "new_red_green": "NOT_RUN",
+    "new_native_boot": "NOT_RUN",
+    "x86_boot": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "stored_files": [
+    {
+      "path": "candidates/R24-HAL-DTB-IDENTITY-01/patch.diff",
+      "bytes": 13906,
+      "sha256": "4d8aef713768733f1108f2b097b14fdf5210123b3332024f98f90a04b759a068"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r24-logs.tar.xz",
+      "bytes": 7092,
+      "sha256": "49620363d1b53dbb41eacd835edd4475eb32dede16b75f5f77497a79c0fa9494",
+      "contains": "six complete original host RED/GREEN/regression log+exit files"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r26-native-core.tar.xz",
+      "bytes": 26084,
+      "sha256": "d0d4f9537d6f497b493d582dc16890d46a0102306e3e2bb77b3235a8bb931e98",
+      "contains": "216 original DTB/UART/QMP/probe/core files, NOT complete ZIP"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/original-handoff-manifest.json",
+      "bytes": 27477,
+      "sha256": "1c34f55866d324c81dbcd5fdc2109b20b1d2c1916d3f526c9b52d4cb843b1335"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r36-handoff.json",
+      "bytes": 3905,
+      "sha256": "f65e1d735a5eafb649683ac742d1b98adbaa54062eafc16c07d59da60b47ac44"
+    }
+  ],
+  "missing": [
+    "complete R24 ZIP 2176169 bytes 3ff163560b1dc3e35c09e5cfb127caf7cd765cb085336f0f3ff4049b6672a3e7",
+    "complete R26 ZIP 4026461 bytes 25c9c5970f33073e7b4631ec5f7f4e1cb1501ceb8dd95d217b15aa8c39c95a9e",
+    "R26 ELF binaries and original independent verifier/build logs not in the core archive"
+  ],
+  "note": "Full historical ZIPs verified locally (339/339 internal checks each), but binary file reference cannot be passed to available GitHub blob create API. Main must independently read and verify all persisted bytes, then recover missing evidence or rerun on exact current tree before consuming. No new candidate, no approval, no public repository writes or acceptance closure."
+}
