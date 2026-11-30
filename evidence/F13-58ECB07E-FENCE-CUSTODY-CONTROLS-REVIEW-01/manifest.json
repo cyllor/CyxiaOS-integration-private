@@ -1,0 +1,182 @@
+{
+  "package_id": "F13-58ECB07E-FENCE-CUSTODY-CONTROLS-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "patch": null,
+  "repository": "cyllor/CyxiaOS",
+  "observed_head": "58ecb07ee56e4d49f915b99de690614ba72ad3e2",
+  "tested_commit": "40af025818e762350b7061e693cb6f5253dc9438",
+  "tested_tree": "458a827f4d344c86d518746337da345b8ddf54b7",
+  "ledger_blob": "db17ddd026ea39022502ab688ecbb7f461fb7c55",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "assignment": "R44-F13-NATIVE-FILE-GRANT-AUDIT-01",
+  "blocked_by": "Shared critical audit custody authority/API requires main task coordination; no production modification.",
+  "private_ref": "candidate/Automation_18d70ddff7e0819185d1f55b7485c3ba/F13-58ECB07E-FENCE-CUSTODY-CONTROLS-REVIEW-01",
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 7888,
+    "sha256": "aa3185e7a1ce1e91928523d30552bc60accbfe4753c578a8ca0562f8a39214a5",
+    "parts": [
+      {
+        "path": "part-00.b64",
+        "bytes": 3000,
+        "sha256": "b2074e2e1e9b81b332c499677ba36d5b69ae7e27ec0010850eccde6906095326"
+      },
+      {
+        "path": "part-01.b64",
+        "bytes": 3000,
+        "sha256": "d2954147d4b2c26c111917c050f5d9fd0431870563f728f9b56cae47da193742"
+      },
+      {
+        "path": "part-02.b64",
+        "bytes": 1888,
+        "sha256": "37c8f318316e393b186bfc1d422a175f1ef4a2e09fa2235adc51b961544d0f01"
+      }
+    ],
+    "files": [
+      {
+        "path": "custody.compile.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "custody.compile.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "custody.extract.log",
+        "bytes": 667,
+        "sha256": "8bcb810f9c29794e1823f5d25c9d66892b95484d2ba9d5cbd57755d8bd93632e"
+      },
+      {
+        "path": "custody.run.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "custody.run.log",
+        "bytes": 452,
+        "sha256": "3f1a61837e81bae581c8cbc7cf23425a83bf3423ea4cdd1efd5295662b51faab"
+      },
+      {
+        "path": "custody_fence_probe.rs",
+        "bytes": 3613,
+        "sha256": "685e699e8597b3690ca1587136bc90863e74c2f574f3182b32f61d5f63454a7f"
+      },
+      {
+        "path": "extract_custody.py",
+        "bytes": 1027,
+        "sha256": "740d6e2712cff47f00880edf2064affeec90ed6e0ca117f32d5554651f2fbd84"
+      },
+      {
+        "path": "fence_extracted.rs",
+        "bytes": 1557,
+        "sha256": "9b613a31aac30d6249de9fb806f23f88f9c8a6ae03032580f50c175b1b62e791"
+      },
+      {
+        "path": "mailbox_extracted.rs",
+        "bytes": 1094,
+        "sha256": "792dc083f2119e8670424ba1c13d92fb82fff8484a9e60c8181e34e4005b844f"
+      },
+      {
+        "path": "selector.red.log",
+        "bytes": 869,
+        "sha256": "d877efd327c9a154c7999a4fd7a2a4461d01f9290e774315fc49e4b84ad867d1"
+      },
+      {
+        "path": "selector.red.exit",
+        "bytes": 4,
+        "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+      },
+      {
+        "path": "selector.run.log",
+        "bytes": 639,
+        "sha256": "e9defcffce8af40b7bad8d0b0f0604435e140994b70263a6a7ba6b74473f6bfa"
+      },
+      {
+        "path": "selector.run.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "extract.compare.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "extract.log",
+        "bytes": 658,
+        "sha256": "a05ac49a6f4f50744e9738305a5b1ecf1fb1b46a8307d21dd0b2b8002e87afa1"
+      },
+      {
+        "path": "cargo.log",
+        "bytes": 4052,
+        "sha256": "f5d18c44154cc8aff132850e024fce852776da8e891f7e33c83eea49c2f20409"
+      },
+      {
+        "path": "cargo.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "security_guard.log",
+        "bytes": 157,
+        "sha256": "e4a4094446141ffd3f06e19f3a0ae2876baa4c0bea14ab60c7cde83ae6fcdb69"
+      },
+      {
+        "path": "security_guard.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "coverage.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "design-verification.json",
+        "bytes": 3261,
+        "sha256": "5aca9da4bb328c668b1c7161d5ebf90283018e6176213d602c0730a1a36fecc7"
+      },
+      {
+        "path": "handoff.json",
+        "bytes": 1119,
+        "sha256": "d872281e037006472ecbd90393d5342335affbe83eaa62add21a3f3569a13d55"
+      },
+      {
+        "path": "commands.txt",
+        "bytes": 1906,
+        "sha256": "af2911244eabd690dfba8d9f9e26e1f958f30e9061755cba780cca6822b32369"
+      },
+      {
+        "path": "contract-request.txt",
+        "bytes": 1072,
+        "sha256": "412d8870626a67f63d30974646595e7c8775ca031fdcdb283338094e6c3d02b2"
+      }
+    ]
+  },
+  "previous_selector_evidence": {
+    "commit": "cd4203843800dd35dcb04790e473ce66712aab7c",
+    "package_id": "F13-F5A63DC7-SELECTOR-FENCE-CAPACITY-REVIEW-01"
+  },
+  "tests": {
+    "existing_rust": 24,
+    "existing_python": 58,
+    "existing_failed": 0,
+    "existing_ignored": 0,
+    "custody_controls": 9,
+    "selector_strict_exit": 101,
+    "coverage_exit": 0,
+    "green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "full_local_evidence": {
+    "filename": "F13-58ECB07E-FENCE-CUSTODY-CONTROLS-REVIEW-01-evidence.zip",
+    "bytes": 46125,
+    "sha256": "9406ee6e7ff122e77646b60aede28bebedf8b41ab72396b1b9b690a08ea6bdae",
+    "note": "Includes prior probe sources and complete coverage log; compact private archive carries primary new evidence and references prior durable evidence."
+  }
+}
