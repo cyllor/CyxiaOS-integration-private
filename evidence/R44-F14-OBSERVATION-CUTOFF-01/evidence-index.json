@@ -1,0 +1,59 @@
+{
+  "package_id": "R44-F14-OBSERVATION-CUTOFF-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "db7d8529-e06c-832a-ac57-31924e2845d5",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F11 main 6.3",
+    "F15 main 11.6/11.6.1",
+    "F14 main 10.1"
+  ],
+  "classification": "COMPLETE_FOCUSED_HOST_CUTOFF_COUNTEREXAMPLE_ONLY_NOT_FULL_RUN_OR_INTEGRATION_CANDIDATE",
+  "production_patch": null,
+  "formal_closures": 0,
+  "archive": {
+    "path": "cutoff-proof.tar.xz",
+    "bytes": 2684,
+    "sha256": "327d31bbbac84f379cb1770c3f5a2baa571fdcc767eaedb7db4f3966dc5d16d8"
+  },
+  "members": [
+    {
+      "path": "README.txt",
+      "bytes": 809,
+      "sha256": "bb5825fad43b8605ab7bed381efc1ffa2b7ef36994f1801a4d61dffca73eef30"
+    },
+    {
+      "path": "cutoff-witness.json",
+      "bytes": 3181,
+      "sha256": "ff5e506efcbc0e2420adcce5cbb15027d48c589478ffa33333068b4bd9159ff6"
+    },
+    {
+      "path": "green.log",
+      "bytes": 202,
+      "sha256": "f95053f51b6b7e67c4d9e76c6a8c685f888a8184852c921b000f8595c2e37de3"
+    },
+    {
+      "path": "red.log",
+      "bytes": 413,
+      "sha256": "97c44c0924eaa8fe20f4a36037dbbcdf423210864a7080c59ed2384f4f5068a1"
+    },
+    {
+      "path": "replay.py",
+      "bytes": 1669,
+      "sha256": "a4e6ce6b202a927dbeb2d470c8165a32b1d1491a591e32039171bc8c43920306"
+    }
+  ],
+  "tests": [
+    {
+      "command": "F14_RED=1 python -B replay.py",
+      "exit": 1
+    },
+    {
+      "command": "python -B replay.py",
+      "exit": 0
+    }
+  ],
+  "scope": "Complete narrow counterexample (2 selected full UART frames and original read chunks metadata; full run not stored here). No guest admission or completion claim. No source changes. Full evidence separate local archive."
+}
