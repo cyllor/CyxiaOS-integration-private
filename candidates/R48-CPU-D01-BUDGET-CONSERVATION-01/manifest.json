@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "package_id": "R48-CPU-D01-BUDGET-CONSERVATION-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "ac42de1bab09cd275bca0a41492c02658d3564b1",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/prototype/src/domains/tasks/scheduler.rs",
+    "crates/prototype/tests/domain_tasks.rs"
+  ],
+  "patch_sha256": "fa30582cb028025ab43d17aa4e086682f56506763645a4b34db126bbdde4da9e",
+  "evidence_sha256": "c9ceec82d5e56feb83dc9a2e37f9959da4dd26db5e96802567ca809d3a466217",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -j2 -p cyxia-prototype --test domain_tasks conservation_ -- --test-threads=2 --nocapture",
+      "exit_code": 101,
+      "source_tree_sha": "f8b885346c61fd0d92ebcffb4a5d25d0dda056c1",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -j2 -p cyxia-prototype --test domain_tasks conservation_ -- --test-threads=2 --nocapture",
+      "exit_code": 0,
+      "source_tree_sha": "61a826ca31018848b8d43be2e09f2e38dcaa7201",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -j2 -p cyxia-prototype --test domain_tasks --test native_control_settlement --test native_measured_interval --test control_extra_budget --test native_task_lifecycle --test native_task_owner_gate --test native_task_publication --test spawn_reservation --test task_receipt_expiry -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "61a826ca31018848b8d43be2e09f2e38dcaa7201",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo build --locked --offline -j2 -p cyxia-prototype --release --target aarch64-unknown-none-softfloat",
+      "exit_code": 0,
+      "source_tree_sha": "61a826ca31018848b8d43be2e09f2e38dcaa7201",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo build --locked --offline -j2 -p cyxia-prototype --release --target x86_64-unknown-none",
+      "exit_code": 0,
+      "source_tree_sha": "61a826ca31018848b8d43be2e09f2e38dcaa7201",
+      "result": "PASS"
+    }
+  ]
+}
