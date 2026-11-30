@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "error": "unmeasured control transfer in _ZN19cyxia_platform_virt3fdt9parse_fdt17h6287e451c795b09bE at 0xffffffc040411494: br x11",
+  "elf_sha256": "c061405bfa14a8ee1dfa4144a0903405190f268fe8dba965f079e54ac6d47da4",
+  "tool_sha256": {
+    "llvm-objdump": "704eeba54610e956505b9b57275457c72b1700485616d27ef1ca4ab7df54c316",
+    "llvm-readobj": "5fc512cfb7cf9f41eee88f134d66a614b41025917283495ca6213fee939e52e7"
+  },
+  "checker_sha256": "cfe28bd38bcf6cfd307ec2a3c3240eacb9434242d9392da9f56c50d5aef455d3"
+}
