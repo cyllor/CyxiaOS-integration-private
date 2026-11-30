@@ -1,0 +1,71 @@
+{
+  "status": "PARTIAL_VERIFIED_BLOCKED_PRODUCTION",
+  "source_commit": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "target_commit": "4012b9d9398ec10f49063077af73d2d3256753c2",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "stages": [
+    {
+      "name": "REMOTE",
+      "status": "PASS",
+      "detail": "both heads read, 2 active rulesets, 0 open PRs for scoped branches, 7 baseline jobs success"
+    },
+    {
+      "name": "SOURCE",
+      "status": "PASS",
+      "artifact": 15381287722,
+      "sha256": "3b47e84355956cbb47478757930d3d6351a53c794a1925afad925562da687959",
+      "tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+      "direct_git": "DNS resolution failed; artifact fallback succeeded"
+    },
+    {
+      "name": "DESIGN",
+      "status": "PASS",
+      "detail": "fixed commit index, mapping and checksum list fetched; archive all 16 DOCX matched listed digests and OOXML body parsed; relocated index/report differ, fixed index read separately; mapping exact 984/129/218/127"
+    },
+    {
+      "name": "CARRIER_TDD",
+      "status": "PASS_LOCAL_CANDIDATE_ONLY",
+      "red_zero_fail": 2,
+      "red_names_fail": 9,
+      "green": 50,
+      "tree": "8e97af86e145124f5ee4d20f476bae4d0095c499",
+      "logs_sha256": "48d79d14857f92d038b826e56ba6ffbc14e81e40ba32eb47acbed582541ade36"
+    },
+    {
+      "name": "IPC_REPLAY",
+      "status": "PASS_PYTHON_ONLY",
+      "tree": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "tests": 94,
+      "exit": 0,
+      "rust": "NOT_RUN: no rustc/cargo on PATH"
+    },
+    {
+      "name": "PRIVATE_HANDOFF",
+      "status": "PASS",
+      "commit": "307a9433519c64a2ee8b9952924cc9078286abd2",
+      "patch_blob": "ed082273976eea5884548b86dcbea5dd819da8d8",
+      "logs_blob": "7ce19559dc60a435d4c4bd35874e3496797e2d49"
+    },
+    {
+      "name": "WRITER",
+      "status": "BLOCKED",
+      "detail": "rulesets lack restrict updates; installation and environments GET rejected as unsupported, independent identity and trusted authorization not verified"
+    },
+    {
+      "name": "PRODUCTION",
+      "status": "NOT_RUN",
+      "detail": "no candidate CI or signed boot; no protected ref writes"
+    },
+    {
+      "name": "FINAL_READBACK",
+      "status": "PASS",
+      "detail": "both public heads unchanged; private candidate ref confirmed"
+    }
+  ],
+  "new_candidate": 1,
+  "public_commits": 0,
+  "target_merges": 0,
+  "formal_closures": 0,
+  "next": "validate writer installation/protected environment, complete candidate native evidence; recover HAL R24 exact logs and independent verify; resume existing packages without duplicate writes"
+}
