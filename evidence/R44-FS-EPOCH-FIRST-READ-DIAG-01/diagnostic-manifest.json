@@ -1,0 +1,135 @@
+{
+  "package_id": "R44-FS-EPOCH-FIRST-READ-DIAG-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "pr": 116,
+  "pr_head": "42cac0e4c9106af1770724a06bf40c2f466f848b",
+  "tested_commit": "95476579768340547bc60c6ecdae05fc2b5d4cd3",
+  "tested_tree": "9a1e4941768fdb91a0ad7300b068da45e8fa6c35",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 主§9.3–9.5、§9.7",
+    "F06 主§9.8–9.10.2"
+  ],
+  "source_artifact": {
+    "id": 15401872986,
+    "sha256": "7d6bbb771218c480afc74acdc5bfe6f48787cde43e053ffc9ae4527d2781f087"
+  },
+  "ci": {
+    "run": 46468830346,
+    "jobs": "7/7 success"
+  },
+  "product_patch": null,
+  "host_tests": {
+    "passed": 53,
+    "failed": 0,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "arm_build": {
+    "exit_code": 0,
+    "elf_sha256": "e158fc263b522ced56028ac5ffea953fc133391d8e37c1e2fa57ed63fa19ecde"
+  },
+  "overlay": {
+    "exit_code": 1,
+    "first_read_sector": 0,
+    "expected_used_length": 513,
+    "actual_used_length": 513,
+    "status_byte": 1,
+    "driver_error": "Response (7)",
+    "mapped_error": "Unknown (6)",
+    "disk_unchanged": true
+  },
+  "tmpfs": {
+    "exit_code": 0,
+    "cache": "none",
+    "boot_epochs": [
+      1,
+      2
+    ],
+    "flush_completions": [
+      6,
+      7
+    ],
+    "txids": [
+      2,
+      4
+    ],
+    "commit_lsns": [
+      7,
+      14
+    ],
+    "replayed_transactions": [
+      0,
+      2
+    ],
+    "checkpoint_generations": [
+      2,
+      3
+    ],
+    "checkpoint_lsns": [
+      0,
+      7
+    ],
+    "boot_disk_sha256": [
+      "a99bcf9468ba35d1e0dac6c65ba4bc5765d5e60456c34f0eb53ff46ae9e8b92c",
+      "c0d1addf29f4a845241788e72f0726a67e097fbfcabfeb6edd9cea95cf49d240",
+      "eef97f6dbee975317522dec3714debe4e61a187837204a36fa6151a86c0dafd9"
+    ],
+    "fixture_only": true,
+    "physical_power_loss": "NOT_RUN"
+  },
+  "tests": {
+    "product_red_green": "N/A; backend comparison, no code changes",
+    "full_signed_recovery": "NOT_RUN"
+  },
+  "archive": {
+    "format": "concatenated binary parts, tar.xz",
+    "length": 7012,
+    "sha256": "e7b63723c02a918b120a2693c228b82b31b7425c6e9d9fcc2b997fc40f9b49f7",
+    "parts": [
+      {
+        "path": "evidence/R44-FS-EPOCH-FIRST-READ-DIAG-01/primary.part000",
+        "git_blob": "f58f57770b526bb2b4e00e677a6262e70099a2c3",
+        "length": 1500,
+        "sha256": "71f9675fffab42bb7123e6f263e9c4d1a25e59477dfd08bf8fc69768c0c0b3d7"
+      },
+      {
+        "path": "evidence/R44-FS-EPOCH-FIRST-READ-DIAG-01/primary.part001",
+        "git_blob": "7c048a8e8e75be5660a19f0a46f39cc519854621",
+        "length": 1500,
+        "sha256": "c643a30238effecc63937dd2056f68a22abb4dcc12cca52ef38e9258d4a7ef48"
+      },
+      {
+        "path": "evidence/R44-FS-EPOCH-FIRST-READ-DIAG-01/primary.part002",
+        "git_blob": "fb8b6460ad078a8fb10b6c3207775984b1b2a819",
+        "length": 1500,
+        "sha256": "661bdc3f8670cf4b16660a3e99f3764dcb4afb8bd7809b037cf42b57ecf92e58"
+      },
+      {
+        "path": "evidence/R44-FS-EPOCH-FIRST-READ-DIAG-01/primary.part003",
+        "git_blob": "5367bc7f0409d2de545fdb70b47615f0100444ac",
+        "length": 1500,
+        "sha256": "4db48cc619643fe2c989cd088eb1be82ba9945207a98bead94e95a26b56cda0a"
+      },
+      {
+        "path": "evidence/R44-FS-EPOCH-FIRST-READ-DIAG-01/primary.part004",
+        "git_blob": "24036417083f0281e24c4fc6e273129b481a8ba7",
+        "length": 1012,
+        "sha256": "c018f4a5244f566eca7138567acae135710662b3ae1c0a528f1eeb9df4f408f1"
+      }
+    ]
+  },
+  "complete_local_archive": {
+    "length": 173048,
+    "sha256": "d30889cc2ae2498101a0310fd7f922089fcd8bc120a96c4c21ff24784ec9b923",
+    "remote_status": "NOT_UPLOADED; primary original UART, debugger RSP, boot summaries and filesystem proof bytes only are private-persisted; full QMP, build, host regression and RAM dumps in local full archive"
+  },
+  "formal_closures": 0
+}
