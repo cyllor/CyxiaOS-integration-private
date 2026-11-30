@@ -1,0 +1,79 @@
+{
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "package_id": "F13-908C6D1B-CAP-GRANT-AUDIT-PRESSURE-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "cfe70442-83bc-832f-82e0-c14248ba7011",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_ref": "work/v0301-refactor-r01",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 2.5.1",
+    "F13 13.11",
+    "F13 13.12",
+    "F13 13.12.1",
+    "F13 security annex 0.7"
+  ],
+  "assignment": "R11-F13-01 READ_ONLY_REBASE_REQUIRED",
+  "patch": null,
+  "production_files_modified": [],
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 9136,
+    "sha256": "301480e59bbcdf6255a7e9b55e885c35e92876be3ab4d82007c216f1bb875fbb",
+    "parts": [
+      {
+        "name": "part-00.b64",
+        "bytes": 3000,
+        "sha256": "f858bd50b8ea655574f73a85d79a3c6530f72b973158b4ceabc68cc21b1af735",
+        "blob": "e100d4e98f6c27d81ae3430c53437df6f92924d4",
+        "encoded_bytes": 4000
+      },
+      {
+        "name": "part-01.b64",
+        "bytes": 3000,
+        "sha256": "28796dcf84184033add32d1311eb797368138df22b57d2276484aafb0d29ada5",
+        "blob": "f3bddd065ccabba88850c680255930640d5c5b1d",
+        "encoded_bytes": 4000
+      },
+      {
+        "name": "part-02.b64",
+        "bytes": 3000,
+        "sha256": "1c3946e29acf8f6b6950d3666660b10f28d6bec1c6e055ac7ae664ebee06b802",
+        "blob": "4d0cc94ac0d128111949f11a10d5b5417dd35b8a",
+        "encoded_bytes": 4000
+      },
+      {
+        "name": "part-03.b64",
+        "bytes": 136,
+        "sha256": "38abee37490b60cd31c11df5ee5bca60144cb11e804eb0940c2849541ab6b2f5",
+        "blob": "8e07c10f34847e34ba9a70231b240d2612c4cf1c",
+        "encoded_bytes": 184
+      }
+    ],
+    "reassembly": "for f in part-00.b64 part-01.b64 part-02.b64 part-03.b64; do base64 -d \"$f\"; done > primary-evidence.tar.xz",
+    "scope": "Primary diagnostic sources, raw probe, Rust/Python regression logs, exit codes, source/design verification, commands and handoff. Excludes 83 KiB strict trace log and aggregate SHA256SUMS, both in full local ZIP.",
+    "local_full_zip_sha256": "976431ad5a8dce6d9510ac8d722a5aa2fa523a1cbd0ef5f03b300d4c12c92f8d"
+  },
+  "results": {
+    "regression_pass": 103,
+    "regression_failed": 0,
+    "ignored": 1,
+    "predicate_cases": 20,
+    "predicate_run_exits": [
+      0,
+      0
+    ],
+    "predicate_cmp_exit": 0,
+    "trace_exit": 0,
+    "red": "NOT_RUN",
+    "green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "formal_closures": 0,
+    "ci_run": 46427063802
+  },
+  "finding": "No explicit CAP_GRANT slot reservation or audit-pressure gate found in reviewed namespace grant publication path. Actual extracted write predicate and production persistent_op demonstrate OPEN is nonpersistent and not blocked by the write gate; independent audit pressure not an input. Native grant under full slots remains NOT_RUN. Spawn has coarse pressure check; no per-group slot reservation proven. No production changes."
+}
