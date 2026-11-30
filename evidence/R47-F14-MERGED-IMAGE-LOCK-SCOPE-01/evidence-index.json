@@ -1,0 +1,84 @@
+{
+  "package_id": "R47-F14-MERGED-IMAGE-LOCK-SCOPE-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "9e369884-7f88-832a-b79f-ec0afcf5c349",
+  "repository": "cyllor/CyxiaOS",
+  "observed_head": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "base_sha": "ce57af8236ce56ec873e336f89789209a6361125",
+  "tree": "81123999da7cfc37c6ee03b24ec2271e9c924831",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.5",
+    "F15 main 11.6/11.6.1",
+    "F14 main 10.1"
+  ],
+  "classification": "COMPLETE_FOCUSED_LOCK_RAW_PROOF_ONLY_NOT_FULL_RUN_OR_INTEGRATION_CANDIDATE",
+  "patch": null,
+  "scope": "Complete two raw UART streams and native pages; other full run files including QMP and host snapshots are local only. No production changes, no proof closure.",
+  "archive": {
+    "path": "lock-focus.tar.xz.b64",
+    "encoding": "base64 (no trailing newline)",
+    "text_bytes": 5536,
+    "text_sha256": "9995fa18f78282e7527026ead13838e4fbb22d868558c3ac1e2d40574be0884f",
+    "decoded_bytes": 4152,
+    "decoded_sha256": "a1945c69e60e77d41255264f2febda392bd2dcfd9464b1179d543779f7f4e14e"
+  },
+  "members": [
+    {
+      "path": "a/native-page.bin",
+      "bytes": 4096,
+      "sha256": "d2a73595338025470e3950c77f883f79ab7c4b85f015ffe74c8a9579a75b9690"
+    },
+    {
+      "path": "a/serial.bin",
+      "bytes": 4798,
+      "sha256": "fd358100a0550a2075377a33e1fc3b998731f6d2010fa29be1472e23feb41e72"
+    },
+    {
+      "path": "b/native-page.bin",
+      "bytes": 4096,
+      "sha256": "19e8e83ffd26e958eca887ffc81c081d25908309c9a70d5c2e84c7ebd2b67519"
+    },
+    {
+      "path": "b/serial.bin",
+      "bytes": 4796,
+      "sha256": "4a5279f3afa96a3bab8e2736677fdeed15a048d1365a4be81620b4a8fcfa23f5"
+    },
+    {
+      "path": "green.log",
+      "bytes": 137,
+      "sha256": "c5b1eb70715d2029a83a2cdaa4016ddae5ec0d2cd809230a3ad46dad8a993692"
+    },
+    {
+      "path": "identity.json",
+      "bytes": 1364,
+      "sha256": "3dc975f67cc93adca3fbaabf098ff90244c4d9e6a8a56e0511b299b756838903"
+    },
+    {
+      "path": "red.log",
+      "bytes": 302,
+      "sha256": "73bf9c2ddf230dd759c8eb4e1354b8b49360aa3e7713f84dcd8039f19cf06c27"
+    },
+    {
+      "path": "replay.py",
+      "bytes": 1559,
+      "sha256": "9e4130ab32ea4ca8f2df53281851d2932503e6d30c5d9af98a0a2b8b936719ec"
+    }
+  ],
+  "replay": {
+    "red": "F14_RED=1 python -B replay.py",
+    "red_exit": 1,
+    "green": "python -B replay.py",
+    "green_exit": 0,
+    "red_scope": "False interpretation diagnostic PASS implies lock-budget PASS; not product TDD."
+  },
+  "artifacts": {
+    "source": 15412681256,
+    "arm": 15413095566,
+    "qemu": 15412946813,
+    "ci_run": 46490857721,
+    "previous_ci_run": 46490034162
+  },
+  "physical": "NOT_RUN",
+  "formal_closed": 0
+}
