@@ -1,0 +1,95 @@
+{
+  "type": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "package_id": "R50-FS-HOST-PROOF-COLD-REOPEN-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "ac42de1bab09cd275bca0a41492c02658d3564b1",
+  "source_tree": "cbd45ce315acb243bd261f11abfc16e31d79d15c",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "files": [],
+  "patch": null,
+  "archive": {
+    "name": "R50-FS-proof-reopen-evidence.tar.xz",
+    "bytes": 14196,
+    "sha256": "d6816aa116cb6ede8791e452f57fe3e57405ab6cd701769cb6d3c640fb47f3dc",
+    "parts": [
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part000.b64",
+        "git_blob_sha": "6154709563c57ea50285c8b18f20c2866bd73080",
+        "decoded_bytes": 1500,
+        "sha256": "6f81877fc4e4653caa8e563045b43c7dcf6c360578434958b2e1f6077a079c56"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part001.b64",
+        "git_blob_sha": "94a67f93218459b800187d7b906f96282487efeb",
+        "decoded_bytes": 1500,
+        "sha256": "727d2e60f82553bf26c14439e41479df12201a2a781a613b05c897360a8c607a"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part002.b64",
+        "git_blob_sha": "af520511e9f5cb685cfcea800040c115a6ae016f",
+        "decoded_bytes": 1500,
+        "sha256": "311f996f55b2f42f6abb57817dfb31b38f82e6e29ea8b9cc732a1b25e76ca51e"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part003.b64",
+        "git_blob_sha": "9c744b594f46d7a33237a0c46184505621bc1a4e",
+        "decoded_bytes": 1500,
+        "sha256": "3f56af9d61e8a55995cdcab478fb4b611208680f28db1679bdcac907d190e490"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part004.b64",
+        "git_blob_sha": "f7deed9a1496f508c3784b12ce2a98085e951660",
+        "decoded_bytes": 1500,
+        "sha256": "b710d5063663e65d2e8c43bdb2b254d26657451da53d372a66dcb94d33dad96f"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part005.b64",
+        "git_blob_sha": "1adae4f207e77946e4d2644dd485750609f7ca95",
+        "decoded_bytes": 1500,
+        "sha256": "7106c110fb19e0f6a4b64122880af417df959a9b248cac08bdfc984d496b7095"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part006.b64",
+        "git_blob_sha": "615f682b92cba8cdb4fb89804e704dd6624d5e6e",
+        "decoded_bytes": 1500,
+        "sha256": "4ce4572ddeb2b5cd13a7b286f59c9fa1c4088a83772774939520dcd599aa2379"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part007.b64",
+        "git_blob_sha": "7fcbfcdf2d143cd0c1fd45905493c14c9221b2aa",
+        "decoded_bytes": 1500,
+        "sha256": "113493a506b8771d89b06d4039c6b14f46726a6cf3349e77f135d13dce46341a"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part008.b64",
+        "git_blob_sha": "240c97effa503ea6ba7986a1eb0e1413a537a1ed",
+        "decoded_bytes": 1500,
+        "sha256": "b4c4494440218ec71b4766829da11341ff9754098e2722f13c596dc9bf6f506e"
+      },
+      {
+        "path": "evidence/R50-FS-HOST-PROOF-COLD-REOPEN-01/part009.b64",
+        "git_blob_sha": "725f6583b3331e994156e312dcb073852b5b00d7",
+        "decoded_bytes": 696,
+        "sha256": "84bbcdf570c4f1e6d530cd88f178c7ddc32a84b9591368f0dad9a281a1e32fe6"
+      }
+    ],
+    "decode": "Base64-decode each part independently, concatenate decoded bytes in numeric order, verify sha256, xz -t, unpack and verify SHA256SUMS"
+  },
+  "result": {
+    "host_rust": 23,
+    "host_python": 71,
+    "wire_vectors": 61,
+    "host_processes": 3,
+    "host_writes": 28,
+    "host_sync_all": 14,
+    "inspection_controls": 1,
+    "inspection_negative": 3,
+    "all_negative_zero_writes_and_sync": true,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": "Test signatures, synthetic event and host test ACL callback. No product change, no native proof, no authority grant or formal acceptance."
+}
