@@ -1,0 +1,109 @@
+{
+  "round": "R48",
+  "run_id": "08c93e87-2ddc-8321-934a-28a6559d8009",
+  "recorded_at": "2026-11-30T21:10:26Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "immutable_code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design_verification": {
+    "docx_sha256_match": 16,
+    "map_match": true,
+    "original_index_fetched": true,
+    "migrated_blocks": 984,
+    "tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "environment": {
+    "direct_git": "DNS failure exit128",
+    "recovery": "verified GitHub source and offline Rust/Cargo 1.95.0 artifacts",
+    "specialist_results_read": 14
+  },
+  "before": {
+    "dev": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+    "target": "4012b9d9398ec10f49063077af73d2d3256753c2"
+  },
+  "after": {
+    "dev": "afe945f988adc757e8ccde7092403ca8cd1fc194",
+    "tree": "2275c2ff1b5d058681fa48b96113f8dd61e9a88e",
+    "target": "4012b9d9398ec10f49063077af73d2d3256753c2"
+  },
+  "pr120": {
+    "merged": true,
+    "ci": 46500680158,
+    "ci_result": "7/7",
+    "new_ci": 46512901887,
+    "new_ci_status": "in_progress",
+    "host": 84,
+    "python": 76,
+    "red": {
+      "pass": 10,
+      "fail": 1,
+      "exit": 101,
+      "scope": "scratch-only pin guard mutation; never pushed"
+    },
+    "green": {
+      "pass": 11,
+      "fail": 0,
+      "exit": 0
+    },
+    "scope": "L1 test migration only; original XZ not independently unpacked; independent rerun",
+    "source_artifact": 15417117080
+  },
+  "pr121": {
+    "head": "c1a0478c43f6748501f3bdb4346f04a116621ce9",
+    "tree": "6ce299bfb77a02d08c726e7e7fa5fcb033296f3e",
+    "old_ci": 46501283521,
+    "old_ci_result": "7/7",
+    "new_ci": 46513180944,
+    "status": "draft; fresh CI in progress",
+    "archive": {
+      "commit": "a2562d5210e459857884f525469a829358b83321",
+      "parts_verified": 13,
+      "bytes": 1185264,
+      "sha256": "cbc74c53c78f172edb8d2bd772ad58fda3795ac6cab3537242d2ae548271173a",
+      "members_independently_unpacked": false
+    },
+    "red": {
+      "pass": 23,
+      "fail": 8,
+      "exit": 101,
+      "tree": "7f5dd27a877d8e94e92d69281a7ab09ee1040505"
+    },
+    "green": {
+      "pass": 35,
+      "fail": 0,
+      "exit": 0
+    },
+    "discarded_run": "stale cross-worktree cargo cache; excluded; isolated fresh target rerun",
+    "remaining": "fresh CI, applicable HAL evidence; F14 measurement manifest excludes actual FDT parser"
+  },
+  "pr122": {
+    "head": "c02c9d7a6e3fe98ec050c517bfd8a500afb7c018",
+    "ci": 46513888701,
+    "status": "draft, not activated",
+    "packages": [
+      "R48-F12-FINAL-GEN-RETIREMENT-01",
+      "R48-CPU-D01-BUDGET-CONSERVATION-01",
+      "R48-IPC-ACK-WAKE-PROGRESS-01",
+      "R48-SINGLE-TCP-CHECKPOINT-PORT-01"
+    ]
+  },
+  "local_evidence": {
+    "filename": "CyxDev-R48-local-evidence.zip",
+    "bytes": 50617,
+    "sha256": "3b6428c3d4ccb992d543030dea648e4ccea7cd3933ef9e21a20f83b7c67fb4ea",
+    "remote_archive_saved": false
+  },
+  "formal": {
+    "L1_merges": 1,
+    "L2_merges": 0,
+    "L3_new_closures": 0,
+    "strict_trace_exit": 0,
+    "stable_formal_not_run": 127,
+    "G0": "pending review",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "release": "DRAFT"
+  }
+}
