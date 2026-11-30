@@ -1,0 +1,113 @@
+{
+  "package_id": "R43-FS-CARRIER-INIT-REVIEW-01",
+  "status": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "base_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "tested_tree": "8e97af86e145124f5ee4d20f476bae4d0095c499",
+  "tested_candidate": "R43-MAIN-CARRIER-INIT-01",
+  "tested_private_commit": "307a9433519c64a2ee8b9952924cc9078286abd2",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.2.1,9.3-9.5,SEC-F04",
+    "F06 9.8.4,9.10"
+  ],
+  "assignment": "R15-FS-NATIVE-REOPEN-01; empty file whitelist",
+  "product_patch": null,
+  "original_probe_ref": "https://github.com/cyllor/CyxiaOS-integration-private/commit/6f1efd0e9bf2e0ed8722d2d975b2b1c3648a0de0",
+  "tests": [
+    {
+      "command": "python -B -m unittest discover -s tools -p test_build_v020_role_recovery_fixture.py -v; same for test_package_v020_recovery_store.py and test_v020_snapshot_envelopes.py",
+      "pass": [
+        21,
+        3,
+        26
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "command": "PYTHONPATH=<tree>/tools python -B carrier_payload_probe.py --normative",
+      "pass": 1,
+      "exit": 0,
+      "previous_red_exit": 1
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --lib recovery_proof_store",
+      "pass": 13,
+      "exit": 0
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --test snapshot_d7_wire --test v0301_snapshot_restore",
+      "pass": 10,
+      "exit": 0
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --test snapshot_d7_wire --test v0301_snapshot_restore --test file_transactions_v1",
+      "status": "TIMEOUT",
+      "partial": "1 passed, 1 ignored observed; no complete result"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features v0199-epoch-disk-selftest",
+      "exit": 0
+    },
+    {
+      "command": "python -B tools/verify_v0199_epoch_disk.py --elf <epoch ELF> --role7 <generated role7> --qemu-sha256 <binary digest> --patch-sha256 <patch digest> --output <isolated output>",
+      "exit": 1,
+      "result": "guest panic after V0199_FRAME_LEDGER; 10 frames, no corruption/loss, disk hash unchanged; second boot NOT_RUN"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features v0199-format-selftest",
+      "exit": 0
+    },
+    {
+      "command": "python -B tools/verify_v0199_format.py --elf <format ELF> --output <isolated output>",
+      "patched_exit": 1,
+      "patched_result": "unverified QEMU version, no guest",
+      "stock_result": "TIMEOUT no final exit, SIGTERM, scratch unchanged"
+    }
+  ],
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 4104,
+    "sha256": "47664d8c52cc3f4b6d2f88af82038d0d6a9bd28b40370f2d55f4d39c37b2f388",
+    "parts": [
+      {
+        "path": "part000",
+        "bytes": 1400,
+        "sha256": "19fd93d0e37ee957dc9c182e4d764db8da4b941da677e67b5581a671cfd70a1b",
+        "blob": "347f0500b3e40b05ce85af9256d1e3a689c84587"
+      },
+      {
+        "path": "part001",
+        "bytes": 1400,
+        "sha256": "225151177eaeb43f553c9e47145bf7e12f8ed6ff42701c58f002262d0eac59d7",
+        "blob": "c0850ebd767acba4a6728d93cc5ede7b10867f7d"
+      },
+      {
+        "path": "part002",
+        "bytes": 1304,
+        "sha256": "a0acc1e44ede5f58a367d7d6dac482ace13b1ef4ed460588c94e1573cf5c0622",
+        "blob": "a4e66f90183381dafd58e90ffb5ae94585954204"
+      }
+    ],
+    "reassembly": "concatenate part000 through part002 as binary; verify lengths and SHA256; then tar -xJf",
+    "scope": "Complete selected raw R42 repro and epoch/format diagnostic logs, not the entire host/build log set"
+  },
+  "full_local_archive": {
+    "bytes": 12480,
+    "sha256": "609add096481aa41959483950f3667dfcdb9ceb8e38aee4e08c0baa1184b9165",
+    "cross_task_read": "UNCONFIRMED; full host and build logs only current chat"
+  },
+  "ci": {
+    "run": 46427063802,
+    "head": "908c6d1b230e73c0da524da33626bc5096503e17",
+    "jobs": "7/7 success baseline only"
+  },
+  "formal_closed": 0,
+  "remaining": "Signed production cold reboot, device completion and physical evidence; R24 HAL candidate not integrated; main Writer blocked."
+}
