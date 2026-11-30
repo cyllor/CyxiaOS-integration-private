@@ -1,0 +1,73 @@
+{
+  "package_id": "R48-F14-HAL-IMAGE-BINDING-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "cca8841f-2478-8326-a9e6-1d2ba0f6f3f9",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "tested_hal_ci_commit": "3bffd5586ea9eb493c553cf0e77a0b0b3c3fa977",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 1.2/2.1",
+    "F12 main 3.5",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.6/11.6.1"
+  ],
+  "classification": "COMPLETE_FOCUSED_ENTRY_AND_MANIFEST_COUNTEREXAMPLE_ONLY_NOT_FULL_RUN_OR_INTEGRATION_CANDIDATE",
+  "archive": {
+    "path": "focus.tar.xz.b64",
+    "encoding": "base64",
+    "encoded_bytes": 5000,
+    "encoded_sha256": "7c0bd9a0325ef1ef3511ce62a8d2780fb7b29ae1a29655c61faa3ea12249741a",
+    "decoded_bytes": 3748,
+    "decoded_sha256": "f21a6c3cdc85e5df9bd343c21071fd7d821da80d8e419bc73c2fd84f622df223",
+    "members": {
+      "SHA256SUMS": [
+        467,
+        "fca63fb9a7e425ee41630502c14f9ae4d2c6994685a1e1bb30b0229226b0d469"
+      ],
+      "base-entry.log": [
+        346,
+        "33b97058de73c9ca5812884b3de83ecf78e098ed54ac19d709932d4c43f0fc06"
+      ],
+      "hal-entry.log": [
+        346,
+        "dc47decc2cb688535859aa7143fab25a9fdb1d59996a5c0218e628677e12351f"
+      ],
+      "identity.json": [
+        5672,
+        "2e07bc3db2aacbfd9fdd7a1fadab5733afdf64e06871f1f5e4443264036bac9c"
+      ],
+      "replay.py": [
+        2345,
+        "5cc10efcf0e75d78a7d67a2c0bb30437a16540badf4cb8238b83939f4529ef76"
+      ],
+      "red.log": [
+        275,
+        "138fe26a5cbda6617d4269bc52b76601804891c8e101d92a811403ec1f1c4a72"
+      ],
+      "green.log": [
+        126,
+        "198afa07a5c70f4c3ba619517f46902993c3afc7b8745b63fb1d04803b0bb377"
+      ]
+    }
+  },
+  "commands": [
+    "base64 -d focus.tar.xz.b64 > focus.tar.xz",
+    "tar -xJf focus.tar.xz",
+    "sha256sum -c SHA256SUMS",
+    "F14_RED=1 python -B replay.py <R48 experiment dir> # exit 1",
+    "python -B replay.py <R48 experiment dir> # exit 0"
+  ],
+  "artifact_ids": {
+    "base_source": 15411823403,
+    "base_arm": 15412737902,
+    "hal_source": 15419471074,
+    "hal_arm": 15417482732,
+    "hal_qemu": 15418446781
+  },
+  "limitations": [
+    "Exact external source and ELF artifacts required to replay",
+    "Entry trace excerpts only; full QMP/UART/TCG logs in local run evidence",
+    "No production patch; no final acceptance; no authorization"
+  ]
+}
