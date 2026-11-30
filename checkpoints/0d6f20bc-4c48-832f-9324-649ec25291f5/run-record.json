@@ -1,0 +1,72 @@
+{
+  "round": "R44",
+  "run_id": "0d6f20bc-4c48-832f-9324-649ec25291f5",
+  "previous_run_id": "a61ff1af-dc54-8324-ac5e-af588d732cbe",
+  "started_utc": "2026-11-30T16:58:53.932268Z",
+  "stage": "PR-CI / checkpoint",
+  "base": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "base_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "target": "4012b9d9398ec10f49063077af73d2d3256753c2",
+  "source_artifact": 15381287722,
+  "source_sha256": "3b47e84355956cbb47478757930d3d6351a53c794a1925afad925562da687959",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_parsed": [
+    "SAD-00",
+    "F01",
+    "F02",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F11",
+    "F12",
+    "F13",
+    "F15"
+  ],
+  "tools": "Python unittest; verified offline Rust 1.95.0; GitHub create_tree/create_commit/create_branch/create_pull_request",
+  "batches": [
+    {
+      "id": "R44-MAIN-CARRIER-ROOT-01",
+      "pr": 116,
+      "commit": "42cac0e4c9106af1770724a06bf40c2f466f848b",
+      "tree": "9a1e4941768fdb91a0ad7300b068da45e8fa6c35",
+      "patch_sha256": "3f7f87ca27c598df450ee80d0048529f64031451cbdb226154468e9c83a7b08e",
+      "red": "3 methods, 6 failures, exit 1",
+      "green": "24+3+26 passed, exit 0",
+      "ci": 46468830346,
+      "ci_status": "7/7 success",
+      "directed_native": "NOT_RUN",
+      "state": "draft PR, not merged"
+    },
+    {
+      "id": "R31-IPC-RECEIVE-ACK-01",
+      "pr": 117,
+      "commit": "0d338a85b41b80a33511af6d65f0081e0e9dd672",
+      "tree": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "patch_sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476",
+      "green": "82 targeted Rust + 795 library Rust + 94 Python, exit 0; first lib invocation timed out, recheck successful (not double counted)",
+      "ci": 46469694423,
+      "ci_status": "in progress at last read",
+      "directed_native": "NOT_RUN",
+      "state": "draft PR, not merged"
+    }
+  ],
+  "trace": "strict exit 0; 82 HOST, 45 FIXTURE, 0 GAP; formal all 127 NOT_RUN",
+  "workers": "13 latest completed, 1 running",
+  "hal": "full R43 raw archive not visible via materialize or search",
+  "formal_new_closures": 0,
+  "merges": 0,
+  "evidence_zip": {
+    "name": "CyxiaOS-R44-main-evidence.zip",
+    "bytes": 83926,
+    "sha256": "495a7af31f10847eeff4642cfed6cb2472ae0c5bdde74afdb4b24b979477f2c4",
+    "local_record_sha256": "c06518514ee8e234c008ad77fdcbf35cb03c463fbdd5fbd6004ad2a39fefce70",
+    "cross_task": "full archive attachment visibility not verified"
+  },
+  "carrier_logs": {
+    "path": "evidence/R44-MAIN-INTEGRATION-01/carrier-logs.tar.xz.b64",
+    "bytes": 1880,
+    "sha256": "b3774925090869f5386a1fa025fe1798def1eb62333fc2c1fb3adbad5f404a10"
+  },
+  "next": "check exact PR head/base/tree/CI; directed recovery+IPC native proof; no global writer infrastructure prerequisites; integrate only verified independent increments"
+}
