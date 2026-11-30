@@ -3,7 +3,7 @@
   "run_id": "0d6f20bc-4c48-832f-9324-649ec25291f5",
   "previous_run_id": "a61ff1af-dc54-8324-ac5e-af588d732cbe",
   "started_utc": "2026-11-30T16:58:53.932268Z",
-  "stage": "PR-CI / checkpoint",
+  "stage": "PR-CI / final checkpoint",
   "base": "908c6d1b230e73c0da524da33626bc5096503e17",
   "base_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
   "target": "4012b9d9398ec10f49063077af73d2d3256753c2",
@@ -46,7 +46,7 @@
       "patch_sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476",
       "green": "82 targeted Rust + 795 library Rust + 94 Python, exit 0; first lib invocation timed out, recheck successful (not double counted)",
       "ci": 46469694423,
-      "ci_status": "in progress at last read",
+      "ci_status": "7/7 success",
       "directed_native": "NOT_RUN",
       "state": "draft PR, not merged"
     }
@@ -58,9 +58,9 @@
   "merges": 0,
   "evidence_zip": {
     "name": "CyxiaOS-R44-main-evidence.zip",
-    "bytes": 83926,
-    "sha256": "495a7af31f10847eeff4642cfed6cb2472ae0c5bdde74afdb4b24b979477f2c4",
-    "local_record_sha256": "c06518514ee8e234c008ad77fdcbf35cb03c463fbdd5fbd6004ad2a39fefce70",
+    "bytes": 84088,
+    "sha256": "7d03270d6f6cfced4252a7c1263b88faca78255e72ceb54144626da82c16f60b",
+    "local_record_sha256": "fe5ab0d530ec2a0df046287a2cd943ddcbde69bb0c3c111c602ebe006ff611a7",
     "cross_task": "full archive attachment visibility not verified"
   },
   "carrier_logs": {
@@ -68,5 +68,22 @@
     "bytes": 1880,
     "sha256": "b3774925090869f5386a1fa025fe1798def1eb62333fc2c1fb3adbad5f404a10"
   },
-  "next": "check exact PR head/base/tree/CI; directed recovery+IPC native proof; no global writer infrastructure prerequisites; integrate only verified independent increments"
+  "next": "Directed native proof for PR116 and PR117; finish PR118 CI and merge scheduling record, then activate assignments on compatible HEAD. Reconcile HAL/F12 evidence. No new Writer infrastructure required.",
+  "dispatch": {
+    "pr": 118,
+    "commit": "bc302f29b77abb5480ebcebf2063dfa3c2efa05f",
+    "tree": "e94430f0d581f19dcc4ce79f622b2036d05c8458",
+    "ci": 46471602324,
+    "status": "draft, in progress, not merged",
+    "packages": [
+      "R44-F13-NATIVE-FILE-GRANT-AUDIT-01",
+      "R44-SINGLE-TLS-SECURITY-MIGRATION-01"
+    ],
+    "activated": false
+  },
+  "ipc_raw_full_archive": {
+    "bytes": 20600,
+    "sha256": "04cda28692bcbc5de57c0c35aa81ec191864d96ceeba5cdd6b054460a43fad14",
+    "status": "local only; raw logs included in downloadable full zip; prior private R31 evidence retained"
+  }
 }
