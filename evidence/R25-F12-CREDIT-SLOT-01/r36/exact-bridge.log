@@ -1,0 +1,11 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (/tmp/f12r36/target/debug/deps/cyxia_kernel_core-597e060f8f8a2678)
+
+running 4 tests
+test frame_meta_v0199::tests::pool_bridge_conservation_across_mixed_lifecycle ... ok
+test frame_meta_v0199::tests::pool_bridge_conservation_checks_free_and_owned_quarantine ... ok
+test frame_meta_v0199::tests::pool_bridge_conservation_desktop_lifecycle ... ok
+test frame_meta_v0199::tests::pool_bridge_conservation_rejects_divergent_snapshots ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 747 filtered out; finished in 0.00s
+

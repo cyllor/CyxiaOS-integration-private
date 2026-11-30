@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "package_id": "R25-F12-CREDIT-SLOT-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "dc931f1ff31d9ff37bef32cf4e0bba6843c2bdaa",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/v0301_candidate/quota.rs",
+    "crates/kernel-core/tests/v0301_atomic_admission.rs",
+    "crates/kernel-core/tests/v0301_boundary_regression.rs",
+    "crates/kernel-core/tests/v0301_iteration_01.rs"
+  ],
+  "patch_sha256": "a77fd03408837f5c13e1cd88d3bfbbd60bb13f263024fc96b0b6cc39f2947e0b",
+  "evidence_sha256": "33dcc9c0722be32920fdbadcb9121d57019340b677ad20ec180a99417da67145",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --no-fail-fast --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01",
+      "exit_code": 101,
+      "source_tree_sha": "45ec6dfa200494a850121faddb3586cd37aea69d",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --no-fail-fast --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01 --test v0301_candidate --test v0301_page_transfer",
+      "exit_code": 0,
+      "source_tree_sha": "51d57b8ac22ba8739466431baa906a6e8e781a31",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --no-fail-fast --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01 --test v0301_candidate --test v0301_page_transfer",
+      "exit_code": 0,
+      "source_tree_sha": "48be8c7c9c6a9a57e6be1efce96a947635672d59",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib pool_bridge_conservation -- --test-threads=1",
+      "exit_code": 0,
+      "source_tree_sha": "48be8c7c9c6a9a57e6be1efce96a947635672d59",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "package_id": "R25-F12-CREDIT-SLOT-01",
+  "type": "LOCAL_CANDIDATE_NOT_INTEGRATED",
+  "task": "CyxiaOS F12 额度信用",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "assigned_base_sha": "6c0f94fdd29ea3f7797ab30800e7e95120b76c17",
+  "observed_head_at_assignment": "29ee725e8159c440f8daef84bb0e2b70d65acb0e",
+  "actual_verified_source_archive_commit": "dc931f1ff31d9ff37bef32cf4e0bba6843c2bdaa",
+  "actual_source_tree": "b3e15504b7b338d9330873f1ec6740f85231d124",
+  "base_reconciliation": "GitHub comparison dc931... to assigned 6c0... lists only workflow and two D01 Python files; comparison to 29ee... additionally lists scheduling ledger. All four approved Rust blobs match exact ledger expected preimages. Tests ran on dc931 verified archive plus candidate; no claim of entire R25 tree execution.",
+  "design_refs": [
+    "F12 main 7.5.1, 7.5.1.1, 7.5.2, 7.5.6",
+    "F13 main 2.5.1"
+  ],
+  "design_sha256": {
+    "F12": "dda081c9b8cffd2817afd80059e3c75186d4473f0e805e4e0e1b35bef3e3f0a6",
+    "F13": "477a95b04e0a97e244f95aaaa0288e8207a428c0673bbaf9b9ffdf66b63ac11f"
+  },
+  "design_crc_checked": 50,
+  "design_tables_parsed": 24,
+  "source_artifact": {
+    "id": 15326679614,
+    "sha256": "0cc41b1db890cd2dc84fffe67f6f07891c5094ab99d484e759fa0720b986a3c0"
+  },
+  "host_artifact": {
+    "id": 15326854869,
+    "sha256": "e62d53846683f88305a9bcf5f52e41c6f9ec35ac5fff7e81404c9e90f753057a"
+  },
+  "toolchain_run": 46181405652,
+  "toolchain_artifacts": [
+    15278195601,
+    15277982468,
+    15277573558,
+    15278056906,
+    15277043440
+  ],
+  "rustc": "1.95.0 (59807616e 2026-04-14)",
+  "candidate_patch": "R25-F12-CREDIT-SLOT-01.patch",
+  "patch_sha256": "a77fd03408837f5c13e1cd88d3bfbbd60bb13f263024fc96b0b6cc39f2947e0b",
+  "additions": 84,
+  "deletions": 4,
+  "blobs": {
+    "crates/kernel-core/src/v0301_candidate/quota.rs": {
+      "before": "1de2958a423b1097526b5af0b2a15d076dc0ffda",
+      "after": "857ad5add166ac80aa90e28155c59858f8ae7ac1"
+    },
+    "crates/kernel-core/tests/v0301_atomic_admission.rs": {
+      "before": "59541b70129c1c2d3ea91865daac286fbf929346",
+      "after": "9fd067ea5af838020acfcc6093b26ec212d825c5"
+    },
+    "crates/kernel-core/tests/v0301_boundary_regression.rs": {
+      "before": "ebae04920005fe3e3b66759e0fcbadaadf8c3846",
+      "after": "0a3c363595a0a8bf1e4f9c6dde8b00bd31bd37dc"
+    },
+    "crates/kernel-core/tests/v0301_iteration_01.rs": {
+      "before": "56673220651a01efa2f61328eeb1af58cd1dcf59",
+      "after": "94b6516fad69dd32a2537eabca7ff9062b796ee2"
+    }
+  },
+  "commands": {
+    "env": "CARGO_HOME and CARGO_TARGET_DIR isolated; PATH includes verified Rust 1.95.0; RUST_MIN_STACK=33554432; RUST_BACKTRACE=0 for RED/GREEN",
+    "red": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --no-fail-fast --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01",
+    "green": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --no-fail-fast --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01 --test v0301_candidate --test v0301_page_transfer",
+    "full": "timeout 200 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --no-fail-fast",
+    "format": "cargo fmt --all -- --check",
+    "acceptance": "python3 -B tools/acceptance_coverage.py --strict",
+    "host_python": "PYTHONPATH=tools python3 -B -m unittest tools.test_v19_native_security_source tools.test_v0301_runtime_coverage -v",
+    "standalone": "rustc --edition=2024 --test diagnostic.rs -L dependency=$CARGO_TARGET_DIR/debug/deps --extern cyxia_kernel_core=<candidate rlib> --extern cyxia_contracts=<contracts rlib> -o diagnostic-test; RUST_MIN_STACK=33554432 diagnostic-test --nocapture --test-threads=1"
+  },
+  "outcomes": {
+    "existing_rust": [
+      46,
+      0,
+      0
+    ],
+    "red": {
+      "exit": 101,
+      "passed": 22,
+      "failed": 2,
+      "ignored": 0
+    },
+    "green": {
+      "exit": 0,
+      "passed": 66,
+      "failed": 0,
+      "ignored": 0
+    },
+    "standalone_before": {
+      "exit": 101,
+      "passed": 1,
+      "failed": 3
+    },
+    "standalone_after": {
+      "exit": 101,
+      "passed": 2,
+      "failed": 2
+    },
+    "python_first": {
+      "exit": 1,
+      "reason": "import path"
+    },
+    "python_retry": {
+      "exit": 0,
+      "passed": 93
+    },
+    "full": {
+      "status": "TIMEOUT_IN_MEDIA_STAGING",
+      "final_exit": null,
+      "completed_test_binary_results": 39,
+      "passed": 1018,
+      "failed": 0,
+      "ignored": 1
+    },
+    "format": {
+      "exit": 0
+    },
+    "acceptance_mapping": {
+      "exit": 0
+    },
+    "native_new": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0,
+    "remote_writes": 0,
+    "ci_triggered": 0
+  },
+  "remaining": [
+    "cross-shard request routing/unique key and settled receipt replay; main owns contract; synthetic host probes only",
+    "paired completion evidence identity; main owns contract",
+    "native registration and production ledger connection absent from candidate",
+    "full suite final result unavailable"
+  ],
+  "authority_scope": "ordinary completion physical cardinality only; subject quota independently counted; no change to page, root registry, shared API or ABI/schema/thresholds."
+}

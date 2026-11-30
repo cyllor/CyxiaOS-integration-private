@@ -1,0 +1,150 @@
+diff --git a/crates/kernel-core/src/v0301_candidate/quota.rs b/crates/kernel-core/src/v0301_candidate/quota.rs
+index 1de2958a423b1097526b5af0b2a15d076dc0ffda..857ad5add166ac80aa90e28155c59858f8ae7ac1 100644
+--- a/crates/kernel-core/src/v0301_candidate/quota.rs
++++ b/crates/kernel-core/src/v0301_candidate/quota.rs
+@@ -391,7 +391,9 @@
+         quota: u32,
+         reserve: impl FnOnce() -> Result<T, E>,
+     ) -> Result<(Token, T), PrepareError<E>> {
+-        if quota == 0 || (self.owner.resource == Resource::Credit && physical == 0) {
++        // A registered ordinary completion slot represents exactly one physical
++        // credit. Page accounting may still aggregate pages or charge only quota.
++        if quota == 0 || (self.owner.resource == Resource::Credit && physical != 1) {
+             return Err(PrepareError::Quota(Error::Invalid));
+         }
+         let g = self
+diff --git a/crates/kernel-core/tests/v0301_atomic_admission.rs b/crates/kernel-core/tests/v0301_atomic_admission.rs
+index 59541b70129c1c2d3ea91865daac286fbf929346..9fd067ea5af838020acfcc6093b26ec212d825c5 100644
+--- a/crates/kernel-core/tests/v0301_atomic_admission.rs
++++ b/crates/kernel-core/tests/v0301_atomic_admission.rs
+@@ -295,6 +295,61 @@
+     first.prepare(0, 0, 1, 1, 1).unwrap();
+     second.prepare(1, 0, 1, 1, 1).unwrap();
+     assert_eq!((first.physical_free(), second.physical_free()), (0, 0));
++}
++
++#[test]
++fn registered_ordinary_credit_slots_reject_nonunit_physical_charges_before_callback() {
++    use core::cell::Cell;
++
++    let mut rows = vec![FrameMeta::ZERO; COUNT];
++    let (_ledger, pool, mut pages, mut credits) = delegated_page(&mut rows);
++    let calls = Cell::new(0);
++    for physical in [0, 2, u32::MAX] {
++        let result = credits.prepare_with(0, 0, 1, physical, 1, || {
++            calls.set(calls.get() + 1);
++            Ok::<(), ()>(())
++        });
++        assert_eq!(result, Err(PrepareError::Quota(Error::Invalid)));
++        assert_eq!(calls.get(), 0);
++        assert_eq!(
++            (credits.physical_free(), credits.group_free(0, 1)),
++            (2, Ok(2))
++        );
++    }
++    assert_eq!(credits.prepare(0, 0, 1, 2, 1), Err(Error::Invalid));
++    // Two actual registered slots can still be charged one at a time.
++    let (first, ()) = credits
++        .prepare_with(0, 0, 1, 1, 1, || {
++            calls.set(calls.get() + 1);
++            Ok::<(), ()>(())
++        })
++        .unwrap();
++    // A rejected prepare must not have advanced the slot generation.
++    assert_eq!(first.generation(), 1);
++    let second = credits.prepare(1, 0, 1, 1, 1).unwrap();
++    assert_eq!(calls.get(), 1);
++    assert_eq!(
++        (credits.physical_free(), credits.group_free(0, 1)),
++        (0, Ok(0))
++    );
++    assert_eq!(credits.prepare(0, 0, 1, 1, 1), Err(Error::Busy));
++    assert_eq!(credits.prepare(2, 0, 1, 1, 1), Err(Error::Denied));
++    credits.rollback(first).unwrap();
++    credits.rollback(second).unwrap();
++    assert_eq!(
++        (credits.physical_free(), credits.group_free(0, 1)),
++        (2, Ok(2))
++    );
++    // The generic accounting preflight must not apply the credit-only rule
++    // to aggregate page reservations. This is an accounting-only probe;
++    // no physical frame reservation is published by it.
++    let page = pages.prepare(0, 0, 1, 2, 2).unwrap();
++    assert_eq!((pages.physical_free(), pages.group_free(0, 1)), (0, Ok(0)));
++    pages.rollback(page).unwrap();
++    assert_eq!(
++        (pages.physical_free(), pages.group_free(0, 1), pool.free()),
++        (2, Ok(2), 2)
++    );
+ }
+ 
+ #[test]
+diff --git a/crates/kernel-core/tests/v0301_boundary_regression.rs b/crates/kernel-core/tests/v0301_boundary_regression.rs
+index ebae04920005fe3e3b66759e0fcbadaadf8c3846..0a3c363595a0a8bf1e4f9c6dde8b00bd31bd37dc 100644
+--- a/crates/kernel-core/tests/v0301_boundary_regression.rs
++++ b/crates/kernel-core/tests/v0301_boundary_regression.rs
+@@ -24,9 +24,13 @@
+     let mut page = LocalQuota::new(9, 2, Resource::Page, 4).unwrap();
+     credit.bind_group(3, 5, 4).unwrap();
+     page.bind_group(3, 5, 4).unwrap();
+-    let c = credit.prepare(1, 3, 5, 2, 2).unwrap();
++    // Ordinary credit slots are individual physical obligations; retain the
++    // original two-credit charge using two distinct slots.
++    let c = credit.prepare(1, 3, 5, 1, 1).unwrap();
++    let c2 = credit.prepare(2, 3, 5, 1, 1).unwrap();
+     let p = page.prepare(1, 3, 5, 2, 2).unwrap();
+     credit.activate(c).unwrap();
++    credit.activate(c2).unwrap();
+     credit.bind_group(3, 5, 4).unwrap();
+     assert_eq!(credit.bind_group(3, 6, 4), Err(Error::Busy));
+     assert_eq!(credit.bind_group(3, 5, 8), Err(Error::Busy));
+@@ -34,9 +38,18 @@
+     assert_eq!(credit.rollback(p), Err(Error::Stale));
+     assert_eq!(credit.prepare(2, 3, 5, 0, 1), Err(Error::Invalid));
+     credit.mark_unknown(c).unwrap();
++    credit.mark_unknown(c2).unwrap();
+     assert_eq!(credit.physical_free(), 2);
+     credit.complete_after_proof(c, || Ok(())).unwrap();
+-    assert_eq!(credit.physical_free(), 4);
++    assert_eq!(
++        (credit.physical_free(), credit.group_free(3, 5)),
++        (3, Ok(3))
++    );
++    credit.complete_after_proof(c2, || Ok(())).unwrap();
++    assert_eq!(
++        (credit.physical_free(), credit.group_free(3, 5)),
++        (4, Ok(4))
++    );
+     assert_eq!(page.physical_free(), 2);
+     page.rollback(p).unwrap();
+ }
+diff --git a/crates/kernel-core/tests/v0301_iteration_01.rs b/crates/kernel-core/tests/v0301_iteration_01.rs
+index 56673220651a01efa2f61328eeb1af58cd1dcf59..94b6516fad69dd32a2537eabca7ff9062b796ee2 100644
+--- a/crates/kernel-core/tests/v0301_iteration_01.rs
++++ b/crates/kernel-core/tests/v0301_iteration_01.rs
+@@ -194,7 +194,7 @@
+     q.bind_group(0, 1, 4).unwrap();
+     for (generation, physical, expected) in [
+         (2, 1, Error::Stale),
+-        (1, 2, Error::Exhausted),
++        (1, 2, Error::Invalid),
+         (1, 0, Error::Invalid),
+     ] {
+         let r = q.prepare_with(0, 0, generation, physical, 1, || -> Result<(), ()> {
+@@ -203,6 +203,16 @@
+         assert_eq!(r.err(), Some(PrepareError::Quota(expected)));
+         assert_eq!((q.physical_free(), q.group_free(0, 1)), (1, Ok(4)));
+     }
++    // Keep the original capacity-before-callback assertion, using a valid
++    // one-credit request when the only physical credit is already charged.
++    let token = q.prepare(0, 0, 1, 1, 1).unwrap();
++    let r = q.prepare_with(1, 0, 1, 1, 1, || -> Result<(), ()> {
++        panic!("exhausted physical capacity reached resource owner")
++    });
++    assert_eq!(r.err(), Some(PrepareError::Quota(Error::Exhausted)));
++    assert_eq!((q.physical_free(), q.group_free(0, 1)), (0, Ok(3)));
++    q.rollback(token).unwrap();
++    assert_eq!((q.physical_free(), q.group_free(0, 1)), (1, Ok(4)));
+ }
+ 
+ #[test]
