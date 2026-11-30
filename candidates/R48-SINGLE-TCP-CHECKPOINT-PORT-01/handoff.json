@@ -1,0 +1,87 @@
+{
+  "package_id": "R48-SINGLE-TCP-CHECKPOINT-PORT-01",
+  "task_id": "Automation_8001a86224148191b7111f2d84ee2559",
+  "run_id": "75de2cd5-5b3c-8321-a03e-4d235f097cef",
+  "status": "TEST_ONLY_CANDIDATE_PENDING_MAIN_REVIEW_AND_FORMAT",
+  "base_sha": "58ecb07ee56e4d49f915b99de690614ba72ad3e2",
+  "base_tree": "458a827f4d344c86d518746337da345b8ddf54b7",
+  "candidate_tree": "77432a208e50b6d0ebd832023765a39f513c235d",
+  "ledger_blob": "db17ddd026ea39022502ab688ecbb7f461fb7c55",
+  "assignment_pr": 122,
+  "assignment_ci": 46513888701,
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_clauses": [
+    "SAD-00 1.1/1.3/1.4",
+    "F07 2.4/2.4.1/8.10 and SEC-N08/N11",
+    "F15 13.5"
+  ],
+  "files": [
+    {
+      "path": "crates/net-transport/tests/tcp_contract.rs",
+      "before": "13eef387657c2757aafe4868b86fae71dd86be47",
+      "after": "d76a662fd5c3e96da1b92536ee84dd412a15e331"
+    },
+    {
+      "path": "tests/host/test_network_piece_trace.py",
+      "before": "da10622931f8896dc18f915737507d8e134184a9",
+      "after": "de04ea02376fe6ff1346e8feca9d9366780a707e"
+    }
+  ],
+  "patch": {
+    "bytes": 6520,
+    "sha256": "ea4fe328f2d5260170d727a131c7025f0461ce0a33e882052a8b6dde58b94c9d"
+  },
+  "primary_evidence": {
+    "format": "base64 decode each part then concatenate in numeric order; tar.xz",
+    "bytes": 12972,
+    "sha256": "f7451305811fc8996f526bc289e9a62394862e3a601b551be06d5222da2615a5",
+    "parts": [
+      {
+        "path": "evidence/R48-SINGLE-TCP-CHECKPOINT-PORT-01/part0.b64",
+        "decoded_bytes": 3243,
+        "sha256": "481dc6a390c3c76b9f44c2c6f0b80c1811b49bfd2299886443cbb51655b08696"
+      },
+      {
+        "path": "evidence/R48-SINGLE-TCP-CHECKPOINT-PORT-01/part1.b64",
+        "decoded_bytes": 3243,
+        "sha256": "8534cbe27f3d6c39d8c5cd36d6c2ea68951d51a17c06e1364663c2f145df16e6"
+      },
+      {
+        "path": "evidence/R48-SINGLE-TCP-CHECKPOINT-PORT-01/part2.b64",
+        "decoded_bytes": 3243,
+        "sha256": "0e306a987d85b02562556c42b5c797d40bc1b37769b4f94ae4196abab7415ae2"
+      },
+      {
+        "path": "evidence/R48-SINGLE-TCP-CHECKPOINT-PORT-01/part3.b64",
+        "decoded_bytes": 3243,
+        "sha256": "e67c9faa1015ad4834af613fe01625005456841c720a3736146f8ee48f0e45a0"
+      }
+    ]
+  },
+  "source_artifact": {
+    "id": 15422289481,
+    "sha256": "e9d451067ef8ec0975932eb3bced726f905d0c92f07de8ff76f12efbfd5f971e",
+    "archive_commit": "40af025818e762350b7061e693cb6f5253dc9438"
+  },
+  "revalidation": {
+    "observed_head": "4daee1f85c24c820c095f7ea5dc1ea28dab5d79d",
+    "base_tree": "00f517dc2be85d1c3e4a4a444786289a3900d791",
+    "candidate_tree": "2ce3c44b282475b9945b397ec753a579f662f213",
+    "source_artifact": 15428815167,
+    "archive_commit": "b996b0426adc227e9d17bbe07e4d4f5705e5cbef",
+    "source_zip_sha256": "f7a7a3a1f4bbed421f3c3069a69ef193ba2ba1d6e09408849b9f9eaf21eadc06",
+    "ci_run": 46522139293,
+    "ci_jobs_passed": 7,
+    "tests": "86 Rust + 3 host + 76 Python passed; all exit 0; preimages and ledger unchanged; patch applies cleanly",
+    "supplemental_archive_sha256": "18c967a84799bf4df1ff2c75bb42b7956f5e84588b78b93e90fffce3a0e9ea86",
+    "supplemental_archive_bytes": 5880,
+    "supplemental_storage": "Local supplemental archive; primary original RED/GREEN evidence stored remotely. Main must independently retest latest tree."
+  },
+  "limitations": [
+    "rustfmt unavailable; cargo fmt exit101, formatting NOT_RUN",
+    "Negative control outside repository deliberately suppresses callback: both tests fail, exit101; expected counterexample, not production change",
+    "No production code, ABI, manifest, CI or proof inventory changes",
+    "Historical checkpoint file and unified runtime billing method remain; retirement requires main assignment",
+    "No new native or physical tests; formal stable ID closure 0; G1 NOT_READY"
+  ]
+}
