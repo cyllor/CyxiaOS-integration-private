@@ -1,0 +1,63 @@
+{
+  "package_id": "R41-IPC-R31-REPLAY-VERIFY-01",
+  "kind": "EVIDENCE_SUPPLEMENT_ONLY",
+  "integration_action": "DO_NOT_APPLY_AS_SEPARATE_CANDIDATE; attaches prior exact replay to R31-IPC-RECEIVE-ACK-01. Original patch is copied only for schema completeness and byte verification. Not a write authorization.",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "original_package_id": "R31-IPC-RECEIVE-ACK-01",
+  "original_patch_base": "ef63b7611c322db8026b883d04b92e28eada449f",
+  "original_private_ref": "candidate/Automation_2200c0719acc8191a7c0e6e666e8a1e6/R31-IPC-RECEIVE-ACK-01",
+  "original_private_commit": "c5aa0d24192f4758c822635aaf52f2e5973d7cbf",
+  "original_evidence_private_commit": "dd2ba686c07623c156273ba39f349a84a025a163",
+  "original_evidence_path": "evidence/R41-IPC-R31-ORIGINAL-EVIDENCE-01/original-evidence.zip",
+  "original_evidence_sha256": "bdbc6ff7be36d61c2b0aae2505bb404d82a767900c5f5aa1701e094268f011d4",
+  "source_base": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "replay_tree": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 2.2.2, 8.5, 8.8 and SEC-S03",
+    "F15 proof classification"
+  ],
+  "original_run_id": "5f4d6ba0-f6b0-832e-925f-5537d0529f34",
+  "original_run_results": {
+    "lib": 795,
+    "adjacent": 97,
+    "python": 94,
+    "fail": 0,
+    "ignored": 0,
+    "trace": "structural check only"
+  },
+  "original_red_green": {
+    "red_exit": 101,
+    "red_pass": 2,
+    "red_fail": 5,
+    "green_exit": 0,
+    "green_pass": 7,
+    "green_fail": 0
+  },
+  "replay_native": "NOT_RUN; archived CI fixture review is not a candidate native workload",
+  "physical": "NOT_RUN",
+  "current_round_new_tests": "NOT_RUN; archival integrity check only",
+  "formal_closures": 0,
+  "archive_internal_hashes": "34/34 checked in local mounted archive",
+  "files": [
+    {
+      "path": "evidence/R41-IPC-R31-REPLAY-VERIFY-01/replay-evidence.tar.xz",
+      "bytes": 61036,
+      "sha256": "75bff6064c270de3c90d82ef43d87e6b6bfd4515c9216af5e423e56ef17893e0",
+      "git_blob": "7ce3ad1cea498f482049c8a9592f708c07b673c0"
+    },
+    {
+      "path": "candidates/R41-IPC-R31-REPLAY-VERIFY-01/patch.diff",
+      "bytes": 7642,
+      "sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476",
+      "git_blob": "dd5691bbcbc2122c6bd1e13a58935f1c00f77017"
+    }
+  ],
+  "ci": {
+    "run_id": 46427063802,
+    "head_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+    "jobs_success": 7,
+    "scope": "Unpatched development HEAD; not R31 candidate CI"
+  }
+}

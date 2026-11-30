@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "package_id": "R41-IPC-R31-REPLAY-VERIFY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/control_plane/d05_owner_v0199.rs",
+    "crates/kernel-core/src/security/ipc_receive_v3.rs",
+    "crates/kernel-core/tests/v0301_ipc_notify.rs",
+    "crates/prototype/src/domains/tasks/ipc/receive_v3.rs",
+    "crates/prototype/tests/domain_ipc_receive_v3.rs"
+  ],
+  "patch_sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476",
+  "evidence_sha256": "75bff6064c270de3c90d82ef43d87e6b6bfd4515c9216af5e423e56ef17893e0",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core -p cyxia-prototype --lib --no-fail-fast",
+      "exit_code": 0,
+      "source_tree_sha": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-prototype --test domain_ipc_receive_v3 --test domain_ipc_grants -p cyxia-kernel-core --test v0301_ipc_notify --test control_plane --test control_service --test media_staging --no-fail-fast",
+      "exit_code": 0,
+      "source_tree_sha": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=.:tools PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest tools.test_v19_native_security_source tools.test_v0301_runtime_coverage -v",
+      "exit_code": 0,
+      "source_tree_sha": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=.:tools PYTHONDONTWRITEBYTECODE=1 python3 -B tools/acceptance_coverage.py --strict --json",
+      "exit_code": 0,
+      "source_tree_sha": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "result": "PASS"
+    }
+  ]
+}
