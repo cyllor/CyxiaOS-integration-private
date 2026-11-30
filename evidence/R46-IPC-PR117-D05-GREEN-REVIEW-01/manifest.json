@@ -1,0 +1,69 @@
+{
+  "schema": "evidence-supplement-only/v1",
+  "package_id": "R46-IPC-PR117-D05-GREEN-REVIEW-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8e8fb636c35882218567f223f863580d4396b7a4",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 main 2.2.2/8.5/8.8",
+    "F04 security 6",
+    "F15"
+  ],
+  "pr": 117,
+  "pr_head": "4d12a8aaca563e8fdb9d4846b73833f4b699e8b9",
+  "ci_merge_sha": "a7cc67abe794245c2b24cd1dfae66c1141baebbe",
+  "source_tree": "58d0b0588f327830884a3e52eef426043c78a510",
+  "source_artifact": 15408957227,
+  "related_candidate": "R31-IPC-RECEIVE-ACK-01",
+  "production_patch": null,
+  "apply": false,
+  "evidence": {
+    "path": "evidence/R46-IPC-PR117-D05-GREEN-REVIEW-01/new-probe.tar.xz.b64",
+    "stored_encoding": "base64 UTF-8 ASCII without newline",
+    "stored_bytes": 1888,
+    "stored_sha256": "a8f98bd10b338d24ae26835e902126ffd979cd4b25920dc232f29b5bdea62dff",
+    "decoded_bytes": 1416,
+    "decoded_sha256": "839a20d188c3df6f87ac81e1598b4e69f22cde19fe928178fffd7a5606e97e79",
+    "contents": [
+      "d05_expiry_custody_probe.rs",
+      "d05-expiry-build.log",
+      "d05-expiry-build.exit",
+      "d05-expiry-run.log",
+      "d05-expiry-run.exit"
+    ]
+  },
+  "new_probe": {
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "build_exit": 0,
+    "run_exit": 0
+  },
+  "local_review": {
+    "rust_regression_passed": 23,
+    "prior_d05_probe_passed": 4,
+    "prior_ack_probe_passed": 2,
+    "python_passed": 94,
+    "coverage_check_exit": 0
+  },
+  "ci_red": {
+    "run_id": 46481566637,
+    "job_id": 142069985228,
+    "passed": 3,
+    "failed": 4,
+    "exit": 101
+  },
+  "ci_green": {
+    "run_id": 46482881776,
+    "job_id": 142074616382,
+    "passed": 7,
+    "failed": 0,
+    "jobs_success": 7
+  },
+  "new_native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "full_local_archive_sha256": "1ad29e0861136d77253d901b124aacb4d9c42fa90cf8894345cffc7018b33420",
+  "note": "No new production patch. This private supplement contains the complete new diagnostic source and original build/run logs only; remaining local review logs are in the full local archive; CI raw evidence is retrievable by exact run/job/artifact IDs. Do not apply as candidate or infer acceptance."
+}
