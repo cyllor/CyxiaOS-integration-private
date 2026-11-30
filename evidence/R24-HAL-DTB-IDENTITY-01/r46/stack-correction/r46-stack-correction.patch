@@ -1,0 +1,185 @@
+diff --git a/crates/platform-virt/src/fdt.rs b/crates/platform-virt/src/fdt.rs
+index b568578..6603207 100644
+--- a/crates/platform-virt/src/fdt.rs
++++ b/crates/platform-virt/src/fdt.rs
+@@ -315,6 +315,36 @@ fn finish(n: Node<'_>, info: &mut BootInfo, irq_root: u32) -> Result<(), FdtErro
+     }
+     Ok(())
+ }
++// A small immutable lookup table keeps the property scan bounded. Keep the
++// direct-call proof of the linked EL1 image separate from Rust source shape:
++// a slice-pattern match can be lowered to an indirect jump table.
++#[inline(never)]
++fn property_bit(name: &[u8]) -> u16 {
++    const PROPERTIES: &[(&[u8], u16)] = &[
++        (b"reg", 1),
++        (b"compatible", 2),
++        (b"device_type", 4),
++        (b"enable-method", 8),
++        (b"method", 16),
++        (b"#address-cells", 32),
++        (b"#size-cells", 64),
++        (b"status", 128),
++        (b"interrupts", 256),
++        (b"interrupts-extended", 512),
++        (b"interrupt-parent", 1024),
++        (b"phandle", 2048),
++        (b"interrupt-controller", 4096),
++        (b"#interrupt-cells", 8192),
++        (b"linux,phandle", 16384),
++    ];
++    for &(property, bit) in PROPERTIES {
++        if name == property {
++            return bit;
++        }
++    }
++    0
++}
++
+ pub fn parse_fdt(blob: &[u8]) -> Result<BootInfo, FdtError> {
+     if blob.len() < 40
+         || word(blob, 0)? != 0xd00dfeed
+@@ -449,91 +479,70 @@ pub fn parse_fdt(blob: &[u8]) -> Result<BootInfo, FdtError> {
+                 if n.child_seen {
+                     return Err(FdtError::Structure);
+                 }
+-                let bit = match name {
+-                    b"reg" => 1,
+-                    b"compatible" => 2,
+-                    b"device_type" => 4,
+-                    b"enable-method" => 8,
+-                    b"method" => 16,
+-                    b"#address-cells" => 32,
+-                    b"#size-cells" => 64,
+-                    b"status" => 128,
+-                    b"interrupts" => 256,
+-                    b"interrupts-extended" => 512,
+-                    b"interrupt-parent" => 1024,
+-                    b"phandle" => 2048,
+-                    b"interrupt-controller" => 4096,
+-                    b"#interrupt-cells" => 8192,
+-                    b"linux,phandle" => 16384,
+-                    _ => 0,
+-                };
++                let bit = property_bit(name);
+                 if bit != 0 && n.seen & bit != 0 {
+                     return Err(FdtError::Structure);
+                 }
+                 n.seen |= bit;
+-                match name {
+-                    b"#address-cells" => {
+-                        if len != 4 {
+-                            return Err(FdtError::Cells);
+-                        }
+-                        n.ac = word(v, 0)?;
++                if bit == 32 {
++                    if len != 4 {
++                        return Err(FdtError::Cells);
+                     }
+-                    b"#size-cells" => {
+-                        if len != 4 {
+-                            return Err(FdtError::Cells);
+-                        }
+-                        n.sc = word(v, 0)?;
++                    n.ac = word(v, 0)?;
++                } else if bit == 64 {
++                    if len != 4 {
++                        return Err(FdtError::Cells);
+                     }
+-                    b"compatible" => {
+-                        if v.last() != Some(&0) {
+-                            return Err(FdtError::String);
+-                        }
+-                        n.compat = v;
++                    n.sc = word(v, 0)?;
++                } else if bit == 2 {
++                    if v.last() != Some(&0) {
++                        return Err(FdtError::String);
+                     }
+-                    b"device_type" | b"enable-method" | b"method" => {
+-                        if v.last() != Some(&0) || v[..v.len() - 1].contains(&0) {
+-                            return Err(FdtError::String);
+-                        }
+-                        match name {
+-                            b"device_type" => n.device_type = v,
+-                            b"enable-method" => n.enable_method = v,
+-                            _ => n.method = v,
+-                        }
++                    n.compat = v;
++                } else if bit & (4 | 8 | 16) != 0 {
++                    if v.last() != Some(&0) || v[..v.len() - 1].contains(&0) {
++                        return Err(FdtError::String);
+                     }
+-                    b"reg" => n.reg = v,
+-                    b"interrupts" => n.irq = v,
+-                    b"interrupt-parent" | b"phandle" | b"linux,phandle" | b"#interrupt-cells" => {
+-                        if len != 4 {
+-                            return Err(FdtError::Cells);
+-                        }
+-                        let value = word(v, 0)?;
+-                        if name != b"#interrupt-cells" && matches!(value, 0 | u32::MAX) {
+-                            return Err(FdtError::Unsupported);
+-                        }
+-                        match name {
+-                            b"interrupt-parent" => {
+-                                n.irq_parent = value;
+-                                if depth == 1 {
+-                                    irq_root = value;
+-                                }
+-                            }
+-                            b"phandle" => n.phandle = value,
+-                            b"linux,phandle" => n.linux_phandle = value,
+-                            _ => n.irq_cells = value,
+-                        }
++                    if bit == 4 {
++                        n.device_type = v;
++                    } else if bit == 8 {
++                        n.enable_method = v;
++                    } else {
++                        n.method = v;
+                     }
+-                    b"interrupt-controller" => {
+-                        if len != 0 {
+-                            return Err(FdtError::Cells);
+-                        }
++                } else if bit == 1 {
++                    n.reg = v;
++                } else if bit == 256 {
++                    n.irq = v;
++                } else if bit & (1024 | 2048 | 16384 | 8192) != 0 {
++                    if len != 4 {
++                        return Err(FdtError::Cells);
++                    }
++                    let value = word(v, 0)?;
++                    if bit != 8192 && matches!(value, 0 | u32::MAX) {
++                        return Err(FdtError::Unsupported);
+                     }
+-                    b"status" => {
+-                        if v.last() != Some(&0) {
+-                            return Err(FdtError::String);
++                    if bit == 1024 {
++                        n.irq_parent = value;
++                        if depth == 1 {
++                            irq_root = value;
+                         }
+-                        n.enabled &= v == b"okay\0" || v == b"ok\0";
++                    } else if bit == 2048 {
++                        n.phandle = value;
++                    } else if bit == 16384 {
++                        n.linux_phandle = value;
++                    } else {
++                        n.irq_cells = value;
++                    }
++                } else if bit == 4096 {
++                    if len != 0 {
++                        return Err(FdtError::Cells);
++                    }
++                } else if bit == 128 {
++                    if v.last() != Some(&0) {
++                        return Err(FdtError::String);
+                     }
+-                    _ => {}
++                    n.enabled &= v == b"okay\0" || v == b"ok\0";
+                 }
+             }
+             4 => {}
