@@ -1,0 +1,48 @@
+{
+  "package_id": "R41-FS-LEGACY-EXTENT-PAGE-CONTINUITY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "0c0a1cd4-a69c-8331-9c5e-c7e774ea1a3b",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "kind": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "files": [],
+  "patch": null,
+  "evidence": {
+    "format": "Concatenate binary parts in numbered order; verify each SHA256, then whole archive SHA256; extract and check SHA256SUMS.txt",
+    "bytes": 6362,
+    "sha256": "1c518513c4f02232671b7e48a531cbd88186403839f2387b976ebde3b620332c",
+    "local_archive_git_blob": "20a1af7a1a39f878d2aefcf94179d2853efd7c9e",
+    "internal_manifest": "handoff.json",
+    "internal_manifest_sha256": "294e8db438f1caf9465aa103d48c1776fdb00a21e8bc4b0f5c46b99d6f814330",
+    "chunks": [
+      {
+        "file": "evidence.tar.gz.part000",
+        "bytes": 1600,
+        "sha256": "3ad0898237221a1541bf2a4358028f3f0667e3d6901a39346b835bd432beaaf9",
+        "blob": "b84155e69e87944ce501b815c37a0f7495d48c0b"
+      },
+      {
+        "file": "evidence.tar.gz.part001",
+        "bytes": 1600,
+        "sha256": "eee42bbd08b5cef11ddd39e4aa0d150bc9954a9aa596a86d2b5fc3b5abb21cbd",
+        "blob": "7cfc3f0a69cdfb4824271f21d2be8a027788a4eb"
+      },
+      {
+        "file": "evidence.tar.gz.part002",
+        "bytes": 1600,
+        "sha256": "750bfc69a661af1dbdc7fdaec3e1e51815563a912e333383860a1f626ab6ddfc",
+        "blob": "db7038565842602c96c609ea1069ab09e525a8c6"
+      },
+      {
+        "file": "evidence.tar.gz.part003",
+        "bytes": 1562,
+        "sha256": "7d3e6c4718ee5a67633fd2a4fc221a4d84d9a0e557672794da5da9caa7a2af60",
+        "blob": "6ccb2ee2303937f6211f0875adbc6b593ace4f97"
+      }
+    ]
+  },
+  "status": "Actual diagnostic and conditional RED only. GREEN, native and physical NOT_RUN. Not an integration candidate or authorization."
+}
