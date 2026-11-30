@@ -1,0 +1,78 @@
+{
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "package_id": "F13-8FC53AE7-GRANT-PUBLICATION-CUSTODY-REVIEW-01",
+  "assignment": "R44-F13-NATIVE-FILE-GRANT-AUDIT-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "7f1691e3-1e38-832f-b478-dd404c813a75",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_ref": "work/v0301-refactor-r01",
+  "base_sha": "8fc53ae7456db4a65e34e976ef3bec71f62c9d64",
+  "source_tree": "58d0b0588f327830884a3e52eef426043c78a510",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 main 2.5.1",
+    "F13 main 13.11-13.12.1",
+    "F13 security 0.9",
+    "F05 main 9.6.1"
+  ],
+  "patch": null,
+  "production_files_modified": [],
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "decode each base64 file, concatenate raw bytes in numeric order",
+    "bytes": 12260,
+    "sha256": "8161113e18b8423f3d2f0b0b76340571ff8a64635a9fcb0b3120c9eb7b6e39bc",
+    "parts": [
+      {
+        "path": "evidence/F13-8FC53AE7-GRANT-PUBLICATION-CUSTODY-REVIEW-01/part-00.b64",
+        "bytes": 3000,
+        "sha256": "b245a0f32a2f259907e134c07251a2c79ecc4f12dd04c10185ced772c8f3bd6e"
+      },
+      {
+        "path": "evidence/F13-8FC53AE7-GRANT-PUBLICATION-CUSTODY-REVIEW-01/part-01.b64",
+        "bytes": 3000,
+        "sha256": "c48d338d969dbada59c069d8e2665200628f1484d84c62f427ad46f6b6488818"
+      },
+      {
+        "path": "evidence/F13-8FC53AE7-GRANT-PUBLICATION-CUSTODY-REVIEW-01/part-02.b64",
+        "bytes": 3000,
+        "sha256": "e8c47f0356ed306bdf6044c501c07cb08c341bda788978716bec0163adfcd7d6"
+      },
+      {
+        "path": "evidence/F13-8FC53AE7-GRANT-PUBLICATION-CUSTODY-REVIEW-01/part-03.b64",
+        "bytes": 3000,
+        "sha256": "678391db13bf0dc6c41d72b441e9b1c4c8a355391372a5038f6eebb45f5c5ab5"
+      },
+      {
+        "path": "evidence/F13-8FC53AE7-GRANT-PUBLICATION-CUSTODY-REVIEW-01/part-04.b64",
+        "bytes": 260,
+        "sha256": "9f2216f14ef632989eba6b1afea34a93bf84d5932579bc33f8a2e1c106ba4860"
+      }
+    ],
+    "internal_manifest": {
+      "path": "./SHA256SUMS",
+      "bytes": 2745,
+      "sha256": "5576e0a48dfb0c929566732abe1869fa27e5fec311a4899407fb72f033627b0d"
+    },
+    "files": 33,
+    "auxiliary_trace": "Full global trace.log is excluded from this primary archive; its digest and exit code are included. All targeted original logs and diagnostic sources are included."
+  },
+  "results": {
+    "rust_integration": 24,
+    "rust_recovery": 13,
+    "rust_auth_context": 15,
+    "rust_file_admission": 16,
+    "python": 58,
+    "failed": 0,
+    "ignored": 0,
+    "new_probe_groups": 16,
+    "probe_repeat_cmp_exit": 0,
+    "strict_trace_exit": 0,
+    "product_red_green": "NOT_RUN",
+    "native_signed_fault": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "blocker": "Existing sole audit authority group reservation/settlement interface unavailable within assigned files; stop production changes. Rebind must preserve grant reservation disposition after file DONE but before publish. See contract-request.txt."
+}
