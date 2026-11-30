@@ -1,0 +1,3 @@
+ci [2144, 5808, 7952] 2
+hal-a [656, 1568, 2224] 0
+Focused diagnostic counterexample only; full UART sequence and physical timing not proven by this subset.
