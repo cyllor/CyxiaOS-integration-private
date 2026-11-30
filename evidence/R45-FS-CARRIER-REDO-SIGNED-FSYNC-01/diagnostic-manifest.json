@@ -1,0 +1,131 @@
+{
+  "kind": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "package_id": "R45-FS-CARRIER-REDO-SIGNED-FSYNC-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8e8fb636c35882218567f223f863580d4396b7a4",
+  "source_tree": "142a8b86e751fdbee215004d07603626d0e2d8ba",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.5,9.7 SEC-F04/F05/F06",
+    "F06 9.8.2,9.10.2",
+    "F13",
+    "F15"
+  ],
+  "dispatch": "R15-FS-NATIVE-REOPEN-01; read-only; no production file whitelist",
+  "files_changed": [],
+  "archive": {
+    "format": "tar.xz",
+    "length": 7020,
+    "sha256": "c846ed2463fc9bb3e9f4624ddf28526f900aaa9782d8a7d5256fbe1777db62b2",
+    "parts": [
+      {
+        "path": "evidence/R45-FS-CARRIER-REDO-SIGNED-FSYNC-01/part000",
+        "length": 1500,
+        "blob": "5f29e54937f7d7cc55f3a3d814672fb933c65c8e",
+        "sha256": "7f6988422769ea0665c3bfe83278fae77c4a10dabfdd0114f19403b744b02beb"
+      },
+      {
+        "path": "evidence/R45-FS-CARRIER-REDO-SIGNED-FSYNC-01/part001",
+        "length": 1500,
+        "blob": "1192efd06806cd94c73ed22cf0abdb3974281b6f",
+        "sha256": "86b56cca19de2143fd1f71239005e1bc53f78f4b07f1f434c7987d60089be705"
+      },
+      {
+        "path": "evidence/R45-FS-CARRIER-REDO-SIGNED-FSYNC-01/part002",
+        "length": 1500,
+        "blob": "261d44b4e184e2ffcc085773849796e837abc9e4",
+        "sha256": "12b47fc8bff439ea189ca4ad5f630888251590dbcf86f3316859ebfc01587e24"
+      },
+      {
+        "path": "evidence/R45-FS-CARRIER-REDO-SIGNED-FSYNC-01/part003",
+        "length": 1500,
+        "blob": "b951d2f7eceed095a363196a87a60526854de0f1",
+        "sha256": "50ce4d759e96a355c06053db243569b9354a3f4d15d7bf8ead958cd2af40723a"
+      },
+      {
+        "path": "evidence/R45-FS-CARRIER-REDO-SIGNED-FSYNC-01/part004",
+        "length": 1020,
+        "blob": "824ab896714f3cf09e300edfb6359c92fd22033d",
+        "sha256": "88374286af4fccdd38727466c08c74ddb1ea5da39815d288ce0e48caa0917c02"
+      }
+    ],
+    "files": [
+      {
+        "path": "carrier_redo_probe.py",
+        "length": 6880,
+        "sha256": "b166d8521f4b6c783ba6e50bffd4476e8fc484592a9e286f077f39fb0bfa8855"
+      },
+      {
+        "path": "carrier-redo-red.log",
+        "length": 2387,
+        "sha256": "233022f560d1b3fb9028bc64577baa17ff7b0726ac622d61a070129c77ba36d7"
+      },
+      {
+        "path": "carrier-redo-red.exit",
+        "length": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "path": "carrier-redo.log",
+        "length": 7254,
+        "sha256": "fb1b6965d2f498105faa7b6540e390a2808096b1b8d9ff1aa23762a500ac6c91"
+      },
+      {
+        "path": "carrier-redo.exit",
+        "length": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "native-review.json",
+        "length": 2306,
+        "sha256": "089d308922583a3808c8b71429ca3267e77103e89d1e0729f627754db4a4256b"
+      },
+      {
+        "path": "native-fsync-confirm.log",
+        "length": 565,
+        "sha256": "48c099282af2e0bfb3a7e8966d0d2f80738212e125e80abe50ca5c978c4985c1"
+      },
+      {
+        "path": "native-fsync-confirm.exit",
+        "length": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "native-fsync-confirm/summary.json",
+        "length": 565,
+        "sha256": "48c099282af2e0bfb3a7e8966d0d2f80738212e125e80abe50ca5c978c4985c1"
+      },
+      {
+        "path": "native-fsync-confirm/boot-1/serial.txt",
+        "length": 4135,
+        "sha256": "0962b7b035c08e0ca678e7daf9023803af48255a1b3d192ee6be1f49eba21ed1"
+      },
+      {
+        "path": "native-fsync-confirm/missing-commit/serial.txt",
+        "length": 2481,
+        "sha256": "0513340b5c3f65a8277d0ced74dae759323ac0a97f7c33d7ad499a3c0b1f8021"
+      },
+      {
+        "path": "native-fsync-confirm/boot-2/serial.txt",
+        "length": 4127,
+        "sha256": "cee6446e67b13f342612c4d54dfddc5d54bc287ad6e4215cfd733f3b77456504"
+      }
+    ]
+  },
+  "full_local_archive": {
+    "length": 61456,
+    "sha256": "0347c3b89583bfbaaa83376992636e965f56f5931a7005705f985121db3af5a6",
+    "remote_status": "PARTIAL: QMP, raw UART, media samples, build logs, regression logs remain local; do not treat as complete remote evidence"
+  },
+  "tests": {
+    "host_fixture": "53/53 exit 0",
+    "host_projection": "4/4 exit 0; normative RED exit 1",
+    "native": "original verify_v020_fsync_scratch.py prebuilt repeat exit 0; two healthy boots and one expected missing COMMIT refusal; 12/0/5 FLUSH, LSN 21, test identity and tmpfs; physical NOT_RUN",
+    "rust_proof": "compile timeout no final status",
+    "rust_snapshot": "NOT_RUN"
+  },
+  "source_artifact": 15407412352,
+  "ci_run": 46481638509,
+  "formal_closures": 0
+}
