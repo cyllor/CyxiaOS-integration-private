@@ -1,0 +1,27 @@
+{
+  "package_id": "R51-F14-MERGED-HAL-PAIR-01",
+  "classification": "FOCUSED_EVIDENCE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "source_commit": "9a9246ebd0050c50a63add28c97b30a7481b9e07",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "observed_head": "ac42de1bab09cd275bca0a41492c02658d3564b1",
+  "files": [
+    {
+      "path": "evidence.json",
+      "bytes": 3376,
+      "sha256": "4e7795d7090029eedc9ddad57e4047f1c5fd04f9051ca8e5ece6a26c5e1fc343"
+    },
+    {
+      "path": "replay.py",
+      "bytes": 1711,
+      "sha256": "366b47bed85cd2aad8acf79131b7268baf1aa58cd7f9c11d87ddb2107da63ca2"
+    },
+    {
+      "path": "replay.log",
+      "bytes": 156,
+      "sha256": "3e9fce490195759c2cbccb8809b291316a2f92a254285cef8c0530f15655cd36"
+    }
+  ],
+  "replay": "python -B replay.py",
+  "replay_exit": 0,
+  "limitations": "Two original stopped pages, eight selected original UART frames; not full UART sequences or full six-run evidence. No production patch, physical PASS or authorization."
+}
