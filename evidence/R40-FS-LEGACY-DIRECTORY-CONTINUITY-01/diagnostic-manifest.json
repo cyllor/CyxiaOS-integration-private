@@ -1,0 +1,23 @@
+{
+  "package_id": "R40-FS-LEGACY-DIRECTORY-CONTINUITY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "7c1c5dcb-832c-8331-9d10-98f5c567bb22",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "kind": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "files": [],
+  "patch": null,
+  "evidence": {
+    "path": "evidence/R40-FS-LEGACY-DIRECTORY-CONTINUITY-01/evidence.tar.gz",
+    "bytes": 5545,
+    "sha256": "a883a149c871d73463477cd5e8be87b59fa9140a76d7e50d6c24bebae62d8780",
+    "git_blob_sha": "5a19e8ef65a0f264086fdecdc13ec8be43976f83",
+    "internal_manifest": "handoff.json",
+    "internal_manifest_sha256": "e8d682030d1a8d963379830abee691a6bd7d916fbbed3bc96a11be1160ce2e11",
+    "internal_hashes": "SHA256SUMS.txt"
+  },
+  "status": "Diagnostic input only; no patch, no authorization, not a schema/candidate-v1.json integration candidate. Host reproduction and conditional RED; GREEN/native/physical NOT_RUN. Read exact archive and revalidate before use."
+}
