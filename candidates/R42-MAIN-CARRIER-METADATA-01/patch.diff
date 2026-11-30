@@ -1,0 +1,324 @@
+diff --git a/tools/build_v020_role_recovery_fixture.py b/tools/build_v020_role_recovery_fixture.py
+index 5f62586..20044d6 100644
+--- a/tools/build_v020_role_recovery_fixture.py
++++ b/tools/build_v020_role_recovery_fixture.py
+@@ -14,7 +14,8 @@ from package_v020_recovery_store import prepare as prepare_carrier
+ from package_v020_role_services import ROLES, prepare as prepare_grants
+ from test_v020_signed_scratch_vector import sign_scratch_fixture
+ from v020_g1_genesis import ACL, ROOT
+-from v020_snapshot_envelopes import BITMAP_START, BLOCK_BYTES, INODE_START
++from v020_snapshot_envelopes import (BITMAP_START, BLOCK_BYTES, BLOCK_COUNT, INODE_BYTES,
++                                    INODE_START, crc32c_zeroed)
+ from verify_smp import require
+ 
+ 
+@@ -26,29 +27,114 @@ TLS_FILES = ("tls-verifier.elf", "tls-signer.elf", "tls-ingress.elf")
+ TEST_TRUST_ANCHOR = bytes.fromhex("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a")
+ 
+ 
++
++def checked_carrier_metadata(initial, donor, locator: bytes) -> dict[int, bytes]:
++    """Bind the fixture-only graft to one new inode, ACL and directory entry."""
++    def page(disk, block):
++        disk.seek(block * BLOCK_BYTES)
++        raw = disk.read(BLOCK_BYTES)
++        require(len(raw) == BLOCK_BYTES, "short carrier metadata")
++        return raw
++
++    def crc_ok(raw, offset):
++        return struct.unpack_from("<I", raw, offset)[0] == crc32c_zeroed(raw, offset)
++
++    seed_inode, donor_inode = (page(disk, INODE_START) for disk in (initial, donor))
++    seed_acl, donor_acl = (page(disk, ACL) for disk in (initial, donor))
++    seed_root, donor_root = (page(disk, ROOT) for disk in (initial, donor))
++    acl_bytes, dir_bytes = 64, 128
++    old_inode = seed_inode[INODE_BYTES:2 * INODE_BYTES]
++    new_inode = donor_inode[INODE_BYTES:2 * INODE_BYTES]
++    old_acl = seed_acl[acl_bytes:2 * acl_bytes]
++    new_acl = donor_acl[acl_bytes:2 * acl_bytes]
++    require(old_inode[:252] == b"NIYC" + bytes(248) and crc_ok(old_inode, 252),
++            "seed carrier inode must be canonical free")
++    require(old_acl[:60] == struct.pack("<I", 1) + bytes(56) and crc_ok(old_acl, 60),
++            "seed carrier ACL must be canonical free")
++    require(seed_inode[:INODE_BYTES] == donor_inode[:INODE_BYTES]
++            and seed_inode[2 * INODE_BYTES:] == donor_inode[2 * INODE_BYTES:],
++            "donor changed unrelated inode records")
++    require(seed_acl[:acl_bytes] == donor_acl[:acl_bytes]
++            and seed_acl[2 * acl_bytes:] == donor_acl[2 * acl_bytes:],
++            "donor changed unrelated ACL records")
++    require(sha256(new_inode + new_acl).digest() == locator[72:104],
++            "carrier metadata differs from checked locator")
++    root_record = seed_inode[:INODE_BYTES]
++    root_generation, root_size = struct.unpack_from("<QQ", root_record, 8)
++    generation, = struct.unpack_from("<Q", locator, 64)
++    require(root_record[:8] == struct.pack("<IHH", 0x4359494E, 2, 0)
++            and root_generation != 0 and crc_ok(root_record, 252)
++            and 0 < root_size <= BLOCK_BYTES and root_size % dir_bytes == 0
++            and struct.unpack_from("<IQ", new_inode, 36) == (0, root_generation),
++            "carrier must belong to the existing fixture root")
++    changed = [offset for offset in range(0, BLOCK_BYTES, dir_bytes)
++               if seed_root[offset:offset + dir_bytes] != donor_root[offset:offset + dir_bytes]]
++    require(len(changed) == 1 and changed[0] + dir_bytes <= root_size,
++            "donor must add exactly one carrier entry inside the existing directory")
++    offset = changed[0]
++    old_entry = seed_root[offset:offset + dir_bytes]
++    entry = donor_root[offset:offset + dir_bytes]
++    require(old_entry[:124] == b"\xff" * 4 + bytes(120) and crc_ok(old_entry, 124),
++            "seed carrier directory slot must be canonical free")
++    inode_id, name_len, reserved, entry_generation = struct.unpack_from("<IHHQ", entry)
++    name = entry[16:16 + name_len]
++    require(inode_id == 1 and entry_generation == generation and reserved == 0
++            and 1 <= name_len <= 108 and not any(entry[16 + name_len:124])
++            and b"\0" not in name and b"/" not in name and crc_ok(entry, 124),
++            "carrier directory entry does not bind the checked inode generation")
++    for other in range(0, root_size, dir_bytes):
++        if other == offset:
++            continue
++        raw = seed_root[other:other + dir_bytes]
++        other_inode, other_len = struct.unpack_from("<IH", raw)
++        require(other_inode != 1 and not (other_inode != 0xffffffff and
++                other_len == name_len and raw[16:16 + other_len] == name),
++                "seed already has a conflicting carrier directory entry")
++    return {INODE_START: donor_inode, ACL: donor_acl, ROOT: donor_root}
++
++
+ def provision_disk(seed: Path, carrier: Path, output: Path, envelope: bytes) -> None:
+-    with seed.open("rb") as initial, carrier.open("rb") as donor, output.open("xb") as disk:
+-        require(seed.stat().st_size == carrier.stat().st_size == 512 * (1 << 20),
++    with seed.open("rb") as initial, carrier.open("rb") as donor:
++        require(seed.stat().st_size == carrier.stat().st_size == BLOCK_COUNT * BLOCK_BYTES,
+                 "expected disposable 512 MiB v1 fixture volumes")
+         require(initial.read(32)[16:32] == donor.read(32)[16:32] == envelope[16:32],
+                 "the fixture's prepared carrier and seed volume use different file identities")
+-        initial.seek(0)
+-        disk.truncate(seed.stat().st_size)
+-        # Preserve the real seed boot pair. The donor supplies only the
+-        # independently prepared ordinary file carrier in this test volume.
+-        carrier_metadata = {BITMAP_START, INODE_START, ACL, ROOT}
+-        for first in range(0, seed.stat().st_size, 1 << 20):
+-            initial.seek(first)
+-            chunk = bytearray(initial.read(1 << 20))
+-            for block in carrier_metadata:
+-                offset = block * BLOCK_BYTES - first
+-                if 0 <= offset < len(chunk):
+-                    donor.seek(block * BLOCK_BYTES)
+-                    chunk[offset:offset + BLOCK_BYTES] = donor.read(BLOCK_BYTES)
+-            if chunk.count(0) != len(chunk):
+-                disk.seek(first)
+-                disk.write(chunk)
+-        disk.flush()
++        # This is a fixture-only graft of one empty, independently prepared
++        # carrier, not a general disk merge or an authorization to mount.
++        locator, _ = prepare_carrier(envelope, donor, 1)
++        first_block, = struct.unpack_from("<I", locator, 60)
++        bitmap_bytes = BLOCK_COUNT // 8
++        initial.seek(BITMAP_START * BLOCK_BYTES)
++        donor.seek(BITMAP_START * BLOCK_BYTES)
++        expected = bytearray(initial.read(bitmap_bytes))
++        donor_bitmap = donor.read(bitmap_bytes)
++        require(len(expected) == len(donor_bitmap) == bitmap_bytes, "short allocation bitmap")
++        for block in (first_block, first_block + 1):
++            byte, bit = divmod(block, 8)
++            require(not expected[byte] & (1 << bit), "seed already owns carrier extent")
++            expected[byte] |= 1 << bit
++        require(expected == donor_bitmap,
++                "donor bitmap must differ from seed only by the two carrier allocations")
++        # All four allocation pages belong to the checked bitmap. Do not
++        # silently import allocations from a different donor filesystem.
++        carrier_metadata = checked_carrier_metadata(initial, donor, locator)
++        for block in range(BITMAP_START, INODE_START):
++            start = (block - BITMAP_START) * BLOCK_BYTES
++            carrier_metadata[block] = bytes(expected[start:start + BLOCK_BYTES])
++        with output.open("xb") as disk:
++            disk.truncate(seed.stat().st_size)
++            for first in range(0, seed.stat().st_size, 1 << 20):
++                initial.seek(first)
++                chunk = bytearray(initial.read(1 << 20))
++                for block, data in carrier_metadata.items():
++                    offset = block * BLOCK_BYTES - first
++                    if 0 <= offset < len(chunk):
++                        require(len(data) == BLOCK_BYTES, "short carrier metadata")
++                        chunk[offset:offset + BLOCK_BYTES] = data
++                if chunk.count(0) != len(chunk):
++                    disk.seek(first)
++                    disk.write(chunk)
++            disk.flush()
+ 
+ 
+ def provision_network(catalog: Path, source: Path, predecessor: Path, sign) -> bytes:
+diff --git a/tools/test_build_v020_role_recovery_fixture.py b/tools/test_build_v020_role_recovery_fixture.py
+new file mode 100644
+index 0000000..1385ea3
+--- /dev/null
++++ b/tools/test_build_v020_role_recovery_fixture.py
+@@ -0,0 +1,170 @@
++"""Exercise recovery carrier allocation boundaries on sparse disposable v1 media."""
++import struct
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++
++from build_v020_role_recovery_fixture import provision_disk
++from package_v020_recovery_store import prepare
++from v020_g1_genesis import ACL, BUILTIN_CONFIG, CAPACITY, ROOT, _genesis_blocks, _inode, _seal
++from v020_snapshot_envelopes import BITMAP_START, BLOCK_BYTES, BLOCK_COUNT, INODE_BYTES, INODE_START
++
++
++class CarrierBitmapTest(unittest.TestCase):
++    def setUp(self):
++        self.directory = TemporaryDirectory()
++        self.addCleanup(self.directory.cleanup)
++        self.root = Path(self.directory.name)
++        self.config = BUILTIN_CONFIG.read_bytes()
++        self.seed = self.root / 'seed.raw'
++        self.donor = self.root / 'donor.raw'
++        self.output = self.root / 'output.raw'
++        pages = _genesis_blocks(self.config)
++        for path in (self.seed, self.donor):
++            with path.open('xb') as disk:
++                disk.truncate(CAPACITY)
++                for block, raw in pages.items():
++                    disk.seek(block * BLOCK_BYTES)
++                    disk.write(raw)
++
++    @staticmethod
++    def read(path, block, length=BLOCK_BYTES):
++        with path.open('rb') as disk:
++            disk.seek(block * BLOCK_BYTES)
++            return disk.read(length)
++
++    @staticmethod
++    def write(path, offset, data):
++        with path.open('r+b') as disk:
++            disk.seek(offset)
++            disk.write(data)
++
++    def bitmap(self, path):
++        return self.read(path, BITMAP_START, BLOCK_COUNT // 8)
++
++    def setbit(self, path, block, value=True):
++        bitmap = bytearray(self.bitmap(path))
++        if value:
++            bitmap[block // 8] |= 1 << (block % 8)
++        else:
++            bitmap[block // 8] &= ~(1 << (block % 8))
++        self.write(path, BITMAP_START * BLOCK_BYTES, bitmap)
++
++    def carrier(self, first):
++        self.setbit(self.donor, first)
++        self.setbit(self.donor, first + 1)
++        self.write(self.donor, INODE_START * BLOCK_BYTES + INODE_BYTES,
++                   _inode(1, 2 * BLOCK_BYTES, first, 2))
++        self.write(self.donor, ACL * BLOCK_BYTES + 64,
++                   _seal(struct.pack('<II3QIIQ', 1, 1, 1, 1, 1, 0, 0, 1), 64, 60))
++        name = b'recovery.bin'
++        self.write(self.donor, ROOT * BLOCK_BYTES,
++                   _seal(struct.pack('<IHHQ', 1, len(name), 0, 1) + name, 128, 124))
++
++    def accepted(self, first):
++        self.carrier(first)
++        seed_bitmap, donor_bitmap = self.bitmap(self.seed), self.bitmap(self.donor)
++        with self.donor.open('rb') as disk:
++            locator = prepare(self.config, disk, 1)
++        provision_disk(self.seed, self.donor, self.output, self.config)
++        self.assertEqual(self.bitmap(self.output), donor_bitmap)
++        self.assertEqual(self.bitmap(self.seed), seed_bitmap)
++        self.assertEqual(self.bitmap(self.donor), donor_bitmap)
++        self.assertEqual(self.read(self.output, 0, 2 * BLOCK_BYTES),
++                         self.read(self.seed, 0, 2 * BLOCK_BYTES))
++        with self.output.open('rb') as disk:
++            self.assertEqual(prepare(self.config, disk, 1), locator)
++
++    def test_low(self):
++        self.accepted(ROOT + 1)
++
++    def test_last_pair_in_first_bitmap_page(self):
++        self.accepted(32766)
++
++    def test_cross_bitmap_page(self):
++        self.accepted(32767)
++
++    def test_second_bitmap_page(self):
++        self.accepted(32768)
++
++    def test_last_pair_on_disk(self):
++        self.accepted(BLOCK_COUNT - 2)
++
++    def rejected(self):
++        with self.assertRaises(ValueError):
++            provision_disk(self.seed, self.donor, self.output, self.config)
++        self.assertFalse(self.output.exists())
++
++    def test_missing_donor_bit(self):
++        self.carrier(32767)
++        self.setbit(self.donor, 32768, False)
++        self.rejected()
++
++    def test_unrelated_donor_bit(self):
++        self.carrier(ROOT + 1)
++        self.setbit(self.donor, 65536)
++        self.rejected()
++
++    def test_seed_already_owns_extent(self):
++        self.carrier(ROOT + 1)
++        self.setbit(self.seed, ROOT + 1)
++        self.rejected()
++
++    def test_donor_unrelated_inode_change(self):
++        self.carrier(ROOT + 1)
++        self.write(self.donor, INODE_START * BLOCK_BYTES + 2 * INODE_BYTES,
++                   _inode(1, BLOCK_BYTES, ROOT, 1))
++        self.rejected()
++
++    def test_donor_unrelated_acl_change(self):
++        self.carrier(ROOT + 1)
++        self.write(self.donor, ACL * BLOCK_BYTES + 2 * 64,
++                   _seal(struct.pack('<II3QIIQ', 2, 1, 1, 1, 1, 0, 0, 1), 64, 60))
++        self.rejected()
++
++    def test_donor_unrelated_directory_change(self):
++        self.carrier(ROOT + 1)
++        name = b'other.bin'
++        self.write(self.donor, ROOT * BLOCK_BYTES + 128,
++                   _seal(struct.pack('<IHHQ', 2, len(name), 0, 1) + name, 128, 124))
++        self.rejected()
++
++    def test_donor_missing_carrier_directory_entry(self):
++        self.carrier(ROOT + 1)
++        self.write(self.donor, ROOT * BLOCK_BYTES, self.read(self.seed, ROOT, 128))
++        self.rejected()
++
++    def test_donor_wrong_carrier_directory_generation(self):
++        self.carrier(ROOT + 1)
++        name = b'recovery.bin'
++        self.write(self.donor, ROOT * BLOCK_BYTES,
++                   _seal(struct.pack('<IHHQ', 1, len(name), 0, 2) + name, 128, 124))
++        self.rejected()
++
++    def test_donor_invalid_directory_crc(self):
++        self.carrier(ROOT + 1)
++        entry = bytearray(self.read(self.donor, ROOT, 128))
++        entry[124] ^= 1
++        self.write(self.donor, ROOT * BLOCK_BYTES, entry)
++        self.rejected()
++
++    def test_seed_carrier_inode_not_free(self):
++        self.carrier(ROOT + 1)
++        self.write(self.seed, INODE_START * BLOCK_BYTES + INODE_BYTES,
++                   _inode(1, BLOCK_BYTES, ROOT, 1))
++        self.rejected()
++
++    def test_seed_carrier_acl_not_free(self):
++        self.carrier(ROOT + 1)
++        self.write(self.seed, ACL * BLOCK_BYTES + 64,
++                   _seal(struct.pack('<II3QIIQ', 1, 1, 1, 1, 1, 0, 0, 1), 64, 60))
++        self.rejected()
++
++    def test_donor_clears_seed_allocation(self):
++        self.carrier(ROOT + 1)
++        self.setbit(self.donor, ROOT, False)
++        self.rejected()
++
++
++if __name__ == '__main__':
++    unittest.main()
