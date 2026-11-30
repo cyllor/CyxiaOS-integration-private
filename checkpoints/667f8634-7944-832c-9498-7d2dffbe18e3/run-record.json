@@ -1,0 +1,72 @@
+{
+  "round": "R49",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_verified": [
+    "SAD-00",
+    "F01",
+    "F02",
+    "F08",
+    "F11",
+    "F14",
+    "F15"
+  ],
+  "index_map_sha_verified": true,
+  "trace": {
+    "original": 127,
+    "added": 23,
+    "formal_closed_this_run": 0
+  },
+  "dev_start": "58ecb07ee56e4d49f915b99de690614ba72ad3e2",
+  "dev_end": "ba7bba7623a4eabeb9725aea1effb5a38c6ef1dd",
+  "dev_tree": "ac75ae94ded83045eddeb364c811c5d664297b85",
+  "target": "4012b9d9398ec10f49063077af73d2d3256753c2",
+  "pr122": {
+    "status": "confirmed previously merged",
+    "ci": 46521531960
+  },
+  "pr123": {
+    "status": "merged",
+    "sha": "4daee1f85c24c820c095f7ea5dc1ea28dab5d79d",
+    "red_failed_subtests": 6,
+    "green": 16,
+    "python_ci": 164,
+    "ci": 46522139293,
+    "postmerge_ci": 46526397715
+  },
+  "pr121": {
+    "status": "merged",
+    "sha": "ba7bba7623a4eabeb9725aea1effb5a38c6ef1dd",
+    "ci": 46526595141,
+    "archive_sha256": "cbc74c53c78f172edb8d2bd772ad58fda3795ac6cab3537242d2ae548271173a",
+    "archive_members_verified": 204,
+    "historical_evidence_scope": "stock/patched directed IRQ; not all HAL or hardware",
+    "remaining": "frequency metadata and FDT structure checks; L2 not accepted"
+  },
+  "pr124": {
+    "status": "draft, CI running, recheck after dev HEAD advance",
+    "sha": "c4740cb2ff2a8fd141daf17cbb144f87c55daa43",
+    "tree": "14f0502353b444f06e91fcabe308169cbcd1573b",
+    "ci": 46527407585,
+    "red_failed_subtests": 4,
+    "green_methods": 4,
+    "python": 165
+  },
+  "trace_strict_exit": 0,
+  "local_evidence": {
+    "filename": "CyxDev-R49-local-evidence.zip",
+    "bytes": 37519,
+    "sha256": "58c46f6337fe8b7e6f80ff2345c49466dfc4738da4521107d6e5c36bad8666ce",
+    "remote_raw_archive": false
+  },
+  "limitations": [
+    "Direct Git DNS failure; used verified CI archives",
+    "No new local Rust or QEMU execution; CI and historical raw evidence differentiated",
+    "No L2 or L3 closure"
+  ],
+  "next": [
+    "Verify postmerge HAL CI",
+    "Rebase PR124 on latest HEAD; rerun applicable checks",
+    "Resolve F12 final-gen, CPU budgets, IPC wake and TCP migration",
+    "Promote HAL only after independent L2 proof"
+  ]
+}
