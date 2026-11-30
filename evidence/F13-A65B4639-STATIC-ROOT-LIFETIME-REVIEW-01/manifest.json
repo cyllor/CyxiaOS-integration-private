@@ -1,0 +1,64 @@
+{
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "package_id": "F13-A65B4639-STATIC-ROOT-LIFETIME-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "be8ea76c-039c-832f-9608-94fdf6687560",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_ref": "work/v0301-refactor-r01",
+  "source_head": "a65b4639e18dd3d65213925bdcf6ba1d17c98833",
+  "source_tree": "16dc50b439457fd3c99d8d7bc8d9b83573f6d3a4",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 main 2.5.1",
+    "F13 security 0.7",
+    "F05 main 9.6.1"
+  ],
+  "assignment": "R11-F13-01 READ_ONLY_REBASE_REQUIRED",
+  "patch": null,
+  "production_files_modified": [],
+  "archive": {
+    "format": "tar.xz",
+    "reassembly": "cat part-01.bin part-02.bin part-03.bin > focused-evidence.tar.xz",
+    "bytes": 12712,
+    "sha256": "c578f5963cead06e2ffe0ee03d4a1af47d2a9acc2b910b12c61852b6a67e0f6f",
+    "parts": [
+      {
+        "name": "part-01.bin",
+        "bytes": 4500,
+        "sha256": "563e291fdd69f7195bd8083b24ca8c73d467b226ff6b33578c5bd957e05db6d9",
+        "blob": "ddbc97697ace7a1fe20a2fd40c61a52bcf9e55a1"
+      },
+      {
+        "name": "part-02.bin",
+        "bytes": 4500,
+        "sha256": "2a4b6645c89f07ccf5cc29559f48c7ef37ab3aae748e6e682d5e1d2342589fb6",
+        "blob": "3b5e83a11dea3f800f5099097cd3b77756cf489c"
+      },
+      {
+        "name": "part-03.bin",
+        "bytes": 3712,
+        "sha256": "3417c033bd365e968cfdde61bcaa3657b03749984483b803ad6a5763fa54e722",
+        "blob": "276d70052d40154a52c9d2ee5c54f11fc474694b"
+      }
+    ],
+    "files": 46,
+    "scope": "Original diagnostic, strict RED, compile attempts, adjacent regression logs and manifests. Ancillary full global coverage output excluded; hash and exit status retained. Full local evidence archive SHA256 63564a8978170cf8006c1c52234463db4bb4ccc5abf06fe8c503427da0858d46."
+  },
+  "results": {
+    "regression_pass": 105,
+    "regression_fail": 0,
+    "regression_ignored": 0,
+    "strict_red_exit": 101,
+    "observational_exit": [
+      0,
+      0
+    ],
+    "green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "formal_closures": 0,
+    "existing_ci_run": 46365358863
+  },
+  "limitations": "Signed host staging fixture uses mock disk and injected catalog/stop callbacks; no production exploit or native path proved. Evidence only, not an authorization or a production candidate."
+}
