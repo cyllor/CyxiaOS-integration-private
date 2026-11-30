@@ -1,0 +1,127 @@
+{
+  "package_id": "R51-IPC-ACK-WAKE-REPLAY-EVIDENCE-01",
+  "kind": "EVIDENCE_SUPPLEMENT_ONLY_DO_NOT_APPLY_TWICE",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_branch": "work/v0301-refactor-r01",
+  "current_base": "ac42de1bab09cd275bca0a41492c02658d3564b1",
+  "base_tree": "cbd45ce315acb243bd261f11abfc16e31d79d15c",
+  "replay_tree": "9d58055e6c5d69a34cfa6aebc95c19017ee12383",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 main 2.2.2",
+    "F04 main 8.5",
+    "SEC-S03",
+    "F15 proof classes"
+  ],
+  "original_package": "R48-IPC-ACK-WAKE-PROGRESS-01",
+  "original_private_commit": "7579453a75cf47807653a5458d0e3467af12cc67",
+  "original_patch": {
+    "path": "candidates/R48-IPC-ACK-WAKE-PROGRESS-01/patch.diff",
+    "bytes": 13361,
+    "sha256": "289b4c2b10624207ddc27c535a56fefb2a417820e2781738e578ea8d680b7f93",
+    "base": "ba7bba7623a4eabeb9725aea1effb5a38c6ef1dd"
+  },
+  "source_artifact": 15433800066,
+  "base_ci_run": 46533982488,
+  "base_ci_jobs": "7/7 success; not candidate CI",
+  "replay": {
+    "changed_files": [
+      "crates/prototype/src/domains/tasks/ipc/receive_v3.rs",
+      "crates/prototype/tests/domain_ipc_receive_v3.rs"
+    ],
+    "new_production_patch": false,
+    "tests": {
+      "targeted": 30,
+      "diagnostics": 2,
+      "python": 94,
+      "prototype_lib": 50,
+      "core_lib": 745,
+      "passed": 921,
+      "failed": 0,
+      "ignored": 0
+    },
+    "final_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "red_green": "Original R50 unchanged. No new production RED/GREEN this run.",
+    "initial_core_run": "Transport error, not counted; warm replay exit 0."
+  },
+  "primary": {
+    "path": "evidence/R51-IPC-ACK-WAKE-REPLAY-EVIDENCE-01/primary.tar.xz.b64",
+    "commit": "1d1c637a00b8af977c5d724bc9693b9f58d3048b",
+    "encoding": "base64 of tar.xz",
+    "decoded_bytes": 2728,
+    "decoded_sha256": "c2c021923e939b301d8a03fed08912dd1c78dd0b180ebe468112685a4833bcf1",
+    "members": {
+      "notify_consumer_probe.rs": {
+        "bytes": 2501,
+        "sha256": "05c98ed11f2ffa9db93156127a30f2b2fa568cdcc48fea3fbc96faa7b00bed4f"
+      },
+      "probe-build.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "probe-build.exit": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "probe-run.log": {
+        "bytes": 541,
+        "sha256": "ebdb15468da3707475b59f34c736dbb78e42159f8569ea54078ee32febeaeaf8"
+      },
+      "probe-run.exit": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "base-tree.txt": {
+        "bytes": 41,
+        "sha256": "edbe3631545e8f9f210f37418cf2ef4d8a42c96874ba1062eb433a1c7e16503f"
+      },
+      "candidate-tree.txt": {
+        "bytes": 41,
+        "sha256": "f7ccf69866585ec8dc84b8d4c665918b8c05faecd645288fede2e17b7c5bd9d9"
+      },
+      "regression.log": {
+        "bytes": 3797,
+        "sha256": "772a3f5edaf3672be5a3d41a9531710b31f4b77658d52957ecaf19c15e942965"
+      },
+      "regression.exit": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "old_full_archive": {
+    "file_id": "file_000000006b7c82099dcaff3fac360358",
+    "bytes": 54080,
+    "sha256": "7954757dbffdd340c32f9b94a6140995a457ebc7a0854a6aab16517ffbc1f756",
+    "internal_sha256_passed": 43,
+    "private_repo_full_transfer": "PENDING"
+  },
+  "new_full_archive": {
+    "name": "R51-IPC-ACK-WAKE-REPLAY-EVIDENCE-01.tar.xz",
+    "bytes": 25620,
+    "sha256": "038757fea8de6a04b67568e0366c44f86f868d8627f5c93cfe44c11352b70f1f",
+    "internal_hashes": 23,
+    "private_repo_full_transfer": "PENDING"
+  },
+  "native_ipc": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "candidate_ci": "NOT_RUN",
+  "formal_closed": 0,
+  "remaining": [
+    "Native owner scheduling of flush_notifications and durable consumer/recheck contract",
+    "Closed endpoint pre-admitted grant delivery hint lifecycle contract",
+    "Actual F12/F13 authority coupling; test callbacks not authority evidence",
+    "Full raw evidence private transfer and main independent verification"
+  ],
+  "observations": [
+    "Successful notification consumed then completion-credit denial: 32 denied prepares, 64 flushes, 0 extra notices; explicit exact retry succeeds. Test double, not native deadlock proof.",
+    "Pre-admitted send after close retains 1 message; direct path issued one hint; receiver prepare Stale, close Busy, 32 flushes issue no hints. Existing direct send path unchanged. Test double, not native delivery proof."
+  ]
+}
