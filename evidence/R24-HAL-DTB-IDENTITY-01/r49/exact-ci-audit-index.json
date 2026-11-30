@@ -1,0 +1,71 @@
+{
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "supplement_id": "R49-HAL-PR121-CI-EXACT-NATIVE-AUDIT-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "base_sha": "afe945f988adc757e8ccde7092403ca8cd1fc194",
+  "pr": 121,
+  "pr_head": "c1a0478c43f6748501f3bdb4346f04a116621ce9",
+  "ci_test_commit": "59fff35c8addec1b9732f89a8c58eaae6f758a26",
+  "ci_tree": "6ce299bfb77a02d08c726e7e7fa5fcb033296f3e",
+  "ci_run": 46513180944,
+  "ci_success": 7,
+  "baseline_ci": 46512901887,
+  "source_artifact": 15424150587,
+  "arm_artifact": 15424175832,
+  "stock_qemu_artifact": 15425290130,
+  "offline_runtime_artifact": 15278310146,
+  "x86_artifact": 15422314100,
+  "source_tree_files": 3393,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 2.1.2, 2.2.1",
+    "F08 SEC-D02/A01",
+    "F09 8.7"
+  ],
+  "design_verified": 5,
+  "whitelist": [
+    "crates/platform-virt/src/fdt.rs",
+    "crates/platform-virt/tests/fdt.rs"
+  ],
+  "candidate_blobs": [
+    "6603207d5e86072b817225a7f676e7cc711b5411",
+    "130d545bb022aa1b803f013634c63df4bc09e4b5"
+  ],
+  "smp_elf_sha256": "67a1f31dc63774e3afc71a4131fca9a87aaf3f38fae1bb0eba7d120d78af1eb0",
+  "qemu_sha256": "a5e78172837e3710c1b190f48ad5d2d13cbae2075b300925b88dc7a97fb2b4c5",
+  "scope": "Stock QEMU 10.2.2, four-core 256 MiB SMP fixture only",
+  "native_runs": 14,
+  "irq_expected": 7,
+  "irq_rejections": 6,
+  "other_valid_controls": 2,
+  "existing_malformed_metadata_accepted": 5,
+  "register_reads": 35,
+  "qmp_pairs": 168,
+  "uart_frames": 120,
+  "recheck_exits": [
+    0,
+    0,
+    0
+  ],
+  "first_irq_probe_exit": 1,
+  "first_irq_probe_error": "Missing parent output directory; no guest started",
+  "known_gap_scope": "Existing R39/R40 defects remain. Exact pre-PR FDT blob has same relevant behavior; not a newly introduced regression. Main decides L1 and separate assignment.",
+  "new_patch": null,
+  "formal_closures": 0,
+  "x86": "BUILT_NOT_RUN",
+  "archive": {
+    "name": "CyxiaOS-R49-HAL-PR121-CI-EXACT-NATIVE-AUDIT-01-evidence.zip",
+    "bytes": 660882,
+    "sha256": "3b7b737290e202d717e2abe7790852086df831e1f626e3b718edccc9bfe4cc46",
+    "members": 187,
+    "verified_members": 186,
+    "private_bytes_status": "NOT_UPLOADED; index only; full archive available in worker conversation attachment"
+  },
+  "local_handoff_sha256": "db08c47f33bb0e246883d987981a0c23313bd0a8c956044ad035093faef21227",
+  "recheck_sha256": {
+    "structure": "a301fc6953cb137733d6c574b8d70c0d10c580b87db9f0180dd8fa759b1a10b0",
+    "frequency": "160f15ce763252532d6e8c718a1119c5adc91f7e87684d8ad0096f48916ddd69",
+    "irq": "803f83ca6d104cf6ae0069fbdab021f832db221c4c02be4ff966de27ea5323e1"
+  },
+  "prior_full_evidence_ref": "e41d396126dcfc56e82b880785481eb724fe37c7"
+}
