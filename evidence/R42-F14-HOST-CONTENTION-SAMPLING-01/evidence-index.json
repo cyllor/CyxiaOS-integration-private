@@ -1,0 +1,59 @@
+{
+  "classification": "PARTIAL_EVIDENCE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "package_id": "R42-F14-HOST-CONTENTION-SAMPLING-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree_sha": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.5",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.6/11.6.1"
+  ],
+  "ci_run": 46427063802,
+  "source_artifact": 15381287722,
+  "arm_artifact": 15381832215,
+  "qemu_artifact": 15383255884,
+  "elf_sha256": "1c3c13c716aa5cb94d1256539eef4a068493e43c3432cb94948843019cd13158",
+  "qemu_sha256": "ffc4b589c5d8c2991a4f44e0f6a423d3e9aa1fca8dc6f09b3afc2fed54d48f0e",
+  "peer_sha256": "c9d8e3352f9f790d8b0be13cb1c18ed7963009888be04acc065ee5efbd934076",
+  "files": [
+    {
+      "path": "worker-raw.tar.xz.b64",
+      "encoding": "base64; decode to tar.xz",
+      "bytes": 2976,
+      "sha256": "d0ed5ddc53c13fee6ea122f7df3d67f432eee76e9457f45635fb0191487dc067",
+      "decoded_bytes": 2232,
+      "decoded_sha256": "8dcd3b75fccce652c09d8e89b9d674faa6dee787718e6665eacb07ba047c9d82",
+      "member_count": 10
+    },
+    {
+      "path": "guest-core-raw.tar.xz.b64",
+      "encoding": "base64; decode to tar.xz",
+      "bytes": 4152,
+      "sha256": "f4260c267548769363bd25d8c38aa8889b86b1d379a7d06ed2c3bc93f7225022",
+      "decoded_bytes": 3112,
+      "decoded_sha256": "9ee49e7bb231aeed04ccdcbda0f9f79d2d25da10d031302437b0640b48407fe4",
+      "member_count": 16
+    }
+  ],
+  "tests": {
+    "pilot_qemu": "4/4 fixture exit 0; old point-snapshot interval checker rejects original inside-a, replay exit 1",
+    "corrected_qemu": "4/4 fixture exit 0; bracketed snapshot recheck exit 0 twice; byte-identical summaries",
+    "negative": "8/8 rejected exit 0",
+    "regression": "232/232 exit 0",
+    "formal_performance": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "new_rust_build": "NOT_RUN"
+  },
+  "scope": "Measurement-only; no production source edits, no patch, no authority. Pilot counter-window defect fixed in independent probe; no claimed speedup.",
+  "local_complete_archive": {
+    "name": "CyxiaOS-R42-F14-HOST-CONTENTION-SAMPLING-01-evidence.zip",
+    "bytes": 229287,
+    "sha256": "c42280b0b765be9af55383bbfffd4d46ae9c2690a7b31be5467702c62eb592c5",
+    "private_repository_transfer": "NOT_COMPLETE"
+  },
+  "missing_private_bytes": "Full QMP transcripts, host thread raw logs, additional fixture pages and measurement tools remain in conversation archive. Do not treat this index as a complete candidate or apply to source.",
+  "formal_closed": 0
+}
