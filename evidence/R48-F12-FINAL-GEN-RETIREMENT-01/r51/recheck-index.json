@@ -1,0 +1,153 @@
+{
+  "package_id": "R48-F12-FINAL-GEN-RETIREMENT-01",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "record_id": "R51-F12-EXACT-HEAD-RECHECK",
+  "source_repo": "cyllor/CyxiaOS",
+  "original_candidate_commit": "03090aa81563b1ea4535186fe6895de054dc76e3",
+  "original_base": "58ecb07ee56e4d49f915b99de690614ba72ad3e2",
+  "original_patch_sha256": "2769365bf86a860989375535c2a1ee7c15e4c2fd03a69a292ebbbe71e527ce38",
+  "original_patch_blob": "e5c4b90cffd4042951524caed08dfd84f1bd493e",
+  "original_red": {
+    "pass": 3,
+    "fail": 4,
+    "ignored": 0,
+    "exit": 101,
+    "tree": "30411d4fb6febea16728d94e6efb12461ffb989f",
+    "status": "historical original core verified again, not rerun"
+  },
+  "head": "ba7bba7623a4eabeb9725aea1effb5a38c6ef1dd",
+  "head_tree": "ac75ae94ded83045eddeb364c811c5d664297b85",
+  "source_artifact": 15430566574,
+  "source_artifact_commit": "9a9246ebd0050c50a63add28c97b30a7481b9e07",
+  "source_artifact_sha256": "3a28bdeaa88673d24a80abd93137d2b6312da59f70571984805fb7c9f2a33390",
+  "head_ci": {
+    "id": 46527972805,
+    "success": 7,
+    "scope": "unpatched HEAD only"
+  },
+  "combined_tree": "0f1dda528175270ed2d7224bd98f3752dd61e224",
+  "preimage": "857ad5add166ac80aa90e28155c59858f8ae7ac1",
+  "postimage": "fe194e0eb8e53370b3656388973535008e5bdbbc",
+  "changed_files": [
+    "crates/kernel-core/src/v0301_candidate/quota.rs"
+  ],
+  "new_production_lines_this_round": 0,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.1–7.5.6",
+    "F13 2.5.1",
+    "F13 SEC-I02/I04/I05"
+  ],
+  "design_verified": {
+    "F12": "dda081c9b8cffd2817afd80059e3c75186d4473f0e805e4e0e1b35bef3e3f0a6",
+    "F13": "477a95b04e0a97e244f95aaaa0288e8207a428c0673bbaf9b9ffdf66b63ac11f",
+    "fixed_index": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+    "fixed_map": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+    "crc": 50,
+    "tables": 24,
+    "migrated_blocks": 984,
+    "all_tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127,
+    "note": "DOCX and mapping from exact-source archive match fixed SHA256SUMS. The in-tree README has changed path references and does not match the fixed index; fixed index base64 bytes were obtained directly and hash verified instead."
+  },
+  "toolchain": "Rust/Cargo 1.95.0; verified offline artifacts 15277573558,15277982468,15278195601,15278056906",
+  "env": "independent CARGO_HOME, CARGO_TARGET_DIR, RUST_MIN_STACK=33554432 CARGO_PROFILE_DEV_OPT_LEVEL=0 CARGO_PROFILE_TEST_OPT_LEVEL=0",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib final_gen_retirement -- --nocapture --test-threads=1",
+      "pass": 7,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0,
+      "log": "green-latest.log",
+      "sha256": "a7a34cd8a0292d56988a413c07038a6356bdc318cf95c8d4b228e182f23a0c99"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01 --test v0301_candidate --test v0301_page_transfer --test v0301_ipc_notify --test g1_shared_resources",
+      "pass": 74,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0,
+      "log": "regression.log",
+      "sha256": "49298e21dc987f361d610272b020260a5181917b7313a1c9751e65e516e11a1b"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib -- --test-threads=1",
+      "status": "TIMEOUT",
+      "pass_observed_before_timeout": 409,
+      "exit": null,
+      "log": "full-lib.log",
+      "sha256": "01694bbeedea321869df2a88c0885445488b26f9555e2d2233b63225fe7dcab4",
+      "storage": "local supplemental only"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib -- --test-threads=4",
+      "pass": 758,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0,
+      "log": "full-lib-recheck.log",
+      "sha256": "0dca4bc8613fdd0b6c94f7c8ecc5c0696c86f7ee41e4f5d38eec1e8833bbc7b6",
+      "note": "includes 7 strict tests"
+    },
+    {
+      "command": "python -B tools/acceptance_coverage.py --strict",
+      "exit": 0,
+      "log": "coverage.log",
+      "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+      "storage": "local supplemental only; structural traceability, not acceptance"
+    },
+    {
+      "command": "git diff --check --cached <base_tree>; git apply -R --check <original_patch>",
+      "exit": 0
+    }
+  ],
+  "core": {
+    "bytes": 18544,
+    "sha256": "500f6efca70b40c5f3d9d681d538e9c4121cedbaa33bce00c4cbed40556a4735",
+    "parts": [
+      {
+        "path": "evidence/R48-F12-FINAL-GEN-RETIREMENT-01/r51/core-0",
+        "bytes": 4095,
+        "sha256": "6c9ca14b3b45fd3ed3d0774e06ef240db9c990a81c610adaa5ae2f5855c1f065",
+        "git_blob": "591309f5cf0de71548e53cb7431e817b8fe156ae"
+      },
+      {
+        "path": "evidence/R48-F12-FINAL-GEN-RETIREMENT-01/r51/core-1",
+        "bytes": 4095,
+        "sha256": "debb51f2ac9964a08ff945a0a3a0815a70cbd32edad88cad54fffc0beed6bbbe",
+        "git_blob": "e31a53d3e8982f24275dea5993946bbc95c48833"
+      },
+      {
+        "path": "evidence/R48-F12-FINAL-GEN-RETIREMENT-01/r51/core-2",
+        "bytes": 4095,
+        "sha256": "86acff85e25f5ab31004e6ec2662f54f4c3a605df359c579855369ba173c2626",
+        "git_blob": "4a2aa70f1f80f18b62891099a4515d017a5950b2"
+      },
+      {
+        "path": "evidence/R48-F12-FINAL-GEN-RETIREMENT-01/r51/core-3",
+        "bytes": 4095,
+        "sha256": "275adef2c3043a3181f145b7c7d73b97bee8e52d34d75d016bf4d37a98c924f3",
+        "git_blob": "9760e5c7ea728a2e91f7246739c7aa9038d132c1"
+      },
+      {
+        "path": "evidence/R48-F12-FINAL-GEN-RETIREMENT-01/r51/core-4",
+        "bytes": 2164,
+        "sha256": "d17d4105fc40ccef1e664fab494dbf54a8308d83feca62660efdd2923fe8ffc7",
+        "git_blob": "7f53ebf8ecee3bf9559b5339a6502b3b8fe11170"
+      }
+    ],
+    "reassembly": "Fetch each path at this immutable supplement commit with encoding=base64, decode each separately, concatenate in order, verify per-part and joined SHA256, then tar -xJf. Contains original fresh strict green, 74-test regression, 758-test full-library recheck, all 3 exit records and combined tree."
+  },
+  "local_supplemental": {
+    "bytes": 41440,
+    "sha256": "89570f8371087ddb8c61a296652cb93a7239dfe745f6f70f6dca0f11d7c25406",
+    "description": "Complete fresh recheck logs including interrupted run and coverage; original R50 supplemental archive 47148 bytes SHA256 4947cb3234409cb95f8fe0f8b4c26cb7d3c0fc1bc616934a25e4fd92c9eb9f8a remains local. Original R50 internal 20 digests verified after adding separately delivered patch."
+  },
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "candidate_cross_isa": "NOT_RUN",
+  "formal_closures": 0,
+  "limits": "Host fixture, injected terminal generation, simulated proofs. Original patch unchanged. One unused-import warning retained; rustfmt not run. Root capacity/version/registry and shared API remain main-owned. Not authorization or formal acceptance. No public branch/PR/CI writes."
+}
