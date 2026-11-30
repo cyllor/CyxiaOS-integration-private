@@ -1,0 +1,71 @@
+{
+  "package_id": "R44-SINGLE-TLS-SECURITY-MIGRATION-01",
+  "task_id": "Automation_8001a86224148191b7111f2d84ee2559",
+  "base_sha": "8e8fb636c35882218567f223f863580d4396b7a4",
+  "base_tree": "142a8b86e751fdbee215004d07603626d0e2d8ba",
+  "red_tree": "181633f47a110d06b51bc513f370b8fe3fa4394e",
+  "candidate_tree": "24cb61386de423992600bd662b2af594843385d8",
+  "ledger_blob": "f757b30a02d4db38ed65bcfe2620811229a03643",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "SAD-00 主§1.1/1.3/1.4",
+    "F07 主§2.4/2.4.1、安§4",
+    "F15 主§13.5"
+  ],
+  "patch": {
+    "path": "candidates/R44-SINGLE-TLS-SECURITY-MIGRATION-01/patch.diff",
+    "bytes": 16025,
+    "sha256": "d0e8a92a75c35df47078616c8e743988a1bf7124f3ef8647886c9c02418eb54f",
+    "git_blob": "19a3a1d241d2fad38268154be86e77321cd4b38d"
+  },
+  "evidence": {
+    "encoding": "four raw binary parts concatenated in order 0,1,2,3 to raw-logs.tar.xz",
+    "bytes": 14748,
+    "sha256": "4f0912eb745a55700227f387c62db829f3fa75540160341e5ce44ac2430293e3",
+    "git_blob_of_concatenation": "d47e93120feffcb0eedbab15c8d9b8f891717ee2",
+    "parts": [
+      {
+        "path": "evidence/R44-SINGLE-TLS-SECURITY-MIGRATION-01/raw-logs.tar.xz.part0",
+        "git_blob": "6045151f7d5760a2be349a2b6af7ababf529c3d7",
+        "sha256": "d34750f4975e110efdf5a65bc0d119ce1e8e111b2c540aae4279e0828c2c65af",
+        "bytes": 3687
+      },
+      {
+        "path": "evidence/R44-SINGLE-TLS-SECURITY-MIGRATION-01/raw-logs.tar.xz.part1",
+        "git_blob": "efd37b7f6b8732d997c60da19b3dd7cc055442d3",
+        "sha256": "15c185ec5a9ecafffdbd24932406526b60b88591283290b431e666f1583719d1",
+        "bytes": 3687
+      },
+      {
+        "path": "evidence/R44-SINGLE-TLS-SECURITY-MIGRATION-01/raw-logs.tar.xz.part2",
+        "git_blob": "ca7ab12d287b396ffea0bb8ddab43c15dbdb3e5f",
+        "sha256": "6f33e7f6903ff84e969813a4110f79fb0f4134fafb2ddfbf3c7c4e1db1ffa63f",
+        "bytes": 3687
+      },
+      {
+        "path": "evidence/R44-SINGLE-TLS-SECURITY-MIGRATION-01/raw-logs.tar.xz.part3",
+        "git_blob": "837869d1a33c1cd87c8f4494f998a739a3a76dbd",
+        "sha256": "9fa1fc06ec41ce6138269d984dc87ae698b418073020001f806d0d4723dfce8f",
+        "bytes": 3687
+      }
+    ],
+    "read_instruction": "Use GitHub fetch_file encoding=base64 for each part at the immutable private commit, decode separately, concatenate, validate SHA256, then extract. PRIVATE-SHA256SUMS checks each member. No design files or private credentials included.",
+    "scope": "Full raw test logs and exit codes; SEC-N coverage JSON and full strict summary. Full 127-row strict coverage JSON retained in local downloadable evidence bundle."
+  },
+  "results": {
+    "baseline": 73,
+    "red_pass": 10,
+    "red_fail": 1,
+    "green": 11,
+    "network_regression": 84,
+    "legacy": 11,
+    "python_guards": 76,
+    "no_feature_tests": 0,
+    "formal_ids_closed": 0,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "ci_exact_head": "UNKNOWN"
+  },
+  "scope": "Test-only migration of 11 generic TLS tests to local Echo; source constructor remains existing; no production authority, manifests, legacy tests or proof inventory changes. R14 remains blocked.",
+  "next": "Main verifies patch, rechecks HEAD, applies on authorized branch, explicitly enables tls during test, validates all proof obligations before serial retirement. SEC-N01/N11/N12 mapping not changed; do not remove legacy evidence yet."
+}

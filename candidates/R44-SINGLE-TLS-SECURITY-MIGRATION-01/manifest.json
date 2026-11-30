@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "package_id": "R44-SINGLE-TLS-SECURITY-MIGRATION-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8e8fb636c35882218567f223f863580d4396b7a4",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/net-transport/tests/tls_local_security.rs"
+  ],
+  "patch_sha256": "d0e8a92a75c35df47078616c8e743988a1bf7124f3ef8647886c9c02418eb54f",
+  "evidence_sha256": "4f0912eb745a55700227f387c62db829f3fa75540160341e5ce44ac2430293e3",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --features tls",
+      "exit_code": 0,
+      "source_tree_sha": "142a8b86e751fdbee215004d07603626d0e2d8ba",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --features tls --test tls_local_security",
+      "exit_code": 101,
+      "source_tree_sha": "181633f47a110d06b51bc513f370b8fe3fa4394e",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --features tls --test tls_local_security",
+      "exit_code": 0,
+      "source_tree_sha": "24cb61386de423992600bd662b2af594843385d8",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --features tls",
+      "exit_code": 0,
+      "source_tree_sha": "24cb61386de423992600bd662b2af594843385d8",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --test tls_local_security",
+      "exit_code": 0,
+      "source_tree_sha": "24cb61386de423992600bd662b2af594843385d8",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "PYTHONPATH=tools:tests/host python3 -B -m unittest tools.test_v020_tls_peer tools.test_v19_native_security_source tools.test_v0199_local_link_graph -v",
+      "exit_code": 0,
+      "source_tree_sha": "24cb61386de423992600bd662b2af594843385d8",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B tools/acceptance_coverage.py --strict --json",
+      "exit_code": 0,
+      "source_tree_sha": "24cb61386de423992600bd662b2af594843385d8",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --manifest-path crates/cluster-transport/Cargo.toml --locked --offline --features tls --test tls",
+      "exit_code": 0,
+      "source_tree_sha": "24cb61386de423992600bd662b2af594843385d8",
+      "result": "PASS"
+    }
+  ]
+}
