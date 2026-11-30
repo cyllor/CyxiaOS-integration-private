@@ -1,0 +1,64 @@
+{
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "package_id": "F13-908C6D1B-BOOT-ADMISSION-BINDING-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "be8ea76c-039c-832f-9608-94fdf6687560",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_ref": "work/v0301-refactor-r01",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 2.5, 2.5.1, 安0.7",
+    "F12 7.5.1.1, 7.5.2",
+    "F05 9.6.1"
+  ],
+  "assignment": "R11-F13-01 READ_ONLY_REBASE_REQUIRED; no activated replacement",
+  "patch": null,
+  "production_files_modified": [],
+  "archive": {
+    "format": "tar.xz",
+    "reassembly": "cat part-00.bin part-01.bin part-02.bin > transfer-evidence.tar.xz",
+    "bytes": 11292,
+    "sha256": "8cbc8ac8292cb677b2e733c00e37d85aabba1234f5629a9c3bcf284d15891b00",
+    "parts": [
+      {
+        "name": "part-00.bin",
+        "bytes": 4000,
+        "sha256": "45bf8ed76a7ea2000a9ce105fa8f4356cc28410499cc96b594a4f187211d1444",
+        "blob": "4ad2a63f16f6f2bd59ac2d24d3ff769b51071516"
+      },
+      {
+        "name": "part-01.bin",
+        "bytes": 4000,
+        "sha256": "e8a5e7ea5876f3180437694b7b1972b0bd7ffbd6baebdc8ad77881659e1cf350",
+        "blob": "eb7a440ae08ef34fb06df927fb7aa7687a0218fd"
+      },
+      {
+        "name": "part-02.bin",
+        "bytes": 3292,
+        "sha256": "f484af63558c4225714477dd79115d1415ceac447d356c6bb41614404b418511",
+        "blob": "ece036b6c977e07ce6f11af9d911e03b4d21f93c"
+      }
+    ],
+    "files": 31,
+    "scope": "Complete primary diagnostic source, logs, latest raw regression logs and commands; ancillary prior-tree and full strict trace output not copied; coverage exit and digests retained. Full local zip 85867 bytes SHA256 37ef398321e0ad81c868ae4455367ce250f7e3ee249de88597af3cf80bf3e236."
+  },
+  "results": {
+    "regression_pass": 124,
+    "failed": 0,
+    "ignored": 0,
+    "run_exits": [
+      0,
+      0
+    ],
+    "red": "NOT_RUN",
+    "green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "formal_closures": 0,
+    "ci_run": 46427063802
+  },
+  "limitations": "Artificial prior-boot family/object rows violate protected-registry caller premise; component interface diagnosis only, not native exploit evidence. No production edits, no candidate patch, no authorization, no formal acceptance."
+}
