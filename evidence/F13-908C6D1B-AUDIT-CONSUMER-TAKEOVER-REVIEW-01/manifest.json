@@ -1,0 +1,69 @@
+{
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "package_id": "F13-908C6D1B-AUDIT-CONSUMER-TAKEOVER-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "e1afc741-5818-832f-8dcc-0b86eeb6d0c6",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_ref": "work/v0301-refactor-r01",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 主§13.12.1",
+    "F13 安§0.9"
+  ],
+  "assignment": "READ_ONLY_REBASE_REQUIRED",
+  "patch": null,
+  "production_files_modified": [],
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 8708,
+    "sha256": "6b37e38a4916bb52374fa6c6accd452d16ce34a5d184e23d57268fb71a6aca27",
+    "parts": [
+      {
+        "name": "part-00.b64",
+        "bytes": 3000,
+        "sha256": "b94e8b3442a07516b593344164cac1fdc22fdf4d0c518320d1332171f6ce107d",
+        "blob": "2ec3f9e18707e9d41d66224656e2165cb69917d5",
+        "encoded_bytes": 4000
+      },
+      {
+        "name": "part-01.b64",
+        "bytes": 3000,
+        "sha256": "4e3adc90e4a87d01caebe3fff572e924d4cc8016b47f962f43cec4c83da2108b",
+        "blob": "e1b6ee55204bef04b4e49079575f7026b874cdcf",
+        "encoded_bytes": 4000
+      },
+      {
+        "name": "part-02.b64",
+        "bytes": 2708,
+        "sha256": "c6a42adaf7d70a02357f42c3e72da04f35ee1411448275ccfd6340e8b244be26",
+        "blob": "887d88c5cd0ae69cd7080db14621e8376938a554",
+        "encoded_bytes": 3612
+      }
+    ],
+    "reassembly": "for f in part-00.b64 part-01.b64 part-02.b64; do base64 -d \"$f\"; done > primary-evidence.tar.xz",
+    "scope": "Full primary diagnostic source, raw logs, exit codes and commands; excludes coverage.log, unchanged original prior probe source, prior archive checksum list and local aggregate SHA256SUMS; available in full local zip",
+    "local_full_zip_sha256": "d4e127c67937fe518adde2509478769599fd49b1752833fff7d8648a3a657608"
+  },
+  "results": {
+    "regression_pass": 89,
+    "regression_failed": 0,
+    "ignored": 0,
+    "prior_ordered_ack_red_exit": 1,
+    "prior_red_log_cmp_exit": 0,
+    "takeover_diagnostic_exits": [
+      0,
+      0
+    ],
+    "first_diagnostic_compile_exit": 1,
+    "coverage_exit": 0,
+    "green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "formal_closures": 0,
+    "ci_run": 46427063802
+  },
+  "finding": "Diagnostic volatile custody rejects redelivery to replacement caller without protected takeover, and retains unacknowledged record. Old caller direct custody ACK remains eligible; external native gate must close old identity. No native takeover or bypass proven. Persistent store contrast 13 tests passed."
+}
