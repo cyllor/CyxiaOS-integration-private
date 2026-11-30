@@ -1,0 +1,84 @@
+{
+  "package_id": "R49-FS-CARRIER-ACL-IDENTITY-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "30ea8ad2-7234-832d-8553-3d533ba61ac8",
+  "source_repository": "cyllor/CyxiaOS",
+  "source_head": "ba7bba7623a4eabeb9725aea1effb5a38c6ef1dd",
+  "tested_preview": "9a9246ebd0050c50a63add28c97b30a7481b9e07",
+  "source_tree": "ac75ae94ded83045eddeb364c811c5d664297b85",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.2.1,9.5,9.7,SEC-F09",
+    "F06 9.10.2"
+  ],
+  "dispatch": "R15-FS-NATIVE-REOPEN-01 read-only; no production whitelist",
+  "patch": null,
+  "production_writes": 0,
+  "formal_closures": 0,
+  "archive": {
+    "name": "R49-FS-carrier-acl-identity-evidence.tar.xz",
+    "length": 9104,
+    "sha256": "92407d7f6ea49d1763d471315d673700e2d7fd98bfe69af252d58bd4bc7150cf",
+    "encoding": "Each part is separately base64-encoded ASCII; decode each part separately, concatenate raw bytes in order.",
+    "parts": [
+      {
+        "path": "evidence/R49-FS-CARRIER-ACL-IDENTITY-01/part000.b64",
+        "git_blob": "cf3cbf5c20b1f362ec55dad7e5e1b7deb39f9efe",
+        "length": 1600,
+        "sha256": "d2d5f426932d8eda53fc74d8bbc238de4e81c2dbbdab6883535f263c7a16c629"
+      },
+      {
+        "path": "evidence/R49-FS-CARRIER-ACL-IDENTITY-01/part001.b64",
+        "git_blob": "f1c9e79bae0464a7c53860edfe45c237b25af2cd",
+        "length": 1600,
+        "sha256": "4f017ba95c8bfef917d239465b655ca8076fc7b53277ece0a7e5639706272ab2"
+      },
+      {
+        "path": "evidence/R49-FS-CARRIER-ACL-IDENTITY-01/part002.b64",
+        "git_blob": "92685efb3e71e50e893c363451a3e4d6db452f8d",
+        "length": 1600,
+        "sha256": "1bf35299749c0262c50fd48524ac2b1847d690e0265c8b20ed7d403b77d81697"
+      },
+      {
+        "path": "evidence/R49-FS-CARRIER-ACL-IDENTITY-01/part003.b64",
+        "git_blob": "451f877806b16a580863f384fd32a37738612b44",
+        "length": 1600,
+        "sha256": "aef15a6f58342b7d843c2c14266b380ff0e8bb8db0e35425314d4f1819531fd5"
+      },
+      {
+        "path": "evidence/R49-FS-CARRIER-ACL-IDENTITY-01/part004.b64",
+        "git_blob": "63bebe2ec440d8db48024aac12fd24fdc48b4c61",
+        "length": 1600,
+        "sha256": "8e7f6eb25d967146c6e955b369a01aac1830713ee45099e8bba4194f88554727"
+      },
+      {
+        "path": "evidence/R49-FS-CARRIER-ACL-IDENTITY-01/part005.b64",
+        "git_blob": "83b40f58fcc8e80e5597edb2418b898911095ef8",
+        "length": 1104,
+        "sha256": "e99d1fdf002d76714bddba2cf9e09e98cb08441e76fae7b786fd5a433ac49cf2"
+      }
+    ],
+    "readback": "all parts fetched at immutable commit and SHA256 verified"
+  },
+  "results": {
+    "host_matrix": "6/6 executed; 3 malformed accepted by builder; nonzero rights rejected; 2 valid controls accepted",
+    "host_red_exit": 1,
+    "rust_mount_diagnostic": "2 accepted, 3 Unauthorized, zero write/flush; 5 media unchanged",
+    "rust_core_build_exit": 0,
+    "python_regression": "71/71 exit 0",
+    "rust_regression": "10/10 exit 0",
+    "wire_vectors": "61/61 exit 0",
+    "file_mount_v1_unit": "TIMEOUT, terminal exit not obtained",
+    "product_green": "NOT_RUN",
+    "qemu": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "scope": "host fixture with actual Rust validation code and explicit fixture ACL callback; no newly signed locator, not production mount or signature bypass"
+  },
+  "dependencies": [
+    "main assignment of carrier preflight files and authority object",
+    "R45 committed redo projection consistency",
+    "G1 migration ruling",
+    "native cold recovery and physical proof"
+  ]
+}
