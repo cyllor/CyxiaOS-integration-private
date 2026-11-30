@@ -1,0 +1,134 @@
+{
+  "schema": "cyxdev-run-record-v1",
+  "round": "R46",
+  "run_id": "d046bd57-9240-8331-89cc-185f4a2d425a",
+  "started_at": "2026-11-30T18:55:05.694806Z",
+  "recorded_at": "2026-11-30T19:10:08.923Z",
+  "stage": "REMOTE_READBACK",
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "verified_and_parsed_docx": [
+      "SAD-00",
+      "F01",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F12",
+      "F13",
+      "F15"
+    ],
+    "verified_index_and_mapping": true,
+    "mapping": {
+      "migrated_blocks": 984,
+      "technical_tables": 129,
+      "stable_ids": 127
+    },
+    "status": "DRAFT"
+  },
+  "fixed_code_base": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_dev": "8e8fb636c35882218567f223f863580d4396b7a4",
+  "current_dev": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "current_dev_tree": "81123999da7cfc37c6ee03b24ec2271e9c924831",
+  "current_dev_ci": {
+    "run": 46492051395,
+    "state": "in_progress"
+  },
+  "target": "4012b9d9398ec10f49063077af73d2d3256753c2",
+  "integrated": [
+    {
+      "pr": 117,
+      "scope": "IPC receive sequence and delayed ACK classification",
+      "head": "4d12a8aaca563e8fdb9d4846b73833f4b699e8b9",
+      "merge": "8fc53ae7456db4a65e34e976ef3bec71f62c9d64",
+      "tree": "58d0b0588f327830884a3e52eef426043c78a510",
+      "red": {
+        "run": 46481566637,
+        "failed": 4,
+        "passed": 3,
+        "exit": 101
+      },
+      "green": {
+        "run": 46482881776,
+        "job": 142074616382,
+        "passed": 7,
+        "failed": 0,
+        "jobs_pass": 7
+      },
+      "post_merge_ci": 46490034162,
+      "post_merge_jobs_pass": 7,
+      "debt": "directed native IPC and SEC-S03 formal proof; no L2/L3 closure"
+    },
+    {
+      "pr": 119,
+      "package": "R25-F12-CREDIT-SLOT-01",
+      "scope": "ordinary completion credit slot unit physical charge",
+      "head": "fdaed7aea9fec010c5d37d25aba94f39372bce80",
+      "merge": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+      "tree": "81123999da7cfc37c6ee03b24ec2271e9c924831",
+      "original_patch_sha256": "a77fd03408837f5c13e1cd88d3bfbbd60bb13f263024fc96b0b6cc39f2947e0b",
+      "original_archive_sha256": "33dcc9c0722be32920fdbadcb9121d57019340b677ad20ec180a99417da67145",
+      "red": {
+        "passed": 22,
+        "failed": 2,
+        "ignored": 0,
+        "exit": 101
+      },
+      "green": {
+        "passed": 66,
+        "failed": 0,
+        "ignored": 0,
+        "exit": 0
+      },
+      "ci": {
+        "run": 46490857721,
+        "jobs_pass": 7,
+        "host_job": 142102741264,
+        "host_test_executions": 4521,
+        "host_fail": 0,
+        "host_ignored": 3
+      },
+      "debt": "F12 native dual-ledger authority and physical proof; no L2/L3 closure"
+    }
+  ],
+  "pending": [
+    {
+      "pr": 120,
+      "package": "R44-SINGLE-TLS-SECURITY-MIGRATION-01",
+      "scope": "11 local TLS security tests and explicit feature coverage in existing CI",
+      "source_private_commit": "1217b7bbb1e766e8cfdd787031f413033eb8173a",
+      "source_patch_sha256": "d0e8a92a75c35df47078616c8e743988a1bf7124f3ef8647886c9c02418eb54f",
+      "archive_sha256": "4f0912eb745a55700227f387c62db829f3fa75540160341e5ce44ac2430293e3",
+      "four_parts_verified": true,
+      "archive_members_not_extracted": true,
+      "original_candidate_head": "afb4f96093281a9120d7cc26bef920a91bd41cc4",
+      "failed_ci": 46491341352,
+      "reason": "workflow insertion string replacement expanded $' causing invalid YAML; zero jobs",
+      "corrected_head": "36f95042718ec37b0b79302ffabb8c921de8f32a",
+      "corrected_workflow_blob": "7e809e75e81241a1fc466cf5c1fa022ab13c57c6",
+      "ci": 46491782462,
+      "ci_state": "in_progress",
+      "ci_pass_jobs": 3,
+      "draft": true,
+      "delta_lines": 420,
+      "old_base": "8fc53ae7456db4a65e34e976ef3bec71f62c9d64",
+      "next": "check corrected CI; extract original logs; reconcile latest base; preserve legacy coverage; no blind merge"
+    }
+  ],
+  "other_blockers": [
+    "F13 native CAP_GRANT requires single group audit authority reservation interface and exact group identity; no authorization to expand worker file scope until main coordination",
+    "HAL R24 corrected stack evidence received per worker; not independently reconstructed",
+    "F05/F06 new carrier REDO preimage defect reported; directed native evidence incomplete",
+    "F15 and static proof evidence not all verified; no new formal closure"
+  ],
+  "L1_merged": 2,
+  "L2_merged": 0,
+  "L3_new_closures": 0,
+  "formal_gates": {
+    "G0": "pending review",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN formal",
+    "G5": "NOT_RUN"
+  },
+  "stop": false
+}
