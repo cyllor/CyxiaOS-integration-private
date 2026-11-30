@@ -1,0 +1,111 @@
+{
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "supplement_id": "R46-HAL-STACK-PROOF-CORRECTION-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "94d0de26-2740-832f-b69a-94c88ead43a3",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "8e8fb636c35882218567f223f863580d4396b7a4",
+  "base_tree": "142a8b86e751fdbee215004d07603626d0e2d8ba",
+  "original_candidate_tree": "672fab831944ce24d1731794fa64c8e8081117fc",
+  "corrected_candidate_tree": "43239f902366409151a5666942ba4f5677dd4f73",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 2.1.2 / EL1 stack",
+    "F08 SEC-D02/A01",
+    "F09 main 8.7"
+  ],
+  "whitelist": [
+    "crates/platform-virt/src/fdt.rs",
+    "crates/platform-virt/tests/fdt.rs"
+  ],
+  "patches": [
+    {
+      "path": "candidates/R24-HAL-DTB-IDENTITY-01/patch.diff",
+      "ref": "ff5112414c657fa9be7b8f5c1c1aced0b40bf1a7",
+      "bytes": 13906,
+      "sha256": "4d8aef713768733f1108f2b097b14fdf5210123b3332024f98f90a04b759a068"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r46/stack-correction/r46-stack-correction.patch",
+      "ref": "ff5112414c657fa9be7b8f5c1c1aced0b40bf1a7",
+      "bytes": 7685,
+      "sha256": "bd1fe09ed21d95e4ae0ede1e48b309f9188dc7b5deeeba56adacbbeae05a6d87"
+    }
+  ],
+  "apply": "Apply original patch first, then correction; do not apply original alone. Combined alternative is in new evidence archive. Independently verify tree.",
+  "files": [
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r46/stack-correction/stack-candidate-1g.log",
+      "ref": "90318e68e425fc6d7b1d9b3daa490627955c74e9",
+      "bytes": 528,
+      "sha256": "7958480b02b55adf60148a0b50099a223b2795dadb7279816582ffd192448e1d"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r46/stack-correction/resident-stock.log",
+      "ref": "433b03cde2f59069e45eee87ca7f11cf3c47a3b8",
+      "bytes": 474,
+      "sha256": "a9ca77214338277b9769bc907424de5b0ace11f14f4c09743090cc8d2322d49b"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r46/stack-correction/resident-patched.log",
+      "ref": "227492f2f3efcb549ff395b3e315a96d8f048efc",
+      "bytes": 480,
+      "sha256": "fc7c1277d9eaf0bb98df3f434e6bda0e77811667617ec3345715b538036f29f9"
+    }
+  ],
+  "verified_local_results": {
+    "red": {
+      "pass": 23,
+      "fail": 8,
+      "ignored": 0,
+      "exit": 101
+    },
+    "original_green": {
+      "pass": 180,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "corrected_green": {
+      "pass": 180,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "release_stack_original": "FAIL unmeasured br x11",
+    "release_stack_corrected": {
+      "exit": 0,
+      "execution_bound": 12848,
+      "irq_bound": 1248,
+      "emergency_bound": 288,
+      "formal_verdict": false
+    },
+    "smp_dtb": {
+      "stock": 7,
+      "patched": 7,
+      "independent_recheck_exit": 0,
+      "timeout_excluded": 1
+    },
+    "release_resident": {
+      "stock_exit": 0,
+      "patched_exit": 0,
+      "scope": "SECURE_DEGRADED, missing_startup_authority, no signed production"
+    }
+  },
+  "historical_archive_ref": "f90aaf9fbdc7c93f6712ddeeec7284dfae925aa5",
+  "new_full_evidence": {
+    "name": "CyxiaOS-R46-HAL-STACK-PROOF-CORRECTION-01-evidence.zip",
+    "bytes": 811889,
+    "sha256": "d6ffebabe110d071d6030a69deaca568decf9ae4a33f370581da12a6978c4fc2",
+    "private_remote": "PENDING",
+    "local_verified_files": 235
+  },
+  "remaining": [
+    "full new archive private transfer and independent main review",
+    "new corrected candidate full CI",
+    "formal STATIC_EL1 proof and signed production load",
+    "x86/physical validation"
+  ],
+  "status": "PARTIAL_NEW_EVIDENCE_HANDOFF; DO_NOT_INTEGRATE_BEFORE_MAIN_REVIEW",
+  "formal_closed": 0
+}
