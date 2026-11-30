@@ -1,0 +1,82 @@
+{
+  "package_id": "F13-F5A63DC7-MKDIR-RECEIPT-OBJECT-BINDING-REVIEW-01",
+  "assignment": "R44-F13-NATIVE-FILE-GRANT-AUDIT-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "9fbc852b-41e0-832b-ad7f-d5fd558f4c98",
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "patch": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "source_tree": "81123999da7cfc37c6ee03b24ec2271e9c924831",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "clauses": [
+    "F13 主§2.5/2.5.1, 13.11–13.12.1, 安§0.7/0.9",
+    "F05 主§9.6.1"
+  ],
+  "production_changes": [],
+  "dependencies": [
+    "R33 integrated",
+    "shared sole audit authority interface unresolved; main coordination required",
+    "exact committed object binding before publication; no shared ABI changes"
+  ],
+  "primary_archive": {
+    "format": "tar.xz",
+    "bytes": 10528,
+    "sha256": "d4f3753ffd40f3185fdef33dc79b28bb1030901a574515450d1441fc27661610",
+    "files": 33,
+    "internal_manifest": "primary-manifest.json",
+    "verified_readback_at": "48b61863ac3cfa09e6aa22be0716ad103d12d052",
+    "parts": [
+      {
+        "file": "part-00.b64",
+        "decoded_bytes": 3000,
+        "sha256": "2219f7f7e8731ec012140e190af9d0c67e1d2c088bc87891640895640f51e964"
+      },
+      {
+        "file": "part-01.b64",
+        "decoded_bytes": 3000,
+        "sha256": "7ebb46a62b8772b3b441d975e7179cd326fe00278764acb7ebe7166807750f41"
+      },
+      {
+        "file": "part-02.b64",
+        "decoded_bytes": 3000,
+        "sha256": "1f72a62e9501434ef6721fb20da6672ee4337e9be1777307633c8f5e3651f7b1"
+      },
+      {
+        "file": "part-03.b64",
+        "decoded_bytes": 1528,
+        "sha256": "f89b6919e9ee3e8bdca99afab3de3ce63ae09bcc93febd94a08dc083b9662460"
+      }
+    ]
+  },
+  "auxiliary_local_zip": {
+    "bytes": 60317,
+    "sha256": "3b6bebb0c58e8287e8e9492d8ee2da24bdc88d93157a2b1998cfaa568b4489ab",
+    "not_uploaded": true
+  },
+  "tests": {
+    "regression": {
+      "passed": 148,
+      "failed": 0,
+      "ignored": 1
+    },
+    "strict_coverage_exit": 0,
+    "diagnostic_normal_exits": [
+      0,
+      0
+    ],
+    "strict_red_exits": [
+      101,
+      101
+    ],
+    "strict_red_failed_tests": 1,
+    "unexpected_mismatches_accepted": 3,
+    "green": "NOT_RUN",
+    "native_fault_injection": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "existing_ci_run": 46492051395,
+    "existing_ci_jobs": "7/7 success"
+  },
+  "limitations": "Host fixture uses real committed MKDIR receipt and extracted native predicates; protected-result fault injection only. No demonstrated native or externally reachable fault, no production fix or formal closure. Exact output binding and audit reservation lifecycle need main coordination."
+}
