@@ -1,0 +1,84 @@
+{
+  "package_id": "F13-F5A63DC7-SELECTOR-FENCE-CAPACITY-REVIEW-01",
+  "assignment": "R44-F13-NATIVE-FILE-GRANT-AUDIT-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "4a50d62f-a47c-832b-8179-dea0c124e9cf",
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "patch": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "source_tree": "81123999da7cfc37c6ee03b24ec2271e9c924831",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "clauses": [
+    "F13 主§2.5/2.5.1 安§0.3/0.7",
+    "F06 主§9.10.2",
+    "F05 主§9.6.1"
+  ],
+  "production_changes": [],
+  "primary_archive": {
+    "format": "tar.xz",
+    "bytes": 12512,
+    "sha256": "9a3577db97d3137033705735a06f7005d6f7371f4234338963a37713dc813e7a",
+    "files": 28,
+    "internal_manifest": "primary-manifest.json",
+    "verified_readback_at": "77e7c9eca143e81f0f31fd8af5da8a08390e7418",
+    "parts": [
+      {
+        "file": "part-00.b64",
+        "decoded_bytes": 3000,
+        "sha256": "7bd8e1ea2affef1b63c0be2fa02751b5fc5879af73a0ea198eeedb392c2b0185"
+      },
+      {
+        "file": "part-01.b64",
+        "decoded_bytes": 3000,
+        "sha256": "d00ad179b2441a55f305f9324b064011ee5dd64c39c9219fbf451ee112f83427"
+      },
+      {
+        "file": "part-02.b64",
+        "decoded_bytes": 3000,
+        "sha256": "f0c984c4c0955f5324f16a228fcffac7b4639010c76187c0889b4ff6a89a1b26"
+      },
+      {
+        "file": "part-03.b64",
+        "decoded_bytes": 3000,
+        "sha256": "c78fd04d28ed7ba2f387a395f798e8e42b7ded8f282675f807d9c95e4b2f1d69"
+      },
+      {
+        "file": "part-04.b64",
+        "decoded_bytes": 512,
+        "sha256": "8c34bfdb49f077b70bd2d200d2b29422c52954504909f1cee474f0febe9488db"
+      }
+    ]
+  },
+  "full_zip": {
+    "bytes": 46673,
+    "sha256": "41f2bb0d391b4c2eabe4bb7640b8e3894cdab64531937eda8e0dba83fd8af121",
+    "not_uploaded": true
+  },
+  "tests": {
+    "regression": {
+      "passed": 82,
+      "failed": 0,
+      "ignored": 0
+    },
+    "coverage_exit": 0,
+    "probe_compile_exit": 0,
+    "normal_exits": [
+      0,
+      0
+    ],
+    "comparison_exit": 0,
+    "strict_red_exits": [
+      101,
+      101
+    ],
+    "distinct_failed_assertions": 1,
+    "green": "NOT_RUN",
+    "native_interleaving": "NOT_RUN",
+    "native_restore": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "limitations": "Extracted real native functions with controlled completed CPU3 turn; quiescence and durable retirement fixture. No native thread scheduling, journal append, actual durable restore failure or unauthorized grant demonstrated."
+}
