@@ -1,0 +1,90 @@
+{
+  "classification": "FIXTURE_ONLY_CANDIDATE_NOT_AUTHORIZATION",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "candidate_tree": "e2b02b50989e46c2d05090c9997a796d88c70b0f",
+  "prior_candidate": "ecb29416a183648abb9b700127f76ae10b57907f",
+  "prior_candidate_tree": "8c9abc7342a26a93fb179a18edcde00dacfa4234",
+  "supersedes": "R42-MAIN-CARRIER-METADATA-01 if later independently accepted; not retired or merged now",
+  "design_refs": [
+    "F05 main 9.2, 9.2.1",
+    "F06 main 9.8/9.8.1"
+  ],
+  "independent_diagnostic": "6f1efd0e9bf2e0ed8722d2d975b2b1c3648a0de0",
+  "red": {
+    "passed": 18,
+    "failed": 8
+  },
+  "green": {
+    "passed": 26,
+    "failed": 0
+  },
+  "adjacent": {
+    "passed": 29,
+    "failed": 0
+  },
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "evidence_files": [
+    {
+      "name": "carrier-red-tree.txt",
+      "bytes": 41,
+      "sha256": "fd5f2c32a53fc163a1d7e1fc575b167b4bc627e33dd6a82e3b10865cf7224f47"
+    },
+    {
+      "name": "carrier-red.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "name": "carrier-red.log",
+      "bytes": 9033,
+      "sha256": "b84e56ea833bcf9e02ee9375c7790a06567ac9dd3c9fb1b7de07d53346154e4d"
+    },
+    {
+      "name": "carrier-green-tree.txt",
+      "bytes": 41,
+      "sha256": "f14d6e986ac8db53540c9705f891e9d8d97006be1ed5f8d7384e83a871d262a4"
+    },
+    {
+      "name": "carrier-green.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "carrier-green.log",
+      "bytes": 3409,
+      "sha256": "b8a2d8f09dcba10366da4e06148cc71b5585d38d729479e7b459fcd810a094af"
+    },
+    {
+      "name": "carrier-r43-increment.patch",
+      "bytes": 4686,
+      "sha256": "a85d536cb63e2177a72de6e33a5150127d38fdf947f4bc080a5a38299a2e85c2"
+    },
+    {
+      "name": "carrier-r43-combined.patch",
+      "bytes": 17878,
+      "sha256": "a780f13719ce000091d46fa6eb4d7a0c4c1a49ab62a07ddb279c350a478e0d09"
+    },
+    {
+      "name": "test_package_v020_recovery_store.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "test_package_v020_recovery_store.log",
+      "bytes": 633,
+      "sha256": "acf765a3b74c52175eb23dae783acba1345e4ae7e8ed54f88bc37f1b833fb6aa"
+    },
+    {
+      "name": "test_v020_snapshot_envelopes.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "test_v020_snapshot_envelopes.log",
+      "bytes": 4613,
+      "sha256": "22f4ea7a6e3400817537a6af4059d17847007a0a71d53c4035fafd46e2e5bee4"
+    }
+  ]
+}

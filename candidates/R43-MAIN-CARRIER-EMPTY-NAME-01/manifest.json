@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "package_id": "R43-MAIN-CARRIER-EMPTY-NAME-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "tools/build_v020_role_recovery_fixture.py",
+    "tools/test_build_v020_role_recovery_fixture.py"
+  ],
+  "patch_sha256": "a780f13719ce000091d46fa6eb4d7a0c4c1a49ab62a07ddb279c350a478e0d09",
+  "evidence_sha256": "e8716fa66bc90a842a06398e754dee2db2b81098a5af8bb2d418b8dee5c4002c",
+  "tests": [
+    {
+      "command": "PYTHONPATH=tools PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tools -p test_build_v020_role_recovery_fixture.py -v (R42 implementation + R43 tests)",
+      "exit_code": 1,
+      "source_tree_sha": "0b9f68cd07ec2c25943af4c0ea5da93592763048",
+      "result": "FAIL"
+    },
+    {
+      "command": "PYTHONPATH=tools PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tools -p test_build_v020_role_recovery_fixture.py -v",
+      "exit_code": 0,
+      "source_tree_sha": "e2b02b50989e46c2d05090c9997a796d88c70b0f",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tools -p test_package_v020_recovery_store.py -v",
+      "exit_code": 0,
+      "source_tree_sha": "e2b02b50989e46c2d05090c9997a796d88c70b0f",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tools -p test_v020_snapshot_envelopes.py -v",
+      "exit_code": 0,
+      "source_tree_sha": "e2b02b50989e46c2d05090c9997a796d88c70b0f",
+      "result": "PASS"
+    }
+  ]
+}
