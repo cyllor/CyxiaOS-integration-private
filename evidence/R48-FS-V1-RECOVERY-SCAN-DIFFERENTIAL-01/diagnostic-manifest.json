@@ -1,0 +1,69 @@
+{
+  "schema": "cyxia-diagnostic-handoff/v1",
+  "state": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "package_id": "R48-FS-V1-RECOVERY-SCAN-DIFFERENTIAL-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "66ff56fc-93b8-832d-a5a0-c495e61fd205",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "afe945f988adc757e8ccde7092403ca8cd1fc194",
+  "source_tree_sha": "2275c2ff1b5d058681fa48b96113f8dd61e9a88e",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F05 §9.4–9.5 SEC-F05 SEC-F09; F06 §9.10",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "modified_files": [],
+  "patch": null,
+  "source_artifact_id": 15423253561,
+  "ci_run": 46512901887,
+  "evidence": {
+    "format": "tar.xz",
+    "length": 7480,
+    "sha256": "2117acd9743c869cf48c2e2e79cee7e528640038d8fbf64ca1e6d77c54e3d7d8",
+    "parts": [
+      {
+        "path": "evidence/R48-FS-V1-RECOVERY-SCAN-DIFFERENTIAL-01/evidence.tar.xz.part000",
+        "length": 1500,
+        "blob": "dc5b4f176255a784da66ae36127234d732c5d05d",
+        "sha256": "65ef1a050985d22fff07d24436a46aeddf53717ef32f41b5ae6a97c522714af1"
+      },
+      {
+        "path": "evidence/R48-FS-V1-RECOVERY-SCAN-DIFFERENTIAL-01/evidence.tar.xz.part001",
+        "length": 1500,
+        "blob": "08dd71709e54011435455065564261117731f579",
+        "sha256": "125f1a9cd24f5b755c01b13a7a232903a7c46b8313d9e2579d2edcbadcdf6536"
+      },
+      {
+        "path": "evidence/R48-FS-V1-RECOVERY-SCAN-DIFFERENTIAL-01/evidence.tar.xz.part002",
+        "length": 1500,
+        "blob": "dadeef7eec795fbcbbd51c0a20647e2f96068a33",
+        "sha256": "7221346850f33ed7d785ec51afe42507a2308ae5a649b581f8f8d5ad81402097"
+      },
+      {
+        "path": "evidence/R48-FS-V1-RECOVERY-SCAN-DIFFERENTIAL-01/evidence.tar.xz.part003",
+        "length": 1500,
+        "blob": "e2f7fa279e3aae5912a4a8e342602fc56e45e115",
+        "sha256": "3f343e4aaa399fc508a6d12c1022afbd8e44ed0588dc595b2762ad223bdf763f"
+      },
+      {
+        "path": "evidence/R48-FS-V1-RECOVERY-SCAN-DIFFERENTIAL-01/evidence.tar.xz.part004",
+        "length": 1480,
+        "blob": "ad288987690300027527cba8fdb427ab9a751878",
+        "sha256": "dff6e0a299744dc6fa0b83ca15cc1721c33be9ab78f8f08b43b23958a38f1361"
+      }
+    ]
+  },
+  "dependency": "R47 media archive sha256 0bd5dc28d4c42ad3f8888d2a6681856a3a14b26d910fb01bbca33640f3e725e2 (local attachment; reproduction via R47 logs)",
+  "tests": {
+    "rust_build": 0,
+    "external_scan_build": 0,
+    "prior_media_scan_matches": 5,
+    "mutations": 8,
+    "strict_rejections": 6,
+    "diagnostic_equivalence_assertion_exit": 1,
+    "python_tests_pass": 71,
+    "wire_vectors_pass": 61,
+    "rust_library_tests": "TIMEOUT compilation; no exit",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "formal_closures": 0
+}
