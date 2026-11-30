@@ -1,0 +1,55 @@
+{
+  "package_id": "R43-MAIN-CARRIER-INIT-01",
+  "status": "CANDIDATE_ONLY_NOT_AUTHORIZATION",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "base_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 main 9.2.1 and SEC-F04",
+    "F06 main 9.8.4"
+  ],
+  "dependency": {
+    "commit": "ecb29416a183648abb9b700127f76ae10b57907f",
+    "path": "candidates/R42-MAIN-CARRIER-METADATA-01/patch.diff",
+    "sha256": "aed33c7897498de14d05f11e3894897515b8895aa17b165123adc38316eaf686",
+    "tree": "8c9abc7342a26a93fb179a18edcde00dacfa4234"
+  },
+  "apply_order": "Apply the R42 full patch first, then this complete incremental patch; git write-tree must equal final_tree",
+  "patch_sha256": "1e533bdd7e65e79cbfebb80a9f7d56cfda6e46048d05e91f359cb6434ac3c0ac",
+  "patch_bytes": 4674,
+  "final_tree": "8e97af86e145124f5ee4d20f476bae4d0095c499",
+  "combined_patch_sha256": "ead0589a78e9ab45f785ba503945a6458fa2a51f8be7cab914086e49bdfd75d4",
+  "evidence": {
+    "path": "evidence/R43-MAIN-CARRIER-INIT-01/logs.tar.xz.b64",
+    "encoding": "base64",
+    "bytes": 2200,
+    "sha256": "48d79d14857f92d038b826e56ba6ffbc14e81e40ba32eb47acbed582541ade36"
+  },
+  "tests": {
+    "zero_red": {
+      "exit": 1,
+      "failures": 2
+    },
+    "name_red": {
+      "exit": 1,
+      "failed_subcases": 9
+    },
+    "final": {
+      "fixture": 21,
+      "carrier": 3,
+      "snapshot": 26,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "source_artifact": 15381287722,
+  "source_artifact_sha256": "3b47e84355956cbb47478757930d3d6351a53c794a1925afad925562da687959",
+  "authorization": "none; evidence and candidate only",
+  "next": "full signed fixture boot; trusted writer setup"
+}

@@ -1,0 +1,82 @@
+diff --git a/tools/build_v020_role_recovery_fixture.py b/tools/build_v020_role_recovery_fixture.py
+index 20044d6..c0b5085 100644
+--- a/tools/build_v020_role_recovery_fixture.py
++++ b/tools/build_v020_role_recovery_fixture.py
+@@ -79,9 +79,14 @@ def checked_carrier_metadata(initial, donor, locator: bytes) -> dict[int, bytes]
+     inode_id, name_len, reserved, entry_generation = struct.unpack_from("<IHHQ", entry)
+     name = entry[16:16 + name_len]
+     require(inode_id == 1 and entry_generation == generation and reserved == 0
+-            and 1 <= name_len <= 108 and not any(entry[16 + name_len:124])
+-            and b"\0" not in name and b"/" not in name and crc_ok(entry, 124),
++            and 1 <= name_len <= 63 and not any(entry[16 + name_len:124])
++            and b"\0" not in name and b"/" not in name and name not in (b".", b"..")
++            and crc_ok(entry, 124),
+             "carrier directory entry does not bind the checked inode generation")
++    try:
++        name.decode("utf-8", errors="strict")
++    except UnicodeDecodeError as error:
++        raise ValueError("carrier directory name must be strict UTF-8") from error
+     for other in range(0, root_size, dir_bytes):
+         if other == offset:
+             continue
+@@ -118,6 +123,14 @@ def provision_disk(seed: Path, carrier: Path, output: Path, envelope: bytes) ->
+         # All four allocation pages belong to the checked bitmap. Do not
+         # silently import allocations from a different donor filesystem.
+         carrier_metadata = checked_carrier_metadata(initial, donor, locator)
++        # The fixture graft creates an empty carrier. Its extent is newly
++        # allocated in the seed; never publish stale seed bytes or silently
++        # discard a donor payload. Do not modify either input image.
++        for block in (first_block, first_block + 1):
++            donor.seek(block * BLOCK_BYTES)
++            require(donor.read(BLOCK_BYTES) == bytes(BLOCK_BYTES),
++                    "prepared recovery carrier must contain only zero bytes")
++            carrier_metadata[block] = bytes(BLOCK_BYTES)
+         for block in range(BITMAP_START, INODE_START):
+             start = (block - BITMAP_START) * BLOCK_BYTES
+             carrier_metadata[block] = bytes(expected[start:start + BLOCK_BYTES])
+diff --git a/tools/test_build_v020_role_recovery_fixture.py b/tools/test_build_v020_role_recovery_fixture.py
+index 1385ea3..a5f92b8 100644
+--- a/tools/test_build_v020_role_recovery_fixture.py
++++ b/tools/test_build_v020_role_recovery_fixture.py
+@@ -95,6 +95,41 @@ class CarrierBitmapTest(unittest.TestCase):
+             provision_disk(self.seed, self.donor, self.output, self.config)
+         self.assertFalse(self.output.exists())
+ 
++    def test_reused_seed_extent_is_zeroed(self):
++        first = 32767
++        self.carrier(first)
++        self.write(self.seed, first * BLOCK_BYTES, b"S" * (2 * BLOCK_BYTES))
++        self.write(self.seed, (first + 2) * BLOCK_BYTES, b"N" * BLOCK_BYTES)
++        provision_disk(self.seed, self.donor, self.output, self.config)
++        self.assertEqual(self.read(self.output, first, 2 * BLOCK_BYTES), bytes(2 * BLOCK_BYTES))
++        self.assertEqual(self.read(self.seed, first, 2 * BLOCK_BYTES), b"S" * (2 * BLOCK_BYTES))
++        self.assertEqual(self.read(self.output, first + 2), b"N" * BLOCK_BYTES)
++
++    def test_nonempty_donor_carrier_rejected(self):
++        self.carrier(ROOT + 1)
++        self.write(self.donor, (ROOT + 2) * BLOCK_BYTES + BLOCK_BYTES - 1, b"X")
++        self.rejected()
++
++    def test_noncanonical_carrier_names_rejected(self):
++        self.carrier(ROOT + 1)
++        for name in (b".", b"..", b"a" * 64, b"a" * 108,
++                     b"\xc0\xaf", b"\xed\xa0\x80", b"\x80", b"\xf4\x90\x80\x80", b"\xe2\x82"):
++            with self.subTest(name=name):
++                self.write(self.donor, ROOT * BLOCK_BYTES,
++                           _seal(struct.pack('<IHHQ', 1, len(name), 0, 1) + name, 128, 124))
++                try:
++                    self.rejected()
++                finally:
++                    self.output.unlink(missing_ok=True)
++
++    def test_canonical_multibyte_carrier_name(self):
++        self.carrier(ROOT + 1)
++        name = "文".encode("utf-8") * 21
++        self.write(self.donor, ROOT * BLOCK_BYTES,
++                   _seal(struct.pack('<IHHQ', 1, len(name), 0, 1) + name, 128, 124))
++        provision_disk(self.seed, self.donor, self.output, self.config)
++        self.assertEqual(self.read(self.output, ROOT, 128), self.read(self.donor, ROOT, 128))
++
+     def test_missing_donor_bit(self):
+         self.carrier(32767)
+         self.setbit(self.donor, 32768, False)
