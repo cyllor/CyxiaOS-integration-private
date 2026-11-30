@@ -2,6 +2,10 @@
 
 This repository is private. It stores candidate patches, evidence and authorization records for the single CyxiaOS integration coordinator. Do not copy private design packages, credentials or evidence to the public CyxiaOS repository.
 
+## Queue branch protocol
+
+Each specialist may create only a unique `candidate/<task-id>/<package-id>` branch from the current `main` and put its complete, immutable candidate files there. It must return the exact branch and commit SHA. Another specialist must never alter that branch. The main coordinator reads the private ref and verifies every byte and digest, then records processing separately. Git branch presence is durable discovery, not authorization or a FIFO guarantee; no participant may delete a candidate before the coordinator has recorded a verified terminal result. The 15 task prompts have been updated to use this private handoff and preserve their original public-repository write prohibition.
+
 ## Layout
 
 - `candidates/<package-id>/manifest.json`: one immutable package identity and exact source, patch and evidence digests.
