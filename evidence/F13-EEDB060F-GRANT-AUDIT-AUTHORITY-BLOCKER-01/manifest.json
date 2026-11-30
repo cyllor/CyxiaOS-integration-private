@@ -1,0 +1,211 @@
+{
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "package_id": "F13-EEDB060F-GRANT-AUDIT-AUTHORITY-BLOCKER-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "e84c2c30-f74c-832f-a0fd-3d679ad73eb2",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_ref": "work/v0301-refactor-r01",
+  "base_sha": "eedb060f998d2f47d15e2713eb76bdf5087bcc31",
+  "source_tree": "e94430f0d581f19dcc4ce79f622b2036d05c8458",
+  "tested_artifact_commit": "33f336ef65dcd0f10f0284d7d53f4425d711f5a3",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 main 2.5.1,13.11–13.12.1; security annex 0.9",
+    "F05 main 9.6.1"
+  ],
+  "assignment": "R44-F13-NATIVE-FILE-GRANT-AUDIT-01 (merged; preimages verified; BLOCKED_SHARED_AUDIT_AUTHORITY)",
+  "patch": null,
+  "production_files_modified": [],
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 9248,
+    "sha256": "7cf56c1b48ed048a03841359166f16f83fb4aa7c5158405b20b31c42a4920e87",
+    "parts": [
+      {
+        "name": "part-00.b64",
+        "bytes": 3000,
+        "encoded_bytes": 4000,
+        "sha256": "e91297280ff058aa7b4cc62260fff11b00ae837a642d0bfee585b0034609551d"
+      },
+      {
+        "name": "part-01.b64",
+        "bytes": 3000,
+        "encoded_bytes": 4000,
+        "sha256": "c68cc2cbbeaebdfdc3375ba0b8c9eef9346a0e76028f1a54e97a41813d27eb4b"
+      },
+      {
+        "name": "part-02.b64",
+        "bytes": 3000,
+        "encoded_bytes": 4000,
+        "sha256": "1b86b17969ed7377474663303bda5eec51283cc17d74f16300f530ab680c7b2b"
+      },
+      {
+        "name": "part-03.b64",
+        "bytes": 248,
+        "encoded_bytes": 332,
+        "sha256": "d605ab4ef5eb87c28efaaa05e7c7b5bf07d09dc26da1fde74850e4ba3fa73578"
+      }
+    ],
+    "files": [
+      {
+        "path": "audit-boundary.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "audit-boundary.log",
+        "bytes": 2708,
+        "sha256": "62d2d244ad16ea92950ab2e7146aa946dc45adb921c7ce7a101a96ab8cf4e5dc"
+      },
+      {
+        "path": "audit-boundary.py",
+        "bytes": 2609,
+        "sha256": "4bcd08800f1b052968ab180f6e31182def7e87d200383b474ea13aae3f660cd6"
+      },
+      {
+        "path": "contract-request.md",
+        "bytes": 3941,
+        "sha256": "28af174c454a113bf56d48fd4b34b0d6056db6d8dd39399a9ac33fd8ac515ea5"
+      },
+      {
+        "path": "design-verification.json",
+        "bytes": 1247,
+        "sha256": "852c67730148c51956bc27106fe38c1ca007d1c16fada62e07fc5349f095a93d"
+      },
+      {
+        "path": "durable-audit.log",
+        "bytes": 91,
+        "sha256": "4e5c92291d9c8671f3ab9657079930b5b9e3995498780849f1d8f08a75e847ae"
+      },
+      {
+        "path": "durable-audit.status",
+        "bytes": 151,
+        "sha256": "7d1389d33530ea49edb7e6b67d3a2e1dca13d2d7761f404a44e98ab68d02d69b"
+      },
+      {
+        "path": "handoff.json",
+        "bytes": 1528,
+        "sha256": "75f33f3d4c2333b86b3768d098b601cca7f20171079bea7f9cd5ba66fa0cac2a"
+      },
+      {
+        "path": "python-regression.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "python-regression.log",
+        "bytes": 157,
+        "sha256": "570503ff85b41bc77b4978669e99e4cd38d888a6c98147be48eeed0646bc7a66"
+      },
+      {
+        "path": "run-tests.sh",
+        "bytes": 1191,
+        "sha256": "ff7a82fe1a73c8a185ba86d016e7906536374f31806951f89a145fd47a11fc3a"
+      },
+      {
+        "path": "rust-regression.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "rust-regression.log",
+        "bytes": 4041,
+        "sha256": "4bf92e99725cb016a045acbec63ae7cab27f6af9bba7f1c6970fc177bc170c99"
+      },
+      {
+        "path": "setup.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "setup.log",
+        "bytes": 835,
+        "sha256": "9d03f83aa3c3b50ce7776cd0f7c8adf33d8ddc49a3bc32bf90958cecb581a976"
+      },
+      {
+        "path": "setup.sh",
+        "bytes": 711,
+        "sha256": "20c7b980a17a5118af9ff84268c9cadbcaf79de1150198cdf6a319a57dcc4e5f"
+      },
+      {
+        "path": "source-archive-verification.log",
+        "bytes": 108,
+        "sha256": "005a28d5657fd94e49ffb6b57d929899a2373b250176b98f5b3a7e0a943a7bea"
+      },
+      {
+        "path": "source-identity.json",
+        "bytes": 2272,
+        "sha256": "f7397bc5a70efe632d29467473273a394055424649631bf503c1a6cdf24f5c65"
+      },
+      {
+        "path": "trace.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "tree-after.log",
+        "bytes": 41,
+        "sha256": "1b02013df39c04a6e854bafc02b4bc0da1b566400d2dc7cee7b87dc75aabe4f6"
+      },
+      {
+        "path": "tree-before.log",
+        "bytes": 41,
+        "sha256": "1b02013df39c04a6e854bafc02b4bc0da1b566400d2dc7cee7b87dc75aabe4f6"
+      },
+      {
+        "path": "tree-delta.exit",
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "path": "tree-delta.log",
+        "bytes": 872,
+        "sha256": "fbe0f9bff7a451c3cd1e73c3303d111e3efc1e96e1edceae151b3b9bc8d4cbed"
+      },
+      {
+        "path": "tree-diff.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "tree-diff.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reassembly": "for f in part-00.b64 part-01.b64 part-02.b64 part-03.b64; do base64 -d \"$f\"; done > primary-evidence.tar.xz",
+    "omitted_full_local_only": [
+      {
+        "path": "trace.log",
+        "bytes": 84544,
+        "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+      },
+      {
+        "path": "SHA256SUMS",
+        "bytes": 2164
+      }
+    ],
+    "local_full_zip_bytes": 42120,
+    "local_full_zip_sha256": "bb3eecaf8f633292a1a66f8bd1efbe8be83563d5ace0faed519e5e28caa2688e"
+  },
+  "results": {
+    "rust_pass": 24,
+    "python_pass": 58,
+    "failed": 0,
+    "ignored": 0,
+    "durable_audit": "TIMEOUT, no exit code",
+    "rust_exit": 0,
+    "python_exit": 0,
+    "trace_exit": 0,
+    "static_inventory_exit": 0,
+    "red": "NOT_RUN",
+    "green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "ci_run": 46471602324,
+    "ci_preview_jobs_pass": 7,
+    "formal_closed": 0
+  },
+  "finding": "PR118 merged; actual production preimages and R33 predecessor compatible. Assigned native OPEN/MKDIR grant admission requires shared group CAP_GRANT reservation API. Existing CPU0 recovery pressure boolean and recovery-only records do not provide it, and FileClientGrant retains principal but not signed slot. Stop product modifications and request main-owned shared authority/identity mapping and reservation lifecycle. No replacement registry, no patch. See contract-request.md and audit-boundary.log."
+}
