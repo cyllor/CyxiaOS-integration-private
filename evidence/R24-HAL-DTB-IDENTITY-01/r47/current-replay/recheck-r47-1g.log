@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "stock": {
+      "correct": 7,
+      "total": 7
+    },
+    "patched": {
+      "correct": 7,
+      "total": 7
+    }
+  },
+  "runs": 14,
+  "uart_frames": 30,
+  "qmp_requests": 168,
+  "scope": "1 GiB native SMP fixture with disposable block, isolated net and host rng; no signed production or physical acceptance"
+}
