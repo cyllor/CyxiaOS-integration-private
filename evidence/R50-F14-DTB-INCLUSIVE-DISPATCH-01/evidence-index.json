@@ -1,0 +1,75 @@
+{
+  "package_id": "R50-F14-DTB-INCLUSIVE-DISPATCH-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "repository": "cyllor/CyxiaOS",
+  "classification": "COMPLETE_PC_PROJECTION_OF_ONE_PAIRED_RUN_ONLY_NOT_RAW_TRACE_NOT_INTEGRATION_CANDIDATE",
+  "start_head": "58ecb07ee56e4d49f915b99de690614ba72ad3e2",
+  "end_observed_head": "4daee1f85c24c820c095f7ea5dc1ea28dab5d79d",
+  "base_test_commit": "40af025818e762350b7061e693cb6f5253dc9438",
+  "base_tree": "458a827f4d344c86d518746337da345b8ddf54b7",
+  "hal_test_commit": "59fff35c8addec1b9732f89a8c58eaae6f758a26",
+  "hal_tree": "6ce299bfb77a02d08c726e7e7fa5fcb033296f3e",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 1.2/2.1",
+    "F12 3.5",
+    "F14 8.14/10/10.1",
+    "F15 11.6/11.6.1"
+  ],
+  "artifacts": {
+    "base_source": 15422289481,
+    "base_arm": 15423449462,
+    "hal_source": 15424150587,
+    "hal_arm": 15424175832,
+    "qemu": 15424361703,
+    "libs": 15278310146
+  },
+  "qemu_sha256": "8790698829cf1b94052c727c872c66519144d0a3763dcfd2cdb3a34370b86f47",
+  "archive": {
+    "encoding": "concatenate part 01 through 04 byte-for-byte, then standard base64 decode to focus.tar.xz",
+    "bytes": 10252,
+    "sha256": "36b67baa2b489b70402d98409d07db1552bc71d2b8d12bbcd6ba73766a81c3c7",
+    "parts": [
+      {
+        "name": "focus.01.b64",
+        "bytes": 3420,
+        "sha256": "3f5e8f98d70aba538dc00980c80d6f47d9eb2cb883cc560c8057396ae645e65e"
+      },
+      {
+        "name": "focus.02.b64",
+        "bytes": 3420,
+        "sha256": "eabdd72c56fd8f076b114bc6aa1f1bdb3a28e672c2a4036a86510726c61640ab"
+      },
+      {
+        "name": "focus.03.b64",
+        "bytes": 3420,
+        "sha256": "7e9cdac410dc063d64d2b6e5c60abfe2abb4b969daefc193fe5076c9cd8f46dc"
+      },
+      {
+        "name": "focus.04.b64",
+        "bytes": 3412,
+        "sha256": "535f176caa88e0195b0574dec71bc0dd06d53f5ea78714fc54adb7f340444f6d"
+      }
+    ]
+  },
+  "replay": [
+    "cat focus.0{1,2,3,4}.b64 | base64 -d > focus.tar.xz",
+    "sha256sum focus.tar.xz",
+    "mkdir focus; tar -xJf focus.tar.xz -C focus; cd focus; sha256sum -c SHA256SUMS",
+    "python -B replay.py BASE_DIAGNOSTIC_ELF HAL_DIAGNOSTIC_ELF # expected exit 0",
+    "F14_RED=1 python -B replay.py BASE_DIAGNOSTIC_ELF HAL_DIAGNOSTIC_ELF # expected exit 1"
+  ],
+  "actual": {
+    "qemu_runs": 4,
+    "host_tests_pass": 247,
+    "host_tests_skip": 1,
+    "host_tests_fail": 0,
+    "negative_pass": 7,
+    "base_total_dispatch": 167890,
+    "base_self_dispatch": 50832,
+    "hal_total_dispatch": 191779,
+    "hal_self_dispatch": 44645,
+    "raw_trace_records": 719338
+  },
+  "limitations": "One paired run complete ordered PC projection, standalone replay and original replay logs; full QEMU raw logs and full four-run bundle retained separately. Artifact ELFs required. All traces are debugger bounded, not retired instructions, physical timing, production p99 or proof closure. No product patch and no production change."
+}
