@@ -1,0 +1,239 @@
+{
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "package_id": "F13-908C6D1B-ADMIT-REPLAY-WIRE-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "daf7c3ec-6ac4-832f-977d-17d04d7b34f4",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_ref": "work/v0301-refactor-r01",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 2.5.1",
+    "F13 security annex 0.7",
+    "F05 9.6.1"
+  ],
+  "assignment": "R11-F13-01 READ_ONLY_REBASE_REQUIRED",
+  "patch": null,
+  "production_files_modified": [],
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 8116,
+    "sha256": "0eb8203d3b288ad8be664fe670dd752d44c291444e5fc791323a3f4db7377c8f",
+    "parts": [
+      {
+        "name": "part-00.b64",
+        "bytes": 3000,
+        "encoded_bytes": 4000,
+        "sha256": "01e45320284ce23f397f3595ffb05eb52e48451951c06c4743928ea882f1519b",
+        "blob": "6dc6df4699bc2758912a9d941b88cf5c6da79d44"
+      },
+      {
+        "name": "part-01.b64",
+        "bytes": 3000,
+        "encoded_bytes": 4000,
+        "sha256": "e23201fcdf7c1538622bac73139c01258898786ec019af6f51c5a8dce3eb096f",
+        "blob": "6a65f698d585c1a0a74e5540bb7ac769d1f0606e"
+      },
+      {
+        "name": "part-02.b64",
+        "bytes": 2116,
+        "encoded_bytes": 2824,
+        "sha256": "802c1175d9564e5a88e5271f5675d58a26fbcff748c17ea68bf7313c77a7f140",
+        "blob": "fb496e98472b6844c3bed06c52d7222772eea9b4"
+      }
+    ],
+    "files": [
+      {
+        "path": "commands.txt",
+        "bytes": 1183,
+        "sha256": "6cf2c2e263c5acbc31d5a6c62edeb835bab049724950a7cc90ce45699ac759f4"
+      },
+      {
+        "path": "probe.run1.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "file_admission_flow_v1.log",
+        "bytes": 1987,
+        "sha256": "480f2b47ab6fce59dd167ff26a6a77e25c330ebdde46516ba6bab8430e8e2a64"
+      },
+      {
+        "path": "rust-regression.log",
+        "bytes": 3476,
+        "sha256": "404f151617da6869ec815e7cd0b8575e62109a571f3101a11b739ec9eba3bdaf"
+      },
+      {
+        "path": "trace.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "probe.run2.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "file_auth_context_v1.log",
+        "bytes": 1868,
+        "sha256": "2a5d62534f99437f85208104ed1974be9ad2afc3d3db8e68913c7953b3b248a1"
+      },
+      {
+        "path": "python-regression.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "source-blobs.log",
+        "bytes": 446,
+        "sha256": "f44b4d893d2039335e4dd1d80123d566449e54b504c72f52ebcbdea1ceeae1cb"
+      },
+      {
+        "path": "file_auth_context_v1.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "probe.run2.log",
+        "bytes": 678,
+        "sha256": "e1cbaab09621307cf138a6f62c32ced64c910a996efef2ca1d33bc7c6d3929ce"
+      },
+      {
+        "path": "extract-reply.log",
+        "bytes": 185,
+        "sha256": "90bcf4931798b32768204322718f75a8be5a14ab68df52276bbcd33bb14abb5c"
+      },
+      {
+        "path": "python-regression.log",
+        "bytes": 157,
+        "sha256": "455830b3a1d52d15a9b4c52cfba5ba12374764b02dc9bc3661516a2be8469a07"
+      },
+      {
+        "path": "run-tests.sh",
+        "bytes": 1043,
+        "sha256": "df25ca5d7787d1d05beec3e576940067f9bdc066264546387bd88920a2e395a6"
+      },
+      {
+        "path": "source-identity.json",
+        "bytes": 594,
+        "sha256": "47ec1d19f59cb7a25a355e1d503707bef8162c01449aead1047740dd08332f7b"
+      },
+      {
+        "path": "probe-build.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "file_auth_v3.log",
+        "bytes": 1541,
+        "sha256": "d0ae63f3716f5aa201fe6bbc610bb74fb9aaba57e061eafd53291bc6bbf07126"
+      },
+      {
+        "path": "file_auth_v3.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "tree-after.log",
+        "bytes": 46,
+        "sha256": "b7f6c5d291da2f98ea9e59b43be9c790def8a771d558cae3dd8ba3913a9a15fb"
+      },
+      {
+        "path": "reply_projection.rs",
+        "bytes": 1716,
+        "sha256": "d1c134c49407883897fd31d5a2cd7696104de532f5675098c5c272892ee0d235"
+      },
+      {
+        "path": "handoff.json",
+        "bytes": 1712,
+        "sha256": "abafeb77c1305da31bc93fb6332d5f55ed91fffe4d4b0a3f9c7aee2e8647f4b0"
+      },
+      {
+        "path": "toolchain.log",
+        "bytes": 1545,
+        "sha256": "8032b43952533d11c2ba70d72919bca40cd64330e5314dff9ea496f857e78507"
+      },
+      {
+        "path": "probe.red.log",
+        "bytes": 678,
+        "sha256": "e1cbaab09621307cf138a6f62c32ced64c910a996efef2ca1d33bc7c6d3929ce"
+      },
+      {
+        "path": "probe.run1.log",
+        "bytes": 678,
+        "sha256": "e1cbaab09621307cf138a6f62c32ced64c910a996efef2ca1d33bc7c6d3929ce"
+      },
+      {
+        "path": "probe.red.exit",
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "path": "probe-cmp.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "tree-before.log",
+        "bytes": 46,
+        "sha256": "b7f6c5d291da2f98ea9e59b43be9c790def8a771d558cae3dd8ba3913a9a15fb"
+      },
+      {
+        "path": "probe-build.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "rust-regression.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "extract_reply.py",
+        "bytes": 1162,
+        "sha256": "383fcf9c8ccb1a005203503b79b30f5cc41cc26d41304fc6375429e2691563ef"
+      },
+      {
+        "path": "replay_probe.rs",
+        "bytes": 2980,
+        "sha256": "f5b292ecc4527ef419c6269d5d403bf96694bf86ad3cdb08a90e37ce646f30be"
+      },
+      {
+        "path": "file_admission_flow_v1.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "design-verification.json",
+        "bytes": 1041,
+        "sha256": "68bd676bfdbdbb050c2b0779293100d7e06008854003b70347e0b9eca79fcd66"
+      }
+    ],
+    "reassembly": "for f in part-00.b64 part-01.b64 part-02.b64; do base64 -d \"$f\"; done > transfer-evidence.tar.xz",
+    "scope": "All diagnostic source, extracted native reply projection, original targeted test logs, strict RED log, exit codes, execution and source/design verification. Full global trace.log and aggregate SHA256SUMS only in full local ZIP.",
+    "local_full_zip_sha256": "68590a55083be0228860f10323fe0fd3728b092d40e73f30ae7c1a9dd63a8673",
+    "local_full_zip_bytes": 42694
+  },
+  "results": {
+    "regression_pass": 121,
+    "regression_failed": 0,
+    "ignored": 0,
+    "diagnostic_normal_exits": [
+      0,
+      0
+    ],
+    "cmp_exit": 0,
+    "red_exit": 1,
+    "red_assertions_failed": 2,
+    "green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "trace_exit": 0,
+    "ci_run": 46427063802,
+    "ci_jobs_success": 7,
+    "formal_closures": 0
+  },
+  "finding": "Actual ledger returns original admission ID/time for exact same-digest replay with gate closed; actual extracted reply projection incorrectly retains current Stale/Deny verdict alongside nonzero original fields, rejected by actual wire encoder. Two strict RED cases; current verdict supplied by fixture, native reachability not established. Ledger and custody unchanged; fresh negative replies valid. Previously reported issue now independently reproduced."
+}
