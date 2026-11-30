@@ -1,0 +1,157 @@
+{
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "supplement_id": "R48-HAL-R47-FULL-EVIDENCE-TRANSFER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "base_sha": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "candidate_tree": "06e8a266db013fe8da570c73bf46afede9667d36",
+  "pr_head": "40568226503ce5f38e237111a35469e031d0fb43",
+  "source_archive": "CyxiaOS-R47-HAL-EXACT-HEAD-CORRECTED-REPLAY-01-evidence.zip",
+  "source_bytes": 1185264,
+  "source_sha256": "cbc74c53c78f172edb8d2bd772ad58fda3795ac6cab3537242d2ae548271173a",
+  "parts": [
+    {
+      "part": 1,
+      "start_line": 1,
+      "end_line": 512,
+      "offset": 0,
+      "bytes": 98304,
+      "sha256": "be886c6df7fa747268dd88cddbc4853478159ce26a7a62e45cf76960d68f416a",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-01.bin",
+      "blob_sha": "ac62e3cfc927b0eff55b5b2b64f6365d351263ef"
+    },
+    {
+      "part": 2,
+      "start_line": 513,
+      "end_line": 1024,
+      "offset": 98304,
+      "bytes": 98304,
+      "sha256": "ec2b62a1302534a0fe4d7cc1c0a65252bd90efd67ebb4fc7d7617c68079a34bb",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-02.bin",
+      "blob_sha": "8e0521aa544982a7067e541fa3393377902549d9"
+    },
+    {
+      "part": 3,
+      "start_line": 1025,
+      "end_line": 1536,
+      "offset": 196608,
+      "bytes": 98304,
+      "sha256": "26fdd57c2514f296c4065296ed77479a8189ded4454cc4a8a5abbcf0935c3a9b",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-03.bin",
+      "blob_sha": "6777b85708c0512d58c08ae597bce968983ca215"
+    },
+    {
+      "part": 4,
+      "start_line": 1537,
+      "end_line": 2048,
+      "offset": 294912,
+      "bytes": 98304,
+      "sha256": "e3b0a9531851ad3be7a987853a3effc969f1297b4e62c021b7f40d1cd2556709",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-04.bin",
+      "blob_sha": "dc5edbebdc361f46488b4c9ed6717c3723be9b95"
+    },
+    {
+      "part": 5,
+      "start_line": 2049,
+      "end_line": 2560,
+      "offset": 393216,
+      "bytes": 98304,
+      "sha256": "631686ab0c4ed65acc539346c7fffbfc443488b11bbae6383aff98625e3b8aef",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-05.bin",
+      "blob_sha": "463e895f4171d8c13eb20050e7c08e80a6d0c480"
+    },
+    {
+      "part": 6,
+      "start_line": 2561,
+      "end_line": 3072,
+      "offset": 491520,
+      "bytes": 98304,
+      "sha256": "d58d291d88702838905e7cbfc6f775b4cc86baa7b9cfccebbda6fea753f77a4f",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-06.bin",
+      "blob_sha": "f0ea8838c19b9da4649981505947c01e5f49b60d"
+    },
+    {
+      "part": 7,
+      "start_line": 3073,
+      "end_line": 3584,
+      "offset": 589824,
+      "bytes": 98304,
+      "sha256": "9e9a45a9f40a03303c27ecd8244526ff75ea7f37dec02c936587d3a7ca34c0cc",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-07.bin",
+      "blob_sha": "83b98c5447b330419739de1a91a870106581a119"
+    },
+    {
+      "part": 8,
+      "start_line": 3585,
+      "end_line": 4096,
+      "offset": 688128,
+      "bytes": 98304,
+      "sha256": "6731ea2e669349f9b2e419d346d4b78aa44bd03e017fbf3b7ba15075e016b7fa",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-08.bin",
+      "blob_sha": "73283958054bb6fd06df04edbe84d28f68d193e1"
+    },
+    {
+      "part": 9,
+      "start_line": 4097,
+      "end_line": 4608,
+      "offset": 786432,
+      "bytes": 98304,
+      "sha256": "2608a684d6debae71916be9f01800e6163985ec42ae4f04c774b7a539ec9a0b3",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-09.bin",
+      "blob_sha": "3f19185b1297748e065fe5e731d55a0e3592ce5c"
+    },
+    {
+      "part": 10,
+      "start_line": 4609,
+      "end_line": 5120,
+      "offset": 884736,
+      "bytes": 98304,
+      "sha256": "ad7cbf754feedf93aa9bf641a2a0c42a3ba851078ce8c5bb7cfa6f32e2ee4ec9",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-10.bin",
+      "blob_sha": "6f074eb3a082108a1193f27707ef9fe503d212e6"
+    },
+    {
+      "part": 11,
+      "start_line": 5121,
+      "end_line": 5632,
+      "offset": 983040,
+      "bytes": 98304,
+      "sha256": "d3e93d149c3947130d4c671326d949769af340fa0983c9e2de68067cd4335a77",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-11.bin",
+      "blob_sha": "50b7afdfc221cde0a23f588c6fc6ba75ad06359c"
+    },
+    {
+      "part": 12,
+      "start_line": 5633,
+      "end_line": 6144,
+      "offset": 1081344,
+      "bytes": 98304,
+      "sha256": "f32ea81068432944819e319ba1dd23acb920cc556ac9c2e015a02913506c27ad",
+      "base64_chars": 131072,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-12.bin",
+      "blob_sha": "210f362072ccda890d837680db9e4a5e048dceac"
+    },
+    {
+      "part": 13,
+      "start_line": 6145,
+      "end_line": 6174,
+      "offset": 1179648,
+      "bytes": 5616,
+      "sha256": "992ca05f291cf10c1aa8d3229446fcddd6c650ca29874ff776882203e1f930ee",
+      "base64_chars": 7488,
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r48/r47-full/part-13.bin",
+      "blob_sha": "6c774244ba339048ae85439bf249c8e32978dcd1"
+    }
+  ],
+  "note": "Original R47 evidence, no new native tests. Concatenate raw binary parts by offset and verify whole SHA256. No production approval."
+}
