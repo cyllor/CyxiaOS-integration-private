@@ -1,0 +1,94 @@
+{
+  "round": "R50",
+  "run_id": "0fc3a87e-d16c-8323-9248-78edcdbf0d0f",
+  "date": "2026-12-01",
+  "last_completed_stage": "remote readback after L1 merge and two independently retested candidates",
+  "fixed_design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "fixed_code": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design": {
+    "docx_sha256_verified": 16,
+    "fixed_index_and_mapping_verified": 2,
+    "review_report_not_rechecked": true,
+    "blocks": 984,
+    "tables": 129,
+    "clause_headings": 218,
+    "stable_ids": 127
+  },
+  "source_artifact": 15430841375,
+  "initial_development": "ba7bba7623a4eabeb9725aea1effb5a38c6ef1dd",
+  "development_head": "ac42de1bab09cd275bca0a41492c02658d3564b1",
+  "development_tree": "cbd45ce315acb243bd261f11abfc16e31d79d15c",
+  "target_head": "4012b9d9398ec10f49063077af73d2d3256753c2",
+  "pr124": {
+    "merge": "ac42de1bab09cd275bca0a41492c02658d3564b1",
+    "ci": 46533982488,
+    "ci_result": "7/7 success",
+    "red": "4 failures",
+    "green": "4 passed",
+    "regression": "165 passed",
+    "scope": "test/evidence helper only"
+  },
+  "pr125": {
+    "package": "R48-SINGLE-TCP-CHECKPOINT-PORT-01",
+    "private_commit": "68f5622ae1d4b81d769b859ce4eb3634735923fd",
+    "patch_sha256": "ea4fe328f2d5260170d727a131c7025f0461ce0a33e882052a8b6dde58b94c9d",
+    "original_archive_sha256": "f7451305811fc8996f526bc289e9a62394862e3a601b551be06d5222da2615a5",
+    "head": "07e0d3b5109ddfe46146d6715b931a32bf241ca7",
+    "tree": "839b1efe90ab216128e121c2a6cffcf4d092594b",
+    "previous_ci": 46533493808,
+    "previous_ci_result": "7/7 success",
+    "current_ci": 46535305777,
+    "current_ci_result": "in_progress; 2 jobs success",
+    "state": "draft",
+    "red": "old host scaffold compilation failed",
+    "green": "86 Rust + 3 Python passed on current combined tree",
+    "archive_members": "not yet unpacked/inspected; complete raw compressed bytes hash verified"
+  },
+  "pr126": {
+    "package": "R48-F12-FINAL-GEN-RETIREMENT-01",
+    "private_commit": "03090aa81563b1ea4535186fe6895de054dc76e3",
+    "patch_sha256": "2769365bf86a860989375535c2a1ee7c15e4c2fd03a69a292ebbbe71e527ce38",
+    "original_archive_sha256": "687b98a540afc9bd42c0b17e8cd6679829ce97c16e5d49aa0b825a94e5a3fcb2",
+    "head": "f9868c7584de82d51e51be30fb790b3d39996b8f",
+    "tree": "5d1b357afbe3da9c91dd7a74c3a7da96ea29b131",
+    "ci": 46534877298,
+    "ci_result": "in_progress; 3 jobs success",
+    "state": "draft",
+    "red_first": "timeout",
+    "red": "3 passed, 4 failed",
+    "green": "7 passed",
+    "library": "758 passed, 0 failed, 0 ignored",
+    "integration": "74 passed, 0 failed, 0 ignored",
+    "archive_members": "not yet unpacked/inspected; complete raw compressed bytes hash verified",
+    "scope": "candidate-feature isolated quota implementation; not native owner or formal closure"
+  },
+  "local_evidence": {
+    "filename": "CyxDev-R50-local-evidence.zip",
+    "size": 63460,
+    "sha256": "da121ad22bd4959350017d8144cae95093550e6ddf5497612af657076a225562",
+    "record_sha256": "7c9a9735fb0524b72b4731dd39ec2677002d4101201a7edba98fd6bbacb688bb",
+    "members": 30,
+    "private_sync": "record only; full local zip not transferred"
+  },
+  "formal": {
+    "L1_merges": 1,
+    "L2_merges": 0,
+    "L3_closures": 0,
+    "trace_strict_exit": 0,
+    "G0": "pending review",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "version": "DRAFT"
+  },
+  "next": [
+    "Read exact current PR125/126 CI, unpack/inspect original archive members and verify raw log identity before L1 merge; rebase/retest each if head changes.",
+    "Dispatch non-overlapping real production gaps, including native F12 root/owner and F13 audit/authorization, physical-page recovery and single-device removal.",
+    "Separate L2 target-specific independently verified patches; no full dev merge."
+  ],
+  "limitations": [
+    "No new local QEMU or physical proof; CI is not formal G4/G5.",
+    "Original review report not individually rechecked this round.",
+    "No target merge or release; original design/code remain immutable."
+  ]
+}
