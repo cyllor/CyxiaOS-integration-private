@@ -1,0 +1,158 @@
+{
+  "package_id": "R24-HAL-DTB-IDENTITY-01",
+  "supplement_id": "R45-HAL-PRIVATE-REPLAY-TRANSFER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "38b146b7-71d4-832f-b937-c4ed03f14fa4",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "base_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "candidate_tree": "096e72c6ca726c8b8888aa8e2d400bb56734397d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 2.1.2,2.2.1",
+    "F08 main 8.6,SEC-D02/A01",
+    "F09 main 8.7"
+  ],
+  "file_whitelist": [
+    "crates/platform-virt/src/fdt.rs",
+    "crates/platform-virt/tests/fdt.rs"
+  ],
+  "patch": {
+    "path": "candidates/R24-HAL-DTB-IDENTITY-01/patch.diff",
+    "bytes": 13906,
+    "sha256": "4d8aef713768733f1108f2b097b14fdf5210123b3332024f98f90a04b759a068",
+    "apply_check_exit": 0
+  },
+  "files": [
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r45/replay_r43.py",
+      "bytes": 3255,
+      "sha256": "e7c326c3957116c8ee0bb209140bd0f5417cc2da9eaa98694eaeb1a21490e342",
+      "blob": "a88767ce3d89d245633ffde7f7740f3f9b3ff479"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r45/replay-r43.log",
+      "bytes": 678,
+      "sha256": "5652fe53cb1f589176a967ae1eed285c6c74b5989c9a2f3e1f6597bf2cb027c9",
+      "blob": "5fcbd23a02697a5bb7eb0c93f09d5c0c2204402c"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r45/original-replay.log",
+      "bytes": 580,
+      "sha256": "d87032317603b2a329ad84e98daf55e5b10fde32988d3e22c2ae3aa1155afd09",
+      "blob": "afa43400da10da9912f3e4beea845573b9d99405"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r45/r43-original-handoff.json",
+      "bytes": 53438,
+      "sha256": "74409cf8d6ab2258353d289db2156133079cea3999666ee97a35cb81fbd69183",
+      "blob": "57cec4cac59536815a9c38b97302174dfe76d15e"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r45/r43-original-recheck-1g.json",
+      "bytes": 26381,
+      "sha256": "f11d742ede662b2fcab249ad56dfde85937d705476139da4f4c93fb0a7e01e7a",
+      "blob": "27ef26604f96381c9f51c098434c6fb9bde9c818"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r45/probe-inputs.tar.xz.b64",
+      "bytes": 7649,
+      "sha256": "e953e45956f27691e3f3fa7a89afc0f7fdcd9d31aa4ec424b0068400bd116b10",
+      "blob": "a2ea6037fa9bd1aaff32cfd33106e3e31deca53f"
+    },
+    {
+      "path": "evidence/R24-HAL-DTB-IDENTITY-01/r45/stack-audit.tar.xz.b64",
+      "bytes": 2509,
+      "sha256": "339a31284e0aea87762e7592d384a8725b4959b78d2b24a61e5b716a9084c421",
+      "blob": "5dac7516e33fc4e8d44bacadbbea5ec54fc83f41"
+    }
+  ],
+  "decoded_archives": [
+    {
+      "name": "probe-inputs.tar.xz.b64",
+      "bytes": 5736,
+      "sha256": "d4864076bccebd3c914ecb2d7796fc5000aa3010b0bb778e3b58ae669c9728f8",
+      "contents": [
+        {
+          "path": "ev/dtb_probe_1g.py",
+          "bytes": 9438,
+          "sha256": "5b1ffdee20379e6c205e690139b345b7b8ea24307a40196bdfb815605c2a6236"
+        },
+        {
+          "path": "ev/control.dtb",
+          "bytes": 1048576,
+          "sha256": "88e19dae4659393116bc218482c9be59709d017eb7465449e0d7e280025d7eb7"
+        }
+      ]
+    },
+    {
+      "name": "stack-audit.tar.xz.b64",
+      "bytes": 1880,
+      "sha256": "abae05d13ee19497483902454c672f1064f71f4772c275ed1d4441a280f9b434",
+      "contents": [
+        {
+          "path": "stack-prologues.log",
+          "bytes": 7316,
+          "sha256": "63f6883eea4c3936abb2edfd477206b221484f8521f01b0586a9f8511896fef3"
+        },
+        {
+          "path": "stack-prologues.json",
+          "sha256": "d7d2a4097278d5820602d69600c0272ba9f6798b4163ee70171090e3b63bcf5b"
+        }
+      ]
+    }
+  ],
+  "source_artifact": 15381287722,
+  "source_zip_sha256": "3b47e84355956cbb47478757930d3d6351a53c794a1925afad925562da687959",
+  "baseline_ci": {
+    "run": 46427063802,
+    "passed_jobs": 7,
+    "total_jobs": 7,
+    "scope": "baseline only"
+  },
+  "replay": {
+    "command": "python -B replay_r43.py CyxiaOS-R43-HAL-EXACT-HEAD-REPLAY-01-evidence.zip <verified-source>/CyxiaOS",
+    "exit": 0,
+    "archive_sha256": "87afca15b1858e37c9da8e4538f7f7ed602b09052087c59a4d687d66e3b95d68",
+    "archive_bytes": 2403971,
+    "archive_files_verified": 297,
+    "historical_runs": 21,
+    "baseline_expected_outcomes": 3,
+    "stock": 7,
+    "patched": 7,
+    "new_runs": 0,
+    "log_sha256": "5652fe53cb1f589176a967ae1eed285c6c74b5989c9a2f3e1f6597bf2cb027c9"
+  },
+  "stack": {
+    "scope": "R43 historical exact diagnostic pair, direct two live frames only, not complete stack proof",
+    "parse_fdt_baseline": 6800,
+    "parse_fdt_candidate": 7408,
+    "delta_bytes": 608,
+    "boot_entry_frame": 4048,
+    "baseline_two_frames": 10848,
+    "candidate_two_frames": 11456,
+    "fixture_stack": 262144,
+    "production_16k_stack": "NOT_RUN"
+  },
+  "transport_staged_local": {
+    "name": "r45-r43-full-evidence-base64.txt",
+    "bytes": 3217817,
+    "sha256": "da358ab65fb66222fe84b8d39f2ddee7d388d2fd4c6aee231c1a15b252c2cef2",
+    "lines": 12521,
+    "line_width": 256,
+    "parts": 25,
+    "index": "r45-r43-full-evidence-transport-index.json",
+    "index_bytes": 6517,
+    "index_sha256": "8c98b72e480497194381bcd05d85aa76ade40186c4fd552b6888ffa8abaf216a",
+    "state": "LOCAL_ONLY; full archive not yet privately persisted; no independent main read confirmation"
+  },
+  "state": "PRIVATE_REPLAY_MANIFEST_PROBE_INPUTS_AND_STACK_AUDIT_PERSISTED_FULL_RAW_ARCHIVE_PENDING",
+  "public_writes": 0,
+  "new_production_changes": 0,
+  "new_red_green": "NOT_RUN",
+  "new_guest_boots": 0,
+  "x86_native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "limits": "No L1/L2/L3 promotion. Preserve known unresolved PL011, timer frequency/identity, FDT trailing structure and RAM type defects as separate pending dispatch. No new production patch."
+}
