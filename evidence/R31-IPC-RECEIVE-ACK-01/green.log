@@ -1,0 +1,22 @@
+   Compiling cyxia-prototype v0.1.0 (/mnt/data/ipc_r31/src/CyxiaOS/crates/prototype)
+   Compiling cyxia-kernel-core v0.1.0 (/mnt/data/ipc_r31/src/CyxiaOS/crates/kernel-core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2.62s
+     Running tests/v0301_ipc_notify.rs (/mnt/data/ipc_r31/target/debug/deps/v0301_ipc_notify-0f6b94a39346de9b)
+
+running 3 tests
+test core_gap_done_should_again ... ok
+test core_gap_reserved_should_again ... ok
+test d05_retired_ack_while_next_reserved_should_be_idempotent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/domain_ipc_receive_v3.rs (/mnt/data/ipc_r31/target/debug/deps/domain_ipc_receive_v3-a023785b41949051)
+
+running 4 tests
+test gap_while_done_should_again ... ok
+test closed_holder_cannot_erase_reserved_or_done_custody ... ok
+test actual_fifo_copy_fault_and_lost_return_never_dequeue_twice ... ok
+test gap_while_reserved_should_again ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

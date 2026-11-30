@@ -1,0 +1,99 @@
+{
+  "package_id": "R31-IPC-RECEIVE-ACK-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "delivery_scope": "Original patch and complete primary RED/GREEN logs and exits, original full library regression log, command log and handoff record. Supplemental original evidence ZIP not transferred via connector; no claim of complete archive delivery.",
+  "observed_development_head": "a65b4639e18dd3d65213925bdcf6ba1d17c98833",
+  "base_tree": "bcecbc8773da2b22ef9757eec9139d41030797a5",
+  "candidate_tree": "75414d107a6702fd902d970b446b7a47d1ef7217",
+  "design_refs": [
+    "F04 §2.2.2 / §8.5 / SEC-S03",
+    "F15 proof classes"
+  ],
+  "red": {
+    "exit": 101,
+    "pass": 2,
+    "fail": 5,
+    "ignored": 0,
+    "source_identity": "historical original base plus test-only changes; precise RED test-only tree not recorded"
+  },
+  "green": {
+    "exit": 0,
+    "pass": 7,
+    "fail": 0,
+    "ignored": 0
+  },
+  "library_regression": {
+    "exit": 0,
+    "pass": 790,
+    "fail": 0,
+    "ignored": 0
+  },
+  "historical_full_regression": {
+    "rust": 887,
+    "python": 94,
+    "not_all_raw_logs_transferred": true
+  },
+  "original_zip": {
+    "name": "CyxiaOS-R31-IPC-RECEIVE-ACK-01-evidence.zip",
+    "bytes": 74550,
+    "sha256": "bdbc6ff7be36d61c2b0aae2505bb404d82a767900c5f5aa1701e094268f011d4",
+    "local_internal_hashes": "33/33",
+    "file_id": "file_0000000055e481f99ef67fc00a6dcfca",
+    "cross_task_readability": "NOT_CONFIRMED"
+  },
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closures": 0,
+  "files": [
+    {
+      "path": "candidates/R31-IPC-RECEIVE-ACK-01/patch.diff",
+      "bytes": 7642,
+      "sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/primary.tar.xz",
+      "bytes": 5316,
+      "sha256": "7287a54bc7324f6b8ddb5486c34cbdea7f3252cfa1978cefb36f60bfac9339bb"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/red.log",
+      "bytes": 63622,
+      "sha256": "ef0cf74bf7d75f21abf1f51ccc446282ff634a28f889ccf2ac490dfa22b66e83"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/green.log",
+      "bytes": 1073,
+      "sha256": "adf968eb023c2a9c53abd3004f8d464e8808bc6cca13bf524aae4d12d181d385"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/lib-regression.log",
+      "bytes": 80254,
+      "sha256": "ec4ff417be7ec4b2ce3eee906b6f485fc47f6a17d018b5f94fa0b181e68f5bec"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/commands.txt",
+      "bytes": 3565,
+      "sha256": "c68d316a5cdbcbdb809550c69b366baf1bc38102624a7427cf8e21b8091c4201"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/original-handoff.json",
+      "bytes": 2272,
+      "sha256": "138258306a7224a82ea71705b5cc956ce0c8954e3b551d8dae2069990b0634a0"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/red.exit",
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/green.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/R31-IPC-RECEIVE-ACK-01/lib-regression.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ]
+}

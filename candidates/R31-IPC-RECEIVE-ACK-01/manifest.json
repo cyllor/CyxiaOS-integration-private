@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "package_id": "R31-IPC-RECEIVE-ACK-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "ef63b7611c322db8026b883d04b92e28eada449f",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/control_plane/d05_owner_v0199.rs",
+    "crates/kernel-core/src/security/ipc_receive_v3.rs",
+    "crates/kernel-core/tests/v0301_ipc_notify.rs",
+    "crates/prototype/src/domains/tasks/ipc/receive_v3.rs",
+    "crates/prototype/tests/domain_ipc_receive_v3.rs"
+  ],
+  "patch_sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476",
+  "evidence_sha256": "7287a54bc7324f6b8ddb5486c34cbdea7f3252cfa1978cefb36f60bfac9339bb",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-prototype --test domain_ipc_receive_v3 -p cyxia-kernel-core --test v0301_ipc_notify --no-fail-fast",
+      "exit_code": 0,
+      "source_tree_sha": "75414d107a6702fd902d970b446b7a47d1ef7217",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core -p cyxia-prototype --lib --no-fail-fast",
+      "exit_code": 0,
+      "source_tree_sha": "75414d107a6702fd902d970b446b7a47d1ef7217",
+      "result": "PASS"
+    }
+  ]
+}

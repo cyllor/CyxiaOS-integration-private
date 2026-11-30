@@ -1,0 +1,66 @@
+{
+  "package_id": "R31-IPC-RECEIVE-ACK-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "ef63b7611c322db8026b883d04b92e28eada449f",
+  "assigned_base_sha": "e5a1984975dd51c0cdab707764ef86ef252e04b2",
+  "base_tree": "bcecbc8773da2b22ef9757eec9139d41030797a5",
+  "candidate_tree": "75414d107a6702fd902d970b446b7a47d1ef7217",
+  "ledger_blob": "2044988beefc4282013a526101e16683eeb095f5",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 主§2.2.2/8.5、安§6 SEC-S03",
+    "F15 proof classification"
+  ],
+  "files": [
+    "crates/kernel-core/src/control_plane/d05_owner_v0199.rs",
+    "crates/kernel-core/src/security/ipc_receive_v3.rs",
+    "crates/kernel-core/tests/v0301_ipc_notify.rs",
+    "crates/prototype/src/domains/tasks/ipc/receive_v3.rs",
+    "crates/prototype/tests/domain_ipc_receive_v3.rs"
+  ],
+  "authority": "Existing sequence validation and D05 ACK forwarding only",
+  "dependencies": [],
+  "scope": "Fresh replacement; not reconstruction of R11",
+  "patch_sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476",
+  "patch_bytes": 7642,
+  "patch_gzip_sha256": "9415bb02c33b396c6128d3750cd4f87c20a690c987bc224af229a47cec3df72c",
+  "patch_encoding": "base64(gzip(patch))",
+  "red": {
+    "exit": 101,
+    "pass": 2,
+    "fail": 5
+  },
+  "green": {
+    "exit": 0,
+    "pass": 7,
+    "fail": 0
+  },
+  "final_regression": {
+    "rust": 887,
+    "python": 94,
+    "failed": 0,
+    "ignored": 0
+  },
+  "cross_build": [
+    "aarch64-unknown-none-softfloat Kernel Core release PASS",
+    "x86_64-unknown-none Kernel Core release PASS"
+  ],
+  "native_load": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closures": 0,
+  "baseline_ci": {
+    "run_id": 46345935842,
+    "jobs_success": 7,
+    "source_artifact": 15343739169
+  },
+  "status": "CANDIDATE_VERIFIED_HOST_AND_COMPONENT_BUILD_ONLY",
+  "remote_writes": 0,
+  "remaining": [
+    "Independent notification pump",
+    "Production IPC workload and exact F12 authority",
+    "Formal gates and approval"
+  ],
+  "handoff": "Patch available as raw file and complete gzip/base64 in report; persistent library upload not yet attempted at packaging time."
+}
