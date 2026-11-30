@@ -1,0 +1,72 @@
+{
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "package_id": "F13-908C6D1B-MKDIR-GRANT-COVERAGE-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "ac62e138-82b8-832f-9110-a92532567d9a",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_ref": "work/v0301-refactor-r01",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 2.5/2.5.1/安0.7",
+    "F05 9.6.1"
+  ],
+  "assignment": "READ_ONLY_REBASE_REQUIRED",
+  "patch": null,
+  "production_files_modified": [],
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 8360,
+    "sha256": "15ed16741b92f99fc558caeda9f89c312d6274a781e3a84abf8186c9382481f4",
+    "parts": [
+      {
+        "name": "part-00.b64",
+        "bytes": 3000,
+        "sha256": "cbd14bda3a493350ae0f0c62046375d90ab235555eeed942efe508ae3a0e25ec",
+        "blob": "713fa542df86d03b34580f6fa248dc22f4df81b0",
+        "encoded_bytes": 4000
+      },
+      {
+        "name": "part-01.b64",
+        "bytes": 3000,
+        "sha256": "dc54baf1a4b994b22ea9a9ea0eee280b0406cf03d08bb144c5244f889cea3284",
+        "blob": "37c5b5fa31f79bb9f4ed85ff318272d4c74fcd4b",
+        "encoded_bytes": 4000
+      },
+      {
+        "name": "part-02.b64",
+        "bytes": 2360,
+        "sha256": "ff1e9e7ba17793fc48814b298401df9c6f515b70bd6cab2004f55381a44a5036",
+        "blob": "1d78388abace80e96ed3ed8ef3cbdd0d233c841a",
+        "encoded_bytes": 3148
+      }
+    ],
+    "reassembly": "for f in part-00.b64 part-01.b64 part-02.b64; do base64 -d \"$f\"; done > transfer-evidence.tar.xz",
+    "scope": "Primary raw diagnostic sources and logs; excludes full coverage.log and SHA256SUMS from local evidence zip.",
+    "local_full_zip_sha256": "74d1960a11be26de67606044373e631f1340f64c39244050761fc0786fd157d4",
+    "local_full_zip_bytes": 42196
+  },
+  "results": {
+    "regression_pass": 79,
+    "regression_failed": 0,
+    "ignored": 0,
+    "diagnostic_cases": 8,
+    "diagnostic_exits": [
+      0,
+      0
+    ],
+    "unknown_red_exit": 1,
+    "unknown_failed_assertions": 2,
+    "green": "NOT_RUN",
+    "cap_record_v3": "TIMEOUT at compilation",
+    "remaining_unit_filters": "NOT_RUN",
+    "native": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "formal_closures": 0,
+    "coverage_exit": 0,
+    "ci_run": 46427063802
+  },
+  "finding": "Generic candidate lacks explicit new-directory grant coverage; existing signed native MKDIR policy supports it. Trusted chain final gate is not evidence of exploit. Prior UNKNOWN RED reproduced."
+}
