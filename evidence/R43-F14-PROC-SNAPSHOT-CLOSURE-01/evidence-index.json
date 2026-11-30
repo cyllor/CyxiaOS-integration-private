@@ -1,0 +1,76 @@
+{
+  "classification": "COMPLETE_HOST_ONLY_REPRODUCTION_NOT_INTEGRATION_CANDIDATE",
+  "package_id": "R43-F14-PROC-SNAPSHOT-CLOSURE-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "b4a483b5-c880-832a-8d9e-acb81bf1f5e8",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree_sha": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.5",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.6/11.6.1"
+  ],
+  "authority": "Independent host measurement only; no production file whitelist expansion or production patch",
+  "prior_input": {
+    "package_id": "R42-F14-HOST-CONTENTION-SAMPLING-01",
+    "local_archive_sha256": "c42280b0b765be9af55383bbfffd4d46ae9c2690a7b31be5467702c62eb592c5"
+  },
+  "archive": {
+    "path": "scope-proof.tar.xz.b64",
+    "encoding": "base64; decode then tar -xJf",
+    "bytes": 4264,
+    "sha256": "f1c84964a68cee35a6b25180f62aa66a5e5d37231c3da605f98d5c52ef40259f",
+    "decoded_bytes": 3196,
+    "decoded_sha256": "3bd25257d1fac657cdfab58322575e46fd2288cd7172c8359e2c6ec93f7b70cd",
+    "files": [
+      {
+        "path": "probe_before.py",
+        "bytes": 2921,
+        "sha256": "688ef14d2faa993faa79e00ee6db57a6cd60c70d03aaf93082f02564802f57fe"
+      },
+      {
+        "path": "snapshot_scope.py",
+        "bytes": 761,
+        "sha256": "bdd102b33debd962f2831bd5377c31963cb133bf5787c726a7c3684a3141fdd2"
+      },
+      {
+        "path": "snapshot_test.py",
+        "bytes": 1333,
+        "sha256": "6cd39c6d11ac2b56d7115bde13153da1f524e34e3d51c96ff468ea54a1bc7103"
+      },
+      {
+        "path": "red.log",
+        "bytes": 846,
+        "sha256": "3d15b6c4c8ae131f7c2acdcd2b9d1115881de4f40f638485544b217db9afe4d1"
+      },
+      {
+        "path": "green.log",
+        "bytes": 287,
+        "sha256": "e6180a089342ed62425a4e3a915452ef1e339ce669f7c636404beb95d773184a"
+      },
+      {
+        "path": "scope-proof-README.txt",
+        "bytes": 971,
+        "sha256": "6ebb13e1b393ebc5679e52f0e81dec2c85e173f121a30887085c82c8de5fffa8"
+      }
+    ]
+  },
+  "tests": {
+    "red": {
+      "command": "F14_RED=1 python -B snapshot_test.py",
+      "exit": 1,
+      "uncovered_ns": 16315
+    },
+    "green": {
+      "command": "python -B snapshot_test.py",
+      "exit": 0,
+      "uncovered_ns": -521
+    }
+  },
+  "host": "Linux 6.18.57 x86_64 / Python 3.13.5; actual procfs of test process",
+  "other_evidence": "Four new diagnostic QEMU runs are in a separate local conversation archive; their full raw data and QEMU-specific checker are NOT in this private proof. No formal budget, performance, physical acceptance or production candidate verdict.",
+  "production_patch": null,
+  "formal_closed": 0
+}
