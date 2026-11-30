@@ -1,0 +1,41 @@
+{
+  "type": "EVIDENCE_SUPPLEMENT_ONLY_DO_NOT_APPLY_TWICE",
+  "parent_package": "R31-IPC-RECEIVE-ACK-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": "33112c24-d84c-832e-a2a2-dd41ac1861e3",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "base_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "pr": 117,
+  "pr_head": "0d338a85b41b80a33511af6d65f0081e0e9dd672",
+  "pr_ci_merge_sha": "f8a03ec680e970e187473af4940f20d0e61bec61",
+  "pr_ci_tree": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+  "ci_run": 46469694423,
+  "ci_jobs_success": 7,
+  "files": [
+    {
+      "path": "candidates/R45-IPC-R31-PR117-REVIEW-01/patch.diff",
+      "bytes": 7642,
+      "sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476"
+    },
+    {
+      "path": "evidence/R45-IPC-R31-PR117-REVIEW-01/primary.tar.xz",
+      "bytes": 5256,
+      "sha256": "d8d986354d03fe6880f12a6d2642e6b146301fc191bf0078108098b509d7a788"
+    }
+  ],
+  "full_local_archive": {
+    "bytes": 47624,
+    "sha256": "b2020917eba0078d55751b83847c81e5e946b3acf2a7499beef4870dca4468a6",
+    "persisted_here": false
+  },
+  "new_product_patch": false,
+  "new_ack_red": "0 pass 2 fail exit 101",
+  "new_ack_green": "2 pass 0 fail exit 0",
+  "existing_d05_gap": "Both base and candidate 1 pass 3 fail exit 101; pre-existing upper Owner reserve classification defect. Separate pending follow-up, not a new defect introduced by PR117.",
+  "rust_regression": 19,
+  "python_regression": 94,
+  "new_native": "NOT_RUN missing libfdt.so.1 libslirp.so.0",
+  "physical": "NOT_RUN",
+  "formal_closure_delta": 0,
+  "decision": "No automatic apply or integration. Primary archive is a compact evidence supplement, not a full new package. Main must review L1 scope and existing defect, no L2/L3 closure."
+}

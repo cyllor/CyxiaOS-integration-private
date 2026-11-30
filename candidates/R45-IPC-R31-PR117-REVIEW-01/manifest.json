@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "package_id": "R45-IPC-R31-PR117-REVIEW-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/control_plane/d05_owner_v0199.rs",
+    "crates/kernel-core/src/security/ipc_receive_v3.rs",
+    "crates/kernel-core/tests/v0301_ipc_notify.rs",
+    "crates/prototype/src/domains/tasks/ipc/receive_v3.rs",
+    "crates/prototype/tests/domain_ipc_receive_v3.rs"
+  ],
+  "patch_sha256": "a9f8c6f76796fe8e14122cffe261a54947a20754a875e4673f20b6cd85890476",
+  "evidence_sha256": "d8d986354d03fe6880f12a6d2642e6b146301fc191bf0078108098b509d7a788",
+  "tests": [
+    {
+      "command": "ack_pr117_probe (base)",
+      "exit_code": 101,
+      "source_tree_sha": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+      "result": "FAIL"
+    },
+    {
+      "command": "ack_pr117_probe (PR117)",
+      "exit_code": 0,
+      "source_tree_sha": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "result": "PASS"
+    },
+    {
+      "command": "d05_sequence_boundary_probe (base)",
+      "exit_code": 101,
+      "source_tree_sha": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+      "result": "FAIL"
+    },
+    {
+      "command": "d05_sequence_boundary_probe (PR117)",
+      "exit_code": 101,
+      "source_tree_sha": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-prototype --test domain_ipc_receive_v3 --test domain_ipc_grants -p cyxia-kernel-core --test v0301_ipc_notify --no-fail-fast",
+      "exit_code": 0,
+      "source_tree_sha": "d498fe3ff28d22dd240522e8e343c5b5eea2a5f5",
+      "result": "PASS"
+    }
+  ]
+}
