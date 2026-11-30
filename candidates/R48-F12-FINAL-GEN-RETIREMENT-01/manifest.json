@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "package_id": "R48-F12-FINAL-GEN-RETIREMENT-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "58ecb07ee56e4d49f915b99de690614ba72ad3e2",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/v0301_candidate/quota.rs"
+  ],
+  "patch_sha256": "2769365bf86a860989375535c2a1ee7c15e4c2fd03a69a292ebbbe71e527ce38",
+  "evidence_sha256": "687b98a540afc9bd42c0b17e8cd6679829ce97c16e5d49aa0b825a94e5a3fcb2",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib final_gen_retirement -- --nocapture --test-threads=1",
+      "exit_code": 101,
+      "source_tree_sha": "30411d4fb6febea16728d94e6efb12461ffb989f",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib final_gen_retirement -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "source_tree_sha": "20d37acaf28e7d4eda1781688f81da9b6aad7218",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01 --test v0301_candidate --test v0301_page_transfer --test v0301_ipc_notify --test g1_shared_resources",
+      "exit_code": 0,
+      "source_tree_sha": "20d37acaf28e7d4eda1781688f81da9b6aad7218",
+      "result": "PASS"
+    }
+  ]
+}

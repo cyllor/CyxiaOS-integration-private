@@ -1,0 +1,52 @@
+{
+  "package_id": "R48-F12-FINAL-GEN-RETIREMENT-01",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "base_sha": "58ecb07ee56e4d49f915b99de690614ba72ad3e2",
+  "base_tree": "458a827f4d344c86d518746337da345b8ddf54b7",
+  "green_tree": "20d37acaf28e7d4eda1781688f81da9b6aad7218",
+  "red_tree": "30411d4fb6febea16728d94e6efb12461ffb989f",
+  "assignment_pr": 122,
+  "assignment_blob": "db17ddd026ea39022502ab688ecbb7f461fb7c55",
+  "preimage": "857ad5add166ac80aa90e28155c59858f8ae7ac1",
+  "postimage": "fe194e0eb8e53370b3656388973535008e5bdbbc",
+  "dependency": "R25-F12-CREDIT-SLOT-01 integrated L1 via PR119",
+  "patch": {
+    "path": "candidates/R48-F12-FINAL-GEN-RETIREMENT-01/patch.diff",
+    "bytes": 15965,
+    "sha256": "2769365bf86a860989375535c2a1ee7c15e4c2fd03a69a292ebbbe71e527ce38",
+    "git_blob": "e5c4b90cffd4042951524caed08dfd84f1bd493e"
+  },
+  "core": {
+    "reassembly": "Read each part as raw bytes (fetch_file encoding=base64, decode separately). Concatenate in listed order, verify each digest and joined SHA256, then tar -xJf. Contains original full RED/GREEN and 74-test regression logs, first-attempt failure, exit records, identity and reproduction instructions.",
+    "bytes": 9184,
+    "sha256": "687b98a540afc9bd42c0b17e8cd6679829ce97c16e5d49aa0b825a94e5a3fcb2",
+    "git_blob": "e5385b8dace4d204885abf41f0817b48b05b4998",
+    "parts": [
+      {
+        "path": "evidence/R48-F12-FINAL-GEN-RETIREMENT-01/core-0",
+        "bytes": 4590,
+        "sha256": "cad6ce7d5ac184bc17bb507f0daf6d10ed8f8ddc59bd8b01cee499a8bd7710e0",
+        "git_blob": "beb2024226f4c0eb75e4a2cc834cab26dd93b21d"
+      },
+      {
+        "path": "evidence/R48-F12-FINAL-GEN-RETIREMENT-01/core-1",
+        "bytes": 4590,
+        "sha256": "81dbc4a989187199530be06e71c6fdfe46d3dfe5c766964a52aff61b05eb5ae6",
+        "git_blob": "f9669e71eae1ab79430c0fb6c9ceae44a5d6207f"
+      },
+      {
+        "path": "evidence/R48-F12-FINAL-GEN-RETIREMENT-01/core-2",
+        "bytes": 4,
+        "sha256": "b9e0be86ccc43fa6726c6f33546b4c7391105eafb8ee9aa0411b5432c2b214c3",
+        "git_blob": "22c78ae7da0de5e7281f0d5e663a40c2dffcd9c2"
+      }
+    ]
+  },
+  "supplemental": {
+    "state": "LOCAL_ONLY_NOT_TRANSFERRED",
+    "bytes": 47148,
+    "sha256": "4947cb3234409cb95f8fe0f8b4c26cb7d3c0fc1bc616934a25e4fd92c9eb9f8a",
+    "contents": "full library first log and recheck log, strict coverage raw log, full SHA256SUMS, core original logs; rerun on GREEN tree if bytes unavailable. Full-library recheck 758 pass exit 0, coverage exit 0, not primary private archive."
+  },
+  "limits": "Local candidate only. No root/global version, registry, public paired API, ABI, FrameMeta changes. Test-only final-generation injection and simulated proofs. Native, candidate cross-ISA, physical NOT_RUN. Independent main verification required. No formal acceptance or authorization."
+}
