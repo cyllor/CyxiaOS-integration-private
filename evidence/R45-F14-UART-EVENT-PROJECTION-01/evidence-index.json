@@ -1,0 +1,123 @@
+{
+  "package_id": "R45-F14-UART-EVENT-PROJECTION-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "8ab8b83c-8918-832a-8817-93a206fefd3f",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F11 main 6.3",
+    "F12 main 3.5",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.6/11.6.1"
+  ],
+  "scope": "COMPLETE_20HZ_DIAGNOSTIC_RUN_AND_TOOLS_ONLY_60HZ_RAW_LOCAL_NOT_INTEGRATION_CANDIDATE",
+  "production_patch": null,
+  "formal_closures": 0,
+  "platform": "Linux 6.18.57 x86_64 AMD EPYC 9V74; QEMU 10.2.2-dirty TCG multithread Cortex-A53 4 vCPU 256 MiB; SECURE_DEGRADED",
+  "elf_sha256": "810e59248ea8f80cd13c3ba5c7ebec568d8ba1832d8b88a7ffc376223061d491",
+  "qemu_sha256": "ffc4b589c5d8c2991a4f44e0f6a423d3e9aa1fca8dc6f09b3afc2fed54d48f0e",
+  "artifacts": [
+    15381287722,
+    15381832215,
+    15383255884,
+    15278310146
+  ],
+  "archives": [
+    {
+      "name": "20-event.tar.xz",
+      "bytes": 11504,
+      "sha256": "9d5938daa00840845eba32e93e30d5e0d5a1260a900ca23777633ce97206248d",
+      "parts": [
+        {
+          "path": "20-event.part00.b64",
+          "bytes": 4000,
+          "sha256": "86ffdee718c9e84da5b735a88bae397a1e7d52879691bbdd9895d7b67abec9f8"
+        },
+        {
+          "path": "20-event.part01.b64",
+          "bytes": 4000,
+          "sha256": "4423d81c22bbde84674508b6c828237aed9e256eb6e33d9a69798425865a29ef"
+        },
+        {
+          "path": "20-event.part02.b64",
+          "bytes": 4000,
+          "sha256": "d9252b204fab71f26abc46d80472aa8a18f9e100deefb148312adf80db3e929f"
+        },
+        {
+          "path": "20-event.part03.b64",
+          "bytes": 3340,
+          "sha256": "6ece4cefc086b3827d2139742ce649faac46cf814e0b19f4b02c38e7d2cdf941"
+        }
+      ],
+      "original": {
+        "20-event.json": {
+          "bytes": 363974,
+          "sha256": "5dc90acfe26db3e0910d4f49fc115104a465b26bf0d774b4c6ce27ad95681b57"
+        },
+        "20-event-serial.bin": {
+          "bytes": 14815,
+          "sha256": "46c406d56791b424ce1d72f442f7314c34a86cd95e34bbd94a181bd0778da1a2"
+        },
+        "20-event-serial.txt": {
+          "bytes": 8431,
+          "sha256": "00f828a9357f3870b46b94a5d3ff6434bb7cf9755eae647623862ad28f71f991"
+        },
+        "20-event-stderr.log": {
+          "bytes": 68,
+          "sha256": "748f34ecc572519cbe6a2e0964cf151ebff721cca514b44d5708263a56160973"
+        }
+      }
+    },
+    {
+      "name": "tools-logs.tar.xz",
+      "bytes": 11504,
+      "sha256": "c4d6bcf6c0c0eea59e071babe4dfd6ca07db01ee3af78d277c90f40337a7e539",
+      "parts": [
+        {
+          "path": "tools-logs.part00.b64",
+          "bytes": 4000,
+          "sha256": "e318f7aaafd4682b85981a0d51f9c00dc35d78f2df176af69e11bf94967fc160"
+        },
+        {
+          "path": "tools-logs.part01.b64",
+          "bytes": 4000,
+          "sha256": "fa6b58df2844da6de22822e5e0c222e6df702d33c487441cc7e97f3f5b1c3460"
+        },
+        {
+          "path": "tools-logs.part02.b64",
+          "bytes": 4000,
+          "sha256": "68fc1287b3b5a498a38c2de4954f070c3221b60f2bee1c9ccc1fcc8036ce14e0"
+        },
+        {
+          "path": "tools-logs.part03.b64",
+          "bytes": 3340,
+          "sha256": "79c528858c0e0ae0ccd91c5f709142dca81b90a94ea10ced2be5d5ebdbabb1d9"
+        }
+      ]
+    }
+  ],
+  "decoder": {
+    "path": "recover.py",
+    "bytes": 4809,
+    "sha256": "93632795a71443ac5f8a215b80e54159b8db61507e23ba8c0d871d5c8fe37b3c"
+  },
+  "local_only": {
+    "name": "60-event.tar.xz",
+    "bytes": 24304,
+    "sha256": "9cae21bffa9ac970e69c4e0702d1f2d8a81e73937515781df521534b54cbf740"
+  },
+  "recovery": "Concatenate each archive's four base64 text parts in numeric order, decode, verify SHA256. python -B recover.py 20-event.tar.xz recovered; original digests validated by decoder. Unpack tools-logs.tar.xz separately.",
+  "results": {
+    "runs": 2,
+    "planned": 800,
+    "observed_by_cutoff": 576,
+    "unsent_pending": 224,
+    "event_mutations_rejected": 12,
+    "host_tests_passed": 247,
+    "failed": 0,
+    "skipped": 1
+  },
+  "limitations": "60Hz raw archive not on this private ref; no guest admission, production latency, physical WCET, or native integration claim. No production files modified."
+}
