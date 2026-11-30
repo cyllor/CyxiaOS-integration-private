@@ -1,0 +1,84 @@
+{
+  "package_id": "R47-FS-POWER-CUT-EXPORT-REVIEW-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "source_tree": "81123999da7cfc37c6ee03b24ec2271e9c924831",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 main 9.3–9.6.1 SEC-F05/F06",
+    "F06 main 9.9–9.10.2",
+    "F15 V30-09"
+  ],
+  "file_whitelist": [],
+  "modified_files": [],
+  "patch": null,
+  "evidence": {
+    "name": "R47-FS-power-review-logs.tar.xz",
+    "length": 9856,
+    "sha256": "7fbe976d38010fc858950840effd0feeb7e7f8c8986b284a7d8c2c68a7a1f030",
+    "parts": [
+      {
+        "path": "evidence/R47-FS-POWER-CUT-EXPORT-REVIEW-01/part000",
+        "length": 1800,
+        "sha256": "c9d0aa844aa831062db8d30a39cb98fae603dd76ba3abe1f2ef41badf3b72c5e",
+        "blob": "9f3052df14345247d031305c2b7ef629f5e2c247"
+      },
+      {
+        "path": "evidence/R47-FS-POWER-CUT-EXPORT-REVIEW-01/part001",
+        "length": 1800,
+        "sha256": "97805f1e7227c6ec2dfc505069cc39046d6648403be5be9fccdd66fb39a66bb2",
+        "blob": "df0e6cb54f9e33791a3381a0679c4a1242ce595f"
+      },
+      {
+        "path": "evidence/R47-FS-POWER-CUT-EXPORT-REVIEW-01/part002",
+        "length": 1800,
+        "sha256": "85fdaa9169fcde59e0626c7fe1b46469904cda3795569341b48d9db9faa74d83",
+        "blob": "944c83a30d703be2200642963c9af9bd71aa899d"
+      },
+      {
+        "path": "evidence/R47-FS-POWER-CUT-EXPORT-REVIEW-01/part003",
+        "length": 1800,
+        "sha256": "b04fbcb75159f504ffbb904095fb20b057baef9a77a962df3b3bf3e7c885d6c1",
+        "blob": "8781412d0b2dc39c7fb7ff9de481b91711e69693"
+      },
+      {
+        "path": "evidence/R47-FS-POWER-CUT-EXPORT-REVIEW-01/part004",
+        "length": 1800,
+        "sha256": "9a06d99687c28352cdbc823c2cf29dfa0d6c5563c284d5220f0aa4b5fd2516e8",
+        "blob": "4c4e9b7a7e3696d5f032fae4e33e11739bc930ab"
+      },
+      {
+        "path": "evidence/R47-FS-POWER-CUT-EXPORT-REVIEW-01/part005",
+        "length": 856,
+        "sha256": "5240aafd2d064d694b673cbdf199798e816d74d2ef9c23a9a531a2374c9f5f88",
+        "blob": "5bae7c700bdc0ef533467e9a7d979bd8c009d1c2"
+      }
+    ]
+  },
+  "media_archive": {
+    "name": "R47-FS-five-power-cut-media.tar.xz",
+    "length": 4956,
+    "sha256": "0bd5dc28d4c42ad3f8888d2a6681856a3a14b26d910fb01bbca33640f3e725e2",
+    "remote": false
+  },
+  "results": {
+    "rust_regular_pass": 49,
+    "rust_explicit_export_pass": 1,
+    "python_pass": 71,
+    "wire_vectors": 61,
+    "exported_images_readonly_review": 5,
+    "host_only": true,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "qemu_exit": 127,
+    "formal_closures": 0
+  },
+  "limitations": [
+    "PowerDisk host fault simulation plus actual sparse file export; no guest cold-start or device FLUSH proof",
+    "QEMU missing libfdt.so.1 and libslirp.so.0",
+    "R45/R46 gaps not re-run; wait for assignment/G1"
+  ]
+}
