@@ -1,0 +1,86 @@
+{
+  "package_id": "R46-F14-HOST-SLOT-OVERLAP-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "33dda7d2-2b5c-832a-baa8-4f4a648d3bc1",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "95476579768340547bc60c6ecdae05fc2b5d4cd3",
+  "source_tree": "9a1e4941768fdb91a0ad7300b068da45e8fa6c35",
+  "observed_branch_head": "8e8fb636c35882218567f223f863580d4396b7a4",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F11 main 6.3",
+    "F12 main 3.5",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.6/11.6.1",
+    "SAD-00 main 4.1"
+  ],
+  "scope": "FOCUSED_HOST_SLOT_OVERLAP_EVIDENCE_ONLY_NOT_FULL_RUN_OR_INTEGRATION_CANDIDATE",
+  "production_patch": null,
+  "formal_closures": 0,
+  "platform": "Intel Xeon Platinum 8573C host; Linux 6.18.57; QEMU 10.2.2-dirty Cortex-A53, SMP4, TCG multi, affinity 0-3, 256 MiB",
+  "elf_sha256": "810e59248ea8f80cd13c3ba5c7ebec568d8ba1832d8b88a7ffc376223061d491",
+  "qemu_sha256": "677b19feacb9300d4975b2495b13ea4f78a642200d801fc842d1c56966ddc4c3",
+  "ci_run": 46468830346,
+  "artifacts": [
+    15401872986,
+    15401882000,
+    15402522372,
+    15278310146
+  ],
+  "archive": {
+    "path": "overlap-focus.tar.xz.b64",
+    "encoding": "base64",
+    "text_bytes": 3328,
+    "text_sha256": "a4e848b551c6396c9e354a424bd887ccc53a565a611f8355f944672fc03d2306",
+    "decoded_bytes": 2496,
+    "decoded_sha256": "55a50b790813c7dde209084f89096168bcf75e706a93bdd449c4464ad5ce17cd",
+    "members": [
+      {
+        "path": "focus.json",
+        "bytes": 3348,
+        "sha256": "34cdbc087edd5d26eff92e11765ed0cfc9a7a6f7305fe78de75d5879d7949d2f"
+      },
+      {
+        "path": "replay.py",
+        "bytes": 2265,
+        "sha256": "0c7788daf999bcf92c174578bc0aa9d2430884710644daf726bd5e9be472aaef"
+      },
+      {
+        "path": "red.log",
+        "bytes": 380,
+        "sha256": "c63140de77c468ee073c882b8ecff2d79b6e23521ffd65a05848d61994ecd1c2"
+      },
+      {
+        "path": "green.log",
+        "bytes": 114,
+        "sha256": "d8779938745a01f9bb66300dceca19ef5126b4159652f6816cda38e72bc4dde6"
+      }
+    ]
+  },
+  "replay": {
+    "commands": [
+      "base64 -d overlap-focus.tar.xz.b64 > overlap-focus.tar.xz",
+      "tar -xJf overlap-focus.tar.xz",
+      "sha256sum -c SHA256SUMS.txt",
+      "F14_RED=1 python -B replay.py",
+      "python -B replay.py"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "overlap_slots": [
+      324,
+      325,
+      326
+    ]
+  },
+  "limitations": [
+    "Full 20/60Hz run records and full regression logs are local evidence, not stored in this private branch.",
+    "The source archive is PR116 tested preview, not the exact merged HEAD. No production performance or physical verdict.",
+    "No causal attribution: both host decision late and prior host response unobserved predicates hold. No guest admission inference."
+  ]
+}
