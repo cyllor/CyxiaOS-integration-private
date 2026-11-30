@@ -1,0 +1,59 @@
+{
+  "package_id": "R46-FS-LEGACY-HIGHER-EPOCH-MIGRATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5a63dc72d75582db931c1bf2458adc26deb9edf",
+  "tree_sha": "81123999da7cfc37c6ee03b24ec2271e9c924831",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "file_whitelist": [],
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "patch": null,
+  "archive": {
+    "format": "tar.xz; concatenate raw binary in part order",
+    "length": 5560,
+    "sha256": "3aa434e819e6015d4cd106e2f7165b1b3791e39a6f584c448aeebf5c78ad0756",
+    "parts": [
+      {
+        "path": "evidence/R46-FS-LEGACY-HIGHER-EPOCH-MIGRATION-01/part000",
+        "blob": "ea9d871bfc3b1252380dc7a5f1888da68c547da6",
+        "length": 1500,
+        "sha256": "9ac704f9671395518070e3b7515bbb44d65c890c7eafacc24479e30046d0a68b"
+      },
+      {
+        "path": "evidence/R46-FS-LEGACY-HIGHER-EPOCH-MIGRATION-01/part001",
+        "blob": "47149a9ac460f53f69a1111cbc812239138c6fc0",
+        "length": 1500,
+        "sha256": "42e546470ff1a914ac456f4cbb16c45246282dc0cd18e48e20e3312fbc472a4c"
+      },
+      {
+        "path": "evidence/R46-FS-LEGACY-HIGHER-EPOCH-MIGRATION-01/part002",
+        "blob": "423dbcaade48a11e7a4569db7067cee634ee85b5",
+        "length": 1500,
+        "sha256": "022ecbb111a651f636c66cd96801ad0d306819fc42ae0340f7ff5f68f7a1769c"
+      },
+      {
+        "path": "evidence/R46-FS-LEGACY-HIGHER-EPOCH-MIGRATION-01/part003",
+        "blob": "d632a9fa10cadb5b4088bc6670e6b22e1069ce30",
+        "length": 1060,
+        "sha256": "a0fa5202fa87383651b0cf6c0322f379973e6c38714881bca3c15eaab17576ce"
+      }
+    ],
+    "files": [
+      "legacy_epoch_probe.py",
+      "legacy-epoch.log",
+      "legacy-epoch-red.log",
+      "legacy-epoch.exit",
+      "legacy-epoch-red.exit",
+      "r45-red-recheck.log",
+      "r45-red-recheck.exit",
+      "execution-notes.txt"
+    ]
+  },
+  "full_local_archive": {
+    "length": 12656,
+    "sha256": "670fe0d62a4cd8cc9b32612b3037b717c82b6b95bc785088e12e892ead7f9e54",
+    "remote_complete": false
+  },
+  "new_formal_closures": 0
+}
