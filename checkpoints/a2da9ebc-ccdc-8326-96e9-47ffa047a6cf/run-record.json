@@ -1,0 +1,122 @@
+{
+  "schema": "cyxdev-run-record-v1",
+  "round": "R45",
+  "run_id": "a2da9ebc-ccdc-8326-96e9-47ffa047a6cf",
+  "started_at": "2026-11-30T17:57:54Z",
+  "recorded_at": "2026-11-30T18:19:54.511Z",
+  "stage": "REMOTE_READBACK",
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "verified_original_files": 19,
+    "docx_parsed": 16,
+    "mapping": {
+      "migrated_blocks": 984,
+      "technical_tables": 129,
+      "clause_indices": 218,
+      "stable_ids": 127
+    },
+    "status": "DRAFT"
+  },
+  "fixed_code_base": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_dev": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "current_dev": "8e8fb636c35882218567f223f863580d4396b7a4",
+  "current_dev_tree": "142a8b86e751fdbee215004d07603626d0e2d8ba",
+  "current_dev_ci": {
+    "run": 46481638509,
+    "jobs_pass": 7,
+    "jobs_failed": 0
+  },
+  "target": "4012b9d9398ec10f49063077af73d2d3256753c2",
+  "integrated": [
+    {
+      "pr": 118,
+      "kind": "dispatch only",
+      "head": "bc302f29b77abb5480ebcebf2063dfa3c2efa05f",
+      "merge": "eedb060f998d2f47d15e2713eb76bdf5087bcc31",
+      "tree": "e94430f0d581f19dcc4ce79f622b2036d05c8458",
+      "ci": 46471602324,
+      "packages_before": 52,
+      "packages_after": 54,
+      "activation": "check latest HEAD and exact preimages before worker activation"
+    },
+    {
+      "pr": 116,
+      "kind": "recovery fixture only",
+      "head": "13b43cd7a55689455df33ad3448bcb08f28c5fec",
+      "merge": "8e8fb636c35882218567f223f863580d4396b7a4",
+      "tree": "142a8b86e751fdbee215004d07603626d0e2d8ba",
+      "ci": 46480382390,
+      "red": {
+        "tests_run": 24,
+        "failed_assertions_including_subtests": 32,
+        "exit": 1,
+        "sha256": "9d4fce0e962e08c51cef7ffbb73e710c7c36939d9da45c0fb1fe61c7593d8fa6"
+      },
+      "green": {
+        "tests": 53,
+        "failed": 0,
+        "exit": 0,
+        "sha256": "aff339d2cd50054bb3bd0705154f3b023c34bdb79d54111f16b4ca43a61b729e"
+      },
+      "debt": "F05/F06 signed full native recovery; SEC-F04 and applicable proof categories; no production filesystem acceptance"
+    }
+  ],
+  "pending": [
+    {
+      "pr": 117,
+      "scope": "IPC receive, delayed ACK, D05 owner classification",
+      "red": {
+        "head": "15ebafd36cbf694c6013f39810ea8f408fac8c42",
+        "tree": "f7b15f4b2fb56f8cdbf116f8346ddf879d76f357",
+        "run": 46481566637,
+        "job": 142069985228,
+        "artifact": 15408775616,
+        "artifact_sha256": "bfe18a31104f55aceb6d6259b6103c16ab396f5f970fcfad9c4c3db1d788d769",
+        "unique_tests_failed": 4,
+        "expected_errors": [
+          "NotReady (gap RESERVED)",
+          "NotReady (gap DONE)",
+          "Stale (retired)",
+          "Denied (holder)"
+        ],
+        "observed": "Busy"
+      },
+      "green_candidate": {
+        "head": "4d12a8aaca563e8fdb9d4846b73833f4b699e8b9",
+        "tree": "58d0b0588f327830884a3e52eef426043c78a510",
+        "state": "NOT_RUN_OR_PENDING",
+        "base": "8e8fb636c35882218567f223f863580d4396b7a4"
+      },
+      "debt": "directed native IPC and D05 proof; do not merge if fresh CI fails"
+    },
+    {
+      "pr": 119,
+      "package": "R25-F12-CREDIT-SLOT-01",
+      "head": "c99a7da9f86545ccd673e26f00ee92383623628f",
+      "tree": "6e36f1f8bb477ad72c0bc33be06d3d6c30827b3a",
+      "base": "8e8fb636c35882218567f223f863580d4396b7a4",
+      "ci": 46482791023,
+      "state": "in_progress",
+      "patch_sha256": "a77fd03408837f5c13e1cd88d3bfbbd60bb13f263024fc96b0b6cc39f2947e0b",
+      "evidence_sha256": "33dcc9c0722be32920fdbadcb9121d57019340b677ad20ec180a99417da67145",
+      "pre_and_postimage_blobs_verified": 4,
+      "original_evidence_archive": "byte hash verified, member extraction not completed",
+      "debt": "raw negative logs and exact CI; native dual-ledger integration and physical proof remain"
+    }
+  ],
+  "other_blockers": [
+    "HAL R24 stack frame growth 608 bytes reported; independent stack bound proof pending",
+    "Local container and Python tools repeatedly returned ClientError after successful recovery fixture tests; Rust toolchain downloads materialized but no fresh local Rust execution after outage",
+    "Original recovery raw log local SHA256 recorded; later container outage prevented private full log upload"
+  ],
+  "L1_merged": 2,
+  "L2_merged": 0,
+  "L3_new_closures": 0,
+  "formal_gates": {
+    "G0": "pending review",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN formal",
+    "G5": "NOT_RUN"
+  },
+  "stop": false
+}
