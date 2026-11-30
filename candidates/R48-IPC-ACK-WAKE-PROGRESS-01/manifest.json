@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "package_id": "R48-IPC-ACK-WAKE-PROGRESS-01",
+  "report_round": "R50",
+  "source_repo": "cyllor/CyxiaOS",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": "1aea78b0-6c94-832a-b99b-2b0b43bb91ab",
+  "base_sha": "ba7bba7623a4eabeb9725aea1effb5a38c6ef1dd",
+  "base_tree": "ac75ae94ded83045eddeb364c811c5d664297b85",
+  "assignment_base": "afe945f988adc757e8ccde7092403ca8cd1fc194",
+  "ledger_blob": "db17ddd026ea39022502ab688ecbb7f461fb7c55",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 main 2.2.2",
+    "F04 main 8.5",
+    "F04 SEC-S03",
+    "F15 proof categories"
+  ],
+  "target_branch": "work/v0301-refactor-r01",
+  "source_ci_run": 46526595141,
+  "source_ci_merge_sha": "9a9246ebd0050c50a63add28c97b30a7481b9e07",
+  "source_artifact": 15430566574,
+  "source_artifact_sha256": "3a28bdeaa88673d24a80abd93137d2b6312da59f70571984805fb7c9f2a33390",
+  "files": [
+    "crates/prototype/src/domains/tasks/ipc/receive_v3.rs",
+    "crates/prototype/tests/domain_ipc_receive_v3.rs"
+  ],
+  "authority_objects": [
+    "existing ACK and notification progression"
+  ],
+  "candidate_tree": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c",
+  "patch_path": "candidates/R48-IPC-ACK-WAKE-PROGRESS-01/patch.diff",
+  "patch_bytes": 13361,
+  "patch_sha256": "289b4c2b10624207ddc27c535a56fefb2a417820e2781738e578ea8d680b7f93",
+  "evidence_path": "evidence/R48-IPC-ACK-WAKE-PROGRESS-01/tdd-primary.tar.xz.b64",
+  "evidence_encoding": "base64 of tar.xz",
+  "evidence_bytes": 4344,
+  "evidence_sha256": "ad154ecd95d2ad7748a6855fc8b1e1d5bf87698f9ed9fe42621dc682b3e19c68",
+  "evidence_scope": "Complete original red, flush-red, green, focused regression, format logs and exits, candidate tree and pre/postimages. Full library and Python regression and cross-build original logs are in full local attachment, not yet verified accessible across tasks.",
+  "full_archive": {
+    "filename": "R50-IPC-ACK-WAKE-PROGRESS-evidence.tar.xz",
+    "bytes": 54080,
+    "sha256": "7954757dbffdd340c32f9b94a6140995a457ebc7a0854a6aab16517ffbc1f756",
+    "storage": "local attachment only; not yet privately transferred"
+  },
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-prototype --test domain_ipc_receive_v3 --no-fail-fast",
+      "exit_code": 101,
+      "result": "RED 4 pass 3 fail; test-only before production patch",
+      "source_tree_sha": null
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-prototype --test domain_ipc_receive_v3 --no-fail-fast",
+      "exit_code": 101,
+      "result": "RED E0599 missing flush method; not a test count",
+      "source_tree_sha": null
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-prototype --test domain_ipc_receive_v3 --no-fail-fast",
+      "exit_code": 0,
+      "result": "Intermediate GREEN 9/9",
+      "source_tree_sha": null
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --test v0301_ipc_notify -p cyxia-prototype --test domain_ipc_receive_v3 --test domain_ipc_grants --no-fail-fast",
+      "exit_code": 0,
+      "result": "30/30 final",
+      "source_tree_sha": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c"
+    },
+    {
+      "command": "timeout 240 cargo test --locked --offline -p cyxia-kernel-core --lib --no-fail-fast",
+      "exit_code": 0,
+      "result": "745/745",
+      "source_tree_sha": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-prototype --lib --no-fail-fast",
+      "exit_code": 0,
+      "result": "50/50",
+      "source_tree_sha": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:tools python3 -B -m unittest tools.test_v19_native_security_source tools.test_v0301_runtime_coverage -v",
+      "exit_code": 0,
+      "result": "94/94",
+      "source_tree_sha": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c"
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "source_tree_sha": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-prototype --lib --release --target aarch64-unknown-none-softfloat",
+      "exit_code": 0,
+      "result": "component cross-build only",
+      "source_tree_sha": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-prototype --lib --release --target x86_64-unknown-none",
+      "exit_code": 0,
+      "result": "component cross-build only",
+      "source_tree_sha": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c"
+    },
+    {
+      "command": "python3 -B tools/acceptance_coverage.py --strict --json",
+      "exit_code": 0,
+      "result": "structural mapping only; 127 formal NOT_RUN",
+      "source_tree_sha": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c"
+    }
+  ],
+  "final_unique_tests": {
+    "passed": 919,
+    "failed": 0,
+    "ignored": 0
+  },
+  "initial_combined_lib": "tool TIMEOUT no cargo exit; recovered via separate runs",
+  "candidate_ci": "NOT_RUN",
+  "native_ipc": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "public_writes": 0,
+  "delivery_state": "PARTIAL_EVIDENCE_PENDING_FULL_ARCHIVE_TRANSFER_DO_NOT_INTEGRATE_UNTIL_REQUIRED_LOGS_VERIFIED",
+  "remaining": [
+    "native owner call to flush_notifications",
+    "durable native event or atomic level/recheck contract after notify Ok",
+    "F12/F13 real authority integration",
+    "independent main review and candidate CI"
+  ],
+  "note": "Do not duplicate implementation. This manifest is evidence index only, not authorization or acceptance."
+}
