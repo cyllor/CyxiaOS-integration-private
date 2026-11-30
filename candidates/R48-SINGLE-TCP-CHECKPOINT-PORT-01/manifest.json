@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "package_id": "R48-SINGLE-TCP-CHECKPOINT-PORT-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "58ecb07ee56e4d49f915b99de690614ba72ad3e2",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/net-transport/tests/tcp_contract.rs",
+    "tests/host/test_network_piece_trace.py"
+  ],
+  "patch_sha256": "ea4fe328f2d5260170d727a131c7025f0461ce0a33e882052a8b6dde58b94c9d",
+  "evidence_sha256": "f7451305811fc8996f526bc289e9a62394862e3a601b551be06d5222da2615a5",
+  "tests": [
+    {
+      "command": "PYTHONPATH=tools:tests/host python3 -B -m unittest tests.host.test_network_piece_trace.NetworkPieceTrace.test_real_tcp_stages_keep_original_idle_and_clock_error_boundaries -v",
+      "exit_code": 1,
+      "source_tree_sha": "458a827f4d344c86d518746337da345b8ddf54b7",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --features tls --test tcp_contract",
+      "exit_code": 0,
+      "source_tree_sha": "458a827f4d344c86d518746337da345b8ddf54b7",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --manifest-path crates/cluster-transport/Cargo.toml --locked --offline --test checkpoints",
+      "exit_code": 0,
+      "source_tree_sha": "458a827f4d344c86d518746337da345b8ddf54b7",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --features tls",
+      "exit_code": 0,
+      "source_tree_sha": "77432a208e50b6d0ebd832023765a39f513c235d",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools:tests/host python3 -B -m unittest tests.host.test_network_piece_trace -v",
+      "exit_code": 0,
+      "source_tree_sha": "77432a208e50b6d0ebd832023765a39f513c235d",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --features smoltcp --test tcp_contract",
+      "exit_code": 0,
+      "source_tree_sha": "77432a208e50b6d0ebd832023765a39f513c235d",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-net-transport --features tls --test tcp_contract -- --list",
+      "exit_code": 0,
+      "source_tree_sha": "77432a208e50b6d0ebd832023765a39f513c235d",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools:tests/host python3 -B -m unittest tools.test_v020_tls_peer tools.test_v19_native_security_source tools.test_v0199_local_link_graph -v",
+      "exit_code": 0,
+      "source_tree_sha": "77432a208e50b6d0ebd832023765a39f513c235d",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo tree --locked --offline -p cyxia-net-transport --features smoltcp",
+      "exit_code": 0,
+      "source_tree_sha": "77432a208e50b6d0ebd832023765a39f513c235d",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 101,
+      "source_tree_sha": "ef3b6795ec6aae633f749e3696135a586f610dad",
+      "result": "NOT_RUN"
+    }
+  ]
+}
