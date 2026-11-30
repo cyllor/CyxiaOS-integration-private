@@ -1,0 +1,15 @@
+{
+  "scope": "native-v020-resident-secure-degraded",
+  "status": "PASS",
+  "elf_sha256": "fd38d3c08d91fe3f4f45c047a87cd7db47d11226195a6cf0b0edb8a904dc1c84",
+  "qemu_sha256": "8f291ce7a4710a37ef85e874caf52bac014a5a8adcca1939705e91be88e6ec0e",
+  "qemu_version": "QEMU emulator version 10.2.2 (v10.2.2)",
+  "observed_startup_reason": "missing_startup_authority",
+  "replies": 3,
+  "timer_irqs": [
+    98,
+    193,
+    288
+  ],
+  "startup_reason": "missing_startup_authority"
+}
