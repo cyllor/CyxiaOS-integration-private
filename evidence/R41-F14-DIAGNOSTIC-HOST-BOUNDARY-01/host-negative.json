@@ -1,0 +1,52 @@
+[
+  {
+    "name": "wrong_mapping",
+    "rejected": true,
+    "reason": "QMP identity or mapping mismatch"
+  },
+  {
+    "name": "duplicate_thread",
+    "rejected": true,
+    "reason": "thread identity or affinity"
+  },
+  {
+    "name": "missing_thread",
+    "rejected": true,
+    "reason": "missing vCPU thread"
+  },
+  {
+    "name": "counter_rollback",
+    "rejected": true,
+    "reason": "counter or thread generation regression"
+  },
+  {
+    "name": "wrong_affinity",
+    "rejected": true,
+    "reason": "thread identity or affinity"
+  },
+  {
+    "name": "overlap",
+    "rejected": true,
+    "reason": "stop boundary"
+  },
+  {
+    "name": "ring_count",
+    "rejected": true,
+    "reason": "QMP ring length"
+  },
+  {
+    "name": "wrong_uart",
+    "rejected": true,
+    "reason": "QMP UART bytes mismatch"
+  },
+  {
+    "name": "generation_change",
+    "rejected": true,
+    "reason": "counter or thread generation regression"
+  },
+  {
+    "name": "lost_stop_reply",
+    "rejected": true,
+    "reason": "unfinished QMP requests"
+  }
+]

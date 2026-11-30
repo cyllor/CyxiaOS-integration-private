@@ -1,0 +1,73 @@
+{
+  "classification": "PARTIAL_EVIDENCE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "package_id": "R41-F14-DIAGNOSTIC-HOST-BOUNDARY-01",
+  "assigned_scope": "R11-F14-01 measurement-only diagnostics; original patch still pending; no repository source changes",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "908c6d1b230e73c0da524da33626bc5096503e17",
+  "source_tree_sha": "3144fe11df25f77cf10e3613df18ec4e1a87bd2c",
+  "historical_base_sha": "a65b4639e18dd3d65213925bdcf6ba1d17c98833",
+  "historical_tree_sha": "16dc50b439457fd3c99d8d7bc8d9b83573f6d3a4",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.5",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.6/11.6.1"
+  ],
+  "source_artifact_id": 15381287722,
+  "arm_artifact_id": 15381832215,
+  "qemu_artifact_id": 15383255884,
+  "ci_run_id": 46427063802,
+  "files": [
+    {
+      "path": "latest-host-raw.tar.gz",
+      "bytes": 5401,
+      "sha256": "c2a3de9084a84064088d5fc34cb6de2facff974ff6a9624a4386280daf94f606",
+      "members": [
+        {
+          "name": "latest-a-host.json",
+          "bytes": 19220,
+          "sha256": "50325087699104b877940d04d5a4565340721707e91ad94ce0f39f2477a0fc85"
+        },
+        {
+          "name": "latest-b-host.json",
+          "bytes": 19125,
+          "sha256": "41e0a1e2ab258d9bbae823aea44313551d8e689d9a5e71971660556431444c2e"
+        },
+        {
+          "name": "latest-c-host.json",
+          "bytes": 19122,
+          "sha256": "a99eddc6415e40d014f0f95af77d0c7f1943143ceee4a1822cfe7803ec7e11c8"
+        },
+        {
+          "name": "latest-d-host.json",
+          "bytes": 18857,
+          "sha256": "42a047bea461678e184395456004c19f16ef96a66133eddbe94e689e251c93b0"
+        }
+      ]
+    },
+    {
+      "path": "r34-regression.log",
+      "bytes": 332,
+      "sha256": "a6e9e14297de7357e76860b0f9c42ea9e549ebcf0dd7b2f2213ee19c96d8f9a7"
+    },
+    {
+      "path": "latest-regression.log",
+      "bytes": 332,
+      "sha256": "76d811a1ada1a7f7a5fc4dd84fa462f14e76a138dcf73be95806764cb3a404ec"
+    },
+    {
+      "path": "host-negative.json",
+      "bytes": 1032,
+      "sha256": "0f85ab571c4cb8b239890330481d14c2514ea9bfba248191b7af8180c8f6181f"
+    }
+  ],
+  "tests": {
+    "regression_command": "PYTHONPATH=tools PYTHONDONTWRITEBYTECODE=1 python -B -m unittest tools.test_v0199_budget_trace tools.test_v020_signed_budget tools.test_verify_v020_production tools.test_verify_v020_signed_resident tools.test_v19_native_security_source tools.test_v0301_runtime_coverage tools.test_verify_v0301_d01_startup tools.test_v020_production_host_samples",
+    "r34": "232/232 exit 0",
+    "latest": "232/232 exit 0",
+    "negative": "python -B ev/host_negative.py exit 0; 10/10 rejected",
+    "new_qemu": "8 fixture runs exit 0; 4 latest + 4 historical"
+  },
+  "missing_private_bytes": "Raw guest QMP/UART/stopped memory and probe/checker code for new runs, older four host records, and complete local package not stored in this private ref. No patch.diff or candidate manifest. Do not consume as complete or apply to source.",
+  "formal_closed": 0
+}
