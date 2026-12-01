@@ -1,0 +1,54 @@
+{
+  "schema": "cyxdev.run-record.v1",
+  "run_id": "d778707e-4288-8332-a8ac-cf8ce3d516fc",
+  "started_utc": "2026-12-01T08:00:49Z",
+  "checkpoint_utc": "2026-12-01T08:17:03Z",
+  "status": "PARTIAL_RETRY_IN_PROGRESS",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_sha256_verified": 19,
+  "docx_parsed": 16,
+  "docx_members_crc": 400,
+  "dev_head": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "prior_merges_confirmed": [
+    139,
+    138
+  ],
+  "merged_this_run": 0,
+  "formal_closures_this_run": 0,
+  "pr140": {
+    "head": "7ed6a1e4c619390452e08a485a669d211ab70f2b",
+    "tree": "5d24d74802645fe2957c2de9b047ef51b69c5313",
+    "patch_sha256": "8f4797b5cdc5da6f47b41eec571ed93501407665556a3874b96b9ea6fac8c725",
+    "run": 46603994691,
+    "attempt1": "host-tests artifact finalization ECONNRESET; evidence-summary failed; other five jobs successful",
+    "retry": "failed-jobs-only rerun accepted, host-tests in progress; no PASS claim",
+    "draft": true,
+    "auxiliary_evidence": "incomplete"
+  },
+  "pr141": {
+    "run": 46600797163,
+    "ci": "7/7",
+    "tree": "599d1b992526badf14a02bcfe6b8c12e23a5cb14",
+    "status": "Draft, 42/42 prior CI FDT log verified, targeted native negative proof outstanding"
+  },
+  "pr142": {
+    "run": 46601473344,
+    "ci": "7/7",
+    "tree": "5b4873ed400f32ed9e0cf2cd9742c92bb2e365b8",
+    "status": "Ready; verified single dispatch ledger delta, 67 packages 16 active, 46 unique paths, 52 dependency edges; hold until current rules read"
+  },
+  "local_tests": {
+    "python_source_guards": "58+58 passed, no failures",
+    "rust": "NOT_RUN",
+    "qemu": "NOT_RUN"
+  },
+  "rules": "UNKNOWN; no available direct read endpoint in connector; API/UI access failed; no branch rule changes or merge attempt",
+  "local_evidence": {
+    "filename": "CyxDev-R60-recovery-evidence.zip",
+    "bytes": 68997,
+    "sha256": "a4dd17721d6d817ddb9a15042887e74d8160e8b7f693cb1a7f7fc8beff341e64",
+    "uploaded_to_private_repo": false
+  },
+  "next": "Read retry and rules; recover original auxiliary evidence; verify HAL native negatives; integrate eligible packages; do not duplicate PRs."
+}
