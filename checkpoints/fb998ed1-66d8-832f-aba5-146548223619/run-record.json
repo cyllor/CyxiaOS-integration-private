@@ -1,0 +1,92 @@
+{
+  "round": "R65",
+  "run_id": "fb998ed1-66d8-832f-aba5-146548223619",
+  "observed_start_utc": "2026-12-01T12:52:55Z",
+  "last_verified_stage": "remote PR/CI readback; local evidence bundle checked",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_dev": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "final_dev": "9fd5259859097a77f474c921a5291872d042ac3e",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "files_sha256_match": 19,
+    "docx_parsed": 16,
+    "zip_members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "trace": "127 stable IDs; 82 HOST, 45 FIXTURE, 0 GAP; formal NOT_RUN",
+    "proof_groups": 289
+  },
+  "batches": [
+    {
+      "pr": 145,
+      "package": "R64-F14-B3-PREFIX-IDENTITY-01 follow-up",
+      "candidate": "4f54812f5ec1d2bfff8f63c63a38f1d3fe3a66bd",
+      "tree": "64254fd0c510a22929aed3e9f0d2ca811b27451c",
+      "patch_sha256": "42cdbe199af6dfeacce82f4baaacff47aca562dd9d8044d15a438d75b0141463",
+      "red": "5 negative subtests failed; exit 1",
+      "green": "13/13; exit 0",
+      "regression": "184/184; exit 0",
+      "ci": 46651385092,
+      "ci_jobs_success": 7,
+      "source_artifact": 15489249140,
+      "host_artifact": 15489889688,
+      "merge": "9fd5259859097a77f474c921a5291872d042ac3e",
+      "post_merge_ci": 46653169354,
+      "status": "L1 merged; post-merge CI in progress; L2/L3 open"
+    },
+    {
+      "pr": 146,
+      "package": "R65-MAIN-SINGLE-OFFLINE-ED25519-01",
+      "candidate": "45647672d094381d200122951cd1e45025032349",
+      "tree": "d7d85de943a666677c9e28f6e479098353e7f7e7",
+      "patch_sha256": "609d63f5041d037f4dd9157eab1bd03c1f1bd9ff9a81a8a1a83f036e7d946605",
+      "red": "1 failure, 1 error, exit 1",
+      "green": "3/3; exit 0",
+      "regression": "60/60; exit 0",
+      "adjacent": "97 tests, 17 errors; same failing IDs on exact original base",
+      "ci": 46652706158,
+      "status": "DRAFT; rebase and historical test debt; CI pending"
+    },
+    {
+      "pr": 147,
+      "package": "R65-IPC-RETIRED-ACK-AFTER-BATCH-01",
+      "candidate": "dc7fd4bbd85834554df9574184cf1bd716377fa6",
+      "tree": "750c8b1ac5030ad4ad041e2a1580a783fe6c36ce",
+      "patch_sha256": "9cb5a9c3bd1a5cf1ac2d826d1144aa4b8a0e27caaaf2f68998342284815db61c",
+      "packages": 68,
+      "assigned": 16,
+      "unique_paths": 46,
+      "dependency_edges": 53,
+      "ci": 46653517207,
+      "status": "READY; only active after merge and preimage verification"
+    }
+  ],
+  "remaining": [
+    "PR143 old-base 7/7; D02 mixed-generation native and legacy ninth-thread admission risk",
+    "F12 R65 worker 853 reported; recheck index read; historical archive still missing and independent new-tree evidence pending",
+    "89 tracked files across six legacy cluster paths; no cluster source deletion yet",
+    "No local new Rust/QEMU/physical runs; direct Git DNS failure and old artifact metadata endpoint rejected"
+  ],
+  "counts": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "local_evidence": {
+    "filename": "CyxDev-R65-evidence.zip",
+    "bytes": 60815,
+    "sha256": "1bfbbb6197c91334ef5ca75d422ad81cfc0e8fea287ed89aa971f32f18b28156",
+    "member_hashes": 27,
+    "local_record_sha256": "131ede5ed6f61525ce417cfef37444cc68e66ea0c08e8ce33cdb05ab12a82375",
+    "zip_not_uploaded": true
+  },
+  "gates": {
+    "G0": "pending review",
+    "G1": "NOT_READY",
+    "G4_QEMU": "formal NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "version": "DRAFT"
+  }
+}
