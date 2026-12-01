@@ -1,0 +1,62 @@
+{
+  "package_id": "R75-F14-RESIDENT-CONSOLE-OFFERED-LOAD-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "base_head": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F14 主§8.14/10",
+    "F15 主§11.6/11.6.1",
+    "F12 主§3.2/3.5",
+    "F09 主§8.7"
+  ],
+  "scope": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "patch": null,
+  "observed": {
+    "host_writes": 40,
+    "within_send_window": 13,
+    "within_final_cutoff": 37,
+    "unaccounted_at_cutoff": 3,
+    "frames": 47,
+    "raw_uart_bytes": 3025
+  },
+  "limitations": "One representative open-loop run; complete raw UART, original read-chunk and slot timestamps, full QMP transcript; lossless projection, excludes full /proc snapshots and other 7 runs. No tagged per-request latency, no full physical or business acceptance. Full run archive delivered separately.",
+  "encoding": "Concatenate parts as ASCII base64, decode then XZ decompress JSON",
+  "decoded_bytes": 7580,
+  "decoded_sha256": "1e7c58bd7327b705f8d3f91e78066dbb94adf23b4ea0f00c9b55c3cb56549bfd",
+  "json_bytes": 33584,
+  "json_sha256": "97d7fa383547e0be13a7fab49fb124a962c8319c79c0707cc82cedf225da368e",
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "bytes": 2400,
+      "sha256": "1f91add0be1d4230b002df0f5a95586363cf6e47bd863308b3c52c2cc11b844d"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 2400,
+      "sha256": "b0c42d9ad93f25fbe9d64048d38a10ffdd159dd34228211d466bce2697aa9e4d"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 2400,
+      "sha256": "24f2fd45a02a04cc8bc1181e09484a74451cb232ed82ab396ab2df4a29dbee55"
+    },
+    {
+      "path": "part-03.b64",
+      "bytes": 2400,
+      "sha256": "4f51f1c5a9ebd375a8df78a66bd1aff342ebf7903b520489f3844ad79ebc597b"
+    },
+    {
+      "path": "part-04.b64",
+      "bytes": 508,
+      "sha256": "45cfd1226da82a664bc969dedf86605325bd006f5d9e546dd78e299c358ed6ee"
+    }
+  ],
+  "script": {
+    "path": "replay_compact.py",
+    "bytes": 2959,
+    "sha256": "8fa31dfee9ccc2bc184aab91b44f8b4d490e4c4715a12a03ac75725ce40be82c"
+  },
+  "command": "python -B replay_compact.py .",
+  "local_exit": 0
+}
