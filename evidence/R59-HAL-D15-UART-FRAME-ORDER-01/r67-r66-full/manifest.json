@@ -1,0 +1,106 @@
+{
+  "archive": "CyxiaOS-R66-HAL-D15-FIFO-FORMAT-AB-evidence.zip",
+  "bytes": 930394,
+  "sha256": "e1e17a58e2d99f52521afaa42f8d89926fb860efd2fa4938f8602e00bfebaa9e",
+  "source_base": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "parts": [
+    {
+      "path": "part-00.bin",
+      "bytes": 60000,
+      "sha256": "90a38b62056662cdf76cf1cf72bcbcb85804b9e18eb3ece95147fb4f112c2bf9",
+      "blob_sha": "b928040cd9f19b03900f7ee128ed74e799658b4e"
+    },
+    {
+      "path": "part-01.bin",
+      "bytes": 60000,
+      "sha256": "96f4168e7ff96a0a98e14d12939a6a9c613c59cc6460072e799c6105893d08dc",
+      "blob_sha": "88b43f96e62b908594777830459461746ef26e7b"
+    },
+    {
+      "path": "part-02.bin",
+      "bytes": 60000,
+      "sha256": "ce040b04dcd363aa03f1461f7bc6313eb96d1a9e6b68905285025a51b2ccdee8",
+      "blob_sha": "3f1dece96faccc67942a7afbb51aebc441f8e44b"
+    },
+    {
+      "path": "part-03.bin",
+      "bytes": 60000,
+      "sha256": "ac7f1b23fe19186de9b1309944ddb0608b5e6ec4dd3924d66e8de45f1909bb3d",
+      "blob_sha": "f4f581c2f0a68055542f846d7693fb65ff26d2d3"
+    },
+    {
+      "path": "part-04.bin",
+      "bytes": 60000,
+      "sha256": "97922eed28b307ba44f73c10633240b9ba7f57ef2f02e81ffa22b7313a4cefee",
+      "blob_sha": "ca02404ff6c12c13bc9b16b414b6f7ce2ea3fdbd"
+    },
+    {
+      "path": "part-05.bin",
+      "bytes": 60000,
+      "sha256": "a1252d05588a711706e418320debe8ad19f9b6f1a37a363209daa5443a6001f9",
+      "blob_sha": "520e28b970deb51d3b1451e49cbe371095249c78"
+    },
+    {
+      "path": "part-06.bin",
+      "bytes": 60000,
+      "sha256": "d13242be0d02adbaed422f9af8e780506eefeb0daa6a888db6b2799b4a9080c0",
+      "blob_sha": "c8ac589ff8c43eedd7d359cc5d9543b73bdab2bb"
+    },
+    {
+      "path": "part-07.bin",
+      "bytes": 60000,
+      "sha256": "dba864fba22e1eea3f5739702c7a763c528a68f7002ab863e9a1da6a480c8b82",
+      "blob_sha": "6dbfad961ffc713e4c862d6dffd6d248931edaeb"
+    },
+    {
+      "path": "part-08.bin",
+      "bytes": 60000,
+      "sha256": "2c4314f83962fe952b6943acff2919ff766633fa068f0b7343c94748f7476b62",
+      "blob_sha": "cb6dbc010443c3c6130ad93500149f20dab84d61"
+    },
+    {
+      "path": "part-09.bin",
+      "bytes": 60000,
+      "sha256": "72926ff296cb8eabc8836bc2d3db6b3d8ba1ce58b5365234abc93222417ad9a4",
+      "blob_sha": "afbda04638b0f54de93a06f75673481d89b4d300"
+    },
+    {
+      "path": "part-10.bin",
+      "bytes": 60000,
+      "sha256": "f933f2d9639b0189c4b46f80ea6f3768035bf4fc1fb8eafcb573e7402afbcf12",
+      "blob_sha": "f0f7db4b669f22d714a95468de48c3fdff32cd09"
+    },
+    {
+      "path": "part-11.bin",
+      "bytes": 60000,
+      "sha256": "f3ae7d0a6d2974cb84faf08d0f2cbcf0197f2520fbff00543cfd5a10f8aed457",
+      "blob_sha": "969b982ed77caaef531cc5e0a29ee74372a3f341"
+    },
+    {
+      "path": "part-12.bin",
+      "bytes": 60000,
+      "sha256": "df30aa7ffbb5f1816b7309b3fa520dc949db2cf6741e65622dc409514701c7da",
+      "blob_sha": "ee8b02966198e623120a05edc59dc7113e567291"
+    },
+    {
+      "path": "part-13.bin",
+      "bytes": 60000,
+      "sha256": "60c960eb35c15b8d0130be1fc253ef585367d5a0a7b871d327cdf03ffbabad60",
+      "blob_sha": "b874885558631330ed557a569c527fc4a21106bd"
+    },
+    {
+      "path": "part-14.bin",
+      "bytes": 60000,
+      "sha256": "f16e4382090f66dad3fbac3d439b31acbf2f3e45eba9c11388b01311f6ab04b9",
+      "blob_sha": "ed80ce1d671bfbeffe41f43f3b9c76d89b4dab70"
+    },
+    {
+      "path": "part-15.bin",
+      "bytes": 30394,
+      "sha256": "7021dddaf31777e2f12f6619cd9b2782a0a71286f3a97194228f6ce18913c61c",
+      "blob_sha": "e90fdca715a79842d5ecebfa3888fa289535be45"
+    }
+  ],
+  "note": "Historical R66 evidence; not new execution or acceptance."
+}
