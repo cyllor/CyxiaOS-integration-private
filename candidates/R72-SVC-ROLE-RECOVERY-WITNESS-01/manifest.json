@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "package_id": "R72-SVC-ROLE-RECOVERY-WITNESS-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e90d0a446ab71a025462237289a58438c1c87537",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "tools/verify_v020_role_recovery.py",
+    "tools/test_v0301_role_recovery_identity.py"
+  ],
+  "patch_sha256": "4324d7f018f68af26d04b6f5858cfce074d9269a36222b7235e46b4b29c657a2",
+  "evidence_sha256": "4f1e6767c5bebdac3bcce7161c2c8e9917a737e4190137558254e42f72eb5a81",
+  "tests": [
+    {
+      "command": "PYTHONPATH=tools python3 -B -m unittest -v tools.test_v0301_role_recovery_identity",
+      "exit_code": 1,
+      "source_tree_sha": "fbffab29a506e97952e95259b0da539848845d36",
+      "result": "FAIL"
+    },
+    {
+      "command": "PYTHONPATH=tools python3 -B -m unittest -v tools.test_v0301_role_recovery_identity",
+      "exit_code": 0,
+      "source_tree_sha": "4cdc7e78692448166092ee8e425fee560375387e",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools python3 -B -m unittest -q tools.test_package_v020_recovery_store tools.test_v020_signed_scratch_vector tools.test_v0301_runtime_coverage tools.test_v19_native_security_source tools.test_verify_v020_production tools.test_verify_v020_signed_echo_load tools.test_verify_v020_signed_resident tools.test_verify_v0301_d01_startup tools.test_v0301_local_qemu_attestation",
+      "exit_code": 0,
+      "source_tree_sha": "4cdc7e78692448166092ee8e425fee560375387e",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools python3 -B -m unittest -q tools.test_build_v020_role_recovery_fixture tools.test_v0301_offline_signature",
+      "exit_code": 0,
+      "source_tree_sha": "4cdc7e78692448166092ee8e425fee560375387e",
+      "result": "PASS"
+    },
+    {
+      "command": "independent clean archive replay: git apply --check ../ev/patch.diff; git apply ../ev/patch.diff; PYTHONPATH=tools python3 -B -m unittest -v tools.test_v0301_role_recovery_identity",
+      "exit_code": 0,
+      "source_tree_sha": "4cdc7e78692448166092ee8e425fee560375387e",
+      "result": "PASS"
+    }
+  ]
+}

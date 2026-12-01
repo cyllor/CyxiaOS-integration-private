@@ -1,0 +1,49 @@
+{
+  "package_id": "R72-SVC-ROLE-RECOVERY-WITNESS-01",
+  "task_id": "Automation_ed2d4ae10c3481918f7078ff6564c189",
+  "run_id": "5a98e0f5-f92c-8323-a6cf-2f1ce03d8a48",
+  "actual_base_sha": "e90d0a446ab71a025462237289a58438c1c87537",
+  "base_tree": "8ff1ea51fe8ba8a22f89885c9a52e8fcb287c5f9",
+  "candidate_tree": "4cdc7e78692448166092ee8e425fee560375387e",
+  "red_tree": "fbffab29a506e97952e95259b0da539848845d36",
+  "design_refs": [
+    "F01 主§2.1",
+    "SAD-00 主§2.0/4.2",
+    "F11 主§6.1",
+    "F14 主§8.14/10.1",
+    "F15 A01/A15"
+  ],
+  "authority": "role recovery verifier evidence identity only",
+  "preimage": "eef19b8f0f94ed66c641ccb1af2031739377d222",
+  "new_test_preimage": "ABSENT",
+  "dependency": "none; dispatch PR 155 merged; main task must independently reconcile current HEAD",
+  "files": [
+    {
+      "path": "candidates/R72-SVC-ROLE-RECOVERY-WITNESS-01/patch.diff",
+      "bytes": 11787,
+      "sha256": "4324d7f018f68af26d04b6f5858cfce074d9269a36222b7235e46b4b29c657a2",
+      "git_blob": "c44e2fd6bd24b42e05a0cc58b21d43f788bcdb46"
+    },
+    {
+      "path": "evidence/R72-SVC-ROLE-RECOVERY-WITNESS-01/candidate-evidence.zip",
+      "bytes": 8549,
+      "sha256": "4f1e6767c5bebdac3bcce7161c2c8e9917a737e4190137558254e42f72eb5a81",
+      "git_blob": "5d008cc2966dc04e8dc9960deccdac89ac24aa19",
+      "note": "full original RED/GREEN/regression/fixture/replay logs, previous synthetic result JSON, commands, identity, design-review and per-file inventory"
+    }
+  ],
+  "results": {
+    "red": "5 methods, 22 failed subtests",
+    "green": "5 methods, all 46 subtest cases match",
+    "historical_replay": "14/14, 12/12, 10/10; repeats do not add unique coverage",
+    "regression": "232/232",
+    "fixture": "27/27",
+    "historical_d01": "8/14, exit 1, unchanged and out of scope",
+    "native_candidate": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_acceptance": "NOT_RUN",
+    "production_code_changes": 0,
+    "formal_requirements_closed": 0
+  },
+  "remaining": "R11-SVC read-only, deterministic-control and signed production recovery unproved. Main-owned CI/test registration needs review. Evidence archive is not an authorization or formal proof."
+}
