@@ -1,0 +1,70 @@
+{
+  "package_id": "R66-FS-D7-PINNED-ACK-CUSTODY-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "ledger_blob": "b9c905e936828de11159666e50d1ac18228b03a8",
+  "production_whitelist": [],
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.7",
+    "F06 9.9,9.10.2,9.8.4",
+    "F08/F13/F14/F15"
+  ],
+  "ci_run": 46663435311,
+  "ci_success_jobs": 7,
+  "source_artifact": 15496266832,
+  "qemu_artifact": 15495797748,
+  "elf_sha256": "d52a3f5df0eabe246036296dbb5929af3156ac0ee7da07359f2953b080bfe3f5",
+  "host": {
+    "matrix_pass": 21,
+    "python_pass": 76,
+    "rust_pass": 16,
+    "rust_ignored": 1,
+    "wire_vectors": 61,
+    "diagnostic_exit": 0,
+    "scope": "real host core on three actual checkpointed historical images, ACL callback is diagnostic only"
+  },
+  "native": {
+    "attempts": 6,
+    "captures": 5,
+    "target_conflict": 2,
+    "unknown": 3,
+    "outer_timeout": 1,
+    "complete_requalification": 0,
+    "reads": 25598,
+    "writes": 0,
+    "flush": 0,
+    "frames": 122,
+    "unchanged_captured_images": 5,
+    "query_ack": "NOT_RUN",
+    "actual_ack_mutation": false
+  },
+  "observation_archive": {
+    "path": "observations.tar.xz.b64",
+    "encoding": "base64",
+    "encoded_bytes": 2200,
+    "encoded_git_blob": "69c1d8b06dc7c7437738b4f91d3ada4748e97d97",
+    "decoded_bytes": 1648,
+    "decoded_sha256": "63cccee0bc0b91b4fcd068f6c2bb79869949ac8d60ef7312b6e5271e49383335",
+    "members": [
+      "d7-mount.log",
+      "d7-mount.exit",
+      "remove-open/serial.bin",
+      "remove-both/serial.bin"
+    ]
+  },
+  "complete_local_archive": {
+    "bytes": 24048,
+    "sha256": "6b883ffd2ddae831240dbafe8fd560546615d514b4b81df58a228b4ef79c22aa",
+    "internal_digests": 80
+  },
+  "remote_delivery": "PARTIAL; observations and manifest only; full archive includes reproducible source and logs; no integration requested",
+  "production_patch": null,
+  "formal_closures": 0,
+  "public_writes": 0,
+  "physical": "NOT_RUN"
+}
