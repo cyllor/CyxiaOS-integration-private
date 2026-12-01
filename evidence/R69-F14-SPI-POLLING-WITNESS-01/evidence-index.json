@@ -1,0 +1,48 @@
+{
+  "package_id": "R69-F14-SPI-POLLING-WITNESS-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "997ef74a-d850-8322-9588-7a452e8e5ecf",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "ci_source_commit": "3279c686e66a6764030f61e14c0313d39a6b3fdc",
+  "ci_source_tree": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "scope": "Focused original queue-nic-1 QEMU trace and three stopped IRQ objects, self-contained counter and trace replay, identity and SHA256SUMS. No full QMP/UART/host boundaries or production patch. Full local export is separate. D06 SPI migration remains NOT_RUN.",
+  "format": "Concatenate ASCII parts in ascending order and base64-decode to tar.xz; verify SHA256SUMS and run python -B focus_check.py",
+  "archive": {
+    "bytes": 6016,
+    "sha256": "63b5fce1cbc805aa47dce160f991a648c5fb95f61256d0faa9d0a2f5140e7a21"
+  },
+  "parts": [
+    {
+      "path": "evidence/R69-F14-SPI-POLLING-WITNESS-01/part-00.b64",
+      "bytes": 2048,
+      "sha256": "347214ff5df2cb3db377fabaa576b62e529068878918537aeb83e7eda7b19851",
+      "blob": "3b85eb036501e599a354950515f23a05599bb619"
+    },
+    {
+      "path": "evidence/R69-F14-SPI-POLLING-WITNESS-01/part-01.b64",
+      "bytes": 2048,
+      "sha256": "0913c9d2e7d40bfc1933fd7b9bdabf6c1e8c3d59f9522d8614fd88331c986b89",
+      "blob": "d49bbc46ff4635e69bc1d2cfa0a048641d7e9be8"
+    },
+    {
+      "path": "evidence/R69-F14-SPI-POLLING-WITNESS-01/part-02.b64",
+      "bytes": 2048,
+      "sha256": "b6516de3eb1e2ac093e50dd24c0d9795b22396c20d50aaa8ffe0b22debd3180f",
+      "blob": "adb182d7363116186f30e7eb5648ba80c213f4d9"
+    },
+    {
+      "path": "evidence/R69-F14-SPI-POLLING-WITNESS-01/part-03.b64",
+      "bytes": 1880,
+      "sha256": "89c30902cf66b354ebbe1250d0a54d5f5d4bf300abe7a83004fd0df739a2b281",
+      "blob": "57503e326ac9d035e13b892087d8e1d1fd2a8fbc"
+    }
+  ],
+  "commands": {
+    "focus_replay_exit": 0,
+    "full_diagnostic_native_runs": 6,
+    "production_patch": "NONE"
+  }
+}
