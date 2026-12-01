@@ -1,0 +1,101 @@
+{
+  "round": "R52",
+  "date": "2026-12-01",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "historical_code": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "dev_before": "4e11b09d9f8d1effbd680a29e1d2fdcdb963f23e",
+  "dev_after": "bfd4e0c1e9384f3f65e854b44a1248f9aeee5722",
+  "dev_tree": "7fe88ed0a824568b4bf49306fc3a32123b814398",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "target_ancestor": true,
+  "design_verified": {
+    "files": 19,
+    "docx": 16,
+    "crc_members": 400,
+    "migrated_blocks": 984,
+    "tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "merged": [
+    {
+      "pr": 127,
+      "sha": "5ec4cb9e1dd690fd49a102d7626f6345649dc0a5",
+      "ci": 46543507311,
+      "postmerge_ci": 46550130768,
+      "ci_result": "7/7 success",
+      "scope": "cumulative arithmetic recovery checker only",
+      "local_python": "154/154 exit 0",
+      "remaining": "actual F15 time alignment gap across STOP/RESTART intervals; not covered by arithmetic checker"
+    },
+    {
+      "pr": 129,
+      "sha": "bfd4e0c1e9384f3f65e854b44a1248f9aeee5722",
+      "ci": 46550399378,
+      "ci_result": "7/7 success",
+      "scope": "ancestry-only sync; 3 exact target file blob/mode matches; same tree",
+      "postmerge_ci": 46551482772,
+      "postmerge_result": "in progress"
+    }
+  ],
+  "candidates": [
+    {
+      "pr": 130,
+      "package": "R48-CPU-D01-BUDGET-CONSERVATION-01",
+      "head": "4c9f10ea15bcec6e4546e52c8f0a49a08001e019",
+      "original_tree": "61a826ca31018848b8d43be2e09f2e38dcaa7201",
+      "candidate_tree": "7d57a6082272c7ea9d39aa0cb3ab84f83ffccb8e",
+      "patch_sha256": "fa30582cb028025ab43d17aa4e086682f56506763645a4b34db126bbdde4da9e",
+      "patch_bytes": 15478,
+      "private_commit": "2e169a43a5d33480b22faf8157b354d06a400ad4",
+      "archive_sha256": "c9ceec82d5e56feb83dc9a2e37f9959da4dd26db5e96802567ca809d3a466217",
+      "red": "0 pass, 7 fail, exit 101",
+      "green": "7/7, exit 0",
+      "integration": "156/156, exit 0 (includes green tests)",
+      "fmt": 0,
+      "ci": 46550609004,
+      "ci_result": "7/7 success",
+      "remaining": "original archive members not locally unpacked; prior combined library run interrupted, no exit observed; current base check after #129"
+    },
+    {
+      "pr": 131,
+      "package": "R48-IPC-ACK-WAKE-PROGRESS-01",
+      "head": "9710aad101cf9f1d1a667534410e7ab37cd7ba31",
+      "original_tree": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c",
+      "candidate_tree": "0789e83121ab9087156ba785507bead1fbb1948d",
+      "patch_sha256": "289b4c2b10624207ddc27c535a56fefb2a417820e2781738e578ea8d680b7f93",
+      "patch_bytes": 13361,
+      "private_commit": "7579453a75cf47807653a5458d0e3467af12cc67",
+      "archive_commit": "da03ca4f0ccb791459f9c619376de3805e20eb83",
+      "archive_sha256": [
+        "7954757dbffdd340c32f9b94a6140995a457ebc7a0854a6aab16517ffbc1f756",
+        "6c50e51206107efadecee37cc614b415bbf8fc879012664ddb946b16f81dba75"
+      ],
+      "red": "4 pass, 3 fail, exit 101, ACK tests only",
+      "green": "30/30, exit 0",
+      "fmt": 0,
+      "ci": 46550734337,
+      "ci_result": "7/7 success",
+      "remaining": "original archive members not locally unpacked; current base check; native owner and reliable wake consumer integration pending"
+    }
+  ],
+  "local_evidence": "CyxDev-R52-local-evidence.zip (not yet privately uploaded)",
+  "gates": {
+    "L1_merges": 2,
+    "L2_merges": 0,
+    "L3_new_closures": 0,
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "formal_ids": "NOT_RUN 127",
+    "cluster_removal": "incomplete",
+    "coverage_strict_exit": 0
+  },
+  "next": [
+    "verify private compressed archive member logs",
+    "reconfirm #130/#131 current baseline and CI, merge sequentially if L1 satisfied",
+    "fix actual recovery trace timing correlation",
+    "prioritize original F12/F13 and HAL PPI gaps, production de-clustering"
+  ]
+}
