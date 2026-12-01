@@ -1,0 +1,64 @@
+{
+  "package_id": "R57-FS-NATIVE-MAX-SEMANTIC-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "fbc6ab86-c6f0-832d-b0ca-f5bcc1a8f85d",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "ec76c3b6fef574b5dade90c6d2f1df08ca761030",
+  "source_tree": "6e6bcd2bab656257ff3a74ac61a8be157eca459a",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3–9.5,9.6.1,9.7,SEC-F05/F06/F09/F10",
+    "F06 9.8.2,9.8.4,9.10.2",
+    "F13 2.5,2.5.1",
+    "F15 V30-09,V301-07"
+  ],
+  "dispatch": "R15-FS-NATIVE-REOPEN-01",
+  "whitelist": [],
+  "patch": null,
+  "source_artifact": 15458351441,
+  "ci_run": 46588228126,
+  "results": {
+    "path": "evidence/R57-FS-NATIVE-MAX-SEMANTIC-01/results.tar.xz.b64",
+    "commit": "cbac4a56542cbcaf0e123b9d131cc6ae599e41aa",
+    "encoding": "base64",
+    "bytes": 3412,
+    "sha256": "8fa97b0c1bca1abfcabeda5497b60ccbc9a65a3b2a68cd613b61f0835ef770dd",
+    "files": [
+      "identity.json",
+      "native-max/summary.json",
+      "native-distinct/summary.json",
+      "semantic-a/matrix.json",
+      "semantic-b/matrix.json",
+      "semantic-principal/matrix.json",
+      "block-order/matrix.json",
+      "host-coverage-final-red.log",
+      "host-coverage-final-red.exit"
+    ]
+  },
+  "complete_local": {
+    "filename": "R57-FS-native-max-semantic-complete.tar.xz",
+    "bytes": 95296,
+    "sha256": "9817a6080ff725198e1686f103a0996cc2540bd6ffe9966891723f9561b038d6",
+    "remote_status": "NOT_UPLOADED"
+  },
+  "tests": {
+    "python_pass": 166,
+    "python_exit": 0,
+    "rust_pass": 12,
+    "rust_ignored": 1,
+    "rust_exit": 0,
+    "wire_vectors": 61,
+    "wire_exit": 0,
+    "guest_positive": 5,
+    "guest_expected_refusals": 11,
+    "guest_writes": 8453,
+    "guest_flushes": 39,
+    "host_semantic_misses": 6,
+    "host_strict_exit": 1,
+    "initial_arm_build": "TIMEOUT; retry PASS",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "limitations": "Partial remote delivery of results only; full reproduction scripts, build/test logs, UART/QMP and evidence pages in local full archive, not uploaded. Do not integrate or use as formal acceptance. 8192 bytes is diagnostic fixture limit, not SEC-F10 8MiB. Guest on tmpfs/cache=none. No product patch. root-acl-owner-generation label actually inode_generation at offset 8."
+}
