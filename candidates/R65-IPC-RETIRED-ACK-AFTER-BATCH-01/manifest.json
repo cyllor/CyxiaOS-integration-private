@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "package_id": "R65-IPC-RETIRED-ACK-AFTER-BATCH-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/control_plane/d05_owner_v0199.rs",
+    "crates/kernel-core/src/security/ipc_receive_v3.rs",
+    "crates/kernel-core/tests/v0301_ipc_notify.rs"
+  ],
+  "patch_sha256": "e292294824f4e1b636a3acc8d3c60262fa52d758bc880c36d4c91b974a98bcb1",
+  "evidence_sha256": "5e7e0957791426d36bbf3054c5763e92054ec26378e85b4dda1a23503b229ccc",
+  "tests": [
+    {
+      "command": "RUST_BACKTRACE=0 cargo test --locked --offline -p cyxia-kernel-core --test v0301_ipc_notify",
+      "exit_code": 101,
+      "source_tree_sha": "5faa01edbe1ff9a926653b219bc104b5eb8a4c4e",
+      "result": "FAIL"
+    },
+    {
+      "command": "RUST_BACKTRACE=0 cargo test --locked --offline -p cyxia-kernel-core --test v0301_ipc_notify -p cyxia-prototype --test domain_ipc_grants --test domain_ipc_receive_v3",
+      "exit_code": 0,
+      "source_tree_sha": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --lib control_plane::d05_owner_v0199::tests",
+      "exit_code": 0,
+      "source_tree_sha": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --lib security::ipc_receive_v3::tests",
+      "exit_code": 0,
+      "source_tree_sha": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=.:tools python -m unittest -v tools.test_v0199_budget_trace tools.test_v020_signed_budget tools.test_v0301_runtime_coverage tools.test_v19_native_security_source",
+      "exit_code": 0,
+      "source_tree_sha": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel-core --target aarch64-unknown-none-softfloat --release",
+      "exit_code": 0,
+      "source_tree_sha": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel-core --target x86_64-unknown-none --release",
+      "exit_code": 0,
+      "source_tree_sha": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+      "result": "PASS"
+    },
+    {
+      "command": "python tools/acceptance_coverage.py --strict",
+      "exit_code": 0,
+      "source_tree_sha": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+      "result": "PASS"
+    }
+  ]
+}
