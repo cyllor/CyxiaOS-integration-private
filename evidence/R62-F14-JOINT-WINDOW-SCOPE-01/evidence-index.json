@@ -1,0 +1,40 @@
+{
+  "package_id": "R62-F14-JOINT-WINDOW-SCOPE-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "1ba73821-7f30-8322-a91c-ec642d18cf5b",
+  "source_repository": "cyllor/CyxiaOS",
+  "observed_head": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+  "tested_commit": "17d3c76e3b08a86ac5a804e756af9f221f6f7596",
+  "tested_tree": "5d24d74802645fe2957c2de9b047ef51b69c5313",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "scope": "Synthetic stopped-memory witness replay using unchanged production verifier; not native joint workload evidence; no production patch. Full five new QEMU runs not included in this focus archive.",
+  "archive": {
+    "format": "tar.xz",
+    "size": 5156,
+    "sha256": "1e8876ea98cd19177d09e98e8dcdc2ceebe8e7cc454099e801fc90b7001167a6",
+    "encoding": "concatenate base64 fragments in listed order then decode",
+    "parts": [
+      {
+        "path": "focus-part-00.b64",
+        "size": 3000,
+        "sha256": "bd30e146f5821a06c51ce207a7d65222e1516d0d4782b4030dddc344905f481a"
+      },
+      {
+        "path": "focus-part-01.b64",
+        "size": 3000,
+        "sha256": "02f9ab282b7e55ed007c5e3cab6d8de223d4df0a09e79e27c8f247e37bc072a7"
+      },
+      {
+        "path": "focus-part-02.b64",
+        "size": 876,
+        "sha256": "d65422abc670d3a871cbcbf9af42405cf000e90351b053a77f234d04dab605e3"
+      }
+    ]
+  },
+  "red_exit": 1,
+  "green_exit": 0,
+  "repeat_cmp_exit": 0,
+  "production_patch": null,
+  "formal_closures": 0
+}
