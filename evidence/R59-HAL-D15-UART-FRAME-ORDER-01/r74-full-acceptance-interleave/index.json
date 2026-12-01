@@ -1,0 +1,40 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "diagnostic_id": "R74-HAL-D15-FULL-ACCEPTANCE-INTERLEAVE-DIAG-01",
+  "state": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_OR_ACCEPTANCE",
+  "base_head": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+  "base_tree": "13a49f005f55babbdbcb56b03ca3ebaf4d94dccf",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": "R74-HAL-D15-FULL-ACCEPTANCE-INTERLEAVE-DIAG-evidence.tar.xz",
+  "length": 13544,
+  "sha256": "6a9eabbf4f07a9a6de16d29dba7981e061bdf22bd2e1b6c6431b3dcf5cf16362",
+  "git_blob": "fbb613da792db5bf8a038b89a7900f390a9f771e",
+  "reassembly": "Concatenate binary parts in listed order; verify whole sha256 then internal manifest.json",
+  "manifest_members": 33,
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "length": 4500,
+      "sha256": "fe746fa7ca4956b2fb17ec2fc35c8f6e830d010ff98d97ef8d3546b8224e1fe3",
+      "git_blob": "c9ac086afc41b5b8dfc4ea251a1ecccc2173cae7"
+    },
+    {
+      "name": "part-001.bin",
+      "length": 4500,
+      "sha256": "684060411ba3263cc5e54d298312ff6123be0e6f50c67617f93b10a9e3e4ab66",
+      "git_blob": "2c6dfb431a12f09aeb9600358e3a5a7159accd2c"
+    },
+    {
+      "name": "part-002.bin",
+      "length": 4500,
+      "sha256": "faa76673244271929bbe034e977a8d01540c16280cbca53a424b56469bdd25b5",
+      "git_blob": "91e2f1e1b7facfdf3b33cfa37ef1ad1bb34840bf"
+    },
+    {
+      "name": "part-003.bin",
+      "length": 44,
+      "sha256": "57cda2658bef28136680d30c85040cba19e67416615a569c6d457a1a4de11c9d",
+      "git_blob": "bddc7084e69ed2df39b442c2dde0757296caea0f"
+    }
+  ]
+}
