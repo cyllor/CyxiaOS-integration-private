@@ -1,0 +1,125 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "candidate_id": "R63-HAL-D15-FIFO-YIELD-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "21680e38-6500-8327-accf-b2132e5c801d",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "base_tree": "5b69b3ebb167c8d38d6c6c7c609b18fd66a6d88d",
+  "candidate_tree": "c9d697c9f536f24a079b3d5742e9c085fe84de7b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 8.15/D15 immediate yield on hardware full",
+    "F01 main 13.13–13.13.1",
+    "F14 main 8.14/10"
+  ],
+  "files": [
+    "kernel/src/arch/aarch64/production/resident.rs"
+  ],
+  "base_blob": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+  "authority": "existing CPU0 resident pump; local guard only; no new queue, authority, ABI, budget, or shared public interface",
+  "patch": {
+    "path": "candidates/R59-HAL-D15-UART-FRAME-ORDER-01/r63-fifo-yield/patch.diff",
+    "bytes": 1466,
+    "sha256": "9261bd09169adb1e54abcdd1f5ea234b770dc7896521d43f7d1c183a131a14e2"
+  },
+  "evidence": [
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r63-fifo-yield/red-compact.log",
+      "bytes": 1611,
+      "sha256": "58e91d7b7c4c768135125f713d0a4d209346ccbc1e76755b755f1eeeca103e97",
+      "exit": 101
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r63-fifo-yield/green.log",
+      "bytes": 1014,
+      "sha256": "a681d2beafd0e532799fb4d43109a0afbeaf481fc10193a1e7f50c55141d42b2",
+      "exit": 0
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r63-fifo-yield/core-compact.log",
+      "bytes": 939,
+      "sha256": "73db715fd9eb9a7473fda8a30cd3db895292608b22be16e55238688991d005ff",
+      "exit": 0
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r63-fifo-yield/native-stock.bin",
+      "bytes": 766,
+      "sha256": "8f7ec085fc17d1a38c6d77f885b97df9128b670e368fce3042caceb122a12b36",
+      "exit": 0
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r63-fifo-yield/native-patched.bin",
+      "bytes": 766,
+      "sha256": "bfb7587dc584f695c471f6999b9fd77f1457db9bd70d9183a15b99d798d32861",
+      "exit": 0
+    }
+  ],
+  "base_ci": {
+    "run": 46633353743,
+    "success": 7,
+    "total": 7
+  },
+  "toolchain": "Rust 1.95.0",
+  "red": {
+    "pass": 8,
+    "fail": 2,
+    "ignored": 0,
+    "exit": 101
+  },
+  "green": {
+    "pass": 10,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "core": {
+    "pass": 751,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "driver": {
+    "pass": 2,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "arm": {
+    "build_exit": 0,
+    "elf_sha256": "c4df81aeb5557625b26d43eae791807e2e071c791ca6412ba215ce809057b907"
+  },
+  "native": {
+    "stock": {
+      "frames": 12,
+      "replies": 3,
+      "irqs": [
+        88,
+        198,
+        269
+      ]
+    },
+    "patched": {
+      "frames": 12,
+      "replies": 3,
+      "irqs": [
+        89,
+        184,
+        266
+      ]
+    },
+    "independent_recheck_exit": 0,
+    "scope": "256 MiB unsigned SECURE_DEGRADED; actual TX-full NOT_PROVEN; no physical or performance pass"
+  },
+  "full_local_log_archive": {
+    "bytes": 29256,
+    "sha256": "04d29209cb3136e6d1271ae1fff658ff13bbfb93809ef1e1f8d13319eb571871"
+  },
+  "full_local_zip": {
+    "bytes": 463056,
+    "sha256": "e8efb552e93d73472aa588a791c09e8ddd58fdb4365f60d4a21f02f67dbbc092"
+  },
+  "delivery": "PARTIAL_EVIDENCE_TRANSFER_NOT_READY_FOR_INTEGRATION",
+  "remaining": "Complete log archive, including probe/extractor, full arm build and driver raw logs, initial timeout and original detailed RED/core logs, still local. Main must resolve signed_resident/report ownership. No historical signed interleave GREEN, actual TX-full native proof, physical, full acceptance, candidate CI or rustfmt run. No duplicate queue or suppression.",
+  "public_writes": 0
+}

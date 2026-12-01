@@ -1,0 +1,35 @@
+diff --git a/kernel/src/arch/aarch64/production/resident.rs b/kernel/src/arch/aarch64/production/resident.rs
+index 78f6544..e861928 100644
+--- a/kernel/src/arch/aarch64/production/resident.rs
++++ b/kernel/src/arch/aarch64/production/resident.rs
+@@ -121,8 +121,29 @@ pub(crate) fn exception(frame: &mut ExceptionFrame, kind: u64, irq: Option<crate
+ }
+ 
+ pub(super) fn drain_console(uart: &mut Pl011, pending: &mut OutputQueue<128>) {
++    use cyxia_contracts::{ConsoleOps, PlatformError};
++
++    // PL011's nonblocking write stops on a full FIFO. A positive short write
++    // also means hardware was full; retain that suffix and yield this turn
++    // even if hardware would accept more bytes on an immediate retry.
++    // This guard is local to the existing CPU0 pump, not a second queue.
++    struct YieldOnShort<'a> {
++        uart: &'a mut Pl011,
++        blocked: bool,
++    }
++    impl ConsoleOps for YieldOnShort<'_> {
++        fn try_write(&mut self, data: &[u8]) -> Result<usize, PlatformError> {
++            if self.blocked {
++                return Err(PlatformError::Again);
++            }
++            let written = self.uart.try_write(data)?;
++            self.blocked = written < data.len();
++            Ok(written)
++        }
++    }
++    let mut writer = YieldOnShort { uart, blocked: false };
+     pending
+-        .drain(uart, TX_BYTES_PER_TURN)
++        .drain(&mut writer, TX_BYTES_PER_TURN)
+         .expect("bounded PL011 transmit");
+ }
+ 

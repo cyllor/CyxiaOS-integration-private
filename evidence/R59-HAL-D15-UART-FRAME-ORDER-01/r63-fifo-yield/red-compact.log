@@ -1,0 +1,34 @@
+
+running 10 tests
+test console::tests::enqueue_matches_fifo_for_all_small_non_power_of_two_wrap_states ... ok
+test console::tests::one_byte_ring_keeps_empty_and_full_admission_distinct ... ok
+test console::tests::partial_frame_is_terminal_not_retryable ... ok
+test console::tests::queued_stream_keeps_partial_tail_across_again_and_wrap_without_duplication ... ok
+test console::tests::queued_stream_zero_budget_and_zero_progress_do_not_consume_data ... ok
+test console::tests::zero_progress_can_retry_same_sequence_without_corrupting_frame ... ok
+test first_short_write_yields_even_if_fifo_would_accept_next_attempt ... after first turn: calls=[64, 47], sent=64, pending=21
+
+thread 'first_short_write_yields_even_if_fifo_would_accept_next_attempt' (8899) panicked at drain-probe.rs:28:5:
+assertion `left == right` failed
+  left: [64, 47]
+ right: [64]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test full_acceptance_stays_within_existing_64_byte_budget ... ok
+test full_fifo_again_and_zero_progress_keep_suffix ... ok
+test short_write_after_ring_wrap_yields_and_preserves_fifo ... after wrapped turn: calls=[18, 46, 41], sent=64, pending=26
+
+thread 'short_write_after_ring_wrap_yields_and_preserves_fifo' (8902) panicked at drain-probe.rs:40:5:
+assertion `left == right` failed
+  left: [18, 46, 41]
+ right: [18, 46]
+FAILED
+
+failures:
+
+failures:
+    first_short_write_yields_even_if_fifo_would_accept_next_attempt
+    short_write_after_ring_wrap_yields_and_preserves_fifo
+
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
