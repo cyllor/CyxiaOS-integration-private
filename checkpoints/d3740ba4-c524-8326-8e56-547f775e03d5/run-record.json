@@ -1,0 +1,74 @@
+{
+  "round": "R66",
+  "run_id": "d3740ba4-c524-8326-8e56-547f775e03d5",
+  "started_utc": "2026-12-01T13:53:08.824699Z",
+  "last_confirmed_stage": "remote merge readback / local verifier diagnostic / dispatch candidate",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_dev": "9fd5259859097a77f474c921a5291872d042ac3e",
+  "dev": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "merged": [
+    {
+      "pr": 147,
+      "sha": "70899b6886e57fb622674eaa492f79878cbd4ca8",
+      "tree": "750c8b1ac5030ad4ad041e2a1580a783fe6c36ce",
+      "ci": 46653517207,
+      "postmerge": 46661562393,
+      "scope": "IPC scheduling only"
+    },
+    {
+      "pr": 146,
+      "sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+      "tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+      "ci": 46661973511,
+      "postmerge": 46663435311,
+      "postmerge_status": "in_progress",
+      "scope": "offline signature extraction + fixture parent initialization",
+      "red": 17,
+      "green": 17,
+      "adjacent": 97,
+      "regression": 60
+    }
+  ],
+  "pending": [
+    {
+      "pr": 148,
+      "head": "da61e9afceab8cc2876eb340a4215804c6f68edd",
+      "ci": 46663114965,
+      "base": "70899b6886e57fb622674eaa492f79878cbd4ca8",
+      "tree": "4641e500f7118e6ad38b0123350bec0df634ef92",
+      "local_rebased_tree": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+      "status": "CI in progress; rebase not pushed"
+    },
+    {
+      "pr": 143,
+      "status": "DRAFT: ninth-thread boundary and native proof"
+    }
+  ],
+  "dense": {
+    "scope": "synthetic host verifier replay only",
+    "cases": 8,
+    "false_accepts": 3,
+    "controls": 5,
+    "probe_sha256": "53d3768638645601246104cfbdefa3e813eeb42584680cdc51cec2463e6d63c5",
+    "log_sha256": "2c655cce9b77ca1a22720501a240cece7b67207ba7b316ff2290819341aa68fc"
+  },
+  "f12": {
+    "archive_size": 14224,
+    "archive_sha256": "1c151a0340dbe70e9bde7bf694792fe7fe58e9753e0f0036bdd872ca782acb76",
+    "parts_verified": 5,
+    "tar_members_not_decoded": true,
+    "status": "BLOCKED_LIVENESS_REVIEW"
+  },
+  "archive": {
+    "name": "CyxDev-R66-evidence.zip",
+    "size": 55777,
+    "sha256": "9782562e8b2fb7053ecdb2c7a043304378a2d8cdf7f9d335b512739f0cde08d3",
+    "members": 23,
+    "location": "conversation attachment; not private repo upload"
+  },
+  "local_native": "NOT_RUN",
+  "l2": 0,
+  "l3": 0
+}
