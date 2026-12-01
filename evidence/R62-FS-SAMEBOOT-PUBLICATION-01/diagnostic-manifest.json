@@ -1,0 +1,99 @@
+{
+  "package_id": "R62-FS-SAMEBOOT-PUBLICATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "tree": "5b69b3ebb167c8d38d6c6c7c609b18fd66a6d88d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.7",
+    "F06 9.8.2,9.9,9.10.2",
+    "F08/F13/F14/F15"
+  ],
+  "file_whitelist": [],
+  "patch": null,
+  "ci": {
+    "run": 46631800377,
+    "preview": "1ce8a1bf7d4b346ea768fe1e2ac2ea76a4b2337f",
+    "jobs": "7/7 success, no file diff vs merged HEAD"
+  },
+  "native": {
+    "attempts": 6,
+    "full_target_pass": 0,
+    "exit_codes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "sameboot": {
+      "epoch": 1,
+      "restore_lsn": 46,
+      "open_lsn": 54,
+      "view": 2,
+      "commits": [
+        4,
+        23,
+        28,
+        46,
+        50,
+        54
+      ],
+      "persistent_open": 1,
+      "runtime": "Stale",
+      "owner_readback": [
+        1,
+        12,
+        1,
+        1080733696,
+        181,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ordinary_fsync": "not observed",
+      "before": "aca3073b98a5119b00d756b21092ab5d69e4d4aa26a79601201c924e5c7ff4de",
+      "after": "0f86a6d82c7ebf7d2899389593f6f054ee900ed520c076fbe5d05bed08d47cb0",
+      "delta_blocks": 82,
+      "delta_sha256": "1c1d1c021d05b71f1f4fc4f5d2b28eab4899ca3203430cc99c727529fcea7d0f"
+    },
+    "cold_requalification": "2/2 precondition UNKNOWN; unchanged input media; zero writes/flush",
+    "stopped_guest_readback": "2/2 target not reached; no guest memory writes",
+    "media_byte_validation": "6/6 exit 0; not native functional PASS"
+  },
+  "regression": {
+    "python": 69,
+    "rust": 12,
+    "ignored": 1,
+    "wire": 61,
+    "exit": 0
+  },
+  "archive": {
+    "path": "sameboot-raw-uart.tar.xz.b64",
+    "encoding": "base64",
+    "bytes": 2172,
+    "sha256": "5728bc8b21253d8d18c0a26f751957eccbb45378ea4301af32d07c0f574d19d0",
+    "base64_bytes": 2896,
+    "blob": "62a702b52cb1bc716aeb56cffb791b8fbe0f4db1",
+    "readback": "exact base64 text matches"
+  },
+  "full_archive": {
+    "name": "R62-FS-sameboot-publication-complete.tar.xz",
+    "bytes": 34764,
+    "sha256": "c7fcbec285ad8fe5f6d097244b501baab00e2b684f058bacee52b4a5df28a757",
+    "internal_hashes": 127,
+    "storage": "local response attachment, not uploaded"
+  },
+  "not_run": [
+    "physical power loss",
+    "product fix GREEN",
+    "formal G4/G5"
+  ],
+  "formal_closures": 0,
+  "remaining": "Assign file runtime publication/rebind and owner lifetime boundaries before changing production. Exact Stale predicate not captured; no claim causal root or unauthorized write. Device UNKNOWN and CPU budget need HAL/CPU/F14 coordination."
+}
