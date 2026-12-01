@@ -1,0 +1,68 @@
+{
+  "package_id": "R55-F14-FIRST-PROGRESS-RETURN-SCOPE-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "c3d3d9e1-3244-8326-8bb4-3b0b95579002",
+  "source_repository": "cyllor/CyxiaOS",
+  "source_head": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+  "source_tree": "e3e0818e0d108f61a951343756ce905355da444a",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "FOCUSED_COMPLETE_NEW_FAILURE_UART_BUDGET_DECISION_RETURN_DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "production_patch": null,
+  "formal_closed": 0,
+  "archive": {
+    "name": "remote-focus.tar.xz",
+    "bytes": 10156,
+    "sha256": "5e2508c5666051e44bdde8abfe06a806ddf2270d0fc622e204bc96525f346889",
+    "parts": [
+      {
+        "path": "part-00.b64",
+        "text_bytes": 3388,
+        "decoded_bytes": 2540,
+        "text_sha256": "4adc94a1046f35843fd408ced12a74edcc9da95468fce363132b710e727c8959",
+        "decoded_sha256": "2d7c377a71f57f21548b9bcb6b7c288a25f9e763d3a3a8641c0290ec57cbc146"
+      },
+      {
+        "path": "part-01.b64",
+        "text_bytes": 3388,
+        "decoded_bytes": 2540,
+        "text_sha256": "b54449cb374782fdb29ee61d8328e9dc65f2c960f2a22cd9bd98bc4cf3db1705",
+        "decoded_sha256": "3d889e74701da0dc7fcab335015cd06ad2d39d7704b09ba3c8cc39518bfc45d1"
+      },
+      {
+        "path": "part-02.b64",
+        "text_bytes": 3388,
+        "decoded_bytes": 2540,
+        "text_sha256": "2a919ac123dddb0d83184c3905f71e89191884020e56fc5e5ca7697449ac29ad",
+        "decoded_sha256": "a7bd82b231217732844a56667b6829662f460de38f6f774883cd858982a1a5d9"
+      },
+      {
+        "path": "part-03.b64",
+        "text_bytes": 3384,
+        "decoded_bytes": 2536,
+        "text_sha256": "79ab6b74bf471219dfe7f4cbda5a2813c77f80a512ff8269c7030166b150daa7",
+        "decoded_sha256": "011ea0e876e6f1d0bd0e31e4e338ecfc4f5b03d11f6d8bebf4531eced6773448"
+      }
+    ]
+  },
+  "restore": "Decode each part separately, append decoded bytes in numeric order (do NOT concatenate padded base64 before decoding): for p in part-00.b64 part-01.b64 part-02.b64 part-03.b64; do base64 -d \"$p\"; done > remote-focus.tar.xz ; sha256sum remote-focus.tar.xz ; mkdir replay ; tar -xJf remote-focus.tar.xz -C replay ; cd replay ; sha256sum -c SHA256SUMS ; python -B replay.py cases",
+  "scope": "Only latest fresh boot failure complete serial.bin, sealed 69632-byte budget trace, 1544-byte decision-return trace, exact identity, independent replay and status. Prior comparisons, QMP, interrupted repeat and CI originals are in complete local bundle; no physical or durable-storage claim.",
+  "result": {
+    "fresh_lifecycle": "FAIL first progress missing YIELD actor 2",
+    "first_report_window": 170,
+    "first_yield_window": 171,
+    "role2_first_five_returns": [
+      "TIMER",
+      "CLOCK_SVC",
+      "TIMER",
+      "TIMER",
+      "READ_SNAPSHOT_SVC"
+    ],
+    "joined_returns": 26,
+    "post_seal_returns": 6,
+    "local_budget_intervals": 404,
+    "local_budget_grants": 149,
+    "complete_production_accounting": false,
+    "repeat": "INTERRUPTED",
+    "production_changes": 0
+  }
+}
