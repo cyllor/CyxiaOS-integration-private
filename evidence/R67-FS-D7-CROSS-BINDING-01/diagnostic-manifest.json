@@ -1,0 +1,72 @@
+{
+  "package_id": "R67-FS-D7-CROSS-BINDING-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_branch": "work/v0301-refactor-r01",
+  "base_sha": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "source_tree": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3–9.7",
+    "F06 9.8.2,9.8.4,9.9,9.10.2",
+    "F13 2.5–2.5.1"
+  ],
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "production_file_whitelist": [],
+  "production_files_changed": [],
+  "patch_sha256": null,
+  "ci_run": 46689974219,
+  "source_artifact": 15510364386,
+  "source_artifact_sha256": "ae2eaba4c47ce8226fd3920e3d985c325cd3171e2703358f219d5a78996dc622",
+  "observations": {
+    "path": "observations.tar.xz.b64",
+    "encoding": "base64",
+    "encoded_bytes": 7792,
+    "encoded_sha256": "2b119695a6257c125167617287cc1c912a526b79463b5d26c55b63b0e063ddf8",
+    "git_blob": "adb49fe37c9c60ea5e98bb4a026f3770706cfa22",
+    "decoded_bytes": 5844,
+    "decoded_sha256": "80279898705fb63655882fc508afb1ab73730da4be6f37cda2aec65f439b3eb0",
+    "members": [
+      "identity.json",
+      "d7-cross-binding.log",
+      "d7-cross-binding.exit",
+      "d7_cross_binding.rs",
+      "build_variants.py"
+    ]
+  },
+  "local_complete": {
+    "filename": "R67-FS-d7-cross-binding-complete.tar.xz",
+    "bytes": 19624,
+    "sha256": "b3d106d08dc4fc1d1358f4eb57113092cd8ebc974b5de105c8672ebc8b204787",
+    "verified_members": 85,
+    "remote_complete": false
+  },
+  "tests": [
+    {
+      "command": "PYTHONPATH=tools:tests/host python -B -m unittest -v tools.test_build_v020_role_recovery_fixture tools.test_package_v020_recovery_store tools.test_v020_snapshot_envelopes tools.test_v020_g1_genesis tools.test_v020_g1_file_budget tools.test_v020_signed_scratch_vector",
+      "exit_code": 0,
+      "result": "76 passed"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features snapshot-history-candidate --test snapshot_d7_wire --test file_transactions_v1 --test v0301_snapshot_restore --test snapshot_lifecycle_candidate --test snapshot_protection_candidate --test snapshot_history_candidate",
+      "exit_code": 0,
+      "result": "16 passed, 1 ignored"
+    },
+    {
+      "command": "python -B tools/v020_g1_snapshot_wire.py",
+      "exit_code": 0,
+      "result": "61 vectors"
+    },
+    {
+      "command": "d7-cross-binding <isolated work dir>",
+      "exit_code": 0,
+      "result": "27 expected observations; 9 unresolved ACK Busy; 12 inconsistent variants Conflict; 3 coherent synthetic rekey accepted by mount, writes_open=false; 6 signed-current principal QUERY refusals, no native request effect"
+    }
+  ],
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "new_persistence_evidence": false,
+  "formal_closures": 0,
+  "limitations": "Diagnostic-only: synthetic overlay on read-only test fixtures, not actual media mutation or authority. Component callback not native ACL policy. Historical-generation validity needs main/F13 review. No actual ACK, retirement, native write publication or FLUSH. Original full local archive remains not fully transferred. No current exact ARM target standard library available in isolated runtime."
+}
