@@ -1,0 +1,36 @@
+{
+  "package_id": "R61-F14-WIRE-RTT-STRUCTURE-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "47323dcd-2600-8326-8f91-6298bc62de21",
+  "base_head": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "source_tree": "5b4873ed400f32ed9e0cf2cd9742c92bb2e365b8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "FOCUSED_RAW_PCAP_STRUCTURE_REPLAY_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "encoding": "concatenate base64 files in order, decode once, tar -xJf",
+  "archive": {
+    "bytes": 6640,
+    "sha256": "7d81357c25dd538bf9c845b26ab5d760047a24d3192c1077133f39f43ea40286"
+  },
+  "parts": [
+    {
+      "path": "evidence/R61-F14-WIRE-RTT-STRUCTURE-01/focus-part-00.b64",
+      "bytes": 3000,
+      "sha256": "de73d1cd1532488e7e104c630e12174bf738a1fbbb8d02235b8582d7b644e6d1",
+      "blob": "a9c609e947a0f444e76d925330f1cebd2d0018e3"
+    },
+    {
+      "path": "evidence/R61-F14-WIRE-RTT-STRUCTURE-01/focus-part-01.b64",
+      "bytes": 3000,
+      "sha256": "e1cac4a4d58c9db570b8dc14dfba848aad94dcbd1447207316a7ca3e2390ab28",
+      "blob": "5d68859fab964778e82bc55a316a8b53404194ea"
+    },
+    {
+      "path": "evidence/R61-F14-WIRE-RTT-STRUCTURE-01/focus-part-02.b64",
+      "bytes": 2856,
+      "sha256": "38ee15abb816471896e8a6e4f4298371f5e9e86199d684ab373797af3e674698",
+      "blob": "aa1ed1951ff0ebd12fbfdf3cc87f423f2583ae0c"
+    }
+  ],
+  "source_artifact": 15469646039,
+  "notes": "Four real non-TLS diagnostic captures with eight records each; six offline structural mutations per capture reproduced acceptance by exact wire_rtts(); independent diagnostic rejects all 24; two negative controls per capture rejected by both. No full signed load false PASS, no product or verifier patch, no physical acceptance. No credentials or design source. Complete focused packet evidence, not full run."
+}
