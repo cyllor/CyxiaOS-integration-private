@@ -1,0 +1,151 @@
+{
+  "schema": "cyxdev-main-checkpoint/v1",
+  "round": "R72",
+  "run_id": "a60689f6-5374-832c-92e0-f096589fcd1a",
+  "started_utc": "2026-12-01T19:54:32Z",
+  "observed_utc": "2026-12-01T20:08:50Z",
+  "last_success_stage": "REMOTE_READBACK_AND_LOCAL_REBASE",
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "manifest_matches": 19,
+    "docx_parsed": 16,
+    "crc_members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_dev": "d85024dd8399427db92634caebfd9870af03a571",
+  "dev": "982fa9cb98b6f9d28b8310977022928d50a61bb7",
+  "dev_tree": "495e97ba0603ac96c7ae5c7ad637cc78bf646c80",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "batches": [
+    {
+      "pr": 153,
+      "stage": "L1_MERGED",
+      "commit": "60bdbd1ca317ca303ae3aa57ee663cd7f0e20bdf",
+      "tree": "a0b713a1337ed8a866148ceab34d2df04f6da3db",
+      "ci": [
+        46723469048,
+        46723453440
+      ],
+      "ci_success_jobs": 14,
+      "host_artifact": 15529425937,
+      "host_file_transactions": {
+        "pass": 8,
+        "fail": 0,
+        "ignored": 1
+      },
+      "scope": "credential export binding; full signed workload remains NOT_RUN"
+    },
+    {
+      "pr": 149,
+      "stage": "L1_MERGED",
+      "commit": "982fa9cb98b6f9d28b8310977022928d50a61bb7",
+      "tree": "495e97ba0603ac96c7ae5c7ad637cc78bf646c80",
+      "ci": [
+        46732394975,
+        46732380046
+      ],
+      "ci_success_jobs": 14,
+      "local_regression": {
+        "pass": 164,
+        "fail": 0,
+        "exit": 0
+      },
+      "receipt_checks": 8,
+      "scope": "QEMU attestation extraction; historical formal receipt capture missing; no formal PASS"
+    },
+    {
+      "pr": 154,
+      "stage": "DRAFT_PENDING_NATIVE_AND_CI",
+      "head": "4c1be496d7bc01fd265490bac157441108a8dbbb",
+      "tree": "2beef9a7c3a2dc252c9382de7c3d5ac8b0a1c13f",
+      "patch_sha256": "214c8a1d5a80f5d5bed2841b5663b77641bc413cd2d1178fad8757fd64901a22",
+      "red": {
+        "pass": 46,
+        "fail": 5,
+        "exit": 101
+      },
+      "green": {
+        "pass": 71,
+        "fail": 0,
+        "ignored": 0,
+        "exit": 0
+      },
+      "format_exit": 0,
+      "arm_platform_build_exit": 0,
+      "x86_platform_build_exit": 0,
+      "ci": [
+        46732941247,
+        46732923763
+      ],
+      "ci_state": [
+        "success",
+        "in_progress"
+      ],
+      "native_main": "NOT_RUN",
+      "native_worker_report": "12/12 dual QEMU; full original archive not independently readable",
+      "local_next_tree": "aebad9bfa04c0a933188636fa1033f0c612d018c"
+    },
+    {
+      "pr": 155,
+      "stage": "READY_PENDING_CI",
+      "head": "cb20ea0c8919f4b6849f87a4ca4fbb1d3e5e1ba1",
+      "tree": "71f00a371488112c5dd7406440cd806336921653",
+      "ledger_sha256": "693b831eafc2c9d0f7d59a96731ce9ce9df1e2022f33ff08000529916221c729",
+      "packages": 72,
+      "assigned": 17,
+      "unique_paths": 47,
+      "edges": 55,
+      "acyclic": true,
+      "verified_preimages": 5,
+      "ci": [
+        46734008152,
+        46733993197
+      ],
+      "ci_state": [
+        "in_progress",
+        "in_progress"
+      ],
+      "local_next_tree": "8ff1ea51fe8ba8a22f89885c9a52e8fcb287c5f9",
+      "activation": "not active until merge and preimage reconciliation"
+    }
+  ],
+  "postmerge_ci": {
+    "id": 46734133845,
+    "state": "in_progress"
+  },
+  "coverage": {
+    "exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal_stable_ids_pass": 0,
+    "proof_pairs": 289
+  },
+  "counts": {
+    "L1_merged": 2,
+    "L2_merged": 0,
+    "L3_newly_closed": 0,
+    "created_pr": 2,
+    "updated_existing_candidate": 1
+  },
+  "blockers": [
+    "HAL original full raw archive not visible through cross-task file resolution; private text/index available, no main native PASS",
+    "F12 worker candidate 859 host pass reported; older evidence missing and native NOT_RUN",
+    "PR154/155 need latest combination CI; existing runs not cancelled",
+    "89 tracked historical cluster path files remain",
+    "formal G0/G1/G4/G5 and physical proofs unresolved"
+  ],
+  "next": "Review completed CI; synchronize/retest #155 and #154 on actual latest HEAD without discarding current runs; activate only merged dispatch; consume independently verifiable F12 production candidate; continue de-clustering.",
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "version": "DRAFT"
+  },
+  "automation_enabled_count": 15
+}
