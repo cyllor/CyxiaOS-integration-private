@@ -1,0 +1,114 @@
+{
+  "package_id": "R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01",
+  "delivery_round": "R54",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "base_tree": "f566801bc247581ed6769013ac822361c9bd9d3f",
+  "candidate_tree": "3f9702be26675eabb25e384759c27f7d490079f6",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§2.1.2/2.2.1",
+    "F08 主§8.6/8.11, 安§5 SEC-D02/A01",
+    "F09 主§8.7"
+  ],
+  "authority": "DTB input validation only, no IRQ registration or ABI/schema change",
+  "files": [
+    "crates/platform-virt/src/fdt.rs",
+    "crates/platform-virt/tests/fdt.rs"
+  ],
+  "preimage_blobs": [
+    "6603207d5e86072b817225a7f676e7cc711b5411",
+    "130d545bb022aa1b803f013634c63df4bc09e4b5"
+  ],
+  "candidate_blobs": [
+    "db2ea50953a647eed94b97aee604d3740a4307ab",
+    "6b0acf5852b7c4a5ddad185fc5956124eab587f8"
+  ],
+  "patch": {
+    "bytes": 8810,
+    "sha256": "56da32588e30fef71d0044e5197fb4f5bcc94e3b79be345a9ed6a4bc5e3f1cc1"
+  },
+  "source_artifact_id": 15445433464,
+  "source_artifact_sha256": "6975b57c1f408c7fc5100b6933b7bf51d5a64486407f9134695db7f45d882c17",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-platform-virt --test fdt",
+      "exit_code": 101,
+      "notes": "RED: 31 passed, 5 expected failures; exact RED tree not recorded"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-platform-virt --test fdt",
+      "exit_code": 0,
+      "notes": "GREEN: 36 passed, 0 failed, 0 ignored"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-platform-virt -p cyxia-driver-gicv2 -p cyxia-driver-virtio",
+      "exit_code": 0,
+      "notes": "185 passed including 36 FDT, 0 failed, 0 ignored"
+    },
+    {
+      "command": "cargo build --locked --offline --release -p cyxia-kernel --target aarch64-unknown-none-softfloat --features prototype-memory",
+      "exit_code": 0,
+      "notes": "Release build"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features smp-selftest",
+      "exit_code": 0,
+      "notes": "SMP build"
+    },
+    {
+      "command": "CARGO_HOME=<toolchain> python -B tools/check_v020_el1_stack.py --elf arm/release.elf --output ev/stack-release.json",
+      "exit_code": 0,
+      "notes": "PASS subcheck only; formal_verdict=false"
+    },
+    {
+      "command": "HAL_RUN_DIR=virtio-runs HAL_QEMU_KIND=qemu HAL_SECONDS=5 python -B ev/probe.py",
+      "exit_code": null,
+      "notes": "Tool timeout after 6 complete; one partial run retained; no process exit captured"
+    },
+    {
+      "command": "HAL_RUN_DIR=virtio-runs HAL_QEMU_KIND=qemu HAL_SECONDS=2 HAL_CASES=timer-ppi-15,timer-reserved-flag,timer-unused-type,uart-invalid-type,uart-invalid-spi,uart-invalid-flags python -B ev/probe.py",
+      "exit_code": 0,
+      "notes": "6 complete"
+    },
+    {
+      "command": "HAL_RUN_DIR=patched-runs HAL_QEMU_KIND=patched HAL_SECONDS=3 HAL_CASES=control,timer-ppi-13,virtio-irq-pl011-collision,virtio-outside-aperture python -B ev/probe.py",
+      "exit_code": 0,
+      "notes": "4 complete"
+    },
+    {
+      "command": "HAL_RUN_DIR=patched-runs HAL_QEMU_KIND=patched HAL_SECONDS=2 HAL_CASES=virtio-irq-rtc-collision,virtio-duplicate-irq,timer-ppi-15,timer-reserved-flag,timer-unused-type,uart-invalid-type,uart-invalid-spi,uart-invalid-flags python -B ev/probe.py",
+      "exit_code": 0,
+      "notes": "8 complete"
+    },
+    {
+      "command": "python -B ev/recheck.py --root . --source source/CyxiaOS",
+      "exit_code": 0,
+      "notes": "24 complete runs, 312 QMP pairs, 30 UART frames, 22 early reject + 2 controls"
+    },
+    {
+      "command": "git diff --check <base-tree> <candidate-tree>; git apply --reverse --check ev/patch.diff",
+      "exit_code": 0,
+      "notes": "Two file patch only"
+    }
+  ],
+  "remaining": [
+    "CPU mask policy not changed",
+    "DTB clock-frequency vs hardware, FDT_END, memory device_type not implemented",
+    "Actual UART/RTC/VirtIO IRQ registration and normal signed production/physical hardware not verified",
+    "1 GiB native run not performed; release build and stack subcheck only",
+    "x86 candidate native run NOT_RUN",
+    "No formal closure"
+  ],
+  "design_checks": {
+    "F01_sha256": "69cca1aea360db22edab45cb6b1510df732c93233b3cd46304ad05469ea7358b",
+    "F08_sha256": "d067f5b2f07889187d9848982e14022cb5f7afb909c0abfb985216020fc3fc9c",
+    "F09_sha256": "91fd07394a935b7fd7b0939f1dbb5717c2debec258696416d52ed3c31804c7e0",
+    "mapping_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+    "docx_crc_members": 75,
+    "paragraphs": 133,
+    "tables": 15
+  },
+  "formal_verdict": false
+}

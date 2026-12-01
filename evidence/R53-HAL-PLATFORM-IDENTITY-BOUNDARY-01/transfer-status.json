@@ -1,0 +1,33 @@
+{
+  "package_id": "R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01",
+  "delivery_round": "R54",
+  "state": "PARTIAL_EVIDENCE_TRANSFER_NOT_READY_FOR_INTEGRATION",
+  "base_sha": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "candidate_tree": "3f9702be26675eabb25e384759c27f7d490079f6",
+  "files": [
+    {
+      "path": "candidates/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/patch.diff",
+      "bytes": 8810,
+      "sha256": "56da32588e30fef71d0044e5197fb4f5bcc94e3b79be345a9ed6a4bc5e3f1cc1"
+    },
+    {
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/handoff.json",
+      "bytes": 4820,
+      "sha256": "d30092bf06b7adfa07f7e52cbac6c157924390efd8f0bf3c5aa0a19cb3e1f58e"
+    },
+    {
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/green.log",
+      "bytes": 2233,
+      "sha256": "d6803cf13346efc76cb27aa83147e83335dfaeeb728470d8875883b62826be4a"
+    }
+  ],
+  "pending_archive": {
+    "name": "CyxiaOS-R54-HAL-PLATFORM-IDENTITY-BOUNDARY-evidence.zip",
+    "bytes": 984419,
+    "sha256": "9e9cd64572fef4f73a685809a81afe29651bd69266166d0d1324e2cf21de543e",
+    "members": 341,
+    "transfer": "NOT_RUN",
+    "reason": "Local generated archive not available through current connector file list. Full remote evidence and complete schema manifest pending."
+  },
+  "formal_verdict": false
+}
