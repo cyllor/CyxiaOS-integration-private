@@ -1,0 +1,71 @@
+{
+  "report": "R53",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "confirmed_l1": [
+    {
+      "pr": 130,
+      "merge": "7ee6c5971353bc51f938b8ad1d07739d9d1fafc7",
+      "post_ci": 46558801356
+    },
+    {
+      "pr": 131,
+      "merge": "23eafbeec745d5fa6b2ac58c627224754fff67ea",
+      "post_ci": 46559982696
+    },
+    {
+      "pr": 133,
+      "merge": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+      "pre_ci": 46560105096,
+      "post_ci": 46561158736
+    }
+  ],
+  "dev_head": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "candidate": {
+    "pr": 132,
+    "head": "ff03723b5be947bfd2a5b48f5faf7821edf43a47",
+    "tree": "be55ff0d1ca751f78eaf4d8ad1624667772835cb",
+    "ci": 46561270755,
+    "status": "draft; latest CI pending"
+  },
+  "local_tests": {
+    "red": {
+      "exit": 1,
+      "failing_subtests": 10
+    },
+    "green": {
+      "exit": 0,
+      "methods": 9
+    },
+    "final_regression": {
+      "exit": 0,
+      "methods": 170
+    },
+    "coverage": {
+      "exit": 0,
+      "host": 82,
+      "fixture": 45,
+      "gap": 0,
+      "formal": false
+    }
+  },
+  "source_artifacts": [
+    15445985476,
+    15444847995,
+    15444892829
+  ],
+  "local_evidence": {
+    "filename": "CyxDev-R53-local-evidence.zip",
+    "bytes": 42300,
+    "sha256": "316fb9b5796b0161bee2c3694e6e27d3e4ca4f7d4a6f0fcb6c80fce50a9716c9",
+    "uploaded": false
+  },
+  "dispatch_packages": [
+    "R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01",
+    "R53-PHYS-RUNTIME-POOL-CUSTODY-01",
+    "R53-F12-ROOT-VERSION-CUSTODY-01"
+  ],
+  "l2_new": 0,
+  "l3_new": 0,
+  "limits": "No new local Rust or QEMU run; component and fixture results are not native production proof."
+}
