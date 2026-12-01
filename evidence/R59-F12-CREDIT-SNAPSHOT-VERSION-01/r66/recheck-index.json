@@ -1,0 +1,44 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "status": "DIAGNOSTIC_ONLY_KEEP_EXISTING_INTEGRATION_HOLD",
+  "tested_base": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "candidate_tree": "2bc6e44a3f69ee08b71e258111fedabce0937c3a",
+  "diagnostic_tree": "db7faabbdb5720c14943b14501fa6d025bec66b0",
+  "latest_observed_head": "9fd5259859097a77f474c921a5291872d042ac3e",
+  "archive_bytes": 14224,
+  "archive_sha256": "1c151a0340dbe70e9bde7bf694792fe7fe58e9753e0f0036bdd872ca782acb76",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 3072,
+      "sha256": "5b059f02c0c86ee50eb58777588dc2bbc4c5aec7b40bbdef8a475c4482b989ce",
+      "blob": "d346fb35a8d1e330dade171dccb8b8ef0b9f87b5"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 3072,
+      "sha256": "8795ac3b968a4e66d4a3fb704d2fbadcc7b1e956ad31c7840a2f8bda3a2ad0ef",
+      "blob": "49d4053388ea866f7fdc449e441bfe3824fdef9e"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 3072,
+      "sha256": "79440f0e3bf170240dbe6a99f30e7668b03f9f22cce667d8b19c1897978c81dc",
+      "blob": "782e4e623abb8e4375ed487db5d8bff0c40aa3de"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "bytes": 3072,
+      "sha256": "739d2ffd298c4c687cce9113cf7e46a6dd535b285f3014eb750d1b3f5629c6b8",
+      "blob": "a34ac837f9da5356aed05d242fe86c0c5c4fa8c8"
+    },
+    {
+      "path": "primary.tar.xz.part-04",
+      "bytes": 1936,
+      "sha256": "df545a84c2f1941a399cf37e2d57fc8619ecac015b90f7980fb499a6ea83a62a",
+      "blob": "6b838b2ab3f67b8fa4739999b66b47b1d10d87a3"
+    }
+  ],
+  "recovery": "concatenate in order then tar -xJf; validate r66-record.json files digests; original r65 candidate-coverage.log referenced by hash",
+  "missing_history_and_native": "unchanged; no integration authorization"
+}
