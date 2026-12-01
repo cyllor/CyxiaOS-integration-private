@@ -1,0 +1,157 @@
+{
+  "schema": "cyxia-diagnostic-handoff/v1",
+  "package_id": "R59-FS-OPEN-CHAIN-COLD-REPLAY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "tree": "7daf7bbca018ffd3c098c4fd08a8f673b5567b46",
+  "end_observed_head": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.5 BootEpoch, SEC-F05/06/08",
+    "F06 9.8-9.10.2",
+    "F08 SEC-D05/D08",
+    "F13 persistent identity",
+    "F14 disk recovery",
+    "F15 A01/A10/E15/J05/J12/V30-09"
+  ],
+  "ledger_blob": "329a978b1c6c9c5d15cb18a6e9b3ac928c0c1cef",
+  "production_whitelist": [],
+  "patch": null,
+  "ci": {
+    "run": 46597659036,
+    "jobs": "7/7 success",
+    "source_artifact": 15461848328
+  },
+  "runtime": {
+    "qemu_artifact": 15461754561,
+    "qemu_sha256": "e91cdb0d3b367f2465f707f42dcd3915e99a86ed2a193a8c831445227646784c",
+    "elf_sha256": "3200b72fde25c872eb50ecd53be24c64b39128e449d4bc178cd7645e63902e6b",
+    "patch_sha256": "b92d2ce14bca13cae43338729de3226c1ad9f469dc9947e1bd5c465d753876fd",
+    "mode": "4-core A53, 1GiB QEMU, cache=none, exclusive synthetic test media on tmpfs"
+  },
+  "media": [
+    {
+      "sha256": "949ff4fc55a1eae1849b60d7434979613f8d20841f9f0db7fbc178cb33c730cd",
+      "checkpoint": [
+        2,
+        4,
+        2
+      ],
+      "boot_home": 1,
+      "boot_redo": 2
+    },
+    {
+      "sha256": "b61308913ef20fb8b73299eff79c21d42ee35745a86493f4436eb820177a3a37",
+      "checkpoint": [
+        3,
+        8,
+        3
+      ],
+      "boot_home": 2,
+      "boot_redo": 3,
+      "run": "outer timeout; serial/flush unknown"
+    },
+    {
+      "sha256": "43a3cc435c8d38548a4ab576ca59570242123a8c668db7cdca33ceaf39a34ec5",
+      "checkpoint": [
+        4,
+        12,
+        4
+      ],
+      "boot_home": 3,
+      "boot_redo": 4,
+      "open_lsn": 24,
+      "open_key_seq": 2,
+      "run": "WRITES_OPEN; exit 0; QMP flush 15"
+    },
+    {
+      "sha256": "a3a4a7ac96f42c7a474648e55ac4fde6ac19ecfd9dd3f9a25dc274cbb8be7c58",
+      "checkpoint": [
+        5,
+        24,
+        5
+      ],
+      "boot_home": 4,
+      "boot_redo": 5,
+      "open_lsn": 24,
+      "open_key_seq": 2,
+      "run": "WRITES_REQUALIFIED; narrow harness exit 1, strict independent chain verifier exit 0; QMP flush 23"
+    }
+  ],
+  "open_terminal_digest": "82b03d995a8b86da2913f95a3474d3ad779a4953220ae247875d159d270032f8",
+  "history_sha256": "ddde650ab97b3a41550c9383428de2bec4512d2da928c0472ca7adc5056f4d5c",
+  "checks": {
+    "native_attempts": 7,
+    "positive_boundaries": 2,
+    "targeted_negative_refusals": 2,
+    "pre_media_or_io_blocked": 2,
+    "timeout": 1,
+    "negative_crc": "RECOVERY_REQUIRED; QMP 68 reads 0 writes 0 flush",
+    "negative_digest": "RECOVERY_REQUIRED; QMP 68 reads 0 writes 0 flush after one pre-media refusal",
+    "strict_chain_exit": 0,
+    "strict_negative_exit": 0,
+    "reconstructed_images": 4,
+    "python_pass": 87,
+    "rust_pass": 12,
+    "rust_ignored": 1,
+    "wire_vectors": 61,
+    "formal_closed": 0
+  },
+  "archives": [
+    {
+      "name": "R59-FS-open-chain-media-deltas.tar.xz",
+      "bytes": 4792,
+      "sha256": "6ebdb06fd78438c50522c05ec4c4bc4a07a0df4d498904cdd60043dcb7ff8254",
+      "parts": [
+        {
+          "path": "media.part000.b64",
+          "bytes": 1600,
+          "sha256": "a774cf21a728449bed6df4a2e161da4f62ab34efb4558c4e12b0aed8dfb24e61"
+        },
+        {
+          "path": "media.part001.b64",
+          "bytes": 1600,
+          "sha256": "568766306ebdadaf3bec929ab9c65f63ff93a965b2bfff50093b29b9ae51260f"
+        },
+        {
+          "path": "media.part002.b64",
+          "bytes": 1592,
+          "sha256": "93585311436eaa2753a3aedb04ab9fd2bc1253e9ebd5ff0cd6268f5da9e3f76e"
+        }
+      ]
+    },
+    {
+      "name": "R59-FS-open-chain-raw-uart.tar.xz",
+      "bytes": 2984,
+      "sha256": "c02b074a1cd26b8b16f702fb4641ab36639ca71cbd86dde0184a11123f160a8b",
+      "parts": [
+        {
+          "path": "uart.part000.b64",
+          "bytes": 1600,
+          "sha256": "c9449630c55e9fca922bdfe0afa61a6db02270e8bed1892bfd639943a3a088d8"
+        },
+        {
+          "path": "uart.part001.b64",
+          "bytes": 1384,
+          "sha256": "8cf4cb9b805bb27ff86e607b231d9028f87b4f6f0d253b8528074814a67520a4"
+        }
+      ]
+    }
+  ],
+  "local_complete_archive": {
+    "name": "R59-FS-open-chain-cold-replay-complete.tar.xz",
+    "bytes": 27528,
+    "sha256": "7fd3680d846445f245bb3978964364866fc0703d376c2948f8bb9ba3e023a081",
+    "internal_files_verified": 80,
+    "remote_full_copy": false
+  },
+  "limitations": [
+    "Only media reconstruction and raw UART archives uploaded; full raw QMP, diagnostic code and regression logs in complete local archive; no complete remote delivery",
+    "R58 original image reconstructed byte-exact; timeout first run has no serial or device flush measurement",
+    "No product changes, no new multi-page RESTORE; checkpointed RESTORE test input only",
+    "No D7 ACK retirement or physical power cut, G1 not ready, formal G4/G5 not run"
+  ]
+}
