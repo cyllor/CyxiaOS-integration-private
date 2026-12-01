@@ -1,0 +1,45 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "diagnostic_id": "R67-F12-CROSS-AUTHORITY-CLOSURE-HEADROOM-DIAG",
+  "status": "DIAGNOSTIC_ONLY_KEEP_EXISTING_INTEGRATION_HOLD",
+  "base_sha": "70899b6886e57fb622674eaa492f79878cbd4ca8",
+  "base_tree": "750c8b1ac5030ad4ad041e2a1580a783fe6c36ce",
+  "candidate_tree": "faaab80ffa3651d2202715a48d0c82c5dca3e0e3",
+  "diagnostic_tree": "8d6e3bdd730214e08b10dcfd44690017e1588ea6",
+  "original_patch_sha256": "e72ef4077a0f822ddd26cbc42e099ca8d77f04f62eada84c5ee0b005ee0b8315",
+  "archive_bytes": 6640,
+  "archive_sha256": "60621e0a26f1d3c1ab43ee116aab446d0988e8d829b94058e09133705ae30129",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 3072,
+      "sha256": "fc46c7b195bd7491f7bf758738dd54aa568008deb7a70151f2cb54370ad2e27a",
+      "blob": "5ced4001f763c09c6376171feb69dd9560135ebe"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 3072,
+      "sha256": "a29b60d49051663d82c6e80f4323030906b1bbb170f7928e53f67e413d95da1f",
+      "blob": "719932d95b54a82a6067dc9d4e507e694792d041"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 496,
+      "sha256": "ad43c2c7185cab8536e2fca93edd0d6543ddad183556c1327403becb006b6f94",
+      "blob": "72a1f9d5104c9500020ed0a683e5357c14385a20"
+    }
+  ],
+  "recovery": "Read binary parts in array order, verify each digest, concatenate, verify archive digest, extract tar.xz, validate per-file length and sha256 in r67-record.json. Coverage.log intentionally omitted from archive; recover exact bytes from coverage_reference in record (verified identical Git blob and length), no coverage evidence replaced.",
+  "results": {
+    "diagnostic_reproduced": 1,
+    "diagnostic_positive_control": 1,
+    "diagnostic_exit": 0,
+    "exact_candidate_unit": 5,
+    "exact_candidate_integration": 4,
+    "exact_candidate_strict_exit": 0,
+    "full_lib_exit": null,
+    "full_lib_status": "tool timeout, partial original log retained",
+    "formal_closed": 0
+  },
+  "remaining": "Cross-owner terminal closure policy needs main approval; R61 missing history not recovered; no integration authorization, native or hardware PASS."
+}
