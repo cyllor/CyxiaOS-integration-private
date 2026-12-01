@@ -1,0 +1,105 @@
+{
+  "schema": "HAL historical archive audit observation; not authorization or acceptance",
+  "package_id": "R69-HAL-FDT-RESERVED-MEMORY-01",
+  "verification_id": "R73-HAL-FDT-ARCHIVE-LIFECYCLE-AUDIT-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "observed_dev_head": "e90d0a446ab71a025462237289a58438c1c87537",
+  "pr": 154,
+  "pr_head": "274b57c0f66aa480f59519155323019f6554c2cc",
+  "ci": {
+    "base": 46745674993,
+    "pr": 46745997925,
+    "push": 46745982169,
+    "success_jobs": [
+      7,
+      7,
+      7
+    ]
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_checks": {
+    "original_sha256_matches": 5,
+    "docx_crc_members": 75,
+    "refs": [
+      "F01 2.1-2.1.2",
+      "F03 9.1/SEC-M14",
+      "F08 security 5/SEC-D02"
+    ]
+  },
+  "patch": {
+    "length": 7576,
+    "sha256": "214c8a1d5a80f5d5bed2841b5663b77641bc413cd2d1178fad8757fd64901a22",
+    "candidate_file_blobs": [
+      "3dd2c93fbd4631256feb0103c58d76a81fcfcd8f",
+      "db7ac28f9d0429a3f155dd27879229558bc868ec"
+    ]
+  },
+  "source_archives": {
+    "commit": "9d6383bd53abee79a0dc4d21feed2abef4026768",
+    "manifest_path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/manifest.json"
+  },
+  "archives": [
+    {
+      "round": 70,
+      "sha256": "0879650af04b9db9ad892fda8c875175e441d043a795fb0c0536470b29215424",
+      "internal_manifest": "manifest-exact.json",
+      "internal_manifest_sha256": "686622df0c5edab0081c8314ccedc5274a8dd96bebcecb22a3e9a5faaedea771",
+      "members": 182,
+      "ram_mib": 256,
+      "runs": 12,
+      "normal": 6,
+      "negative": 6,
+      "qmp_pairs": 144,
+      "qmp_events": 36,
+      "uart_frames": 90,
+      "local_mutated_transcripts_rejected": 48
+    },
+    {
+      "round": 71,
+      "sha256": "4d175ee128e25dd4af4a41cfcd551faa1f54599e61eff0890eaaad8f91f58158",
+      "internal_manifest": "manifest.json",
+      "internal_manifest_sha256": "c2cb25a9c84f08376471533d4f24b90171b5496af34e268a5f3771fae7a901b6",
+      "members": 192,
+      "ram_mib": 1024,
+      "runs": 12,
+      "normal": 6,
+      "negative": 6,
+      "qmp_pairs": 144,
+      "qmp_events": 36,
+      "uart_frames": 90,
+      "local_mutated_transcripts_rejected": 48
+    }
+  ],
+  "manifest_replay": "For each reassembled ZIP choose the exact internal_manifest name above; load the JSON array directly, require unique path entries equal to all archive names except that manifest; verify each length and sha256. R70 does NOT use manifest.json.",
+  "actual_local_execution": {
+    "command": "python /mnt/data/r73-hal/audit_archives.py /mnt/data",
+    "exit": 0,
+    "python": "3.13.5",
+    "readelf": "2.44",
+    "script_bytes": 7763,
+    "script_sha256": "64a733adc904b46255d20a32db78b2dda0f768c8a61a86159c01a1926eef3c90",
+    "stdout_bytes": 6480,
+    "stdout_sha256": "1946b5c4716ea1338331467ca6f19df410869249e901b2b5a00967fc0cde177e",
+    "stderr_bytes": 0,
+    "local_script_and_stdout_private_transfer": "NOT_RUN; local attachments only; historical raw ZIPs already privately persisted"
+  },
+  "checks": [
+    "archive SHA256 and ZIP CRC; exact manifest coverage and member SHA256",
+    "QMP request/response correlation and exact lifecycle RESUME STOP host-qmp-quit SHUTDOWN",
+    "raw UART CYX1 CRC/sequence/session and decoded text equality",
+    "guest DTB before/preboot/after SHA256",
+    "negative CPU0 PC/LR raw GDB registers in panic symbol range"
+  ],
+  "mutation_scope": "96 in-memory mutations of historical transcripts rejected by this local audit guard; no claim about production verifier or actual guest fault execution",
+  "new_production_changes": 0,
+  "new_guest_runs": 0,
+  "new_builds": 0,
+  "formal_closures": 0,
+  "remaining": [
+    "main independently recheck original archives and current PR composition",
+    "full SMP page semantic replay not performed in this audit",
+    "signed production, x86 boot, physical and formal evidence NOT_RUN",
+    "D15 shared owner/turn retry/budget contract remains pending"
+  ],
+  "status": "HISTORICAL_ARCHIVE_AUDIT_PASS_CURRENT_PR_CI_GREEN_MAIN_INTEGRATION_PENDING"
+}
