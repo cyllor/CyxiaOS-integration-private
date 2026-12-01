@@ -1,0 +1,131 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "recheck": "R75-HISTORICAL-BYTE-RECOVERY",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "aa5a8168-e784-8328-8402-82f68f32e4cf",
+  "state": "HOLD_MAIN_REVIEW",
+  "note": "Byte-level historical recovery only. Not a new production patch or a fresh Rust test. Preserve PARTIAL_EVIDENCE_DO_NOT_INTEGRATE for R59 and the R71 review hold.",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.1.1",
+    "F12 7.5.2",
+    "F12 7.5.3–7.5.6",
+    "F13 2.5.1"
+  ],
+  "current_rebind": {
+    "base_sha": "e90d0a446ab71a025462237289a58438c1c87537",
+    "source_artifact": 15538783353,
+    "base_tree": "8ff1ea51fe8ba8a22f89885c9a52e8fcb287c5f9",
+    "candidate_tree": "5f7351895f7e98b083b9103eb0fa7ab398f20701",
+    "source_tar_sha256": "73190d7ac498c9764cb6bb4d7e796ae31724559c57ed8da3011ba228eab83d1a",
+    "previous_base_compare": "R74 base -> e90d0a44: only dispatch ledger modified",
+    "patch_check_exit": 0,
+    "reverse_check_exit": 0,
+    "diff_check_exit": 0,
+    "coverage_exit": 0,
+    "rust": "NOT_RUN",
+    "native": "NOT_RUN",
+    "later_head": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+    "later_head_changes": [
+      "crates/platform-virt/src/fdt.rs",
+      "crates/platform-virt/tests/fdt.rs"
+    ],
+    "later_head_ci": 46756373451,
+    "later_head_ci_state": "in_progress",
+    "later_head_recheck": "NOT_RUN"
+  },
+  "historical": {
+    "source_repo": "cyllor/CyxiaOS",
+    "source_artifact": 15521821950,
+    "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+    "source_tar_sha256": "b3da30551bbc8c202be3bf4eb7efe7130be83f348d653034dc8e6c05594aa7bb",
+    "base_tree": "fb85ffd66a9f3b487022b52ffda100ee5dce05be",
+    "original_tree": "21cad2c84a55c5557f44dfe29caaceb716ccd2a8",
+    "red_tree": "4a5a828fdf70cdae829548c339beb842ea37f850",
+    "green_tree": "69e3ffb60da393263352b172b30098c435562af2",
+    "git_version": "2.47.3",
+    "inputs": [
+      {
+        "commit": "4ebc39c16224be4d3e8bd2cec73e5946c29b168b",
+        "path": "candidates/R59-F12-CREDIT-SNAPSHOT-VERSION-01/patch.diff",
+        "bytes": 40290,
+        "sha256": "e72ef4077a0f822ddd26cbc42e099ca8d77f04f62eada84c5ee0b005ee0b8315"
+      },
+      {
+        "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+        "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+        "archive_bytes": 20208,
+        "archive_sha256": "f3ff4f5947cee8580e8acfc5a5bf1e1864d8537f2c7fc22112fc513dc2057639",
+        "parts_verified": 7,
+        "archive_members_verified": 14,
+        "combined_patch_sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+        "red_tests_diff_sha256": "27b3f8c2700a2faf6664faf8c905d2cc235ddfe33d7f0c143728152aceccedb9"
+      },
+      {
+        "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+        "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+        "bytes": 84544,
+        "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+        "matches_members": [
+          "logs/coverage.log",
+          "logs/coverage-final.log"
+        ]
+      }
+    ],
+    "reconstructed": [
+      {
+        "member": "r71-delta.patch",
+        "bytes": 50143,
+        "sha256": "ff985cc318b1ed2e0a252cfdc04d7805db4de238178d5908d744c4ff325c1769",
+        "git_blob": "4e928b9edce153289eb5eb0f5025e1567b384385",
+        "storage": "exact bytes in local delivery ZIP; private immutable source/patch inputs plus recipe below; not directly uploaded as a blob"
+      },
+      {
+        "member": "logs/red-tree.txt",
+        "bytes": 41,
+        "sha256": "9f3cd0c0bfa561583708ff39b73d356c5003321405afe2b85152b560c227370b"
+      },
+      {
+        "member": "logs/green-tree.txt",
+        "bytes": 41,
+        "sha256": "0a26e8d73338c48ee96d74814446b02529524172c6916dc48c2a5e52d8d8a95b"
+      }
+    ],
+    "recipe": [
+      "Fetch source artifact 15521821950, verify source.tar.gz SHA-256 against manifest and above; extract into isolated new directory. Fetch original patch and reconstruct r71 primary.tar.xz from all seven byte-verified parts per index; extract combined.patch and logs/red-tests.diff. Keep patch files outside source directory.",
+      "cd CyxiaOS; git init -q; git add -f .; git write-tree (must equal historical base_tree).",
+      "git apply --check ORIGINAL; git apply ORIGINAL; git add -u; OLD=$(git write-tree); verify historical original_tree.",
+      "git apply --check RED_TESTS; git apply RED_TESTS; git add -u; RED=$(git write-tree); verify historical red_tree; printf '%s\\n' \"$RED\" > RED_TREE_FILE.",
+      "git apply -R RED_TESTS; git apply -R ORIGINAL; git apply COMBINED; git add -u; GREEN=$(git write-tree); verify historical green_tree; printf '%s\\n' \"$GREEN\" > GREEN_TREE_FILE.",
+      "git diff \"$OLD\" \"$GREEN\" > DELTA_FILE; verify 50143 bytes and manifest SHA-256. All output files outside source tree. git diff --check BASE GREEN; exit 0 observed. Repeat on R75 rebind gave byte-identical delta."
+    ],
+    "historical_members_total": 34,
+    "primary_members_verified": 14,
+    "additional_specific_byte_identity": 6,
+    "content_verified_or_reconstructed": 20,
+    "missing_substantive": [
+      "logs/check.log",
+      "logs/full-lib.log",
+      "logs/green-preformat-tree.txt",
+      "logs/green-preformat.log",
+      "logs/regression.log"
+    ],
+    "missing_generic": [
+      "logs/check.exit",
+      "logs/diff-check.exit",
+      "logs/diff-check.log",
+      "logs/format.exit",
+      "logs/full-lib.exit",
+      "logs/green-preformat.exit",
+      "logs/regression.exit",
+      "logs/rustfmt-check.exit",
+      "logs/rustfmt-check.log"
+    ],
+    "generic_note": "Identical empty/0-byte-exit content in other rounds does not establish original provenance; not counted as recovered.",
+    "r61": "54860-byte original complete archive still unavailable"
+  },
+  "new_rust_tests": 0,
+  "new_production_lines": 0,
+  "formal_closed": 0
+}
