@@ -1,0 +1,82 @@
+{
+  "package_id": "R53-F12-ROOT-VERSION-CUSTODY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "original_candidate_commit": "14d0e2dd6f7fadaf1835a31428dc54d7af7e63fc",
+  "original_base_sha": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "previous_recheck_base": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+  "latest_observed_base": "eef390c8a47eac50de309d5eb8a62d8fe3b818f3",
+  "latest_base_tree": "d7b229e5e1393d3de6d465a6c1101a57e05f6855",
+  "latest_candidate_tree": "9bbd51cacb6a73aded17959ad38d5240bcdd6109",
+  "latest_baseline_ci": 46574523665,
+  "latest_source_artifact": 15452545960,
+  "latest_source_artifact_sha256": "bb97214bc4b224bc730ea573ff13bcafabf2d13a087ac2b09da99e6f244f35aa",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.2–7.5.3.1",
+    "F12 7.5.5–7.5.6",
+    "F13 2.5.1"
+  ],
+  "patch_sha256": "fe8b783cb12458616d824c24eb9b00767de9f30868e1886cc4aaa9f98a3bb348",
+  "parts": [
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r57/supplement.part-00",
+      "sha": "b55dbe56fb34fb92ec2c75dac69fe80fa8845ba2",
+      "bytes": 3072,
+      "sha256": "13a28f8c48bc591881147146ae68a64e4fe9430fb4caf295c905f28b35adbe97"
+    },
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r57/supplement.part-01",
+      "sha": "95a00aee8be5d5a7050f2de520e2ed94a0f1bbf8",
+      "bytes": 3072,
+      "sha256": "a96473f1d0edcee0de4f1d48ff33c3ff6a293a72fee2af519cf004d2d0f8ebb3"
+    },
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r57/supplement.part-02",
+      "sha": "acc22ff5ebaf3f6a1c7eacde10d0549756958c24",
+      "bytes": 3072,
+      "sha256": "755efaf6a85b68156a5b560e3d1a1ec9683a41f475786ee1125dacc339417dd1"
+    },
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r57/supplement.part-03",
+      "sha": "98db40d97f3830a2223923e6ee127d914512b629",
+      "bytes": 3072,
+      "sha256": "76441d86a068f74c8dbb4865f8923a98fd7ae133bab9b52710fcf25f7d469495"
+    },
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r57/supplement.part-04",
+      "sha": "7607b299a6f4cac49d904dee11d5e4f831be4174",
+      "bytes": 3072,
+      "sha256": "c0ba391f3146f10fc86bcd377e67bfb0be90abc1935a85e82febbe6ba2d4e124"
+    },
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r57/supplement.part-05",
+      "sha": "a7f694c149a9218499e371bd04f5a43fe63e2acf",
+      "bytes": 3072,
+      "sha256": "947ef0958a2a1e63f42e447c1e1e0efd0f9cc8416018edeb3e77e74059422f78"
+    },
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r57/supplement.part-06",
+      "sha": "60c3e802f6ddaf088eedb3f3615beac7890259e5",
+      "bytes": 724,
+      "sha256": "04b5812261d063df01cc9fe792a1bc7a3052e2e80a8ad27c8949c828aca71642"
+    }
+  ],
+  "archive_bytes": 19156,
+  "archive_sha256": "69207eb41741450106382b90d3804053f3c781f44d00845bbb59a86f62c6e00f",
+  "member_index_sha256": "6494d5326016ab6a0a3e515242f1d5fc9388ef7516bf21da0c319354690f7b10",
+  "original_member_counts": {
+    "r55": 42,
+    "r56_excluding_nested_r55_archive": 17,
+    "total": 59
+  },
+  "coverage": {
+    "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r57/coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "git_blob": "347497664adcfc7e6c302d2c308762a212784d8c",
+    "provenance": "Exact SHA256 match to both prior raw logs; re-executed strict coverage on both source trees. Remote object constructed from the deterministic render of exact script bytes and matched prior SHA256, not an acceptance result."
+  },
+  "reconstruction": "Fetch parts at this immutable commit with encoding=base64, decode each once, concatenate in listed order, verify aggregate SHA256, unpack tar.xz. member-index.json maps all 59 original files to archived bytes, existing immutable paths, or a lossless line-order encoding for interrupted full-lib.log. Read paths at this commit. Restore interrupted log as documented and verify every raw member length and SHA256; original nested/outer archive container bytes are not reconstructed, original individual member bytes are preserved. No design DOCX included.",
+  "state": "RAW_MEMBER_HANDOFF_PENDING_MAIN_INDEPENDENT_VERIFICATION",
+  "limitations": "Original manifest is immutable and its hold is not overridden here. Main task must independently reconstruct and verify complete bytes and conduct latest candidate testing, review and CI. This round revalidated source trees, applied existing patch and ran strict coverage; no new Rust tests or cross-ISA/native/physical proof. No formal closure."
+}
