@@ -1,0 +1,89 @@
+{
+  "package_id": "R70-NET-TIME-WAIT-COMPONENT-READONLY-01",
+  "parent_package": "R55-NET-TLS-KEY-USAGE-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repo": "cyllor/CyxiaOS",
+  "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "tree": "fb85ffd66a9f3b487022b52ffda100ee5dce05be",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1 / 安§4 TCP实施契约",
+    "F15 N11 RUNTIME_QEMU + MODEL_CHECK"
+  ],
+  "integrable": false,
+  "candidate_patch": null,
+  "authority_object_edits": [],
+  "source_files_modified": [],
+  "ledger_blob": "1b6924e8200c67a5fcb65b4f8f65154a18d54483",
+  "regression": {
+    "rust_pass": 96,
+    "python_pass": 188,
+    "failed": 0,
+    "ignored": 0,
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "diagnostic": {
+    "active_close_fixture_not_native": true,
+    "observed_time_wait_ms": 10000,
+    "specified_ms": 30000,
+    "red_assertions": 3,
+    "red_exit": 1,
+    "probe_exit": 0,
+    "passive_control": "Closed,false,Ok(false)",
+    "native_qemu": "NOT_RUN",
+    "model_check": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "green": "NOT_RUN"
+  },
+  "ci_run": 46711440760,
+  "ci_jobs_success": 7,
+  "source_artifact": 15521821950,
+  "archives": [
+    {
+      "kind": "core",
+      "decoded_length": 4520,
+      "sha256": "b63daaf932c78802c1fc0deef1209eb9e7567a8a97974ab9a8b2fe9845e15c1c",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r70/time-wait-core.tar.xz.b64",
+          "length": 6028,
+          "blob": "49706a7530a64aac8e93a84d4671415d33179831",
+          "match": true
+        }
+      ]
+    },
+    {
+      "kind": "regression",
+      "decoded_length": 9096,
+      "sha256": "b3cffeb82dbf103913b07b21d52aa11aeb66eb9514a8dd843d72e818d7451915",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r70/regression.part00.b64",
+          "length": 4096,
+          "blob": "dc4b1f134cc8857c617974d379b5b092aaa7011b",
+          "match": true
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r70/regression.part01.b64",
+          "length": 4096,
+          "blob": "42174abb09432b25ce30114175d955d41bf3ae1e",
+          "match": true
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r70/regression.part02.b64",
+          "length": 3936,
+          "blob": "f04788f52cdac4b55e6b99136bb7b15f03c734c2",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "reassembly": "concatenate encoded parts in listed order without newline then base64 decode; verify sha256 and length",
+  "status": "R55 BLOCKED_CONTRACT_REVIEW; R11 HOLD READ-ONLY; no native TIME_WAIT slot exhaustion proof"
+}
