@@ -1,0 +1,83 @@
+{
+  "package_id": "R69-FS-GC-DURABLE-CUT-WITNESS-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "source_repository": "cyllor/CyxiaOS",
+  "source_branch": "work/v0301-refactor-r01",
+  "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "source_tree": "fb85ffd66a9f3b487022b52ffda100ee5dce05be",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 §9.3–9.5, §9.6.1, §9.7",
+    "F06 §9.8.2, §9.8.4, §9.10.2"
+  ],
+  "production_whitelist": [],
+  "production_patch": null,
+  "authority_changes": [],
+  "dependency": "R11-HAL-01; G1 and exclusive assignment required for segmented GC production changes",
+  "ci": {
+    "run_id": 46711440760,
+    "passed": 7,
+    "total": 7
+  },
+  "core": {
+    "path": "evidence/R69-FS-GC-DURABLE-CUT-WITNESS-01/core.tar.xz.b64",
+    "encoding": "base64",
+    "encoded_bytes": 9352,
+    "encoded_sha256": "3c76a1244ec346aa97eb6f8fee5a2b43db003b4b6a4b353d2a2dfaeaabb8b425",
+    "encoded_git_blob": "fdbc8c23a65318649c9bc01b3f7d0857ca8bc609",
+    "decoded_bytes": 7012,
+    "decoded_sha256": "312abf6f3a682a713f6be66ea492016043cb5db9833568a06e57afb161682e6a",
+    "commit": "491782a80d29352bada1d9aaa4e3f5866a0046b7"
+  },
+  "complete_local": {
+    "filename": "R69-FS-gc-durable-cut-witness-complete.tar.xz",
+    "bytes": 14920,
+    "sha256": "003ecb380d795b3db12178c3835c392e3f9f752b0967aa1562a1a48ee0009162",
+    "internal_hash_entries": 39,
+    "remote_status": "NOT_UPLOADED"
+  },
+  "prior_input": {
+    "package": "R68-FS-NATIVE-GC-COLD-HANDOFF-01",
+    "private_commit": "66c7070df7c3e4c70298641b88c15c8fa70b26a4",
+    "archive_sha256": "857320be6cbc5391a4180b4303446e487be38cb5732871a7cf97eeae47e3e6f9",
+    "reconstructed_images": 4,
+    "matched": 4
+  },
+  "results": {
+    "checkpoint_witness": {
+      "cases": 32,
+      "passed": 32,
+      "exit": 0
+    },
+    "gc_replay_cut_overlay": {
+      "cases": 6,
+      "passed": 6,
+      "exit": 0,
+      "io": "simulated volatile/durable writes and FLUSH outcomes; no native or physical I/O",
+      "committed_home_bytes_match": "6/6 for each of two committed cases"
+    },
+    "python": {
+      "passed": 88,
+      "failed": 0,
+      "exit": 0
+    },
+    "rust": {
+      "passed": 16,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "wire_vectors": {
+      "passed": 61,
+      "exit": 0
+    },
+    "lib_tests": "TIMEOUT during compilation; no test result",
+    "new_native": "NOT_RUN: QEMU dynamic libraries libfdt.so.1 and libslirp.so.0 unavailable; version command exit 127",
+    "actual_gc_fsync_reuse": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "delivery": "Core diagnostic sources, raw observations and reproduction instructions stored. Full regression and environment logs remain local; prior actual input reconstruction needs R68 evidence. No production candidate or integration authorization."
+}
