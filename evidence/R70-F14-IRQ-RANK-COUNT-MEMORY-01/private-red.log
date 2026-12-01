@@ -1,0 +1,3 @@
+r68-smp-1 original=ACCEPT mutant_legacy=ACCEPT mutant_strict=REJECT
+r68-nic-2 original=ACCEPT mutant_legacy=ACCEPT mutant_strict=REJECT
+exit=1
