@@ -1,0 +1,39 @@
+{
+  "package_id": "R58-F14-UART-QUEUED-DIRECT-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "ec76c3b6fef574b5dade90c6d2f1df08ca761030",
+  "tree": "6e6bcd2bab656257ff3a74ac61a8be157eca459a",
+  "source_artifact": 15458351441,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "scope": "Host replay using exact existing production console primitives; 156 byte historical interleave exact. Original raw UART remains FAIL; no native call-stack claim or timing. No product patch. Full new QEMU evidence is separate.",
+  "archive": {
+    "encoding": "concatenate base64 parts then decode",
+    "bytes": 4900,
+    "sha256": "38e83d2f048a8427864a0cbe5114e192985519ee48262ddf0dbf155aabe455ee",
+    "parts": [
+      {
+        "path": "part-00.b64",
+        "bytes": 3001,
+        "sha256": "6f6366228ad757e74b36242aecefd1ce0ef20f0955033fe23a664af093ff1367",
+        "blob": "83d8fd297a701abe7875841914030094f516a998",
+        "match": true
+      },
+      {
+        "path": "part-01.b64",
+        "bytes": 3001,
+        "sha256": "0b10ac2c779d19dd47f76885b102a0ad68454f11b8988b9400570dda0bc4d9b0",
+        "blob": "01c51b5feb483f1ed270b8a0535f06f3c1e4144f",
+        "match": true
+      },
+      {
+        "path": "part-02.b64",
+        "bytes": 536,
+        "sha256": "091ca65de25480ea9c2b4b40693bfa34467742811e6a9ac89166ac85105995ce",
+        "blob": "8bdd0b699a8924e840e8d2110d4e0de44220dfe0",
+        "match": true
+      }
+    ]
+  }
+}
