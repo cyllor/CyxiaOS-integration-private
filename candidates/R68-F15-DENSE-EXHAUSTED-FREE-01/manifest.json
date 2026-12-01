@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "package_id": "R68-F15-DENSE-EXHAUSTED-FREE-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "tools/test_verify_v020_production.py",
+    "tools/verify_v020_production.py"
+  ],
+  "patch_sha256": "458f364f6296f6976783439f1430c6797292265e24124ec147926cb3c8fd4f36",
+  "evidence_sha256": "1e0f251fe8a492de74124a5264de52104add306c6a5ed23dd01e2e40eff9b0da",
+  "tests": [
+    {
+      "command": "PYTHONPATH=tools python -B -m unittest -v tools.test_verify_v020_production.DenseGenerationTests",
+      "exit_code": 1,
+      "source_tree_sha": "fa8cc8ba7875fcf6dc4f3a84c1fcc3e6bb5aef9a",
+      "result": "FAIL"
+    },
+    {
+      "command": "PYTHONPATH=tools python -B -m unittest -v tools.test_verify_v020_production.DenseGenerationTests",
+      "exit_code": 0,
+      "source_tree_sha": "fc496a33c2bb42e2464b4907d6589e4bef397a01",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools python -B ../../ev/dense-authentic-replay.py",
+      "exit_code": 1,
+      "source_tree_sha": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+      "result": "FAIL"
+    },
+    {
+      "command": "PYTHONPATH=tools python -B ../../ev/dense-authentic-replay.py",
+      "exit_code": 1,
+      "source_tree_sha": "fc496a33c2bb42e2464b4907d6589e4bef397a01",
+      "result": "FAIL"
+    },
+    {
+      "command": "PYTHONPATH=tools python -B -m unittest tools.test_v020_g1_file_budget tools.test_verify_v020_signed_resident tools.test_verify_v020_production tools.test_v0301_runtime_coverage tools.test_verify_v0301_d01_startup tools.test_v0301_offline_signature",
+      "exit_code": 0,
+      "source_tree_sha": "fc496a33c2bb42e2464b4907d6589e4bef397a01",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B tools/acceptance_coverage.py --strict --json",
+      "exit_code": 0,
+      "source_tree_sha": "fc496a33c2bb42e2464b4907d6589e4bef397a01",
+      "result": "PASS"
+    }
+  ]
+}
