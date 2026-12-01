@@ -1,0 +1,61 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "state": "CANDIDATE_ONLY_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "candidate_tree": "69e3ffb60da393263352b172b30098c435562af2",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 20208,
+  "archive_sha256": "f3ff4f5947cee8580e8acfc5a5bf1e1864d8537f2c7fc22112fc513dc2057639",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 3072,
+      "sha256": "8637215b0d833f7def9350c54bff3915ac0361fa024d89a1b6382f753ca98a16",
+      "blob": "c29f0b74763ef4ca8b9a5d6307208e46dd21b044"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 3072,
+      "sha256": "121596aa8e350c9045bfd4380d2675f4265b072f5d1fdac6effb96e189c62c00",
+      "blob": "cf7dcc8c3e164fea0c50feab571f8140e951a4b8"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 3072,
+      "sha256": "0505f2ab7436a51d9890fb192ab678b62b5ad727f97d9bd738e92396aef6f0db",
+      "blob": "ea72fe3aab5898e8ec3daed12ec0721162e6e7d5"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "bytes": 3072,
+      "sha256": "f5a911456337eaeb00f8154751937d5e8bb8805469c0342485fc5e85a54b187d",
+      "blob": "e6c2b842a346231a4564045f89d1773562509095"
+    },
+    {
+      "path": "primary.tar.xz.part-04",
+      "bytes": 3072,
+      "sha256": "2b6c26b8383261fc0a6f67102e69c69b34f8a2ccfb9088b717cdea34fb6d8e88",
+      "blob": "e8773d75323cddb4c8933d17816f0de0e087a239"
+    },
+    {
+      "path": "primary.tar.xz.part-05",
+      "bytes": 3072,
+      "sha256": "49383d74b300ac370d5fccf2b3a1a4d913c56f26ea7bf4604394ccfa07f56c15",
+      "blob": "fb1c2d89d1395e81d1e69e9fd42d1d3438a825d8"
+    },
+    {
+      "path": "primary.tar.xz.part-06",
+      "bytes": 1776,
+      "sha256": "7af0fb70fe044b8a7fe0024ea6abb077c93adcd2b766b82963e3619d8ce0e26c",
+      "blob": "dbb63a1f6ad86a6bbcb7ed832776fb0b884dcb97"
+    }
+  ],
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "bytes": 84544
+  },
+  "note": "Primary contains complete combined patch, exact RED and GREEN raw logs, initial compile/timeout logs and fresh complete quiet host reruns. Verbose run and other check logs additionally in local ZIP; prior candidate original archive/manifest unchanged. Do not integrate without main review."
+}
