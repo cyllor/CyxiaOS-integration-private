@@ -1,0 +1,89 @@
+{
+  "type": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "package_id": "R52-FS-GC-ROOT-REOPEN-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "bfd4e0c1e9384f3f65e854b44a1248f9aeee5722",
+  "tree": "7fe88ed0a824568b4bf49306fc3a32123b814398",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.2.1,9.5,9.7,SEC-F05/F09",
+    "F06 9.8.2,9.8.4",
+    "F15 V30-08,V30-09,V301-07"
+  ],
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "files": [],
+  "patch": null,
+  "archive": {
+    "name": "R52-FS-GC-root-reopen-core.tar.xz",
+    "bytes": 8960,
+    "sha256": "1c1907e5a62fff9ab49f6ec286940048c2b991613a3cf115e228c314416ebcab",
+    "parts": [
+      {
+        "path": "evidence/R52-FS-GC-ROOT-REOPEN-01/part000.b64",
+        "git_blob_sha": "b5658425e087e42be14617ad97851b05be2d8f11",
+        "decoded_bytes": 1500,
+        "sha256": "642e3a7825b0ceef0cab846b5eaea211828cce5664cae30850fab65ddc0b5086"
+      },
+      {
+        "path": "evidence/R52-FS-GC-ROOT-REOPEN-01/part001.b64",
+        "git_blob_sha": "20fd1bff845923162ff89be47cf4417ff098a22d",
+        "decoded_bytes": 1500,
+        "sha256": "edbb8b225deffc7937558c9fedc614daaa6e4bceb87ca981a4bc693fa2f26f6e"
+      },
+      {
+        "path": "evidence/R52-FS-GC-ROOT-REOPEN-01/part002.b64",
+        "git_blob_sha": "3875e11fe6fe1974de70dc9911e91b35f0c66570",
+        "decoded_bytes": 1500,
+        "sha256": "09c323e57639481b2e4e955a27c2a8b46cb597ed45aabea0f7b75c87b8aa577d"
+      },
+      {
+        "path": "evidence/R52-FS-GC-ROOT-REOPEN-01/part003.b64",
+        "git_blob_sha": "848d044a29e85a44206f63628689da260603f122",
+        "decoded_bytes": 1500,
+        "sha256": "d4a07e92a46857270c4ef20f5a8d296111bd5603cd1fae7a1646e1c406343aaf"
+      },
+      {
+        "path": "evidence/R52-FS-GC-ROOT-REOPEN-01/part004.b64",
+        "git_blob_sha": "0c6495c6806612a6732aed599286ffc0bf49448f",
+        "decoded_bytes": 1500,
+        "sha256": "b10d03f321e9ac69a7218946e9ffc48aa404226ff981789d970e3d650da73ee0"
+      },
+      {
+        "path": "evidence/R52-FS-GC-ROOT-REOPEN-01/part005.b64",
+        "git_blob_sha": "c1e73d0dea0fb859ef74f630622dea20cd2782f8",
+        "decoded_bytes": 1460,
+        "sha256": "9aba94683fd904869f1dc255f9239e9b88dd556f4bde683cbdb8d8eace6abe35"
+      }
+    ],
+    "decode": "Base64-decode each part independently; concatenate decoded bytes in numeric order; verify sha256 and xz -t."
+  },
+  "full_local_archive": {
+    "name": "R52-FS-GC-root-reopen-complete.tar.xz",
+    "bytes": 17712,
+    "sha256": "b1b4f356eb247bbc28b80229a1556669cf8e0c88d771ba7933a0b2ea934246e3",
+    "remote_status": "NOT_UPLOADED"
+  },
+  "result": {
+    "rust_unique": 78,
+    "rust_executions": 83,
+    "python": 71,
+    "rust_ignored": 1,
+    "host_matrix_cases": 6,
+    "release_counts": [
+      258,
+      128,
+      0,
+      258,
+      128,
+      0
+    ],
+    "busy_refusals": 6,
+    "sync_all": 60,
+    "block_writes": 222,
+    "formal_closed": 0,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limitations": "Actual product component on synthetic host file-backed media; test callbacks are not production allocator or DMA proofs. No guest FLUSH, power-loss or production write authority. Existing whole-root GC uses six HOME blocks, no persistent intermediate GC cursor in reviewed paths; G1 segmented extent budget candidate remains unresolved. No product patch or RED/GREEN claim."
+}
