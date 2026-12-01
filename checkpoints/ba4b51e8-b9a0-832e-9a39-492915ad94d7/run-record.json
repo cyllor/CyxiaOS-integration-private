@@ -1,0 +1,68 @@
+{
+  "round": "R55",
+  "date": "2026-12-01",
+  "source_head": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+  "source_artifact": 15447169345,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "verified_design_files": 19,
+  "parsed_docx": 16,
+  "docx_crc": 400,
+  "dev_head": "eef390c8a47eac50de309d5eb8a62d8fe3b818f3",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "pr135": {
+    "status": "MERGED_L1_SCHEDULING_ONLY",
+    "merge": "eef390c8a47eac50de309d5eb8a62d8fe3b818f3",
+    "tree": "d7b229e5e1393d3de6d465a6c1101a57e05f6855",
+    "ci": 46573046368,
+    "success": 7
+  },
+  "pr134": {
+    "status": "OPEN_CI_IN_PROGRESS",
+    "head": "667fb6b92ada194b9408da3de3f56f835b081ac1",
+    "tree": "d8bbf810f0baa649bb067e701cd1a3b3ec45814d",
+    "ci": 46574584581,
+    "archive_sha256": "9e9cd64572fef4f73a685809a81afe29651bd69266166d0d1324e2cf21de543e",
+    "parts_verified": 11,
+    "member_hashes_verified": 340,
+    "local_red": [
+      31,
+      5,
+      101
+    ],
+    "local_green": [
+      36,
+      0,
+      0
+    ],
+    "isolated_regression": [
+      201,
+      0,
+      0
+    ],
+    "new_local_native": "NOT_RUN"
+  },
+  "pr136": {
+    "status": "OPEN_CI_IN_PROGRESS",
+    "head": "600ca6d93a8e6ed679ea98370b725b7a3f654f9b",
+    "tree": "702b52d0fdf1bb6bf81bb34aa109857a0b3f8e86",
+    "ci": 46574835686,
+    "new_packages": 2,
+    "activate_only_after_merge": true
+  },
+  "F12": "PARTIAL_EVIDENCE_DO_NOT_INTEGRATE",
+  "coverage": {
+    "exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "NOT_RUN",
+    "required_proofs": 289
+  },
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "local_zip_sha256": "c2c1403a47528fdd1f333fdddb16fcab70899cdbf9f40c2280836abb9823d470",
+  "local_zip_bytes": 51738,
+  "local_zip_uploaded_to_private_repo": false,
+  "phase": "END_CHECKPOINT_PENDING_CI"
+}
