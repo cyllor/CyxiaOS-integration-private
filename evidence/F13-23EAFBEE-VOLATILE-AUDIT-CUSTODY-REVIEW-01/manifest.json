@@ -1,0 +1,296 @@
+{
+  "package_id": "F13-23EAFBEE-VOLATILE-AUDIT-CUSTODY-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "0ee0c267-c99c-832b-b436-cd9acaf2ad02",
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "patch": null,
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "a7a51ba119d632e4fb109034e72c8a5ac18db6ae",
+  "tested_tree": "0789e83121ab9087156ba785507bead1fbb1948d",
+  "observed_head": "23eafbeec745d5fa6b2ac58c627224754fff67ea",
+  "end_head": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 main 13.11-13.12.1",
+    "F13 security appendix 0.9"
+  ],
+  "dispatch": "R44-F13-NATIVE-FILE-GRANT-AUDIT-01",
+  "regression": {
+    "pass": 111,
+    "fail": 0,
+    "ignored": 0
+  },
+  "diagnostics": {
+    "ordinary_exit": [
+      0,
+      0
+    ],
+    "strict_exit": [
+      101,
+      101
+    ],
+    "strict_compact_exit": [
+      101,
+      101
+    ],
+    "strict_failures_per_run": 2,
+    "native": "NOT_RUN",
+    "green": "NOT_RUN"
+  },
+  "archive": {
+    "format": "tar.gz",
+    "bytes": 10678,
+    "sha256": "29711d55509b47f177d657013ad2297fd6faded4e84752a7d50d8aa9d528ad3a",
+    "parts": [
+      {
+        "path": "part-00.b64",
+        "decoded_bytes": 2400,
+        "sha256": "497a2c2d1769af0f61a676d7e532075d9eda725d71417cb8ee732b3089f999a0",
+        "match": true
+      },
+      {
+        "path": "part-01.b64",
+        "decoded_bytes": 2400,
+        "sha256": "f242794d2528f484000d6ddd40d0d47a4c8df720945ea4e7c5b1336920138712",
+        "match": true
+      },
+      {
+        "path": "part-02.b64",
+        "decoded_bytes": 2400,
+        "sha256": "a7a148f5d83765503a6f0ad0fb97726456dc463007a67ed795f28cdeb6f80a55",
+        "match": true
+      },
+      {
+        "path": "part-03.b64",
+        "decoded_bytes": 2400,
+        "sha256": "7f429104a20fe728079b39e55c371e9fe29772b29cbf92cb95656556d2822af0",
+        "match": true
+      },
+      {
+        "path": "part-04.b64",
+        "decoded_bytes": 1078,
+        "sha256": "14296919c29003ec2dbb36888a0042a8d508fe017a74a2a78dd33152b388c182",
+        "match": true
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "audit-compile.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "audit-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_primary": true
+    },
+    {
+      "path": "audit-red-compact1.exit",
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "private_primary": true
+    },
+    {
+      "path": "audit-red-compact1.log",
+      "bytes": 966,
+      "sha256": "25609ef46123c5a920052ba844a7c0c5d57d23e3c3f68b2f8b15a62db3f16c5d",
+      "private_primary": true
+    },
+    {
+      "path": "audit-red-compact2.exit",
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "private_primary": true
+    },
+    {
+      "path": "audit-red-compact2.log",
+      "bytes": 966,
+      "sha256": "b830f6e9df2635eade207933fcf06d7d095cd7714dcfa348b49b556bab1d3ea8",
+      "private_primary": true
+    },
+    {
+      "path": "audit-red1.exit",
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "private_primary": true
+    },
+    {
+      "path": "audit-red1.log",
+      "bytes": 21514,
+      "sha256": "184e5ad97e163448c618b486af534aa5c4cfaa8aac4af200e650e394d6cbf089",
+      "private_primary": false
+    },
+    {
+      "path": "audit-red2.exit",
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+      "private_primary": true
+    },
+    {
+      "path": "audit-red2.log",
+      "bytes": 21514,
+      "sha256": "689316f83855ff2a99e987c15fcc467eeb166c39f78844616bb864c0f7cb9e48",
+      "private_primary": false
+    },
+    {
+      "path": "audit-run1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "audit-run1.log",
+      "bytes": 393,
+      "sha256": "af2a707518b0f2b765245ca34632a8a4ec6356300a1287cbf127c299246aaac3",
+      "private_primary": true
+    },
+    {
+      "path": "audit-run2.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "audit-run2.log",
+      "bytes": 393,
+      "sha256": "af2a707518b0f2b765245ca34632a8a4ec6356300a1287cbf127c299246aaac3",
+      "private_primary": true
+    },
+    {
+      "path": "audit_probe_harness.rs",
+      "bytes": 11737,
+      "sha256": "b8cda441b80ec5fab44e64878c7153c3d10e3c32d002094ef523fd519478fb66",
+      "private_primary": true
+    },
+    {
+      "path": "blob-identities.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "blob-identities.expected",
+      "bytes": 1006,
+      "sha256": "541ba7523418102ef6fa4380dfcdaf4e4aaa2b4e6499b3f900f455b8b1ce6b0d",
+      "private_primary": true
+    },
+    {
+      "path": "blob-identities.log",
+      "bytes": 1006,
+      "sha256": "541ba7523418102ef6fa4380dfcdaf4e4aaa2b4e6499b3f900f455b8b1ce6b0d",
+      "private_primary": true
+    },
+    {
+      "path": "commands.txt",
+      "bytes": 1567,
+      "sha256": "ea186ed3739002d92d74c4289c19725f996df85338b039d3bf7053313b5d22cf",
+      "private_primary": true
+    },
+    {
+      "path": "contract-request.txt",
+      "bytes": 1378,
+      "sha256": "dda521a848d954534095340cf83eb39f2dca039fb2d5ec3b6ae126e3ad745be2",
+      "private_primary": true
+    },
+    {
+      "path": "coverage.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "coverage.log",
+      "bytes": 84544,
+      "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+      "private_primary": false
+    },
+    {
+      "path": "design-verification.json",
+      "bytes": 1372,
+      "sha256": "97ced6be9bde26dff8a4595671c271ca4c491cad9d8323aeeabbfa5d219d9b3d",
+      "private_primary": true
+    },
+    {
+      "path": "file_auth_context_v1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "file_auth_context_v1.log",
+      "bytes": 1958,
+      "sha256": "b19d9ca2cd15582c3eba80edec5621b5507584e3e26a537ffd6db1d609c5d59c",
+      "private_primary": true
+    },
+    {
+      "path": "recovery_proof_store.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "recovery_proof_store.log",
+      "bytes": 1773,
+      "sha256": "c6dc554f9ab2bc78c6ef04a29ec2b78ac0ae101a668998ad87e73da33c1153cb",
+      "private_primary": true
+    },
+    {
+      "path": "regress.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "regress.log",
+      "bytes": 4126,
+      "sha256": "d57f2a2d05ad9dfda7390f41a29f1eeae4459da90a42bf42c2c0a72b86f75922",
+      "private_primary": true
+    },
+    {
+      "path": "scope.txt",
+      "bytes": 835,
+      "sha256": "6b81e5645d819dd22e7d79cf4f49a6fa15a6f8f9b6eb70cc0971acfe2a49c550",
+      "private_primary": true
+    },
+    {
+      "path": "source-identity.log",
+      "bytes": 236,
+      "sha256": "2a96d85af21b83e6ea10a535b6bbd9db7995c46dcbda0e9a2f72963ce478539f",
+      "private_primary": true
+    },
+    {
+      "path": "source-tests.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "private_primary": true
+    },
+    {
+      "path": "source-tests.log",
+      "bytes": 157,
+      "sha256": "9502e7c47a79c78823083ad1bc701eb725da67aa567cd7e6745d2e8f02332ac1",
+      "private_primary": true
+    },
+    {
+      "path": "toolchain.log",
+      "bytes": 956,
+      "sha256": "29b8e7102bf6f980774dfc2f1a7fed90a20593a23b2a48696f2888a3669a498e",
+      "private_primary": true
+    },
+    {
+      "path": "tree-final.log",
+      "bytes": 46,
+      "sha256": "1225b1ef0475b6b92bd8f7a13dc34dcfca19c701eedce6bd6fd13b717582d8dc",
+      "private_primary": true
+    }
+  ],
+  "full_local_zip": {
+    "name": "F13-23EAFBEE-VOLATILE-AUDIT-CUSTODY-REVIEW-01-evidence.zip",
+    "bytes": 49714,
+    "sha256": "0b87d3e0cff8dff9cb791a86f3fbf5b13fbbca1ae0de75026a13fc2e2fdedb3e"
+  },
+  "note": "Primary includes both complete compact RED logs and ordinary runs, all test regressions. Additional backtrace repetitions and global coverage full log are local ZIP only, listed by hash."
+}
