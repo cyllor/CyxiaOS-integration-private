@@ -1,0 +1,55 @@
+{
+  "round": "R64-followup",
+  "date": "2026-12-01",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "dev_before": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "dev_after": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "target_observed": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "pr144": {
+    "merged": true,
+    "head": "9349602bc2d0a74fd7e260b4452742968df0c53f",
+    "tree": "415a0cb9f60d83e679bc7fda21cd2f5ebdaf2a4b",
+    "pre_ci": 46641688108,
+    "post_ci": 46644015117,
+    "success_each": 7
+  },
+  "pr145": {
+    "head": "a3924a12a16e403567db6316f8cc609efdbc5b51",
+    "tree": "b3ac3f2fd2541d230d9edee6c3bfdc00543df81c",
+    "ci": 46645113361,
+    "red_exit": 1,
+    "red_failed_subtests": 2,
+    "green_exit": 0,
+    "green_methods": 11,
+    "regression": 200,
+    "status": "draft; CI running"
+  },
+  "pr143": {
+    "head": "154c66f0e51c6b4cf70505062ced841c4edf2e4c",
+    "tree": "08becf41f5f2953817d9f5dc4e9077047ee2ecf0",
+    "ci": 46645304664,
+    "status": "draft; CI running; native mixed-generation evidence pending"
+  },
+  "local_archive": {
+    "name": "CyxDev-R64-followup-evidence.zip",
+    "bytes": 53720,
+    "sha256": "f64068b19218fd106a317e6149978891e9e0291aabccb2abfd33c5d0ae4dded9",
+    "members": 25,
+    "storage": "current run attachment; not uploaded to private repository"
+  },
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "NOT_RUN"
+  },
+  "design_original_hashes": 19,
+  "docx_parsed": 16,
+  "proof_inventory": 289,
+  "known_cluster_paths": 89,
+  "local_rust_qemu": "NOT_RUN",
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "next": "recheck current CI and exact trees, resolve D02 native evidence; prepare nonoverlapping IPC and offline tool migration dispatch; retain partial F12/HAL/physical evidence, no formal closure"
+}
