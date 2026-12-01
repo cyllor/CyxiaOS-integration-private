@@ -1,0 +1,120 @@
+{
+  "round": "R75",
+  "run_id": "8467c7f6-63d8-8327-92ce-5cada06e64e4",
+  "date": "2026-12-02",
+  "development_head": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "fixed_design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design": {
+    "manifest_files_verified": 19,
+    "docx_count": 16,
+    "archive_members": 400,
+    "parsed_ooxml": true,
+    "migrated_blocks": 984,
+    "original_tables": 129,
+    "clause_index": 218
+  },
+  "source": {
+    "artifact_id": 15545751384,
+    "sha256": "fe6dab2b28d079b9e4933008c06242ea2eed17743fc0123ef47f8b36e7892d9e",
+    "tree": "6b59d8b4e68c97de9030dd93baa72456939257e2"
+  },
+  "batches": [
+    {
+      "package": "R72-SVC-ROLE-RECOVERY-WITNESS-01",
+      "pr": 157,
+      "old_head": "c21252b852be5ac4620c71cc7435cf4d0e7c62bf",
+      "new_head": "456b1f5adeb51dad93741c05a2edef8cb7a91ddc",
+      "tree": "a874439c4708b3534de7f7b746c3d8b8f920a995",
+      "patch_sha256": "63aad3cb7c9632db5514c9bd8af67f106aec6c349e8d4f092d9d30341e32be1b",
+      "red": {
+        "exit": 1,
+        "failing_subcases": 24
+      },
+      "green": {
+        "exit": 0,
+        "methods": 6
+      },
+      "regression": {
+        "exit": 0,
+        "tests": 224
+      },
+      "ci_runs": [
+        46766187020,
+        46766173792
+      ],
+      "ci_success_jobs": [
+        5,
+        5
+      ],
+      "status": "DRAFT_PENDING_CI"
+    },
+    {
+      "package": "R73-G1-REDO-EPOCH-CUSTODY-01",
+      "pr": 156,
+      "local_combined_tree": "c55b34202119e8675bde5106be48a712690dedd7",
+      "command": "PYTHONPATH=tools:tests/host:. python -B /tmp/r75/g1-probe.py",
+      "exit": 0,
+      "diagnostic_cases": 9,
+      "continuity_gaps": 5,
+      "probe": {
+        "commit": "34784faed1cc66409091a76dba8812044e29e36a",
+        "sha256": "752cde11ab979145e5a34cfa662c1c31db1689ec32283bb92986b724d97a312c"
+      },
+      "log": {
+        "commit": "162fa6c0f9fde7ffb8dd569358f007e528e0b949",
+        "sha256": "bd9c2ce8a2bcba06e96aea35e68af5a38a73a15018e60fb9aa3d69c17aaf2294"
+      },
+      "status": "HOLD_G1_CONTINUITY_AND_BINDING"
+    },
+    {
+      "package": "R75-WITNESS-DISPATCH",
+      "pr": 158,
+      "head": "5337bca474f9e039cb73a9c4f579e02603b8c728",
+      "tree": "a88adf332e16dba7fbcf55d796e89dab277f7315",
+      "patch_sha256": "64bf0df0ed3c400b14f25207122323f59b4366faadc1d0bbeef47785015f230f",
+      "packages": 72,
+      "active": 16,
+      "paths": 45,
+      "dag_edges": 55,
+      "cycle": false,
+      "preimages": "7/7",
+      "ci_runs": [
+        46766813103,
+        46766802968
+      ],
+      "ci_success_jobs": [
+        3,
+        3
+      ],
+      "status": "READY_PENDING_CI_AND_MERGE"
+    }
+  ],
+  "coverage": {
+    "exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "127 NOT_RUN"
+  },
+  "counts": {
+    "new_prs": 1,
+    "candidate_commits": 2,
+    "L1_merged": 0,
+    "L2_merged": 0,
+    "L3_closed": 0
+  },
+  "local_rust": "NOT_RUN",
+  "local_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "environment": "direct Git DNS failed exit128; source artifact and Python available; no local Rust/Cargo/QEMU binaries found",
+  "formal": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "remaining_cluster_tracked_files": 89
+  },
+  "tasks_enabled": 15,
+  "next": "Recheck exact CI and HEAD for PR157/158; merge only if L1 evidence complete. PR156 remains held; F12 historical recovered-delta index needs independent raw reconstruction and remaining evidence; TIME_WAIT late FIN and D15 frame interleaving remain open."
+}
