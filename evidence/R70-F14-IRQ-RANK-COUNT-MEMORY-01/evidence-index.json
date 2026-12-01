@@ -1,0 +1,31 @@
+{
+  "package_id": "R70-F14-IRQ-RANK-COUNT-MEMORY-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "44c6d614-a420-8322-9cdb-087bdb9e8674",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "source_head": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F12 main 3.2; F14 main 8.14/10; F15 main 11.6/11.6.1",
+  "scope": "Two representative historical raw IRQ triples embedded losslessly in standalone script; not all eight cases or six new QEMU runs. No patch.",
+  "commands": [
+    "PYTHONPATH=tools python -B private_replay.py --legacy-required # exit 1",
+    "PYTHONPATH=tools python -B private_replay.py # exit 0"
+  ],
+  "files": [
+    {
+      "path": "private_replay.py",
+      "bytes": 2867,
+      "sha256": "fc79eb7ffd68c2e6818cff731914ed222778a18eec8dcf636a8b20a40f96fdf4"
+    },
+    {
+      "path": "private-green.log",
+      "bytes": 143,
+      "sha256": "e1d1e93bad8262dd7b6a299a02ab9cab83ccc13fdd7331b31395831313e0a108"
+    },
+    {
+      "path": "private-red.log",
+      "bytes": 143,
+      "sha256": "b18e22c76c597f9159cd60e5336f351c435b42073b95e811a06eb30dadff6718"
+    }
+  ]
+}
