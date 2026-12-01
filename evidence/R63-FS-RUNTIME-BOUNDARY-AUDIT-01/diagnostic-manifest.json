@@ -1,0 +1,140 @@
+{
+  "package_id": "R63-FS-RUNTIME-BOUNDARY-AUDIT-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "tree": "415a0cb9f60d83e679bc7fda21cd2f5ebdaf2a4b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.7",
+    "F06 9.8-9.10.2",
+    "F08/F13/F14",
+    "F15 V30-09/V301-07"
+  ],
+  "whitelist": [],
+  "patch": null,
+  "source_artifact": 15485773799,
+  "ci_run": 46644015117,
+  "ci_jobs_success": 7,
+  "elf_sha256": "884b51ae37ef52a12c0fd79ed764993f5fb7d1669d94b38c0d4b430bb415e0c4",
+  "qemu_sha256": "843ac3ac468ddf43ea4534ca1e010946b0c11410a20d4641e08fee073d12416a",
+  "seed_and_all_four_output_sha256": "aca3073b98a5119b00d756b21092ab5d69e4d4aa26a79601201c924e5c7ff4de",
+  "runs": [
+    {
+      "name": "gate",
+      "exit": 1,
+      "reason": "COORD_OVERRUN",
+      "qmp": [
+        0,
+        0,
+        0
+      ],
+      "frames": 11
+    },
+    {
+      "name": "gate2",
+      "exit": 1,
+      "reason": "BOOT_RECONCILE_UNKNOWN",
+      "qmp": [
+        1266,
+        0,
+        0
+      ],
+      "frames": 26
+    },
+    {
+      "name": "owner",
+      "exit": 1,
+      "reason": "RECOVERY_OVERRUN_13177206_NS_VS_8000000",
+      "qmp": null
+    },
+    {
+      "name": "boundary",
+      "exit": 1,
+      "reason": "BOOT_RECONCILE_UNKNOWN",
+      "qmp": [
+        6368,
+        0,
+        0
+      ],
+      "frames": 24
+    }
+  ],
+  "qmp_fields": [
+    "rd_operations",
+    "wr_operations",
+    "flush_operations"
+  ],
+  "loss_corrupt_three_captures": [
+    0,
+    0
+  ],
+  "rust": {
+    "pass": 15,
+    "fail": 0,
+    "ignored": 1,
+    "exit": 0
+  },
+  "python": {
+    "pass": 69,
+    "exit": 0
+  },
+  "wire": {
+    "vectors": 61,
+    "exit": 0
+  },
+  "historical_r62_recheck": {
+    "exit": 0,
+    "source_archive_sha256": "c7fcbec285ad8fe5f6d097244b501baab00e2b684f058bacee52b4a5df28a757",
+    "reconstructed_sha256": "0f86a6d82c7ebf7d2899389593f6f054ee900ed520c076fbe5d05bed08d47cb0",
+    "commits": [
+      4,
+      23,
+      28,
+      46,
+      50,
+      54
+    ],
+    "owner_readback": [
+      1,
+      12,
+      1,
+      1080733696,
+      181,
+      0,
+      0,
+      0,
+      1
+    ],
+    "history_sha256": "560eb1c970fc09ad18db6dd169c5a22720bca52ebfaff34f500a5421dcf8ded9",
+    "new_native": false
+  },
+  "source_audit": {
+    "correction": "file_owner.rs:355,367: EVIDENCE[5]/[6] increments only under not(cyxia_file_read_client); sameboot uses cyxia_file_read_client. Zeroes are not evidence of absence of volatile admissions/completions. EVIDENCE[7] records normal Exit; EVIDENCE[8] successful removal; timing and specific Stale predicate unresolved.",
+    "publication": "snapshots.rs:437 publish_writes; client_read.rs:471 update_snapshot_view, :744 snapshot_rebind, :945 fence; durable.rs:196 available, :204 fence; file_owner.rs:493 retire. Retire can clear QUIESCENT and fence durability; general scheduler settlement failure can lead to retire. Conditional source reasoning, not confirmed cause.",
+    "next_capture": "existing B3 V020_G1_FILE_OWNER_BUDGET and V020_G1_FILE_OWNER_WINDOWS + owner and mount state at RESTORED_FROZEN boundary. This run stopped before roles; zero arrays not evidence."
+  },
+  "files": [
+    {
+      "path": "uart.tar.xz.b64",
+      "decoded_bytes": 1172,
+      "decoded_sha256": "b9c859ffb403dc5a44d12d5e7714c7d04999ca4c14d4e40da8629485ac672b90",
+      "encoded_bytes": 1564,
+      "encoded_git_blob": "c8846e10e0e06a05d3996517baade176cc704ce0",
+      "verified_readback": true
+    }
+  ],
+  "local_full_archive": {
+    "filename": "R63-FS-runtime-boundary-audit.tar.xz",
+    "bytes": 23504,
+    "sha256": "bd49b405efec19e03d5ce15171196869fbea722e61eb807df1adedfb9344c638",
+    "internal_checks": 125,
+    "remote": false
+  },
+  "delivery": "PARTIAL_REMOTE: raw UART + manifest, full QMP/build/test/script evidence remains local; not an integration candidate",
+  "native_target_pass": 0,
+  "physical": "NOT_RUN",
+  "formal_closed": 0
+}
