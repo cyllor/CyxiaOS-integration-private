@@ -1,0 +1,42 @@
+{
+  "package_id": "R71-F14-SPARSE-FRAME-RESOURCE-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "d85024dd8399427db92634caebfd9870af03a571",
+  "ci_source": "33b3e2385e8ed52ffab6a0c4cfafa014225a2909",
+  "source_tree": "4c267832811c5588a8c7d4e8401d003b4fc016bc",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 main 8.3/9/9.1",
+    "SAD main 1.1",
+    "F14 main 8.14/10",
+    "F15 main 11.6/11.6.1"
+  ],
+  "scope": "Representative run 1 raw sparse FrameMeta table, native page, decoded UART text, exact identity and ELF locations, focused replay and logs. No full QMP transcript or full experiment archive. No production patch.",
+  "reproduction": "Concatenate parts in order, base64 decode, tar extract, sha256sum -c SHA256SUMS; use verified CI source/tools and diagnostic ELF with focus_replay.py.",
+  "red_exit": 1,
+  "green_exit": 0,
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "bytes": 3100,
+      "sha256": "0e405ca0c97df55308ee1cba7d7617423e2227ca2e255ba772e5f601f8c7508a",
+      "blob": "6ff3283ba4223d4a0109bc13d63f4a9f59e91959"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 3100,
+      "sha256": "0cc023e7367b4c821e176a7b482666f4535965a61c7b0b28d14708b7dc704b1c",
+      "blob": "5d8bbc3ad5a4764c713ace28d8aa782d69414063"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 3060,
+      "sha256": "2798fe92b770084768c5c174bae4138f1eefc1cd333e7d1726c8ed3d8db47e65",
+      "blob": "36a820fef0c3094f5e2f9a6a6f8e7a92cf42a8b0"
+    }
+  ],
+  "archive_bytes": 6945,
+  "archive_sha256": "d3f975e455536259c5807eb577908b5039cd37dcbc97fda09cc14b40e5571101"
+}
