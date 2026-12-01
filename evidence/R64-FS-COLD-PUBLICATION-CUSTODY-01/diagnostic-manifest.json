@@ -1,0 +1,118 @@
+{
+  "package_id": "R64-FS-COLD-PUBLICATION-CUSTODY-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "9fd5259859097a77f474c921a5291872d042ac3e",
+  "tree": "64254fd0c510a22929aed3e9f0d2ca811b27451c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.7",
+    "F06 9.8.2,9.9,9.10.2",
+    "F08/F13/F14/F15 related recovery constraints"
+  ],
+  "ledger_blob": "502ccf9ce447bd405807c8c97c52e1655ef0af30",
+  "whitelist": [],
+  "production_patch": null,
+  "source_artifact": 15491905722,
+  "ci_run": 46653169354,
+  "ci_jobs_success": 7,
+  "qemu_artifact": 15492476350,
+  "qemu_sha256": "feb49dd70b50928c12c31e27d16c67e0a987ef4ada142e79af091cbc0d03bcc5",
+  "elf_sha256": "f91960be5a99ee9bcc548f5eb08ab0df514abe02600e7993be46b7b2e104ce4f",
+  "runs": [
+    {
+      "name": "first",
+      "exit": 1,
+      "qmp": [
+        341,
+        0,
+        0
+      ],
+      "frames": 26,
+      "reason": "device UNKNOWN and recovery budget overrun",
+      "after": "aca3073b98a5119b00d756b21092ab5d69e4d4aa26a79601201c924e5c7ff4de"
+    },
+    {
+      "name": "boundary",
+      "exit": 1,
+      "qmp": [
+        16710,
+        12,
+        2
+      ],
+      "frames": 42,
+      "reason": "boot epoch 1 commit LSN4 then resident fault UNKNOWN",
+      "after": "9acf4b8608457b8a2e78b7ad21ad225ccd6149594b4e0a094449963a07a61015"
+    },
+    {
+      "name": "cold-r62",
+      "exit": 1,
+      "qmp": [
+        17612,
+        244,
+        101
+      ],
+      "frames": 45,
+      "before": "0f86a6d82c7ebf7d2899389593f6f054ee900ed520c076fbe5d05bed08d47cb0",
+      "after": "028d88b9b7cbc3e742f9548ce45e6ab6e8ae121d7194bc692e0e8f8726dc96b9",
+      "checkpoint": [
+        2,
+        54,
+        2
+      ],
+      "boot_epoch": 2,
+      "live_epoch": 2,
+      "persisted_open": 1,
+      "runtime_live_view": 1,
+      "new_boot_commit_lsn": 58,
+      "terminal_lsns": [
+        46,
+        54
+      ],
+      "reason": "RESTORE and OPEN replayed and checkpointed; runtime writes bit absent at stopped degraded guest; no current role admission"
+    }
+  ],
+  "qmp_fields": [
+    "rd_operations",
+    "wr_operations",
+    "flush_operations"
+  ],
+  "history_sha256": "560eb1c970fc09ad18db6dd169c5a22720bca52ebfaff34f500a5421dcf8ded9",
+  "request_page_sha256": "eaa0393d9226b5fb474481ddcb53c53799153b1ee84bd05a4ff20d7f28de2208",
+  "tests": {
+    "python_initial": "78 tests, 2 import errors, exit 1",
+    "python_corrected": "76 pass, exit 0",
+    "rust_initial": "outer timeout",
+    "rust_retry": "15 pass, 1 ignored, exit 0",
+    "wire": "61 vectors, exit 0",
+    "restore_build": "outer timeout, no final ELF",
+    "sameboot_build": "outer timeout then resume exit 0",
+    "media_audit": "3 outputs reconstructed, exit 0"
+  },
+  "files": [
+    {
+      "path": "media.tar.xz.b64",
+      "encoding": "base64",
+      "encoded_bytes": 6204,
+      "encoded_git_blob": "6288bfabeffa3da4d6db15af2b8778787d79f286",
+      "decoded_bytes": 4652,
+      "decoded_sha256": "5697340658323a0999ecc6022a7bf012ecc73626bab3729a1ca77e62afd99089",
+      "decoded_git_blob": "5aedb306ec75412f70c841f2f1590302685deff3"
+    }
+  ],
+  "full_local_archive": {
+    "filename": "R64-FS-cold-publication-custody-complete.tar.xz",
+    "bytes": 31976,
+    "sha256": "74e9e9d894deb64bc8766cb0e8b521c22c266bf8917086f56ebadce5047c0cf6",
+    "internal_checks": 113
+  },
+  "delivery": "PARTIAL_REMOTE; media deltas, key original cold UART and gate capture, not all QMP/build/test logs",
+  "native_complete_target_pass": 0,
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "production_files_modified": 0,
+  "public_writes": 0,
+  "remaining": "original Stale predicate, current runtime reauthorization and full file workload remain unresolved; no integration candidate"
+}
