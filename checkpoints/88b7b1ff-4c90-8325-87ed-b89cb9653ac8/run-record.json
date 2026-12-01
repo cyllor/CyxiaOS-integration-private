@@ -1,0 +1,129 @@
+{
+  "round": "R73",
+  "run_id": "88b7b1ff-4c90-8325-87ed-b89cb9653ac8",
+  "started_utc": "2026-12-01T20:58:15Z",
+  "observed_utc": "2026-12-01T21:13:20Z",
+  "stage": "remote readback / independent exact combined tests / CI pending",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_sha256_matches": 19,
+  "docx_members_crc": 400,
+  "design_mapping": [
+    984,
+    129,
+    218,
+    127
+  ],
+  "code_reference": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "source_artifact": 15534488247,
+  "source_sha256": "ac6c4adc899e4078591438ef192e13f4b93765353d08132490b9d2c963916d6c",
+  "start_dev": "982fa9cb98b6f9d28b8310977022928d50a61bb7",
+  "dev": "e90d0a446ab71a025462237289a58438c1c87537",
+  "dev_tree": "8ff1ea51fe8ba8a22f89885c9a52e8fcb287c5f9",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "merged": {
+    "155": {
+      "head": "fbd6890f94c8b35dc2a29db246aa9a9631013ef4",
+      "ci": [
+        46744061185,
+        46744046080
+      ],
+      "jobs_success": 14,
+      "merge": "e90d0a446ab71a025462237289a58438c1c87537",
+      "scope": "dispatch only",
+      "post_merge_ci": 46745674993,
+      "post_merge_status": "IN_PROGRESS",
+      "packages": 72,
+      "active": 17,
+      "paths": 47,
+      "edges": 55
+    }
+  },
+  "candidates": {
+    "154": {
+      "head": "274b57c0f66aa480f59519155323019f6554c2cc",
+      "tree": "13a49f005f55babbdbcb56b03ca3ebaf4d94dccf",
+      "ci": [
+        46745997925,
+        46745982169
+      ],
+      "state": "DRAFT_CI_PENDING",
+      "prior_ci": [
+        46732941247,
+        46732923763
+      ],
+      "prior_ci_jobs_success": 14,
+      "archive": "19 R71 private parts, 1084438 bytes, SHA256 4d175ee128e25dd4af4a41cfcd551faa1f54599e61eff0890eaaad8f91f58158; 193 members decoded; full inner manifest and semantic recheck incomplete; R70 manifest lookup error"
+    },
+    "156": {
+      "package": "R73-G1-REDO-EPOCH-CUSTODY-01",
+      "head": "c5358d303f3ecea522dd4c28d5f494ccb5ba9531",
+      "tree": "8ed94f3e8788f678cc2fbcb3031c368ef946bd66",
+      "ci": [
+        46745916371,
+        46745879940
+      ],
+      "state": "DRAFT_CI_PENDING",
+      "design_refs": [
+        "F05 9.4/9.5",
+        "F06 9.10"
+      ],
+      "patch_sha256": "e61e45c3e90f900df9757d145af209c0eaf7267b7b8e7166df3dae6fa44f2adc",
+      "red": {
+        "tests": 2,
+        "failures_subtests": 7,
+        "exit": 1
+      },
+      "green": {
+        "tests": 2,
+        "exit": 0
+      },
+      "exact_combined": {
+        "tests": 47,
+        "failed": 0,
+        "skipped": 0,
+        "exit": 0,
+        "command": "PYTHONPATH=tools:tests/host python -B -m unittest test_v2_filesystem test_v13_disk test_v13_filesystem test_check_v13_boot_disk test_v0301_offline_signature",
+        "wrapper": "timeout after recorded subprocess exit; verified complete output and exit file"
+      },
+      "broader_regression": "TIMEOUT; not counted"
+    }
+  },
+  "coverage": {
+    "strict_exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "NOT_RUN"
+  },
+  "F12": {
+    "private_head": "38fffc9426a2f12ce9335f3ad8b6015470462b6b",
+    "package": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+    "archive_bytes": 20208,
+    "parts": 7,
+    "reported_archive_sha256": "f3ff4f5947cee8580e8acfc5a5bf1e1864d8537f2c7fc22112fc513dc2057639",
+    "state": "index retrieved; full patch and logs unpack pending"
+  },
+  "local_limitations": [
+    "direct Git DNS exit 128",
+    "local Rust/Cargo/QEMU unavailable",
+    "new local Rust/QEMU and physical proof NOT_RUN"
+  ],
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN"
+  },
+  "evidence_zip": {
+    "name": "CyxDev-R73-evidence.zip",
+    "bytes": 43361,
+    "sha256": "13abb874bd0f0eec482e4bbd90940268a76897a02f784d8d63a1414faa214bbb",
+    "members": 18,
+    "verified": 17,
+    "private_upload": "not uploaded; conversation attachment only"
+  },
+  "automation_changes": 0
+}
