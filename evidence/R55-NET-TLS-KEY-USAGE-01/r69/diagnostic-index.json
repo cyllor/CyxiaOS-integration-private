@@ -1,0 +1,122 @@
+{
+  "diagnostic_id": "R69-NET-TCP-ZERO-WINDOW-READONLY-01",
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "related_held_package": "R11-NET-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "ffbcae28-3ee0-832b-8a6b-e99fdf84e549",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "tree_sha": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+  "ledger_blob": "8cca6b8af02e7affa39e5fe7bd7e528fef4efbed",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 main §2.4.1; security §4 TCP implementation contract; related SEC-N11 slow reader and custody; F15 security §7.4"
+  ],
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "production_files_changed": [],
+  "source_artifact": {
+    "id": 15510364386,
+    "sha256": "ae2eaba4c47ce8226fd3920e3d985c325cd3171e2703358f219d5a78996dc622"
+  },
+  "design_verified": {
+    "docx": 5,
+    "crc_members": 125,
+    "tables": 59,
+    "mapping_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5"
+  },
+  "ci": {
+    "run": 46689974219,
+    "success": 7
+  },
+  "main_run": "4666c8dd-ee58-8333-bb2c-90d78b34985a",
+  "regression": {
+    "rust_pass": 96,
+    "python_pass": 184,
+    "failed": 0,
+    "ignored": 0,
+    "commands": [
+      "cargo test --locked --offline -p cyxia-net-transport --features tls",
+      "cargo test --locked --offline -p cyxia-local-echo",
+      "cargo test --locked --offline -p cyxia-contracts --test tls_signer",
+      "python -B -m unittest -v tools.test_v19_native_security_source tools.test_v0199_local_link_graph tools.test_verify_v020_signed_echo_load tools.test_verify_v020_production tools.test_verify_v020_signed_resident",
+      "python -B -m unittest -v tools.test_v020_tls_peer"
+    ],
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "diagnostic": {
+    "controls_pass": 2,
+    "component_red_assertions": 4,
+    "build_exit": 0,
+    "run_exits": [
+      0,
+      0
+    ],
+    "cmp_exit": 0,
+    "red_exit": 1,
+    "source_sha256": "ba63d903f9cc8d3acfe7c17d8652513150cd59d65a6d2a1dd8837b5d159ed19a",
+    "output_sha256": "8d9aa1a0db4444f2fd21b69430ef8df955d7263aa84425138c491efa3eb85550",
+    "red_log_sha256": "3f4f4b0d57606fe6c716d13fc214430d1c5bbe385461256b78b1df4b10c74cf5",
+    "observation": "Actual local Tcp::send_exact accepts fresh fixture bytes at 5s and beyond a valid zero-window update. Late reopening at 5001ms emits full marker. Positive control reopening at 4999ms succeeds. Test clock synthetic, no live NIC. This is a transport-level diagnostic; does not establish new authenticated application work was admitted, wire receipt, EL1 broker behavior or DMA/credit retirement.",
+    "source_locations": [
+      "crates/net-transport/src/tcp.rs:26,165,416-446",
+      "kernel/src/arch/aarch64/production/net_resident.rs:149-155",
+      "locked smoltcp 0.14.0 socket/tcp.rs:2193-2204,2292-2297",
+      "crates/kernel-core/src/security/network/tls_deadline.rs:5,59-64"
+    ],
+    "reproduce": "After exact tree restoration and Rust/Cargo 1.95.0 offline regression, compile zero_window_probe.rs with rustc --edition=2024 -L dependency=$CARGO_TARGET_DIR/debug/deps --extern cyxia_net_transport=<unique built rlib>. Run twice, compare stdout, run python observation_red.py probe-a.tsv (expected 1 on unchanged product). See raw archive."
+  },
+  "native_new": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "dependency": "R11 remains HOLD READ-ONLY; original candidate bytes not recovered from private branch search or available file search. R55 grants sender-key scope only, not receive, TCP or provider changes. Main to decide original candidate recovery/retirement, effective window observation and generation-bound closure authority. Preserve in-flight work; no credit return without evidence. No new authority.",
+  "private_ref": "candidate/Automation_75d530b4eaa88191a23e3b3fd85629f4/R55-NET-TLS-KEY-USAGE-01",
+  "archives": [
+    {
+      "file": "zero-window-probe.tar.xz",
+      "decoded_bytes": 3352,
+      "sha256": "6910b4695ee464d8a5d274063c39feebdcc435da1758accd3c74864191e26550",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r69/zero-window-probe.tar.xz.b64",
+          "commit": "f708eaf8c0ca69abf30f0439a2f071120b8bbf8b",
+          "blob": "e17907a5e6c504a9461ae10326e14012d3f788ed",
+          "encoded_bytes": 4472
+        }
+      ]
+    },
+    {
+      "file": "regression.tar.xz",
+      "decoded_bytes": 8804,
+      "sha256": "11dfd89eca2ecbfc2731498975ce80561c0ae90738994485a31fb0880d86c318",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r69/regression.part00.b64",
+          "commit": "5911c1a2d5725ae801f37583f606b06ec55feda4",
+          "blob": "a223e9febe3461ee758db644a896fb2e74b56da6",
+          "encoded_bytes": 4000
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r69/regression.part01.b64",
+          "commit": "cd5a7a3af4eab94cb5d778d392b2630b31eb836d",
+          "blob": "ce3a2663d4680759268271245753129c93338e10",
+          "encoded_bytes": 4000
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r69/regression.part02.b64",
+          "commit": "7c3ec0418fc2cbb914690a00cfa1d80d3631fde6",
+          "blob": "e9f41a7abe4ef2ce540524325d7db440183804ec",
+          "encoded_bytes": 3740
+        }
+      ]
+    }
+  ],
+  "decode": "Concatenate listed ASCII parts in listed order without newline, base64 decode, verify decoded size and SHA256, then unpack xz tar. Each encoded part's exact Git Blob was matched."
+}
