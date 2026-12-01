@@ -1,0 +1,122 @@
+{
+  "package_id": "R65-FS-COLD-CUSTODY-D7-GATE-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "ledger_blob": "b9c905e936828de11159666e50d1ac18228b03a8",
+  "production_whitelist": [],
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.7",
+    "F06 9.9,9.10.2",
+    "F08/F13/F14/F15"
+  ],
+  "ci_run": 46663435311,
+  "ci_success_jobs": 7,
+  "source_artifact": 15496266832,
+  "qemu_artifact": 15495797748,
+  "elf_sha256": "76ed62031d07546952b15eb0deed7a8dd7b5943648665d605ff58f31d88f78a1",
+  "handoff": {
+    "path": "handoff.tar.xz.b64",
+    "encoding": "base64",
+    "encoded_bytes": 3168,
+    "encoded_git_blob": "0c99d2aa1787718de095a546243ec319fa05e6c1",
+    "decoded_bytes": 2376,
+    "decoded_sha256": "da9353fddc91691751a9d15a30dda7f4bb1cc598d96930c49c5fecc807c7d691",
+    "members": [
+      "cold2.delta.bin",
+      "cold3.delta.bin",
+      "cold2/serial.bin",
+      "cold3/serial.bin",
+      "cold2/client_read.LIVE_VIEW.bin",
+      "cold3/client_read.LIVE_VIEW.bin",
+      "d7-record-1.bin",
+      "d7-record-2.bin",
+      "d7-protection.bin",
+      "d7-boundary.log"
+    ]
+  },
+  "input": {
+    "prior_package": "R64-FS-COLD-PUBLICATION-CUSTODY-01",
+    "prior_commit": "b884c089a1d44708bd23a6aabfe9d5c9b8391b96",
+    "sha256": "028d88b9b7cbc3e742f9548ce45e6ab6e8ae121d7194bc692e0e8f8726dc96b9"
+  },
+  "cold2": {
+    "output_sha256": "476461dc8f5d2de83d27b981675d87474d5ed510b286f865e64dfa5dafb43f29",
+    "delta_blocks": [
+      0,
+      2,
+      3,
+      5,
+      7,
+      4118,
+      4130
+    ],
+    "delta_sha256": "3a5eb1cb32837c559ec2d71cededc21c4b31beed09d712b9e9148c80c18807df",
+    "boot": 3,
+    "checkpoint_lsn": 58,
+    "new_commit_lsn": 62,
+    "runtime_live_view_byte": 1,
+    "flush": 11,
+    "target_exit": 1,
+    "observation": "timeout before role admission; no degraded marker"
+  },
+  "cold3": {
+    "input": "cold2 output",
+    "output_sha256": "60a63588732dad1eb7941b9781ff3e0303ca5159b13f7b187d46417a4c87a266",
+    "delta_blocks": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      4118,
+      4130
+    ],
+    "delta_sha256": "a120bebf26d07f81468a594dfdd2fdee69981b05886363dd1472e23a3a9442d9",
+    "boot": 4,
+    "checkpoint_lsn": 62,
+    "new_commit_lsn": 66,
+    "runtime_live_view_byte": 1,
+    "flush": 11,
+    "target_exit": 1,
+    "observation": "journal UNKNOWN; degraded"
+  },
+  "retained_commit_lsns": [
+    46,
+    54
+  ],
+  "native": {
+    "runs": 4,
+    "target_pass": 0,
+    "rd": 33728,
+    "wr": 72,
+    "flush": 24,
+    "uart_frames": 103,
+    "corrupt": 0,
+    "loss": 0
+  },
+  "host": {
+    "python_pass": 76,
+    "rust_pass": 16,
+    "rust_ignored": 1,
+    "wire_vectors": 61,
+    "d7_assertions": 29,
+    "strict_media_pass": 4,
+    "exit": 0
+  },
+  "d7": "Actual record bytes tested via real host core. Supervisor flag is simulated, no native authorization proof; permits_ack is not a retirement proof. OPEN terminal digest matches current protection proof; no ACK or retirement performed. Native QUERY/ACK NOT_RUN.",
+  "production_patch": null,
+  "formal_closures": 0,
+  "public_writes": 0,
+  "physical": "NOT_RUN",
+  "full_local_archive": {
+    "bytes": 33756,
+    "sha256": "0f66a65c7d3e6c1745cf9ccbfdf0eb0028bd8a3cdf1b2d9b62396eb0e3e24328",
+    "internal_digests": 156
+  },
+  "remote_delivery": "PARTIAL; raw selected observations, full local archive not uploaded"
+}
