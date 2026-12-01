@@ -1,0 +1,80 @@
+{
+  "round": "R63",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "base_before": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+  "base_after": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "hal": {
+    "pr": 141,
+    "head": "ec22f5b0a23556e779a55d3b01a0dabd9b910058",
+    "tree": "5b69b3ebb167c8d38d6c6c7c609b18fd66a6d88d",
+    "ci": 46631800377,
+    "ci_pass": 7,
+    "merge": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+    "red": {
+      "pass": 36,
+      "fail": 7,
+      "exit": 101
+    },
+    "green": 43,
+    "host_regression": 200,
+    "arm_build_exit": 0,
+    "native_diagnostic": {
+      "stock_normal": "PASS",
+      "patched_normal": "PASS",
+      "stock_invalid_pl031": "PASS: stopped before PLATFORM_OK",
+      "patched_invalid_pl031": "PASS: stopped before PLATFORM_OK"
+    },
+    "signed_full": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "audit_ci": {
+    "pr": 144,
+    "head": "dd137c343a162a7224539925ac17aa1c842792b6",
+    "tree": "117857bfb1026ced5a39dc742829dec2cd4e162e",
+    "run": 46632725833,
+    "local_probe_rust_tests": 4,
+    "local_exit": 0,
+    "ci": "pending; base advanced; require revalidation"
+  },
+  "d02": {
+    "pr": 143,
+    "old_ci": 46626579754,
+    "old_ci_jobs_pass": 7,
+    "old_tree": "b29a2ee6fbd2adc0a961132e2f4ff766ad7e444c",
+    "local_post_hal_tree": "24de93a228fd1fdd192f467bfafe4ace6ef2b196",
+    "local_lib_retry": 774,
+    "exit": 0,
+    "first_call": "TIMEOUT",
+    "status": "draft; new combination CI and signed native evidence outstanding"
+  },
+  "f12": {
+    "package": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+    "status": "PARTIAL_EVIDENCE_DO_NOT_INTEGRATE"
+  },
+  "cluster": {
+    "remaining_tracked_known_paths": 89,
+    "abi_consumers": 2,
+    "complete": false
+  },
+  "design_verified": 19,
+  "docx_parsed": 16,
+  "gates": {
+    "G0": "pending review",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "archive": {
+    "filename": "CyxDev-R63-local-evidence.zip",
+    "bytes": 707841,
+    "members": 98,
+    "sha256": "10dcd611ca8d687be6101ea8c31a0c81dd27fcc35417a7a0904599551563b9c2",
+    "local_record_sha256": "10130543812efe5599d7dab106fb4451ae038e15a4cfc74443ef0218b48878e5",
+    "storage": "local response attachment, not uploaded to private repository"
+  }
+}
