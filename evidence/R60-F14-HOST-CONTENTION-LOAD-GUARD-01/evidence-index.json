@@ -1,0 +1,41 @@
+{
+  "package_id": "R60-F14-HOST-CONTENTION-LOAD-GUARD-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "base_head": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "source_tree": "7daf7bbca018ffd3c098c4fd08a8f673b5567b46",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "FOCUSED_RAW_UART_GUARD_REPLAY_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "encoding": "concatenate base64 files in order, then base64 decode once, tar -xJf",
+  "archive": {
+    "bytes": 7112,
+    "sha256": "aa0ed36ce4acc79fa16c054e87a6b436abc8d5be220b375adc74ea621e4cdade"
+  },
+  "parts": [
+    {
+      "path": "evidence/R60-F14-HOST-CONTENTION-LOAD-GUARD-01/focus-part-00.b64",
+      "bytes": 3000,
+      "sha256": "1a2d2060d8afe9fe354ea35d0003512abefb7a7e39b7ec64e11f719ad1e01b22",
+      "blob": "bac35cf4ec0780bd8ea9ff5b0e7fc3d46d8d3b49"
+    },
+    {
+      "path": "evidence/R60-F14-HOST-CONTENTION-LOAD-GUARD-01/focus-part-01.b64",
+      "bytes": 3000,
+      "sha256": "bbf782c3b414b1af61cad0d2ac65fe302a313111b770303e0b6c986306d1914e",
+      "blob": "8e862e4ec7f595b27a075f80225f218458791454"
+    },
+    {
+      "path": "evidence/R60-F14-HOST-CONTENTION-LOAD-GUARD-01/focus-part-02.b64",
+      "bytes": 3000,
+      "sha256": "00aad12b0dbfa9d3192549e8bf59b7cfb73cb7c3107e9a61d9af397e17b46704",
+      "blob": "fda611bb4dd7486155c4fa8a23dd2769b39b502b"
+    },
+    {
+      "path": "evidence/R60-F14-HOST-CONTENTION-LOAD-GUARD-01/focus-part-03.b64",
+      "bytes": 484,
+      "sha256": "2f18dcc5a75947f683ebafbf9765d8996e5b8bf9723ef6cbd0824b3b8afe0e7e",
+      "blob": "9c333431bbbd17c057ffc3104b987df2b23000e3"
+    }
+  ],
+  "source_artifact": 15461848328,
+  "notes": "Full observed R60 aff-a1 and historical R56 status20 UART streams, exact-source predicate replay and original RED/GREEN logs. No production patch; not the complete host-affinity experiment. No credentials or design source."
+}
