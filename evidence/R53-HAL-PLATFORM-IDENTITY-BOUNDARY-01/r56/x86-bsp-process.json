@@ -1,0 +1,11 @@
+{
+  "elapsed_seconds": 0.2005716849999999,
+  "ended_ns": 1796100339715529805,
+  "eof": true,
+  "error": null,
+  "forced": false,
+  "pid": 9091,
+  "returncode": 33,
+  "serial_sha256": "8802d04c1225de0a0ee6dc332e3002a24e79d8f867756b865b7c345c11928c48",
+  "started_ns": 1796100339514969667
+}

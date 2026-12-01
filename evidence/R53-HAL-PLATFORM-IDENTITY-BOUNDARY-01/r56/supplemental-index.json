@@ -1,0 +1,87 @@
+{
+  "package_id": "R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01",
+  "supplemental_id": "R56-HAL-1G-X86-EXACT-COMBINATION",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "2339db35-3604-832b-bf88-f60d7269cbe5",
+  "repository": "cyllor/CyxiaOS",
+  "base": "eef390c8a47eac50de309d5eb8a62d8fe3b818f3",
+  "head": "667fb6b92ada194b9408da3de3f56f835b081ac1",
+  "tested_merge": "2efb252203056c4879871769b5f0ee9ef8886301",
+  "tested_tree": "d8bbf810f0baa649bb067e701cd1a3b3ec45814d",
+  "pr": 134,
+  "ci_run": 46574584581,
+  "ci": "7/7 success",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 2.1.2,2.2.1",
+    "F08 main 8.6,8.11/security 5 SEC-D02/A01",
+    "F09 main 8.7"
+  ],
+  "original_patch": {
+    "bytes": 8810,
+    "sha256": "56da32588e30fef71d0044e5197fb4f5bcc94e3b79be345a9ed6a4bc5e3f1cc1",
+    "ref": "3b5786ba278b7499bd148f59f01b1c7ff54e7391"
+  },
+  "original_r54_evidence": "Complete private archive independently verified by main R55; unchanged",
+  "new_source_changes": 0,
+  "host_tests": {
+    "passed": 193,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "arm_1g_smp": {
+    "stock": 17,
+    "patched": 17,
+    "controls": 2,
+    "rejected_before_platform_ok": 32,
+    "recheck_exit": 0
+  },
+  "arm_1g_resident": {
+    "stock": "PASS",
+    "patched": "PASS",
+    "scope": "SECURE_DEGRADED only, missing_startup_authority"
+  },
+  "arm_256m": {
+    "completed": 9,
+    "incomplete": 1
+  },
+  "static_stack": {
+    "execution_bytes": 12864,
+    "limit": 16384,
+    "irq_bytes": 1248,
+    "emergency_bytes": 288,
+    "exit": 0,
+    "formal_verdict": false
+  },
+  "x86": {
+    "bsp": "X86_PLATFORM_SELFTEST_PASS",
+    "smp": "X86_SMP_SELFTEST_PASS",
+    "bsp_frames": 8,
+    "smp_frames": 141,
+    "tool_artifact": 15271849062,
+    "tool_origin_run": 46166740361,
+    "tool_archive_sha256": "2315d8fe7ba13e5b8fc1ae6cfb4a0cbc41e183d9fa8f69c86e59a86743b245cd",
+    "qemu_sha256": "3b0371c6ea3cc7d3c573e192d9a4759dbc373dc251e560957f456c5e688a2ab5",
+    "bios_sha256": "ae6f6aa973aaccc143f57aa960fb035fd9de4daee4ad0cd713322f8c259e7650",
+    "native_acceptance_status": "NOT_RUN",
+    "unified_runtime_supported": false,
+    "a01_a16_complete": false
+  },
+  "supplemental_archive": {
+    "name": "CyxiaOS-R56-HAL-1G-X86-EXACT-COMBINATION-evidence.zip",
+    "bytes": 3221137,
+    "sha256": "07d482ad9fabadb38fd7ac753eeab2e230f692ce38153df300d62b39449c2ce4",
+    "members": 665,
+    "segments": 36,
+    "private_transfer": "PARTIAL_INDEX_AND_FOUR_ORIGINAL_LOGS_ONLY; complete archive local, not remotely verified"
+  },
+  "formal_closure": 0,
+  "not_run": [
+    "signed production",
+    "physical hardware",
+    "full STATIC_EL1",
+    "formal G4/G5"
+  ],
+  "note": "Supplemental evidence does not change candidate or invalidate prior complete R54 handoff. Main alone decides integration. No public writes."
+}
