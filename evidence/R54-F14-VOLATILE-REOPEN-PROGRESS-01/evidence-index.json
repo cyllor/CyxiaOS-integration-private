@@ -1,0 +1,62 @@
+{
+  "package_id": "R54-F14-VOLATILE-REOPEN-PROGRESS-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "e972fafd-2598-8326-b5fb-209fc6a49cb7",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "23eafbeec745d5fa6b2ac58c627224754fff67ea",
+  "ci_source_commit": "09e37dff4b360bd790363f4bb9ea6d8b4a58a258",
+  "source_tree": "f0db4e826d64c2c975dd72035d792279921abb5b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 9.8–9.10.2",
+    "F08 SEC-D",
+    "F11 6.3",
+    "F12 3.5",
+    "F14 8.14/10",
+    "F15 11.6/11.6.1"
+  ],
+  "scope": "FOCUSED_VOLATILE_REOPEN_UART_AND_HOST_PREFLIGHT_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 4116,
+    "sha256": "3ca5a6889c43a2330cd899dadd52c1dbf538bb817a543a8dfc218ccdc64674d9",
+    "decode": "concatenate focus-00.b64 then focus-01.b64, base64 -d, extract tar.xz, sha256sum -c SHA256SUMS, python -B replay.py"
+  },
+  "files": [
+    {
+      "name": "focus-00.b64",
+      "bytes": 2744,
+      "sha256": "0aa9147c214ed8a077697b0fa3ce5a3626f9ee16eb9345e2b77fc548f2be4d87",
+      "commit": "a8a849e441c990274d3eb7e3ef39b5d6c1e48e09"
+    },
+    {
+      "name": "focus-01.b64",
+      "bytes": 2744,
+      "sha256": "1a75a30307add4feb383473dca266fecac6b301292b124922e0ae5dd4ea119fa",
+      "commit": "ead70023b7d6dff40715494abab784f3238ce32d"
+    }
+  ],
+  "inputs": {
+    "fresh_elf_sha256": "1e9309cc134727ae01ef357bf1b710997af2da9757fcca442b0a1340603ffc5f",
+    "reopen_elf_sha256": "0a93853e6d75c9160100d1a0c685da419f1d7c3e80b61a95297ed68f5d4aa3af",
+    "qemu_sha256": "dac93c825644f53e5b0f2688ea0cd6ccdff1d53a6eec7286216111842950195d",
+    "source_artifact": 15445375133,
+    "arm_artifact": 15444582168,
+    "qemu_artifact": 15441821712,
+    "drive_cache": "none",
+    "backend": "tmpfs volatile /dev/shm; not durable media"
+  },
+  "result": {
+    "lifecycle_exit": 1,
+    "boot_epoch_2_observed": true,
+    "incomplete_first_progress": true,
+    "followup_run": "outer timeout; reopen UART not captured; NOT_RUN completion",
+    "formal_closed": 0
+  },
+  "limitations": [
+    "No production patch",
+    "No full trace in this focused archive",
+    "No persistent storage or physical acceptance",
+    "No budget change"
+  ]
+}
