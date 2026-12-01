@@ -1,0 +1,99 @@
+{
+  "round": "R69",
+  "run_id": "4666c8dd-ee58-8333-bb2c-90d78b34985a",
+  "started_at": "2026-12-01T16:59:32Z",
+  "checkpoint": "2026-12-01T17:11:00Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "dev_head": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "dev_tree": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "docx_verified": 16,
+    "zip_members_crc": 400,
+    "mapping": [
+      984,
+      129,
+      218,
+      127
+    ],
+    "index_read": true,
+    "index_byte_hash_not_independently_verified": true
+  },
+  "f15": {
+    "package": "R68-F15-DENSE-EXHAUSTED-FREE-01",
+    "source": "e713d59b6934c023d3337ddd9169595dc2324c68",
+    "patch_sha256": "458f364f6296f6976783439f1430c6797292265e24124ec147926cb3c8fd4f36",
+    "source_archive_sha256": "1e0f251fe8a492de74124a5264de52104add306c6a5ed23dd01e2e40eff9b0da",
+    "archive_manifest": "25/25",
+    "red": {
+      "exit": 1,
+      "tests": 4,
+      "failed_assertions": 3
+    },
+    "green": {
+      "exit": 0,
+      "tests": 4
+    },
+    "regression": {
+      "exit": 0,
+      "tests": 177
+    },
+    "pr": 150,
+    "head": "8fc4968115b8e53b60e0dae31681727b291dc542",
+    "tree": "fc496a33c2bb42e2464b4907d6589e4bef397a01",
+    "ci": [
+      46698933586,
+      46698919270
+    ],
+    "status": "DRAFT_CI_IN_PROGRESS",
+    "remaining": "historical Supervisor owner identity rejection separate; authentic replay not rerun by main"
+  },
+  "dispatch": {
+    "pr": 151,
+    "head": "33a8ea70e4f1db4fed4bc71890d58797a284cf90",
+    "tree": "5d77c3c82b616ab7d06536eb83d1ef9b3625bbf2",
+    "patch_sha256": "93ba9b31f673babb9a015354acb713737fc898bb63e2af1b15f386f5b34ce97f",
+    "packages": 70,
+    "assigned_entries": 18,
+    "unique_paths": 52,
+    "dag_edges": 54,
+    "preimages_verified": 10,
+    "ci": [
+      46699446896,
+      46699428082
+    ],
+    "status": "READY_CI_IN_PROGRESS_NOT_EFFECTIVE"
+  },
+  "pr149": {
+    "head": "0db4e1140dee64015352335ca87e341b37cd3d41",
+    "tree": "110bb827c4de579bd9ea50164d9bb4eb50caa72b",
+    "ci": [
+      46690422805,
+      46690408734
+    ],
+    "jobs_success": 14,
+    "historical_artifact": 15257526214,
+    "artifact_sha256": "fba0891331831422acc55cf4c9e679b2a72b203ad0afd8c14a51737e7fc651c6",
+    "bound_hashes": 22,
+    "diagnostic_replay": [
+      "base:2/2",
+      "candidate:2/2"
+    ],
+    "strict_replay": "FAIL: 64 trailing incomplete serial bytes with FLUSH; historical formal_status NOT_RUN; missing authenticated frozen manifest, process exits and exact binary",
+    "status": "DRAFT"
+  },
+  "coverage": {
+    "host": 82,
+    "fixture": 45,
+    "gap": 0,
+    "formal": "NOT_RUN"
+  },
+  "new_candidates": 2,
+  "L1_merges": 0,
+  "L2_merges": 0,
+  "L3_closed": 0,
+  "local_rust": "NOT_RUN",
+  "local_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "remaining": "PR151 CI and safe dispatch merge first; PR150 exact CI and disposition; PR149 historical authenticated receipt not obtained; IPC original TDD archive and focused proof; no release"
+}
