@@ -1,0 +1,53 @@
+{
+  "package_id": "R56-F14-VOLATILE-LIFECYCLE-WALL-CPU-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "660d6b61-63f0-8326-be65-5865bc0d0391",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_head": "eef390c8a47eac50de309d5eb8a62d8fe3b818f3",
+  "tested_commit": "b28a22f1e24f383a4f5f18f03b6bf761559c8b5c",
+  "tested_tree": "d7b229e5e1393d3de6d465a6c1101a57e05f6855",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "FOCUSED_RAW_QEMU_VOLATILE_DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "scope": "One successful fresh boot with original stopped budget and decision pages, UART, QMP, ABI and replay. Full eight boot records not transferred to private repo. No production code edits or patch. No physical or durability acceptance.",
+  "archive": "focus-single.tar.xz",
+  "encoding": "Decode each part separately in filename order, then concatenate raw bytes",
+  "parts": [
+    {
+      "file": "part-00.b64",
+      "encoded_bytes": 3200,
+      "encoded_sha256": "d005e381518f9ff3ecaa82ab96878453ee1353d3154c4991e042fd40dd88f2da",
+      "raw_bytes": 2400,
+      "raw_sha256": "c21b0c5300f20cb3cf8267fa26da54d75924d80a16bac937cc716a0042745ed0"
+    },
+    {
+      "file": "part-01.b64",
+      "encoded_bytes": 3200,
+      "encoded_sha256": "17bc4683401cf74e9569bc768ed5c0c4636c4e6a5517b73c4eabe39a20eb1c8d",
+      "raw_bytes": 2400,
+      "raw_sha256": "a827941aea0886ccdff74c833e9471e33131c3c09a92f85ce21504174167fa0a"
+    },
+    {
+      "file": "part-02.b64",
+      "encoded_bytes": 3200,
+      "encoded_sha256": "52d4d5209185856ed485e179660bf3de5d75577359b105064f2ab33591eda1d5",
+      "raw_bytes": 2400,
+      "raw_sha256": "30ba1c1e77aa0b95cb53acd16b850c0ff0b7e7e2183ffa112101a4d5035a10ac"
+    },
+    {
+      "file": "part-03.b64",
+      "encoded_bytes": 3200,
+      "encoded_sha256": "7339eff9d899a39503a3f63086d50b52c7af2190d3c5e2dbe5d68458adaa184f",
+      "raw_bytes": 2400,
+      "raw_sha256": "edf3656a4558eda216b9e1f729fe09412488eb7717be39f9428bde61e2b831fd"
+    },
+    {
+      "file": "part-04.b64",
+      "encoded_bytes": 2296,
+      "encoded_sha256": "dbe3914ed9223d6b8b174a725e0be47eae4a48cb0834d110b43ebd2425c9c8e3",
+      "raw_bytes": 1720,
+      "raw_sha256": "ef6a78edbbf05dd4d792f1746de4e0ec8f5e79fa7c5434f9b191f878687669ba"
+    }
+  ],
+  "archive_bytes": 11320,
+  "archive_sha256": "34e30dabf9a308bc214bc85edf0063b7bf6ff9b51290e9767d37d33aea993286"
+}
