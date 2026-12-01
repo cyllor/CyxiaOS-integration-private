@@ -1,0 +1,96 @@
+{
+  "round": "R62",
+  "run_id": "53b88790-f53c-8320-8b20-5c20361bb9d4",
+  "started_utc": "2026-12-01T10:09:54Z",
+  "checkpoint_utc": "2026-12-01T10:28:45Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "immutable_code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "development_before": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "development_after": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "docx_sha256": 16,
+    "other_original_sha256": 3,
+    "zip_members": 400,
+    "technical_table_mapping": 129,
+    "migrated_blocks": 984,
+    "clause_index": 218,
+    "coverage_exit": 0
+  },
+  "batches": [
+    {
+      "package": "R54-F13-RECOVERY-AUDIT-WATERMARK-01",
+      "pr": 140,
+      "tree": "548ac3b93b8a0b19143f66ae6af60dc5121f03c8",
+      "merge": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+      "pre_ci": 46623136651,
+      "post_ci": 46625062695,
+      "ci_jobs": "7/7 both",
+      "red": "2 pass 2 expected fail; exit 1",
+      "green": "4 pass; exit 0",
+      "full": "767 pass 0 fail 0 ignored; exit 0 after timeout",
+      "raw_log_files_verified": 6,
+      "old_auxiliary_logs_missing": 4,
+      "status": "L1_MERGED_ONLY"
+    },
+    {
+      "package": "R55-CPU-D02-GROUP-INVENTORY-01",
+      "pr": 143,
+      "private_original": "91f3731ae12a2a28f5cb4eabceea563f8ff94c5c",
+      "original_patch_sha256": "bfeb7fc4905d95dce08f32ceb321fed8c7a627e915a35f3f11c998aa1052cee8",
+      "original_archive_sha256": "a275bb26d848e9175612ed36e71fad5f93524749fc2fe1cd3915cfd925086b08",
+      "original_archive_bytes": 53872,
+      "original_archive_inner": "NOT_RUN",
+      "corrected_commit": "84afb7e6b8b3eb16906cc83cea9f971b7240286a",
+      "corrected_tree": "b29a2ee6fbd2adc0a961132e2f4ff766ad7e444c",
+      "red": "0 pass 1 fail exit 101; independent file-service generation rejected",
+      "green": "1 pass exit 0; independent generation allowed",
+      "boundary": "1 pass exit 0; wrong boot and missing group rejected",
+      "corrected_host": "774+3+82+19 pass; 0 fail 0 ignored; exit 0",
+      "ci": [
+        46626579754,
+        46626567680
+      ],
+      "ci_status": "IN_PROGRESS",
+      "native_mixed_role": "NOT_RUN",
+      "status": "DRAFT_CANDIDATE"
+    },
+    {
+      "pr": 141,
+      "ci": 46613787471,
+      "ci_jobs": "7/7 on old base",
+      "tree": "40fb6fe8a7be2ad8ebc463b85d548c62741b92eb",
+      "blockers": [
+        "libfdt.so.1 missing",
+        "libslirp.so.0 missing",
+        "latest base changed"
+      ],
+      "directed_native": "NOT_RUN",
+      "status": "DRAFT_BLOCKED"
+    }
+  ],
+  "l1_delta": 1,
+  "l2_delta": 0,
+  "l3_delta": 0,
+  "formal": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "cluster": "INCOMPLETE"
+  },
+  "local_artifact": {
+    "name": "CyxDev-R62-local-evidence.zip",
+    "bytes": 137281,
+    "members": 48,
+    "sha256": "85bdb4669ca1d6578d8df14701b86761dc20ef4ed8d8680e1181b238fc5a1fd2",
+    "local_record_sha256": "f44bb8f041fad233107665a0bec16a7ac8c61b9e87419c68b84ba4491b9e1b47",
+    "private_archive_uploaded": false
+  },
+  "next": [
+    "read PR143 actual CI and verify native mixed generation evidence and original archive members",
+    "refresh PR141 against latest base and restore QEMU shared libraries for directed negative boot",
+    "continue physical final-generation evidence review, F12 local credit, F13 general authority and cluster removal"
+  ]
+}
