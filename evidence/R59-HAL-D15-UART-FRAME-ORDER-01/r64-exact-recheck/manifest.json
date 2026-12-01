@@ -1,0 +1,83 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "candidate_id": "R63-HAL-D15-FIFO-YIELD-01",
+  "recheck_id": "R64-HAL-D15-EXACT-RECHECK-01",
+  "base_head": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "base_tree": "415a0cb9f60d83e679bc7fda21cd2f5ebdaf2a4b",
+  "combo_tree": "9906ac6aed6a4d2d6987df1c9a03dc9cc779f5f5",
+  "source_artifact": 15485773799,
+  "base_ci": 46644015117,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "patch_sha256": "9261bd09169adb1e54abcdd1f5ea234b770dc7896521d43f7d1c183a131a14e2",
+  "elf_sha256": "a437a08c68ccc02c1c59dd856c178c31e0a376805aaa31e99f91f7dc38ac2ea1",
+  "red": {
+    "pass": 8,
+    "fail": 2,
+    "exit": 101
+  },
+  "green": {
+    "pass": 10,
+    "exit": 0
+  },
+  "driver": {
+    "pass": 2,
+    "exit": 0
+  },
+  "arm_build_exit": 0,
+  "full_host": "two tool timeouts, no exit receipt",
+  "rustfmt": "exit 1; candidate adds one formatting deviation",
+  "native": {
+    "stock": {
+      "exit": 0,
+      "frames": 13,
+      "irq": [
+        173,
+        269,
+        369
+      ],
+      "budget_overrun_ns": 1175616
+    },
+    "patched": {
+      "exit": 0,
+      "frames": 13,
+      "irq": [
+        177,
+        277,
+        377
+      ],
+      "budget_overrun_ns": 1201200
+    },
+    "prepaid_ns": 1000000,
+    "scope": "256 MiB unsigned SECURE_DEGRADED; actual TXFF NOT_PROVEN"
+  },
+  "qemu_source": {
+    "commit": "f8ed81651e61d9c2166df6121ce2af0f44f06b3e",
+    "blob": "01335d9437d684a78b2aa2c6e64233081a2a444e",
+    "path": "hw/char/pl011.c",
+    "finding": "TXFF defined line 55 and cleared line 173 only; qemu_chr_fe_write_all line 242; current Cyxia patch does not touch this file"
+  },
+  "files": [
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r64-exact-recheck/native-stock.bin",
+      "bytes": 849,
+      "sha256": "246a68892ef99fa6bb871efe11f58fb926931d6c74cd27e2047dde1c05109d32"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r64-exact-recheck/native-patched.bin",
+      "bytes": 849,
+      "sha256": "cba9466a128015115779397fdaeac71a5b8c8eac518abb0f7fa1397ae92990d0"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r64-exact-recheck/green.log",
+      "bytes": 1014,
+      "sha256": "889728310005bbc6e93b81d58bd4fb208e4ff868db0fddde05e15eaa1464457f"
+    }
+  ],
+  "full_local": {
+    "zip_bytes": 451822,
+    "zip_sha256": "73f8d8cc06bd172b46aeccb0f0df4de4094300df0adf135fae50166ee79d5725",
+    "logs_bytes": 15100,
+    "logs_sha256": "3cb2de273c0555f5641080c94c3bc283e3b55c33335b672f2590f2a0cb68cb17"
+  },
+  "status": "PARTIAL_EVIDENCE; full archives not yet transferred; no L1; signed owner and actual TXFF test unresolved; no new product patch; no public writes"
+}
