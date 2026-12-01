@@ -1,0 +1,113 @@
+{
+  "package_id": "R71-NET-CLOSE-GATE-CUSTODY-READONLY-01",
+  "parent_package": "R55-NET-TLS-KEY-USAGE-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "38db75f9-e684-832b-a071-6edce011594d",
+  "repo": "cyllor/CyxiaOS",
+  "base_sha": "d85024dd8399427db92634caebfd9870af03a571",
+  "tree": "4c267832811c5588a8c7d4e8401d003b4fc016bc",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1 / 安§4 TCP实施契约; N10-B normal passive close",
+    "F15 N11 RUNTIME_QEMU + MODEL_CHECK"
+  ],
+  "ledger_blob": "1b6924e8200c67a5fcb65b4f8f65154a18d54483",
+  "integrable": false,
+  "candidate_patch": null,
+  "source_files_modified": [],
+  "authority_object_edits": [],
+  "regression": {
+    "rust_pass": 96,
+    "python_pass": 188,
+    "failed": 0,
+    "ignored": 0,
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "diagnostic": {
+    "cases": 6,
+    "probe_exit": 0,
+    "repeat_outputs_identical": true,
+    "normal_gate_denies_active_close_all_six": true,
+    "underlying_time_wait_10000_ms": "historical component gap corroborated, no new RED counted",
+    "out_of_contract_rejection_gate_at_10000_ms_with_fixture_tx_done": "Ok(true); Listen",
+    "no_native_bypass_claim": true,
+    "tx_completion": "fixture only",
+    "production_RED": "NOT_RUN",
+    "production_GREEN": "NOT_RUN",
+    "native_qemu": "NOT_RUN",
+    "model_check": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "ci_run": 46723048266,
+  "ci_jobs_success": 7,
+  "source_artifact_id": 15527566907,
+  "host_artifact_id": 15527676875,
+  "toolchain_artifact_ids": {
+    "rustc": 15278195601,
+    "cargo": 15277982468,
+    "std": 15277573558,
+    "cache": 15278056906
+  },
+  "blockers": [
+    "R11 held read-only; reactivate after resolve old candidate",
+    "R55 sender-only whitelist does not cover fallible provider/key-generation interface",
+    "Main must designate single tuple retention/close provenance authority and confirm shared interfaces before any edits"
+  ],
+  "archives": {
+    "core": {
+      "decoded_bytes": 5220,
+      "sha256": "617db7bc950fe4b658c9b7471b310b4fe07375f7f83ee4f8963cd40d24938741",
+      "parts": [
+        {
+          "name": "core.part00.b64",
+          "length": 4000,
+          "sha256": "6369c1372d84672af8b54662d9c6e64b51663143f994d2e14cdfda0666051989",
+          "git_blob": "7f17a33c6a3890eeaf5acc38ae72509c4e91842f"
+        },
+        {
+          "name": "core.part01.b64",
+          "length": 2960,
+          "sha256": "f65128f30c29b4f862d9a0dba718a06acb3de5c2089913d17ac226d61bc56e1a",
+          "git_blob": "065273018d1da43d2e995601c1d3764bf5e300db"
+        }
+      ]
+    },
+    "regression": {
+      "decoded_bytes": 9084,
+      "sha256": "fdba099036e4c9583fbe4c1bd5d787b7e9b18576d663a13663489aba36f8f438",
+      "parts": [
+        {
+          "name": "regression.part00.b64",
+          "length": 4000,
+          "sha256": "6fdcdf040fc3d55884764353424358d82e5b1589529b92a07c2b1e39903167fd",
+          "git_blob": "ef8e58688fc157c7d80114dc0b4ad027995a00bb"
+        },
+        {
+          "name": "regression.part01.b64",
+          "length": 4000,
+          "sha256": "25cf661d336a0068ff2c0502f2179cb74d87472bf98844c5440414e95fc5c824",
+          "git_blob": "0593bf5d54933adb4072130d6a26a94b31a67791"
+        },
+        {
+          "name": "regression.part02.b64",
+          "length": 4000,
+          "sha256": "6033f3210d1c1bde4ff39cdc597ba6b2907ee73dc6e1d605026407565fc78ce4",
+          "git_blob": "2ad9cfdb77258c8f3a55190eeb700e6084d6b785"
+        },
+        {
+          "name": "regression.part03.b64",
+          "length": 112,
+          "sha256": "96ffb56d14fa9fcb0993029345632d5ef492e47fec09d385c200f37925a58255",
+          "git_blob": "f64200cd1fa5ee37ea0124999596bcf30a0775c3"
+        }
+      ]
+    }
+  },
+  "reassembly": "Concatenate parts in listed order without newlines; base64 decode; check full SHA256; tar -xJf."
+}
