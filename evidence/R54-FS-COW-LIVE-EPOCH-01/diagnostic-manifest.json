@@ -1,0 +1,81 @@
+{
+  "type": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "package_id": "R54-FS-COW-LIVE-EPOCH-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "5f5c21e8-8628-832d-944d-927638e22f17",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+  "source_tree": "e3e0818e0d108f61a951343756ce905355da444a",
+  "source_artifact": 15447169345,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3,9.6.1,9.7",
+    "F06 9.8.2,9.8.4,9.10.2",
+    "F15 V30-08,V30-09"
+  ],
+  "authority": "R15-FS-NATIVE-REOPEN-01 read-only; empty product whitelist",
+  "production_patch": null,
+  "production_files_changed": [],
+  "archive": {
+    "name": "R54-FS-COW-LIVE-EPOCH-core.tar.xz",
+    "encoding": "base64 per part; decode separately then concatenate",
+    "bytes": 8900,
+    "sha256": "76b515061f9bfec55b39a5976dec541449e27e52827be53ab15d84ca91bb7d96",
+    "parts": [
+      {
+        "path": "evidence/R54-FS-COW-LIVE-EPOCH-01/part000.b64",
+        "bytes": 2000,
+        "sha256": "be522c9a7491864a13ed4bec0ad5124f6cbfa97ca4287b329d2720b22aeaf778"
+      },
+      {
+        "path": "evidence/R54-FS-COW-LIVE-EPOCH-01/part001.b64",
+        "bytes": 2000,
+        "sha256": "f65ea529602836bf175245ce06bbaa8dccb948c2cb9125a6255a72388162dabb"
+      },
+      {
+        "path": "evidence/R54-FS-COW-LIVE-EPOCH-01/part002.b64",
+        "bytes": 2000,
+        "sha256": "0ad3ba2b6514c4a9976f1074f734a09baee10cf1da4c9e08c917da33ebcff26a"
+      },
+      {
+        "path": "evidence/R54-FS-COW-LIVE-EPOCH-01/part003.b64",
+        "bytes": 2000,
+        "sha256": "fdead0f5e276ca8d8ceb1cb154705b06096bb396bf4516f7af4a233ef9fb656c"
+      },
+      {
+        "path": "evidence/R54-FS-COW-LIVE-EPOCH-01/part004.b64",
+        "bytes": 900,
+        "sha256": "6978a36d8794107fd21dfcda593864a6300ed31f4dda621e20a98b1b7d663f84"
+      }
+    ]
+  },
+  "results": {
+    "rust_pass": 12,
+    "rust_ignored": 1,
+    "python_pass": 71,
+    "regression_failed": 0,
+    "live_view_epoch": [
+      2,
+      2,
+      2
+    ],
+    "commit_lsn": [
+      12,
+      30,
+      47
+    ],
+    "live_home": [
+      4270,
+      4271,
+      4271
+    ],
+    "host_writes": 122,
+    "host_sync_all": 25,
+    "legacy_strict_red_exit": 1,
+    "product_green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": "Core only: reproducible probe generator and directed logs, Rust regression; full local archive has Python raw logs and initial failed diagnostics. Synthetic test ACL and authority, host file sync, same persistent BootEpoch=2, not guest/physical. Isolated historical COW gate contract discrepancy, no observed native callers."
+}
