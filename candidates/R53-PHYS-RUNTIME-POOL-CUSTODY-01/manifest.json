@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "package_id": "R53-PHYS-RUNTIME-POOL-CUSTODY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "23eafbeec745d5fa6b2ac58c627224754fff67ea",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/frame_meta_v0199.rs",
+    "crates/kernel-core/src/frame_meta_v0199/runtime_pool.rs"
+  ],
+  "patch_sha256": "2d264ba0792f88e86751fb0478604f8b65aa19dc5d6836f895cf9621dad2ace8",
+  "evidence_sha256": "26d65ebade94279ba17bb185f732676fdc74257168bed7558ef1f66c6fd3bdbd",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib frame_meta_v0199:: -- --test-threads=1 --quiet",
+      "exit_code": 101,
+      "source_tree_sha": "5220bd13a2f1493b36beefbfd8697be6a0c34033",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib --test v0301_page_transfer --test frames --test v0301_atomic_admission -- --test-threads=1 --quiet",
+      "exit_code": 0,
+      "source_tree_sha": "c31008b5266f4e8b8533cd18b689b99ae62f5d4a",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff f0db4e826d64c2c975dd72035d792279921abb5b --check",
+      "exit_code": 0,
+      "source_tree_sha": "c31008b5266f4e8b8533cd18b689b99ae62f5d4a",
+      "result": "PASS"
+    }
+  ]
+}
