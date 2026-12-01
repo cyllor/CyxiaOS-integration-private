@@ -1,0 +1,96 @@
+{
+  "package_id": "R52-F14-SIGNED-SCRATCH-BUDGET-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "5666dc2c-986c-8326-8bdc-567860265e4b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "4e11b09d9f8d1effbd680a29e1d2fdcdb963f23e",
+  "source_tree": "fa025f1104f15fff3bc62a7a8f95942e9b6e12a6",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "FOCUSED_RAW_BUDGET_AND_TWO_FAILURE_UART_EVIDENCE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "design_refs": [
+    "F11 §2.3/6.3",
+    "F12 §3.5",
+    "F14 §8.14/10/10.1",
+    "F15 §11.6/11.6.1"
+  ],
+  "source_artifact": 15437298023,
+  "arm_artifact": 15438290345,
+  "qemu_artifact": 15437428413,
+  "qemu_libs_artifact": 15278310146,
+  "toolchain_artifacts": [
+    15278195601,
+    15277982468,
+    15277573558,
+    15278156269,
+    15278056906
+  ],
+  "fresh_elf_sha256": "e09fd15ab7b7e2276ef1414feabfa98ca801adefd27020c78b9991f2575cad93",
+  "reopen_elf_sha256": "4f8d5a87b65a220f1819119d3698200bbb981511dcbad0a7fc6a46857e495aa1",
+  "embedded_guest_parent_sha256": "1bda2ba6d342c44a099dfec8e34523d610a4cb0b35a4eea73a48b003d75d375c",
+  "embedded_guest_offset": 433312,
+  "embedded_guest_length": 975280,
+  "embedded_guest_sha256": "33868d962567c7f9152b04cfd73d7db3420e5126c1284c05a5bf52bc4b1767be",
+  "qemu_sha256": "a22335edc1a688e9d9eccfc8e7b7dcff86c90351ed01b9a398a38463652987a8",
+  "pmu_patch_sha256": "b92d2ce14bca13cae43338729de3226c1ad9f469dc9947e1bd5c465d753876fd",
+  "build": {
+    "target": "aarch64-unknown-none-softfloat",
+    "profile": "dev optimized+debuginfo",
+    "features": [
+      "v020-production-signed-resident",
+      "v020-production-signed-resident,v020-production-media-reopen"
+    ],
+    "exit_codes": [
+      101,
+      0,
+      0
+    ]
+  },
+  "run": {
+    "command": "taskset -c 0-3 python -B tools/verify_v020_signed_resident.py --fresh-elf <fresh.elf> --reopen-elf <reopen.elf> --output <new-dir> --qemu-sha256 <pinned-hash> --patch-sha256 <pinned-hash> --budget-trace --timeout 30",
+    "exit_codes": [
+      1,
+      1
+    ],
+    "fresh_first": "PASS scoped version1 after media; 405 intervals, 150 grants, 12 complete eight-role windows",
+    "reopen_first": "FAIL media Response/read poll, sector 0",
+    "fresh_second": "FAIL overrun actor 8, 260675 >250000 ns; fenced, timeout"
+  },
+  "archive_reassembly": "Concatenate budget-raw.01.b64 through .03.b64 in order, base64 decode then tar xJf. Decode failure-raw.tar.xz.b64 separately. Validate each archive manifest.json before replay. Existing exact-source tools/v0199_budget_trace.py verify_signed_trace and transport.FrameDecoder can replay; use raw UART role, recovery and CPU rows.",
+  "archives": [
+    {
+      "parts": [
+        "budget-raw.01.b64",
+        "budget-raw.02.b64",
+        "budget-raw.03.b64"
+      ],
+      "part_sha256": [
+        "ad50c1fde04aee97dd8cbe4dfca39d629b69cad0fef417a7c6a331613df5f3f9",
+        "91eaecc7ab4b1b88337223f9a76a9aaa72a8165405f89ce81d2a68847495822b",
+        "9aad4ddce96950a5a6324ede1e439509c1c0b617f56d046f31da7d0505782c2f"
+      ],
+      "part_lengths": [
+        3272,
+        3272,
+        3272
+      ],
+      "length": 7360,
+      "sha256": "679fa450e3da2048b7d0ca421d73830ac68f809a77084ed3fbf8268d1b9cfaa2",
+      "scope": "6 original fresh files plus manifest; full stopped CPU0 trace, UART, QMP, decision and ABI readbacks"
+    },
+    {
+      "parts": [
+        "failure-raw.tar.xz.b64"
+      ],
+      "part_lengths": [
+        2808
+      ],
+      "part_sha256": [
+        "f97675fbf02df6f5bd1fb21a170ee8d7695ba647479f1a571c3022867399eb04"
+      ],
+      "length": 2104,
+      "sha256": "9bbaf5028ce5acb3cccfe1d6b3add6b47e8c1753a15af6b0670bb665a81c9d66",
+      "scope": "4 complete original UART binary/text files for the failed reopen and repeat fresh plus manifest"
+    }
+  ],
+  "limits": "Two full aggregate runs failed. No formal production or physical result, no full boot/media trace, no normal p99/penalized p99, no complete signed catalog, no patch. The four negative control UARTs, build logs and independent replay are in the local evidence ZIP only."
+}
