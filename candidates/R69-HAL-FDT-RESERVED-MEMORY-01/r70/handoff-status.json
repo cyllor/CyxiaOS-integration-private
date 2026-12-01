@@ -1,0 +1,118 @@
+{
+  "package_id": "R69-HAL-FDT-RESERVED-MEMORY-01",
+  "candidate_id": "R70-HAL-FDT-RESERVED-MEMORY-FIX-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "base_tree": "fb85ffd66a9f3b487022b52ffda100ee5dce05be",
+  "red_tree": "e71a4e8d3f1a61da3a805efa4af99651b3e691a9",
+  "candidate_tree": "bff081d21be6c88497e25d40b029d8c3b4e2fce1",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§2.1–2.1.2",
+    "F03 主§9.1/SEC-M14",
+    "F08 安§5/SEC-D02"
+  ],
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/platform-virt/src/fdt.rs",
+    "crates/platform-virt/tests/fdt.rs"
+  ],
+  "patch": {
+    "path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/patch.diff",
+    "length": 7576,
+    "sha256": "214c8a1d5a80f5d5bed2841b5663b77641bc413cd2d1178fad8757fd64901a22",
+    "git_blob": "7c62eb3178d883ca9c584b8490ad73d27c4bb3b1"
+  },
+  "key_logs": {
+    "format": "base64 parts decoded separately then concatenated in numbered order, tar.xz",
+    "length": 13736,
+    "sha256": "9c843130d8f584172a0ebc125014b0016bc63cabc073fe254a7e15a8242e86c5",
+    "parts": [
+      {
+        "path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/r70-key-part-00.b64",
+        "length": 3000,
+        "sha256": "93302ab008506c2d1ece362ef7be6e3806759ffaecf4d869311efd2aa7c02a84",
+        "git_blob": "7aa260953319a7b943a8907ad6005cf6a394fb9b"
+      },
+      {
+        "path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/r70-key-part-01.b64",
+        "length": 3000,
+        "sha256": "8d6157718cf60996a951d8fa2aabe21cf8228477f59e9cfb33c151828874b887",
+        "git_blob": "087874457f8f361e43b7c79e39b1cbe29004a1bf"
+      },
+      {
+        "path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/r70-key-part-02.b64",
+        "length": 3000,
+        "sha256": "5d854f0c529b8bd031e154c76105f314dd3670450f99b2582e634c0440837a36",
+        "git_blob": "b481e2ef45a24ea3a992ab4d776b494d6acc373f"
+      },
+      {
+        "path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/r70-key-part-03.b64",
+        "length": 3000,
+        "sha256": "478058d12b65211b1974123a75dc075fe5027f721272e267988c4571c5a6e0ba",
+        "git_blob": "9d5f60973ab6691586c0cece66d2bf16580eeeda"
+      },
+      {
+        "path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/r70-key-part-04.b64",
+        "length": 1736,
+        "sha256": "40d558bc89a8d4fd9d7751f8cd409184021a4d3a59a715bccbf1ef1a72342d5d",
+        "git_blob": "46823fd18d4dbd8a69093521622db92620373dd6"
+      }
+    ],
+    "files": 23,
+    "verified_remote_reconstruction": true
+  },
+  "results": {
+    "red": {
+      "pass": 46,
+      "fail": 5,
+      "exit": 101
+    },
+    "green": {
+      "pass": 51,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "regression": {
+      "pass": 208,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "arm_build_exit": 0,
+    "x86_build_exit": 0,
+    "format_exit": 0,
+    "native": {
+      "runs": 14,
+      "controls": 8,
+      "expected_rejections": 6,
+      "frames": 120,
+      "qmp_pairs": 168,
+      "recheck_exit": 0
+    },
+    "candidate_ci": "NOT_RUN",
+    "x86_boot": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "signed_production": "NOT_RUN",
+    "formal": "NOT_RUN"
+  },
+  "full_evidence_local": {
+    "name": "CyxiaOS-R70-HAL-FDT-RESERVED-MEMORY-FIX-01-evidence.zip",
+    "length": 1139861,
+    "sha256": "7c9e8e63496098fcbdb9864061cccfa948d2603912470c7f76dd9935a9742bd2",
+    "files": 238
+  },
+  "full_logs_local": {
+    "name": "CyxiaOS-R70-HAL-FDT-RESERVED-MEMORY-FIX-01-logs.tar.xz",
+    "length": 60152,
+    "sha256": "30948c5d3125712070f24d4d13ddbc41459a7071352a95688af6318454d2419f",
+    "files": 236
+  },
+  "state": "PARTIAL_PRIVATE_HANDOFF_DO_NOT_INTEGRATE",
+  "missing": "Complete private persistence of all 14 raw native run directories, probe and independent rechecker, full log archive and ELF bytes. Full local archive exists; do not assume cross-task access or upgrade acceptance.",
+  "authority": "bounded fixed-profile FDT reserved-memory validation only",
+  "dependency": "R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01 integrated; no ABI or budget changes",
+  "remaining": "missing ranges identity path preserved; mismatched cell counts not changed; 1GiB and static stack evidence NOT_RUN"
+}
