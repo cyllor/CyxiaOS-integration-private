@@ -1,0 +1,125 @@
+{
+  "schema": "cyxia-net-readonly-evidence/v1",
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R66-NET-ECHO-OPCODE-BOUNDARY-READONLY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "tree_sha": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "ledger_blob": "b9c905e936828de11159666e50d1ac18228b03a8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4",
+    "F07 安§4 SEC-N05/SEC-N06",
+    "F15 安§7.4"
+  ],
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "product_files_changed": [],
+  "scope": "Read-only host probe against unchanged current network production library; no new authority, no public writes, R11 remains held",
+  "authority_objects": [
+    "Existing local TLS sender key usage and update/close obligation only (no change)"
+  ],
+  "authorized_preimages": {
+    "crates/net-transport/src/tls_handshake_bound.rs": "c102eb10857ce9a71ba3b5e6540ce0adf2a12679",
+    "crates/net-transport/src/tls.rs": "42d02b638a85699168b37ca5069745d159e91376",
+    "crates/net-transport/tests/tls_local_security.rs": "d2c5e448727d79f7a66fd42a075bf12d670ef8ca"
+  },
+  "source_artifact": {
+    "id": 15496266832,
+    "sha256": "959bc9ebe0c435e4c4c4e17028e4e0d1d2a0c968781d562da205bea5cdd66637"
+  },
+  "remote_ci": {
+    "run": 46663435311,
+    "success": 7,
+    "total": 7
+  },
+  "local_regression": {
+    "rust": 96,
+    "python": 184,
+    "passed": 280,
+    "failed": 0,
+    "ignored": 0,
+    "commands": [
+      "cargo test --locked --offline -p cyxia-net-transport --features tls",
+      "cargo test --locked --offline -p cyxia-local-echo",
+      "cargo test --locked --offline -p cyxia-contracts --test tls_signer",
+      "python -B -m unittest -v tools.test_v19_native_security_source tools.test_v0199_local_link_graph tools.test_verify_v020_signed_echo_load tools.test_verify_v020_production tools.test_verify_v020_signed_resident",
+      "python -B -m unittest -v tools.test_v020_tls_peer"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "host_diagnostic": {
+    "parser_opcodes": 65536,
+    "accepted": 1,
+    "rejected": 65535,
+    "payload_lengths": 4097,
+    "short_output_nonmutation": 4097,
+    "truncated_prefixes": 4112,
+    "tail_rejected": 1,
+    "authenticated_cases": 12,
+    "invalid": 9,
+    "busy_incomplete": 2,
+    "valid_max_roundtrip": 1,
+    "run_exit_codes": [
+      0,
+      0
+    ],
+    "repeat_compare_exit": 0,
+    "limitations": "Opcode enumeration is parser-level, not 65536 actual authenticated sessions. 12 cases use real TLS and admission in isolated host memory; no native DMA or full retirement claim. Incomplete inputs Busy, retained, not complete-frame acceptance."
+  },
+  "proofs": {
+    "production_red": "NOT_RUN",
+    "production_green": "NOT_RUN",
+    "native_qemu_new": "NOT_RUN",
+    "static_el1_formal": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "dependencies": [
+    "Main must approve shared TLS record-layer pre-encryption fallible admission and real traffic key activation confirmation; cannot enlarge current whitelist or modify provider/vendor. Receiver and legacy ALPN retirement need separate serial review."
+  ],
+  "archives": {
+    "diagnostic": {
+      "bytes": 3072,
+      "sha256": "42f18d1e384d795422d51408b0d174262a31b066405367e9d493ad1456cd37bf",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r66/echo-diagnostic.tar.xz.b64",
+          "commit": "fce91c9609a9eee08a30bb26d415418b88fa7f03",
+          "blob": "8d79e4489348a58d23efc53b44790b5b0651c3b2",
+          "encoded_bytes": 4096
+        }
+      ]
+    },
+    "regression": {
+      "bytes": 8852,
+      "sha256": "3eca741693aa0737fbab1e48b0f3d8a87af05ee2c4c32dae8396371c4134202f",
+      "encoding": "Concatenate part01 then part02 (no newline), base64 decode",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r66/regression.part01.b64",
+          "commit": "83ce0f568f26b987287c3c3b330d03c9d2a240c1",
+          "blob": "63e55b03e1b18bac7e5bacb05920fe840030dbce",
+          "encoded_bytes": 5904
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r66/regression.part02.b64",
+          "commit": "7494089273c3f41fcc399e227197186bed1c283c",
+          "blob": "0c3f549bb8f79a957786b6210235400bdce379f9",
+          "encoded_bytes": 5900
+        }
+      ]
+    }
+  },
+  "readback": "All three encoded parts exact content and Git Blob matched local; no production patch."
+}
