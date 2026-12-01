@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "package_id": "R53-F12-ROOT-VERSION-CUSTODY-01",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "3d077a18-c560-8330-a747-ca99a65ac399",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/v0301_candidate/page_transfer.rs",
+    "crates/kernel-core/tests/v0301_page_transfer.rs"
+  ],
+  "patch_sha256": "fe8b783cb12458616d824c24eb9b00767de9f30868e1886cc4aaa9f98a3bb348",
+  "patch_bytes": 13091,
+  "evidence_sha256": "7b8b79eb1b775d28216a4ff6b3ea2a7e143a97b38e0767145d2cf443d194b378",
+  "evidence_bytes": 7004,
+  "evidence_path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/primary.tar.xz",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib root_version_ -- --nocapture --test-threads=1",
+      "exit_code": 101,
+      "source_tree_sha": "f4aa41930008ecc75f760ff51788bd67db69f9ea",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_page_transfer root_version_ -- --nocapture --test-threads=1",
+      "exit_code": 101,
+      "source_tree_sha": "f4aa41930008ecc75f760ff51788bd67db69f9ea",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib root_version_ -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "source_tree_sha": "c8fe58158e4321afc6dde7d47046b33373a431be",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_page_transfer root_version_ -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "source_tree_sha": "c8fe58158e4321afc6dde7d47046b33373a431be",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_page_transfer --test v0301_candidate --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01 --test v0301_ipc_notify --test g1_shared_resources",
+      "exit_code": 0,
+      "source_tree_sha": "c8fe58158e4321afc6dde7d47046b33373a431be",
+      "result": "PASS"
+    }
+  ],
+  "delivery_state": "PARTIAL_EVIDENCE_DO_NOT_INTEGRATE",
+  "limitations": "Primary archive includes all final strict RED/GREEN and targeted regression raw logs, exit codes, latest unit and timeout logs, source and design verification record, reproduce commands. Full library 761/761 exit 0 executed; raw full library, full trace coverage and initial attempt logs are in local full archive only and not persisted in this branch. Do not integrate until complete evidence independently verified. Latest acf729d reapply and 3 unit tests pass, regression compile timeout, full library NOT_RUN at latest. Native, physical, cross-ISA NOT_RUN. No formal closure.",
+  "full_local_archive_sha256": "c80d538594cc6d097d7c22ae9a9d0c999a0aa194746e110bd729fa63230e9f95",
+  "full_local_archive_bytes": 50028
+}
