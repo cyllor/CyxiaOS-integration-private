@@ -1,0 +1,181 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "round": "R65",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "73cf75dc-1bc8-832c-b607-55cf10496475",
+  "status": "EXACT_PATCH_LATEST_TESTED_BASE_RECHECK_PASS_HISTORICAL_EVIDENCE_INCOMPLETE_DO_NOT_INTEGRATE",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_branch": "work/v0301-refactor-r01",
+  "original_candidate_commit": "b1cdb2b43336d68815e776e0ac645ed1958b02d2",
+  "original_candidate_base": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "tested_base": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "base_tree": "5b69b3ebb167c8d38d6c6c7c609b18fd66a6d88d",
+  "source_artifact_id": 15479930323,
+  "source_artifact_sha256": "f017319a50cc999ad6e35e0251de2eec7434273c7cfd1bc518000dc118e4a13a",
+  "source_ci_merge_preview": "1ce8a1bf7d4b346ea768fe1e2ac2ea76a4b2337f",
+  "baseline_ci_run": 46631800377,
+  "baseline_ci": "7/7 success, not candidate CI",
+  "latest_observed_head": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "latest_head_diff": "3 commits; .github/workflows/v0301-development.yml only; latest full tree not tested",
+  "candidate_tree": "dea9e1fc97beb4042f321eedc1d954f2812b74f7",
+  "patch_path": "candidates/R59-F12-CREDIT-SNAPSHOT-VERSION-01/patch.diff",
+  "patch_bytes": 40290,
+  "patch_sha256": "e72ef4077a0f822ddd26cbc42e099ca8d77f04f62eada84c5ee0b005ee0b8315",
+  "patch_postimages": {
+    "crates/kernel-core/src/v0301_candidate/quota.rs": "3766cb8ad36148dfcaba98e93c8fd3fdf39358fe",
+    "crates/kernel-core/src/v0301_candidate/versions.rs": "4f840efb039811d39b1cc653f9b7300a3f36276d",
+    "crates/kernel-core/tests/v0301_page_transfer.rs": "beae10cf95f75a3e4ba12f0ee042c76ec628d877"
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 主§7.5.3–7.5.3.1",
+    "F13 主§2.5.1"
+  ],
+  "design_checks": "4/4 raw SHA-256, 50/50 ZIP member CRC, 24 OOXML tables (F12 8 F13 16), parsed document.xml",
+  "toolchain": "Rust/Cargo 1.95.0 offline; 4 artifact inner SHA256SUMS verified (15277573558,15277982468,15278195601,15278056906)",
+  "environment": {
+    "RUST_MIN_STACK": "33554432",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "0",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "0",
+    "RUST_BACKTRACE": "0",
+    "separate_target": true
+  },
+  "commands": [
+    {
+      "command": "timeout 150 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib --test g1_shared_resources --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_candidate --test v0301_ipc_notify --test v0301_iteration_01 --test v0301_page_transfer -- --test-threads=8",
+      "exit": null,
+      "result": "Tool timeout; orphaned process finished all 8 harness result lines, 853 passed, 0 failed, 0 ignored; final process exit not captured. Re-ran separately with exact exit.",
+      "log": "latest-candidate.log (losslessly encoded in primary archive)"
+    },
+    {
+      "command": "timeout 60 cargo test --quiet --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib -- --test-threads=8",
+      "exit": 0,
+      "passed": 772,
+      "failed": 0,
+      "ignored": 0,
+      "log": "quiet-lib.log"
+    },
+    {
+      "command": "timeout 60 cargo test --quiet --locked --offline -p cyxia-kernel-core --features v0301-candidate --test g1_shared_resources --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_candidate --test v0301_ipc_notify --test v0301_iteration_01 --test v0301_page_transfer -- --test-threads=8",
+      "exit": 0,
+      "passed": 81,
+      "failed": 0,
+      "ignored": 0,
+      "log": "quiet-regression.log"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib local_version_ -- --nocapture --test-threads=1",
+      "exit": 0,
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "log": "strict-unit.log"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_page_transfer r59_credit_snapshot_scope -- --nocapture --test-threads=1",
+      "exit": 0,
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "log": "strict-integration.log"
+    },
+    {
+      "command": "python -B tools/acceptance_coverage.py --strict",
+      "exit": 0,
+      "log": "candidate-coverage.log"
+    }
+  ],
+  "archive": {
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/primary.tar.xz",
+    "bytes": 3768,
+    "sha256": "70db3fe72cb639fae4978a22561510f62f5c0839c0917b4c1666a828d0185fa4",
+    "blob": "413120e07ff5dd4852afda08711f10b3f389f175",
+    "members": [
+      {
+        "path": "quiet-lib.log",
+        "bytes": 961,
+        "sha256": "4f2050e4b262ad797ce990c851141306cc8e8ada7fd46273c05533b10301fa2f"
+      },
+      {
+        "path": "quiet-regression.log",
+        "bytes": 875,
+        "sha256": "905ed574eb7bda4b0ec194be1078aaf5a638c91d32b1308652f176fa2bfa8e9e"
+      },
+      {
+        "path": "strict-unit.log",
+        "bytes": 962,
+        "sha256": "00343d307bf226d6cb06b01a677db91ea924f4fdf9c82dd0f75642819ac13010"
+      },
+      {
+        "path": "strict-integration.log",
+        "bytes": 1107,
+        "sha256": "cf1346ec921e69ce6853a17aec49fb7a2fc450159e691d4e1fb29635d99350e1"
+      },
+      {
+        "path": "first-attempt.lines",
+        "bytes": 4964,
+        "sha256": "d73b4ac51b8116a27a4f69dc65ad8df84c4d829a2e5879ae627fe7322b47d745"
+      },
+      {
+        "path": "recover-first.py",
+        "bytes": 880,
+        "sha256": "41e34d105f8b3f58dc103862cc12662b94890398519b1bef32932ff27a2bdda2"
+      },
+      {
+        "path": "candidate-tree.txt",
+        "bytes": 41,
+        "sha256": "a7a7f29fcabd180464fe1d7340d5588210fa292521091d37a19b0deb2bb3207c"
+      }
+    ],
+    "exit_members": [
+      {
+        "path": "quiet-lib.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "quiet-regression.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "strict-unit.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "strict-integration.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "candidate-coverage.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ]
+  },
+  "coverage": {
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "blob": "347497664adcfc7e6c302d2c308762a212784d8c",
+    "result": "HOST=82 FIXTURE=45 GAP=0, 127 native verdicts NOT_RUN; byte-identical to previously verified R57 raw log; current command exit 0"
+  },
+  "first_attempt": {
+    "bytes": 86898,
+    "sha256": "a8c55afdaf834497f7151456c75a82151a96e8dd52c592c8a239555cd54bf051",
+    "dict_sha256": "477c9b33b1d002dd51cd4d4933ac0820e7fe6d2cacd598b59a3a43d2d2a3927d",
+    "dict_count": 853,
+    "local_recovery": "Verified with independently executed --list on all 8 exact test binaries; byte-identical reconstruction.",
+    "alternate_dictionary": "R63 raw full recheck log is expected to have identical names; not independently decompressed and compared this round. Decoder requires exact dictionary SHA, otherwise fails; can reconstruct using exact current test binaries."
+  },
+  "remaining": [
+    "R61 54860-byte full historical archive still not recovered; new logs do not reconstruct historical bytes",
+    "Original manifest and delivery-status PARTIAL_EVIDENCE_DO_NOT_INTEGRATE retained",
+    "No new RED; original historical RED exists",
+    "Native owner activation, root/boot gate, physical proof, cross-ISA and QEMU on candidate NOT_RUN",
+    "Main independently decides treatment of missing historical evidence and integration"
+  ],
+  "formal_closed": 0
+}
