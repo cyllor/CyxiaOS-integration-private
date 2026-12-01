@@ -1,0 +1,95 @@
+{
+  "package_id": "R55-FS-NATIVE-BOUND-STRUCTURE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "eef390c8a47eac50de309d5eb8a62d8fe3b818f3",
+  "source_tree": "d7b229e5e1393d3de6d465a6c1101a57e05f6855",
+  "ci_preview_sha": "b28a22f1e24f383a4f5f18f03b6bf761559c8b5c",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "dispatch_package": "R15-FS-NATIVE-REOPEN-01",
+  "whitelist": [],
+  "patch": null,
+  "design_refs": [
+    "F05 9.2.1,9.3–9.5,9.6.1,9.7,SEC-F",
+    "F06 9.8.2,9.8.4,9.9–9.10.2",
+    "F15 V30-09"
+  ],
+  "core": {
+    "filename": "R55-FS-native-bound-structure-core.tar.xz",
+    "bytes": 8652,
+    "sha256": "e417796f7b51d537416a1d1c289cb0f6f883109ac3b0d339582df526b72dbc0d",
+    "encoding": "independently base64 decode each part; concatenate decoded bytes in numeric order",
+    "parts_commit": "06ea922d8ed9d3a4ff081dd9140a8afa6443798c",
+    "parts": [
+      {
+        "path": "evidence/R55-FS-NATIVE-BOUND-STRUCTURE-01/core.part000.b64",
+        "bytes": 2000,
+        "sha256": "9506e9c0d58a9c4f8a29b07fe7a73ca3a0f55a8c02a6b3e85126980e448ac53a"
+      },
+      {
+        "path": "evidence/R55-FS-NATIVE-BOUND-STRUCTURE-01/core.part001.b64",
+        "bytes": 2000,
+        "sha256": "d38a83e874397c1c6586f9ae6f02ca471239f2cb22e1f36f1fd64a055af4dbd1"
+      },
+      {
+        "path": "evidence/R55-FS-NATIVE-BOUND-STRUCTURE-01/core.part002.b64",
+        "bytes": 2000,
+        "sha256": "22d6d0c7c8349eb5aa9f0cb6a5c255b4098683204a56eacf2263eb9c94fb26d4"
+      },
+      {
+        "path": "evidence/R55-FS-NATIVE-BOUND-STRUCTURE-01/core.part003.b64",
+        "bytes": 2000,
+        "sha256": "adb48c1b9774059bdfbbd7ceaa3ff5d3fe63c53fa1a8e41f8b328d14b769a190"
+      },
+      {
+        "path": "evidence/R55-FS-NATIVE-BOUND-STRUCTURE-01/core.part004.b64",
+        "bytes": 652,
+        "sha256": "ea2b869e91d082f723c59c62c4f945ed8c367aee1a65a776d739fb500495d36e"
+      }
+    ],
+    "readback": "5/5 lengths and SHA256 plus combined 8652 bytes verified",
+    "files": [
+      "fsync_post_image_probe.py",
+      "native_post_image_probe.py",
+      "reproduce.sh",
+      "matrix.json",
+      "matrix-strict.exit",
+      "native-confirm.log",
+      "native-bound.log",
+      "native-corrupt-a.log",
+      "native-corrupt-b.log",
+      "identity.json",
+      "tool-identities.log"
+    ]
+  },
+  "full_local_archive": {
+    "filename": "R55-FS-native-bound-structure-complete.tar.xz",
+    "bytes": 77192,
+    "sha256": "076d950fb3d5602548fb756fb5406e099640cfa430abcfe0b303c2da9c76aacb",
+    "remote_status": "NOT_UPLOADED",
+    "note": "Full original UART/QMP/native summaries, all build and regression logs, internal file checks; core subset only in private repository."
+  },
+  "tests": {
+    "python": 166,
+    "python_exit": 0,
+    "host_matrix": 18,
+    "host_matrix_exit": 0,
+    "host_strict_exit": 1,
+    "host_fixed_metadata_misses": 12,
+    "native_runs": 12,
+    "native_positive": 5,
+    "native_expected_refusals": 7,
+    "native_verifiers_exit": 0,
+    "guest_write_count": 8409,
+    "guest_flush_count": 37,
+    "native_uart_frames": 947,
+    "native_uart_lost": 0,
+    "native_uart_corrupt": 0,
+    "native_evidence_hashes_verified": 174,
+    "initial_combined_build": "TIMEOUT; separate build succeeded",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "limitations": "Diagnostic baseline-v1 signed scratch fixture on tmpfs, cache=none; not physical power loss, full production D7 or G4/G5. Host coverage counterexample only; six corresponding native cold reopen variants correctly refuse before write/flush. No production patch, no integration authorization."
+}
