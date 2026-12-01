@@ -1,0 +1,114 @@
+{
+  "package_id": "R58-FS-SIGNED-RESTORE-OPEN-REOPEN-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "base_sha": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "test_tree_reconstructed": "7daf7bbca018ffd3c098c4fd08a8f673b5567b46",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3–9.5, 9.6.1, 9.7",
+    "F06 9.8.4, 9.9, 9.10.1, 9.10.2"
+  ],
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "whitelist": [],
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "patch": null,
+  "production_changes": 0,
+  "source_artifacts": [
+    15458342962,
+    15459155488
+  ],
+  "ci_premerge_runs": [
+    46589077181,
+    46589300121
+  ],
+  "ci_merge": "NOT_VERIFIED",
+  "host": {
+    "python": {
+      "passed": 87,
+      "exit": 0
+    },
+    "rust": {
+      "passed": 14,
+      "failed": 0,
+      "ignored": 1,
+      "exits": [
+        0,
+        0
+      ]
+    },
+    "wire": {
+      "matched": 61,
+      "exit": 0
+    }
+  },
+  "native": {
+    "qemu_sha256": "f3738ed56f01d36d9e5f78f431e39589782ba39569456efba1a26bfe1a880919",
+    "patch_sha256": "b92d2ce14bca13cae43338729de3226c1ad9f469dc9947e1bd5c465d753876fd",
+    "restore_elf": "5aaa46022ddbf535d3d46664f74d51e64dfa7b3e7a98e1cc6b6909d69cc150ca",
+    "open_elf": "3200b72fde25c872eb50ecd53be24c64b39128e449d4bc178cd7645e63902e6b",
+    "build_exits": [
+      0,
+      0
+    ],
+    "attempts": [
+      {
+        "case": "restore-multi",
+        "exit": 1,
+        "marker": "V020_SEC_D_BOOT_RECONCILE_REFUSED a=1 b=6 c=0",
+        "media_after": "8d9a07284261aff6a8eb972782706f0aa32ac06b28f9deb522223488f93eddeb"
+      },
+      {
+        "case": "open-writes",
+        "exit": 1,
+        "marker": "V020_SEC_D_BOOT_RECONCILE_REFUSED a=2 b=6 c=0",
+        "media_after": "7a0db49760e5f6fa26c61ccaf751fdb77d728864b4697f6dfad820266166dea2"
+      },
+      {
+        "case": "restore-multi-repeat",
+        "exit": 1,
+        "marker": "V020_SIGNED_RESIDENT_OVERRUN a=0 b=9155279 c=8000000",
+        "media_after": "8d9a07284261aff6a8eb972782706f0aa32ac06b28f9deb522223488f93eddeb"
+      },
+      {
+        "case": "open-writes-repeat",
+        "exit": 1,
+        "markers": [
+          "V020_W11_MEDIA_STEP a=4 b=1 c=2",
+          "V020_SEC_F_JOURNAL_REFUSED a=2 b=6 c=0",
+          "V020_SIGNED_RESIDENT_COORD_OVERRUN a=21383291 b=20594567328 c=1"
+        ],
+        "media_after": "949ff4fc55a1eae1849b60d7434979613f8d20841f9f0db7fbc178cb33c730cd",
+        "changed_blocks": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "boot_home_epoch": 1,
+        "boot_redo_epoch": 2,
+        "redo_lsn": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "ordered_commit_digest": "0450b49a708b63922c814c8cdc5e71d398e649142f3ee3943b2df3fb646a1784",
+        "request_protection_homes_unchanged": true,
+        "independent_inspection_exit": 0
+      }
+    ]
+  },
+  "local_archives": {
+    "complete": {
+      "bytes": 17388,
+      "sha256": "3137a3a65d4a4e351ec0a6d63a0d878f24053b1b247d94095f414278e420c0f4",
+      "member_digests": 70
+    },
+    "core": {
+      "bytes": 5736,
+      "sha256": "7f7f00e2783e07fd63d32a2f0f8d4b5e7f699de5c1b823d7079bf0549b8ff6cb"
+    }
+  },
+  "handoff": "PARTIAL: manifest only until original archive read back; no integration",
+  "formal_closed": 0
+}
