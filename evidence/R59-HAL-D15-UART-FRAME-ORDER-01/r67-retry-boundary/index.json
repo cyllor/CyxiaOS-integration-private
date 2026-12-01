@@ -1,0 +1,13 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "diagnostic_id": "R67-HAL-D15-RETRY-BOUNDARY-OBS-01",
+  "base_head": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "candidate_tree": "b90a68a1203fa71d436df5caa8795faa1f2ae405",
+  "archive": "retry-boundary-evidence.tar.xz",
+  "bytes": 7984,
+  "sha256": "1988d7a76be92a30ff0acffeb7a5cf307522459a4cfd92fe09cbfb173df3a64f",
+  "git_blob": "4810ac99dd93ca60db4efbe1dcbb560a4292cf07",
+  "handoff_sha256": "0edccfcdca678c953493f5a357731ebf6ca70d774ed2731565f0599bfc1309a1",
+  "state": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_OR_ACCEPTANCE",
+  "test_scope": "exact-source extracted functions, scripted sink, conditional synthetic scheduling; not native signed production or physical TXFF proof"
+}
