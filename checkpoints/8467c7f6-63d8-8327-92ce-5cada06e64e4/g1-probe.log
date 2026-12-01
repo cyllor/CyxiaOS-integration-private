@@ -1,0 +1,9 @@
+{"case": "covered", "outcome": "EXPORTED", "error": null, "archive": true, "source_mtime_unchanged": true}
+{"case": "crossing", "outcome": "EXPORTED", "error": null, "archive": true, "source_mtime_unchanged": true}
+{"case": "later", "outcome": "EXPORTED", "error": null, "archive": true, "source_mtime_unchanged": true}
+{"case": "gap-later", "outcome": "EXPORTED", "error": null, "archive": true, "source_mtime_unchanged": true}
+{"case": "unknown-version", "outcome": "EXPORTED", "error": null, "archive": true, "source_mtime_unchanged": true}
+{"case": "unknown-kind", "outcome": "EXPORTED", "error": null, "archive": true, "source_mtime_unchanged": true}
+{"case": "known-high", "outcome": "REJECT", "error": "verified newer log epoch at journal block 4097", "archive": false, "source_mtime_unchanged": true}
+{"case": "bad-crc-high", "outcome": "REJECT", "error": "ambiguous newer log epoch at journal block 4097: disk CRC32C mismatch", "archive": false, "source_mtime_unchanged": true}
+{"case": "plain-payload-magic", "outcome": "EXPORTED", "error": null, "archive": true, "source_mtime_unchanged": true}
