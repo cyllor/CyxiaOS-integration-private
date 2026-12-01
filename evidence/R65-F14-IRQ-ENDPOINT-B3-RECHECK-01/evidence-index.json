@@ -1,0 +1,40 @@
+{
+  "package_id": "R65-F14-IRQ-ENDPOINT-B3-RECHECK-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "f3ce5935-d8b8-8322-91f2-51e2a0999c22",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "9fd5259859097a77f474c921a5291872d042ac3e",
+  "tree": "64254fd0c510a22929aed3e9f0d2ca811b27451c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.2/3.5",
+    "F14 main 8.14/10",
+    "F15 main 11.6/11.6.1"
+  ],
+  "archive": "private-focus.tar.xz",
+  "archive_bytes": 5456,
+  "archive_sha256": "7146c405003918ce003bd42d31be9464320f70e7d7fb873db4341d461f61adac",
+  "assembly": "cat part-00.b64 part-01.b64 part-02.b64 | base64 -d > private-focus.tar.xz; tar -xJf private-focus.tar.xz; sha256sum -c SHA256SUMS; python -B replay.py",
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "bytes": 3000,
+      "sha256": "09b0fed3aa7d0cae8d16e1bd8da92d31d49405cac6e4914c4db3d27ef9d7ae6b",
+      "blob": "cab5b2b60028f84f259c9d1117cb61a077dac5a0"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 3000,
+      "sha256": "ccb293b79bf852d1d5238d9b8e188212c93b08b058d51014a690cda327f2cfef",
+      "blob": "44babbfa0b7ea74325159e9870e420417a05ce2e"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 1276,
+      "sha256": "a3bc314fe3b448e6320ab0738d3644ba7f61f6367436aa8dfe8eeaa82ed79202",
+      "blob": "6225d295268dbafe9593d2ec76b7f1736dbf32e9"
+    }
+  ],
+  "scope": "One actual IRQ endpoint-2 raw stopped snapshot, QMP transcript, UART, summary and independent replay. No patch, no full-run host metrics in this private focus, no formal closure. R63 B3 historical mutations replayed separately on latest HEAD."
+}
