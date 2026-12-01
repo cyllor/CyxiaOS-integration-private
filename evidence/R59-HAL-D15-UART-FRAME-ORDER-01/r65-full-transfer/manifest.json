@@ -1,0 +1,140 @@
+{
+  "schema": "historical-archive-transfer/v1",
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "candidate_id": "R63-HAL-D15-FIFO-YIELD-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archives": [
+    {
+      "archive": "R63",
+      "bytes": 463056,
+      "sha256": "e8efb552e93d73472aa588a791c09e8ddd58fdb4365f60d4a21f02f67dbbc092",
+      "base_head": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+      "candidate_tree": "c9d697c9f536f24a079b3d5742e9c085fe84de7b",
+      "parts": [
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R63/part-01.bin",
+          "offset": 0,
+          "bytes": 60000,
+          "sha256": "e53612d8e20bd787c5ba26a55bc42a6fd7e6e05ee20fd388cd941daed8ee1f58",
+          "git_blob": "d529743b1aa3bafa3c798e1c89b958ebb572a4bd"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R63/part-02.bin",
+          "offset": 60000,
+          "bytes": 60000,
+          "sha256": "5b418a6c44648675c842e5b4863006ef2e911c2214c7950044d9d529ae1f6acd",
+          "git_blob": "8e2226490e6c3d24a90624d9b5e95b4694a698a5"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R63/part-03.bin",
+          "offset": 120000,
+          "bytes": 60000,
+          "sha256": "d2feea4a8e8b54c107ac7fc3b8f08fe3ee1894322f76e6b8007f2df59f7547f7",
+          "git_blob": "f787784b25546b251c69714d4edb78a588c71f2a"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R63/part-04.bin",
+          "offset": 180000,
+          "bytes": 60000,
+          "sha256": "a5517503cd7f4d8bac5063dbc1919a5c7419859642237b3ac285e382215a4aad",
+          "git_blob": "334035dda63739b9f660a79ddd708ea5c8b5a71a"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R63/part-05.bin",
+          "offset": 240000,
+          "bytes": 60000,
+          "sha256": "dfe4153e6c99bb50dc2913e8317c18f047f2114aa2cab67918b4ee3d86c61bb5",
+          "git_blob": "6a02c153aeff0c63de78c7d7986d689a7bd735a2"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R63/part-06.bin",
+          "offset": 300000,
+          "bytes": 60000,
+          "sha256": "3e62bb36dd64b0aa7b548ec0b60b52b9218acae0779604da9e39f19709468fcd",
+          "git_blob": "2573331b45acdb70209817569bb3ad73c220087e"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R63/part-07.bin",
+          "offset": 360000,
+          "bytes": 60000,
+          "sha256": "c5ebd456cff5a5078373a983ede7db1ca3a4b1d6973b720e4679964ac02e144a",
+          "git_blob": "20679ed17a96dd19f9717a58b3dac1ffc409522d"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R63/part-08.bin",
+          "offset": 420000,
+          "bytes": 43056,
+          "sha256": "43bc55ad14f8db9678dea6d05c4c8d6eba96fc8178c1360e3010f471915bf2d7",
+          "git_blob": "376689980d3584468e142aa27f5d85f97e9d3bdc"
+        }
+      ]
+    },
+    {
+      "archive": "R64",
+      "bytes": 451822,
+      "sha256": "73f8d8cc06bd172b46aeccb0f0df4de4094300df0adf135fae50166ee79d5725",
+      "base_head": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+      "candidate_tree": "9906ac6aed6a4d2d6987df1c9a03dc9cc779f5f5",
+      "parts": [
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R64/part-01.bin",
+          "offset": 0,
+          "bytes": 60000,
+          "sha256": "cc1730648579f7cf6c289a87b8274292ed06539e7a778c66182fc92d0acfdea3",
+          "git_blob": "a8a88fbada71644be5e6053ef19b80184c9ce4b4"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R64/part-02.bin",
+          "offset": 60000,
+          "bytes": 60000,
+          "sha256": "7069bbd6606c761584fb426ba74a656644a780feacc2131112c3a193ae724821",
+          "git_blob": "b37118bda7ee44f73a6596ff4277a8e43fd4556b"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R64/part-03.bin",
+          "offset": 120000,
+          "bytes": 60000,
+          "sha256": "7fb7b2a6eb394436e5bbaf1c59e7787fdfe31eaefac14f2f723b12215103dc9b",
+          "git_blob": "0639bd3c2f9a8d9bcbe115964cca9215458e2283"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R64/part-04.bin",
+          "offset": 180000,
+          "bytes": 60000,
+          "sha256": "56c5bc131f10404ac55eef5a3e093442d5197aa6f1d733573bd76d9c8f3af092",
+          "git_blob": "aba3a1a416a967b0ccb40143b2371f8282944767"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R64/part-05.bin",
+          "offset": 240000,
+          "bytes": 60000,
+          "sha256": "338e5e2ba765ef1c75ba89dcb3eeb8d17ff9022df55d9edb727b501e06890f30",
+          "git_blob": "f6b8cba1989dcff05bdc1cd878e4892f4d96a069"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R64/part-06.bin",
+          "offset": 300000,
+          "bytes": 60000,
+          "sha256": "c3ed771ac914723578a0a237db2e31422628c9512de3d25da1057a94ff6a6cd6",
+          "git_blob": "a00545cbd07d3a781ed105d7dea226804526582e"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R64/part-07.bin",
+          "offset": 360000,
+          "bytes": 60000,
+          "sha256": "d574feb0bc0d5dac7f001368d6b82166885bb6c79c9ce66963a479421b949a5f",
+          "git_blob": "7a6e09b2105a790fa971c50bd6152bab5620d70b"
+        },
+        {
+          "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r65-full-transfer/R64/part-08.bin",
+          "offset": 420000,
+          "bytes": 31822,
+          "sha256": "fa920e37b8e05f2328c968e5d6fcdb93facb99a383e339b0a942c264d0f2d863",
+          "git_blob": "27c1a8f6b9c4455dc8d8ca8631b89bf352388251"
+        }
+      ]
+    }
+  ],
+  "note": "Historical archives transferred verbatim; not new test execution or integration authorization. R64 rustfmt FAIL, host regression timeout, budget overrun and no TXFF/signed proof retained. Embedded ELF hashes checked separately against original handoff; original inner manifest excludes ELF."
+}
