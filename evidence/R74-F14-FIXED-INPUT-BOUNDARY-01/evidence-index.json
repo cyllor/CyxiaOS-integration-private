@@ -1,0 +1,31 @@
+{
+  "package_id": "R74-F14-FIXED-INPUT-BOUNDARY-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "base_head": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+  "source_tree": "13a49f005f55babbdbcb56b03ca3ebaf4d94dccf",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "scope": "Representative prefix-511: complete original stopped page, PCAP and summary; selected host observations with full-original hashes. Deliberate test-peer substitution, not original HostPeer behavior or production TCP defect. Full QMP/UART/meta, all six runs, replay scripts/tests remain in full conversation evidence archive. No production patch; no integration authority.",
+  "encoding": "concatenate parts as listed, base64 decode, tar.xz; sha256sum -c SHA256SUMS after unpack",
+  "archive_bytes": 4916,
+  "archive_sha256": "7ea3d2ffb0619179f237263a36a8c6e16fa4a99e3e9ceb8388672ea5b5287901",
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "bytes": 2200,
+      "sha256": "c5a7b4efb8d11aafa7eced7f3384ae48e9a90370f49b957cfd1f94b4f9484d69",
+      "blob": "82cd3add90fabfd2510477df497e91bd71da55ba"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 2200,
+      "sha256": "e469d0741f999ba4560ee8ce802c71a8b63266878b16d016f0739598094541da",
+      "blob": "2973a29a14da7eee43db8844046b98c59d154074"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 2156,
+      "sha256": "df318983c533a5b4a0940c935b6c3e2ec9282536fc8520b9f324562e08a4cbbb",
+      "blob": "d7ae65e058485dd3d61d248b34b1b4c2869e9900"
+    }
+  ]
+}
