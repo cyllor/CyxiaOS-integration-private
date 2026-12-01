@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "package_id": "R52-IPC-R50-FULL-EVIDENCE-01",
+  "kind": "EVIDENCE_SUPPLEMENT_ONLY_DO_NOT_APPLY_TWICE",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "source_repo": "cyllor/CyxiaOS",
+  "original_package_id": "R48-IPC-ACK-WAKE-PROGRESS-01",
+  "original_candidate_commit": "7579453a75cf47807653a5458d0e3467af12cc67",
+  "original_base_sha": "ba7bba7623a4eabeb9725aea1effb5a38c6ef1dd",
+  "original_candidate_tree": "44bf0caf5ce11faf939232b7dceb0d3d031e8b5c",
+  "original_patch": {
+    "path": "candidates/R48-IPC-ACK-WAKE-PROGRESS-01/patch.diff",
+    "bytes": 13361,
+    "sha256": "289b4c2b10624207ddc27c535a56fefb2a417820e2781738e578ea8d680b7f93",
+    "blob": "1e74277e4f49fe04bee0e86e8e8fbc898f54fe21"
+  },
+  "files": [
+    "crates/prototype/src/domains/tasks/ipc/receive_v3.rs",
+    "crates/prototype/tests/domain_ipc_receive_v3.rs"
+  ],
+  "authority_objects": [
+    "existing ACK and notification progression only"
+  ],
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 main 2.2.2",
+    "F04 main 8.5",
+    "F04 SEC-S03",
+    "F15 proof categories"
+  ],
+  "archives": [
+    {
+      "path": "evidence/R52-IPC-R50-FULL-EVIDENCE-01/R50-full.tar.xz.b64",
+      "encoding": "base64 with terminal LF",
+      "encoded_bytes": 72109,
+      "encoded_sha256": "cbde8751b181d7125b59da602c4d6a2887a198230ba798fbc32aee1b0386e5d8",
+      "decoded_bytes": 54080,
+      "decoded_sha256": "7954757dbffdd340c32f9b94a6140995a457ebc7a0854a6aab16517ffbc1f756",
+      "blob": "94013511da086d6dc528866ed1bbbf7f9f32134d",
+      "contents": "original R50 full archive; 43/43 internal SHA256 entries verified; exact full patch, original RED/GREEN, library/Python/cross-build logs and exits, trace coverage; no new test claims"
+    },
+    {
+      "path": "evidence/R52-IPC-R50-FULL-EVIDENCE-01/R52-primary.tar.xz.b64",
+      "encoding": "base64 with terminal LF",
+      "encoded_bytes": 2893,
+      "encoded_sha256": "9be56a2f0e12fddc0d8eed0e4e6f12d1f06c9576e52a1eb21868dce00c020dcd",
+      "decoded_bytes": 2168,
+      "decoded_sha256": "6c50e51206107efadecee37cc614b415bbf8fc879012664ddb946b16f81dba75",
+      "blob": "a3e07d12e0a4447e2e60ad9a5db1f619ad785a30",
+      "contents": "latest replay targeted and probe original run logs and exits, base/replay tree, postimages"
+    }
+  ],
+  "latest_replay": {
+    "base_sha": "4e11b09d9f8d1effbd680a29e1d2fdcdb963f23e",
+    "base_tree": "fa025f1104f15fff3bc62a7a8f95942e9b6e12a6",
+    "candidate_tree": "6fcf2999ce02bd90c607ca9088569273ca3cc600",
+    "source_artifact": 15437298023,
+    "source_artifact_sha256": "3dc8c28fc6927221ddc88c7834c4f307e4edacfebc5f61e1eb28c093efc47ae8",
+    "baseline_ci": 46543300321,
+    "baseline_ci_result": "7/7 success, not candidate CI",
+    "preimages": "four assignment files match",
+    "postimages": "match original R50 candidate",
+    "patch_apply_check": 0,
+    "git_diff_check": 0,
+    "tests": [
+      {
+        "command": "cargo test --locked --offline -p cyxia-kernel-core --test v0301_ipc_notify -p cyxia-prototype --test domain_ipc_receive_v3 --test domain_ipc_grants --no-fail-fast",
+        "exit_code": 0,
+        "passed": 30
+      },
+      {
+        "command": "cargo test --locked --offline -p cyxia-prototype --lib --no-fail-fast",
+        "exit_code": 0,
+        "passed": 50
+      },
+      {
+        "command": "timeout 120 cargo test --locked --offline -p cyxia-kernel-core --lib --no-fail-fast",
+        "exit_code": 0,
+        "passed": 745
+      },
+      {
+        "command": "python3 -B -m unittest tools.test_v19_native_security_source tools.test_v0301_runtime_coverage -v",
+        "exit_code": 0,
+        "passed": 94
+      },
+      {
+        "command": "rustc --edition 2024 --test notify_consumer_probe.rs; execute actual linked test binary --nocapture",
+        "exit_code": 0,
+        "passed": 2
+      }
+    ],
+    "initial_core_lib_timeout": 124,
+    "passed": 921,
+    "failed": 0,
+    "ignored": 0,
+    "new_red_green": "NOT_RUN; existing patch replay only",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "candidate_ci": "NOT_RUN",
+    "new_cross_isa": "NOT_RUN",
+    "trace": "mapping only; 127 formal NOT_RUN",
+    "full_local_archive": {
+      "filename": "R52-IPC-LATEST-REPLAY-evidence.tar.xz",
+      "bytes": 47136,
+      "sha256": "2fcc6da091ca085d36bd066ddf747a333ab29231f6b38ecb540b7765ae3884c8",
+      "internal_hashes": 28,
+      "storage": "conversation attachment; full latest replay logs not yet privately persisted, primary above persisted"
+    }
+  },
+  "remaining": [
+    "Independent main L1 replay/review and candidate CI",
+    "Native owner calls bounded flush and durable wake consumer recheck",
+    "Closed endpoint lifecycle supervision and real custody",
+    "Real F12/F13 authority and physical proofs"
+  ],
+  "new_production_patch": false,
+  "formal_closed": 0,
+  "public_writes": 0,
+  "authorization": false,
+  "note": "The original complete R50 evidence handoff is now remotely readable and byte-verified. This is not a second candidate, not an authorization record, and not a claim of acceptance. Do not apply twice."
+}
