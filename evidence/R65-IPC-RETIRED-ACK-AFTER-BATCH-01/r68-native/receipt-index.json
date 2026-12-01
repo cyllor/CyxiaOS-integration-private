@@ -1,0 +1,100 @@
+{
+  "schema": "cyxia-ipc-native-supplement/v1",
+  "package_id": "R65-IPC-RETIRED-ACK-AFTER-BATCH-01",
+  "addendum": "R68-IPC-R65-NATIVE-REGRESSION-01",
+  "date": "2026-12-01",
+  "base_sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "base_tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "candidate_tree": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+  "patch_sha256": "e292294824f4e1b636a3acc8d3c60262fa52d758bc880c36d4c91b974a98bcb1",
+  "previous_private_commit": "41d355fbb6e53570d17ea243bdc3cab9f639b61e",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 main 2.2.2 and 8.5; SEC-S03",
+    "F11 in-flight obligations",
+    "F15 evidence classification"
+  ],
+  "source_artifact": {
+    "id": 15503015485,
+    "sha256": "e01800b9ec2a1d856577a963eb34823fb0d19adf8c3ff6deefd22441a38b9d2a",
+    "ci_merge_sha": "3279c686e66a6764030f61e14c0313d39a6b3fdc",
+    "reconciliation": "Only ledger differed; reverted the two scope extensions and appended R66 checkpoint to exact remote blob b9c905e936828de11159666e50d1ac18228b03a8; full base tree matched."
+  },
+  "qemu_artifact": {
+    "id": 15503820116,
+    "sha256": "a78b795f917980dc341eec0876f0b33be308ee41d73aff0dc1e2c45ccc3be497",
+    "binary_sha256": "336ca61132102574f937a17192bfc16d2b0d307d7f850f074365ce6523ecd0cc",
+    "accounting_patch_sha256": "b92d2ce14bca13cae43338729de3226c1ad9f469dc9947e1bd5c465d753876fd",
+    "counter_patch_sha256": "9c9afb3949157b11298c0ee5af35adefda588f026f5d38cd5a91ecdf4b5070aa"
+  },
+  "elf_sha256": "a901dbe2149191556b18be1eb4e663d0fc2ec51f3150a67635d761d1758c07c6",
+  "role7_sha256": "7df18f0f7b2ce41a27367043133e1fc7968085ba3d11f36aecb21b1e18c36a27",
+  "commands": [
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features v0199-epoch-disk-selftest",
+      "exit": 0
+    },
+    {
+      "command": "python3 -B tools/verify_v0199_epoch_disk.py --elf <candidate-ELF> --role7 <role7-ELF> --qemu-sha256 <binary_sha256> --patch-sha256 <accounting_patch_sha256> --output <new tmpfs dir>/native",
+      "exit": 0
+    },
+    {
+      "command": "python recheck_native.py <native-output>",
+      "exit": 0
+    },
+    {
+      "command": "timeout 45 cargo test --locked --offline -p cyxia-kernel-core --lib --no-fail-fast",
+      "exit": 0,
+      "passed": 751,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "command": "python3 -B tools/acceptance_coverage.py --strict",
+      "exit": 0
+    }
+  ],
+  "result": {
+    "boots": 2,
+    "messages": 28,
+    "transport_frames": 50,
+    "lost": 0,
+    "corrupt": 0,
+    "evidence_hashes_verified": 32,
+    "scope": "D05 fixture regression on unchanged candidate, not lost-ACK-specific native proof or ordinary signed IPC. Both QEMU processes forced stop -9 by verifier contract. tmpfs is not physical persistence. Initial combined test tool invocation timed out; independent complete core recheck passed. New RED NOT_RUN; previous RED/GREEN retained."
+  },
+  "full_local_archive": {
+    "file": "R68-IPC-R65-NATIVE-REGRESSION-01.tar.xz",
+    "bytes": 2321064,
+    "sha256": "6d9a5391dabdb6fd62c5d7322712345878d62f665f367501939d8bf2f5514a73",
+    "internal_hashes": 63,
+    "availability": "conversation attachment only; cross-task access not established; not uploaded here"
+  },
+  "focused_local_archive": {
+    "file": "R68-IPC-R65-FOCUSED-LOGS.tar.xz",
+    "bytes": 30028,
+    "sha256": "09d3648ccc4450abef9c87276f44e0bdfc0220d7ee1ead7f126cffde57d44dfd",
+    "availability": "conversation attachment only"
+  },
+  "encoding": "Each payload is standard base64 of zlib-compressed original bytes. Verify decoded byte length and SHA256. Full raw logs and all non-D05 blobs are in the local archive, not this index.",
+  "payloads": [
+    {
+      "path": "boot-1/d05-effect.bin",
+      "bytes": 4096,
+      "sha256": "8e3dfb7bf288790394b98ba7dbf50a2a3aa92aac11c0016441cb9f08a0e1baee",
+      "data": "eNozjHAzNXCJdGZkgACHvHAOEPuC3S0wDRPnhNJuUBomzgWlWaD0ht8mnIxIfBiNC/gFRzozM3jA1THioFnR+DB3sjLwgPkCaOYKovGF0PjCaHwRNL4oGl8MjS+OxpeAugwWTpJo8lJofGmoelh4hgZFOjMxKKCEQwSSeohfGeHhABIBiVnAecxgmgPNHkMfkLkODFehZsDMZ0ZTx4gWXw5ByTEgNYYBIP0T4Hajq2PBET/otIO/Lx8jA2GwcsNtro1xGQb97mVeOcbPBLcaWidG3V5gd51Fh3nbaq1PIB+CzDF0AaUbBkZGHO4n1X2o6Y8VLv7/P2ZYYQMw/8H0vZIvrZdNPbX747KFZiyr/Ypuaiuo9vPEzC9cyxD+Z75gfA3LJBZB64uR3K82eDYuNuIom5If6coz+1Tfq9auzKeHqgmFAy73w9zOSsCfsDQAy6/ogIOBmNiiHBhguPMomJ5gc4EdJJYw8yE7crjC1DPBaYj6AwEfwOoK1v7Aqp4ZTkPN38kILj8eNHByYFOPSD8Q9QtqhMHqNoRKYlXPCqch6hteW4DD1aDTnhObejY4fRRqUTxY3YTzaVjVs8NpqHsmTgGra+CahVU9B5yGuufNWrC6C1e3YlXPCach6gVmnYG4h/cyVvVccBqiXqHlJcT8kx+xqueG01D3VLBwgdR82M/LhU09D5yGhk+UAlhdwWR1rOp54TQ0frPNwOouXLDEqp4PTkPUG8zxBatj+BGIon4UjIJRMApGwSgYBaNguAEAul2L1A=="
+    },
+    {
+      "path": "boot-2/d05-effect.bin",
+      "bytes": 4096,
+      "sha256": "01083e322edf8742c0e59c6733c31b25b5e53fdfe695e77725c44c74e21640e3",
+      "data": "eNozjHAzNXCJdGZigIAFpxYzMQLpB3+UmUE0I1ScE0q7QWmYOBeUZoHSBqerwPpY0MRxAb/gSGdmBg+4OiY082E0Kxof5k5WBh4wXwDNXEE0vhAaXxiNL4LGF0Xji6HxxdH4ElCXwcJJEk1eCo0vDVUPC8/QIFAcKMDDASQbgaQe4ldGeDiAREBiFnAeM5jmQLPH0AdkrgPDVagZMPOZ0dQxosXXgnXrw0BqDANA+ifA7UZXx4IjftDpBatncjAyEAZCU65ZtsXl7P4rJ/9HJuJzpWttxarV3y5+Ud6uO53bJcEQ5EOQOYYuoHTDwMiEw/2kuo8Fhc8KF///HzOssAGY/2D6XsmX1sumntr9cdlCM5bVfkU3tRVU+3li5heuZQj/M18w/td0McsbGw8ePPBm1X1rt39Gty+ZqN1Lk05KPPKqdaGdCAehcMDlb5jbWQn4E5YGYPkVHXAwEBNblAMDDHceBdMXlFjB+dshRZwJOVwN0MoJJqj6BUHGYHUNphZY1TPDaYh6g1RnsLoATw+s6hHpB6JewCYSrO7D0Vis6lnhNNT9P+rA4aqQ3cKMTT0bnIaoD4hYDomH+auxqmeH0xD1Gxpvg9VtUHmCVT0HnIaoZ3j+HazuwGwGFmzqOeE01L8KUmB1AhnyWNVzwWmIeocjJmB1HyZbYVXPDach6gtuRYPVBSzMxKqeB05D1De8qQGrUxBoxqqeF05Dwz9pOlgdQ8McrOr54DRE/Ydb68HqHC7uQFE/CkbBKBgFo2AUjIJRMNwAAOOskVQ="
+    },
+    {
+      "path": "recheck-native.log",
+      "bytes": 1280,
+      "sha256": "73d200167f522a1f20ddb6535005fa8b5f14f4dd5779012eced076d60fc2dcbf",
+      "data": "eNrlUsFu2zAMvecreMslRi1bju3mVHQIMOywAsXOAiMrtjDZ0kQ5azD03yc5zdoetuOAYTfq8ZGPIt/B2gAMKGCYCR7uHh+BpHUKTjlr22zCoE8qO1o/Ygiqy04sG+08heyon8LsFXSzx4NR4hAbCeWsHIQ0qEfYoyEF39Q4C/WkA2TtCo0Boyn2AXXSnZqkggFpUAQn5fVRxwTbrj7kFfxYj9hrub4F3lRF21Q5r0vGSs62rN7AOsnFJIsh4eiMSkxe8pbxpskjilIqFxY0wk3dVkVEpZtfqrqYHWLcxtjKJFQvZc6ZOIY4YJDDC9VZo+VZjIoIe0UJTdQ4Mmk7JYnXwotgGyUrnmCvAurpgqexkZSJ71/9+fOKcdh/3H++iWs/39zdfwJvv9MG7h++sB10mr6CtFPQ06zDeQfO226WIQrD0WBPt3FVr5jo89h0WX1U67lgRS10R8Ih0TLFNfemRpM1uETXK7zhDZaCcMOZtETzB+rzKp0Ein/WSsU7K5VlW1RVu23eWank9baqOc//lpXKqiz5tly8+x9ZKZknXqQBlGFGA+mMl6+UxW/OvoEqh+BxImd9gKPHMYE5GEsUF+L97JLaDq52s5M5r34Cta6e4w=="
+    }
+  ]
+}
