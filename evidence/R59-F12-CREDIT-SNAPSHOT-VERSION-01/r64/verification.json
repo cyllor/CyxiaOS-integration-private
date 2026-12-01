@@ -1,0 +1,155 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "round": "R64",
+  "status": "READONLY_VERIFICATION_ONLY_HISTORICAL_EVIDENCE_INCOMPLETE_DO_NOT_INTEGRATE",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "24523d80-724c-832c-a4bd-4f4f985aa87d",
+  "source_repo": "cyllor/CyxiaOS",
+  "original_candidate_base": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "original_candidate_commit": "b1cdb2b43336d68815e776e0ac645ed1958b02d2",
+  "original_candidate_tree": "e51af7cabe9a7dc83c2da80359c437b99e406f7c",
+  "observed_head": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "tested_baseline_preview": "1ce8a1bf7d4b346ea768fe1e2ac2ea76a4b2337f",
+  "tested_baseline_tree": "5b69b3ebb167c8d38d6c6c7c609b18fd66a6d88d",
+  "source_artifact_id": 15479930323,
+  "source_artifact_sha256": "f017319a50cc999ad6e35e0251de2eec7434273c7cfd1bc518000dc118e4a13a",
+  "baseline_ci": {
+    "pr": 141,
+    "run": 46631800377,
+    "success": 7,
+    "total": 7,
+    "scope": "merge preview, not candidate; no postmerge run returned for exact commit"
+  },
+  "compare": {
+    "prior_r63_base": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+    "files": [
+      "crates/platform-virt/src/fdt.rs",
+      "crates/platform-virt/tests/fdt.rs"
+    ],
+    "preview_and_head_changed_files_equal": true,
+    "prior_and_current_source_artifacts_verified": true
+  },
+  "original_patch": {
+    "bytes": 40290,
+    "sha256": "e72ef4077a0f822ddd26cbc42e099ca8d77f04f62eada84c5ee0b005ee0b8315",
+    "preimages_matched": 4,
+    "hunks_applied_in_memory": 26,
+    "postimages_matched": 3
+  },
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "refs": [
+      "F12 主§7.5.3–7.5.3.1",
+      "F13 主§2.5.1",
+      "SEC-I04/I05"
+    ],
+    "sha256_matches": 4,
+    "docx_crc_members": 50,
+    "tables": 24,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "prior_remote_readback": {
+    "commit": "6eec43eac5227205dc2eb760071dafb66d5f51e0",
+    "index_blob": "901c51bd2ca621175ea01f7a4ba54f35b23a5bdd",
+    "index_sha256": "a75d49d47fdc6e5ef726596d061a326e07725369466370541437727aa9b64304",
+    "evidence_objects_sha256_and_git_verified": 11,
+    "metadata_git_verified": 3,
+    "r61_primary": {
+      "compressed_bytes": 4840,
+      "compressed_sha256": "133afe83d73750390025f2c74e7ec6cc27299416efe36c61af5e6f5143f045c3",
+      "decompressed_tar_bytes": 40960,
+      "decompressed_tar_sha256": "93a5fec1353207c0f85c61a644ffad893b0a05eb45ade5a645513a0faadb4335",
+      "member_headers_verified": 17,
+      "red": {
+        "passed": 1,
+        "failed": 1,
+        "ignored": 0,
+        "exit": 101
+      },
+      "green_unit": {
+        "passed": 5,
+        "exit": 0
+      },
+      "green_integration": {
+        "passed": 4,
+        "exit": 0
+      },
+      "regression": {
+        "passed": 81,
+        "exit": 0
+      },
+      "rustfmt_exit": 0,
+      "diff_check_exit": 0,
+      "reverse_check_exit": 0
+    },
+    "r63_full_recheck": {
+      "tested_base": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+      "candidate_tree": "acfc4eba33dd8d2804ecc24c873d7172c51d7dd6",
+      "parts": 6,
+      "compressed_bytes": 17684,
+      "compressed_sha256": "a9ff06544c8a6fb24b1a2a8ae6d478b34a8a5104c5112eab6a8c09f0f7ace369",
+      "decompressed_bytes": 85942,
+      "decompressed_sha256": "81e15db73a9dbc6fc9bdfe970ed4dd3a32c30e1b08d171b23229888e7bbe233a",
+      "xz_crc64_verified": true,
+      "raw_result_lines": 8,
+      "passed": 853,
+      "failed": 0,
+      "ignored": 0,
+      "index_exit": 0,
+      "strict_unit": 5,
+      "strict_integration": 4
+    }
+  },
+  "original_missing": {
+    "run_id": "ab35b47d-d954-8330-acf2-0e2578c74692",
+    "archive_bytes": 54860,
+    "archive_sha256": "b2bd510c2833f6aff17e718487f9f0deb73201496ec45bea23360e9bd482c7b8",
+    "status": "NOT_FOUND in current mounted files/library search/prior context; original full library, intermediate, coverage logs and full local digest manifest not recovered",
+    "do_not_substitute": true
+  },
+  "r64_execution": {
+    "toolchain": "Rust/Cargo 1.95.0 verified offline toolchain artifacts 15277573558,15277982468,15278195601,15278056906",
+    "environment": {
+      "RUST_MIN_STACK": "33554432",
+      "CARGO_PROFILE_DEV_OPT_LEVEL": "0",
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "0",
+      "RUST_BACKTRACE": "0",
+      "separate_target": true
+    },
+    "command": "timeout 180 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test g1_shared_resources --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_candidate --test v0301_ipc_notify --test v0301_iteration_01 --test v0301_page_transfer -- --test-threads=8",
+    "exit": 0,
+    "passed": 77,
+    "failed": 0,
+    "ignored": 0,
+    "scope": "unmodified current baseline preview, no candidate patch applied to local worktree",
+    "log": {
+      "path": "baseline-targeted.log.xz",
+      "compression": "xz",
+      "compressed_bytes": 2672,
+      "compressed_sha256": "4ef23387458cf8a285ae18899dfda68fc0c00b0e20dd37af0714b6ce180d0b49",
+      "compressed_blob": "4ad0ccf63395d184c57886fae53142c6fcbd773f",
+      "raw_bytes": 8394,
+      "raw_sha256": "f57599f1060501441355db142f1006b5b60deb4b523fc9b442944f2b196c5e42"
+    },
+    "coverage": {
+      "command": "python -B tools/acceptance_coverage.py --strict",
+      "exit": 0,
+      "raw_bytes": 84544,
+      "raw_sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+      "identical_persisted_path": "../r63/candidate-coverage.log",
+      "HOST": 82,
+      "FIXTURE": 45,
+      "GAP": 0,
+      "native_verdicts": "127 NOT_RUN"
+    },
+    "source_diff_check_exit": 0
+  },
+  "limits": [
+    "R64 exact patch application verified only in memory on latest four authorized files; R64 did not run candidate Rust tests. R63 prior raw log independently decoded and parsed, not a new Rust run.",
+    "Root identity and actual owner gates remain caller obligations; semantic version saturation preserves obligations but requires coordinated recovery path.",
+    "No native owner activation, physical proof or cross-ISA candidate validation.",
+    "Original immutable manifest hold retained; main must independently decide whether historic incomplete evidence can be superseded by a new fully evidenced run, not assume recovery."
+  ],
+  "formal_closed": 0
+}
