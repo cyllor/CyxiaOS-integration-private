@@ -1,0 +1,67 @@
+{
+  "round": "R56",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "dev_head": "6bfe0e5e05cc8cdde7a9336e0a4412afdb44fd92",
+  "dev_tree": "89a6c269f58860d881daaf60cd15a8a0d0db59d7",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "phase": "END",
+  "merges": [
+    {
+      "pr": 134,
+      "commit": "477c812813c9ce6cc4c14a3554ddcd5cf294aa1e",
+      "ci": 46574584581,
+      "post_ci": 46580248072,
+      "all_seven": "success"
+    },
+    {
+      "pr": 136,
+      "commit": "6bfe0e5e05cc8cdde7a9336e0a4412afdb44fd92",
+      "ci": 46580356961,
+      "post_ci": 46581571175,
+      "all_seven": "success",
+      "post_ci_status": "in_progress",
+      "packages": 64,
+      "preimage_matches": 6
+    }
+  ],
+  "physical": {
+    "pr": 137,
+    "head": "16e2050ae05bc0479e77324a533ef32b6f773db0",
+    "ci": 46580924321,
+    "status": "DRAFT_OLD_BASE_CI_IN_PROGRESS",
+    "next_local_tree": "6e6bcd2bab656257ff3a74ac61a8be157eca459a",
+    "patch_sha256": "2d264ba0792f88e86751fb0478604f8b65aa19dc5d6836f895cf9621dad2ace8",
+    "original_evidence_sha256": "26d65ebade94279ba17bb185f732676fdc74257168bed7558ef1f66c6fd3bdbd",
+    "red": {
+      "pass": 48,
+      "fail": 5,
+      "exit": 101
+    },
+    "green": {
+      "pass": 53,
+      "fail": 0,
+      "exit": 0
+    },
+    "scope": "standalone host rustc actual FrameMeta/frames/contracts, not full crate"
+  },
+  "local_evidence": {
+    "name": "CyxDev-R56-local-evidence.zip",
+    "bytes": 49779,
+    "sha256": "1488b5d5646b386189c8712723d1379aa3ae476c4299ebbf4bc11556ec6c14c9",
+    "record_sha256": "790aa8ea1ae4aa163b58e659e40a6b605b6ef0561f8ee87248ad1bbac738ea20",
+    "archive_uploaded": false
+  },
+  "formal": {
+    "L1_merges": 2,
+    "L2_merges": 0,
+    "L3_new_closed": 0,
+    "coverage_only": "127 IDs HOST82 FIXTURE45 GAP0",
+    "proof_required": 289,
+    "G0": "pending review",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN"
+  },
+  "next": "Finish existing PR137 CI, reconcile latest ledger-only base, exact combined CI and proof scope before merge. F12 pending full evidence; TLS and D02 scoped dispatch now merged and six blob preimages match. Cluster migration still open; no formal closure."
+}
