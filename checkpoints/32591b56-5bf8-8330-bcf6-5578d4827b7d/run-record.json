@@ -1,0 +1,55 @@
+{
+  "round": "R57",
+  "run_id": "32591b56-5bf8-8330-bcf6-5578d4827b7d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "base": "6bfe0e5e05cc8cdde7a9336e0a4412afdb44fd92",
+  "development_head": "ec76c3b6fef574b5dade90c6d2f1df08ca761030",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "actual": {
+    "l1": 1,
+    "l2": 0,
+    "l3": 0,
+    "physical": {
+      "pr": 137,
+      "tree": "6e6bcd2bab656257ff3a74ac61a8be157eca459a",
+      "pre_ci": 46587116525,
+      "post_ci": 46588228126,
+      "post_ci_state": "success",
+      "lib": 764,
+      "exit": 0,
+      "remaining": "final generation allocator/ledger reconciliation and native/physical proof"
+    },
+    "f12": {
+      "pr": 138,
+      "head": "4b56491809cbf61d21c6dd9af0e0620963e5eece",
+      "tree": "db4d5d0cd5b1110862ca71b55b40a0c1a9337fdd",
+      "ci": 46589077181,
+      "red_exit": [
+        101,
+        101
+      ],
+      "green_lib": 767,
+      "green_integration": 77,
+      "exit": 0,
+      "archive_parts": 7,
+      "archive_sha256": "69207eb41741450106382b90d3804053f3c781f44d00845bbb59a86f62c6e00f",
+      "state": "HOLD original evidence member-level recovery NOT_RUN"
+    },
+    "dispatch": {
+      "pr": 139,
+      "head": "bf5cd25c52e39cebe27b38fb81f7acc843c141d4",
+      "tree": "a144cbad5b34dd3a0ae22e39acc3ba597adaee0e",
+      "ci": 46589300121,
+      "packages_proposed": 65,
+      "active_unique_files": 43,
+      "state": "pending CI and merge"
+    }
+  },
+  "evidence_zip": {
+    "name": "CyxDev-R57-local-evidence.zip",
+    "bytes": 132276,
+    "sha256": "092322698cb3b8f04a2fddf99b7c06a7d0214319db9d2d98a3f7c1d03ec88875",
+    "private_uploaded": false
+  },
+  "scope": "Checkpoint only, not authority or lock. DRAFT; formal acceptance NOT_RUN. No L2/physical acceptance."
+}
