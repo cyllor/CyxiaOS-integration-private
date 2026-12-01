@@ -1,0 +1,111 @@
+{
+  "archive": "CyxiaOS-R54-HAL-PLATFORM-IDENTITY-BOUNDARY-evidence.zip",
+  "bytes": 984419,
+  "sha256": "9e9cd64572fef4f73a685809a81afe29651bd69266166d0d1324e2cf21de543e",
+  "segments": [
+    {
+      "segment": 0,
+      "start_line": 1,
+      "end_line": 500,
+      "bytes": 96000,
+      "sha256": "f9f8cc31eb038796465104827ba82300da6ad36927b969713816ebc30be6d909",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-00.bin",
+      "blob_sha": "055126b24e74d5f780914ff391618526df591907"
+    },
+    {
+      "segment": 1,
+      "start_line": 501,
+      "end_line": 1000,
+      "bytes": 96000,
+      "sha256": "4c0630e8381fde38ec345bd167728faab3afdfe9e2282f286ded37f60f35db5e",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-01.bin",
+      "blob_sha": "e1975f7f5c6e2ce6fa102a83ede810fbdc57ca17"
+    },
+    {
+      "segment": 2,
+      "start_line": 1001,
+      "end_line": 1500,
+      "bytes": 96000,
+      "sha256": "35f5f0d9ccbf482b0a47d1aa36c08091465bb5eeb74d66f62c5a6abee1873a0f",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-02.bin",
+      "blob_sha": "067193e8fb469e1024b43540f829493e40991a7a"
+    },
+    {
+      "segment": 3,
+      "start_line": 1501,
+      "end_line": 2000,
+      "bytes": 96000,
+      "sha256": "73a32ea2c17ba5bbc3588c536dbe9864d3dfa789075b84a2e932fca5c9908a99",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-03.bin",
+      "blob_sha": "ed72c912a5127f1ff001054087a1df86b59ee93c"
+    },
+    {
+      "segment": 4,
+      "start_line": 2001,
+      "end_line": 2500,
+      "bytes": 96000,
+      "sha256": "b8f1267dcea6d36af1b641ec0e76762e2386d2ae98d057f866625f5ee85f5a19",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-04.bin",
+      "blob_sha": "ab7668829f01e5a3133890a2267d97755a928359"
+    },
+    {
+      "segment": 5,
+      "start_line": 2501,
+      "end_line": 3000,
+      "bytes": 96000,
+      "sha256": "125a742630ce22e6d4a166baf917a16ea99cf6ade6f0f5a49236a0fa24d65476",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-05.bin",
+      "blob_sha": "ae9e449ade4ec4b1b566f7de1aac7827bca1249f"
+    },
+    {
+      "segment": 6,
+      "start_line": 3001,
+      "end_line": 3500,
+      "bytes": 96000,
+      "sha256": "58fc390168586f21b3776e4ec0a7697e5a853d0d8442093e8d4c62572c823a4b",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-06.bin",
+      "blob_sha": "9976996e8b29b1eea1658972274541644059ea81"
+    },
+    {
+      "segment": 7,
+      "start_line": 3501,
+      "end_line": 4000,
+      "bytes": 96000,
+      "sha256": "04a017a2652351639c268039607e7dcb4a90f8fae9df47d81832c5c5c96b72f1",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-07.bin",
+      "blob_sha": "fb608e75a16ab29361ef42f8605472eb2eb23619"
+    },
+    {
+      "segment": 8,
+      "start_line": 4001,
+      "end_line": 4500,
+      "bytes": 96000,
+      "sha256": "e782a0a6818433f3c4a3c1ce3dbdc84c61213b8f54878d5c9ebd462ea1104b91",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-08.bin",
+      "blob_sha": "86299481af64e570adcbf698111dc74535d28f6a"
+    },
+    {
+      "segment": 9,
+      "start_line": 4501,
+      "end_line": 5000,
+      "bytes": 96000,
+      "sha256": "140dbd685d1895558c5d779bb2335f02535809293fc6f180c5ecfa63098f2426",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-09.bin",
+      "blob_sha": "b8d442388218ebb5213efcb1ed7c642c42a69572"
+    },
+    {
+      "segment": 10,
+      "start_line": 5001,
+      "end_line": 5128,
+      "bytes": 24419,
+      "sha256": "262005eb5a22e6a223804824028f43b6ba92a0d3aada444f3888a12b03c260bf",
+      "path": "evidence/R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01/r55/r54-full/part-10.bin",
+      "blob_sha": "3e13dd6bd382ecd894c53cac9a7878287393ad3c"
+    }
+  ],
+  "package_id": "R53-HAL-PLATFORM-IDENTITY-BOUNDARY-01",
+  "base_sha": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "candidate_tree": "3f9702be26675eabb25e384759c27f7d490079f6",
+  "encoding": "raw binary parts, concatenate in segment order",
+  "formal_verdict": false
+}
