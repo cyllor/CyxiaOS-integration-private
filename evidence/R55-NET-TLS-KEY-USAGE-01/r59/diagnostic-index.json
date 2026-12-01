@@ -1,0 +1,51 @@
+{
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R59-NET-TLS-RECORD-FRAGMENT-ACCOUNTING-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "535a466d-f0c4-832f-9ea1-379f739d0244",
+  "base_sha": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "ledger_blob": "329a978b1c6c9c5d15cb18a6e9b3ac928c0c1cef",
+  "tested_commit": "0f38a5936cd4fedf435d04f4eda94079f35f25ee",
+  "tested_tree": "db4d5d0cd5b1110862ca71b55b40a0c1a9337fdd",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 安§4 SEC-N12; F13 安§0.8",
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "source_artifacts": [
+    15459155488,
+    15458342962
+  ],
+  "ci_runs": [
+    46589300121,
+    46589077181
+  ],
+  "direct_head_ci": "UNKNOWN",
+  "production_changes": 0,
+  "product_regression": {
+    "passed": 280,
+    "failed": 0,
+    "ignored": 0
+  },
+  "new_probe": {
+    "compile_exit": 0,
+    "run_exits": [
+      0,
+      0
+    ],
+    "cmp_exit": 0,
+    "observed": "4091 bytes -> 1 record; 4092 -> 2; 16384 -> 5, 16389 AEAD bytes; partial drain not another encryption"
+  },
+  "red": "NOT_RUN (prior R57/R58 evidence unchanged; new probe is accounting characterization, not RED/GREEN)",
+  "green": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "archive": {
+    "commit": "94687967a07b0a0a8820e2b120ce1eac00592693",
+    "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r59/diagnostic.tar.xz.b64",
+    "decoded_bytes": 4228,
+    "sha256": "cdb8d06eab0b368e7728bea274382a46269351295713128bc470b3c5a66e031b",
+    "encoded_blob": "7e6c8a8ce316c51d80bea4c11d9a79a85fa23ffb"
+  },
+  "limitations": "Only private diagnostic archive persisted, not full regression logs. Three authorized blobs matched current HEAD, but complete current HEAD tree not reconstructed. Existing provider/interface restriction still active. No public repo writes. Main last run recorded failed; no new grant inferred. First combined peer regression tool timeout, separate retry 11/11. First probe compile error corrected."
+}
