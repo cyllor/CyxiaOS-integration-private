@@ -1,0 +1,15 @@
+   Compiling cyxia-kernel-core v0.1.0 (/mnt/data/f12-r63/src/CyxiaOS/crates/kernel-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.64s
+     Running tests/v0301_page_transfer.rs (/mnt/data/f12-r63/target/debug/deps/v0301_page_transfer-234977919610078b)
+
+running 4 tests
+test r59_credit_snapshot_scope_diagnostic ... credit-only mutation: observed Some((ShardVersion { pool: PoolIdentity { boot: 1, owner: Cpu1, table: 1, generation: 1 }, pool_sequence: 1, quota_table: 1, pages: QuotaVersion { owner: LedgerId { boot: 1, registration: 1, cpu: 1, resource: Page }, sequence: 2 }, credits: QuotaVersion { owner: LedgerId { boot: 1, registration: 2, cpu: 1, resource: Credit }, sequence: 2 } }, (2, 2))), current=(1,1), root=5, page_seq=1, revalidate=Err(Stale)
+UNKNOWN retained both charges until simulated proof
+ok
+test r59_credit_snapshot_scope_exact_identity_and_unrelated_shard ... ok
+test r59_credit_snapshot_scope_page_control ... page mutation control: root=5, page_seq=2->3, revalidate=Err(Stale)
+ok
+test r59_credit_snapshot_scope_two_attempts_and_owner_error ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.08s
+

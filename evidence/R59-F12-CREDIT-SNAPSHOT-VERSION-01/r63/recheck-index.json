@@ -1,0 +1,137 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "round": "R63",
+  "status": "EXACT_PATCH_HOST_RECHECK_PASS_HISTORICAL_EVIDENCE_INCOMPLETE_DO_NOT_INTEGRATE",
+  "source_repo": "cyllor/CyxiaOS",
+  "assigned_base": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "original_candidate_base": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "tested_base": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+  "base_tree": "548ac3b93b8a0b19143f66ae6af60dc5121f03c8",
+  "candidate_tree": "acfc4eba33dd8d2804ecc24c873d7172c51d7dd6",
+  "source_artifact_id": 15474402922,
+  "source_artifact_sha256": "df0de143d9c88172bcf4aa203e89b9301c79b50662cfa70205d925dc20f93a99",
+  "baseline_ci_run": 46625062695,
+  "baseline_ci_jobs": "7/7 success, does not include candidate",
+  "latest_observed_head": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "latest_head_diff": "5 commits; crates/platform-virt/src/fdt.rs and crates/platform-virt/tests/fdt.rs only; no recheck on that full tree",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 主§7.5.1.1",
+    "F12 主§7.5.2–7.5.3.1",
+    "F12 主§7.5.5–7.5.6",
+    "F13 主§2.5.1"
+  ],
+  "original_candidate_commit": "b1cdb2b43336d68815e776e0ac645ed1958b02d2",
+  "patch_path": "candidates/R59-F12-CREDIT-SNAPSHOT-VERSION-01/patch.diff",
+  "patch_bytes": 40290,
+  "patch_sha256": "e72ef4077a0f822ddd26cbc42e099ca8d77f04f62eada84c5ee0b005ee0b8315",
+  "postimages": {
+    "crates/kernel-core/src/v0301_candidate/quota.rs": "3766cb8ad36148dfcaba98e93c8fd3fdf39358fe",
+    "crates/kernel-core/src/v0301_candidate/versions.rs": "4f840efb039811d39b1cc653f9b7300a3f36276d",
+    "crates/kernel-core/tests/v0301_page_transfer.rs": "beae10cf95f75a3e4ba12f0ee042c76ec628d877"
+  },
+  "toolchain": "Rust/Cargo 1.95.0 offline, verified artifacts 15277573558,15277982468,15278195601,15278056906",
+  "environment": {
+    "RUST_MIN_STACK": "33554432",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "0",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "0",
+    "RUST_BACKTRACE": "0",
+    "separate_target": true
+  },
+  "commands": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib local_version_ -- --nocapture --test-threads=1",
+      "exit": 0,
+      "passed": 5
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_page_transfer r59_credit_snapshot_scope -- --nocapture --test-threads=1",
+      "exit": 0,
+      "passed": 4
+    },
+    {
+      "command": "timeout 180 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib --test g1_shared_resources --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_candidate --test v0301_ipc_notify --test v0301_iteration_01 --test v0301_page_transfer -- --test-threads=8",
+      "exit": 0,
+      "passed": 853,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "command": "python -B tools/acceptance_coverage.py --strict",
+      "exit": 0
+    }
+  ],
+  "logs": [
+    {
+      "path": "strict-unit.log",
+      "blob": "0e290576a53ffc81bed894d86f1d5454517f6790",
+      "bytes": 1052,
+      "sha256": "63026f4edcd7344e63f926c0d328eb2d6ffd52182ebf6123428e46e1616d9cd8"
+    },
+    {
+      "path": "strict-integration.log",
+      "blob": "0ae601468f47204dd4dbc0aa8686d5a328781da0",
+      "bytes": 1196,
+      "sha256": "095f905befcad5ba54ab375726b168442b106c3e3ff4a4b886a7f5bdfdfa1c15"
+    },
+    {
+      "path": "candidate-coverage.log",
+      "blob": "347497664adcfc7e6c302d2c308762a212784d8c",
+      "bytes": 84544,
+      "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+      "note": "Byte-identical to R57 coverage blob; current local execution exit 0."
+    }
+  ],
+  "full_recheck": {
+    "bytes": 85942,
+    "sha256": "81e15db73a9dbc6fc9bdfe970ed4dd3a32c30e1b08d171b23229888e7bbe233a",
+    "compression": "xz, concatenate ordered parts then decompress",
+    "compressed_bytes": 17684,
+    "compressed_sha256": "a9ff06544c8a6fb24b1a2a8ae6d478b34a8a5104c5112eab6a8c09f0f7ace369",
+    "parts": [
+      {
+        "path": "full-recheck.log.xz.part-00",
+        "blob": "aeb19d8341b816d6eab839c093f1a90e889fdc6c",
+        "bytes": 3072,
+        "sha256": "11d080903ee3dd8e55c890108f6dd15590ea30ed6c873987fe1b439d876fccc9"
+      },
+      {
+        "path": "full-recheck.log.xz.part-01",
+        "blob": "296d86a55bea995315203c1a842ca37a1da31ab5",
+        "bytes": 3072,
+        "sha256": "5637909dfa31271273c66a18142c1cb1e79d82da3fd4f97b66abe1f622cd37ca"
+      },
+      {
+        "path": "full-recheck.log.xz.part-02",
+        "blob": "b0912b73a7594a6d07f280fafa1b02e360aa1f79",
+        "bytes": 3072,
+        "sha256": "35abcd4dc9ffc35e592c852e8887d0c34f9095e19f464e11d1c4df6af7f09d9a"
+      },
+      {
+        "path": "full-recheck.log.xz.part-03",
+        "blob": "7f5e00d684ecd71469c1ad8ed10de28afbcc71c9",
+        "bytes": 3072,
+        "sha256": "287ba5ff8763a6e8e27b329c23bdd0b7b62b010998d0335e9afcd7f62376e8c4"
+      },
+      {
+        "path": "full-recheck.log.xz.part-04",
+        "blob": "83eafa41f5fdafdd70d3ab2d2b1f640ee11e2fba",
+        "bytes": 3072,
+        "sha256": "68aa9393a512add5ca08697e954bd94b0cf4f455a3b0e70a5cf0582aa5e350a0"
+      },
+      {
+        "path": "full-recheck.log.xz.part-05",
+        "blob": "3306ab8240f47caadcbf6da6cd51b7f0a0b67d98",
+        "bytes": 2324,
+        "sha256": "7adaa4bad4af1b9f4a2f45f62be8ca57a42028942b68d45a404a559294a7d317"
+      }
+    ]
+  },
+  "limits": [
+    "New recheck does not reconstruct missing R61 historical raw full logs or intermediate logs.",
+    "No new RED this round; historical RED in original evidence.",
+    "Native owner activation, physical proof, cross-ISA/QEMU not run on candidate.",
+    "Original manifest restriction retained. Main must independently verify, rebase, test and decide."
+  ],
+  "formal_closed": 0
+}

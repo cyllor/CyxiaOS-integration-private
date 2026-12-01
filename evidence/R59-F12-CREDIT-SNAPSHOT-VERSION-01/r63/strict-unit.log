@@ -1,0 +1,13 @@
+   Compiling cyxia-kernel-core v0.1.0 (/mnt/data/f12-r63/src/CyxiaOS/crates/kernel-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.23s
+     Running unittests src/lib.rs (/mnt/data/f12-r63/target/debug/deps/cyxia_kernel_core-b99bc7edbc8e6a22)
+
+running 5 tests
+test v0301_candidate::quota::final_gen_retirement_paired_tests::local_version_pair_advances_only_on_successful_semantic_changes ... ok
+test v0301_candidate::quota::final_gen_retirement_paired_tests::local_version_paired_saturation_precedes_reservation ... ok
+test v0301_candidate::quota::final_gen_retirement_paired_tests::local_version_paired_unknown_and_completion_preflight_both_owners ... ok
+test v0301_candidate::quota::final_gen_retirement_paired_tests::local_version_saturation_preserves_unused_and_unknown_obligations ... ok
+test v0301_candidate::quota::final_gen_retirement_paired_tests::local_version_transfer_saturation_keeps_root_and_local_custody ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 767 filtered out; finished in 0.10s
+
