@@ -1,0 +1,91 @@
+{
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R62-NET-NATIVE-EVIDENCE-BINDING-READONLY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+  "tested_tree": "548ac3b93b8a0b19143f66ae6af60dc5121f03c8",
+  "ledger_blob": "502ccf9ce447bd405807c8c97c52e1655ef0af30",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 main 2.4/2.4.1, security 4 SEC-N11/N12; F15 security 7.4",
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "production_changes": 0,
+  "preimages_match": 3,
+  "ci": {
+    "run": 46625062695,
+    "jobs": "7/7 success",
+    "artifacts": {
+      "source": {
+        "id": 15474402922,
+        "sha256": "df0de143d9c88172bcf4aa203e89b9301c79b50662cfa70205d925dc20f93a99"
+      },
+      "host": {
+        "id": 15474908083,
+        "sha256": "a6be54da73c46ec7021ba7ac8af04038448fc53a0a738cf61bbed7f9908aaade"
+      },
+      "arm": {
+        "id": 15473129674,
+        "sha256": "3d0938101819d286a0d1d8623b6f7ac58c8aedad1a2617b8aae0d885b3f0a28d"
+      },
+      "qemu_patched": {
+        "id": 15474743706,
+        "sha256": "cda84f04293812dcb17588bb637eff589ae3fddf2a3d797a8ff541b5e01690c4"
+      }
+    }
+  },
+  "native_audit": {
+    "source_manifest": "147/147 match",
+    "raw_evidence": "10/10 match",
+    "elf_sha256": {
+      "diagnostic": "7cb89e0eb7dec985e94d05b1f5a9b45fd40fa44aac2ea861aacec9589a448c12",
+      "resident": "3a488ba324c412952c37f5982d0dd6aeccdb1a123b894a5be40eaeb7fb6aa371"
+    },
+    "qemu_sha256": "880c6f1d3d501e9dc280c36d53bf94413aed5d85b542bf07f59c762fd0865dfd",
+    "authenticated_net_mode": false,
+    "tls_echo_turn_verified": false,
+    "tls_credit_retirement_verified": false,
+    "standalone_source_manifest_omissions": [
+      "crates/net-transport/src/tls_handshake_bound.rs",
+      "Cargo.lock",
+      "crates/net-transport/Cargo.toml",
+      "user/local-echo/Cargo.toml"
+    ],
+    "full_tree_ci_binding_verified": true,
+    "local_qemu": "NOT_RUN: libfdt.so.1 and libslirp.so.0 missing"
+  },
+  "regression": {
+    "rust": 96,
+    "python": 184,
+    "pass": 280,
+    "fail": 0,
+    "ignore": 0,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "standalone_tls_deadline": {
+      "pass": 5,
+      "exit": 0,
+      "full_crate": "TIMEOUT; no exit code"
+    }
+  },
+  "prior_evidence": {
+    "zip_archives": 10,
+    "verified_members": 391
+  },
+  "red": "NOT_RUN",
+  "green": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closure": 0,
+  "local_archive": {
+    "name": "CyxiaOS-R62-NET-NATIVE-EVIDENCE-BINDING-READONLY-01.zip",
+    "bytes": 43285,
+    "sha256": "9af29484daa641f343095d676bbc9e4fe5e97af5b709022d0709ab48c9ab6c02",
+    "private_repo_uploaded": false
+  },
+  "limitations": "This private index preserves current audit results and exact original retrievable CI artifacts. Full local regression logs and audit scripts are in the local archive only, not claimed cross-task readable. No production patch, no new native run or proof. R11 read-only. No shared/provider authorization. EL1 TlsWindow applies 1s idle in Pending, 30s Active; active per-record idle gap remains source-level corroboration of R54, not new native counterexample."
+}
