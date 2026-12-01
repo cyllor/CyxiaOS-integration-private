@@ -1,0 +1,32 @@
+{
+  "round": "R67",
+  "run_id": "fbb4c944-9878-8331-80f3-fb1af0340eb8",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "development_head": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "dispatch": {
+    "pr": 148,
+    "head": "5a25eb4ead56261779723e3c1885657db2e7e1c6",
+    "tree": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+    "run": 46673463520,
+    "first_attempt": "4 pass, 3 fail: QEMU apt dependency connection failed; summary failed",
+    "retry": "failed jobs rerun accepted; not passed"
+  },
+  "local_candidate": {
+    "base_tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+    "tree": "dced1cd2550b3b7370e36104bb0f734f1a949b15",
+    "patch_bytes": 15120,
+    "patch_sha256": "00e1bbfb9a5f2567a712a1f5892ac12a7edbaabfe5ce79b5bd90eeff2fe482b0",
+    "red": "1 fail, 1 error, exit 1",
+    "green": "2/2",
+    "regressions": [
+      61,
+      102
+    ],
+    "broad": "timeout, no success claim",
+    "remaining": "historical workflow/attestation dependency bindings, full native proof and G1 review",
+    "integration": "blocked; local only; private patch upload rejected by input validation, complete local evidence bundle retained"
+  },
+  "new_merges": 0,
+  "formal_closures": 0
+}
