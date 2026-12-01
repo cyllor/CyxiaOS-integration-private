@@ -1,0 +1,40 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling cyxia-platform-virt v0.1.0 (/mnt/data/r70-hal/source/CyxiaOS/crates/platform-virt)
+   Compiling cyxia-kernel v0.1.0 (/mnt/data/r70-hal/source/CyxiaOS/kernel)
+warning: function `direct_leaf` is never used
+  --> kernel/src/arch/aarch64/kernel_address.rs:76:15
+   |
+76 | pub(crate) fn direct_leaf(pa: u64) -> *mut u64 {
+   |               ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `PageAliases` is never constructed
+  --> kernel/src/arch/aarch64/kernel_address.rs:87:19
+   |
+87 | pub(crate) struct PageAliases {
+   |                   ^^^^^^^^^^^
+
+warning: associated items `for_page`, `read`, and `write` are never used
+   --> kernel/src/arch/aarch64/kernel_address.rs:95:19
+    |
+ 94 | impl PageAliases {
+    | ---------------- associated items in this implementation
+ 95 |     pub(crate) fn for_page(pa: u64) -> Self {
+    |                   ^^^^^^^^
+...
+117 |     pub(crate) unsafe fn read(self) -> Option<u64> {
+    |                          ^^^^
+...
+132 |     pub(crate) unsafe fn write(self, descriptor: u64) {
+    |                          ^^^^^
+
+warning: static `ram_l3` is never used
+  --> kernel/src/arch/aarch64/kernel_address.rs:78:16
+   |
+78 |         static ram_l3: u8;
+   |                ^^^^^^
+
+warning: `cyxia-kernel` (bin "cyxia-kernel") generated 4 warnings
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.67s

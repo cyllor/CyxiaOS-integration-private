@@ -1,0 +1,78 @@
+{
+  "package_id": "R69-HAL-FDT-RESERVED-MEMORY-01",
+  "candidate_id": "R70-HAL-FDT-RESERVED-MEMORY-FIX-01",
+  "verification_id": "R70-HAL-FDT-EXISTING-PRIVATE-INDEPENDENT-RECHECK-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "base_tree": "fb85ffd66a9f3b487022b52ffda100ee5dce05be",
+  "candidate_tree": "bff081d21be6c88497e25d40b029d8c3b4e2fce1",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§2.1–2.1.2",
+    "F03 主§9.1/SEC-M14",
+    "F08 安§5/SEC-D02"
+  ],
+  "authority": "bounded fixed-profile FDT reserved-memory validation only",
+  "private_ref": "candidate/Automation_6a41cedaa3ac819182d01eff740f8d9b/R69-HAL-FDT-RESERVED-MEMORY-01",
+  "private_commit": "a88ea755bbd00605a7124db32ca5034705951c51",
+  "private_patch_path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/patch.diff",
+  "patch_bytes": 7576,
+  "patch_sha256": "214c8a1d5a80f5d5bed2841b5663b77641bc413cd2d1178fad8757fd64901a22",
+  "patch_blob": "7c62eb3178d883ca9c584b8490ad73d27c4bb3b1",
+  "private_key_archive": {
+    "length": 13736,
+    "sha256": "9c843130d8f584172a0ebc125014b0016bc63cabc073fe254a7e15a8242e86c5",
+    "parts_verified": 5,
+    "archive_members_reparsed": false
+  },
+  "files": {
+    "crates/platform-virt/src/fdt.rs": {
+      "before": "f2924b125d56a762387d409db28c98110bd35aed",
+      "after": "3dd2c93fbd4631256feb0103c58d76a81fcfcd8f"
+    },
+    "crates/platform-virt/tests/fdt.rs": {
+      "before": "c671707500bf5076832897c23370dbab5d0f1c29",
+      "after": "db7ac28f9d0429a3f155dd27879229558bc868ec"
+    }
+  },
+  "results": {
+    "red": {
+      "pass": 46,
+      "fail": 5,
+      "exit": 101
+    },
+    "green": {
+      "fdt": 51,
+      "related_total": 208,
+      "fail": 0,
+      "ignore": 0,
+      "exit": 0
+    },
+    "format_exit": 0,
+    "arm_build_exit": 0,
+    "x86_build_exit": 0,
+    "native_recheck_exit": 0,
+    "native_runs": 12,
+    "controls": 6,
+    "rejects": 6,
+    "frames": 90,
+    "qmp_pairs": 144
+  },
+  "elf": {
+    "arm": "90f9c86329ae86ec87a75c81a70213ff8915388e7256576bdc49d768b0942ffb",
+    "x86": "d22cf132994e955ce505723bda52e953ed0a7e61d05bdb013c400a3ce555f577"
+  },
+  "state": "EXACT_PRIVATE_CANDIDATE_RECHECK_PASS_FULL_PRIVATE_EVIDENCE_PENDING",
+  "not_run": [
+    "candidate CI",
+    "x86 boot",
+    "signed production",
+    "physical hardware",
+    "1GiB",
+    "formal stack/STATIC_EL1",
+    "formal acceptance"
+  ],
+  "remote_writes": 0,
+  "remaining": "Existing partial handoff is not complete. No overwrite or competing branch. Independent exact candidate logs local only unless separately persisted. Missing ranges and mismatched cell counts not modified. D15 owner, retry and budget unresolved."
+}

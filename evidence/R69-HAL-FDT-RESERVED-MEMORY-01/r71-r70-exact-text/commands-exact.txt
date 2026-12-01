@@ -1,0 +1,27 @@
+R70 HAL independent recheck of existing private candidate. No public or private ref updates.
+Source artifact 15521821950: verified outer digest and inner source.tar.gz SHA256SUMS; 3397 files reconstructed, base tree fb85ffd66a9f3b487022b52ffda100ee5dce05be; base commit 628a30a65b4d00a45ff3a6ed9a7ee52967c989f3.
+Toolchain outer archives verified against Actions metadata; install inner verified Rust/Cargo 1.95.0, ARM/x86/host std, offline registry, rustfmt. QEMU stock/patched verified outer archive digest and inner binary hashes; dependency deb checksums verified (outer dependency archive digest computed but metadata not independently fetched).
+Initial independent local patch (not proposed for integration): Rust tests RED 45 pass/5 fail (101), GREEN 50/50 FDT and 207 related tests (0), ARM/x86 build both 0. 18 QEMU runs completed after initial native batch timeout; last two rerun with unique -retry paths. All 18 independently verified; kept separately. This was superseded for handoff upon discovering existing private candidate, which additionally rejects duplicate ranges.
+Existing private patch from commit a88ea755bbd00605a7124db32ca5034705951c51, candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/patch.diff, exact 7576 bytes, Git blob 7c62eb3178d883ca9c584b8490ad73d27c4bb3b1; reconstituted and verified Git blob and SHA-256. No write to private branch, which already had a partial archive in progress.
+W=/mnt/data/r70-hal; S=$W/source/CyxiaOS; PATH=$W/tool/bin:$PATH; CARGO_HOME=$W/cargo-home; CARGO_TARGET_DIR=$W/target
+cd $S
+git read-tree fb85ffd66a9f3b487022b52ffda100ee5dce05be
+git checkout-index -f crates/platform-virt/{src,tests}/fdt.rs
+git apply --check ../../ev/remote-patch.diff
+git apply --include=crates/platform-virt/tests/fdt.rs ../../ev/remote-patch.diff
+cargo test --locked --offline -p cyxia-platform-virt --test fdt # RED exit 101; 46 passed, 5 expected failures
+git apply --include=crates/platform-virt/src/fdt.rs ../../ev/remote-patch.diff
+cargo test --locked --offline -p cyxia-platform-virt -p cyxia-driver-gicv2 -p cyxia-driver-virtio -p cyxia-arch-aarch64 # GREEN exit 0; 208 passed including FDT 51; no failed/ignored
+rustfmt --edition 2024 --check crates/platform-virt/{src,tests}/fdt.rs # exit 0
+git diff --check # exit 0
+git add crates/platform-virt/{src,tests}/fdt.rs && git write-tree # bff081d21be6c88497e25d40b029d8c3b4e2fce1
+cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features smp-selftest # exit 0
+CARGO_TARGET_DIR=$W/target-x86 cargo build --locked --offline -p cyxia-kernel --target x86_64-unknown-none --no-default-features # exit 0; build only; not BSP boot image validation
+cp $W/target/aarch64-unknown-none-softfloat/debug/cyxia-kernel $W/ev/remote-smp.elf
+cp $W/target-x86/x86_64-unknown-none/debug/cyxia-kernel $W/ev/remote-x86.elf
+cd $W; LD_LIBRARY_PATH=$W/tool/qemu-libs/usr/lib/x86_64-linux-gnu
+For each kind in stock patched, each case in control static-with-size disabled-dynamic dynamic nonempty-ranges empty-reg-size:
+python -B ev/$script --source "$W/source/CyxiaOS" --elf "$W/ev/remote-smp.elf" --qemu "$W/downloads/qemu-$kind/qemu-system-aarch64" --output "$W/ev/remote-native-$kind/$case" --case "$case" --seconds 3 --elf-provenance 'Existing private candidate exact tree bff081d21be6c88497e25d40b029d8c3b4e2fce1 independent local ARM smp-selftest build'
+# script = native-probe-edge.py for static-with-size and empty-reg-size; otherwise native-probe-base.py. 12 exits 0, full per-run argv stored in summary.json. Groups parallel, no performance conclusions.
+python -B ev/recheck-remote-native.py source/CyxiaOS # exit 0; 12 runs, 6 controls, 6 rejections, 90 frames, 144 QMP pairs. Recompute mutation, full original property preservation, raw RSP write/read correlation, UART and native page checks, PC/LR panic symbol on negative.
+No candidate remote CI, no x86 native boot, no signed production, no real hardware, no 1GiB, no formal STATIC_EL1/stack or acceptance proof. Retain old candidate branch state; current evidence not a new production candidate. D15 unchanged.

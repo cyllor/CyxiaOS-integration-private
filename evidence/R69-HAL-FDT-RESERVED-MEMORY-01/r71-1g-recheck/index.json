@@ -1,0 +1,148 @@
+{
+  "schema": "HAL independent evidence checkpoint, not authorization",
+  "package_id": "R69-HAL-FDT-RESERVED-MEMORY-01",
+  "verification_id": "R71-HAL-FDT-1G-EXACT-RECHECK-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "d85024dd8399427db92634caebfd9870af03a571",
+  "base_tree": "4c267832811c5588a8c7d4e8401d003b4fc016bc",
+  "candidate_tree": "27528eba99d0fff6808e8c54b561bc34449c042c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§2.1–2.1.2",
+    "F03 主§9.1/SEC-M14",
+    "F08 安§5/SEC-D02"
+  ],
+  "authority": "bounded fixed-profile FDT reserved-memory validation only",
+  "patch": {
+    "path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/patch.diff",
+    "sha256": "214c8a1d5a80f5d5bed2841b5663b77641bc413cd2d1178fad8757fd64901a22",
+    "length": 7576,
+    "blob": "7c62eb3178d883ca9c584b8490ad73d27c4bb3b1"
+  },
+  "preimages": {
+    "crates/platform-virt/src/fdt.rs": "f2924b125d56a762387d409db28c98110bd35aed",
+    "crates/platform-virt/tests/fdt.rs": "c671707500bf5076832897c23370dbab5d0f1c29"
+  },
+  "postimages": {
+    "crates/platform-virt/src/fdt.rs": "3dd2c93fbd4631256feb0103c58d76a81fcfcd8f",
+    "crates/platform-virt/tests/fdt.rs": "db7ac28f9d0429a3f155dd27879229558bc868ec"
+  },
+  "source_artifact": 15527566907,
+  "baseline_ci_run": 46723048266,
+  "baseline_ci_success_jobs": 7,
+  "results": {
+    "red": {
+      "pass": 46,
+      "fail": 5,
+      "exit": 101
+    },
+    "green": {
+      "fdt": 51,
+      "related_total": 208,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "format_exit": 0,
+    "arm_1g_build_exit": 0,
+    "x86_build_exit": 0,
+    "native": {
+      "ram_mib": 1024,
+      "runs": 12,
+      "controls": 6,
+      "rejects": 6,
+      "frames": 90,
+      "qmp_pairs": 144,
+      "recheck_exit": 0,
+      "initial_batch_timeout": true,
+      "retry_three_negatives": true
+    },
+    "elf": {
+      "arm": "1a732965d5c82d65845abdf2c4245d71dfa397c8846bc33b79534389ab5ac562",
+      "x86": "c5963e49db7d83c6356d7139bf7ce0d373be46d10ba4b4d1d7846660668b90a0"
+    }
+  },
+  "files": [
+    {
+      "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r71-r70-exact-text/remote-red.log",
+      "length": 90528,
+      "sha256": "e7d82e9f758e0e0828863b57c5421009b09e08f59b27d19baf49cb250a45e2af",
+      "git_blob": "506202fcbfa7117877d441805f82984c42cf34a1"
+    },
+    {
+      "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r71-r70-exact-text/remote-green-regression.log",
+      "length": 18732,
+      "sha256": "a051ab836796d94c3808b08cdfa9cd95d4076619e527d0d70949346a4fc54845",
+      "git_blob": "3939a41881e62893d9fffa761ff3debda1b93f5b"
+    },
+    {
+      "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r71-r70-exact-text/remote-arm-build.log",
+      "length": 1532,
+      "sha256": "39277ab597d0def1ce08e8a029023bcb3bf4a8202a0f9485d465b4923ebe7adf",
+      "git_blob": "34d9d06f61ab28c5017d028cd31606db53846ad6"
+    },
+    {
+      "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r71-r70-exact-text/remote-x86-build.log",
+      "length": 174,
+      "sha256": "a8a41e2e3d2ac5b969ac9b361a669622ae9de5eee0411e4c65fb652d273bf2c8",
+      "git_blob": "980e7004bfdc8d913253661cbc726632e526e82c"
+    },
+    {
+      "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r71-r70-exact-text/remote-native-recheck.json",
+      "length": 4181,
+      "sha256": "7ca18b41c6b61f8021210d2e909cb3a000459c039ec5fe4adbf392f640b381c8",
+      "git_blob": "ae210dcaefdd89f791dc5368ab823307f8012a55"
+    },
+    {
+      "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r71-r70-exact-text/commands-exact.txt",
+      "length": 4108,
+      "sha256": "f3690b5f93cb8ca63270f7fce3092615ba38861f496b489a6ee26bb4a5c184e9",
+      "git_blob": "fa8714684d6afa6fa765da436687af3d7c13805a"
+    },
+    {
+      "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r71-r70-exact-text/handoff-exact.json",
+      "length": 2800,
+      "sha256": "3cc3f3d835a46f8af9d964d68f72e427189bce9495b16ddc3f690fd2e57347b7",
+      "git_blob": "5a34b31861791f3e45d0fc6df2f5289cb87b522d"
+    },
+    {
+      "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r71-1g-recheck/native-1g-recheck.json",
+      "length": 4181,
+      "sha256": "5f367208d36e2c5afe789cac6f601438aba6394542ecab10545369b5b1d2ec51",
+      "git_blob": "623ecbbb5833df71947e73941cf5826ad3f5f501"
+    }
+  ],
+  "r70_independent_exact_archive": {
+    "file_id": "file_000000001c7081f49d3598dc4a14bd22",
+    "name": "CyxiaOS-R70-HAL-FDT-EXACT-PRIVATE-RECHECK-evidence.zip",
+    "length": 1093096,
+    "sha256": "0879650af04b9db9ad892fda8c875175e441d043a795fb0c0536470b29215424",
+    "members_verified": 182,
+    "recheck_exit": 0,
+    "result_byte_identical": true,
+    "private_full_bytes": "PENDING",
+    "note": "Independent 12-run archive, not the existing distinct 14-run partial handoff."
+  },
+  "r71_full_local": {
+    "name": "CyxiaOS-R71-HAL-FDT-1G-EXACT-RECHECK-evidence.zip",
+    "length": 1084438,
+    "sha256": "4d175ee128e25dd4af4a41cfcd551faa1f54599e61eff0890eaaad8f91f58158",
+    "members_verified": 192
+  },
+  "r71_logs_local": {
+    "name": "CyxiaOS-R71-HAL-FDT-1G-EXACT-RECHECK-logs.tar.xz",
+    "length": 49564,
+    "sha256": "52cf8532b549dc8b9d9627c095e850578f80a92c187a03cfa94a63baf2c2af2c"
+  },
+  "not_run": [
+    "candidate remote CI",
+    "signed production",
+    "x86 boot",
+    "physical hardware",
+    "formal STATIC_EL1/stack",
+    "formal acceptance"
+  ],
+  "state": "PARTIAL_PRIVATE_EVIDENCE_NOT_READY_FOR_INTEGRATION",
+  "note": "Original R70 exact text files reconstructed from attachments with length/SHA256 match. R71 recheck JSON matches original bytes. Neither full raw evidence archive has been persisted to this branch. Do not upgrade existing handoff state; only main may integrate. No new production patch."
+}

@@ -1,0 +1,134 @@
+{
+  "runs": 12,
+  "controls": 6,
+  "rejections": 6,
+  "frames": 90,
+  "qmp_pairs": 144,
+  "panic_symbol": [
+    "0xffffffc040289ed8",
+    72
+  ],
+  "rows": [
+    {
+      "group": "remote-native-stock",
+      "case": "control",
+      "frames": 15,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 0,
+      "original_properties": 240,
+      "guest_sha256": "95d49cec6059bbe4cfae0735a614b637513bc0a3202757b75b42e25085277353",
+      "outcome": "CONTROL_PASS"
+    },
+    {
+      "group": "remote-native-stock",
+      "case": "disabled-dynamic",
+      "frames": 15,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "029ad9cf08e0d0f0a295db652245e56bc9af373599df4b2bb79c800b45354e0f",
+      "outcome": "CONTROL_PASS"
+    },
+    {
+      "group": "remote-native-stock",
+      "case": "dynamic",
+      "frames": 0,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "be9467859e9eb0ca130619957b2afb8baa7e74cbc38544826f25a51f8b331f97",
+      "outcome": "REJECT_BEFORE_PLATFORM_OK_PANIC_SYMBOL"
+    },
+    {
+      "group": "remote-native-stock",
+      "case": "empty-reg-size",
+      "frames": 0,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "9fbdd22beb1a95e7536c21953680ba5bf8fe1167ec82d5bf8bdf1614706dcd3e",
+      "outcome": "REJECT_BEFORE_PLATFORM_OK_PANIC_SYMBOL"
+    },
+    {
+      "group": "remote-native-stock",
+      "case": "nonempty-ranges",
+      "frames": 0,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "43ca622872c2b27615b18881140d858424c9f42fd0e01d29a8f90b689f2afdfc",
+      "outcome": "REJECT_BEFORE_PLATFORM_OK_PANIC_SYMBOL"
+    },
+    {
+      "group": "remote-native-stock",
+      "case": "static-with-size",
+      "frames": 15,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "88b3b8735544bd383730bd3bd1dd0fbe54c9ce4cfbf4772546a39e9af34ce1ba",
+      "outcome": "CONTROL_PASS"
+    },
+    {
+      "group": "remote-native-patched",
+      "case": "control",
+      "frames": 15,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 0,
+      "original_properties": 240,
+      "guest_sha256": "d67334e9e97f280b572d3797350df72e5cd705a738e60c3e629b27410a22c455",
+      "outcome": "CONTROL_PASS"
+    },
+    {
+      "group": "remote-native-patched",
+      "case": "disabled-dynamic",
+      "frames": 15,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "a1ebcbb444bfd919dda3109dcca021350c0cde9c3b5546dc23ba1b7d80061cc4",
+      "outcome": "CONTROL_PASS"
+    },
+    {
+      "group": "remote-native-patched",
+      "case": "dynamic",
+      "frames": 0,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "4dde96154d029f4d54fe3cc7a27bdb860b20ee28d3e5d6de03a75def81fb3987",
+      "outcome": "REJECT_BEFORE_PLATFORM_OK_PANIC_SYMBOL"
+    },
+    {
+      "group": "remote-native-patched",
+      "case": "empty-reg-size",
+      "frames": 0,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "d217d0dd8007946145ff2c0b8cfee2897dd4b1f48572fef00a720e779cbb07c4",
+      "outcome": "REJECT_BEFORE_PLATFORM_OK_PANIC_SYMBOL"
+    },
+    {
+      "group": "remote-native-patched",
+      "case": "nonempty-ranges",
+      "frames": 0,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "f3a2bb3f8e4af13e8a849e6d05d6b125b5197536b2c43fa7535ace08ecd7fb64",
+      "outcome": "REJECT_BEFORE_PLATFORM_OK_PANIC_SYMBOL"
+    },
+    {
+      "group": "remote-native-patched",
+      "case": "static-with-size",
+      "frames": 15,
+      "qmp_pairs": 12,
+      "gdb_verified_write_chunks": 4,
+      "original_properties": 240,
+      "guest_sha256": "334fc6dabc8e590e6530e56f972954b0f6757237a45eb24fd0a39e83ec295c51",
+      "outcome": "CONTROL_PASS"
+    }
+  ],
+  "formal_acceptance": "NOT_RUN"
+}
