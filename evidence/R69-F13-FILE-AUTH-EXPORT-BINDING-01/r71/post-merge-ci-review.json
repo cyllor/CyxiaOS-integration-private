@@ -1,0 +1,87 @@
+{
+  "kind": "SUPPLEMENTAL_READ_ONLY_POST_MERGE_CI_REVIEW",
+  "integration_eligible": false,
+  "patch": null,
+  "package_id": "R69-F13-FILE-AUTH-EXPORT-BINDING-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "merge_commit": "60bdbd1ca317ca303ae3aa57ee663cd7f0e20bdf",
+  "pr": 153,
+  "pr_head": "bf6ce09be1fc872d681cebf98732685c49f0da32",
+  "merged_at_utc": "2026-12-01T19:57:21Z",
+  "ci_tree": "a0b713a1337ed8a866148ceab34d2df04f6da3db",
+  "source_tree_files": 3397,
+  "compare_changed_files": 0,
+  "reverse_patch_tree": "4c267832811c5588a8c7d4e8401d003b4fc016bc",
+  "patch_sha256": "857aa928804d42b33e903f5827c01654adab2de02146a446a4ecb151edf17e9c",
+  "format_patch_sha256": "b27c867e843ffd3de2003c52809eb5c926ba5694e3fc06f3754bbc7c4cf6338d",
+  "ci_runs": [
+    46723453440,
+    46723469048
+  ],
+  "each_ci_jobs_success": 7,
+  "source_artifact": {
+    "id": 15527722281,
+    "sha256": "9f5b3187e485ad7297a5138d73f4560fa64ebf2551bd030b3ef9d7f36697082e"
+  },
+  "host_artifact": {
+    "id": 15529425937,
+    "sha256": "5164cf6b20111c371ab2bffc06e11b56cccd0c4b4492a5001916210e76ac844d"
+  },
+  "candidate_log": {
+    "bytes": 205252,
+    "sha256": "940096514a39569ee7220386f3f089b41baacb8e2f213474e16f2edcc171121a",
+    "library": [
+      767,
+      0,
+      0
+    ],
+    "all_test_results": [
+      1062,
+      0,
+      1
+    ],
+    "raw_file_transactions_section": "     Running tests/file_transactions_v1.rs (target/debug/deps/file_transactions_v1-a2405923fc158553)\n\nrunning 9 tests\ntest authorization_export_create_binds_acceptance_time ... ok\ntest authorization_export_fsync_binds_acceptance_time ... ok\ntest authorization_export_mkdir_binds_acceptance_time ... ok\ntest authorization_export_rejects_other_registration_bindings ... ok\ntest export_native_power_cases ... ignored, writes disposable cold-start inputs to an explicitly supplied directory\ntest authorization_export_requires_execute_and_inflight ... ok\ntest authorization_export_unlink_binds_acceptance_time ... ok\ntest authorized_namespace_copies_shared_directory_and_preserves_unlinked_history ... ok\ntest ordinary_namespace_and_fsync_across_power_cuts ... ok\n\ntest result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.23s\n",
+    "section_sha256": "398374cf95942575e2f7e2c827dab4da358f855f2a9a0165f90cd71fdb2e35fc"
+  },
+  "kernel_core_log": {
+    "bytes": 198433,
+    "sha256": "9ac16636cd0d50bb9ac9238250ce761d87340ef1210e9204b1a9f1065604a8a3",
+    "library": [
+      751,
+      0,
+      0
+    ],
+    "all_test_results": [
+      966,
+      0,
+      1
+    ]
+  },
+  "format_log_bytes": 0,
+  "native_artifact": {
+    "id": 15528836398,
+    "sha256": "05613a5bc8bec5f31b8c20897da6045b6af6ed4bfb3b448eeed463e8592c8847",
+    "manifest_sha256": "a4d89a2ca7054754df07ed8e52fba1733c0ab30e4f2065be41eabd2c2ab5cc87",
+    "manifest_entries_matched": 147,
+    "full_authority": false,
+    "real_control_services": false,
+    "media_staging_enabled": false,
+    "file_fsync_in_manifest": true,
+    "file_admission_flow_in_manifest": false,
+    "client_read_in_manifest": false,
+    "directed_negative": "NOT_RUN"
+  },
+  "local_source_guards": [
+    58,
+    0,
+    0
+  ],
+  "strict_coverage_exit": 0,
+  "local_rust": "NOT_RUN",
+  "complete_local_review_archive": {
+    "bytes": 176573,
+    "sha256": "71f5c534b8040118d1819299879afd4821782567b915e44e2b0bf0a8f5ec17c0"
+  },
+  "formal_closures": 0,
+  "note": "Original source and host logs are referenced by exact Actions artifact IDs; the private record contains only the selected original test section, not the entire host log. The complete copied logs are in the review attachment. The production manifest verifies a limited skeleton scope, not directed native credential-export tests. No new production modification or CI trigger."
+}
