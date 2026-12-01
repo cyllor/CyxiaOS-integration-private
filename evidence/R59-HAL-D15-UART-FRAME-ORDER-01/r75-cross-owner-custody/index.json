@@ -1,0 +1,15 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "diagnostic_id": "R75-HAL-D15-CROSS-OWNER-CUSTODY-01",
+  "state": "READ_ONLY_DIAGNOSTIC_PENDING_MAIN_SERIAL_OWNERSHIP_NOT_FOR_INTEGRATION",
+  "base_head": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+  "base_tree": "13a49f005f55babbdbcb56b03ca3ebaf4d94dccf",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": "evidence.tar.xz",
+  "length": 5168,
+  "sha256": "57627270c00fc891c4572147a399ce803246050d48b24c6e912140e25fbe7e38",
+  "git_blob": "7eb7f12c9a0bd85e2f99c5b9863b61cf997b2185",
+  "manifest_members": 4,
+  "contract_sha256": "95db409d0eb2205d3fdf3664e226903b87396c4982e56bf97748bc7b0a5fb1b5",
+  "audit_sha256": "ccba3cc19412c35f1ea47675418132c37c3e0936e5b4f7853fdeebc665da70ab"
+}
