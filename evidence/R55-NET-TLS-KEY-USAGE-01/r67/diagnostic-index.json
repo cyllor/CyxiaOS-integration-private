@@ -1,0 +1,167 @@
+{
+  "schema": "cyxia-net-readonly-evidence/v1",
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "related_held_package": "R11-NET-01",
+  "diagnostic_id": "R67-NET-TCP-OPTION-BOUNDARY-READONLY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "910d3b00-bddc-832b-bc22-79775a9985ca",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "tree_sha": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "ledger_blob": "b9c905e936828de11159666e50d1ac18228b03a8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1; 安§4 SEC-N implementation contract, SEC-N09/14",
+    "F15 安§7.4"
+  ],
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "product_files_changed": [],
+  "authority_objects": [
+    "Existing TLS sender key usage/update/close only (no changes); R11 TCP/ingress read-only"
+  ],
+  "authorized_preimages": {
+    "crates/net-transport/src/tls_handshake_bound.rs": "c102eb10857ce9a71ba3b5e6540ce0adf2a12679",
+    "crates/net-transport/src/tls.rs": "42d02b638a85699168b37ca5069745d159e91376",
+    "crates/net-transport/tests/tls_local_security.rs": "d2c5e448727d79f7a66fd42a075bf12d670ef8ca"
+  },
+  "source_artifact": {
+    "id": 15496266832,
+    "sha256": "959bc9ebe0c435e4c4c4e17028e4e0d1d2a0c968781d562da205bea5cdd66637"
+  },
+  "remote_ci": {
+    "run": 46663435311,
+    "success": 7,
+    "total": 7
+  },
+  "local_regression": {
+    "passed": 280,
+    "rust": 96,
+    "python": 184,
+    "failed": 0,
+    "ignored": 0,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "diagnostic": {
+    "truncation_rejected": 58,
+    "checksum_single_bit_rejected": 352,
+    "other_malformed_rejected": 8,
+    "wire_cases": 6,
+    "red_cases": 4,
+    "red_exit": 1,
+    "run_exits": [
+      0,
+      0
+    ],
+    "compare_exit": 0,
+    "findings": [
+      "Actual SYNACK retains offered window scaling and/or SACK in three cases",
+      "MSS below 536 admitted and SYNACK emitted",
+      "SYN with payload admitted and SYNACK emitted, not proof of payload delivery; observation only"
+    ],
+    "limitations": "Host memory test port, actual production parser and Tcp; not EL0 isolation, NIC DMA, D12 admission or new native QEMU. Existing SynReceived state not counted as new defect."
+  },
+  "proofs": {
+    "production_green": "NOT_RUN",
+    "runtime_qemu_new": "NOT_RUN",
+    "static_el1_formal": "NOT_RUN",
+    "model_check": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "dependencies": [
+    "Main serial contract review TLS fallible pre-encryption admission and real key activation",
+    "Main explicitly reactivate R11 and reconcile original patch/evidence before TCP candidate; coordinate smoltcp interface and native ingress ownership"
+  ],
+  "archives": {
+    "diagnostic": {
+      "bytes": 5280,
+      "sha256": "ffc4dc3fc97a2bae5117200df21c2d4fe520c30ea5c2a6f377891d9b1decf458",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r67/tcp-diagnostic.part01.b64",
+          "commit": "52fb22a99b78e2bcf1c0f8dbda5c7a6fb1cd3a64",
+          "blob": "fcc85bacbdf4f9b251516d6b4c1e87a545270e67",
+          "encoded_bytes": 3520
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r67/tcp-diagnostic.part02.b64",
+          "commit": "d16cabd079a7d395c02f9367b706e6a323eb44a3",
+          "blob": "60089256c7a4a56158cd01d38bb7491d7508b25d",
+          "encoded_bytes": 3520
+        }
+      ],
+      "files": [
+        "tcp_option_boundary_probe.rs",
+        "probe-a.tsv",
+        "probe-b.tsv",
+        "probe-a.stderr",
+        "probe-b.stderr",
+        "probe-build.exit",
+        "probe-a.exit",
+        "probe-b.exit",
+        "probe-compare.exit",
+        "probe-build.log",
+        "observation_red.py",
+        "observation-red.log",
+        "observation-red.exit",
+        "source-audit.txt",
+        "source-tree.txt",
+        "scope.txt",
+        "reproduce.sh"
+      ]
+    },
+    "regression": {
+      "bytes": 11032,
+      "sha256": "19f554e8d6b29af2b678cbc4a7eb31839056c0f1504e739d1a292923fb94c939",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r67/regression.part01.b64",
+          "commit": "07c9c667cc20559f849ad5b4f5b9c10fbf78b511",
+          "blob": "4523c3b02ad46fcb052c5fb926c8d52ea423b686",
+          "encoded_bytes": 4904
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r67/regression.part02.b64",
+          "commit": "223d730d4e4710d5774ec784d452d588fa5f35dc",
+          "blob": "4a4cd13abaa2841b4773e400c593e4966d7aa3cb",
+          "encoded_bytes": 4904
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r67/regression.part03.b64",
+          "commit": "ea930a12f29ac1e82c863124f8bf359d3ef3f892",
+          "blob": "190a6eac116b00a5aaffac977789be53e6ea044a",
+          "encoded_bytes": 4904
+        }
+      ],
+      "files": [
+        "net.log",
+        "net.exit",
+        "local.log",
+        "local.exit",
+        "signer.log",
+        "signer.exit",
+        "python-static.log",
+        "python-static.exit",
+        "python-peer.log",
+        "python-peer.exit",
+        "toolchain.log",
+        "artifact-sha256.txt",
+        "rust.txt",
+        "cargo.txt",
+        "design-audit.json",
+        "audit_design.py"
+      ]
+    }
+  },
+  "readback": "All five encoded parts individually read back with exact content, lengths and original local Git blob identities. Concatenate each archive's ordered parts without newline and base64 decode, then check SHA256. No production patch."
+}
