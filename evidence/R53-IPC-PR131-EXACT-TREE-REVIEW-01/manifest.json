@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "package_id": "R53-IPC-PR131-EXACT-TREE-REVIEW-01",
+  "kind": "EVIDENCE_SUPPLEMENT_ONLY_DO_NOT_APPLY_TWICE",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "candidate_package": "R48-IPC-ACK-WAKE-PROGRESS-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "bfd4e0c1e9384f3f65e854b44a1248f9aeee5722",
+  "base_tree": "7fe88ed0a824568b4bf49306fc3a32123b814398",
+  "pr": 131,
+  "pr_head": "9710aad101cf9f1d1a667534410e7ab37cd7ba31",
+  "pr_ci_merge": "a7a51ba119d632e4fb109034e72c8a5ac18db6ae",
+  "ci_tree": "0789e83121ab9087156ba785507bead1fbb1948d",
+  "replayed_tree": "0789e83121ab9087156ba785507bead1fbb1948d",
+  "base_ci": 46551482772,
+  "candidate_ci": 46550734337,
+  "ci_jobs_each": {
+    "success": 7
+  },
+  "source_artifacts": [
+    15441312034,
+    15439689855
+  ],
+  "host_artifact": 15441700615,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 2.2.2",
+    "F04 8.5",
+    "SEC-S03",
+    "F15 proof categories"
+  ],
+  "original_patch": {
+    "ref": "7579453a75cf47807653a5458d0e3467af12cc67",
+    "bytes": 13361,
+    "sha256": "289b4c2b10624207ddc27c535a56fefb2a417820e2781738e578ea8d680b7f93",
+    "path": "candidates/R48-IPC-ACK-WAKE-PROGRESS-01/patch.diff"
+  },
+  "original_archive": {
+    "ref": "da03ca4f0ccb791459f9c619376de3805e20eb83",
+    "path": "evidence/R52-IPC-R50-FULL-EVIDENCE-01/R50-full.tar.xz.b64",
+    "decoded_bytes": 54080,
+    "sha256": "7954757dbffdd340c32f9b94a6140995a457ebc7a0854a6aab16517ffbc1f756",
+    "member_hashes_verified": 43
+  },
+  "new_evidence": {
+    "path": "evidence/R53-IPC-PR131-EXACT-TREE-REVIEW-01/supplement.tar.xz.b64",
+    "decoded_bytes": 2120,
+    "sha256": "209d86aaf04ec63dc8c61725e3cafcc8d4b9caebf05b4302b8dd1eb0989e7362",
+    "encoded_bytes": 2828,
+    "encoded_sha256": "16e99dc56ebd37be4da967a94a5def2ee7b9365d5d85345f53ecf41dbf880e3a",
+    "blob": "58881215cba82634299305a7fada11593a1567e5",
+    "contents": "complete external mixed wake probe and compile/run logs; original archive member hash output; replay log"
+  },
+  "new_execution": {
+    "rust_ipc": 30,
+    "python": 94,
+    "mixed_wake": 1,
+    "passed": 125,
+    "failed": 0,
+    "ignored": 0,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "new_red": "NOT_RUN",
+    "new_production_patch": false
+  },
+  "mixed_wake": {
+    "first_pass_attempts": 29,
+    "first_pass_success": 28,
+    "single_endpoint_retries": 64,
+    "messages_completed": 31,
+    "closed_message_retained": 1
+  },
+  "limits": [
+    "mock notification, authorization and completion-credit callbacks",
+    "no new native guest IPC, no physical evidence, no formal closure",
+    "PR remains draft pending main integration",
+    "supplement archive holds new mixed diagnostic and replay evidence; full new local regression archive not uploaded"
+  ],
+  "formal_closed": 0
+}
