@@ -1,0 +1,74 @@
+{
+  "package_id": "R65-IPC-RETIRED-ACK-AFTER-BATCH-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": "0861efa5-9a40-8326-b681-2f88eab4ae96",
+  "kind": "independent revalidation of existing immutable private patch, not a replacement or formal verdict",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "base_tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "candidate_tree": "3b8dc2615cc8575e7310025bc03de29457eac6a2",
+  "red_tree": "5faa01edbe1ff9a926653b219bc104b5eb8a4c4e",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 original §2.2.2",
+    "F04 original §8.5",
+    "SEC-S03",
+    "F11 policy expiry",
+    "F15 proof classification"
+  ],
+  "dispatch_merge": "70899b6886e57fb622674eaa492f79878cbd4ca8",
+  "ledger_blob": "b9c905e936828de11159666e50d1ac18228b03a8",
+  "original_private_commit": "f23032f91f479d51d5bd0696cab278fc08ceb34c",
+  "patch": {
+    "path": "candidates/R65-IPC-RETIRED-ACK-AFTER-BATCH-01/patch.diff",
+    "bytes": 10267,
+    "git_blob": "c83f57ca548b8cc240e4c1dad9fa29571713d332",
+    "sha256": "e292294824f4e1b636a3acc8d3c60262fa52d758bc880c36d4c91b974a98bcb1"
+  },
+  "evidence": {
+    "format": "tar.xz, base64 decode each chunk separately in numeric order and concatenate decoded bytes",
+    "decoded_bytes": 7676,
+    "sha256": "5e7e0957791426d36bbf3054c5763e92054ec26378e85b4dda1a23503b229ccc",
+    "members": 21,
+    "chunk_dir": "evidence/R65-IPC-RETIRED-ACK-AFTER-BATCH-01/recheck-0861efa5",
+    "chunks": [
+      {
+        "path": "tdd-000.b64",
+        "encoded_bytes": 4000,
+        "decoded_bytes": 3000,
+        "git_blob": "313d9cc0dbe7482b029c1807e97ae4178a6673b9",
+        "sha256": "0b86c6ab59e17bcff7c6b94fce473d4fdc85a0afc7576a077b52c6864ea6eb1c"
+      },
+      {
+        "path": "tdd-001.b64",
+        "encoded_bytes": 4000,
+        "decoded_bytes": 3000,
+        "git_blob": "20dc4ae7df23d031d7c61152def8bfd54771f682",
+        "sha256": "6f2152f2e864e1e7e8383044c6ab1dec818b1a605a7638c3db8be8dd2df24a8c"
+      },
+      {
+        "path": "tdd-002.b64",
+        "encoded_bytes": 2236,
+        "decoded_bytes": 1676,
+        "git_blob": "8636d9428745d85044e716159ad80a78aa0d8d0c",
+        "sha256": "53637c978d8f277b684bcbbcb135527abbe31f4bcdb7285574129e6b3ab4ea06"
+      }
+    ],
+    "inner_manifest": "private-recheck-index.json",
+    "coverage_full_log": "local only; strict checker exit recorded, Python unit raw output included"
+  },
+  "results": {
+    "red": "exit 101, 8 pass 4 fail, test-only tree",
+    "green": "exit 0, 35 pass (12/12/11), 0 fail, 0 ignored",
+    "unit": "exit 0, 5 pass",
+    "python": "exit 0, 113 pass",
+    "arm_core_build": "exit 0",
+    "x86_core_build": "exit 0",
+    "strict_coverage": "exit 0; no formal verdict",
+    "full_library": "NOT_RUN on exact original; alternate scratch broad run TIMEOUT",
+    "native_qemu": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "limitations": "Existing historical archive chunks preserved and not decompressed in this run. New archive contains actual independent recheck logs. No authorization to integrate, no public writes, no F12/F13 authority edits, no native proof claim. Another local alternative was not delivered as a candidate."
+}
