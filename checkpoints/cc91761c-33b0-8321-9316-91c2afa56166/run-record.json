@@ -1,0 +1,93 @@
+{
+  "round": "R71",
+  "run_id": "cc91761c-33b0-8321-9316-91c2afa56166",
+  "started_utc": "2026-12-01T18:54:40.660910Z",
+  "checkpoint_utc": "2026-12-01T19:11:39Z",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "historical_base": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "base": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "dev": "d85024dd8399427db92634caebfd9870af03a571",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_verification": {
+    "manifest_matches": 19,
+    "docx": 16,
+    "crc_members": 400,
+    "migrated_blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "ipc": {
+    "pr": 152,
+    "package": "R65-IPC-RETIRED-ACK-AFTER-BATCH-01",
+    "source_commit": "33b3e2385e8ed52ffab6a0c4cfafa014225a2909",
+    "merge": "d85024dd8399427db92634caebfd9870af03a571",
+    "tree": "4c267832811c5588a8c7d4e8401d003b4fc016bc",
+    "patch_sha256": "e292294824f4e1b636a3acc8d3c60262fa52d758bc880c36d4c91b974a98bcb1",
+    "archive_sha256": "5e7e0957791426d36bbf3054c5763e92054ec26378e85b4dda1a23503b229ccc",
+    "archive_inner": "not separately expanded; independent exact-tree RED/GREEN and CI used",
+    "red": "8 pass 4 expected fail exit 101",
+    "green": "12 pass exit 0",
+    "local_full_lib": "TIMEOUT no final exit status",
+    "ci_full_lib": "751 pass 0 failed 0 ignored",
+    "ci": [
+      46720941681,
+      46720926370
+    ],
+    "ci_artifacts": [
+      15527251026,
+      15526898094
+    ],
+    "postmerge_ci": 46723048266,
+    "L1": "MERGED",
+    "L2": "NOT_READY: signed production blocking IPC and proof debt"
+  },
+  "f13": {
+    "pr": 153,
+    "package": "R69-F13-FILE-AUTH-EXPORT-BINDING-01",
+    "original": "1e92a5a35b9cb7a3a07d8befe5649a2851bb4fe2",
+    "head": "bf6ce09be1fc872d681cebf98732685c49f0da32",
+    "tree": "a0b713a1337ed8a866148ceab34d2df04f6da3db",
+    "patch_sha256": "857aa928804d42b33e903f5827c01654adab2de02146a446a4ecb151edf17e9c",
+    "archive_sha256": "6406d59d3f4a3f326663ff05eb742e848e6fb4c58b20ef060fd616236a0b9e5f",
+    "red": "2 pass 4 expected fail exit 101",
+    "regression": "29 pass 1 ignored exit 0; 58 guards pass",
+    "prior_ci": [
+      46721790929,
+      46721776884
+    ],
+    "failure": "rustfmt test file lines 1175/1182 exit 1",
+    "fix": "layout only; synchronized IPC merge; 8 passed 1 ignored exit 0",
+    "new_ci": 46723453440,
+    "L1": "DRAFT"
+  },
+  "attest": {
+    "pr": 149,
+    "head": "813b76443f0dc4502e0a0f9889d11661a13a5e50",
+    "tree": "776ae61ad3cf8a0eaeb172c04098993b25a1c2fc",
+    "regression": "164 pass exit 0, AST equality, 8 receipt boundary observations",
+    "ci": [
+      46722308316,
+      46722294539
+    ],
+    "L1": "DRAFT; now base behind IPC merge"
+  },
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "NOT_RUN"
+  },
+  "L1_merges": 1,
+  "L2_merges": 0,
+  "L3_closures": 0,
+  "local_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "blocked": [
+    "F13 new CI and native caller applicability",
+    "QEMU provenance latest base sync and CI",
+    "F12 resource recovery, HAL FDT, final generation owner exit, TCP TIME_WAIT, complete cluster retirement",
+    "G0/G1/G4/G5"
+  ],
+  "next": "Re-read PR153 corrected CI and PR149, verify latest base, integrate only eligible L1 increments. Verify new specialist evidence and dispatch boundaries."
+}
