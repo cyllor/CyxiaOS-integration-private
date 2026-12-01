@@ -1,0 +1,38 @@
+{
+  "package_id": "R66-F14-IRQ-PHASE-INVARIANTS-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "60efe462-8d78-8322-80d8-431adfdf16ca",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_head": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "ci_source": "32c7c2ea40a253fdfcb9f48c52701dfe387365b7",
+  "tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F12 3.2/3.5, F08 8.6, F14 8.14/10, F15 11.6/11.6.1",
+  "archive_format": "Concatenate parts then base64 decode to tar.xz",
+  "archive_bytes": 4936,
+  "archive_sha256": "382d6adca95f464e1c8f5c49d74d0d909d5c942e3d5d1d147da832cf8ac1afd4",
+  "parts": [
+    {
+      "path": "evidence/R66-F14-IRQ-PHASE-INVARIANTS-01/part-00.b64",
+      "bytes": 2500,
+      "sha256": "cff24cae295ffbc85c91d866e40de6cb83819f9f2a9c3b87a2a08d64e1f29a86",
+      "blob": "08b164614935ad1fe321f397e0849093cdd3c4be"
+    },
+    {
+      "path": "evidence/R66-F14-IRQ-PHASE-INVARIANTS-01/part-01.b64",
+      "bytes": 2500,
+      "sha256": "a86c64387b088bd63d8529b997087c2cfeba9e7064c20da88b89c8e93f0aa2a4",
+      "blob": "f0e229bf0999ef4b8b29d91f41558f01711a0a2f"
+    },
+    {
+      "path": "evidence/R66-F14-IRQ-PHASE-INVARIANTS-01/part-02.b64",
+      "bytes": 1584,
+      "sha256": "536df705d5e44b4ee15e692d15e1963f821db9c848089a5225dabc1073319506",
+      "blob": "a7ded2d98bbf60eb8882b288c8c150e83339f456"
+    }
+  ],
+  "scope": "IRQ1 original complete stopped timing/counts/scratch bytes, decoded UART, summary, independent diagnostic code and logs. All six mutation families exercised on IRQ1; 16 across all three runs. Full QMP and other runs are not in this focused archive.",
+  "patch": null,
+  "formal_closures": 0
+}
