@@ -1,0 +1,96 @@
+{
+  "schema": "cyxia-diagnostic-evidence-index/v1",
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R57-NET-TLS-KEY-EPOCH-CONTRACT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "63112778-4bd8-832f-86ef-d6b24a8a1ce7",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "6bfe0e5e05cc8cdde7a9336e0a4412afdb44fd92",
+  "base_tree": "89a6c269f58860d881daaf60cd15a8a0d0db59d7",
+  "ledger_blob": "4ff9eb1aefead732e9efbe82e1cd116cc07ef242",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 主§2.4/2.4.1; 安§4 SEC-N12; F13 安§0.8",
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "candidate_patch": null,
+  "integrable": false,
+  "source_artifact": {
+    "id": 15455107256,
+    "sha256": "069297aace5f9d18645fd659bf94d2e6f7437d085a82c48db9f6d9fc49128b69"
+  },
+  "source_preimages": {
+    "crates/net-transport/src/tls_handshake_bound.rs": "c102eb10857ce9a71ba3b5e6540ce0adf2a12679",
+    "crates/net-transport/src/tls.rs": "42d02b638a85699168b37ca5069745d159e91376",
+    "crates/net-transport/tests/tls_local_security.rs": "d2c5e448727d79f7a66fd42a075bf12d670ef8ca"
+  },
+  "archive": {
+    "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r57/diagnostics.tar.xz.b64",
+    "commit": "74415276851ac13a383789834941b419068a1a21",
+    "encoding": "base64",
+    "encoded_bytes": 5912,
+    "decoded_bytes": 4432,
+    "decoded_sha256": "55729c69c24f2e066c33db340563f54c5d610b70c2f98cfcd6708ff5f21d33a1",
+    "decoded_git_blob": "ef836fbabc0f0c8c14c76a163d9bf97c3e638ec9",
+    "members": [
+      "deferred_update_visibility_probe.rs",
+      "deferred-a.tsv",
+      "deferred-b.tsv",
+      "deferred-a.exit",
+      "deferred-b.exit",
+      "deferred-compare.exit",
+      "record-limit.tsv",
+      "keyupdate-0.tsv",
+      "keyupdate-1000.tsv",
+      "record-limit.exit",
+      "keyupdate-0.exit",
+      "keyupdate-1000.exit",
+      "check_sec_n12_observations.py",
+      "observation-red.log",
+      "observation-red.exit"
+    ]
+  },
+  "results": {
+    "host_regression": {
+      "passed": 280,
+      "failed": 0,
+      "ignored": 0,
+      "scope": "local full logs in downloadable report; not part of this compact private archive"
+    },
+    "observational_RED": {
+      "passed": 0,
+      "failed": 3,
+      "exit": 1,
+      "scope": "actual captured production component output, not a candidate TDD GREEN"
+    },
+    "deferred_response": {
+      "executions": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "same_output": true
+    },
+    "production_patch_GREEN": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "CI": {
+      "run_id": 46581571175,
+      "jobs_success": 7
+    }
+  },
+  "blocker": "rustls 0.23.45 unbuffered process_tls_records may encrypt a peer-requested KeyUpdate response and install the next send key before any returned output. The next outgoing application write can expose the deferred response. The outer protected header matches a 5-byte application record. MessageEncrypter::encrypt Err is unwrapped in RecordLayer. The existing public API exposes neither a session-bound fallible sender pre-admission nor the actual key-install event. Request main-owned serial interface review; no shared interface/provider/vendor edits.",
+  "reproduce": {
+    "toolchain_artifacts": [
+      15278195601,
+      15277573558,
+      15277982468,
+      15278056906
+    ],
+    "commands": [
+      "cargo test --locked --offline -p cyxia-net-transport --features tls",
+      "rustc --edition=2024 deferred_update_visibility_probe.rs -L dependency=$CARGO_TARGET_DIR/debug/deps --extern cyxia_net_transport=<compiled rlib> --extern rustls=<compiled rlib> -o probe (set CYXIA_SOURCE to exact tree)",
+      "./probe",
+      "python -B check_sec_n12_observations.py"
+    ],
+    "note": "Decode archive, verify SHA-256, extract. Existing captured RED evaluator is intentionally exit 1. Full older probes and local regression logs are in the report ZIP, not this compact archive."
+  }
+}
