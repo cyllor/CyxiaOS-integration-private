@@ -1,0 +1,93 @@
+{
+  "type": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "package_id": "R53-FS-GC-UNKNOWN-REOPEN-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "361ca0ea-1e84-832d-bc9f-cc5b8605eeff",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "source_tree": "f566801bc247581ed6769013ac822361c9bd9d3f",
+  "source_artifact": 15445433464,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.5,9.7, SEC-F05/F09",
+    "F06 9.8.2,9.8.4",
+    "F15 V30-08/V30-09/V301-07"
+  ],
+  "authority": "R15-FS-NATIVE-REOPEN-01 read-only diagnostic/test lane, empty product file whitelist",
+  "production_patch": null,
+  "production_files_changed": [],
+  "archive": {
+    "name": "R53-FS-GC-UNKNOWN-REOPEN.tar.xz",
+    "encoding": "base64 per part; decode separately and concatenate in numeric order",
+    "bytes": 15908,
+    "sha256": "caaefb969c85fe492e6d04272546d1f1c6a2f93dea7d61175e4654b02de18415",
+    "parts": [
+      {
+        "path": "evidence/R53-FS-GC-UNKNOWN-REOPEN-01/part000.b64",
+        "bytes": 2000,
+        "sha256": "fbe39b236a07f816596af9dc8aee6fdaefa60245348c3c85f7f94ea7e27577da",
+        "verified": true
+      },
+      {
+        "path": "evidence/R53-FS-GC-UNKNOWN-REOPEN-01/part001.b64",
+        "bytes": 2000,
+        "sha256": "74a7654851ed7489c5267cda185ec5dc0330f8345992789299c9bbd729590c61",
+        "verified": true
+      },
+      {
+        "path": "evidence/R53-FS-GC-UNKNOWN-REOPEN-01/part002.b64",
+        "bytes": 2000,
+        "sha256": "32b1947e2aa1e92b8d5e1777bfd9fa7f6799351f012b8873cd61f8c719c1a40a",
+        "verified": true
+      },
+      {
+        "path": "evidence/R53-FS-GC-UNKNOWN-REOPEN-01/part003.b64",
+        "bytes": 2000,
+        "sha256": "dcd2ac2fd6f9112a20509b460f19ee671ee8f68853de9c8e4386cc4114f62809",
+        "verified": true
+      },
+      {
+        "path": "evidence/R53-FS-GC-UNKNOWN-REOPEN-01/part004.b64",
+        "bytes": 2000,
+        "sha256": "8d4ff069f2ef2962863067f695e820eafeefe30432f962a938661ca8f598ef99",
+        "verified": true
+      },
+      {
+        "path": "evidence/R53-FS-GC-UNKNOWN-REOPEN-01/part005.b64",
+        "bytes": 2000,
+        "sha256": "923cd758be9aecea017ed9a6231194f78eada28690c114d4d7b7aa23c98ba40e",
+        "verified": true
+      },
+      {
+        "path": "evidence/R53-FS-GC-UNKNOWN-REOPEN-01/part006.b64",
+        "bytes": 2000,
+        "sha256": "42f1caae040cea95a40c747c01e331fa44c44f1bbc0d0329e57a0d10e4f54159",
+        "verified": true
+      },
+      {
+        "path": "evidence/R53-FS-GC-UNKNOWN-REOPEN-01/part007.b64",
+        "bytes": 1908,
+        "sha256": "4fa563e2e76150d86e735fee9f1f2915b0639ab1bbbc8a148fb31d5adae87386",
+        "verified": true
+      }
+    ]
+  },
+  "results": {
+    "normal_controls": 3,
+    "fault_matrix": 15,
+    "retries": 6,
+    "python_pass": 71,
+    "rust_pass": 12,
+    "completed_regression_failed": 0,
+    "completed_regression_ignored": 0,
+    "fault_and_recover_writes": 291,
+    "fault_and_recover_sync_all": 57,
+    "unknown_no_handoff": 15,
+    "first_rust_test_attempt": "tool timeout; subsequent run exit 0",
+    "native_qemu": "NOT_RUN; verified binary version check exited 127 (libfdt.so.1 and libslirp.so.0 absent)",
+    "physical": "NOT_RUN",
+    "formal_closed": 0,
+    "red_green": "N/A no product changes"
+  },
+  "limitations": "Host file I/O and actual sync_all through product core, test ACL and quiescence callback, injected lost completion or no COMMIT write. No production allocator proof or native FLUSH, no G1 schema freeze, no segmented GC implementation. Whole log archive contains source, commands, logs, hashes, and repro scripts. Never use as production authorization."
+}
