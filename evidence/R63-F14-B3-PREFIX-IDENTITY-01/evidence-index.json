@@ -1,0 +1,33 @@
+{
+  "package_id": "R63-F14-B3-PREFIX-IDENTITY-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "base_sha": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "55bca168-072c-8322-be5e-8bed4b2dfb17",
+  "archive": "focus.tar.xz",
+  "encoding": "concatenate part files in order, then base64 decode",
+  "archive_bytes": 5580,
+  "archive_sha256": "aeb4c9794e0c3714f0d524082ff47bcce79392bd5471b97797b60bf60bccf969",
+  "files": [
+    {
+      "path": "part-00.b64",
+      "bytes": 2800,
+      "sha256": "2fb4106a4148870acdb56853973f83c67d821fc62067c108bae192f8ca5d9c45",
+      "blob": "a360ccf156e0b052f5bcd2d55861bb7a4487699e"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 2800,
+      "sha256": "f8249cd3f4a5773d2d57f201915b14417efdc2817eaa63678ad51afc60882f78",
+      "blob": "aaff54551d975e63807928bdf026bb3b2369ea52"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 1840,
+      "sha256": "97fd8f259c2f6c30fd6329f8926a825cd413c55c86b55ec1b97dbdc762b07208",
+      "blob": "49513f342d196e1816eb92738f4f92c68d40e4d0"
+    }
+  ],
+  "scope": "Synthetic B3 prefix/whole-window identity counterexamples and independent replay. No production patch. Native QEMU timing archives not included in this focused private archive."
+}
