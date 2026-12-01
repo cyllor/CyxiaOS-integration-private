@@ -1,0 +1,50 @@
+{
+  "package_id": "R53-F14-REOPEN-BACKEND-EIO-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "90880034-787c-8326-b076-8a1c10fb8a93",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "bfd4e0c1e9384f3f65e854b44a1248f9aeee5722",
+  "ci_source_commit": "5ec4cb9e1dd690fd49a102d7626f6345649dc0a5",
+  "source_tree": "7fe88ed0a824568b4bf49306fc3a32123b814398",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "FOCUSED_DIAGNOSTIC_EVIDENCE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "archive": {
+    "name": "focus.tar.xz",
+    "bytes": 8932,
+    "sha256": "fd38a132c6f2af96b39924acfbd16e7776eba1c99a8e22ac547ae33dedc2a129",
+    "encoded_bytes": 11912,
+    "files": [
+      {
+        "path": "evidence/R53-F14-REOPEN-BACKEND-EIO-01/focus-part-00.b64",
+        "bytes": 2978,
+        "sha256": "6d6b1c194d5aea4128d86a8c5d78a538290e6fa2d6406a7452542441d8b4a91a"
+      },
+      {
+        "path": "evidence/R53-F14-REOPEN-BACKEND-EIO-01/focus-part-01.b64",
+        "bytes": 2978,
+        "sha256": "e5327ab687d40713c6f2f671a7a9a890353e4a6f90a8aad0290639cfdcb5b6e6"
+      },
+      {
+        "path": "evidence/R53-F14-REOPEN-BACKEND-EIO-01/focus-part-02.b64",
+        "bytes": 2978,
+        "sha256": "314272b5203b2d7f9c6b05a033bdc5f25ae302c5cb943448327df39bbb478be8"
+      },
+      {
+        "path": "evidence/R53-F14-REOPEN-BACKEND-EIO-01/focus-part-03.b64",
+        "bytes": 2978,
+        "sha256": "fabaa8abc0d2993d31f783fcbba7a97ad37ab92872170d66fda87275b5a64dc6"
+      }
+    ]
+  },
+  "replay": [
+    "Concatenate parts in numeric order, then base64 -d > focus.tar.xz",
+    "sha256sum focus.tar.xz",
+    "tar -xJf focus.tar.xz",
+    "sha256sum -c SHA256SUMS in extracted directory",
+    "python -B focus_replay.py ."
+  ],
+  "actual": "Three reopen failures; two traced QEMU backend EIOs per reopen; actual scratch O_DIRECT 2048-byte reads EIO vs buffered and 4096-byte direct success; independent synthetic host reproduction. Guest fail-closed. Not physical proof.",
+  "production_changes": 0,
+  "formal_closures": 0,
+  "full_run_private_transfer": false
+}
