@@ -1,0 +1,186 @@
+{
+  "kind": "SUPPLEMENTAL_INDEPENDENT_REVALIDATION_AND_RAW_LOG_RECOVERY",
+  "integration_eligible": false,
+  "package_id": "R54-F13-RECOVERY-AUDIT-WATERMARK-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": "cd9b5ca1-f46c-832b-9913-9d2273d7cb25",
+  "source_repo": "cyllor/CyxiaOS",
+  "observed_head": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "actual_test_base": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "source_tree": "5b4873ed400f32ed9e0cf2cd9742c92bb2e365b8",
+  "red_tree": "9596e7c2670608d4f65835530659e53b8ca2fc4e",
+  "green_tree": "548ac3b93b8a0b19143f66ae6af60dc5121f03c8",
+  "source_artifact": 15469646039,
+  "source_artifact_sha256": "5a2ef381ed9f80552c717b4b7df08a22c0be3c9ac45b15f990730a3ac11b86f8",
+  "source_files": 3393,
+  "toolchain": {
+    "version": "Rust/Cargo 1.95.0",
+    "artifact_ids": [
+      15277573558,
+      15277982468,
+      15278056906,
+      15278195601
+    ],
+    "internal_sha256": "4/4 pass"
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F13 main 13.12–13.12.1 and security 0.9; scope is recovery-class three stopped-writer audit records only",
+  "design_verified": {
+    "F13": "477a95b04e0a97e244f95aaaa0288e8207a428c0673bbaf9b9ffdf66b63ac11f",
+    "index": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+    "mapping": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+    "docx_crc_members": 25,
+    "docx_tables": 16,
+    "docx_paragraphs": 1229,
+    "migrated_blocks": 984,
+    "source_tables": 129,
+    "heading_index": 218,
+    "stable_test_ids": 127
+  },
+  "original_candidate": {
+    "commit": "7c95d02a6489143b67d152a127e3575cfbc6dd91",
+    "patch_path": "candidates/R54-F13-RECOVERY-AUDIT-WATERMARK-01/patch.diff",
+    "patch_bytes": 11335,
+    "patch_sha256": "8f4797b5cdc5da6f47b41eec571ed93501407665556a3874b96b9ea6fac8c725",
+    "patch_git_blob": "60c25fb78016a4c3c9616914f9bc5282d583ba63",
+    "original_patch_unchanged": true,
+    "original_manifest_unchanged": true,
+    "whitelist": [
+      "kernel/src/arch/aarch64/production/observations/audit_record.rs",
+      "tools/test_v0301_volatile_audit_custody.py",
+      "tools/v0301_volatile_audit_custody_probe.rs"
+    ],
+    "production_preimage": "35de22fb483dfe0af4b7c75f7a99abd25548f273"
+  },
+  "ci_observed": [
+    {
+      "run": 46612612360,
+      "scope": "existing base",
+      "success": 7
+    },
+    {
+      "run": 46603994691,
+      "scope": "existing PR140, not exact rebased worker tree",
+      "success": 7
+    }
+  ],
+  "pr140": {
+    "state": "open draft",
+    "merged": false,
+    "head": "7ed6a1e4c619390452e08a485a669d211ab70f2b"
+  },
+  "tests": {
+    "red": {
+      "pass": 2,
+      "fail": 2,
+      "ignored": 0,
+      "rust_exit": 101,
+      "python_exit": 1
+    },
+    "green": {
+      "pass": 4,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0,
+      "repeat_exit": 0
+    },
+    "full_core": {
+      "pass": 767,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "initial_full_core": {
+      "outer_exit": "NOT_COLLECTED_TOOL_TIMEOUT",
+      "counted": false
+    },
+    "adjacent_rust": {
+      "pass": 64,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "guard": {
+      "pass": 58,
+      "fail": 0,
+      "exit": 0
+    },
+    "coverage": {
+      "exit": 0,
+      "formal_verdict": "NOT_RUN"
+    },
+    "native_directed": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "files": [
+    {
+      "path": "r57-full-core-confirm.log",
+      "bytes": 77324,
+      "sha256": "1122329aebee0427d422744d5acf26249e7c55cab752a257b2b9921ca80ee3c4",
+      "test_tree": "2a78ae05b1b070a5e336743d06327b6fefb6f796",
+      "source": "R57 original raw independent revalidation log"
+    },
+    {
+      "path": "r58-full-core-repeat.log",
+      "bytes": 77316,
+      "sha256": "9cf87a78087285ee519e77dad79e6cf54c739734a771e1989028959c9c897bce",
+      "test_tree": "bbadb7d6eb612cff98c38ae1819de815c8bcddee",
+      "source": "R58 original raw independent revalidation log"
+    },
+    {
+      "path": "r59-full-core.log",
+      "bytes": 77760,
+      "sha256": "9a6a7bc82a987b56452e83418bccd964c9f2c7efeeadb33613c62b9cd37ea575",
+      "test_tree": "a3a000b44233433d58a15412973c3864981e576c",
+      "source": "R59 original raw independent revalidation log"
+    },
+    {
+      "path": "r60-full-core.log",
+      "bytes": 77670,
+      "sha256": "988adbeb3fc17fc09838437424b329c4603a806fc52f4f46aa236c82c5e5bb3e",
+      "test_tree": "548ac3b93b8a0b19143f66ae6af60dc5121f03c8",
+      "source": "R60 actual local raw log, exact lossless line-delta transport matched local SHA256"
+    },
+    {
+      "path": "coverage.log",
+      "bytes": 84544,
+      "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+      "source": "Exact identical bytes in R57/R58/R59 ZIPs and R60 actual local run. Deterministic source rendering for transport was independently hash-matched to these raw bytes."
+    },
+    {
+      "path": "current-tests.tar.xz.b64",
+      "encoding": "base64 of tar.xz",
+      "decoded_bytes": 3960,
+      "decoded_sha256": "97ab17abe5d821f15acf4e1d311d7036544ff275d7f9d548488612b2b5fd4162",
+      "members": [
+        "red.log",
+        "red.exit",
+        "green.log",
+        "green.exit",
+        "green-repeat.log",
+        "green-repeat.exit",
+        "adjacent.log",
+        "adjacent.exit",
+        "guard.log",
+        "guard.exit",
+        "coverage.exit",
+        "full-core.exit",
+        "run.sh",
+        "green.tree",
+        "green-restored.tree",
+        "red.tree",
+        "tree.log",
+        "tree.exit"
+      ]
+    },
+    {
+      "path": "full-core-no-outer-exit.log",
+      "bytes": 77760,
+      "sha256": "93055a2b0fb6ba2ccd5a0485d56bcef6f5d42f3c181d6d0731b2dc1619598d80",
+      "counted": false,
+      "source": "R60 initial run stdout, no outer exit; not counted"
+    }
+  ],
+  "historical_limit": "Original interrupted pre-R57 auxiliary log filenames recorded in original index.json (coverage.log, rebased-coverage.log, rebased-full-core-repeat.log, rebased-full-core.log) are not claimed recovered by filename or exact historical provenance. R57/R58/R59 original revalidation logs and R60 new exact-tree logs have been durably recovered and independently read back byte-for-byte. Main must decide whether supplementary evidence satisfies the outstanding historical handoff and re-run any necessary gate. No new production patch, no public write/PR/CI, no takeover/CAP_GRANT or scope expansion."
+}
