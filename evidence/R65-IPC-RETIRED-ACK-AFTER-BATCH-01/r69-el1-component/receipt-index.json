@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "package_id": "R65-IPC-RETIRED-ACK-AFTER-BATCH-01",
+  "evidence_id": "R69-IPC-R65-EL1-ACK-REPLAY-01",
+  "classification": "FREESTANDING_AARCH64_QEMU_PRODUCT_COMPONENT_RED_GREEN_NOT_PRODUCTION_IPC",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "base_tree": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+  "candidate_tree": "10bbe2eed74f9ca34ed89ac086bd826768c97439",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "original_patch_sha256": "e292294824f4e1b636a3acc8d3c60262fa52d758bc880c36d4c91b974a98bcb1",
+  "original_patch_blob": "c83f57ca548b8cc240e4c1dad9fa29571713d332",
+  "source_artifact": 15510364386,
+  "archive_format": "tar.xz",
+  "decode": "Decode each base64 file independently, concatenate decoded bytes in order, then verify full digest and extract. Internal ev/SHA256SUMS. 24 archive members.",
+  "archive_bytes": 10716,
+  "archive_sha256": "13f1b041f08d720aed1975915e6219c6addb242711722d2a4b6f23b3016817ba",
+  "archive_members": 24,
+  "parts": [
+    {
+      "path": "evidence/R65-IPC-RETIRED-ACK-AFTER-BATCH-01/r69-el1-component/focused-000.b64",
+      "decoded_bytes": 2700,
+      "sha256": "dd58cee34ac1c51d57294a9ea83ded00b747041e8af469a1dbd9ce0dc6cc6b72",
+      "git_blob": "a04419a4d2034a0748c8c065bf9ac070d2158ee4"
+    },
+    {
+      "path": "evidence/R65-IPC-RETIRED-ACK-AFTER-BATCH-01/r69-el1-component/focused-001.b64",
+      "decoded_bytes": 2700,
+      "sha256": "ef1ddd728829db77b265ac49cbd0c1c2fba24a21bd9ee299f30951a175b35822",
+      "git_blob": "00770b9765e6448133915f2430c7760e6562d64f"
+    },
+    {
+      "path": "evidence/R65-IPC-RETIRED-ACK-AFTER-BATCH-01/r69-el1-component/focused-002.b64",
+      "decoded_bytes": 2700,
+      "sha256": "63593f57a943be892ab53eeef2476f61a8f88b61fcfad92609ef5a90c4d57c4f",
+      "git_blob": "3b11256c996ebd26b74a8651752313ee8661a5a5"
+    },
+    {
+      "path": "evidence/R65-IPC-RETIRED-ACK-AFTER-BATCH-01/r69-el1-component/focused-003.b64",
+      "decoded_bytes": 2616,
+      "sha256": "1bd7939e65314b8d9a3d0664df18b0dacac5857257f0784b89d7a68788957ef0",
+      "git_blob": "202060e7040cbe8a4f9105affb704c2315d8b8ef"
+    }
+  ],
+  "tests": {
+    "host": {
+      "pass": 35,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "qemu_red": {
+      "pass": 0,
+      "fail": 4,
+      "exit": 1
+    },
+    "qemu_green": {
+      "pass": 4,
+      "fail": 0,
+      "exit": 0
+    },
+    "wrap_messages": 192,
+    "wrap_batches": 48,
+    "wrap_replays": 384
+  },
+  "elf_sha256": {
+    "base": "ed5ac06dce55f987b3518bebdf6f3f4cfc5a8dc6e477412c9549a83f38a170ab",
+    "candidate": "4389c320b71bc126cede634ee9b144b2767b32eaa2628d25b6af242ad116a0c0"
+  },
+  "limitations": "CPU1 EL1 standalone component probe, no CyxiaOS boot or EL0/production signed IPC. Auth, copy and credit callbacks simulated. No new patch, no formal closure. Full ELF binaries local only. Raw diagnostic source, commands, QEMU, host and build logs included. Full coverage log omitted from private payload because it contains design excerpts.",
+  "previous_receipt": "8ed90e776fa105405d5fe1f6346078caac2edc10"
+}
