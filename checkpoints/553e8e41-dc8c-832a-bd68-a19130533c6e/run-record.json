@@ -1,0 +1,107 @@
+{
+  "round": "R70",
+  "run_id": "553e8e41-dc8c-832a-bd68-a19130533c6e",
+  "start_utc": "2026-12-01T17:57:03Z",
+  "checkpoint_utc": "2026-12-01T18:10:12Z",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "base_dev": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "dev_after": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "dev_tree": "fb85ffd66a9f3b487022b52ffda100ee5dce05be",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_check": {
+    "manifest_sha256": "b00a3f60efb194257327f94c31d9356acbcb569e0855b5e057df9c5b919879cc",
+    "matched": 19,
+    "docx_parsed": 16,
+    "archive_members": 400,
+    "body_blocks": 984,
+    "tables": 129,
+    "clauses": 218,
+    "stable_ids": 127,
+    "strict_coverage": {
+      "exit": 0,
+      "HOST": 82,
+      "FIXTURE": 45,
+      "GAP": 0,
+      "formal": "NOT_RUN"
+    }
+  },
+  "pr151": {
+    "merged": "233dc8c507f9d93b6ad3e0dc975f50c4a6a4dab6",
+    "tree": "5d77c3c82b616ab7d06536eb83d1ef9b3625bbf2",
+    "ci": [
+      46699446896,
+      46699428082,
+      46709453742
+    ],
+    "classification": "L1 dispatch only",
+    "assignments": [
+      "F12 page_transfer recovery headroom",
+      "HAL fixed FDT reservation bounds",
+      "F13 file execution credential binding"
+    ],
+    "packages": 70,
+    "whitelist_paths": 52,
+    "dag_edges": 54
+  },
+  "pr150": {
+    "merged": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+    "head": "e67ead457f05ba3c4440036173818003244f76a2",
+    "tree": "fb85ffd66a9f3b487022b52ffda100ee5dce05be",
+    "ci": [
+      46709628666,
+      46709613395
+    ],
+    "post_ci": 46711440760,
+    "post_status": "in_progress",
+    "red_exit": 1,
+    "green": 4,
+    "wide_pass": 147,
+    "owner_negative_base": 3,
+    "owner_negative_candidate": 3,
+    "debt": "existing historical Supervisor false rejection remains; earlier precheck unchanged, separate L1 scope; no formal pass"
+  },
+  "pr152": {
+    "head": "35864f42f0848a807d95a6ee82c7c429beeae7fc",
+    "tree": "606deec8ec20b2cc2e68488687baf1026f617ec8",
+    "base": "233dc8c507f9d93b6ad3e0dc975f50c4a6a4dab6",
+    "ci": [
+      46710794206,
+      46710778838
+    ],
+    "status": "draft/CI in progress; refresh base after PR150 merge",
+    "red_exit": 101,
+    "green_pass": 35,
+    "lib_pass": 751,
+    "arm_exit": 0,
+    "x86_exit": 0,
+    "patch_sha256": "e292294824f4e1b636a3acc8d3c60262fa52d758bc880c36d4c91b974a98bcb1",
+    "original_private_commit": "41d355fbb6e53570d17ea243bdc3cab9f639b61e",
+    "original_patch_path": "candidates/R65-IPC-RETIRED-ACK-AFTER-BATCH-01/patch.diff",
+    "specialist_patched_receipt": "08dc84de47d7434fdc2ff034b7f5ea936d131d12",
+    "specialist_stock_receipt": "cfe8ef4b4169fd8e9ba25521c415b9743b3ecbf7",
+    "debt": "ordinary signed production wiring and original archive member verification; component-only"
+  },
+  "pr149": {
+    "status": "draft; historical checker receipt and support dependency identity unresolved; no deletion claim"
+  },
+  "toolchain": {
+    "run": 46181405652,
+    "source_artifact": 15517305082,
+    "rust": "1.95.0",
+    "local_direct_git": "DNS failed exit 128",
+    "local_qemu": "NOT_RUN"
+  },
+  "counts": {
+    "L1": 2,
+    "L2": 0,
+    "L3": 0
+  },
+  "formal": "DRAFT; G0 pending; G1 NOT_READY; G4-QEMU/G5-ARCH NOT_RUN; complete de-clustering not achieved",
+  "local_evidence": {
+    "filename": "CyxDev-R70-evidence.zip",
+    "bytes": 33508,
+    "sha256": "881684658ba54330cc9ff1c88d84449fbfca90d08d540a582b40d193802c6052",
+    "members": 28,
+    "private_upload": "NOT_RUN; local archive only"
+  }
+}
