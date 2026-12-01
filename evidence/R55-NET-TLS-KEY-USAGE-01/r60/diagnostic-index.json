@@ -1,0 +1,73 @@
+{
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R60-NET-EXACT-HEAD-ALPN-BOUNDARY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "562bd6e4-aa6c-832f-b693-f42123c08394",
+  "base_sha": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "tested_commit": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "tested_tree": "7daf7bbca018ffd3c098c4fd08a8f673b5567b46",
+  "ledger_blob": "329a978b1c6c9c5d15cb18a6e9b3ac928c0c1cef",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "SAD-00 main 1.1/1.3/1.4; F07 main 2.4/2.4.1, security 4 SEC-N12; F15 security 7.4",
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "production_changes": 0,
+  "ci": {
+    "run": 46597659036,
+    "conclusion": "7/7 success",
+    "source_artifact": 15461848328,
+    "source_zip_sha256": "7c7ff4fc36736fbbbb36818d9220827b89d1832471222c4cf11899404fb47d93",
+    "host_artifact": 15463135381,
+    "host_zip_sha256": "fcdcbf9a9e24477f561bcaeb7751f9ddd245011d91ca30f22f1b3c24dcd1a0fb"
+  },
+  "regression": {
+    "rust": 96,
+    "python": 184,
+    "pass": 280,
+    "fail": 0,
+    "ignore": 0,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "new_probe": {
+    "compile_exit": 0,
+    "run_exits": [
+      0,
+      0
+    ],
+    "cmp_exit": 0,
+    "cases": [
+      "local/local authenticates, Echo accepted",
+      "legacy/legacy authenticates and delivers 20 bytes but no Echo proof; Echo rejected Direction",
+      "local/legacy fails NoApplicationProtocol",
+      "legacy/local fails NoApplicationProtocol"
+    ],
+    "scope": "Host component only; no actual deployed legacy native endpoint proven. EL0 ARM resident and host Cargo dependency tree exit 0, no cluster crate or peer billing; net-transport tls still exposes historical constructor. Source guard currently requires legacy ALPN/re-export. Coordinate removal with single-node task; no new grant inferred."
+  },
+  "red": {
+    "exit": 1,
+    "failures": 3,
+    "observations": "1048577 protected application records with zero observed extra control records; sender response updates at same logical ms; 34 authenticated updates at 1000ms spacing. Previous outputs byte-identical. Host observation, no internal key instrumentation or formal verdict."
+  },
+  "green": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "required_sec_n12_proofs": [
+    "RUNTIME_QEMU",
+    "STATIC_EL1"
+  ],
+  "archive": {
+    "commit": "ee69404e27ccfd81ee51f733e4d5137b2139b8b1",
+    "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r60/probe.tar.xz.b64",
+    "decoded_bytes": 3320,
+    "sha256": "0a9c271bf44057ccf60a93d50f591ab3fe4e89047a54ffdec9c8926043f4df74",
+    "encoded_blob": "0761f608e465eb5e4f81d575e80b7bdaf154c8a4"
+  },
+  "limitations": "Private archive includes new complete probe source, raw outputs, exit codes, RED raw log and EL0 Cargo trees. Prior RED probe sources, all regression logs and full reproduce instructions in local evidence ZIP, not privately mirrored. Current source tree exact; three authorized blobs match. No shared/provider changes, pending serial approval; R11 read-only. No public writes or CI triggers. First execution request transport error, streaming unavailable, synchronous retry succeeded."
+}
