@@ -1,0 +1,39 @@
+{
+  "package_id": "R64-F14-IRQ-TIMING-SCOPE-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "observed_head": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "source_commit": "ac779ebc2624ac746f8d212929a78f1a4035a382",
+  "source_tree": "415a0cb9f60d83e679bc7fda21cd2f5ebdaf2a4b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "scope": "IRQ3 only: original stopped memory pages, QMP startup transcript, UART projection, report, exact identity and offline replay. Not a complete run UART stream, not all experiments, no patch, no physical claim.",
+  "archive_bytes": 5168,
+  "archive_sha256": "c1b07ed292dd262bb3d59a0e7b9efbe91ec68cfa777b8889812b1ce844218695",
+  "assembly": "decode each numbered part independently, concatenate in ascending order; tar -xJf; sha256sum -c SHA256SUMS; python -B replay.py",
+  "parts": [
+    {
+      "name": "part-00.b64",
+      "encoded_bytes": 2400,
+      "decoded_bytes": 1800,
+      "encoded_sha256": "b0081a531c5724bda2d3f58ed0ffc5e1b7af33c15e14608e9b9fea1fa956c303",
+      "decoded_sha256": "fdc6a945815a15fe633a0b547b910717c1667371dec6666e6fd5ecd9e6abe629",
+      "blob": "08ac2f769e6ae3fb8df7ecda85a40faf889aa815"
+    },
+    {
+      "name": "part-01.b64",
+      "encoded_bytes": 2400,
+      "decoded_bytes": 1800,
+      "encoded_sha256": "159ecc06e29f8b5f7a40c36996342f560263e0d0ea600acc391d36f50df3601f",
+      "decoded_sha256": "ae4fffc4d453cac4fd78f1aa7e977a7a42d1dd6de5c03e31ff28d88728dfa274",
+      "blob": "5f363104a9d9a3642081e1e8e0aa006de39673c2"
+    },
+    {
+      "name": "part-02.b64",
+      "encoded_bytes": 2092,
+      "decoded_bytes": 1568,
+      "encoded_sha256": "24d7d5dfd8a91076095c626ab86691b70cf17992767b740fbfe6928e7b34dcc1",
+      "decoded_sha256": "ba884344438d2d355ca437abd960d5a39b6647175e486fe816cf4ec67f4b51be",
+      "blob": "748b8193f73801f6763ede2144028797b3efbeb6"
+    }
+  ]
+}
