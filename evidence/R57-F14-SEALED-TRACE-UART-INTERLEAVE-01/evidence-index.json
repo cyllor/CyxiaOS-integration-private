@@ -1,0 +1,43 @@
+{
+  "package_id": "R57-F14-SEALED-TRACE-UART-INTERLEAVE-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "0d9a9d07-5f20-8326-957d-56c925d4a37d",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "6bfe0e5e05cc8cdde7a9336e0a4412afdb44fd92",
+  "tree_sha": "89a6c269f58860d881daaf60cd15a8a0d0db59d7",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F14 main 8.14/10/10.1/10.3",
+    "F15 main 11.6/11.6.1"
+  ],
+  "classification": "FOCUSED_FULL_RAW_UART_FAILURE_EVIDENCE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "production_patch": null,
+  "source_artifact_id": 15455107256,
+  "qemu_artifact_id": 15455865511,
+  "archive": {
+    "bytes": 4144,
+    "sha256": "617c5ffca8e05d63576ecb7fce49ae001e6329763be815b7ebfe28b23ad191af",
+    "encoding": "concatenate base64 text then decode",
+    "files": [
+      {
+        "path": "part-00.b64",
+        "bytes": 3000,
+        "sha256": "6f694ec597760253227b79a5a93f28cfd985c4d96cce32bab4a3798568261981"
+      },
+      {
+        "path": "part-01.b64",
+        "bytes": 2528,
+        "sha256": "acda7161a82781b8c03b6b042fd0eacc4b3ed93cb006098367cb830b1766eefa"
+      }
+    ]
+  },
+  "replay": "sha256sum -c SHA256SUMS; python -B focus_replay.py serial.bin --strict (exit 1); python -B focus_replay.py serial.bin (exit 0)",
+  "original_uart": {
+    "bytes": 6599,
+    "sha256": "c9f295668e291e1538bff1db338e745a65f4728344f92fff72bf1a3c1d95b5f6",
+    "valid_frames": 91,
+    "lost": 1,
+    "corrupt_bytes": 85
+  },
+  "limitations": "No acceptance upgrade. Raw UART remains invalid. No full two-stop traces in this remote focus. Local full evidence separate. No physical proof."
+}
