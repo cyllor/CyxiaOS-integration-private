@@ -1,0 +1,42 @@
+{
+  "package_id": "R53-F12-ROOT-VERSION-CUSTODY-01",
+  "original_candidate": "14d0e2dd6f7fadaf1835a31428dc54d7af7e63fc",
+  "delivery_state": "PARTIAL_EVIDENCE_DO_NOT_INTEGRATE",
+  "original_full_lib": {
+    "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r56/r55-full-lib.log",
+    "bytes": 77095,
+    "sha256": "155f941f0151bc7f990c23d24a139aed8ce7ee20d6d8ff5106a4dea73fe4aa81",
+    "git_blob": "b8001fbfd3139e0332027a396c373a9a2397fd6c",
+    "source_tree": "c8fe58158e4321afc6dde7d47046b33373a431be",
+    "passed": 761,
+    "failed": 0,
+    "ignored": 0,
+    "exit_code": 0,
+    "provenance": "R55 raw attachment reconstructed with exact Git blob comparison; not re-executed in R56"
+  },
+  "recheck": {
+    "base_sha": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+    "base_tree": "e3e0818e0d108f61a951343756ce905355da444a",
+    "candidate_tree": "ca1c9034629e899e96cc7fd0f7f9422a83a9cfa8",
+    "regression": {
+      "passed": 77,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0,
+      "sha256": "ad89ac10075dbb7ab8b1448b05e5b83a08b81cfc505160a16d2980117e927a06"
+    },
+    "strict_unit": {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0,
+      "sha256": "01ccd968911fe06833bfa58570b821f9bd0ecfa8c421f5d849aa2786c712a6ce"
+    },
+    "full_lib": "TIMEOUT, no exit obtained",
+    "coverage": {
+      "exit": 0,
+      "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+    }
+  },
+  "limitations": "New recheck raw logs and remaining R55 initial attempt and coverage logs not yet persisted here. Keep original manifest hold; no native or formal proof."
+}
