@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "package_id": "R69-F13-FILE-AUTH-EXPORT-BINDING-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/security/file_admission_flow_v1.rs",
+    "crates/kernel-core/src/security/file_fsync_v1.rs",
+    "crates/kernel-core/tests/file_transactions_v1.rs"
+  ],
+  "patch_sha256": "857aa928804d42b33e903f5827c01654adab2de02146a446a4ecb151edf17e9c",
+  "evidence_sha256": "6406d59d3f4a3f326663ff05eb742e848e6fb4c58b20ef060fd616236a0b9e5f",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --test file_transactions_v1 authorization_export -- --test-threads=2",
+      "exit_code": 101,
+      "source_tree_sha": "a90d2def41f6dcee0f4fa2abaa701fc2b365c0b7",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --test file_transactions_v1 authorization_export -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "bf312d32e039760e4051ea41414cde480042f84d",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --test file_transactions_v1 --test file_auth_wire --test v0301_capability --test v0301_native_lineage --test v0301_atomic_admission -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "bf312d32e039760e4051ea41414cde480042f84d",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools -p test_v19_native_security_source.py",
+      "exit_code": 0,
+      "source_tree_sha": "bf312d32e039760e4051ea41414cde480042f84d",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B tools/acceptance_coverage.py --strict",
+      "exit_code": 0,
+      "source_tree_sha": "bf312d32e039760e4051ea41414cde480042f84d",
+      "result": "PASS"
+    }
+  ]
+}
