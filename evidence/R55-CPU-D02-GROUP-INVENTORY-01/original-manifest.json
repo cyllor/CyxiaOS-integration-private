@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "package_id": "R55-CPU-D02-GROUP-INVENTORY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "d1ba3b930df6bbcbb995d65dc31887705e84c832",
+  "observed_development_head_at_start": "23bc4e9848d3e34b9aff58c22d55464d1bd36cf0",
+  "observed_development_head_at_end": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F02 主§8.2, 安§1 SEC-P01/P03/P06",
+    "F13 安§0.8/0.10",
+    "SAD-00 主§4.1–4.2"
+  ],
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/control_plane/d02_owner_v0199.rs",
+    "crates/prototype/src/domains/tasks/scheduler.rs",
+    "kernel/src/arch/aarch64/production/signed_business/task_services.rs"
+  ],
+  "patch_sha256": "bfeb7fc4905d95dce08f32ceb321fed8c7a627e915a35f3f11c998aa1052cee8",
+  "patch_bytes": 24007,
+  "evidence_sha256": "a275bb26d848e9175612ed36e71fad5f93524749fc2fe1cd3915cfd925086b08",
+  "evidence_bytes": 53872,
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -j4 -p cyxia-kernel-core --lib control_plane::d02_owner_v0199::tests::inventory_ -- --test-threads=2",
+      "exit_code": 101,
+      "source_tree_sha": "6369ceff5bb78e5a34913799686019a19ac5b1af",
+      "result": "FAIL",
+      "raw_log": "red.log"
+    },
+    {
+      "command": "cargo test --locked --offline -j4 -p cyxia-kernel-core --lib -- --test-threads=4",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS",
+      "raw_log": "final-lib.log"
+    },
+    {
+      "command": "cargo test --locked --offline -j4 -p cyxia-kernel-core --test v0301_d02_owner -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS",
+      "raw_log": "owner-integration.log"
+    },
+    {
+      "command": "cargo test --locked --offline -j4 -p cyxia-prototype --test domain_tasks --test domain_platform -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS",
+      "raw_log": "domain-regression.log"
+    },
+    {
+      "command": "cargo build --locked --offline -j4 -p cyxia-kernel-core -p cyxia-prototype --target aarch64-unknown-none-softfloat",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS",
+      "raw_log": "cross-aarch64-unknown-none-softfloat.log"
+    },
+    {
+      "command": "cargo build --locked --offline -j4 -p cyxia-kernel-core -p cyxia-prototype --target x86_64-unknown-none",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS",
+      "raw_log": "cross-x86_64-unknown-none.log"
+    },
+    {
+      "command": "rustfmt --edition 2024 --config skip_children=true --check (three assigned files)",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS",
+      "raw_log": "final-format.log"
+    }
+  ],
+  "status": "LOCAL_CANDIDATE_ONLY_PRIVATE_HANDOFF_NOT_VERIFIED",
+  "native_signed_build": "NOT_RUN",
+  "native_run": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0
+}

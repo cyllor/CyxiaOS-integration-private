@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "package_id": "R55-CPU-D02-GROUP-INVENTORY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "d1ba3b930df6bbcbb995d65dc31887705e84c832",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/control_plane/d02_owner_v0199.rs",
+    "crates/prototype/src/domains/tasks/scheduler.rs",
+    "kernel/src/arch/aarch64/production/signed_business/task_services.rs"
+  ],
+  "patch_sha256": "bfeb7fc4905d95dce08f32ceb321fed8c7a627e915a35f3f11c998aa1052cee8",
+  "evidence_sha256": "a275bb26d848e9175612ed36e71fad5f93524749fc2fe1cd3915cfd925086b08",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -j4 -p cyxia-kernel-core --lib control_plane::d02_owner_v0199::tests::inventory_ -- --test-threads=2",
+      "exit_code": 101,
+      "source_tree_sha": "6369ceff5bb78e5a34913799686019a19ac5b1af",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -j4 -p cyxia-kernel-core --lib -- --test-threads=4",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -j4 -p cyxia-kernel-core --test v0301_d02_owner -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -j4 -p cyxia-prototype --test domain_tasks --test domain_platform -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo build --locked --offline -j4 -p cyxia-kernel-core -p cyxia-prototype --target aarch64-unknown-none-softfloat",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo build --locked --offline -j4 -p cyxia-kernel-core -p cyxia-prototype --target x86_64-unknown-none",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS"
+    },
+    {
+      "command": "rustfmt --edition 2024 --config skip_children=true --check (three assigned files)",
+      "exit_code": 0,
+      "source_tree_sha": "5501638d49178913a7b83348dbe25c31b8dfd05c",
+      "result": "PASS"
+    }
+  ]
+}
