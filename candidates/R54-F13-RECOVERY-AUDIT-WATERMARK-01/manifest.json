@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "package_id": "R54-F13-RECOVERY-AUDIT-WATERMARK-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "ec76c3b6fef574b5dade90c6d2f1df08ca761030",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "kernel/src/arch/aarch64/production/observations/audit_record.rs",
+    "tools/test_v0301_volatile_audit_custody.py",
+    "tools/v0301_volatile_audit_custody_probe.rs"
+  ],
+  "patch_sha256": "8f4797b5cdc5da6f47b41eec571ed93501407665556a3874b96b9ea6fac8c725",
+  "evidence_sha256": "d0bae5645b95370b78dd0c6519bc30408b60d9fe802abc7bd6918a78739d63ce",
+  "tests": [
+    {
+      "command": "python3 -B tools/test_v0301_volatile_audit_custody.py",
+      "exit_code": 1,
+      "source_tree_sha": "45ce6dc302b1593a93413c12791b42265fa0efea",
+      "result": "FAIL"
+    },
+    {
+      "command": "python3 -B tools/test_v0301_volatile_audit_custody.py",
+      "exit_code": 0,
+      "source_tree_sha": "f94a8428b3a7cb3f9cf025b0b683a8a85eb2dbab",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B tools/test_v0301_volatile_audit_custody.py",
+      "exit_code": 1,
+      "source_tree_sha": "2379a0c4471a5d8f48ae5ceadf59e3105ea09439",
+      "result": "FAIL"
+    },
+    {
+      "command": "python3 -B tools/test_v0301_volatile_audit_custody.py",
+      "exit_code": 0,
+      "source_tree_sha": "2a78ae05b1b070a5e336743d06327b6fefb6f796",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --test v0301_capability --test v0301_native_lineage --test v0301_atomic_admission --test file_auth_wire --test volatile_control_audit -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "2a78ae05b1b070a5e336743d06327b6fefb6f796",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools -p test_v19_native_security_source.py",
+      "exit_code": 0,
+      "source_tree_sha": "2a78ae05b1b070a5e336743d06327b6fefb6f796",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B tools/acceptance_coverage.py --strict",
+      "exit_code": 0,
+      "source_tree_sha": "2a78ae05b1b070a5e336743d06327b6fefb6f796",
+      "result": "PASS"
+    }
+  ]
+}

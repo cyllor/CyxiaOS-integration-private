@@ -1,0 +1,39 @@
+{
+  "archive": "primary-evidence.tar.xz",
+  "encoding": "concatenate raw binary parts in path order",
+  "length": 7784,
+  "sha256": "d0bae5645b95370b78dd0c6519bc30408b60d9fe802abc7bd6918a78739d63ce",
+  "parts": [
+    {
+      "path": "primary-00.bin",
+      "length": 2400,
+      "sha256": "7aecba5c70dbb5f3d09ec065a1bc70444e18b1a2a671b53dafc06d35faad4cc9",
+      "git_blob_sha": "71526e340931acde4eccd8080b163f44cdcffb2a"
+    },
+    {
+      "path": "primary-01.bin",
+      "length": 2400,
+      "sha256": "fa4abfde0cd640104d9d3b446c22ad07299fae8802545529a173bba405b6476e",
+      "git_blob_sha": "4ec3dd29df792443249b48f6638b0465194b3d6b"
+    },
+    {
+      "path": "primary-02.bin",
+      "length": 2400,
+      "sha256": "14cbf7155343ad1bc02bc3f2bc750314394facbc2ed11dc0793e1bcb07b0021c",
+      "git_blob_sha": "cc116253ffcf4d8c05524f15c77a4af2e90be039"
+    },
+    {
+      "path": "primary-03.bin",
+      "length": 584,
+      "sha256": "9b143b4d30f5d74bc7dc4789f2047e98f791485bfa858ca673c98b460c5f3c12",
+      "git_blob_sha": "3f1fce12d261350540c285dc758a1cc4a281a151"
+    }
+  ],
+  "auxiliary_local_only": [
+    "coverage.log",
+    "rebased-coverage.log",
+    "rebased-full-core-repeat.log",
+    "rebased-full-core.log"
+  ],
+  "full_archive_sha256": "1883acb56d82862f99ef6147eccf8a1efe813049ec370a691f61381a1f27a245"
+}
