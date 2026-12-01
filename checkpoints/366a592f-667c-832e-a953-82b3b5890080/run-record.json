@@ -1,0 +1,87 @@
+{
+  "round": "R51",
+  "run_id": "366a592f-667c-832e-a953-82b3b5890080",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "historical_code_base": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design": {
+    "docx_verified_and_parsed": 16,
+    "mapped_blocks": 984,
+    "technical_tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "development": {
+    "start": "ac42de1bab09cd275bca0a41492c02658d3564b1",
+    "head": "4e11b09d9f8d1effbd680a29e1d2fdcdb963f23e",
+    "tree": "fa025f1104f15fff3bc62a7a8f95942e9b6e12a6",
+    "merged": [
+      {
+        "pr": 125,
+        "merge": "330030ffa0fe0c11eea8ac5d7107adc3da063496",
+        "ci": 46535305777,
+        "postmerge_ci": 46541826421
+      },
+      {
+        "pr": 126,
+        "merge": "4e11b09d9f8d1effbd680a29e1d2fdcdb963f23e",
+        "ci": 46541893521,
+        "postmerge_ci": 46543300321,
+        "postmerge_status": "in_progress_at_read"
+      }
+    ]
+  },
+  "target": {
+    "start": "4012b9d9398ec10f49063077af73d2d3256753c2",
+    "head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+    "tree": "23a71b420bb62f11b04e10d56197d7bd49855228",
+    "merged_pr": 128,
+    "ci": 46542522971,
+    "ci_artifact": 15437426754,
+    "scope": "TCP test-only L2; exact target CI tree; 435 matching relevant blobs, changed Python method replay exit0; no full target tree local run"
+  },
+  "pending": [
+    {
+      "pr": 127,
+      "head": "8f57c71d277b8d7cbed9cef0a1971db9aba2462e",
+      "tree": "7fe88ed0a824568b4bf49306fc3a32123b814398",
+      "old_ci": 46542243498,
+      "latest_ci": 46543507311,
+      "status": "queued_at_read"
+    }
+  ],
+  "tests": {
+    "f12_lib": 758,
+    "f12_integration": 74,
+    "recovery_red_failed_subtests": 4,
+    "recovery_green": 3,
+    "recovery_regression": 168,
+    "recovery_new_base_regression": 105,
+    "target_scope_python": 1,
+    "target_ci_python": 119,
+    "target_ci_rust": 82
+  },
+  "evidence": {
+    "local_archive": "CyxDev-R51-local-evidence.zip",
+    "bytes": 43882,
+    "sha256": "6ac37a35acdb538f3eabdd88d538d0780b019cb971cf828e764413b7794adc9a",
+    "members": 28,
+    "local_record_sha256": "d000ce01ebcc2615851650f99200766c0ec6ad78d31bad1445ff94554ba55755",
+    "archive_remote_status": "not_uploaded"
+  },
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN_FORMAL",
+    "G5_ARCH": "NOT_RUN",
+    "formal_closures": 0,
+    "declustering": "incomplete",
+    "release": "DRAFT"
+  },
+  "resume": [
+    "recheck #127 new CI and #126 postmerge CI",
+    "synchronize target history without reapplying identical TCP test blobs; no force push",
+    "F12 root/native ownership and physical proof; inspect original archive members",
+    "F13 audit authority, IPC wake/ACK, CPU budget, HAL timer-PPI negative path, grouped refusal counters, physical pages",
+    "do not treat test-only L2 as production closure"
+  ]
+}
