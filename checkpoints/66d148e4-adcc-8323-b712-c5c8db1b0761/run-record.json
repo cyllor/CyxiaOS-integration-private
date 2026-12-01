@@ -1,0 +1,124 @@
+{
+  "report": "R54",
+  "date": "2026-12-01",
+  "run_id": "66d148e4-adcc-8323-b712-c5c8db1b0761",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "immutable_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_dev_head": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "dev_head": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+  "dev_tree": "e3e0818e0d108f61a951343756ce905355da444a",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "docx_sha256_verified": 16,
+    "docx_zip_members": 400,
+    "fixed_index_mapping_review_verified": true,
+    "migrated_blocks": 984,
+    "source_tables": 129,
+    "headings": 218,
+    "stable_ids": 127,
+    "required_proof_groups": {
+      "RUNTIME_QEMU": 127,
+      "MODEL_CHECK": 84,
+      "STATIC_EL1": 51,
+      "ARCH_A53": 27
+    },
+    "coverage": {
+      "exit": 0,
+      "HOST": 82,
+      "FIXTURE": 45,
+      "GAP": 0,
+      "formal_verdict": false
+    }
+  },
+  "source": {
+    "artifact": 15444654912,
+    "sha256": "a3b7d4aff519dd98d8d3341cb5691587c225304203245675093a53f4ac099142",
+    "reconstructed_tree": "be55ff0d1ca751f78eaf4d8ad1624667772835cb",
+    "tracked_files": 3393
+  },
+  "l1": [
+    {
+      "pr": 132,
+      "head": "fd0f04b15073271842f3acaff99f11ccae4b9e43",
+      "merge": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+      "tested_tree": "e3e0818e0d108f61a951343756ce905355da444a",
+      "old_ci": 46561270755,
+      "new_ci": 46564903026,
+      "required_jobs_success": 7,
+      "postmerge_ci": 46565874966,
+      "postmerge_state": "in_progress at last observation",
+      "red": {
+        "exit": 1,
+        "failed_subtests": 8
+      },
+      "green": {
+        "exit": 0,
+        "methods": 10
+      },
+      "regression": {
+        "exit": 0,
+        "methods": 171
+      },
+      "scope": "verifier only; native signed positive recovery trace and actual guest per-window accounting NOT_RUN"
+    }
+  ],
+  "pending": [
+    {
+      "pr": 134,
+      "head": "c295b28c10061b9348c2ee434c61e8750fb35778",
+      "tree": "3f9702be26675eabb25e384759c27f7d490079f6",
+      "base": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+      "ci": 46565136844,
+      "last_state": "5 successful jobs, patched QEMU in progress, summary not yet complete",
+      "private_candidate": "6e3e40ae0ef85b8168f8ca5f219d48c616b5dd31",
+      "patch_sha256": "56da32588e30fef71d0044e5197fb4f5bcc94e3b79be345a9ed6a4bc5e3f1cc1",
+      "patch_bytes": 8810,
+      "applied_hunks": 13,
+      "independent_log": "GREEN 36/36 original log verified; specialist broader tests and native proof not independently verified",
+      "block": "full 984419-byte archive not transferred; refresh base and retest before merge"
+    },
+    {
+      "pr": 135,
+      "head": "ae7c163ea01659464d02c532dd92e575580f25f0",
+      "tree": "9634a65c49597c1ba86c83de5ed5aa97378e03ca",
+      "base": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+      "ci": 46565752888,
+      "last_state": "in_progress",
+      "scope": "one new recovery audit watermark dispatch, old 61 IDs retained, R44 read-only hold, not active until merge",
+      "block": "refresh base and CI before merge"
+    }
+  ],
+  "log_sha256": {
+    "recovery-red.log": "dec0a2c2a4cc78f247bf1c809eb973410aec07a5b7e44161350140994727ffa8",
+    "recovery-green.log": "9a53c3e29697d5422c3894401710ce41f606dd019c10310ff016b19a3608baef",
+    "recovery-regression.log": "00ca4ee6b56bd0f92d7c7fe7ceada4a692f96784462109ad5a6855754f373aa1",
+    "coverage.log": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "recovery-cost.patch": "425eab36cb646282e725a92d39a00f4bbadae691171676a9c7608c1f07cd395e",
+    "dispatch.patch": "f1b96190907dd8bf93b08595ee792e68f35f50fb1ba85b48f13a0ab26fd74bc3",
+    "design-verification.json": "6e93d873db64d71483e6ae35da40c4a4df7f96ab64eb91da8183d8a30da47ca7"
+  },
+  "local_rust_qemu": "NOT_RUN: direct Git DNS failed (exit 128), executables unavailable; connector and real Actions used",
+  "workers": {
+    "enabled": 15,
+    "reported_recent_results": 14,
+    "ongoing_at_read": 4
+  },
+  "new_l1_merges": 1,
+  "new_l2_merges": 0,
+  "new_l3_closures": 0,
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "decluster": "incomplete"
+  },
+  "remaining": [
+    "F13 audit consumer takeover and ordinary CAP_GRANT audit authority separate",
+    "F12 native resource authority",
+    "CPU and IPC native wiring",
+    "decluster legacy feature and source removal",
+    "physical evidence and formal human decisions"
+  ],
+  "stop": false
+}
