@@ -1,0 +1,39 @@
+{
+  "round": "R55",
+  "run_id": "ba4b51e8-b9a0-832e-9a39-492915ad94d7",
+  "started_at": "2026-12-01T04:00:44.054134Z",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "base": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+  "tree": "e3e0818e0d108f61a951343756ce905355da444a",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "source_artifact": 15447169345,
+  "source_sha256": "24b561895b4f1349d4ded5480e4d06414eb9fa00d9cb7868c155d1646bf3dfa7",
+  "design_check": "fixed manifest, index/map/review exact; 16 original DOCX bytes verified and OOXML parsed",
+  "prior_ci": {
+    "46565874966": 7,
+    "46565136844": 7,
+    "46565752888": 7
+  },
+  "pr135": {
+    "head": "ca49c65e35ecb3baacef73d6b2a59dd3c3a20e8b",
+    "tree": "d7b229e5e1393d3de6d465a6c1101a57e05f6855",
+    "run": 46573046368,
+    "status": "in_progress"
+  },
+  "hal": {
+    "patch_sha256": "56da32588e30fef71d0044e5197fb4f5bcc94e3b79be345a9ed6a4bc5e3f1cc1",
+    "archive_sha256": "9e9cd64572fef4f73a685809a81afe29651bd69266166d0d1324e2cf21de543e",
+    "segments_verified": 11,
+    "zip_decompressed_members": 341,
+    "internal_manifest_hashes": "not individually compared yet",
+    "direct_red": "31 pass,5 fail",
+    "direct_green": "36 pass",
+    "combined_tree": "098416ba66a15880e6c128628af07f6cd75bdafe",
+    "regression": "isolated exact four-crate workspace 201 executions, 0 failed; full Cargo workspace resolution blocked by rustls offline cache"
+  },
+  "L1_merges": 0,
+  "L2_merges": 0,
+  "L3_closures": 0,
+  "next": "verify PR135 exact combined CI, then HAL rebase and fresh CI; F12 partial manifest remains blocked",
+  "phase": "checkpoint partial"
+}
