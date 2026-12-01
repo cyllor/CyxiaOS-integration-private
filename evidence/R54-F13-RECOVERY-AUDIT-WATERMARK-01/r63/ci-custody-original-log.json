@@ -1,0 +1,56 @@
+{
+  "evidence_type": "SUPPLEMENTAL_CI_RAW_LOG_POST_MERGE_REVIEW",
+  "integration_eligible": false,
+  "package_id": "R54-F13-RECOVERY-AUDIT-WATERMARK-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "source_branch": "work/v0301-refactor-r01",
+  "original_candidate_base": "ec76c3b6fef574b5dade90c6d2f1df08ca761030",
+  "original_patch_sha256": "8f4797b5cdc5da6f47b41eec571ed93501407665556a3874b96b9ea6fac8c725",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F13 13.12.1",
+    "F13 security 0.9"
+  ],
+  "pr": 144,
+  "merged_head": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "ci_checkout": "ac779ebc2624ac746f8d212929a78f1a4035a382",
+  "ci_tree": "415a0cb9f60d83e679bc7fda21cd2f5ebdaf2a4b",
+  "ci_run": 46641688108,
+  "ci_job": 142622211882,
+  "step": 9,
+  "step_conclusion": "success",
+  "job_count": 7,
+  "success_jobs": 7,
+  "source_artifact": {
+    "id": 15485327904,
+    "sha256": "6aac506df492238535adfad4adad74923372aec7f9fcf408c9f23514461839f2"
+  },
+  "host_artifact": {
+    "id": 15485077842,
+    "sha256": "00938fb4dd8a72b193b8231fca3b8c2332f8e2010552b5c00bc6505ffb32b8fc"
+  },
+  "local_readonly_checks": {
+    "reverse_patch_check_exit": 0,
+    "coverage_strict_exit": 0,
+    "working_diff_exit": 0,
+    "tracked_files": 3395,
+    "matching_remote_blobs": 5
+  },
+  "ci_command": "PYTHONPATH=tools python3 -B -m unittest -v tools.test_v0301_volatile_audit_custody",
+  "original_log": {
+    "filename": "volatile-audit-custody.log",
+    "bytes": 1134,
+    "sha256": "acba37753ff75f64ee1be117070121afa64e6b3fb3ccb68a88fbb8dedb1c3028",
+    "encoding": "utf-8",
+    "text": "test_actual_recovery_audit_custody (tools.test_v0301_volatile_audit_custody.VolatileAuditCustodyTests.test_actual_recovery_audit_custody) ... \nrunning 4 tests\ntest all_ack_orders_preserve_contiguous_custody_and_retry ... order [1, 2, 3]: contiguous release, rejected records retried, no double release\norder [1, 3, 2]: contiguous release, rejected records retried, no double release\norder [2, 1, 3]: contiguous release, rejected records retried, no double release\norder [2, 3, 1]: contiguous release, rejected records retried, no double release\norder [3, 1, 2]: contiguous release, rejected records retried, no double release\norder [3, 2, 1]: contiguous release, rejected records retried, no double release\nok\ntest client::tests::snapshot_endpoint_and_audit_boot_epoch_are_distinct ... ok\ntest denial_does_not_weaken_existing_identity_and_digest_checks ... ok\ntest rpc_rejects_skipping_then_preserves_exact_replay_and_ordered_ack ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nok\n\n----------------------------------------------------------------------\nRan 1 test in 14.395s\n\nOK\n"
+  },
+  "results": {
+    "rust_pass": 4,
+    "rust_fail": 0,
+    "rust_ignored": 0,
+    "python_wrapper_pass": 1,
+    "local_rust_not_run": true,
+    "native_directed_negative_not_run": true,
+    "formal_closures": 0
+  }
+}
