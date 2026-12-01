@@ -1,0 +1,120 @@
+{
+  "schema": "cyxia-diagnostic-handoff/v1",
+  "package_id": "R60-FS-NATIVE-MULTI-RESTORE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "tree": "5b4873ed400f32ed9e0cf2cd9742c92bb2e365b8",
+  "target_sha": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "ledger_blob": "502ccf9ce447bd405807c8c97c52e1655ef0af30",
+  "production_whitelist": [],
+  "patch": null,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3–9.5,9.6.1,9.7",
+    "F06 9.8.2,9.9,9.10.2",
+    "F08 device completion",
+    "F13 persistent identity",
+    "F14 recovery",
+    "F15 A01/A10/E15/J05/J12/V30-09/V301-07"
+  ],
+  "ci": {
+    "run": 46612612360,
+    "jobs": "7/7 success",
+    "source_artifact": 15469646039
+  },
+  "runtime": {
+    "qemu_artifact": 15469117997,
+    "qemu_sha256": "d3701d90c7d9ed6d541b05d5a266adacdfa93b1e9184244621a1bf6cf95861c1",
+    "elf_sha256": "5aaa46022ddbf535d3d46664f74d51e64dfa7b3e7a98e1cc6b6909d69cc150ca",
+    "mode": "4-core A53 1GiB cache=none tmpfs test media"
+  },
+  "media": [
+    {
+      "phase": "initial",
+      "sha256": "8d9a07284261aff6a8eb972782706f0aa32ac06b28f9deb522223488f93eddeb"
+    },
+    {
+      "phase": "restore-frozen",
+      "sha256": "3b49db21d41ed876c5a8de65ad11cf9c3aba6859d88b1ec4412b6dc9daac564b",
+      "boot": 1,
+      "restore_lsn": 46,
+      "live_view_epoch": 2
+    },
+    {
+      "phase": "cold-replay",
+      "sha256": "d72fc3c180da79dc01bd1aa95889c8414d0e61ba2bf1bd9093dfec39c7af459d",
+      "boot": 2,
+      "restore_lsn": 46,
+      "checkpoint_lsn": 46,
+      "live_view_epoch": 2
+    },
+    {
+      "phase": "prepared-retained",
+      "sha256": "0754758972305df522e505305da243db9a6bc3c839380bee8025d7bdab758f74",
+      "boot": 2,
+      "checkpoint_lsn": 28,
+      "live_view_epoch": 1,
+      "writes_open": 0,
+      "request_state": "PENDING"
+    }
+  ],
+  "terminal_digest": "1b7d59948cb46fd11cf5907766607343a0b8539ac75be196368a6b00b36e9e72",
+  "history_sha256": "0026d36c73539af54efc230656ae20e8040c1ae5c677c148f1052dae237d696d",
+  "native": {
+    "attempts": 10,
+    "complete_positive_captures": 2,
+    "extra_original_first_target": 1,
+    "pending_retained": 1,
+    "expected_refusals": 2,
+    "startup_or_transport_blocked": 3,
+    "outer_timeout": 1,
+    "positive_qmp_flush": 152,
+    "positive_qmp_writes": 540,
+    "strict_chain_exit": 0,
+    "strict_negative_exit": 0,
+    "strict_pending_exit": 0,
+    "terminal_no_commit": "two pre-target failures, unchanged, not passed"
+  },
+  "tests": {
+    "python_pass": 87,
+    "rust_pass": 12,
+    "rust_ignored": 1,
+    "first_rust_command_exit": 101,
+    "first_rust_command_error": "nonexistent integration target",
+    "corrected_rust_exit": 0,
+    "wire_vectors": 61,
+    "reconstructed_images": 4,
+    "formal_closed": 0
+  },
+  "remote_archive": {
+    "path": "media.tar.xz.b64",
+    "encoding": "base64 no newline",
+    "text_bytes": 6352,
+    "decoded_bytes": 4764,
+    "decoded_sha256": "b0e1e485a71786a2f158364839a834b0069806458f72c9175c9f3775744b8569",
+    "git_blob": "b8c59dc5344f9eaccb73f46d9fba1103e437c8ed",
+    "readback": "exact text match; local git hash identical"
+  },
+  "local_complete_archive": {
+    "name": "R60-FS-native-multi-restore-complete.tar.xz",
+    "bytes": 30996,
+    "sha256": "031fa090d486cd7b6b861eeb48f37c9766e38cfa0bb3c34ab4a19769048eefe4",
+    "internal_files_verified": 109,
+    "remote_full_copy": false
+  },
+  "local_uart": {
+    "name": "R60-FS-native-multi-restore-uart.tar.xz",
+    "bytes": 4148,
+    "sha256": "3e5d67a559d1de2ff9c7cea6bac667ad846c4809d92153243a8171a722710750"
+  },
+  "limitations": [
+    "partial remote handoff only; full original logs, scripts and QMP local; no integration",
+    "same-volume RESTORE to independent OPEN not run; R59 separate fixture",
+    "ordinary LIVE fence, pending reauthorization, D7 QUERY/ACK not proven",
+    "native candidate same inode kind/size/identity and allocation set only",
+    "physical power cut and formal G4/G5 NOT_RUN"
+  ]
+}
