@@ -1,0 +1,213 @@
+{
+  "package_id": "R70-FS-GC-REUSE-PREFIX-01",
+  "type": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "32017cf4-5244-8329-8828-b914ace0c0f8",
+  "dispatch": "R15-FS-NATIVE-REOPEN-01",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "d85024dd8399427db92634caebfd9870af03a571",
+  "tree": "4c267832811c5588a8c7d4e8401d003b4fc016bc",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "clauses": [
+    "F05 9.2–9.7",
+    "F06 9.8.2,9.8.4,9.10.2",
+    "F08 SEC-D; F13/F14/F15"
+  ],
+  "file_whitelist": [],
+  "production_patch": null,
+  "ci": {
+    "run": 46723048266,
+    "success": 7
+  },
+  "artifacts": {
+    "source": 15527566907,
+    "qemu": 15529376862,
+    "libs": 15278310146,
+    "elf_sha256": "b985aded6087cdf3ce300f19a81322c9c76d1d3231d2310a9c829aa58d2142a3"
+  },
+  "media": {
+    "path": "media.tar.xz.b64",
+    "bytes": 3732,
+    "base64_bytes": 4976,
+    "sha256": "0bacb15ee4b087c74300f60b426f59977d897ad78c589e8e06d7c374c1f7afbf",
+    "git_blob": "090385722a399db3da67f61fbc3762c1e98976c1",
+    "seed": "59c3c2b563f785872c526ec321761be0bdff743f39d8a9cca7e2c6358c5e9d9a",
+    "seed_description": "Distinct reuse fixture, existing gc_checkpoint_pages + add_reuse_history; not R68 output; public scratch test trust anchor only; seed construction in complete local archive",
+    "block_bytes": 4096,
+    "retained_slots": [
+      0,
+      3
+    ],
+    "retained_homes": 34,
+    "retained_sha256": "f3727281749e3745c4acfdc3428e67be7c248020e52fbc19578ca4361b0d7888",
+    "runs": [
+      {
+        "name": "active-a",
+        "parent": "seed",
+        "blocks": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sha256": "3e954a80d6748fe770039d0c0729dd8477be0ab83e7a257105b19b3b23a38fef",
+        "checkpoint": 0,
+        "boot_commit": 4,
+        "io": [
+          16770,
+          12,
+          2
+        ],
+        "frames": 42,
+        "allocator": true
+      },
+      {
+        "name": "expire-a",
+        "parent": "active-a",
+        "blocks": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          4118,
+          4130,
+          4131,
+          4252,
+          4259
+        ],
+        "sha256": "b0f172f326996e0e4d5b45684b416eba5da7402c298674887c849a9912207034",
+        "checkpoint": 17,
+        "boot_commit": 21,
+        "io": [
+          17736,
+          116,
+          37
+        ],
+        "frames": 36,
+        "allocator": true
+      },
+      {
+        "name": "gc-a",
+        "parent": "expire-a",
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          4098,
+          4118,
+          4130,
+          4131,
+          4268
+        ],
+        "sha256": "c1752c488dae5dcebcbdf51bcf5778a5d5d7d144bb69656f73c9b32d8711fda5",
+        "checkpoint": 37,
+        "boot_commit": 41,
+        "io": [
+          17848,
+          154,
+          43
+        ],
+        "frames": 41,
+        "allocator": true
+      },
+      {
+        "name": "gc-b",
+        "parent": "expire-a",
+        "blocks": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          4098,
+          4118,
+          4130,
+          4131,
+          4268
+        ],
+        "sha256": "c1752c488dae5dcebcbdf51bcf5778a5d5d7d144bb69656f73c9b32d8711fda5",
+        "checkpoint": 37,
+        "boot_commit": 41,
+        "io": [
+          11800,
+          154,
+          43
+        ],
+        "frames": 32,
+        "allocator": false,
+        "status": "journal UNKNOWN after GC"
+      },
+      {
+        "name": "gc-c",
+        "parent": "expire-a",
+        "blocks": [],
+        "sha256": "b0f172f326996e0e4d5b45684b416eba5da7402c298674887c849a9912207034",
+        "checkpoint": 17,
+        "boot_commit": 21,
+        "io": [
+          2448,
+          0,
+          0
+        ],
+        "frames": 24,
+        "allocator": false,
+        "status": "device UNKNOWN before GC"
+      }
+    ],
+    "io_fields": [
+      "read",
+      "write",
+      "flush"
+    ],
+    "delta_format": "concatenated 4096-byte blocks in listed order, corresponding run/delta.bin; raw UART run/serial.bin"
+  },
+  "results": {
+    "python": {
+      "pass": 88,
+      "exit": 0
+    },
+    "rust": {
+      "pass": 16,
+      "ignored": 1,
+      "exit": 0
+    },
+    "wire": {
+      "pass": 61,
+      "exit": 0
+    },
+    "host_cuts": {
+      "pass": 6,
+      "exit": 0,
+      "simulated_io": true,
+      "precommit_unknown": 4,
+      "postcommit_lost_reply_unknown": 1,
+      "normal": 1,
+      "home_match": "6/6 each committed case"
+    },
+    "reconstruction": {
+      "pass": 5,
+      "exit": 0
+    },
+    "original_verifier": {
+      "exit": 1,
+      "media_unchanged": true
+    },
+    "native_attempts": 6,
+    "native_complete_pass": 0,
+    "freeze_restore_open_fsync": "NOT_RUN beyond observed GC prefix",
+    "physical": "NOT_RUN",
+    "production_red_green": "N/A",
+    "formal_closed": 0
+  },
+  "complete_local": {
+    "filename": "R70-FS-gc-reuse-prefix-complete.tar.xz",
+    "bytes": 30636,
+    "sha256": "206a3f459fa08ba9d7c2accd028c7f02ef1d394a8989389a374445de48509197",
+    "internal_hashes": 97,
+    "remote": "partial: media and raw UART stored; other logs and reproducibility programs in local complete archive"
+  }
+}
