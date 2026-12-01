@@ -1,0 +1,42 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "classification": "DIAGNOSTIC_ONLY_BLOCKED_SHARED_OWNER_CONTRACT_NOT_FOR_INTEGRATION",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "tree": "5b4873ed400f32ed9e0cf2cd9742c92bb2e365b8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "patch": null,
+  "archive": {
+    "encoding": "concatenate raw binary parts in listed order, tar.xz",
+    "bytes": 10224,
+    "sha256": "4929bcd3379470aaec83dfa95b1064bd8f6df60e55e727f7eee129850ae5a0ae",
+    "parts": [
+      {
+        "path": "part-00.bin",
+        "blob": "46e4e95ae8ed7ee9eccc2aa5012c27f47f7d2291",
+        "bytes": 2700,
+        "sha256": "cda28720d608efd47b3a0a861ec40316c48fbfa8843d4f20c864eb6ec2c88dcf"
+      },
+      {
+        "path": "part-01.bin",
+        "blob": "633a4e1f20341e8a6bcab38022ab12ca49b63b70",
+        "bytes": 2700,
+        "sha256": "254b8cc7cb8a81697fd6f67adb699f52c794e4682df36cf0d2e2300579c28f0c"
+      },
+      {
+        "path": "part-02.bin",
+        "blob": "333eee281128e07bc52a0f9a64b98c38ba772b77",
+        "bytes": 2700,
+        "sha256": "10d3e4a74b2ad5b75d9c5cf35de41f33d7072c0406cc0c7463b9e752f44a1771"
+      },
+      {
+        "path": "part-03.bin",
+        "blob": "226cbbddb4fac490c3a46862d05037c8f95fe177",
+        "bytes": 2124,
+        "sha256": "a9fb8d363d2debba7dd83b67a48984dd7affb4c69ee5440732635e9c57a8c247"
+      }
+    ]
+  },
+  "scope": "Original diagnostics, raw replay and logs, contract.md, handoff.json, manifest.json inside archive. Not a production patch. Historical UART failure reproduced in host sink; native signed route not run; needs signed_resident producer ownership coordination."
+}
