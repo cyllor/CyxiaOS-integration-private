@@ -1,0 +1,70 @@
+{
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R63-NET-ACTIVE-PROFILE-CLOSURE-READONLY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "be796605-d900-832b-87af-a2bfd98dca54",
+  "base_sha": "eb89e57e946a04b20db22db0a27ce3ae0d31a3ac",
+  "tree": "5b69b3ebb167c8d38d6c6c7c609b18fd66a6d88d",
+  "ledger_blob": "502ccf9ce447bd405807c8c97c52e1655ef0af30",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 main 2.4/2.4.1 security 4 SEC-N12; F08 device boundaries; SAD-00; F15 security 7.4",
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "production_changes": 0,
+  "assigned_preimages_matched": 3,
+  "ci": {
+    "run": 46633353743,
+    "jobs": "7/7 success",
+    "source_artifact": 15481141101,
+    "host_artifact": 15481072072,
+    "arm_artifact": 15480121876,
+    "qemu_patched_artifact": 15480552444
+  },
+  "regression": {
+    "rust": 96,
+    "python": 184,
+    "passed": 280,
+    "failed": 0,
+    "ignored": 0,
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "graph": {
+    "observed_profiles": 6,
+    "network_enabled_profiles": 4,
+    "all_commands_exit": 0,
+    "prohibited_packages": 0,
+    "prohibited_features": 0,
+    "scope": "Default graphs omit net-transport. Four actual network-enabled graphs have expected EL1 smoltcp or EL0 TLS and local ring dependencies. Existing guard only tests negative kernel dependency closure; synthetic removal of net-transport still passes it. No source-deletion or runtime proof.",
+    "archive": {
+      "commit": "1476821a3cbd9aa8e275056a4262a2cb92d84740",
+      "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r63/graph-diagnostic.tar.xz.b64",
+      "encoded_blob": "0ac98315041f678281f27b0942ff8f3576b9887b",
+      "decoded_bytes": 3924,
+      "decoded_sha256": "a115469e19c8d1394143411cd89caf9af7455b2cf854458f60e452388a6c2ab0"
+    },
+    "report_sha256": "05fd79a7d00984c9c0cecb2dab1697afdf0637cc54a58e36601f44b223e00e62"
+  },
+  "proof": {
+    "RED": "NOT_RUN",
+    "GREEN": "NOT_RUN",
+    "native_auth_echo": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0,
+    "native_ci": "157/157 source and evidence digests matched; diagnostic skeleton only, not authenticated TLS echo",
+    "local_qemu": "NOT_RUN missing libfdt.so.1 and libslirp.so.0 in isolated runtime"
+  },
+  "full_local_archive": {
+    "filename": "CyxiaOS-R63-NET-ACTIVE-PROFILE-CLOSURE-READONLY-01.zip",
+    "bytes": 47303,
+    "members": 53,
+    "sha256": "33c7781b6dcf3222dadba229cf468e9d3af73204fdde5aa320d7aeb8da765c33",
+    "uploaded_to_private": false
+  }
+}
