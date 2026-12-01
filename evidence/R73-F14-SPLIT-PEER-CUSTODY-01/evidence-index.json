@@ -1,0 +1,34 @@
+{
+  "package_id": "R73-F14-SPLIT-PEER-CUSTODY-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "base_head": "e90d0a446ab71a025462237289a58438c1c87537",
+  "ci_commit": "1fc6b7ca051873d48821f0bd9be0c9adf33e5bac",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "scope": "Representative check-256-100: original host observation, final summary, stopped native page, full PCAP, UART text, standalone replay, hashes and original RED/GREEN. Not all 11 runs; full QMP and UART bytes are in local full evidence archive. No production patch.",
+  "encoding": "concatenate parts in listed order; base64 decode; tar.xz",
+  "archive_bytes": 8572,
+  "archive_sha256": "b487cd4ac9978c8ad7fc6bb5f5a50e2fd789e5d917e3748719e028fb114a1251",
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "bytes": 3000,
+      "sha256": "583dcfe99658c0a469262f5b45b86bfafb5e5c2bcecf682e69288146cf91f923"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 3000,
+      "sha256": "f58a540aaa9b7d521d5e54b8bfb38cc18eba02226cd361cdb606a4474fcebcf2"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 3000,
+      "sha256": "801625457065c2513d50d2d7584cd77af28f5c6e185bb4d0734d479cc00dc156"
+    },
+    {
+      "path": "part-03.b64",
+      "bytes": 2432,
+      "sha256": "9998d7ffb872dec21ac9c8c17dbfdf5f21f5f5e4cc551dd9661221b46974087a"
+    }
+  ],
+  "replay": "tar xJf focus-race.tar.xz; sha256sum -c SHA256SUMS; python -B replay.py --legacy-required (1); python -B replay.py (0)"
+}
