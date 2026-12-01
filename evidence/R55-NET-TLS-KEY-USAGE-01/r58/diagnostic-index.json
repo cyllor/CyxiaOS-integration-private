@@ -1,0 +1,138 @@
+{
+  "schema": "cyxia-diagnostic-evidence-index/v1",
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R58-NET-TLS-COALESCED-KEYUPDATE-CONTRACT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "94566f14-86b0-832f-95b6-36e91d9764eb",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "ec76c3b6fef574b5dade90c6d2f1df08ca761030",
+  "base_tree": "6e6bcd2bab656257ff3a74ac61a8be157eca459a",
+  "ledger_blob": "4ff9eb1aefead732e9efbe82e1cd116cc07ef242",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 main 2.4/2.4.1, security 4 SEC-N12; F13 security 0.8",
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "source_preimages": {
+    "crates/net-transport/src/tls_handshake_bound.rs": "c102eb10857ce9a71ba3b5e6540ce0adf2a12679",
+    "crates/net-transport/src/tls.rs": "42d02b638a85699168b37ca5069745d159e91376",
+    "crates/net-transport/tests/tls_local_security.rs": "d2c5e448727d79f7a66fd42a075bf12d670ef8ca"
+  },
+  "source_artifact": {
+    "id": 15458351441,
+    "sha256": "9d425e8396e49c31fb85da2d7d44083903d45439df8db16e36342a9c7a847431"
+  },
+  "host_ci_artifact": {
+    "id": 15458266885,
+    "sha256": "9e1142f7b83a0865fbd5ff6f1fc751880421069772798d45887c515ee7126038"
+  },
+  "ci": {
+    "run_id": 46588228126,
+    "jobs_success": 7
+  },
+  "design_verified": {
+    "docx": 5,
+    "crc_members": 125,
+    "tables": 59,
+    "migrated_blocks": 984,
+    "source_tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "archive": {
+    "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r58/probe.tar.xz.b64",
+    "commit": "4ec7d9a79ac532e1bf40c841103f7758854ef266",
+    "encoding": "base64",
+    "encoded_bytes": 4608,
+    "encoded_git_blob": "19315e17f48131266dd24f9ab44b22f32900168a",
+    "decoded_bytes": 3456,
+    "decoded_sha256": "a192c72125e609bbaa81999d8cba7ab789502f0abaec3cad929f7b7af259b513",
+    "decoded_git_blob": "463fe61bfba11232b65ab2bcf94e40a0cbd53484",
+    "members": [
+      "coalesced_peer_updates_probe.rs",
+      "probe-a.tsv",
+      "probe-b.tsv",
+      "probe-a.exit",
+      "probe-b.exit",
+      "probe-a.stderr",
+      "probe-b.stderr",
+      "probe.compare.exit",
+      "probe.compile.exit",
+      "probe.compile.log"
+    ]
+  },
+  "results": {
+    "host_regression": {
+      "rust": 96,
+      "python": 184,
+      "passed": 280,
+      "failed": 0,
+      "ignored": 0,
+      "scope": "full local logs in downloadable R58 archive, not this compact private probe"
+    },
+    "observational_RED": {
+      "failed": 3,
+      "passed": 0,
+      "exit": 1,
+      "record_count": 1048577,
+      "key_updates": 34,
+      "interval_ms": 0,
+      "scope": "freshly executed R57 probes on R58 exact source; each output byte-identical to R57 private archive"
+    },
+    "coalescing": {
+      "requests": 3,
+      "server_wire_records_before_application": 0,
+      "subsequent_client_plaintext_bytes": 18,
+      "server_protected_records_after_application": 2,
+      "subsequent_server_plaintext_bytes": 1,
+      "proof": true,
+      "executions": 2,
+      "compile_exit": 0,
+      "run_exits": [
+        0,
+        0
+      ],
+      "compare_exit": 0,
+      "scope": "real host components; wire observation plus source review, not direct key instrumentation or a new product FAIL"
+    },
+    "production_patch_GREEN": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "prior_evidence": {
+    "commit": "4b8f54d8427b9a174a0f8bf5b6237348ed596915",
+    "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r57/diagnostics.tar.xz.b64",
+    "decoded_sha256": "55729c69c24f2e066c33db340563f54c5d610b70c2f98cfcd6708ff5f21d33a1",
+    "encoded_git_blob": "84450e9ca10ec7819cf9ca4d4c599fb1807b8198",
+    "note": "R57 archive read back and matched local encoded blob, R58 record-limit.tsv/keyupdate-0.tsv/keyupdate-1000.tsv each cmp exit 0 against prior originals."
+  },
+  "contract_review": {
+    "finding": "Three accepted peer requests produce zero immediate server wire records and only two protected records after application write. rustls common_state should_update_key coalesces responses while receive key changes are separate. Do not infer sender epochs from incoming update counts or wire output.",
+    "call_sites": [
+      "rustls 0.23.45 src/record_layer.rs:107-164: actual encryption and prepare/activate; encrypt Err unwrapped",
+      "src/common_state.rs:347-386: alert/fragment encryption",
+      "src/common_state.rs:625-643: unbuffered application encryption",
+      "src/common_state.rs:698-721: deferred update encryption/coalescing",
+      "src/tls13/key_schedule.rs:522-539: peer/local key update and installation",
+      "src/client/tls13.rs:1541-1563 and src/server/tls13.rs:1431-1452: directional updates",
+      "src/conn.rs:1259-1265: automatic refresh result discarded"
+    ],
+    "proposed_boundary": "Main-owned serial dependency interface review: one sender authority per session/direction, fallible pre-encryption admission for all protected record classes, exact inner plaintext bytes incl padding/type, update reservation, preflight both trigger paths before changing secrets, successful key activation event, explicit error propagation even for automatic refresh, no over-limit alert or close; preserve actual custody. No receiver cap changes, no key export, no provider/algorithm changes, no ABI/Schema/G1 freeze. Existing whitelist does not authorize dependency changes; no product patch."
+  },
+  "reproduce": {
+    "toolchain_artifacts": [
+      15278195601,
+      15277573558,
+      15277982468,
+      15278056906
+    ],
+    "commands": [
+      "cargo test --locked --offline -p cyxia-net-transport --features tls",
+      "cargo test --locked --offline -p cyxia-local-echo",
+      "cargo test --locked --offline -p cyxia-contracts --test tls_signer",
+      "rustc --edition=2024 coalesced_peer_updates_probe.rs -L dependency=$CARGO_TARGET_DIR/debug/deps --extern cyxia_net_transport=<compiled rlib> --extern rustls=<compiled rlib> -o probe (CYXIA_SOURCE=exact tree)",
+      "./probe (twice; cmp outputs)"
+    ],
+    "note": "See local R58 full evidence for exact additional Python commands, R57 probes and original logs."
+  }
+}
