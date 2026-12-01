@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "package_id": "R65-IPC-RETIRED-ACK-AFTER-BATCH-01",
+  "evidence_id": "R71-IPC-R65-POST-F15-COMBINED-RECHECK-01",
+  "classification": "LATEST_COMBINED_TREE_HOST_TDD_AND_CROSS_ISA_LIBRARY_BUILDS_NOT_PRODUCTION",
+  "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+  "base_tree": "fb85ffd66a9f3b487022b52ffda100ee5dce05be",
+  "candidate_tree": "4c267832811c5588a8c7d4e8401d003b4fc016bc",
+  "original_patch_sha256": "e292294824f4e1b636a3acc8d3c60262fa52d758bc880c36d4c91b974a98bcb1",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "pr": 152,
+  "pr_head": "35864f42f0848a807d95a6ee82c7c429beeae7fc",
+  "pr_ci_tree": "606deec8ec20b2cc2e68488687baf1026f617ec8",
+  "ci_jobs": {
+    "46710794206": "7/7 success",
+    "46710778838": "7/7 success",
+    "46711440760": "7/7 success"
+  },
+  "ci_applicability": "PR and push trees identical, only F15 two Python files differ from combined tree. No claim combined tree has remote CI.",
+  "tests": {
+    "red": {
+      "pass": 8,
+      "fail": 4,
+      "exit": 101
+    },
+    "green_ipc": {
+      "pass": 35,
+      "fail": 0,
+      "exit": 0
+    },
+    "core": {
+      "pass": 751,
+      "fail": 0,
+      "exit": 0
+    },
+    "python": {
+      "pass": 154,
+      "fail": 0,
+      "exit": 0
+    },
+    "arm_build_exit": 0,
+    "x86_build_exit": 0,
+    "strict_coverage_exit": 0
+  },
+  "archive_format": "tar.xz",
+  "archive_bytes": 4352,
+  "archive_sha256": "1026cd08af956aa3538326bf443504b88251802cdbfe49e7d71eb85ab66258e8",
+  "archive_members": 18,
+  "decode": "Decode each parts[i].base64 independently, concatenate in part order, verify SHA256, extract, sha256sum -c SHA256SUMS",
+  "parts": [
+    {
+      "part": 0,
+      "decoded_bytes": 1800,
+      "sha256": "5e29881e651496073154738a8eb8333d89e2a8734b8e6240a7ea98f101c1d716",
+      "base64": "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"
+    },
+    {
+      "part": 1,
+      "decoded_bytes": 1800,
+      "sha256": "cc3ca4434f0e5f25050914f63faba21a71a18882d441b0e4034acd358ca56eee",
+      "base64": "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"
+    },
+    {
+      "part": 2,
+      "decoded_bytes": 752,
+      "sha256": "741b5390d6f1686f288ea36b3be78510a2ca0bbc18a9937dde6797c1e41422e9",
+      "base64": "iXp0aMGbjPS1M2eTakSGC6HSFCEcMfsL2sgaRaPTMmJI4xWTvaAEZ4qW0Vay+WWRndnuHgvQsO63HFel5Etr4c2DJIT0TD+s+YSny79UllN2QY2Q8ksxC7p4enNrc2EKRp9irC7tkzIYkOBVfb8muydGGgHev5offzx4LiRXgvwdNagN6l0HsJaFRuUKWduFg5Axdl3xYomh5eElDvC+CmoWMfd3Oi4Zm1to91evJfPz3PSbGrNIDZlFmuWXt59OEXztIT7mCZtrdBsA0UMatj+OzVUak13t7tW/3cdLvXdD6NHbob5jU12Wa9DmvzAK49FwmC6wP1NG+XbLSkffV5to7fH9AgmCMon0AhcCn1JekxHJ2QnRccN0UJ6kM7UjBVZ4vdyVLVQXBvl38f/4+h+jS6+QVzjsdmuoeE9huW1u/bE4mht2ISkQSsOU5Qi2djq8qFHyDhTBV3568WdEey++3it9Iumy/wBDY1///vfpWq0BE9h0zTe5GjitMIBynpgTDwzn01Cq3NtIpC1kQYWJwpkQjqnHliHxoK5IilGcNLxHd/jScFc0ovastFuVI+YcEe8fpF9A1dOHnn2ehS8cS7uZJr+dlcBwHCBp/pZhpFFPjBd+RFZRJLZ0Tf874JDC4YW0q/6Z/CuithP0THKfdf5B6qDlAfLEp8GxiWXjspNZAnYyayqMFKJWtJ8cybXcaebeA1g5r+MPC+CwBl+N4fRTgvDgB6pLLggIVLqMtR9aq/Xvjz1wIGhHAKjL46ipZN1ze1C14LtTwCFY0puX1reEptjFcMnPwcmJNVqVVuPdWizsi/XXv+idQVIgUlrvcoxAWTB73guU7qwncgFTITx/8Lh3EGxNyw1k9wRT/se2MFo3qmcmngbReqJubuu9ma76CsU16E2LNLg1A/pweOMqA/zRYfreNeikFrGBzWUSOT1LMpNO+CLrAAAA0OJj2G09eTMAAdshgPABAC/KiwaxxGf7AgAAAAAEWVo="
+    }
+  ],
+  "full_local_logs": {
+    "archive_bytes": 23988,
+    "archive_sha256": "919779be09f29906995bd2c0f1ec91558431c4951f68e5a6e12f421d769b592e",
+    "core_log_sha256": "7a6b36f6a1be33ecda36f1a3130a23d34c3cfb9418748e0875407f55690210cc",
+    "python_log_sha256": "199b9a87a02c1e11c9689a07214fe9c22915ec575e7fd5f1aff93c90cfacbfc1",
+    "commands_sha256": "794dc31a40e2480e2a10ad188c4249085fa6b7faa4363a9d6f479b53eaec5b43",
+    "note": "Full new core/Python logs and command file only in local attachment, not in private primary archive."
+  },
+  "prior_receipt": "cfe8ef4b4169fd8e9ba25521c415b9743b3ecbf7",
+  "limitations": "No new QEMU run, no signed EL0 production proof, no physical proof, no new patch, no formal closure. Primary archive has complete IPC RED/GREEN logs, both component build logs and exact source checks. Prior R69/R70 private archives reassembled, SHA and all internal files matched their attached originals. No design excerpts uploaded."
+}
