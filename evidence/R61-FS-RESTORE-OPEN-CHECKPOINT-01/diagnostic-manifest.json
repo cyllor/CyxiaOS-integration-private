@@ -1,0 +1,115 @@
+{
+  "schema": "cyxia-diagnostic-handoff/v1",
+  "package_id": "R61-FS-RESTORE-OPEN-CHECKPOINT-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "9f65b663bb2e0b535eb924311bafbcccacf87ffc",
+  "tree": "548ac3b93b8a0b19143f66ae6af60dc5121f03c8",
+  "target_sha": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "production_whitelist": [],
+  "patch": null,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3–9.7",
+    "F06 9.8.2,9.9,9.10.2",
+    "F08 device completion",
+    "F13 persistent identity",
+    "F14 recovery",
+    "F15 acceptance"
+  ],
+  "ci": {
+    "run": 46625062695,
+    "jobs": "7/7 success",
+    "source_artifact": 15474402922
+  },
+  "runtime": {
+    "qemu_artifact": 15474743706,
+    "qemu_sha256": "880c6f1d3d501e9dc280c36d53bf94413aed5d85b542bf07f59c762fd0865dfd",
+    "restore_elf": "5aaa46022ddbf535d3d46664f74d51e64dfa7b3e7a98e1cc6b6909d69cc150ca",
+    "open_elf": "3200b72fde25c872eb50ecd53be24c64b39128e449d4bc178cd7645e63902e6b",
+    "sameboot_elf": "8807552faf1ddfc494d2ae30cd2ecdc52bac8b1deb0f520a8a094ce0ef4f4dc9"
+  },
+  "prior": {
+    "package": "R60-FS-NATIVE-MULTI-RESTORE-01",
+    "private_commit": "4faa3a92148ce059e9ffa1d5d25b28b0b27210c2",
+    "base_sha": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+    "reconstructed_images": 4
+  },
+  "native": {
+    "attempts": 9,
+    "independent_open": {
+      "boot": 3,
+      "restore_lsn": 46,
+      "open_lsn": 62,
+      "live_epoch": 2,
+      "exit": 0,
+      "sha256": "6bdb1193551cca59726e20354024ff24ace6e2c4fad38819f6319c2198b5c9d6",
+      "qmp_writes": 54,
+      "qmp_flush": 15
+    },
+    "replayed_fenced": {
+      "boot": 4,
+      "checkpoint_lsn": 62,
+      "open_lsn": 62,
+      "requalified": false,
+      "exit": 1,
+      "sha256": "915eecd93861798565b5ed772b9e289fb88a61715bcc483178d8f7395479da53",
+      "qmp_writes": 60,
+      "qmp_flush": 23
+    },
+    "missing_terminal_commit": {
+      "input_sha256": "b13a9d308c0452f68926c805adeded415f123c86fd90f710008e15d44b743c2d",
+      "output_sha256": "0754758972305df522e505305da243db9a6bc3c839380bee8025d7bdab758f74",
+      "boot": 2,
+      "checkpoint_lsn": 28,
+      "live_epoch": 1,
+      "restore": "PENDING/PREPARED",
+      "writes_open": 0,
+      "capture_exit": 1,
+      "strict_exit": 0,
+      "qmp_writes": 218,
+      "qmp_flush": 88
+    },
+    "missing_original_restore_intent_refusals": 2,
+    "requalification_retries_blocked": 2,
+    "sameboot_owner_failure": 1,
+    "sameboot_pre_target_failure": 1
+  },
+  "tests": {
+    "python_pass": 69,
+    "python_initial": "TIMEOUT",
+    "rust_pass": 12,
+    "rust_ignored": 1,
+    "wire_vectors": 61,
+    "strict_initial_exit": 1,
+    "strict_corrected_exit": 0,
+    "new_reconstructed": 4,
+    "formal_closed": 0
+  },
+  "remote_media": {
+    "path": "media.tar.xz",
+    "bytes": 4804,
+    "sha256": "042d8b64d1c18341ff5394fae0b4628add437382914120553f391a1cc6332c36",
+    "git_blob": "bc845006ccf4637b3301edbeb4ba0f5142d1c6fd"
+  },
+  "local_complete": {
+    "name": "R61-FS-restore-open-checkpoint-complete.tar.xz",
+    "bytes": 34072,
+    "sha256": "96417b07cf87a49e50b5fa688d44682cd984ba08101d3850f6f25acfc0574e3d",
+    "internal_verified": 116
+  },
+  "local_uart": {
+    "name": "R61-FS-restore-open-uart.tar.xz",
+    "bytes": 3296,
+    "sha256": "8c4872253ddd87826368ae906ddb77b7dd9c67900bbfad1d4149c19589832a00"
+  },
+  "limitations": [
+    "Partial remote handoff; original UART/QMP and scripts in complete local archive; not for integration",
+    "R60 and R61 different HEAD; same exact media, not same build end-to-end",
+    "OPEN proof replayed but runtime requalification failed",
+    "D7 QUERY/ACK, GC and general namespace recovery remain open",
+    "QEMU tmpfs not physical proof"
+  ]
+}
