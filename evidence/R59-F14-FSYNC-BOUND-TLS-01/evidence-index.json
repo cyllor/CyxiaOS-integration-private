@@ -1,0 +1,50 @@
+{
+  "package_id": "R59-F14-FSYNC-BOUND-TLS-01",
+  "scope": "FOCUSED_RAW_TARGET_LOCK_FAILURE_NOT_INTEGRATION_CANDIDATE",
+  "source_commit": "d1ba3b930df6bbcbb995d65dc31887705e84c832",
+  "source_tree": "a144cbad5b34dd3a0ae22e39acc3ba597adaee0e",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 主§3.5",
+    "F14 主§8.14/10",
+    "F15 主§11.6/11.6.1"
+  ],
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "17e6839b-6498-8326-bf57-c64836ff3815",
+  "archive_bytes": 4584,
+  "archive_sha256": "857753b334838ea461ff15fe1bb3a3aca6926829561780a0038f685464c75cf4",
+  "encoding": "concatenate exact base64 parts then decode",
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "bytes": 2500,
+      "sha256": "6b1f958606cca863b9907d179aeb54a821bd0ee9f9c360490883d70bb730ddc2"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 2500,
+      "sha256": "71bfca63cb3052fbeb13b70a2e66ce55a7f0e3ccd01fd67764fc2a190d5a204d"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 1112,
+      "sha256": "3b63737a7fdac12d72f9bb594be777b7bd41fbbb11efbbde1f736c09d6b6f509"
+    }
+  ],
+  "case": "fsync-bound/boot-2",
+  "raw_files": [
+    {
+      "path": "serial.bin",
+      "bytes": 6933,
+      "sha256": "bce7b6da2b644e8acb69780b9772ba83f1cd9c951e874a7ed92021aaa1c47373"
+    },
+    {
+      "path": "native-page.bin",
+      "bytes": 4096,
+      "sha256": "e941f284dbd03eab0099977d8d01d163696dfd5398652c708575d34840eb6af8"
+    }
+  ],
+  "replay": "tar -xJf focus.tar.xz; sha256sum -c SHA256SUMS; python -B focus_replay.py",
+  "formal_closures": 0,
+  "production_patch": null
+}
