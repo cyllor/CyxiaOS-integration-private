@@ -1,0 +1,91 @@
+{
+  "schema": "HAL independent archive readback receipt v1; observational, not integration authorization",
+  "package_id": "R69-HAL-FDT-RESERVED-MEMORY-01",
+  "verification_id": "R72-HAL-FDT-FULL-ARCHIVE-TRANSFER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "source_dev_head": "982fa9cb98b6f9d28b8310977022928d50a61bb7",
+  "archive_commit": "fd99767bb9bc061eb1bafb4bae2754f3e4573b5e",
+  "manifest_path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/manifest.json",
+  "manifest_length": 13919,
+  "manifest_sha256": "2c36959589e47cbbd5c1044012f5758a30eb033f09e9b4a0a84e08ef1b626110",
+  "manifest_git_blob": "5512b51a6bf27ba41e4b1692c65c153d50f6a509",
+  "archive_readback": [
+    {
+      "round": 70,
+      "original_base": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+      "length": 1093096,
+      "sha256": "0879650af04b9db9ad892fda8c875175e441d043a795fb0c0536470b29215424",
+      "segments_readback_equal": 19,
+      "segments_total": 19,
+      "local_manifest_members_verified": 182
+    },
+    {
+      "round": 71,
+      "original_base": "d85024dd8399427db92634caebfd9870af03a571",
+      "length": 1084438,
+      "sha256": "4d175ee128e25dd4af4a41cfcd551faa1f54599e61eff0890eaaad8f91f58158",
+      "segments_readback_equal": 19,
+      "segments_total": 19,
+      "local_manifest_members_verified": 192
+    }
+  ],
+  "readback_method": "At exact archive commit, fetch_file encoding=base64 for all 38 ordered parts; strip whitespace and compare to corresponding complete locally SHA256-verified transfer source lines. All 38 match exact locally computed Git blob identity and source base64. Local base64 transfer decoded to exact ZIP bytes, ZIP CRC and each manifest member length/SHA256 independently rechecked. No original 14-run archive claim.",
+  "pr": {
+    "number": 154,
+    "state": "open",
+    "draft": true,
+    "head_sha": "4c1be496d7bc01fd265490bac157441108a8dbbb",
+    "reported_base_sha": "60bdbd1ca317ca303ae3aa57ee663cd7f0e20bdf",
+    "postimages": [
+      "3dd2c93fbd4631256feb0103c58d76a81fcfcd8f",
+      "db7ac28f9d0429a3f155dd27879229558bc868ec"
+    ],
+    "ci_runs": [
+      {
+        "id": 46732941247,
+        "success_jobs": 7,
+        "total_jobs": 7
+      },
+      {
+        "id": 46732923763,
+        "success_jobs": 7,
+        "total_jobs": 7
+      }
+    ],
+    "base_branch_ci": {
+      "id": 46734133845,
+      "success_jobs": 7,
+      "total_jobs": 7
+    }
+  },
+  "design_rechecked": {
+    "fixed_index_and_mapping_sha256": 2,
+    "docx_sha256": 3,
+    "zip_crc_entries": 75,
+    "body_paragraphs": 185,
+    "tables": 18,
+    "rows": 151,
+    "migrated_blocks": 984,
+    "source_tables_preserved": 129,
+    "heading_index": 218,
+    "stable_test_ids": 127,
+    "refs": [
+      "F01 主§2.1–2.1.2",
+      "F03 主§9.1/SEC-M14",
+      "F08 安§5/SEC-D02"
+    ]
+  },
+  "state": "FULL_R70_R71_INDEPENDENT_ARCHIVES_PRIVATE_READBACK_VERIFIED_MAIN_REVIEW_PENDING",
+  "new_production_patch": 0,
+  "new_native_runs": 0,
+  "new_host_tests": 0,
+  "new_builds": 0,
+  "public_writes": 0,
+  "formal_closures": 0,
+  "remaining": [
+    "Main review exact PR current combination tree and independently replay supplied original evidence; not claiming new native run.",
+    "Separate original 14-run partial evidence not restored; independent 12+12 runs are complete archives.",
+    "Signed production, x86 native boot, physical and formal proof remain NOT_RUN this round."
+  ]
+}
