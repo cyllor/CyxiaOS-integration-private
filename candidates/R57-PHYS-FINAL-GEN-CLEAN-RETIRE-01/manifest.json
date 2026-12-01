@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/frames.rs",
+    "crates/kernel-core/src/frame_meta_v0199.rs"
+  ],
+  "patch_sha256": "cc9000578e23ff67180d24b1236ae93e8e763e1ef47ce3b30ab023deb2ee2550",
+  "evidence_sha256": "c0121dda1cdef27d8b3c5f0f95c57adaf1eaf398b4f6ec68156714bc1e0d45be",
+  "tests": [
+    {
+      "command": "bash run-harness.sh candidate-source rustc green-final2 (R59 original host test, 57/57)",
+      "exit_code": 0,
+      "source_tree_sha": "364f4346bd2082100539b0a629ab0c12426744d3",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib --test v0301_page_transfer --test frames --test v0301_atomic_admission -- --test-threads=1 --quiet (R59, 830/830)",
+      "exit_code": 0,
+      "source_tree_sha": "364f4346bd2082100539b0a629ab0c12426744d3",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools python -B -m unittest -q tools.test_v020_frame_meta tools.test_verify_v020_production tools.test_v0301_runtime_coverage (R60, 133/133)",
+      "exit_code": 0,
+      "source_tree_sha": "364f4346bd2082100539b0a629ab0c12426744d3",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B tools/acceptance_coverage.py --strict --json (R60 replay; output exactly matches R59 coverage.json SHA256)",
+      "exit_code": 0,
+      "source_tree_sha": "364f4346bd2082100539b0a629ab0c12426744d3",
+      "result": "PASS"
+    }
+  ]
+}

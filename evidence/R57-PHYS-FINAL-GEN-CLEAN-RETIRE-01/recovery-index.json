@@ -1,0 +1,78 @@
+{
+  "status": "PRIMARY_RAW_EVIDENCE_TRANSFERRED; FULL_ARCHIVE_ENVELOPE_NOT_TRANSFERRED; COVERAGE_JSON_RECONSTRUCTABLE_EXACT; INDEPENDENT_MAIN_REVIEW_REQUIRED",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "worker_task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "base_tree": "7daf7bbca018ffd3c098c4fd08a8f673b5567b46",
+  "candidate_tree": "364f4346bd2082100539b0a629ab0c12426744d3",
+  "original_round": "R59",
+  "recovery_round": "R60",
+  "source_artifact": {
+    "id": 15461848328,
+    "sha256": "7c7ff4fc36736fbbbb36818d9220827b89d1832471222c4cf11899404fb47d93"
+  },
+  "patch": {
+    "path": "candidates/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/patch.diff",
+    "bytes": 19207,
+    "sha256": "cc9000578e23ff67180d24b1236ae93e8e763e1ef47ce3b30ab023deb2ee2550",
+    "git_blob": "1ff803d215b3b388d736515dc35ed10f840a8863"
+  },
+  "original_archive": {
+    "file_id": "file_00000000a14081f692205de5ec17d4bb",
+    "bytes": 38136,
+    "sha256": "20ef8e308f2fc52fdc49674e183a9077d38bc2fb5932e9b03fa6d20ab94f8f6c",
+    "note": "Original tar.xz envelope was verified locally, not transferred to private repository. Cross-task access to conversation file not established."
+  },
+  "supplement": {
+    "bytes": 8964,
+    "sha256": "c0121dda1cdef27d8b3c5f0f95c57adaf1eaf398b4f6ec68156714bc1e0d45be",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/primary-supplement.tar.xz.part00",
+        "bytes": 2988,
+        "sha256": "1c2aa02ff4eded922f8d4e1cc2cc51800b1558841bb1254802da818b2185d3e4",
+        "git_blob": "98e8f6b08751a31418987af04bb916fbed7395d2"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/primary-supplement.tar.xz.part01",
+        "bytes": 2988,
+        "sha256": "985a0e0fc2e0023f4ba28a4196b4e4933b58e1d45053dbc7b62f03b8485ef92d",
+        "git_blob": "37b298871552abbda90138adfbe987cce783d61c"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/primary-supplement.tar.xz.part02",
+        "bytes": 2988,
+        "sha256": "77577bc9bd12a3fbd63b1e33094f859394ff4e31ca2c403d622a4eb084ffa243",
+        "git_blob": "bb7c0508f1b6b5c152ddaaadb2bea4b28b399e19"
+      }
+    ],
+    "reconstruct": "Concatenate binary parts 00,01,02; verify size and SHA256; extract tar.xz. Copy patch.diff and three separate original logs into same directory. Generate coverage.json on the exact candidate source tree with python -B tools/acceptance_coverage.py --strict --json; verify length 104179 and SHA256 dcc9ea768cc106abfc3322a2da3e7a98c72ec6e7d8adf85775bf6011ed0a9a64; R60 reproduced this byte-for-byte. Then sha256sum -c SHA256SUMS; original 22 entries must all match. No substitution of missing or failing evidence. Archive container itself is not reproduced."
+  },
+  "original_logs": [
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/red-final2.log",
+      "bytes": 6697,
+      "sha256": "ad1ad5ae446c844ff93cc6898fd0a9bc39dc1e05f8cb5297618c02923fa9c319"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/green-final2.log",
+      "bytes": 5035,
+      "sha256": "67b389b016f877fdf043232615a225b79cb9b6bf3abf5889731023a2b00181a1"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/cargo-final.log",
+      "bytes": 1979,
+      "sha256": "3b3c939412c30a957d05f7a918a8e37331a81567fa938a3ffc85dea4a6d942bd"
+    }
+  ],
+  "red": {
+    "exit": 101,
+    "pass": 53,
+    "expected_fail": 4,
+    "ignored": 0,
+    "full_red_tree": "NOT_RECORDED",
+    "note": "Original identical test overlay on base; read commands.txt and original raw logs."
+  },
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "remaining": "Desktop full-os release pre-zero is not RevokeComplete proof; Retiring cleanup driver requires assigned caller integration. COMMIT_RESERVE/cache and F12 paired-admission unresolved. Candidate is not a new approval or L1 merge."
+}

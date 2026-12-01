@@ -1,0 +1,452 @@
+diff --git a/crates/kernel-core/src/frame_meta_v0199.rs b/crates/kernel-core/src/frame_meta_v0199.rs
+index 77f4eb9..5990ef4 100644
+--- a/crates/kernel-core/src/frame_meta_v0199.rs
++++ b/crates/kernel-core/src/frame_meta_v0199.rs
+@@ -1213,8 +1213,8 @@ impl<'a> Ledger<'a> {
+         Ok(())
+     }
+     /// Record a successful `clean_one` zeroing: the zero proof that returns
+-    /// an unowned dirty row (initial or quarantined) to FREE, keeping the
+-    /// generation history.
++    /// an unowned dirty row (initial or quarantined) to FREE, or permanently
++    /// retires the final generation, keeping the generation history.
+     fn record_cleaned(&mut self, address: u64) -> Result<(), Error> {
+         let r = self.pool_row(address)?;
+         if !(r.flags == (FREE | DIRTY) || r.flags == (QUARANTINED | DIRTY))
+@@ -1224,14 +1224,20 @@ impl<'a> Ledger<'a> {
+         {
+             return Err(Error::Busy);
+         }
+-        *r = FrameMeta::unowned(FREE, r.frame_generation);
++        let state = if r.frame_generation == u64::MAX {
++            PERMANENT
++        } else {
++            FREE
++        };
++        *r = FrameMeta::unowned(state, r.frame_generation);
+         Ok(())
+     }
+     /// Record permanent retirement of an unowned pool row (generation
+     /// exhaustion in the pool). Retirement is monotone and keeps history.
+     fn record_retired(&mut self, address: u64) -> Result<(), Error> {
+         let r = self.pool_row(address)?;
+-        if !matches!(r.flags & STATE, FREE | QUARANTINED)
++        if !(r.flags == FREE || r.flags == (FREE | DIRTY) || r.flags == (QUARANTINED | DIRTY))
++            || (r.frame_generation == u64::MAX && r.flags != FREE)
+             || r.owner_slot != NONE
+             || r.owner_generation != 0
+             || !r.empty_refs()
+@@ -1296,9 +1302,10 @@ impl<'a> PoolBridge<'a> {
+     ///   exclusions, window gaps and retired frames are the only permanent
+     ///   rows; implied by the inventory partition, kept as an explicit
+     ///   guard);
+-    /// - used == allocated + owned quarantined: revoking frames stay used;
+-    /// - snapshot.free + used == capacity: unowned quarantined rows count
+-    ///   toward pool free capacity, but still require a zero proof for reuse.
++    /// - used == allocated + held quarantined: revoking frames and exhausted
++    ///   dirty rows pending zero proof stay used;
++    /// - snapshot.free + used == capacity: ordinary unowned quarantined rows
++    ///   count toward pool free capacity, but still require a zero proof for reuse.
+     ///
+     /// Any violation rejects with [`Error::Conflict`] without mutation.
+     pub fn conservation(&self, snapshot: FrameSnapshot) -> Result<(), Error> {
+@@ -1318,12 +1325,15 @@ impl<'a> PoolBridge<'a> {
+         if permanent + capacity != window {
+             return Err(Error::Conflict);
+         }
+-        let owned_quarantined = ledger
++        let held_quarantined = ledger
+             .rows
+             .iter()
+-            .filter(|r| r.flags & STATE == QUARANTINED && r.owner_slot != NONE)
++            .filter(|r| {
++                r.flags & STATE == QUARANTINED
++                    && (r.owner_slot != NONE || r.frame_generation == u64::MAX)
++            })
+             .count() as u64;
+-        if used != allocated + owned_quarantined
++        if used != allocated + held_quarantined
+             || snapshot.free.checked_add(snapshot.used) != Some(snapshot.capacity)
+         {
+             return Err(Error::Conflict);
+@@ -3237,3 +3247,33 @@ mod tests {
+         assert!(tail.iter().all(|r| *r == FrameMeta::ZERO));
+     }
+ }
++
++#[cfg(test)]
++pub(crate) fn terminal_test_bridge<'a>(
++    rows: &'a mut [FrameMeta],
++    ram: &[MemoryRegion],
++) -> PoolBridge<'a> {
++    let l = Ledger::initialize_pool(rows, ram[0].start.0, ram, &[]).unwrap();
++    l.rows[0].frame_generation = u64::MAX - 1;
++    PoolBridge::new(l).unwrap()
++}
++
++#[cfg(test)]
++#[test]
++fn terminal_dirty_retirement_requires_cleaned_proof() {
++    let ram = [MemoryRegion {
++        start: PhysAddr(0x40000000),
++        len: PAGE,
++        kind: RegionKind::Ram,
++    }];
++    let mut rows = [FrameMeta::ZERO; 1];
++    let mut l = Ledger::initialize_pool(&mut rows, ram[0].start.0, &ram, &[]).unwrap();
++    let dirty = FrameMeta::unowned(QUARANTINED | DIRTY, u64::MAX);
++    l.rows[0] = dirty;
++    assert_eq!(l.record_retired(ram[0].start.0), Err(Error::Busy));
++    assert_eq!(l.rows[0], dirty);
++    l.record_cleaned(ram[0].start.0).unwrap(); // simulated successful zero proof
++    assert_eq!(l.rows[0], FrameMeta::unowned(PERMANENT, u64::MAX));
++    assert_eq!(l.record_cleaned(ram[0].start.0), Err(Error::Busy));
++    assert_eq!(l.inventory().unwrap().permanent, 1);
++}
+diff --git a/crates/kernel-core/src/frames.rs b/crates/kernel-core/src/frames.rs
+index 801a9d7..26c56dd 100644
+--- a/crates/kernel-core/src/frames.rs
++++ b/crates/kernel-core/src/frames.rs
+@@ -31,6 +31,8 @@ enum State {
+     Clean,
+     Owned,
+     Revoking,
++    // Final generation: unmap proved, but still held for explicit zero proof.
++    Retiring,
+     Retired,
+ }
+ #[derive(Debug, Clone, Copy)]
+@@ -110,15 +112,19 @@ pub trait FrameRecorder {
+     /// Revocation completed (unmap synchronized). The page returns dirty;
+     /// the recorder may only account it free after an explicit zero proof.
+     fn finish_revoke(&self, address: PhysAddr) -> Result<(), FrameError>;
+-    /// A dirty page was just successfully zeroed by `clean_one`: the zero
+-    /// proof that lets the recorder account the page as free.
++    /// A dirty page was just successfully zeroed for cleanup: the zero
++    /// proof that lets the recorder account the page as free, or permanently
++    /// retire it if its generation is exhausted.
+     fn cleaned(&self, address: PhysAddr) -> Result<(), FrameError>;
+-    /// A frame's generation space is exhausted; it is permanently retired.
++    /// An already-clean frame's generation space is exhausted; it is
++    /// permanently retired. This is not a substitute for a zero proof.
+     fn retired(&self, address: PhysAddr) -> Result<(), FrameError>;
+ }
+ /// Available capacity excludes reserved and permanently retired frames.
+ /// Dirty pages are free capacity because `alloc_zeroed` clears them before use;
+ /// revoking pages remain used until the matching completion is accepted.
++/// Final-generation pages remain used through explicit zero proof and are
++/// then removed from capacity, never returned to free.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub struct FrameSnapshot {
+     pub capacity: usize,
+@@ -445,7 +451,19 @@ impl<'a> FramePool<'a> {
+                 continue;
+             }
+             let Some(generation) = m.generation.checked_add(1) else {
+-                if let Some(r) = self.recorder {
++                // Defensive path for a pre-existing exhausted free row.
++                // A dirty row must not take the already-clean retirement path.
++                if m.state == State::Dirty {
++                    if let Err(e) = zeroer.zero(m.address) {
++                        if let Some(r) = self.recorder {
++                            r.zero_failed(m.address)?;
++                        }
++                        return Err(e);
++                    }
++                    if let Some(r) = self.recorder {
++                        r.cleaned(m.address)?;
++                    }
++                } else if let Some(r) = self.recorder {
+                     r.retired(m.address)?;
+                 }
+                 m.state = State::Retired;
+@@ -548,14 +566,21 @@ impl<'a> FramePool<'a> {
+         if let Some(r) = recorder {
+             r.finish_revoke(m.address)?;
+         }
++        let exhausted = m.generation == u64::MAX;
+         m.owner = None;
+-        m.state = State::Dirty;
++        m.state = if exhausted {
++            State::Retiring
++        } else {
++            State::Dirty
++        };
+         if let Some(free_index) = self.free_index.as_deref_mut() {
+             free_index.revoking -= 1;
+-            free_index.set(h.index, true);
++            free_index.set(h.index, !exhausted);
+         }
+         self.next_dirty = self.next_dirty.min(h.index);
+-        self.free += 1;
++        if !exhausted {
++            self.free += 1;
++        }
+         Ok(())
+     }
+     pub fn clean_one(&mut self, zeroer: &mut impl PageZeroer) -> Result<bool, FrameError> {
+@@ -564,7 +589,7 @@ impl<'a> FramePool<'a> {
+         // dirty choice and lower the cursor whenever a revoke returns a page.
+         while self.next_dirty < self.meta.len() {
+             let m = &mut self.meta[self.next_dirty];
+-            if m.state == State::Dirty {
++            if matches!(m.state, State::Dirty | State::Retiring) {
+                 // Mirror a failed clear just as alloc_zeroed does. The page
+                 // remains dirty and unowned, with the cursor unchanged, even
+                 // if the recorder rejects the quarantine transition.
+@@ -577,8 +602,21 @@ impl<'a> FramePool<'a> {
+                 if let Some(r) = self.recorder {
+                     r.cleaned(m.address)?;
+                 }
+-                m.state = State::Clean;
+-                self.next_clean = self.next_clean.min(self.next_dirty);
++                if m.generation == u64::MAX {
++                    // Retiring rows were never returned to free. Only a
++                    // legacy dirty free row needs the additional deduction.
++                    if m.state == State::Dirty {
++                        self.free -= 1;
++                    }
++                    self.capacity -= 1;
++                    m.state = State::Retired;
++                    if let Some(index) = self.free_index.as_deref_mut() {
++                        index.set(self.next_dirty, false);
++                    }
++                } else {
++                    m.state = State::Clean;
++                    self.next_clean = self.next_clean.min(self.next_dirty);
++                }
+                 self.next_dirty += 1;
+                 return Ok(true);
+             }
+@@ -689,7 +727,7 @@ mod tests {
+             };
+             let owner = TaskId::new(1).unwrap();
+             let result = if zeroed {
+-                pool.alloc_zeroed(owner, &mut NoZero)
++                pool.alloc_zeroed(owner, &mut ToggleZero(false))
+             } else {
+                 pool.alloc_clean(owner)
+             };
+@@ -826,6 +864,199 @@ mod tests {
+         }
+     }
+ 
++    // Host-only fixture: generation injection and simulated unmap/zero proofs.
++    fn terminal_cleanup(indexed: bool, attached: bool, late_index: bool) {
++        use crate::frame_meta_v0199 as fm;
++        struct PartialZero {
++            bytes: [u8; 8192],
++            fail: bool,
++            calls: usize,
++        }
++        impl PageZeroer for PartialZero {
++            fn zero(&mut self, page: PhysAddr) -> Result<(), FrameError> {
++                self.calls += 1;
++                let offset = (page.0 - 0x40000000) as usize;
++                let n = if self.fail { 2048 } else { 4096 };
++                self.bytes[offset..offset + n].fill(0);
++                if self.fail {
++                    Err(FrameError::ZeroFailed)
++                } else {
++                    Ok(())
++                }
++            }
++        }
++        let ram = [MemoryRegion {
++            start: PhysAddr(0x40000000),
++            len: 8192,
++            kind: RegionKind::Ram,
++        }];
++        let mut rows = [fm::FrameMeta::ZERO; 2];
++        let bridge = fm::terminal_test_bridge(&mut rows, &ram);
++        let mut meta = [FrameMeta::EMPTY; 2];
++        let mut storage = FreeFrameIndex::EMPTY;
++        let mut late_storage = FreeFrameIndex::EMPTY;
++        let mut pool = FramePool::from_memory(&ram, &[], &mut meta).unwrap();
++        pool.meta[0].generation = u64::MAX - 1;
++        if indexed && !late_index {
++            pool.attach_free_index(&mut storage).unwrap();
++        }
++        if attached {
++            pool.attach_recorder(&bridge);
++        }
++        let owner = TaskId::new(7).unwrap();
++        let mut z = PartialZero {
++            bytes: [0xa5; 8192],
++            fail: false,
++            calls: 0,
++        };
++        let h = pool.alloc_zeroed(owner, &mut z).unwrap();
++        assert_eq!(h.generation, u64::MAX);
++        z.bytes[..4096].fill(0x5a);
++        pool.begin_revoke(h, owner).unwrap();
++        pool.finish_revoke(h, unsafe { RevokeComplete::after_unmap(h) })
++            .unwrap();
++        let held = FrameSnapshot {
++            capacity: 2,
++            free: 1,
++            used: 1,
++        };
++        assert_eq!(pool.snapshot(), held);
++        if attached {
++            bridge.conservation(held).unwrap();
++            assert_eq!(
++                bridge.conservation(FrameSnapshot {
++                    free: 2,
++                    used: 0,
++                    ..held
++                }),
++                Err(crate::security::Error::Conflict)
++            );
++        }
++        assert_eq!(
++            pool.finish_revoke(h, unsafe { RevokeComplete::after_unmap(h) }),
++            Err(FrameError::Stale)
++        );
++        z.fail = true;
++        assert_eq!(pool.clean_one(&mut z), Err(FrameError::ZeroFailed));
++        assert_eq!(pool.snapshot(), held);
++        assert_eq!(z.bytes[2048..4096], [0x5a; 2048]);
++        if attached {
++            bridge.conservation(held).unwrap();
++        }
++        // A late index rebuild must exclude the terminal dirty page as well.
++        if indexed && late_index {
++            pool.attach_free_index(&mut late_storage).unwrap();
++        }
++        if let Some(index) = pool.free_index.as_deref() {
++            assert_eq!(index.next_at_or_after(0), Some(1));
++            assert_eq!(index.revoking, 0);
++        }
++        z.fail = false;
++        let healthy = pool.alloc_zeroed(owner, &mut z).unwrap();
++        assert_eq!(healthy.index(), 1);
++        let calls = z.calls;
++        assert_eq!(pool.alloc_zeroed(owner, &mut z), Err(FrameError::Exhausted));
++        assert_eq!(pool.alloc_clean(owner), Err(FrameError::Exhausted));
++        assert_eq!(z.calls, calls);
++        assert_eq!(z.bytes[2048..4096], [0x5a; 2048]);
++        assert!(pool.clean_one(&mut z).unwrap());
++        assert_eq!(z.bytes[..4096], [0; 4096]);
++        let retired = FrameSnapshot {
++            capacity: 1,
++            free: 0,
++            used: 1,
++        };
++        assert_eq!(pool.snapshot(), retired);
++        if attached {
++            bridge.conservation(retired).unwrap();
++            assert_eq!(bridge.inventory().unwrap().permanent, 1);
++        }
++        assert!(!pool.clean_one(&mut z).unwrap());
++        assert_eq!(pool.alloc_zeroed(owner, &mut z), Err(FrameError::Exhausted));
++        assert_eq!(pool.check_owned(h, owner), Err(FrameError::Owner));
++        pool.begin_revoke(healthy, owner).unwrap();
++        pool.finish_revoke(healthy, unsafe {
++            RevokeComplete::after_unmap(healthy)
++        })
++        .unwrap();
++        assert!(pool.clean_one(&mut z).unwrap());
++        assert_eq!(pool.alloc_clean(owner).unwrap().index(), 1);
++        if attached {
++            bridge.conservation(retired).unwrap();
++        }
++    }
++
++    #[test]
++    fn terminal_linear_cleanup() {
++        for attached in [false, true] {
++            terminal_cleanup(false, attached, false);
++        }
++    }
++    #[test]
++    fn terminal_indexed_cleanup() {
++        for attached in [false, true] {
++            for late_index in [false, true] {
++                terminal_cleanup(true, attached, late_index);
++            }
++        }
++    }
++
++    #[test]
++    fn terminal_recorder_failures_do_not_publish_capacity() {
++        for indexed in [false, true] {
++            let ram = [MemoryRegion {
++                start: PhysAddr(0x1000),
++                len: 4096,
++                kind: RegionKind::Ram,
++            }];
++            let mut meta = [FrameMeta::EMPTY; 1];
++            let mut storage = FreeFrameIndex::EMPTY;
++            let mock = MockRecorder::new();
++            let mut pool = FramePool::from_memory(&ram, &[], &mut meta).unwrap();
++            pool.meta[0].generation = u64::MAX - 1;
++            if indexed {
++                pool.attach_free_index(&mut storage).unwrap();
++            }
++            pool.attach_recorder(&mock);
++            let owner = TaskId::new(1).unwrap();
++            let h = pool.alloc_zeroed(owner, &mut ToggleZero(false)).unwrap();
++            let held = pool.snapshot();
++            pool.begin_revoke(h, owner).unwrap();
++            mock.fail_on.set(Some("finish_revoke"));
++            assert_eq!(
++                pool.finish_revoke(h, unsafe { RevokeComplete::after_unmap(h) }),
++                Err(FrameError::Ledger)
++            );
++            assert_eq!(pool.snapshot(), held);
++            assert_eq!(pool.alloc_zeroed(owner, &mut NoZero), Err(FrameError::Again));
++            mock.fail_on.set(None);
++            pool.finish_revoke(h, unsafe { RevokeComplete::after_unmap(h) })
++                .unwrap();
++            assert_eq!(pool.snapshot(), held);
++            mock.fail_on.set(Some("zero_failed"));
++            assert_eq!(pool.clean_one(&mut ToggleZero(true)), Err(FrameError::Ledger));
++            assert_eq!(pool.snapshot(), held);
++            mock.fail_on.set(Some("cleaned"));
++            assert_eq!(pool.clean_one(&mut ToggleZero(false)), Err(FrameError::Ledger));
++            assert_eq!(pool.snapshot(), held);
++            assert_eq!(pool.next_dirty, 0);
++            assert_eq!(pool.alloc_zeroed(owner, &mut NoZero), Err(FrameError::Exhausted));
++            mock.fail_on.set(None);
++            assert!(pool.clean_one(&mut ToggleZero(false)).unwrap());
++            assert_eq!(
++                pool.snapshot(),
++                FrameSnapshot {
++                    capacity: 0,
++                    free: 0,
++                    used: 0,
++                }
++            );
++            assert!(!pool.clean_one(&mut NoZero).unwrap());
++            assert_eq!(pool.alloc_zeroed(owner, &mut NoZero), Err(FrameError::Exhausted));
++            assert_eq!(mock.log.borrow().iter().filter(|x| x.0 == "cleaned").count(), 1);
++        }
++    }
++
+     #[test]
+     fn recorder_mirrors_pool_transitions_in_order() {
+         let ram = [MemoryRegion {
+@@ -1116,13 +1347,20 @@ mod tests {
+         };
+         pool.attach_free_index(&mut storage).unwrap();
+         pool.attach_recorder(&mock);
+-        mock.fail_on.set(Some("retired"));
++        mock.fail_on.set(Some("cleaned"));
+         assert_eq!(
+-            pool.alloc_zeroed(owner, &mut NoZero),
++            pool.alloc_zeroed(owner, &mut ToggleZero(false)),
+             Err(FrameError::Ledger)
+         );
+         assert_eq!(pool.snapshot().free, 2);
+         mock.fail_on.set(None);
++        // The exhausted dirty candidate also requires its own zero proof.
++        assert_eq!(
++            pool.alloc_zeroed(owner, &mut ToggleZero(true)),
++            Err(FrameError::ZeroFailed)
++        );
++        assert_eq!(pool.snapshot().free, 2);
++        assert!(pool.clean_one(&mut ToggleZero(false)).unwrap());
+         assert_eq!(
+             pool.alloc_zeroed(owner, &mut ToggleZero(true)),
+             Err(FrameError::ZeroFailed)

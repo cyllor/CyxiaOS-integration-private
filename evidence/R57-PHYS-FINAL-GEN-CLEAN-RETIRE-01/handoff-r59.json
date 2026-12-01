@@ -1,0 +1,86 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "worker_task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "round": "R59",
+  "repo": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "dispatch_base_sha": "ec76c3b6fef574b5dade90c6d2f1df08ca761030",
+  "base_sha": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "base_tree": "7daf7bbca018ffd3c098c4fd08a8f673b5567b46",
+  "candidate_tree": "364f4346bd2082100539b0a629ab0c12426744d3",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 主§9.1 SEC-M03/M07/M14",
+    "F08 SEC-D14",
+    "F12 主§7.5.1/7.5.2/7.5.6"
+  ],
+  "dependency": "R53-PHYS-RUNTIME-POOL-CUSTODY-01 integrated; dispatch PR139 merged 23bc4e9848d3e34b9aff58c22d55464d1bd36cf0",
+  "files": [
+    {
+      "path": "crates/kernel-core/src/frames.rs",
+      "before_blob": "801a9d71c14c5ec17fc32ff3745aa2634e6bc132",
+      "after_blob": "26c56dd834890fb6ac7f5737ee16624b3d7decaf"
+    },
+    {
+      "path": "crates/kernel-core/src/frame_meta_v0199.rs",
+      "before_blob": "77f4eb93e8bfe025f9c45ca0bdc4658553152375",
+      "after_blob": "5990ef478a2e99b5386c7f0101d2d644d7299665"
+    }
+  ],
+  "patch": {
+    "name": "patch.diff",
+    "bytes": 19207,
+    "sha256": "cc9000578e23ff67180d24b1236ae93e8e763e1ef47ce3b30ab023deb2ee2550"
+  },
+  "evidence": {
+    "name": "evidence.tar.xz",
+    "bytes": 38136,
+    "sha256": "20ef8e308f2fc52fdc49674e183a9077d38bc2fb5932e9b03fa6d20ab94f8f6c"
+  },
+  "primary_evidence": {
+    "name": "primary.tar.xz",
+    "bytes": 9564,
+    "sha256": "97103f447ea323472448806477ae5d16e371406a5c04917cb0d51e7391a9674a"
+  },
+  "tests": {
+    "red": {
+      "passed": 53,
+      "expected_failed": 4,
+      "ignored": 0,
+      "exit": 101
+    },
+    "green": {
+      "passed": 57,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "cargo": {
+      "passed": 830,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "python": {
+      "passed": 133,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "strict_coverage_exit": 0,
+    "fmt": "NOT_RUN",
+    "candidate_arm_x86": "NOT_RUN",
+    "candidate_qemu": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "authority": "existing FramePool / PoolBridge only; no F12 quota, ABI, or other production files",
+  "remaining": [
+    "desktop release currently zeroes before finish_revoke but RevokeComplete proves unmap only; explicit clean_one driver integration requires main-assigned caller work; no final native completion claim",
+    "COMMIT_RESERVE/cache exact custody and paired-admission still open",
+    "private handoff blocked: attempted byte-transfer script syntax error; no private branch or commit created; local full archive and patch verified; do not integrate until private transfer and independent verification"
+  ],
+  "state": "LOCAL_CANDIDATE_VERIFIED_HOST_ONLY_HANDOFF_BLOCKED",
+  "l1": 0,
+  "l2": 0,
+  "l3": 0
+}
