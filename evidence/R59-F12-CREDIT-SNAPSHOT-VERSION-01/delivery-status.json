@@ -1,0 +1,41 @@
+{
+  "state": "PARTIAL_EVIDENCE_DO_NOT_INTEGRATE",
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "ab35b47d-d954-8330-acf2-0e2578c74692",
+  "ledger_blob": "502ccf9ce447bd405807c8c97c52e1655ef0af30",
+  "base_sha": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "base_tree": "5b4873ed400f32ed9e0cf2cd9742c92bb2e365b8",
+  "candidate_tree": "e51af7cabe9a7dc83c2da80359c437b99e406f7c",
+  "dependency": "R53-F12-ROOT-VERSION-CUSTODY-01 (PR138 merged)",
+  "design_refs": [
+    "F12 7.5.1.1",
+    "F12 7.5.2",
+    "F12 7.5.3–7.5.3.1",
+    "F13 2.5.1",
+    "SEC-I04/I05"
+  ],
+  "patch_bytes": 40290,
+  "patch_blob": "ddaf201bf9341e49e532979c05fbfafa9360a541",
+  "evidence_path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/primary.tar.xz",
+  "primary_bytes": 4840,
+  "primary_blob": "7df30685bfa02e03ef6c7927fa21443f3884e4b6",
+  "primary_members": 17,
+  "results": {
+    "red": {
+      "pass": 1,
+      "fail": 1,
+      "ignored": 0
+    },
+    "green_unit": 5,
+    "green_integration": 4,
+    "targeted_regression": 81,
+    "full_lib_local": 772,
+    "full_lib_exit": 0,
+    "coverage_local": "HOST=82 FIXTURE=45 GAP=0, 127 native verdicts NOT_RUN"
+  },
+  "full_archive_bytes": 54860,
+  "full_archive_sha256": "b2bd510c2833f6aff17e718487f9f0deb73201496ec45bea23360e9bd482c7b8",
+  "missing_remote_evidence": "Full library logs, strict coverage logs, intermediate logs and complete local manifest/digests remain in complete local archive. This is not complete handoff and not integration authorization.",
+  "remaining": "Native owner/gate binding, physical completion proof, candidate cross-ISA and QEMU NOT_RUN; saturated semantic sequence holds obligations and requires coordinated retirement/reconciliation. No ABI/schema/G1 changes."
+}

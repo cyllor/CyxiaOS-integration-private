@@ -1,0 +1,1060 @@
+diff --git a/crates/kernel-core/src/v0301_candidate/quota.rs b/crates/kernel-core/src/v0301_candidate/quota.rs
+index 0a01f1a..3766cb8 100644
+--- a/crates/kernel-core/src/v0301_candidate/quota.rs
++++ b/crates/kernel-core/src/v0301_candidate/quota.rs
+@@ -9,6 +9,7 @@ use super::page_transfer::{
+     Batch, Custody, FreePool, LocalPage, PoolIdentity, Receipt, State as TransferState,
+ };
+ use super::pages::FRAME_COUNT;
++use super::versions;
+ use crate::{
+     control_plane::{Error, Identity},
+     frame_meta_v0199::{Handle, Ledger, Owner as FrameOwner},
+@@ -256,6 +257,35 @@ impl QuotaRoot {
+     }
+ }
+ 
++/// Opaque exact version of one local accounting owner. The registration
++/// identity prevents an equal sequence in another owner from validating.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct QuotaVersion {
++    owner: LedgerId,
++    sequence: u64,
++}
++
++/// Complete related-shard version for page inventory, page accounting and
++/// ordinary completion/subject accounting. No version is compressed or hashed.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct ShardVersion {
++    pool: PoolIdentity,
++    pool_sequence: u64,
++    quota_table: u32,
++    pages: QuotaVersion,
++    credits: QuotaVersion,
++}
++
++impl ShardVersion {
++    pub(super) fn matches_index(self, index: usize) -> bool {
++        usize::from(self.pages.owner.cpu) == index + 1
++    }
++
++    pub(super) fn same_root(self, other: Self) -> bool {
++        self.pages.owner.boot == other.pages.owner.boot && self.quota_table == other.quota_table
++    }
++}
++
+ /// Per-shard, per-class local accounting. No root reads during local prepare.
+ /// Slots retain generations after release; UNKNOWN is charged until proof.
+ /// Real allocation, request deduplication and actual completion-slot ownership
+@@ -263,6 +293,7 @@ impl QuotaRoot {
+ /// pool identity; no live rebind or global registration is supplied here.
+ pub struct LocalQuota {
+     owner: LedgerId,
++    sequence: u64,
+     physical_limit: u32,
+     physical_free: u32,
+     // Once a paired operation succeeds, equal counts alone cannot authorize
+@@ -302,6 +333,7 @@ impl LocalQuota {
+                 cpu,
+                 resource,
+             },
++            sequence: 1,
+             physical_limit: physical,
+             physical_free: physical,
+             page_pool: None,
+@@ -312,10 +344,49 @@ impl LocalQuota {
+         })
+     }
+ 
++    /// Must be copied with the actual fields under the existing owner gate.
++    pub fn version(&self) -> QuotaVersion {
++        QuotaVersion {
++            owner: self.owner,
++            sequence: self.sequence,
++        }
++    }
++
++    /// Read the exact version tuple with the related facts under one shard's
++    /// real owner gates. This is an observation, not authorization or a lock.
++    /// Only a registered page/credit pair for this inventory is accepted.
++    pub fn combined_version<const N: usize>(
++        &self,
++        credits: &Self,
++        pool: &FreePool<N>,
++    ) -> Result<ShardVersion, Error> {
++        self.check_page_pool(pool)?;
++        if self.page_pool != Some(pool.identity())
++            || self.quota_table == 0
++            || self.quota_table != credits.quota_table
++            || credits.owner.resource != Resource::Credit
++            || self.owner.boot != credits.owner.boot
++            || self.owner.cpu != credits.owner.cpu
++        {
++            return Err(Error::Denied);
++        }
++        Ok(ShardVersion {
++            pool: pool.identity(),
++            pool_sequence: pool.sequence(),
++            quota_table: self.quota_table,
++            pages: self.version(),
++            credits: credits.version(),
++        })
++    }
++
++    fn next_version(&self) -> Result<u64, Error> {
++        versions::next(self.sequence)
++    }
++
+     /// Root-delegated subject quota. Slot rebinding or quota changes require a
+     /// separate root reconciliation; never reset live obligations here.
+     pub fn bind_group(&mut self, group: usize, generation: u64, amount: u32) -> Result<(), Error> {
+-        let g = self.groups.get_mut(group).ok_or(Error::Invalid)?;
++        let g = *self.groups.get(group).ok_or(Error::Invalid)?;
+         if generation == 0 {
+             return Err(Error::Invalid);
+         }
+@@ -329,11 +400,13 @@ impl LocalQuota {
+         if self.quota_table != 0 {
+             return Err(Error::Denied);
+         }
+-        *g = Group {
++        let version = self.next_version()?;
++        self.groups[group] = Group {
+             generation,
+             limit: amount,
+             free: amount,
+         };
++        self.sequence = version;
+         Ok(())
+     }
+ 
+@@ -421,6 +494,7 @@ impl LocalQuota {
+             .free
+             .checked_sub(quota)
+             .ok_or(PrepareError::Quota(Error::Exhausted))?;
++        let version = self.next_version().map_err(PrepareError::Quota)?;
+         let resource = reserve().map_err(PrepareError::Resource)?;
+         self.physical_free = f;
+         self.groups[group].free = u;
+@@ -433,6 +507,7 @@ impl LocalQuota {
+             state: State::Reserved,
+             request: None,
+         };
++        self.sequence = version;
+         Ok((
+             Token {
+                 owner: self.owner,
+@@ -477,10 +552,16 @@ impl LocalQuota {
+     ) -> Result<Receipt, PrepareError<FrameError>> {
+         self.check_page_pool(pool).map_err(PrepareError::Quota)?;
+         if book.query(id).is_ok() {
++            let version = if self.page_pool.is_none() {
++                self.next_version().map_err(PrepareError::Quota)?
++            } else {
++                self.sequence
++            };
+             let receipt = book
+                 .export(ledger, id, pool, target, batch)
+                 .map_err(PrepareError::Resource)?;
+             self.page_pool = Some(pool.identity());
++            self.sequence = version;
+             return Ok(receipt);
+         }
+         let n = batch.ids().len() as u32;
+@@ -492,12 +573,14 @@ impl LocalQuota {
+             .physical_limit
+             .checked_sub(n)
+             .ok_or(PrepareError::Quota(Error::Exhausted))?;
++        let version = self.next_version().map_err(PrepareError::Quota)?;
+         let receipt = book
+             .export(ledger, id, pool, target, batch)
+             .map_err(PrepareError::Resource)?;
+         self.physical_free = free;
+         self.physical_limit = limit;
+         self.page_pool = Some(pool.identity());
++        self.sequence = version;
+         Ok(receipt)
+     }
+ 
+@@ -551,8 +634,14 @@ impl LocalQuota {
+             before.state(),
+             TransferState::Imported | TransferState::Cancelled
+         ) {
++            let version = if self.page_pool.is_none() {
++                self.next_version().map_err(PrepareError::Quota)?
++            } else {
++                self.sequence
++            };
+             let receipt = land(book, pool).map_err(PrepareError::Resource)?;
+             self.page_pool = Some(pool.identity());
++            self.sequence = version;
+             return Ok(receipt);
+         }
+         let n = before.batch().ids().len() as u32;
+@@ -566,10 +655,12 @@ impl LocalQuota {
+             .ok_or(PrepareError::Quota(Error::Exhausted))?;
+         // The root book checks destination capacity, identity and exact IDs
+         // before mutation. All accounting changes after that are infallible.
++        let version = self.next_version().map_err(PrepareError::Quota)?;
+         let receipt = land(book, pool).map_err(PrepareError::Resource)?;
+         self.physical_free = free;
+         self.physical_limit = limit;
+         self.page_pool = Some(pool.identity());
++        self.sequence = version;
+         Ok(receipt)
+     }
+ 
+@@ -661,6 +752,8 @@ impl LocalQuota {
+                 PrepareError::Quota(error) => PrepareError::Quota(error),
+                 PrepareError::Resource(error) => error,
+             })?;
++        // Both prepare operations checked and advanced their versions before
++        // publication; these writes are part of the same gated transaction.
+         self.slots[page.token.slot].state = State::Active;
+         credits.slots[credit.slot].state = State::Active;
+         credits.slots[credit.slot].request = Some(key);
+@@ -689,8 +782,15 @@ impl LocalQuota {
+         if !matches!(credit.state, State::Active | State::Unknown) {
+             return Err(Error::Busy);
+         }
++        if credit.state == State::Unknown {
++            return Ok(());
++        }
++        let page_version = self.next_version()?;
++        let credit_version = credits.next_version()?;
+         self.slots[admission.page.token.slot].state = State::Unknown;
+         credits.slots[admission.credit.slot].state = State::Unknown;
++        self.sequence = page_version;
++        credits.sequence = credit_version;
+         Ok(())
+     }
+ 
+@@ -709,8 +809,15 @@ impl LocalQuota {
+             .check_admission_pair(credits, admission)
+             .map_err(PrepareError::Quota)?;
+         let (physical, quota) = credits.returned(credit).map_err(PrepareError::Quota)?;
++        let credit_version = credits.next_version().map_err(PrepareError::Quota)?;
+         self.reclaim_page(&mut admission.page, pool, ledger, verify)?;
+-        credits.release(admission.credit.slot, credit, physical, quota);
++        credits.release(
++            admission.credit.slot,
++            credit,
++            physical,
++            quota,
++            credit_version,
++        );
+         Ok(())
+     }
+ 
+@@ -806,10 +913,11 @@ impl LocalQuota {
+         // The pool checks exact identity and generation. Failure preserves
+         // both the paired handle and the quota; after success no fallible
+         // accounting operation remains.
++        let version = self.next_version().map_err(PrepareError::Quota)?;
+         pool.reclaim(ledger, &mut page.page, verify)
+             .map_err(PrepareError::Resource)?;
+         self.physical_limit = limit;
+-        self.release(page.token.slot, s, f, u);
++        self.release(page.token.slot, s, f, u, version);
+         Ok(())
+     }
+ 
+@@ -829,14 +937,20 @@ impl LocalQuota {
+         if self.lookup(token)?.state != State::Reserved {
+             return Err(Error::Busy);
+         }
++        let version = self.next_version()?;
+         self.slots[token.slot].state = State::Active;
++        self.sequence = version;
+         Ok(())
+     }
+ 
+     /// A→Q and Ai→Qi; no credit or quota returns on uncertainty.
+     pub fn mark_unknown(&mut self, token: Token) -> Result<(), Error> {
+         match self.lookup(token)?.state {
+-            State::Active => self.slots[token.slot].state = State::Unknown,
++            State::Active => {
++                let version = self.next_version()?;
++                self.slots[token.slot].state = State::Unknown;
++                self.sequence = version;
++            }
+             State::Unknown => (),
+             _ => return Err(Error::Busy),
+         }
+@@ -875,7 +989,7 @@ impl LocalQuota {
+         Ok((f, u))
+     }
+ 
+-    fn release(&mut self, slot: usize, s: Slot, f: u32, u: u32) {
++    fn release(&mut self, slot: usize, s: Slot, f: u32, u: u32, version: u64) {
+         // returned() has already checked this decrement. Retain the registered
+         // slot ID and terminal generation so neither it nor its old token can
+         // be reused; only the local usable physical capacity decreases.
+@@ -888,6 +1002,7 @@ impl LocalQuota {
+             generation: s.generation,
+             ..Slot::EMPTY
+         };
++        self.sequence = version;
+     }
+ 
+     /// Only an unused reservation may be returned by this path.
+@@ -897,7 +1012,8 @@ impl LocalQuota {
+             return Err(Error::Busy);
+         }
+         let (f, u) = self.returned(s)?;
+-        self.release(token.slot, s, f, u);
++        let version = self.next_version()?;
++        self.release(token.slot, s, f, u, version);
+         Ok(())
+     }
+ 
+@@ -916,8 +1032,9 @@ impl LocalQuota {
+             return Err(Error::Busy);
+         }
+         let (f, u) = self.returned(s)?;
++        let version = self.next_version()?;
+         verify()?;
+-        self.release(token.slot, s, f, u);
++        self.release(token.slot, s, f, u, version);
+         Ok(())
+     }
+ }
+@@ -1432,4 +1549,328 @@ mod final_gen_retirement_paired_tests {
+             "ordinary paired generation control: slot reused at generation 2, stale proof not invoked, both charges restored"
+         );
+     }
++    #[test]
++    fn local_version_saturation_preserves_unused_and_unknown_obligations() {
++        use super::Resource;
++        let mut q = LocalQuota::new(1, 1, Resource::Credit, 2).unwrap();
++        q.bind_group(0, 1, 2).unwrap();
++        let v = q.version();
++        q.bind_group(0, 1, 2).unwrap();
++        assert_eq!(q.version(), v);
++        assert_eq!(q.bind_group(0, 1, 3), Err(Error::Busy));
++        assert_eq!(q.version(), v);
++        assert_eq!(
++            q.prepare_with(0, 0, 1, 1, 1, || Err::<(), _>(Error::NotReady)),
++            Err(PrepareError::Resource(Error::NotReady))
++        );
++        assert_eq!(q.version(), v);
++        let t = q.prepare(0, 0, 1, 1, 1).unwrap();
++        assert_eq!(q.sequence, v.sequence + 1);
++        let v = q.version();
++        q.activate(t).unwrap();
++        assert_eq!(q.sequence, v.sequence + 1);
++        let v = q.version();
++        q.mark_unknown(t).unwrap();
++        assert_eq!(q.sequence, v.sequence + 1);
++        let v = q.version();
++        q.mark_unknown(t).unwrap();
++        assert_eq!(q.version(), v);
++        let unused = q.prepare(1, 0, 1, 1, 1).unwrap();
++        q.sequence = u64::MAX; // test-only saturation injection
++        let v = q.version();
++        q.mark_unknown(t).unwrap(); // unchanged, even when saturated
++        assert_eq!(q.rollback(unused), Err(Error::Exhausted));
++        assert_eq!(q.activate(unused), Err(Error::Exhausted));
++        assert_eq!(
++            q.complete_after_proof(t, || panic!("saturated proof invoked")),
++            Err(Error::Exhausted)
++        );
++        assert_eq!(
++            (q.physical_free(), q.group_free(0, 1), q.version()),
++            (0, Ok(0), v)
++        );
++        assert_eq!(q.lookup(t).unwrap().state, State::Unknown);
++        assert_eq!(q.lookup(unused).unwrap().state, State::Reserved);
++        let mut fresh = LocalQuota::new(1, 1, Resource::Credit, 1).unwrap();
++        fresh.bind_group(0, 1, 1).unwrap();
++        fresh.sequence = u64::MAX;
++        let v = fresh.version();
++        assert_eq!(
++            fresh.prepare_with(0, 0, 1, 1, 1, || -> Result<(), Error> {
++                panic!("saturated reserve invoked")
++            }),
++            Err(PrepareError::Quota(Error::Exhausted))
++        );
++        assert_eq!((fresh.version(), fresh.physical_free()), (v, 1));
++    }
++
++    #[test]
++    fn local_version_paired_saturation_precedes_reservation() {
++        for saturate_page in [true, false] {
++            let mut rows = vec![FrameMeta::ZERO; COUNT];
++            let (mut ledger, mut pool, mut pages, mut credits) = delegated_page(&mut rows);
++            if saturate_page {
++                pages.sequence = u64::MAX;
++            } else {
++                credits.sequence = u64::MAX;
++            }
++            let before = pages.combined_version(&credits, &pool).unwrap();
++            let family = [FAMILY];
++            assert_eq!(
++                pages
++                    .admit_page_with_credit(
++                        &mut credits,
++                        &mut pool,
++                        &mut ledger,
++                        check_admission(&family, SCOPE, &OBJECT).unwrap(),
++                        REQUEST
++                    )
++                    .err(),
++                Some(PrepareError::Quota(Error::Exhausted))
++            );
++            assert_eq!(pages.combined_version(&credits, &pool), Ok(before));
++            assert_eq!(
++                (
++                    pool.free(),
++                    pages.physical_free(),
++                    credits.physical_free(),
++                    pages.group_free(0, 1),
++                    credits.group_free(0, 1)
++                ),
++                (2, 2, 2, Ok(2), Ok(2))
++            );
++            assert_eq!(ledger.exact_free(ID), Ok(true));
++            assert_eq!(ledger.exact_free(ID + 1), Ok(true));
++        }
++    }
++
++    #[test]
++    fn local_version_paired_unknown_and_completion_preflight_both_owners() {
++        for saturate_page in [true, false] {
++            let mut rows = vec![FrameMeta::ZERO; COUNT];
++            let (mut ledger, mut pool, mut pages, mut credits) = delegated_page(&mut rows);
++            let family = [FAMILY];
++            let before = (pages.sequence, credits.sequence);
++            let mut accepted = pages
++                .admit_page_with_credit(
++                    &mut credits,
++                    &mut pool,
++                    &mut ledger,
++                    check_admission(&family, SCOPE, &OBJECT).unwrap(),
++                    REQUEST,
++                )
++                .unwrap();
++            assert_eq!(
++                (pages.sequence, credits.sequence),
++                (before.0 + 1, before.1 + 1)
++            );
++            let frame = accepted.handle().unwrap();
++            let before = pages.combined_version(&credits, &pool).unwrap();
++            assert_eq!(
++                pages
++                    .admit_page_with_credit(
++                        &mut credits,
++                        &mut pool,
++                        &mut ledger,
++                        check_admission(&family, SCOPE, &OBJECT).unwrap(),
++                        REQUEST
++                    )
++                    .err(),
++                Some(PrepareError::Quota(Error::Busy))
++            );
++            assert_eq!(pages.combined_version(&credits, &pool), Ok(before));
++            if saturate_page {
++                pages.sequence = u64::MAX;
++            } else {
++                credits.sequence = u64::MAX;
++            }
++            let before = pages.combined_version(&credits, &pool).unwrap();
++            assert_eq!(
++                pages.mark_admission_unknown(&mut credits, &accepted),
++                Err(Error::Exhausted)
++            );
++            assert_eq!(pages.slots[0].state, State::Active);
++            assert_eq!(credits.slots[0].state, State::Active);
++            assert_eq!(pages.combined_version(&credits, &pool), Ok(before));
++            ledger.quarantine(frame).unwrap();
++            assert_eq!(
++                pages.reclaim_admission(
++                    &mut credits,
++                    &mut pool,
++                    &mut ledger,
++                    &mut accepted,
++                    |_| panic!("proof invoked before both version prechecks")
++                ),
++                Err(PrepareError::Quota(Error::Exhausted))
++            );
++            assert_eq!(accepted.handle(), Some(frame));
++            assert_eq!(pages.combined_version(&credits, &pool), Ok(before));
++            assert_eq!(
++                (
++                    pool.free(),
++                    pages.physical_free(),
++                    credits.physical_free(),
++                    pages.group_free(0, 1),
++                    credits.group_free(0, 1)
++                ),
++                (1, 1, 1, Ok(1), Ok(1))
++            );
++        }
++    }
++
++    #[test]
++    fn local_version_pair_advances_only_on_successful_semantic_changes() {
++        let mut rows = vec![FrameMeta::ZERO; COUNT];
++        let (mut ledger, mut pool, mut pages, mut credits) = delegated_page(&mut rows);
++        let family = [FAMILY];
++        let mut accepted = pages
++            .admit_page_with_credit(
++                &mut credits,
++                &mut pool,
++                &mut ledger,
++                check_admission(&family, SCOPE, &OBJECT).unwrap(),
++                REQUEST,
++            )
++            .unwrap();
++        let before = (pages.sequence, credits.sequence);
++        pages
++            .mark_admission_unknown(&mut credits, &accepted)
++            .unwrap();
++        assert_eq!(
++            (pages.sequence, credits.sequence),
++            (before.0 + 1, before.1 + 1)
++        );
++        let before = pages.combined_version(&credits, &pool).unwrap();
++        pages
++            .mark_admission_unknown(&mut credits, &accepted)
++            .unwrap();
++        assert_eq!(pages.combined_version(&credits, &pool), Ok(before));
++        ledger.quarantine(accepted.handle().unwrap()).unwrap();
++        assert_eq!(
++            pages.reclaim_admission(
++                &mut credits,
++                &mut pool,
++                &mut ledger,
++                &mut accepted,
++                |_| Err(FrameError::Unknown)
++            ),
++            Err(PrepareError::Resource(FrameError::Unknown))
++        );
++        assert_eq!(pages.combined_version(&credits, &pool), Ok(before));
++        let before = (pages.sequence, credits.sequence);
++        pages
++            .reclaim_admission(&mut credits, &mut pool, &mut ledger, &mut accepted, |_| {
++                Ok(())
++            })
++            .unwrap();
++        assert_eq!(
++            (pages.sequence, credits.sequence),
++            (before.0 + 1, before.1 + 1)
++        );
++        let before = pages.combined_version(&credits, &pool).unwrap();
++        assert_eq!(
++            pages.reclaim_admission(
++                &mut credits,
++                &mut pool,
++                &mut ledger,
++                &mut accepted,
++                |_| panic!("stale completion")
++            ),
++            Err(PrepareError::Quota(Error::Stale))
++        );
++        assert_eq!(pages.combined_version(&credits, &pool), Ok(before));
++    }
++
++    #[test]
++    fn local_version_transfer_saturation_keeps_root_and_local_custody() {
++        use super::Resource;
++        let mut rows = vec![FrameMeta::ZERO; COUNT];
++        let ledger = memory_ledger(&mut rows);
++        let mut book = Custody::<4>::new(1).unwrap();
++        let mut root = book
++            .register::<2>(&ledger, Owner::Root, 1, &[ID, ID + 1])
++            .unwrap();
++        let mut cpu = book.register::<2>(&ledger, Owner::Cpu2, 1, &[]).unwrap();
++        let mut q = LocalQuota::new(1, 2, Resource::Page, 0).unwrap();
++        q.bind_group(0, 1, 2).unwrap();
++        let batch = root.tail(2).unwrap();
++        book.export(&ledger, 1, &mut root, cpu.identity(), batch)
++            .unwrap();
++        // At the final sequence, the IMPORT must leave X in root custody.
++        q.sequence = u64::MAX;
++        let before = (
++            book.generation(),
++            cpu.sequence(),
++            q.version(),
++            book.query(1).unwrap(),
++        );
++        assert_eq!(
++            q.import_pages(&mut book, &ledger, 1, &mut cpu),
++            Err(PrepareError::Quota(Error::Exhausted))
++        );
++        assert_eq!(
++            (
++                book.generation(),
++                cpu.sequence(),
++                q.version(),
++                book.query(1).unwrap()
++            ),
++            before
++        );
++        assert_eq!((cpu.free(), q.physical_free()), (0, 0));
++        // Separate standalone accounting fixture; never reset a live sequence.
++        let mut q = LocalQuota::new(1, 2, Resource::Page, 0).unwrap();
++        q.bind_group(0, 1, 2).unwrap();
++        q.sequence = u64::MAX - 2;
++        q.import_pages(&mut book, &ledger, 1, &mut cpu).unwrap();
++        assert_eq!(q.sequence, u64::MAX - 1);
++        q.export_pages(&mut book, &ledger, 2, &mut cpu, root.identity(), batch)
++            .unwrap();
++        assert_eq!(q.sequence, u64::MAX);
++        let before = (
++            book.generation(),
++            cpu.sequence(),
++            q.version(),
++            book.query(2).unwrap(),
++        );
++        assert_eq!(
++            q.export_pages(&mut book, &ledger, 2, &mut cpu, root.identity(), batch),
++            Ok(before.3)
++        );
++        assert_eq!(
++            (
++                book.generation(),
++                cpu.sequence(),
++                q.version(),
++                book.query(2).unwrap()
++            ),
++            before
++        );
++        book.mark_unknown(2).unwrap();
++        let before = (
++            book.generation(),
++            cpu.sequence(),
++            q.version(),
++            book.query(2).unwrap(),
++        );
++        assert_eq!(
++            q.reconcile_cancel_pages(&mut book, &ledger, 2, &mut cpu, || panic!(
++                "proof invoked before version precheck"
++            )),
++            Err(PrepareError::Quota(Error::Exhausted))
++        );
++        assert_eq!(
++            (
++                book.generation(),
++                cpu.sequence(),
++                q.version(),
++                book.query(2).unwrap()
++            ),
++            before
++        );
++        assert_eq!(
++            (cpu.free(), q.physical_free(), q.group_free(0, 1)),
++            (0, 0, Ok(2))
++        );
++    }
+ }
+diff --git a/crates/kernel-core/src/v0301_candidate/versions.rs b/crates/kernel-core/src/v0301_candidate/versions.rs
+index 7021462..4f840ef 100644
+--- a/crates/kernel-core/src/v0301_candidate/versions.rs
++++ b/crates/kernel-core/src/v0301_candidate/versions.rs
+@@ -89,3 +89,91 @@ pub fn capture<T: Copy>(
+     }
+     Err(Error::Stale)
+ }
++
++/// Exact observation for a shard's registered page inventory and both quota
++/// classes. The legacy page-only observation remains available, but must not
++/// be used to observe independent credit or subject-accounting facts.
++#[derive(Clone, Copy)]
++pub struct CombinedSnapshot<T: Copy> {
++    root: u64,
++    entries: [Option<(super::quota::ShardVersion, T)>; SHARDS],
++}
++
++impl<T: Copy> CombinedSnapshot<T> {
++    pub fn root(&self) -> u64 {
++        self.root
++    }
++
++    pub fn shard(&self, index: usize) -> Option<(super::quota::ShardVersion, T)> {
++        self.entries.get(index).copied().flatten()
++    }
++
++    /// Under the real ordered publication gates, compare the full tuple,
++    /// including registrations. Unrelated shards are not dependencies.
++    /// Still requires live root/boot identity, authorization, rule, deadline,
++    /// target and reservation checks by the publisher.
++    pub fn revalidate(
++        &self,
++        root: u64,
++        shards: [Option<super::quota::ShardVersion>; SHARDS],
++    ) -> Result<(), Error> {
++        if root != self.root {
++            return Err(Error::Stale);
++        }
++        for (index, entry) in self.entries.iter().enumerate() {
++            if let Some((version, _)) = entry {
++                if Some(*version) != shards[index] {
++                    return Err(Error::Stale);
++                }
++            }
++        }
++        Ok(())
++    }
++}
++
++/// Copy facts and the full registered version tuple in one short owner-gated
++/// operation per related shard, then verify each in the same order and root
++/// again. Each callback must release its gates before returning; this helper
++/// neither acquires locks nor grants resources. The trusted reader must also
++/// bind the root to the current boot and enforce the existing timing budget.
++pub fn capture_combined<T: Copy>(
++    mask: u8,
++    mut root_version: impl FnMut() -> Result<u64, Error>,
++    mut copy_shard: impl FnMut(usize) -> Result<(super::quota::ShardVersion, T), Error>,
++    mut shard_version: impl FnMut(usize) -> Result<super::quota::ShardVersion, Error>,
++) -> Result<CombinedSnapshot<T>, Error> {
++    if mask == 0 || mask & !MASK != 0 {
++        return Err(Error::Invalid);
++    }
++    for _ in 0..ATTEMPTS {
++        let root = root_version()?;
++        if root == 0 {
++            return Err(Error::NotReady);
++        }
++        let mut entries = [None; SHARDS];
++        let mut identity: Option<super::quota::ShardVersion> = None;
++        for (i, entry) in entries.iter_mut().enumerate() {
++            if mask & (1 << i) != 0 {
++                let value = copy_shard(i)?;
++                if !value.0.matches_index(i)
++                    || identity.is_some_and(|first| !first.same_root(value.0))
++                {
++                    return Err(Error::Denied);
++                }
++                identity = Some(value.0);
++                *entry = Some(value);
++            }
++        }
++        let mut stable = true;
++        for (i, entry) in entries.iter().enumerate() {
++            if let Some((version, _)) = entry {
++                stable &= shard_version(i)? == *version;
++            }
++        }
++        stable &= root_version()? == root;
++        if stable {
++            return Ok(CombinedSnapshot { root, entries });
++        }
++    }
++    Err(Error::Stale)
++}
+diff --git a/crates/kernel-core/tests/v0301_page_transfer.rs b/crates/kernel-core/tests/v0301_page_transfer.rs
+index 48293dd..beae10c 100644
+--- a/crates/kernel-core/tests/v0301_page_transfer.rs
++++ b/crates/kernel-core/tests/v0301_page_transfer.rs
+@@ -773,21 +773,29 @@ fn paired_root_transfer_updates_only_physical_capacity_and_is_replay_safe() {
+     let batch = root.tail(3).unwrap();
+     book.export(&l, 1, &mut root, cpu.identity(), batch)
+         .unwrap();
++    let version = q.version();
+     let imported = q.import_pages(&mut book, &l, 1, &mut cpu).unwrap();
++    assert_ne!(q.version(), version);
++    let version = q.version();
+     assert_eq!(q.import_pages(&mut book, &l, 1, &mut cpu), Ok(imported));
++    assert_eq!(q.version(), version);
+     assert_eq!(
+         (cpu.free(), q.physical_free(), q.group_free(0, 1)),
+         (3, 3, Ok(4))
+     );
+     let mut page = q.reserve_page(0, 0, 1, &mut cpu, &mut l, ACTOR).unwrap();
+     let batch = cpu.tail(2).unwrap();
++    let version = q.version();
+     let exported = q
+         .export_pages(&mut book, &l, 2, &mut cpu, root.identity(), batch)
+         .unwrap();
++    assert_ne!(q.version(), version);
++    let version = q.version();
+     assert_eq!(
+         q.export_pages(&mut book, &l, 2, &mut cpu, root.identity(), batch),
+         Ok(exported)
+     );
++    assert_eq!(q.version(), version);
+     assert_eq!(
+         (
+             cpu.free(),
+@@ -804,6 +812,7 @@ fn paired_root_transfer_updates_only_physical_capacity_and_is_replay_safe() {
+             .state(),
+         State::Imported
+     );
++    assert_eq!(q.version(), version);
+     l.quarantine(page.handle().unwrap()).unwrap();
+     q.cancel_page(&mut page, &mut cpu, &mut l, |_| Ok(()))
+         .unwrap();
+@@ -1392,3 +1401,271 @@ fn root_version_unknown_reconcile_ack_and_local_progress() {
+         (current, seq + 1, 2)
+     );
+ }
++
++// F12 combined observation: use the registered quota identities and sequences
++// as well as the physical inventory sequence. Not a native call site.
++#[test]
++fn r59_credit_snapshot_scope_diagnostic() {
++    use cyxia_kernel_core::{
++        control_plane::Error as QError,
++        v0301_candidate::{quota::GroupDelegation, versions},
++    };
++    let mut rows = vec![FrameMeta::ZERO; COUNT];
++    let l = ledger(&mut rows);
++    let mut book = Custody::<4>::new(1).unwrap();
++    let _root = book.register::<8>(&l, Owner::Root, 1, &IDS).unwrap();
++    let cpu = book.register::<8>(&l, Owner::Cpu1, 1, &[]).unwrap();
++    book.bind_group_quota(0, 1, 4, 2).unwrap();
++    let (pages, mut credits) = book
++        .register_shard_quotas(
++            &cpu,
++            3,
++            &[GroupDelegation {
++                group: 0,
++                generation: 1,
++                pages: 0,
++                credits: 2,
++            }],
++        )
++        .unwrap();
++    let root_v = book.generation();
++    let page_v = cpu.sequence();
++    let before = pages.combined_version(&credits, &cpu).unwrap();
++    let snapshot = versions::capture_combined(
++        1,
++        || Ok(book.generation()),
++        |_| {
++            Ok((
++                pages.combined_version(&credits, &cpu)?,
++                (credits.physical_free(), credits.group_free(0, 1)?),
++            ))
++        },
++        |_| pages.combined_version(&credits, &cpu),
++    )
++    .unwrap();
++    assert_eq!(snapshot.shard(0), Some((before, (2, 2))));
++    let token = credits.prepare(0, 0, 1, 1, 1).unwrap();
++    assert_eq!(
++        (credits.physical_free(), credits.group_free(0, 1)),
++        (1, Ok(1))
++    );
++    assert_eq!((book.generation(), cpu.sequence()), (root_v, page_v));
++    let decision = snapshot.revalidate(
++        book.generation(),
++        [
++            Some(pages.combined_version(&credits, &cpu).unwrap()),
++            None,
++            None,
++        ],
++    );
++    println!(
++        "credit-only mutation: observed {:?}, current=(1,1), root={root_v}, page_seq={page_v}, revalidate={decision:?}",
++        snapshot.shard(0)
++    );
++    credits.activate(token).unwrap();
++    credits.mark_unknown(token).unwrap();
++    assert_eq!(
++        credits.complete_after_proof(token, || Err(QError::NotReady)),
++        Err(QError::NotReady)
++    );
++    assert_eq!(
++        (credits.physical_free(), credits.group_free(0, 1)),
++        (1, Ok(1))
++    );
++    credits.complete_after_proof(token, || Ok(())).unwrap(); // simulated proof only
++    assert_eq!(
++        (credits.physical_free(), credits.group_free(0, 1)),
++        (2, Ok(2))
++    );
++    println!("UNKNOWN retained both charges until simulated proof");
++    // Credit-only changes invalidate the full tuple despite unchanged page sequence.
++    assert_eq!(decision, Err(QError::Stale));
++}
++
++#[test]
++fn r59_credit_snapshot_scope_page_control() {
++    use cyxia_kernel_core::{control_plane::Error as QError, v0301_candidate::versions};
++    let mut rows = vec![FrameMeta::ZERO; COUNT];
++    let mut l = ledger(&mut rows);
++    let mut book = Custody::<4>::new(1).unwrap();
++    let mut root = book.register::<8>(&l, Owner::Root, 1, &IDS).unwrap();
++    let mut cpu = book.register::<8>(&l, Owner::Cpu1, 1, &[]).unwrap();
++    let batch = root.tail(2).unwrap();
++    book.export(&l, 1, &mut root, cpu.identity(), batch)
++        .unwrap();
++    book.import(&l, 1, &mut cpu).unwrap();
++    let root_v = book.generation();
++    let before = cpu.sequence();
++    let snap = versions::capture(
++        1,
++        || Ok(book.generation()),
++        |_| Ok((cpu.sequence(), cpu.free())),
++        |_| Ok(cpu.sequence()),
++    )
++    .unwrap();
++    let _page = cpu.reserve(&mut l, ACTOR).unwrap();
++    assert_eq!(book.generation(), root_v);
++    assert_eq!(cpu.sequence(), before + 1);
++    let decision = snap.revalidate(book.generation(), [cpu.sequence(), 0, 0]);
++    println!(
++        "page mutation control: root={root_v}, page_seq={before}->{}, revalidate={decision:?}",
++        cpu.sequence()
++    );
++    assert_eq!(decision, Err(QError::Stale));
++}
++
++#[test]
++fn r59_credit_snapshot_scope_exact_identity_and_unrelated_shard() {
++    use cyxia_kernel_core::{
++        control_plane::Error as QError,
++        v0301_candidate::{quota::GroupDelegation, versions},
++    };
++    let mut rows = vec![FrameMeta::ZERO; COUNT];
++    let l = ledger(&mut rows);
++    let mut book = Custody::<4>::new(1).unwrap();
++    let _root = book.register::<8>(&l, Owner::Root, 1, &IDS).unwrap();
++    let cpu1 = book.register::<8>(&l, Owner::Cpu1, 1, &[]).unwrap();
++    let cpu2 = book.register::<8>(&l, Owner::Cpu2, 1, &[]).unwrap();
++    book.bind_group_quota(0, 1, 0, 2).unwrap();
++    let grant = [GroupDelegation {
++        group: 0,
++        generation: 1,
++        pages: 0,
++        credits: 1,
++    }];
++    let (p1, c1) = book.register_shard_quotas(&cpu1, 1, &grant).unwrap();
++    let (p2, mut c2) = book.register_shard_quotas(&cpu2, 2, &grant).unwrap();
++    let r = book.generation();
++    let a = p1.combined_version(&c1, &cpu1).unwrap();
++    let b = p2.combined_version(&c2, &cpu2).unwrap();
++    let snap1 = versions::capture_combined(1, || Ok(r), |_| Ok((a, c1.physical_free())), |_| Ok(a))
++        .unwrap();
++    let both =
++        versions::capture_combined(3, || Ok(r), |i| Ok(([a, b][i], 1u32)), |i| Ok([a, b][i]))
++            .unwrap();
++    let token = c2.prepare(1, 0, 1, 1, 1).unwrap();
++    let b2 = p2.combined_version(&c2, &cpu2).unwrap();
++    assert_eq!(book.generation(), r);
++    assert_ne!(b, b2);
++    assert_eq!(snap1.revalidate(r, [Some(a), Some(b2), None]), Ok(()));
++    assert_eq!(
++        both.revalidate(r, [Some(a), Some(b2), None]),
++        Err(QError::Stale)
++    );
++    assert_eq!(
++        snap1.revalidate(r + 1, [Some(a), None, None]),
++        Err(QError::Stale)
++    );
++    assert_eq!(
++        snap1.revalidate(r, [None, Some(b2), None]),
++        Err(QError::Stale)
++    );
++    assert_eq!(p1.combined_version(&c2, &cpu1), Err(QError::Denied));
++    assert_eq!(
++        versions::capture_combined(1, || Ok(r), |_| Ok((b, ())), |_| Ok(b)).err(),
++        Some(QError::Denied)
++    );
++    c2.rollback(token).unwrap();
++    // Equal sequence and balances in a different registration cannot validate.
++    let mut other_rows = vec![FrameMeta::ZERO; COUNT];
++    let other_l = ledger(&mut other_rows);
++    let mut other = Custody::<4>::new(1).unwrap();
++    let _root = other.register::<8>(&other_l, Owner::Root, 1, &IDS).unwrap();
++    let other_cpu1 = other.register::<8>(&other_l, Owner::Cpu1, 1, &[]).unwrap();
++    let other_cpu2 = other.register::<8>(&other_l, Owner::Cpu2, 1, &[]).unwrap();
++    other.bind_group_quota(0, 1, 0, 2).unwrap();
++    let (op, oc) = other.register_shard_quotas(&other_cpu1, 1, &grant).unwrap();
++    let (op2, oc2) = other.register_shard_quotas(&other_cpu2, 2, &grant).unwrap();
++    assert_eq!(other.generation(), r);
++    let foreign = op.combined_version(&oc, &other_cpu1).unwrap();
++    let foreign2 = op2.combined_version(&oc2, &other_cpu2).unwrap();
++    assert_eq!(
++        snap1.revalidate(r, [Some(foreign), None, None]),
++        Err(QError::Stale)
++    );
++    assert_eq!(
++        versions::capture_combined(
++            3,
++            || Ok(r),
++            |i| Ok(([a, foreign2][i], ())),
++            |i| Ok([a, foreign2][i])
++        )
++        .err(),
++        Some(QError::Denied)
++    );
++}
++
++#[test]
++fn r59_credit_snapshot_scope_two_attempts_and_owner_error() {
++    use cyxia_kernel_core::{
++        control_plane::Error as QError,
++        v0301_candidate::{quota::GroupDelegation, versions},
++    };
++    use std::cell::Cell;
++    let mut rows = vec![FrameMeta::ZERO; COUNT];
++    let l = ledger(&mut rows);
++    let mut book = Custody::<4>::new(1).unwrap();
++    let _root = book.register::<8>(&l, Owner::Root, 1, &IDS).unwrap();
++    let cpu = book.register::<8>(&l, Owner::Cpu1, 1, &[]).unwrap();
++    book.bind_group_quota(0, 1, 0, 1).unwrap();
++    let (pages, mut credits) = book
++        .register_shard_quotas(
++            &cpu,
++            1,
++            &[GroupDelegation {
++                group: 0,
++                generation: 1,
++                pages: 0,
++                credits: 1,
++            }],
++        )
++        .unwrap();
++    let a = pages.combined_version(&credits, &cpu).unwrap();
++    let _token = credits.prepare(0, 0, 1, 1, 1).unwrap();
++    let b = pages.combined_version(&credits, &cpu).unwrap();
++    let copy = Cell::new(0);
++    let check = Cell::new(0);
++    let root = Cell::new(0);
++    let result = versions::capture_combined(
++        1,
++        || {
++            root.set(root.get() + 1);
++            Ok(book.generation())
++        },
++        |_| {
++            copy.set(copy.get() + 1);
++            Ok((a, ()))
++        },
++        |_| {
++            check.set(check.get() + 1);
++            Ok(b)
++        },
++    );
++    assert_eq!(result.err(), Some(QError::Stale));
++    assert_eq!((copy.get(), check.get(), root.get()), (2, 2, 4));
++    let copy = Cell::new(0);
++    let result = versions::capture_combined(
++        1,
++        || Ok(book.generation()),
++        |_| {
++            copy.set(copy.get() + 1);
++            Ok((if copy.get() == 1 { a } else { b }, ()))
++        },
++        |_| Ok(b),
++    )
++    .unwrap();
++    assert_eq!(copy.get(), 2);
++    assert_eq!(result.shard(0), Some((b, ())));
++    let copy = Cell::new(0);
++    let result = versions::capture_combined::<()>(
++        1,
++        || Ok(book.generation()),
++        |_| {
++            copy.set(copy.get() + 1);
++            Err(QError::NotReady)
++        },
++        |_| panic!("owner error must abort"),
++    );
++    assert_eq!(result.err(), Some(QError::NotReady));
++    assert_eq!(copy.get(), 1);
++}

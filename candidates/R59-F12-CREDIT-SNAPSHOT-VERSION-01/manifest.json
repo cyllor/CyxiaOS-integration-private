@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/v0301_candidate/quota.rs",
+    "crates/kernel-core/src/v0301_candidate/versions.rs",
+    "crates/kernel-core/tests/v0301_page_transfer.rs"
+  ],
+  "patch_sha256": "e72ef4077a0f822ddd26cbc42e099ca8d77f04f62eada84c5ee0b005ee0b8315",
+  "evidence_sha256": "133afe83d73750390025f2c74e7ec6cc27299416efe36c61af5e6f5143f045c3",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_page_transfer r59_credit_snapshot_scope -- --nocapture --test-threads=1",
+      "exit_code": 101,
+      "source_tree_sha": "553f84ef0e0b66da0c884551610002d8a0358953",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib local_version_ -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "source_tree_sha": "e51af7cabe9a7dc83c2da80359c437b99e406f7c",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_page_transfer r59_credit_snapshot_scope -- --nocapture --test-threads=1",
+      "exit_code": 0,
+      "source_tree_sha": "e51af7cabe9a7dc83c2da80359c437b99e406f7c",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test g1_shared_resources --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_candidate --test v0301_ipc_notify --test v0301_iteration_01 --test v0301_page_transfer",
+      "exit_code": 0,
+      "source_tree_sha": "e51af7cabe9a7dc83c2da80359c437b99e406f7c",
+      "result": "PASS"
+    }
+  ]
+}
