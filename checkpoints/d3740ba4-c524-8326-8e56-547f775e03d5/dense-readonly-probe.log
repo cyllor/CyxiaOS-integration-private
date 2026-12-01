@@ -1,0 +1,8 @@
+{"case": "legal", "expected_accept": true, "accepted": true, "free_rows": 239104, "probe_generation": 2, "matches_contract": true}
+{"case": "legal-free-max-minus-one", "expected_accept": true, "accepted": true, "free_rows": 239104, "probe_generation": 2, "matches_contract": true}
+{"case": "legal-permanent-max", "expected_accept": true, "accepted": true, "free_rows": 239103, "probe_generation": 2, "matches_contract": true}
+{"case": "invalid-ref", "expected_accept": false, "accepted": false, "error": "dense FrameMeta leaked a frame or reference", "matches_contract": true}
+{"case": "nonzero-scrub", "expected_accept": false, "accepted": false, "error": "reclaimed frame was not scrubbed", "matches_contract": true}
+{"case": "free-max", "expected_accept": false, "accepted": true, "free_rows": 239104, "probe_generation": 2, "matches_contract": false}
+{"case": "dirty-max", "expected_accept": false, "accepted": true, "free_rows": 239104, "probe_generation": 2, "matches_contract": false}
+{"case": "probe-max", "expected_accept": false, "accepted": true, "free_rows": 239104, "probe_generation": 18446744073709551615, "matches_contract": false}
