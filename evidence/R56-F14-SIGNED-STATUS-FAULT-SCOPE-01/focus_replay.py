@@ -1,0 +1,6 @@
+import json,struct,zlib,sys
+from pathlib import Path
+j=json.loads(Path(sys.argv[1]).read_text());fs={};obs={}
+for r in j['frames']:
+ b=bytes.fromhex(r['raw_hex']);magic,v,c,n,s,q=struct.unpack_from('<4sBBHQQ',b);assert magic==b'CYX1' and v==1 and c==0 and q==r['seq'] and len(b)==28+n==r['end']-r['offset'] and zlib.crc32(b[:-4])==struct.unpack_from('<I',b,len(b)-4)[0];fs[q]=b[24:-4].decode('ascii').strip();hits=[e for e in j['events'] if e['kind']=='read' and e['offset']<r['end']<=e['offset']+e['length']];assert len(hits)==1;obs[q]=hits[0]['end_ns']
+assert sorted(fs)==list(range(68,74));assert fs[70]=='V020_SIGNED_RESIDENT_OVERRUN a=10 b=614193 c=500000';assert fs[72].startswith('V020_STARTUP state=SECURE_DEGRADED reason=signed_roles_fenced');assert all(fs[i].startswith('V020_RESIDENT_STATUS ') for i in (71,73));w={e['slot']:e for e in j['events'] if e['kind']=='write'};assert set(w)=={28,31};assert w[28]['end_ns']<obs[70]<=obs[71]<w[31]['begin_ns']<=w[31]['end_ns']<obs[72]<=obs[73];assert all(e['payload_hex']=='7374617475730a' and e['written']==7 for e in w.values());print(json.dumps({'fault_to_fence_host_observation_ns':obs[72]-obs[70],'post_observed_fault_pre_fence_response_slot':28,'post_observed_fault_pre_fence_write_slot':31,'post_fence_response_slot':31,'raw_frame_payloads':fs},sort_keys=True))
