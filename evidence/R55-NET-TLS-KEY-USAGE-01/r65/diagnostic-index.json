@@ -1,0 +1,201 @@
+{
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R65-NET-TLS-SINGLE-RECORD-BUDGET-READONLY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "8b66d9af-a028-832b-907b-1e9b53cdc679",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "9fd5259859097a77f474c921a5291872d042ac3e",
+  "tree_sha": "64254fd0c510a22929aed3e9f0d2ca811b27451c",
+  "ledger_blob": "502ccf9ce447bd405807c8c97c52e1655ef0af30",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 main 2.4/2.4.1, security 4 SEC-N12; F15 security 7.4",
+  "design_validation": {
+    "fixed_index_blob": "9596b1087ec3a528b8edb8cf6147feb9d4358d04",
+    "fixed_mapping_blob": "fc51318f76024f3229dc5aa6e6e35b2296f86825",
+    "original_docx_verified": 5,
+    "crc_members": 125,
+    "tables": 59,
+    "blocks": 984,
+    "source_tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "production_changes": 0,
+  "authority": "existing local TLS sender key usage and update/close obligation only",
+  "assigned_preimages": {
+    "crates/net-transport/src/tls_handshake_bound.rs": "c102eb10857ce9a71ba3b5e6540ce0adf2a12679",
+    "crates/net-transport/src/tls.rs": "42d02b638a85699168b37ca5069745d159e91376",
+    "crates/net-transport/tests/tls_local_security.rs": "d2c5e448727d79f7a66fd42a075bf12d670ef8ca"
+  },
+  "dependencies": [
+    "R55 shared provider/record-layer admission and true directional key transition require main serial approval. R11 read-only.",
+    "Separate main-approved receiver header/reassembly and deadline scope; do not modify shared buffer size, receiver limits, ABI or provider under R55."
+  ],
+  "ci": {
+    "run": 46653169354,
+    "jobs": "7/7 success queried",
+    "source_artifact": 15491905722,
+    "source_sha256": "ae55ae645ed9da8803665a5379c3f6dbbe4b42b3c26f0b39a468b5fcd296f4f0",
+    "host_artifact": 15490333224,
+    "host_sha256": "227c7bd72bcf54b6b731dfba38c7cfda2fd97de2b7cc75dfb54bb2ccc29e618e"
+  },
+  "regression": {
+    "rust": 96,
+    "python": 184,
+    "passed": 280,
+    "failed": 0,
+    "ignored": 0,
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "diagnostic": {
+    "runs": 2,
+    "repeat_identical": true,
+    "legal_records": 10,
+    "cross_session_replay_rejections": 2,
+    "invalid_length_observations": 4,
+    "incomplete_record_cases": 2,
+    "legal_unpadded_application_bytes": 16384,
+    "legal_wire_bytes": 16406,
+    "budget_wire_bytes": 16645,
+    "observed_incomplete_wire_bytes": 18435,
+    "excess": 1790,
+    "proof_live_while_incomplete": true,
+    "plaintext_during_incomplete": 0,
+    "full_invalid_record_rejected": true,
+    "observed_assertion_failures": 1,
+    "red_exit": 1,
+    "scope": "Host real product TLS component with independent unbuffered rustls peer and isolated in-memory test fixture. Retained wire bytes calculated from actual receive_capacity delta, not physical allocation or RAM ledger proof. No evidence of accepting valid oversized ciphertext. Previously R64 found aggregate buffer distinction; here exactly one incomplete record exceeded design reassembly bound. Sender key usage RED not repeated. No native proof."
+  },
+  "proof": {
+    "receiver_host_RED": "FAIL (1 assertion, exit 1)",
+    "sender_RED": "NOT_RUN this round",
+    "GREEN": "NOT_RUN",
+    "RUNTIME_QEMU": "NOT_RUN",
+    "STATIC_EL1": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "archives": [
+    {
+      "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r65/core.tar.xz.b64",
+      "commit": "9f3970b1c1641a6b300fb4b4eff761ac4243f388",
+      "encoded_blob": "78cf49a9b9aaa782b4ac07a9e269ac3e05bfabf7",
+      "encoded_bytes": 6952,
+      "decoded_bytes": 5212,
+      "decoded_sha256": "50752576f80784dce65108e0350a64557a8df9fc68bcefd2374c3d144a803fad",
+      "files": [
+        [
+          "record_receive_isolation_probe.rs",
+          11649,
+          "e937514e556a3e01cb958e8d580cfe6c3302408203c64dd80d13146f7995092b"
+        ],
+        [
+          "check_record_budget.py",
+          537,
+          "a4fdd330d21f0c3033dcae0a7f268b5f36c1c0fe5f6622062f0574726d668d6f"
+        ],
+        [
+          "probe-a.tsv",
+          1640,
+          "1b0777c86bc5b0880e529f4941d95b163d0b15e0190a603dbd737b2f4691a6b6"
+        ],
+        [
+          "probe-b.tsv",
+          1640,
+          "1b0777c86bc5b0880e529f4941d95b163d0b15e0190a603dbd737b2f4691a6b6"
+        ],
+        [
+          "probe-a.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "probe-b.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "probe-build.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "probe-compare.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "receive-budget-red.log",
+          94,
+          "acc9c263e39ee271bdf77ef6aab2019413024e8167e414f02a04b3914713ece2"
+        ],
+        [
+          "receive-budget-red.exit",
+          2,
+          "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        ],
+        [
+          "reproduce.sh",
+          1575,
+          "c4ec4a1bae35f9aa8e9501b8ff6b07807b3f8d730e96ab1901553076750041fd"
+        ]
+      ]
+    },
+    {
+      "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r65/regression.tar.xz.b64",
+      "commit": "99fe280b126d312140ecc38708d3d9da701b42b1",
+      "encoded_blob": "23738f1bda8cb84d59799dc03f459a7ca6c7a3f0",
+      "encoded_bytes": 11724,
+      "decoded_bytes": 8792,
+      "decoded_sha256": "4c0e4ad1a2fab76d4d7b11acd0730d415e6d47d0272f171dc4e098a74ce99ef6",
+      "logs": [
+        [
+          "net.log",
+          17302,
+          "6d9e5fd55c0afbf3688cc2d84678ea5f4f201658c164c90ddbb7d0135a3caa3f"
+        ],
+        [
+          "local.log",
+          9167,
+          "1e653f6ce6fd0edf1fc9a0c51b40f1ca42c35882a122aa7d8caff9e624fb1b8c"
+        ],
+        [
+          "signer.log",
+          557,
+          "5d390eed03b2403b70a856b3e734434477bc8b9a342dd4dc9f659676e8fb912f"
+        ],
+        [
+          "python-static.log",
+          28790,
+          "90d4d7662ded0c1f2885eaebbb2734b3efe4c72fb2943605f76b48c6a55695f2"
+        ],
+        [
+          "python-peer.log",
+          1655,
+          "926cf5cfbf3a5522d55c2939246ff47258cb2d1bb6d04b378bc7c17b19495b3e"
+        ]
+      ],
+      "exit_files": [
+        "net.exit",
+        "local.exit",
+        "signer.exit",
+        "python-static.exit",
+        "python-peer.exit"
+      ],
+      "other_files": [
+        "rust.txt",
+        "cargo.txt"
+      ]
+    }
+  ],
+  "reproduction_note": "Use independently verified exact source artifact, Rust 1.95.0 offline artifacts 15277573558,15277982468,15278056906,15278195601. audit_design.py separately in local full archive; fixed DOCX byte hashes available at design commit. All production files unchanged. No public writes or workflow trigger."
+}
