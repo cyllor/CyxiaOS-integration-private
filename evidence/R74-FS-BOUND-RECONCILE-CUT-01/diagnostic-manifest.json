@@ -1,0 +1,214 @@
+{
+  "package_id": "R74-FS-BOUND-RECONCILE-CUT-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+  "tree_sha": "13a49f005f55babbdbcb56b03ca3ebaf4d94dccf",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "dispatch": {
+    "package": "R15-FS-NATIVE-REOPEN-01",
+    "blob": "7acd227f004aed978f7c4a6d6bafa7705a752764",
+    "file_whitelist": [],
+    "authority": "read-only diagnostics and scratch test media only"
+  },
+  "design_refs": [
+    "F05 main 9.3-9.5, 9.6.1, 9.7; SEC-F05/F06/F10/F11",
+    "F06 main 9.8-9.10.2",
+    "F14 main 10.3"
+  ],
+  "production_patch": null,
+  "source_files_changed": [],
+  "source_ci": 46756373451,
+  "ci_success_jobs": 7,
+  "source_artifact": 15545184537,
+  "qemu_artifact": 15545394848,
+  "elf_sha256": "53999a4e3aec000486fc374b4e0e3c884c2d516cadbd178abd198e1967ac344c",
+  "dependency": {
+    "package": "R73-FS-FSYNC-COMMIT-CUT-CUSTODY-01",
+    "commit": "a60b7c1ffd77c856a4ec762cc4ac9508953623b8",
+    "full_archive_sha256": "ba9cf14851c919e9ec20780fdbbd89b2e55b51cfa93d4b26f1bef06dad2ae217",
+    "base_media_sha256": "b2e0058ddc3001f052912b91122799079bd98633d127ebd4512fdf52b345b98e",
+    "media_bytes": 536870912
+  },
+  "media_archive": {
+    "path": "media.tar.xz.b64",
+    "encoding": "base64, no newline",
+    "encoded_bytes": 3132,
+    "decoded_bytes": 2348,
+    "sha256": "090b458d5f8b4a490952c01442886e5d7ac8b42e0ea1003a7f08460c92c180c8",
+    "blob": "50ede0e097a8d1b355a511f8205638127e5016dc",
+    "files": [
+      [
+        "before-flush2.overlay",
+        20500,
+        "71ec63995b0cfb1204d912b007a7ac22030e2d68a4854cc21db3fdc9191bec84"
+      ],
+      [
+        "after-flush2.overlay",
+        24600,
+        "9be24b2fbfbd9788162b73c8b3afa4416e730c7e1989564c078569acb2d3c5ff"
+      ],
+      [
+        "native-complete-tmpfs/delta.bin",
+        32768,
+        "42ffe212c1320805e770410a15adcb12a1e33b7048d1d30f0f2604fa3ca3930a"
+      ],
+      [
+        "native-complete-tmpfs/serial.bin",
+        3114,
+        "bc95a7c91ed9f9403f3fa67d66427c08b17bd27f20cccc1b48ac2f18b29dbc26"
+      ],
+      [
+        "native-incomplete-retry/delta.bin",
+        28672,
+        "629a62213a8d0db81bf9c8ca601317199f88ea54e1ca75438b0afb222c20b7a2"
+      ],
+      [
+        "native-incomplete-retry/serial.bin",
+        3115,
+        "b19b5667c483b2d99706a0e6ce5533486aa9ad379cacdc170e3ce060984941c1"
+      ]
+    ]
+  },
+  "reconstruction": "overlay rows: u32 LE block number +4096 bytes. Delta rows: 4096-byte blocks in listed order applied directly to unchanged R73 base, not to overlay. Both exact new images verified independently. Overlay is synthetic: effect proof is simulated and is not production authorization.",
+  "native_results": [
+    {
+      "name": "native-incomplete-retry",
+      "overlay": "before-flush2.overlay",
+      "delta_blocks": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        4118,
+        4130
+      ],
+      "before_sha256": "49bb351811a5bae48f9d029ad16e7a611a4574e665790ca08f3782486d5c4fa3",
+      "after_sha256": "165a1e5eb08399821b44329f7fe6aa15d65003df06bf967a754cda0c179392a7",
+      "checkpoint_lsn": 122,
+      "boot_commit": 126,
+      "boot_epoch": 7,
+      "receipt_status": 2,
+      "receipt_lsn": 118,
+      "unresolved": 1,
+      "completed_prefix": 0,
+      "reads": 17024,
+      "writes": 40,
+      "flush": 16,
+      "frames": 43
+    },
+    {
+      "name": "native-complete-tmpfs",
+      "overlay": "after-flush2.overlay",
+      "delta_blocks": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        4118,
+        4119,
+        4130
+      ],
+      "before_sha256": "61581fbafc16982b69a3755398450f0494515a6c02f4fd1931e3636564c3a458",
+      "after_sha256": "53459d2b552473ac9c568cd41f9f5fd335efb8eda1cbf12c6bf0a4e7f81666be",
+      "checkpoint_lsn": 126,
+      "boot_commit": 130,
+      "boot_epoch": 7,
+      "receipt_status": 6,
+      "receipt_lsn": 126,
+      "unresolved": 0,
+      "completed_prefix": 0,
+      "reads": 17072,
+      "writes": 46,
+      "flush": 17,
+      "frames": 43
+    }
+  ],
+  "native_totals": {
+    "attempts": 5,
+    "target_reached": 2,
+    "full_business": 0,
+    "reads": 35848,
+    "writes": 86,
+    "flush": 33,
+    "failed_reads": 2,
+    "frames": 146,
+    "loss": 0,
+    "corrupt": 0,
+    "role_fault_on_two_target_runs": true,
+    "actual_native_authorized_reconciliation": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "synthetic_transaction": {
+    "txid": 7,
+    "first_lsn": 123,
+    "commit_lsn": 126,
+    "home_blocks": [
+      4119,
+      4125
+    ],
+    "ordered_sha256": "54c3b8b506a99aeefd50342362656259e51eda70342afb824251f8be68a6cf78"
+  },
+  "host_diagnostics": {
+    "reconcile_cases": 10,
+    "resident_cases": 3,
+    "exit_code": 0,
+    "proof": "simulated NoEffect and reservation callbacks only",
+    "write_gate_false_in_component": true,
+    "protected_blocks_unchanged": 34,
+    "fsync_data_inode_bitmap_unchanged": true
+  },
+  "regression": {
+    "python_pass": 48,
+    "rust_pass": 24,
+    "rust_ignored": 1,
+    "wire_vectors": 61
+  },
+  "complete_archive": {
+    "decoded_bytes": 26588,
+    "sha256": "8e7bdb9f3cd140eb5119744812dbbf4afa4db928e21dda62844c1645aec71af3",
+    "internal_hashes": 102,
+    "encoded_parts": [
+      [
+        "complete.tar.xz.b64.part00",
+        8864,
+        "7af91d9419661fdf6804065040383fcd9aa59f6ae6593d55893590cd3c3fb8ad",
+        "912bd5569a95f7948a77110aa7a268c89cf7337c"
+      ],
+      [
+        "complete.tar.xz.b64.part01",
+        8864,
+        "597c98c2c3511f3a5a1a5d4ce737b6c6323349f1830819d5acb8fab846845d70",
+        "71e32a70aabeb4af13e6f06d71205e25d03853fb"
+      ],
+      [
+        "complete.tar.xz.b64.part02",
+        8864,
+        "8770f8dc3dca061040693b773d86431e491e4855ad061ac6e4fdca30ed4253cd",
+        "420b8a8ee93aa57bd51cdea4eb2537ca30d05ade"
+      ],
+      [
+        "complete.tar.xz.b64.part03",
+        8860,
+        "50dda0fe1c37806570671a0869580666ed13481f4a9ae0c9cc719c0184961772",
+        "210be23607b92627edd14351e2e1fdfd828a4265"
+      ]
+    ],
+    "transfer_state": "Only part00 verified when this manifest was created. Check actual final ref for all four parts before concatenating. If any missing, use only media archive and complete conversation attachment; never treat incomplete archive as complete."
+  },
+  "remaining": [
+    "native deterministic effect proof and reconcile_receipt caller",
+    "actual ordinary receipt ACK retirement",
+    "D7 snapshot QUERY/ACK",
+    "segmented GC and G1",
+    "role faults and transport/coordination budgets"
+  ],
+  "L1_L2_L3": [
+    0,
+    0,
+    0
+  ]
+}
