@@ -1,0 +1,91 @@
+{
+  "round": "R61",
+  "run_id": "b7b65526-8558-8329-9821-c1c7b02d0170",
+  "started_utc": "2026-12-01T08:59:17.968942Z",
+  "recorded_utc": "2026-12-01T09:15:07.360Z",
+  "last_successful_stage": "remote readback and local evidence archive verification",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "dev_start": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+  "dev_end": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "dev_tree": "5b4873ed400f32ed9e0cf2cd9742c92bb2e365b8",
+  "L1": {
+    "merged": [
+      142
+    ],
+    "ci_before": 46601473344,
+    "ci_after": 46612612360,
+    "jobs_each": "7/7 success",
+    "packages": 67,
+    "active": 16,
+    "files": 46,
+    "edges": 52
+  },
+  "L2": 0,
+  "L3": 0,
+  "hal": {
+    "pr": 141,
+    "candidate": "581ab1f49b4a9ab37384eb8869923d7374611252",
+    "tree": "40fb6fe8a7be2ad8ebc463b85d548c62741b92eb",
+    "red_tree": "f61b640547979997d9c2ab8b3fa6621d667a0bdd",
+    "red": "42 pass, 1 fail, exit 101",
+    "green": "43 pass, exit 0",
+    "regression": "200 pass, includes green, exit 0",
+    "ci": 46613787471,
+    "ci_last": "3 success, 3 running, summary not yet listed",
+    "native": "NOT_RUN"
+  },
+  "f13": {
+    "pr": 140,
+    "local_tree": "548ac3b93b8a0b19143f66ae6af60dc5121f03c8",
+    "red": "2 pass, 2 fail",
+    "green": 4,
+    "adjacent": 25,
+    "guards": 58,
+    "full_library": "TIMEOUT twice",
+    "prior_ci": 46603994691,
+    "prior_ci_passed": 7,
+    "state": "DRAFT: incomplete original auxiliary evidence and new base"
+  },
+  "physical": {
+    "commit": "1239821ca2247ab4e901d42fcc2e0b38c6a47d1b",
+    "verified_files": 7,
+    "patch_bytes": 19207,
+    "reassembled_bytes": 8964,
+    "sha256": "c0121dda1cdef27d8b3c5f0f95c57adaf1eaf398b4f6ec68156714bc1e0d45be",
+    "worker_logs": "RED 53 pass 4 fail; GREEN 57 pass; cargo 830 pass",
+    "original_archive": "not visible",
+    "state": "pending member verification and replay"
+  },
+  "design_verification": {
+    "files": 19,
+    "docx": 16,
+    "crc_members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "sections": 218,
+    "ids": 127,
+    "proofs": 289
+  },
+  "cluster_known_paths": 89,
+  "gates": {
+    "G0": "pending",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN"
+  },
+  "local_archive": {
+    "name": "CyxDev-R61-local-evidence.zip",
+    "bytes": 48376,
+    "sha256": "eae0f0d4039c200d9c27fa41a68a8ad7ea7079538f9d023e85671decd5e159d4",
+    "members": 33,
+    "persisted_to_private_repo": false
+  },
+  "next": [
+    "HAL exact CI and directed native RTC identity",
+    "F13 raw evidence and new base",
+    "physical member verification and replay",
+    "D02 handoff",
+    "de-clustering production"
+  ]
+}
