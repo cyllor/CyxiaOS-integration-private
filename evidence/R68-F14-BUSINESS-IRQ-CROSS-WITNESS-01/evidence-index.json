@@ -1,0 +1,40 @@
+{
+  "package_id": "R68-F14-BUSINESS-IRQ-CROSS-WITNESS-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "ci_source_commit": "32c7c2ea40a253fdfcb9f48c52701dfe387365b7",
+  "source_tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "last_read_head": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "patch": null,
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate base64 parts in listed order then decode",
+    "bytes": 5228,
+    "sha256": "822e22bd8f4ac6198fdecdd3095371e527465cd8147b88fd402ff7c164e8446a",
+    "parts": [
+      {
+        "name": "part-00.b64",
+        "bytes": 2800,
+        "sha256": "be9fa74f68dff14b8f7d683ecdb6b62685da258ef223d0cab29cc8673207fccd",
+        "git_blob": "c8375349ba2398e8b33236c8d02f0453e7fb6beb"
+      },
+      {
+        "name": "part-01.b64",
+        "bytes": 2800,
+        "sha256": "4b945af398032d2caa6107fe139dbe088bf66353ef4571021adce234bceecb53",
+        "git_blob": "ecfafd1e083a665f294703000518be3dbe78703a"
+      },
+      {
+        "name": "part-02.b64",
+        "bytes": 1372,
+        "sha256": "4c25d81705140c769777fce9ea074a7d61eadb8b4334153b42664e851df6f49f",
+        "git_blob": "aa9cae6c9e4a172b69f5af7feb3eccd0f7d3b780"
+      }
+    ]
+  },
+  "scope": "SMP1 original stopped-memory objects, UART text, focused replay and actual RED/GREEN logs. Requires exact CI source tools on PYTHONPATH. Does not contain all 7 QMP/host logs. Not a production patch or physical acceptance.",
+  "reproduction": "tar -xJf focus.tar.xz; sha256sum -c SHA256SUMS; PYTHONPATH=<exact-source>/tools python -B focused_replay.py --disjoint-required (exit 1); same without flag (exit 0)"
+}
