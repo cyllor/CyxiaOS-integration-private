@@ -1,0 +1,92 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "candidate_id": "R66-HAL-D15-FIFO-FORMAT-AB-01",
+  "predecessor": "R63-HAL-D15-FIFO-YIELD-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "4b6a1549-6ebc-8327-9628-8015457d3785",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "base_tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "candidate_tree": "b90a68a1203fa71d436df5caa8795faa1f2ae405",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 8.15/D15,13.13-13.13.1",
+    "F14 main 8.14/10",
+    "F08 device boundary"
+  ],
+  "file_whitelist": [
+    "crates/kernel-core/src/console.rs",
+    "kernel/src/arch/aarch64/console.rs",
+    "kernel/src/arch/aarch64/production/resident.rs"
+  ],
+  "preimages": [
+    "0d7fe4a75cb0654da522668e72b2feed6b4c42f9",
+    "19f5b5d0fdab1f686bbfdd991c79a5f3446faa3f",
+    "78f6544baa7257d48a5c50de0321d0cafde11d1f"
+  ],
+  "modified_files": [
+    "kernel/src/arch/aarch64/production/resident.rs"
+  ],
+  "authority": "existing CPU0 ordinary stream and retained suffix; emergency unchanged",
+  "patch": {
+    "bytes": 2366,
+    "sha256": "0773abab160250aaa93e30066932e9e0b859767d61ba4592c14d87da7d6a1ccf",
+    "old_patch_sha256": "9261bd09169adb1e54abcdd1f5ea234b770dc7896521d43f7d1c183a131a14e2",
+    "scope": "R63 behavior plus rustfmt-only normalization; no new behavior"
+  },
+  "base_ci": 46663435311,
+  "base_ci_jobs_pass": 7,
+  "red": {
+    "pass": 8,
+    "fail": 2,
+    "ignored": 0,
+    "exit": 101
+  },
+  "green": {
+    "pass": 10,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "format": {
+    "prior_exit": 1,
+    "current_exit": 0
+  },
+  "host": {
+    "pass": 753,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0,
+    "initial": "TIMEOUT"
+  },
+  "arm": {
+    "baseline_exit": 0,
+    "candidate_exit": 0,
+    "baseline_sha256": "1211880f3f3b607fc5eb9ed856ef3b7756c9c9ea791cfca4acc2d6902838763b",
+    "candidate_sha256": "55d50842d4c38ada3e738e7dd21fe6f3b1e840852fd1733c47b67794c8aa490f"
+  },
+  "native": {
+    "runs": 12,
+    "frames": 148,
+    "replies": 36,
+    "baseline_overruns": 1,
+    "candidate_overruns": 3,
+    "recheck_exit": 0,
+    "scope": "secure degraded only, serial not parallel QEMU; not proof of hardware timing/causation"
+  },
+  "not_run": [
+    "actual TXFF fault injection",
+    "signed production frame-order",
+    "x86 candidate run",
+    "1GiB",
+    "physical",
+    "candidate CI",
+    "formal proof"
+  ],
+  "dependencies": [
+    "main-owned signed report interface",
+    "main-owned budget/deadline contract",
+    "F14 independent timing review"
+  ],
+  "state": "CANDIDATE_FORMAT_VERIFIED_NATIVE_NORMAL_WITH_OVERRUNS_NOT_FORMAL_ACCEPTANCE"
+}

@@ -1,0 +1,47 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "candidate_id": "R66-HAL-D15-FIFO-FORMAT-AB-01",
+  "base_head": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "status": "PARTIAL_R66_EVIDENCE_TRANSFER_NOT_READY_FOR_INTEGRATION",
+  "patch": {
+    "path": "candidates/R59-HAL-D15-UART-FRAME-ORDER-01/r66-fifo-format-ab/patch.diff",
+    "bytes": 2366,
+    "sha256": "0773abab160250aaa93e30066932e9e0b859767d61ba4592c14d87da7d6a1ccf",
+    "blob": "09a1ffa14065a5a8c3f69bcab4f703c1e41bf3dd"
+  },
+  "handoff": {
+    "path": "candidates/R59-HAL-D15-UART-FRAME-ORDER-01/r66-fifo-format-ab/handoff.json",
+    "bytes": 2744,
+    "sha256": "ed3cd179022fb62c576c00602a4009edeb411f6f4c61c602d47d348324956df9",
+    "blob": "265a6a08e5ac2bab67ddaf2a0aebc4f977c1300b"
+  },
+  "green": {
+    "path": "candidates/R59-HAL-D15-UART-FRAME-ORDER-01/r66-fifo-format-ab/green.log",
+    "sha256": "86ebcf32525f70b048f9581d6929d04352406be5c030dc0a48d53da0b32f7aee",
+    "blob": "2bcfe1bcff872c78698de4a1f40b7e357ff85a53"
+  },
+  "local_archive": {
+    "name": "CyxiaOS-R66-HAL-D15-FIFO-FORMAT-AB-evidence.zip",
+    "bytes": 930394,
+    "sha256": "e1e17a58e2d99f52521afaa42f8d89926fb860efd2fa4938f8602e00bfebaa9e",
+    "members": 109,
+    "transfer": "pending"
+  },
+  "local_logs": {
+    "name": "CyxiaOS-R66-HAL-D15-FIFO-FORMAT-AB-logs.tar.xz",
+    "bytes": 39840,
+    "sha256": "d901491f71e21ceb74205bb64438e66392b69e6ef5e255c7ac71991a5909864e",
+    "transfer": "pending"
+  },
+  "native_overrun_ns": {
+    "baseline": [
+      1033984
+    ],
+    "candidate": [
+      1086368,
+      1021792,
+      1039408
+    ]
+  },
+  "note": "R63 behavior only plus formatting; no TXFF or signed-path proof. Original R65 complete archive separately persisted. Do not infer timing causation or integrate based on partial R66 evidence."
+}

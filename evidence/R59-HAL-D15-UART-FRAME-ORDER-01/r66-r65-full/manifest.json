@@ -1,0 +1,85 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "source_head": "9fd5259859097a77f474c921a5291872d042ac3e",
+  "archive_name": "CyxiaOS-R65-HAL-D15-FULL-HANDOFF-MATRIX-evidence.zip",
+  "bytes": 507947,
+  "sha256": "57f59dee7d629c828b13a38008f707b141b5b10eb6ff1e6a86dcec667f9d78c8",
+  "members": 68,
+  "internal_manifest_members_verified": 67,
+  "source_file_id": "file_000000007bc481f8acb6e435a7bd907f",
+  "chunks": [
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-01.bin",
+      "bytes": 45000,
+      "sha256": "d6a214a4b53df34acaf709c4b0188fd4836464f23fa534c663513bd44120a6d0",
+      "blob": "b1bc60b84abba5b43e7f6e83dc955a8d16d2a60c"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-02.bin",
+      "bytes": 45000,
+      "sha256": "1926cd85b88bbc018265c8e77e19667fdb40f791fa051e2a8ebf8b96a7b57d74",
+      "blob": "8217998ea00080b174b874695c0b8a2c1a96e91e"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-03.bin",
+      "bytes": 45000,
+      "sha256": "5c69eeb8b61c635867340f7d8c13c1cbe1303bb046f87ef23e4f0499746c40e7",
+      "blob": "b9fdb7b699f44cec1b5c6abe34cf77377e5ca233"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-04.bin",
+      "bytes": 45000,
+      "sha256": "16bed5c4fda732c973041349e9e1e9afce235f88b8c6dda727efd221f33afc9c",
+      "blob": "92d97a691fce924b5286c3a95d5f21754fc85584"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-05.bin",
+      "bytes": 45000,
+      "sha256": "2bb1df3e6c8a09ecf1c206a1976fb70c0d0bbcc967ce22041e4fcdbf56582800",
+      "blob": "4094f210fc3f2f1dccac03fef26149c31c84d61b"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-06.bin",
+      "bytes": 45000,
+      "sha256": "4b8daa4636bb2b3aba239c42e8de31207d83a31042e82cf52df59222c4eeafe7",
+      "blob": "5cbc3ddeacd49ebf14df8c6379abcf7864820481"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-07.bin",
+      "bytes": 45000,
+      "sha256": "36d7cc9bf377575b6d81c00b18555095d6c7df6ee70cd046366595449b8efe14",
+      "blob": "9d26f527e87f8bc3aaf54647a7c19ff97ab0eaca"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-08.bin",
+      "bytes": 45000,
+      "sha256": "7f510b83553fd6bac56268e8ee0b0c9e9863d68dbb1accb6a4ba0e55f46fb6d1",
+      "blob": "683702c5946cebb552d3a1700514f0931048bde0"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-09.bin",
+      "bytes": 45000,
+      "sha256": "078e5972135c0e3bb5657d5c743fb9982fa42e5cf65273fb740d3806d0d6a606",
+      "blob": "2a0123f7c0f5bf887f75795143691af48a6de067"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-10.bin",
+      "bytes": 45000,
+      "sha256": "26d6d58fe73be8c46b9f6aa161a51b9eacdbc60966f0c9e9f6347cedd25fa113",
+      "blob": "8191839f674c50c311694e5382f77f89a549a8a7"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-11.bin",
+      "bytes": 45000,
+      "sha256": "08a872c228be1bdb167cac26ad51551e30c03e979e9f77b4bb0743dab610a436",
+      "blob": "2e9dcda47f4c568b92a15ed339521393627d7338"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r66-r65-full/r65-part-12.bin",
+      "bytes": 12947,
+      "sha256": "f364e89305a7d18d4be026cff810c386554f811d91f71ac93cf23ab9f4d06db2",
+      "blob": "537070a4c266515b37ed7a9ef32eaab463c8aab8"
+    }
+  ],
+  "reassemble": "Concatenate raw binary chunks in the order listed. Verify each SHA-256 and archive SHA-256 before extracting."
+}

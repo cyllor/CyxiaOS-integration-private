@@ -1,0 +1,69 @@
+diff --git a/kernel/src/arch/aarch64/production/resident.rs b/kernel/src/arch/aarch64/production/resident.rs
+index 78f6544..7a0d915 100644
+--- a/kernel/src/arch/aarch64/production/resident.rs
++++ b/kernel/src/arch/aarch64/production/resident.rs
+@@ -116,13 +116,41 @@ pub(super) fn timer_period_ticks() -> u64 {
+ }
+ 
+ #[cfg(not(cyxia_signed_resident))]
+-pub(crate) fn exception(frame: &mut ExceptionFrame, kind: u64, irq: Option<crate::smp::IrqArrival>) {
++pub(crate) fn exception(
++    frame: &mut ExceptionFrame,
++    kind: u64,
++    irq: Option<crate::smp::IrqArrival>,
++) {
+     super::exception(frame, kind, irq);
+ }
+ 
+ pub(super) fn drain_console(uart: &mut Pl011, pending: &mut OutputQueue<128>) {
++    use cyxia_contracts::{ConsoleOps, PlatformError};
++
++    // PL011's nonblocking write stops on a full FIFO. A positive short write
++    // also means hardware was full; retain that suffix and yield this turn
++    // even if hardware would accept more bytes on an immediate retry.
++    // This guard is local to the existing CPU0 pump, not a second queue.
++    struct YieldOnShort<'a> {
++        uart: &'a mut Pl011,
++        blocked: bool,
++    }
++    impl ConsoleOps for YieldOnShort<'_> {
++        fn try_write(&mut self, data: &[u8]) -> Result<usize, PlatformError> {
++            if self.blocked {
++                return Err(PlatformError::Again);
++            }
++            let written = self.uart.try_write(data)?;
++            self.blocked = written < data.len();
++            Ok(written)
++        }
++    }
++    let mut writer = YieldOnShort {
++        uart,
++        blocked: false,
++    };
+     pending
+-        .drain(uart, TX_BYTES_PER_TURN)
++        .drain(&mut writer, TX_BYTES_PER_TURN)
+         .expect("bounded PL011 transmit");
+ }
+ 
+@@ -180,18 +208,8 @@ pub(crate) fn run(info: &BootInfo) -> ! {
+ }
+ 
+ #[cfg(not(cyxia_signed_resident))]
+-fn serve(
+-    info: &BootInfo,
+-    _startup_override: Option<&'static [u8]>,
+-    ledger: Cpu0BudgetLedger,
+-) -> ! {
+-    serve_with_queue(
+-        info,
+-        _startup_override,
+-        ledger,
+-        OutputQueue::new(),
+-        None,
+-    )
++fn serve(info: &BootInfo, _startup_override: Option<&'static [u8]>, ledger: Cpu0BudgetLedger) -> ! {
++    serve_with_queue(info, _startup_override, ledger, OutputQueue::new(), None)
+ }
+ 
+ pub(super) fn attach_console(info: &BootInfo) -> Pl011 {
