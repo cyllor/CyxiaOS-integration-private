@@ -1,0 +1,64 @@
+{
+  "package_id": "F13-88CDD4B4-SHARED-GRANT-AUDIT-ADMISSION-REVIEW-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "parent_assignment": "R44-F13-NATIVE-FILE-GRANT-AUDIT-01",
+  "kind": "READ_ONLY_DIAGNOSTIC_EVIDENCE",
+  "integration_eligible": false,
+  "patch": null,
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "88cdd4b4e2cb1c332b0a57d7c38fd736b7fa5cc9",
+  "base_tree": "f566801bc247581ed6769013ac822361c9bd9d3f",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": {
+    "format": "tar.xz",
+    "length": 11868,
+    "sha256": "de896c684e7ed0ce757f1c8ec518ceb80bc50d3d50ed4d1746a2afe8bfa465b8",
+    "parts": [
+      {
+        "name": "part-00.b64",
+        "length": 2400,
+        "sha256": "00136f69c4fd585d256743f15c094005fbe6bfaf3596b5be788b15596b5dc9aa"
+      },
+      {
+        "name": "part-01.b64",
+        "length": 2400,
+        "sha256": "118d3fc889c69a618dfba34a68044b19e1b731c883998541a80fe413639b32ee"
+      },
+      {
+        "name": "part-02.b64",
+        "length": 2400,
+        "sha256": "608c8e9a5cd81c09a068afc57f04fc49d9716909f229dfc9137516b7f93b84e8"
+      },
+      {
+        "name": "part-03.b64",
+        "length": 2400,
+        "sha256": "c2fee1be848c065ea8e8195cc2cc8a1b23ee7084bb9a30bb738d66a02a4a1953"
+      },
+      {
+        "name": "part-04.b64",
+        "length": 2268,
+        "sha256": "9b5ddc0c712ef6b5f9e17a42ceddf6d01e3d9131da9aa3d8a62f01507f829ad6"
+      }
+    ],
+    "readback_ref": "5c272f0a93ca5bec0fb0ccc675aa791c465bc77f"
+  },
+  "inner_manifest_sha256": "956a68afbcc654dd1dcdcafb914e527abe84035b2e8ed2e09a0a909bd4f3b1ec",
+  "local_full_zip": {
+    "length": 47249,
+    "sha256": "6fecd01d6dea96eb7f0a34b1db119b049fbeef1af2e788dc2555be2e056b4797",
+    "note": "General coverage.log only in full ZIP; its identity recorded in inner manifest."
+  },
+  "tests": {
+    "regression_passed": 132,
+    "failed": 0,
+    "ignored": 0,
+    "conditional_diagnostic_red_exit": [
+      101,
+      101
+    ],
+    "production_green": "NOT_RUN",
+    "native_directed": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "blocker": "Shared audit authority contract and write whitelist; TASK_SPAWN consumer reviewed read-only. Fixture lacks proven reservation; no native exploit demonstrated."
+}
