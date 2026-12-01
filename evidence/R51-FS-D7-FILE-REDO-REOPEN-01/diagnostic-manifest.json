@@ -1,0 +1,78 @@
+{
+  "type": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "package_id": "R51-FS-D7-FILE-REDO-REOPEN-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "4e11b09d9f8d1effbd680a29e1d2fdcdb963f23e",
+  "source_tree": "fa025f1104f15fff3bc62a7a8f95942e9b6e12a6",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 §9.3–9.7",
+    "F06 §9.9,9.10.2",
+    "F13 安§0.9"
+  ],
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "files": [],
+  "patch": null,
+  "archive": {
+    "name": "R51-FS-d7-core.tar.xz",
+    "bytes": 6228,
+    "sha256": "f10be85956eb0cb63d2de086dcb15e407f6bed601f93928c6df3242797ab09dc",
+    "parts": [
+      {
+        "path": "evidence/R51-FS-D7-FILE-REDO-REOPEN-01/part000.b64",
+        "git_blob_sha": "f733af9cc49c88bdffb24ee337fc7364dfcca925",
+        "decoded_bytes": 1500,
+        "sha256": "fda69388d6fe4589225230cacc1129e82f285b42b885de18276d5d713830231c"
+      },
+      {
+        "path": "evidence/R51-FS-D7-FILE-REDO-REOPEN-01/part001.b64",
+        "git_blob_sha": "7e0dcaf71b0d533146c2f92c0753d237c3627a89",
+        "decoded_bytes": 1500,
+        "sha256": "fcbffcacc851c6b51de5b1b63ff6f6949ca378b9228e8b7a2577da55d4034293"
+      },
+      {
+        "path": "evidence/R51-FS-D7-FILE-REDO-REOPEN-01/part002.b64",
+        "git_blob_sha": "b9bda2b0d683f9292ee27ae7a2aa9886d98787ce",
+        "decoded_bytes": 1500,
+        "sha256": "e2fdbc69ea476be20c2b7a1bd5ddc3a0263db22baf64e9ce29836486e79d4b7e"
+      },
+      {
+        "path": "evidence/R51-FS-D7-FILE-REDO-REOPEN-01/part003.b64",
+        "git_blob_sha": "5dd90ec8fdc9ffe03f5e8a074172601b1cb5df8d",
+        "decoded_bytes": 1500,
+        "sha256": "9ee847534484cd39eeeac5a72c33aa053f5f705b8943599667c657bcb9625f80"
+      },
+      {
+        "path": "evidence/R51-FS-D7-FILE-REDO-REOPEN-01/part004.b64",
+        "git_blob_sha": "fafae9912bb1aec6c3190b09e15656b26d182369",
+        "decoded_bytes": 228,
+        "sha256": "be611e4dea39f0da48142bbe8f360568ffcd12f5349b116e8d21e846c284b274"
+      }
+    ],
+    "decode": "Base64-decode each part independently; concatenate decoded bytes in numeric order; verify sha256 and xz -t."
+  },
+  "full_local_archive": {
+    "name": "R51-FS-d7-file-reopen-evidence.tar.xz",
+    "bytes": 14416,
+    "sha256": "df857ace3d691fbe0de114e8f19570b5943c94699141b17efceed7e4ba176afa",
+    "remote_status": "NOT_UPLOADED"
+  },
+  "result": {
+    "rust": 33,
+    "python": 71,
+    "wire_vectors": 61,
+    "host_matrix_cases": 4,
+    "complete_matrix_runs": 2,
+    "single_matrix_writes": 42,
+    "single_matrix_sync_all": 16,
+    "query_wire_roundtrips": 8,
+    "terminal_record_checks": 6,
+    "nonterminal_ack_busy": 2,
+    "retirement": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": "Synthetic partial media; host sync_all only. stored_open not actual grant. ACK record-local predicate not retirement permission. Native D7 QUERY/ACK incomplete. Full raw regression logs remain in local archive; core only is remote. No production patch."
+}
