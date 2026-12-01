@@ -1,0 +1,281 @@
+{
+  "schema": "HAL full independent historical evidence transfer, not acceptance or authorization",
+  "package_id": "R69-HAL-FDT-RESERVED-MEMORY-01",
+  "verification_id": "R72-HAL-FDT-FULL-ARCHIVE-TRANSFER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "observed_dev_head": "982fa9cb98b6f9d28b8310977022928d50a61bb7",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§2.1–2.1.2",
+    "F03 主§9.1/SEC-M14",
+    "F08 安§5/SEC-D02"
+  ],
+  "patch": {
+    "path": "candidates/R69-HAL-FDT-RESERVED-MEMORY-01/r70/patch.diff",
+    "length": 7576,
+    "sha256": "214c8a1d5a80f5d5bed2841b5663b77641bc413cd2d1178fad8757fd64901a22",
+    "git_blob": "7c62eb3178d883ca9c584b8490ad73d27c4bb3b1"
+  },
+  "archives": [
+    {
+      "round": 70,
+      "name": "CyxiaOS-R70-HAL-FDT-EXACT-PRIVATE-RECHECK-evidence.zip",
+      "length": 1093096,
+      "sha256": "0879650af04b9db9ad892fda8c875175e441d043a795fb0c0536470b29215424",
+      "base_sha": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+      "candidate_tree": "bff081d21be6c88497e25d40b029d8c3b4e2fce1",
+      "ram_mib": 256,
+      "members_verified": 182,
+      "parts": [
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-000.bin",
+          "length": 60000,
+          "sha256": "8bd77f7c21b0a5c3a7490622441ff06427cfe6c9daa0b49af1ae697b8839bf43",
+          "git_blob": "2ce23620f7ea0a1f0c0124b9e33b1dab8e749db1"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-001.bin",
+          "length": 60000,
+          "sha256": "bc7ac5ad5485749e4cb9f190f17b788b3f5f1560ade53219e77564eecfb21127",
+          "git_blob": "353e1dd3942c5587892978e3fcb281a70aea78f6"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-002.bin",
+          "length": 60000,
+          "sha256": "39e552a493671c96e791c4c50847cb19de4f5d9b8a6210e24bddf996168916c2",
+          "git_blob": "c91eab395edcb7ddeb6f8770e455f32e2aa31b17"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-003.bin",
+          "length": 60000,
+          "sha256": "3f6f47f195661e4b5b98d6d0e46ef6874d7ff9fc8903a4bcc42fbb960131d6f9",
+          "git_blob": "4cd0efee3b39263013f62982d5508fb4d18216cd"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-004.bin",
+          "length": 60000,
+          "sha256": "1cd653b6b54e3266f51f73f1b078cd017c2e8d10629f0c6535958eec0b397380",
+          "git_blob": "1ab57f05b90a7df02178234a1cceeb74412970b9"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-005.bin",
+          "length": 60000,
+          "sha256": "112a3cc57c9734477612af95c4dcbf22b3f447c489ae7046371e417abf6ee018",
+          "git_blob": "16609d98e6490a2164fb96c4203452fd5249f595"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-006.bin",
+          "length": 60000,
+          "sha256": "159d15ee4b2127f63647e24a0a1f88feee2f8ff79205cb1ca9df3f6db6ba696e",
+          "git_blob": "6fb2814b49953d7575e6482b2b0be362e884c6ec"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-007.bin",
+          "length": 60000,
+          "sha256": "06e37327159b0e1a9a1fda1af9e4bfb368d9a15809892eb679037895c85e266a",
+          "git_blob": "920104970d68751f508af1243ae63e4b28ad8b08"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-008.bin",
+          "length": 60000,
+          "sha256": "0b3e4aaebdc8f2e4bd7cd478c1df37db2dc8c2f9190ab1e7b5785152aa2f2dbd",
+          "git_blob": "7c083063f178571b1a5e2692aff46059e0e0a7ea"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-009.bin",
+          "length": 60000,
+          "sha256": "cbef2800e1e4a4a1e9b20ad904d12c40aea0c795f2d1f38c69cd3b587c9ae2e9",
+          "git_blob": "05b3e1edf2db46d05fe71d393a43dff832fe8c15"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-010.bin",
+          "length": 60000,
+          "sha256": "0441a4263dc10efc6f10c1c4185e97ea4c2ee7a3518118a3e0312d6f8fd40bb3",
+          "git_blob": "40ac417906d4820e5399cd9bf99d47cb10ab9207"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-011.bin",
+          "length": 60000,
+          "sha256": "b056575596d5f19849d5d75c2840d3dabdf3f5f1adb3b25fc4fb8d5cd90acadd",
+          "git_blob": "01eb6a71ed7277ea5b6212fae9c0d172fa1600bd"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-012.bin",
+          "length": 60000,
+          "sha256": "e8cdab107a9c694ff1de5948be3783cf68011c61542ecc125882f13c5d1f9316",
+          "git_blob": "00a034c8d3280cce70eec91228d7f1a216a17e6b"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-013.bin",
+          "length": 60000,
+          "sha256": "626b8a769515eae677dba6bc42782aa8a47182f0c303ff5101c28f548bb84955",
+          "git_blob": "6edc8603ea750f922dff379b13e6ec9fd833fc9c"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-014.bin",
+          "length": 60000,
+          "sha256": "2faf29b469244ad951e6912b297b36c677f8e53deae109da1a407f87bf8ba047",
+          "git_blob": "e138fbcd0f8e64eecbec089c5a587f9a106632b5"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-015.bin",
+          "length": 60000,
+          "sha256": "ff70bdafeafab715f5f4f6435c510205026ecd4d5d14866edaf8a6285518cd1d",
+          "git_blob": "844cae52d7a28406a16687496271c9e92d995232"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-016.bin",
+          "length": 60000,
+          "sha256": "2364afacbc700d6a717b19220e3d475647ea8f6816f27f3e4888644a52111c70",
+          "git_blob": "400a42a69ed4fa37b8d5d16044a933f67361a689"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-017.bin",
+          "length": 60000,
+          "sha256": "4b76c72a32acd9c9f96629a7773c115fa5ea5b66a5bc6971dd0aef3f19e34fa6",
+          "git_blob": "88f16383fcd677ab536f1260a7ee069e3283a42b"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r70/part-018.bin",
+          "length": 13096,
+          "sha256": "ab8db9a156800c928620ecfabc418bf1023dd190d320b36f8ae49d6bb6a0c6a0",
+          "git_blob": "7b7ad5eff0e81310a0cbd30d28fe15ce38ffe48d"
+        }
+      ]
+    },
+    {
+      "round": 71,
+      "name": "CyxiaOS-R71-HAL-FDT-1G-EXACT-RECHECK-evidence.zip",
+      "length": 1084438,
+      "sha256": "4d175ee128e25dd4af4a41cfcd551faa1f54599e61eff0890eaaad8f91f58158",
+      "base_sha": "d85024dd8399427db92634caebfd9870af03a571",
+      "candidate_tree": "27528eba99d0fff6808e8c54b561bc34449c042c",
+      "ram_mib": 1024,
+      "members_verified": 192,
+      "parts": [
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-000.bin",
+          "length": 60000,
+          "sha256": "42a1e26e6cbab7f458ed4f448d5cec25f6d4ccedd088ef0b73004fac4d778259",
+          "git_blob": "5f7920a612633d5076ddb9b75d5a04b85817d958"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-001.bin",
+          "length": 60000,
+          "sha256": "c92ae38f8c9bddad659277a47d6e74e75f333352884ce6315a10c262f453126c",
+          "git_blob": "d24c78cb65fcf7006308f42091afbc500cc78bd0"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-002.bin",
+          "length": 60000,
+          "sha256": "ed0c740a99a5ea5a1ea6263f4c80f96681212e26d995da068964891c3d93b957",
+          "git_blob": "8a7735ea03935e285d827393c0e732daf2007df6"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-003.bin",
+          "length": 60000,
+          "sha256": "0c27188d7230939d7e9047f3f935cfa0f0293bcb95846361ae2fb1f92f4e958c",
+          "git_blob": "7e7b8fd115501476f622dca2c54fcd9c74156e8b"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-004.bin",
+          "length": 60000,
+          "sha256": "12247c381d73ccc192b04fb41906e3c81081bb4d0f552ef478821cfc7941a163",
+          "git_blob": "ab3e3bb1212b0761080fad2362efda2f7647a88f"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-005.bin",
+          "length": 60000,
+          "sha256": "1443359f62022a462942722a2b8e2932d4ffb859b74ff246f992dcfa0b4b71e6",
+          "git_blob": "f8065da858590a593b8cb39b1ac49c8bcb07166c"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-006.bin",
+          "length": 60000,
+          "sha256": "ecd1e71d91242d660f7fd4b2b01895a81b30fabcda35f5a2a8b0d3e6b7404f65",
+          "git_blob": "9ae6327eb6afe83c2fa49f219399d0790c860b67"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-007.bin",
+          "length": 60000,
+          "sha256": "ea286a551bae28f39ae1be8a1e5e8dc1a94a9f3ef8750556e158bec13e191a3c",
+          "git_blob": "d8fa192d5607c72c420fb5780451d7fd4594a05b"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-008.bin",
+          "length": 60000,
+          "sha256": "fd8405f0e7af38151f6a24fcc22b45cbcc9528ec5cd67cd408726ff20029b2a7",
+          "git_blob": "536906690709418cfff7e9710be50b4e6c00e09a"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-009.bin",
+          "length": 60000,
+          "sha256": "38d353230deaed68e16266d743820a1cdabf47179738f7de926baf8e7ac5d385",
+          "git_blob": "59a447073741609ee6621e1e94e8efdbddaf636a"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-010.bin",
+          "length": 60000,
+          "sha256": "ea3ff6d5ca9e75c249b4ecb371b4bf4b0488ffbed8cacd005e3ce450d79206b4",
+          "git_blob": "a7b91057f377e92658a48406dc34f13ef161f81b"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-011.bin",
+          "length": 60000,
+          "sha256": "78f85052fa70b66d8c53e7b9075d7029c6ac28cc0516978851e439afed613243",
+          "git_blob": "b6d8d1681a2d904e2ede8fa7317e935e7eaf8f02"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-012.bin",
+          "length": 60000,
+          "sha256": "ae2691b5c0f0a192470d3207022d57927cd0f772a0528252f59b3b8cfe80545e",
+          "git_blob": "cf21f83c0c471a45d51c70163ea7badd20cfd954"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-013.bin",
+          "length": 60000,
+          "sha256": "270aa333053c1e9e1e2deef729ee3616d54f26245777bd0126f1eeb964aea338",
+          "git_blob": "88c422d4e35d38e31d5daf81e072fd7bee2ad9d7"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-014.bin",
+          "length": 60000,
+          "sha256": "7652681986376a68676909af3d3a565c424567befba1422a9485a2334ab0d5aa",
+          "git_blob": "47abf7122f44e810bac7e55e5dda8d40e6f766db"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-015.bin",
+          "length": 60000,
+          "sha256": "a557098d44de41831937ff69f335fcbda8243b4bf2f97f56a0db5425b7dc1ebc",
+          "git_blob": "c34cffb60079b6f189b16b1fb9c9ca7738f472d6"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-016.bin",
+          "length": 60000,
+          "sha256": "5d712f7a057edf7100f7fadfff0ccbd43321c028eeec327c3ef9902661182a4a",
+          "git_blob": "9f9b6675211ee4d1498d5c7c861df6078311ba84"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-017.bin",
+          "length": 60000,
+          "sha256": "7aecf3fc992aed03a3244061f5ed769f7e8d6fb60035ef45cfe92bc538a16de9",
+          "git_blob": "5a9e8e40a9ed086bb54a8d629f8c7a49b98c5b3a"
+        },
+        {
+          "path": "evidence/R69-HAL-FDT-RESERVED-MEMORY-01/r72-full-archive-transfer/r71/part-018.bin",
+          "length": 4438,
+          "sha256": "70b955d3b9dfe830b3a315d6b92e808b0b3b89dbc7aa3321a092f5f08744ee29",
+          "git_blob": "a69a39d0419433ca52360e3efda31ce82b6e1a39"
+        }
+      ]
+    }
+  ],
+  "assembly": "Fetch every part as base64, decode separately and concatenate raw bytes in listed order; verify part SHA256/length, archive SHA256/length, then ZIP internal manifest. These are the exact independent 12-run archives, not the separate original 14-run partial archive. Historical test commands and results inside; no new native runs or production changes.",
+  "status": "FULL_INDEPENDENT_ARCHIVE_BYTES_STAGED_PENDING_FINAL_REF_READBACK",
+  "remaining": [
+    "main independently validates raw artifacts and applicable latest PR tree",
+    "original distinct 14-run archive not restored",
+    "signed production, x86 boot, physical, formal proof NOT_RUN this round"
+  ]
+}
