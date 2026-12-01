@@ -1,0 +1,119 @@
+{
+  "diagnostic_id": "R68-NET-TCP-MSS-CLASSES-READONLY-01",
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "related_held_package": "R11-NET-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "d6a08d21-3308-832b-af79-01045e9c6653",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "tree_sha": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+  "ledger_blob": "8cca6b8af02e7affa39e5fe7bd7e528fef4efbed",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1",
+    "F07 安§4 TCP实施契约 SEC-N09",
+    "F15 安§7.4"
+  ],
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "product_files_changed": [],
+  "source_artifact_id": 15510364386,
+  "source_zip_sha256": "ae2eaba4c47ce8226fd3920e3d985c325cd3171e2703358f219d5a78996dc622",
+  "ci_run": 46689974219,
+  "ci_jobs_success": 7,
+  "regression": {
+    "passed": 280,
+    "failed": 0,
+    "ignored": 0,
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "diagnostic": {
+    "mss_cases": 24,
+    "mss_pass": 11,
+    "mss_red": 13,
+    "new_quantization_red": 11,
+    "previous_low_mss_defect_class_red": 2,
+    "syn_payload_ignored": 3,
+    "open_peer_pass": 2,
+    "red_exit": 1,
+    "repeat_outputs_equal": true
+  },
+  "native_new": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "private_ref": "candidate/Automation_75d530b4eaa88191a23e3b3fd85629f4/R55-NET-TLS-KEY-USAGE-01",
+  "archive_format": "Concatenate ordered Base64 text parts without newline, then base64 decode and verify decoded SHA-256; tar.xz",
+  "archives": [
+    {
+      "name": "core.tar.xz",
+      "length": 6500,
+      "sha256": "11ad2adee6980afb55ea01750361a273b053e1f416c6e386ca08411232e40f38",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r68/core.part01.b64",
+          "length": 4000,
+          "blob": "983de526b37ade3eac093fb76e4587bdd3d071ce",
+          "sha256": "49d6152854a91f38a8c6189115e15deb245f6c3107f6ef43174005d1475aff0f",
+          "commit": "272172ccff335150e8e6557966aeecb0ba62cf7f"
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r68/core.part02.b64",
+          "length": 4000,
+          "blob": "d7c298ca28ab5897cc02b64e2e7ab56df3b11e94",
+          "sha256": "d14128d18956eb7e094576c8da5fbacf10cdb989e6bbc819479d8d92b6d1d076",
+          "commit": "ed7dbe7bf9ab50fb8dc96c34b7212a0949804cd9"
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r68/core.part03.b64",
+          "length": 668,
+          "blob": "4e414c0ed1d89543b402aff975ac22bf85cffd22",
+          "sha256": "476861077f799f49413857a18adda64644e5c5d9823fb2f8fc7304f1575eccc4",
+          "commit": "d760b47f13a48a07f52eeb10022f0ca9a5aa0d15"
+        }
+      ]
+    },
+    {
+      "name": "regression.tar.xz",
+      "length": 9076,
+      "sha256": "ca499a63c14fe606568c2da8a8e8efeb411476a872b1ec46bb08a0003294765b",
+      "parts": [
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r68/regression.part01.b64",
+          "length": 4000,
+          "blob": "9cd7562f8fb1454be0e2e0a6336e9f213f8d6571",
+          "sha256": "e4710332ff39aa7c62eec6dc4b31e2248c4195526fcb42d0fe6306d9ab4d6efc",
+          "commit": "c30a51bca0cb56093113d64068c0a610f2296d70"
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r68/regression.part02.b64",
+          "length": 4000,
+          "blob": "9ca71e294e558583846eb6bee2479c3b49103521",
+          "sha256": "f3b9d56f1449a41225ff92e23aaa1fe77a5cb9cc46513ba60e6c59d1ea34f40c",
+          "commit": "fd3b380eb4c5fe8ee0ef50325ad1db0ab07361e9"
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r68/regression.part03.b64",
+          "length": 4000,
+          "blob": "809240a1e5e5436abf5b58d6c78715e6c60248a0",
+          "sha256": "03b4b9d446481eceb2db3bd1b03c3472a39531b964905f473fe216671a3edb1f",
+          "commit": "ad1103c5ca96c078af96545cfe13786a0989764f"
+        },
+        {
+          "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r68/regression.part04.b64",
+          "length": 104,
+          "blob": "6dd7bdfee083833f6be16fb76f460d19579f0a15",
+          "sha256": "d95248162eeb78dccf8020663a877d21d44d53b2ac5fa189021c92256dd9d13f",
+          "commit": "9c7ae042c6373cecf9fccd5c9ee72245c50637a5"
+        }
+      ]
+    }
+  ],
+  "limitations": "No production patch. Host production component diagnostics only; no proof of native broker, physical device or formal gates. TLS provider and old TCP package remain held. Preserve open-peer and static-IP pin path while coordinating legacy removal."
+}
