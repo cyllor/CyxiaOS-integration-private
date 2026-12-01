@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running unittests src/lib.rs (/mnt/data/f12-r56/target/debug/deps/cyxia_kernel_core-b99bc7edbc8e6a22)
+
+running 3 tests
+test v0301_candidate::page_transfer::root_version_tests::root_version_exhaustion_keeps_unknown_and_local_progress_separate ... ok
+test v0301_candidate::page_transfer::root_version_tests::root_version_group_saturation_precedes_mutation ... ok
+test v0301_candidate::page_transfer::root_version_tests::root_version_shard_saturation_precedes_mutation ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 758 filtered out; finished in 0.09s
+

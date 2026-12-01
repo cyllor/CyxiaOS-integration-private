@@ -1,0 +1,58 @@
+{
+  "package_id": "R53-F12-ROOT-VERSION-CUSTODY-01",
+  "delivery_state": "PARTIAL_EVIDENCE_DO_NOT_INTEGRATE",
+  "prior_index_commit": "556a28f953d012cb1fd6e1a5257cae1593eac9c2",
+  "original_candidate": "14d0e2dd6f7fadaf1835a31428dc54d7af7e63fc",
+  "base_sha": "acf729d5be808a6a525c7f7c2562f807d6f3de4b",
+  "base_tree": "e3e0818e0d108f61a951343756ce905355da444a",
+  "candidate_tree": "ca1c9034629e899e96cc7fd0f7f9422a83a9cfa8",
+  "patch_sha256": "fe8b783cb12458616d824c24eb9b00767de9f30868e1886cc4aaa9f98a3bb348",
+  "source_artifact": 15447169345,
+  "source_artifact_sha256": "24b561895b4f1349d4ded5480e4d06414eb9fa00d9cb7868c155d1646bf3dfa7",
+  "base_ci": 46565874966,
+  "base_ci_jobs_passed": 7,
+  "toolchain": "Rust/Cargo 1.95.0; four archives' SHA256SUMS verified; independent target and CARGO_HOME",
+  "tests": [
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r56/full-lib-retry.log",
+      "bytes": 77095,
+      "sha256": "821be5798758d93d1990e11904b08a706b24e9ee0df0b13020f35347acebd8a5",
+      "git_blob": "0a0e748582e8860b11b1aa56decd8e64c5a44027",
+      "passed": 761,
+      "failed": 0,
+      "ignored": 0,
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r56/regression.log",
+      "bytes": 8394,
+      "sha256": "ad89ac10075dbb7ab8b1448b05e5b83a08b81cfc505160a16d2980117e927a06",
+      "git_blob": "086fd19d3a769a4467210d7054cdb369b28a8a28",
+      "passed": 77,
+      "failed": 0,
+      "ignored": 0,
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/R53-F12-ROOT-VERSION-CUSTODY-01/r56/strict-unit.log",
+      "bytes": 649,
+      "sha256": "01ccd968911fe06833bfa58570b821f9bd0ecfa8c421f5d849aa2786c712a6ce",
+      "git_blob": "cf5ba9166681c3530761e0b059ef8c4329107815",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "exit_code": 0
+    }
+  ],
+  "commands": [
+    "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --test v0301_page_transfer --test v0301_candidate --test v0301_atomic_admission --test v0301_boundary_regression --test v0301_iteration_01 --test v0301_ipc_notify --test g1_shared_resources",
+    "cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib root_version_ -- --nocapture --test-threads=1",
+    "timeout 150 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate --lib -- --test-threads=8"
+  ],
+  "first_full_lib_attempt": "4 threads, tool timeout, no exit; 465 success lines before termination, not a PASS",
+  "coverage": {
+    "exit": 0,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "limitations": "Supersedes timeout status only in supplement-index.json. All three successful raw R56 test logs exact Git blob matched. Previous original full-lib raw log already persisted. R55 initial attempts/full coverage and R56 initial timeout/full coverage raw logs not yet persisted in private repo. Original manifest hold remains, no candidate cross-ISA/native/physical or formal acceptance."
+}

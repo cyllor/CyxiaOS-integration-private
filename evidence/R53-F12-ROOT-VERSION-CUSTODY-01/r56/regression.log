@@ -1,0 +1,146 @@
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling generic-array v0.14.7
+   Compiling semver v1.0.28
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling subtle v2.6.1
+   Compiling rustc_version v0.4.1
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling cyxia-contracts v0.1.0 (/mnt/data/f12-r56/source/CyxiaOS/crates/contracts)
+   Compiling curve25519-dalek v4.1.3
+   Compiling syn v2.0.119
+   Compiling cyxia-control-model v0.1.0 (/mnt/data/f12-r56/source/CyxiaOS/crates/control-model)
+   Compiling zeroize v1.9.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling cyxia-prototype v0.1.0 (/mnt/data/f12-r56/source/CyxiaOS/crates/prototype)
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling cyxia-kernel-core v0.1.0 (/mnt/data/f12-r56/source/CyxiaOS/crates/kernel-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.10s
+     Running tests/g1_shared_resources.rs (/mnt/data/f12-r56/target/debug/deps/g1_shared_resources-8ad64b61e810efb8)
+
+running 1 test
+test ordinary_saturation_preserves_recovery_io_and_terminal_custody ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/v0301_atomic_admission.rs (/mnt/data/f12-r56/target/debug/deps/v0301_atomic_admission-57091468f3135ba9)
+
+running 5 tests
+test denied_or_busy_admission_does_not_consume_the_page_or_group_allowance ... ok
+test boot_root_partitions_real_credit_slots_and_group_limits_across_shards ... ok
+test active_and_unknown_requests_keep_both_charges_until_proved_completion ... ok
+test close_racing_the_root_batch_keeps_every_frame_available ... ok
+test registered_ordinary_credit_slots_reject_nonunit_physical_charges_before_callback ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/v0301_boundary_regression.rs (/mnt/data/f12-r56/target/debug/deps/v0301_boundary_regression-995c95ffe7003cf9)
+
+running 8 tests
+test budget_checks_cumulative_charges_without_borrowing_other_rows ... ok
+test credit_slot_replay_cannot_reset_live_group_or_release_other_resource ... ok
+test file_batch_cannot_skip_stage_boundary_or_exceed_four_requests ... ok
+test lock_set_rejects_aliases_for_singleton_authorities ... ok
+test physical_exhaustion_does_not_debit_another_groups_allowance ... ok
+test publication_root_change_invalidates_even_an_empty_shard_dependency_set ... ok
+test publication_capture_aborts_on_owner_error_without_second_attempt ... ok
+test pending_transfer_and_live_dma_reference_remain_charged_until_proof ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/v0301_candidate.rs (/mnt/data/f12-r56/target/debug/deps/v0301_candidate-224b750f95ebcfa9)
+
+running 6 tests
+test budget_no_borrow_and_exact_carve_out ... ok
+test delegation_batch_validates_all_before_changing_any_index ... ok
+test equal_registrations_cannot_settle_each_others_tokens ... ok
+test packed_owner_index_rejects_out_of_range ... ok
+test plan_lock_fanout_is_deduplicated_and_sorted ... ok
+test replenishment_never_exceeds_root_or_subject_allowance ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/v0301_ipc_notify.rs (/mnt/data/f12-r56/target/debug/deps/v0301_ipc_notify-0148c1bf53fe0813)
+
+running 7 tests
+test core_gap_done_should_again ... ok
+test core_gap_reserved_should_again ... ok
+test d05_owner_done_gap_is_not_ready ... ok
+test d05_owner_inflight_gap_still_requires_holder_authorization ... ok
+test d05_owner_reserved_gap_is_not_ready ... ok
+test d05_retired_ack_while_next_reserved_should_be_idempotent ... ok
+test d05_owner_retired_receive_is_stale_while_next_reserved ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/v0301_iteration_01.rs (/mnt/data/f12-r56/target/debug/deps/v0301_iteration_01-7fa497ac4b8b824b)
+
+running 11 tests
+test batch_respects_stage_views_limits_and_does_not_skip_conflicts ... ok
+test batch_checkpoint_and_maximum_transaction_limits ... ok
+test checked_prepare_preserves_resource_error_and_accepts_once ... ok
+test checked_prepare_rejects_stale_group_and_physical_capacity_before_owner_call ... ok
+test quota_checks_both_dimensions_before_mutation ... ok
+test checked_prepare_rejects_busy_slot_before_calling_resource_owner ... ok
+test quota_token_cannot_be_used_by_another_shard_or_boot ... ok
+test quota_unknown_cannot_be_rolled_back_or_reused ... ok
+test shared_page_reference_only_consumes_subject_allowance ... ok
+test version_capture_rejects_unstable_or_invalid_inputs ... ok
+test version_capture_retries_once_and_ignores_unrelated_shards ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/v0301_page_transfer.rs (/mnt/data/f12-r56/target/debug/deps/v0301_page_transfer-234977919610078b)
+
+running 39 tests
+test bad_registration_and_conflicting_retry_do_not_change_ownership ... ok
+test bound_quota::bound_active_return_releases_both_dimensions_only_after_real_reclaim ... ok
+test boot_root_selection_fences_the_reference_allocator_and_second_book ... ok
+test bound_quota::bound_prepare_rejects_wrong_shard_boot_and_resource ... ok
+test bound_quota::discordant_inventory_rejects_before_physical_reservation ... ok
+test bound_quota::stale_bound_handle_cannot_release_a_reused_slot ... ok
+test bound_quota::reserved_cancel_requires_real_release_and_cannot_cancel_active ... ok
+test bound_quota::unknown_with_dma_cannot_return_quota_or_reuse_slot ... ok
+test bound_quota::equal_inventory_wrong_pool_generation_cannot_reclaim_bound_handle ... ok
+test dual_quota_and_exact_frame_prepare_succeed_under_one_serialized_owner ... ok
+test bound_quota::wrong_quota_owner_cannot_consume_bound_page ... ok
+test dual_quota_preflight_does_not_touch_real_pool_when_subject_exhausted ... ok
+test export_removes_exact_ids_then_replayed_import_has_no_second_effect ... ok
+test first_fit_cannot_be_replaced_by_delegation_after_allocating ... ok
+test metadata_capacity_is_bounded_and_failed_registration_does_not_bind_a_pool ... ok
+test cross_boot_pool_is_not_accepted_by_the_root_book ... ok
+test live_pool_and_transfer_book_reject_another_table_with_equal_boot_and_ids ... ok
+test paired_export_rejects_non_tail_and_conflicting_receipt_without_debit ... ok
+test paired_cross_shard_transfer_failure_and_retry_preserve_both_inventories ... ok
+test paired_import_rejects_wrong_inventory_without_root_mutation ... ok
+test paired_root_transfer_updates_only_physical_capacity_and_is_replay_safe ... ok
+test paired_transfer_ack_replay_cannot_restore_or_debit_capacity ... ok
+test paired_unknown_transfer_requires_proof_before_restoring_capacity ... ok
+test real_quarantine_and_zero_proof_gate_local_return ... ok
+test real_pool_rejection_retains_quota_and_does_not_consume_slot ... ok
+test registration_binding::equal_empty_other_registration_cannot_import_after_export ... ok
+test registration_binding::failed_initial_import_does_not_pin_registration ... ok
+test registration_binding::unbound_accounting_slot_cannot_consume_foreign_paired_reservation ... ok
+test registration_binding::equal_nonempty_other_registration_cannot_reserve_or_export ... ok
+test registration_binding::foreign_reservation_cannot_activate_equal_slot_in_other_registration ... ok
+test registration_binding::foreign_reservation_cannot_mark_other_registration_unknown ... ok
+test root_and_local_versions_are_monotonic_and_replays_are_inert ... ok
+test root_version_group_binding_invalidates_snapshot ... ok
+test root_version_shard_grant_invalidates_snapshot_once ... ok
+test registration_binding::wrong_registration_cannot_cancel_unknown_or_invoke_proof ... ok
+test unknown_transfer_is_not_released_without_proof ... ok
+test target_capacity_failure_and_full_record_store_are_atomic ... ok
+test root_version_unknown_reconcile_ack_and_local_progress ... ok
+test shard_to_shard_cancellation_can_return_to_root_without_double_allocation ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
