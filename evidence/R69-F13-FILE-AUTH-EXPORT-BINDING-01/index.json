@@ -1,0 +1,35 @@
+{
+  "package_id": "R69-F13-FILE-AUTH-EXPORT-BINDING-01",
+  "candidate_manifest_ref": "27c70405a98ffee0b0a8b0f0e03458b78198f5e0",
+  "candidate_manifest_path": "candidates/R69-F13-FILE-AUTH-EXPORT-BINDING-01/manifest.json",
+  "patch": {
+    "path": "candidates/R69-F13-FILE-AUTH-EXPORT-BINDING-01/patch.diff",
+    "bytes": 12430,
+    "sha256": "857aa928804d42b33e903f5827c01654adab2de02146a446a4ecb151edf17e9c"
+  },
+  "evidence": {
+    "path": "evidence/R69-F13-FILE-AUTH-EXPORT-BINDING-01/raw-evidence.tar.xz.b64",
+    "encoding": "base64",
+    "decoded_format": "tar.xz",
+    "encoded_bytes": 12348,
+    "decoded_bytes": 9260,
+    "sha256": "6406d59d3f4a3f326663ff05eb742e848e6fb4c58b20ef060fd616236a0b9e5f",
+    "contents": "38 files including original RED/GREEN/regression/timeout logs, provenance, commands, exit codes, SHA256SUMS; original strict coverage logs are referenced by coverage-ref.json and final patch is separate; initial-tested.patch intermediate is local-only."
+  },
+  "coverage": {
+    "ref": "2e173916364f31ff5e9738ffb7be05e9b71305b4",
+    "path": "evidence/R54-F13-RECOVERY-AUDIT-WATERMARK-01/r60/coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "note": "Both current execution logs independently matched the already persisted bytes, actual exits 0."
+  },
+  "status": "HOST_TDD_GREEN_CANDIDATE_PENDING_MAIN_REVIEW",
+  "remaining": {
+    "full_core": "TIMEOUT (two initial attempts; exit unknown)",
+    "format": "NOT_RUN (rustfmt unavailable)",
+    "native_signed": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "acceptance_closure": 0
+  },
+  "scope": "No production remote changes; no new authority or shared ABI changes. Private storage is not approval."
+}
