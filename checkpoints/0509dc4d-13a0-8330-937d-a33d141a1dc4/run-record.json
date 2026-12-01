@@ -1,0 +1,150 @@
+{
+  "round": "R74",
+  "run_id": "0509dc4d-13a0-8330-937d-a33d141a1dc4",
+  "started_utc": "2026-12-01T21:57:52Z",
+  "observed_utc": "2026-12-01T22:15:42.688321+00:00",
+  "stage": "remote readback / directed native tests / candidate CI pending",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "code_reference": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design": {
+    "sha256_matches": 19,
+    "docx": 16,
+    "crc_members": 400,
+    "migrated_blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "dev_start": "e90d0a446ab71a025462237289a58438c1c87537",
+  "dev_end": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+  "dev_tree": "13a49f005f55babbdbcb56b03ca3ebaf4d94dccf",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "HAL": {
+    "pr": 154,
+    "head": "274b57c0f66aa480f59519155323019f6554c2cc",
+    "patch_sha256": "214c8a1d5a80f5d5bed2841b5663b77641bc413cd2d1178fad8757fd64901a22",
+    "premerge_ci": [
+      46745997925,
+      46745982169
+    ],
+    "jobs_success": 14,
+    "merge": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+    "postmerge_ci": 46756373451,
+    "postmerge_status": "in_progress",
+    "red": {
+      "pass": 46,
+      "fail": 5,
+      "exit": 101
+    },
+    "green": {
+      "pass": 71,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "fmt_arm_x86": "PASS",
+    "native": {
+      "qemu_version": "10.2.2 patched",
+      "qemu_sha256": "146550106ab6003e0f143281b19247aa0ba6bb5914fb5854fdebfbdb06c59d63",
+      "base_elf": "72477aea1fa4548dc35a1d164416f136387a0641763516ec8491403b2c75db6c",
+      "candidate_elf": "4eccb0436a094eec7d4ffadbc11b3e32041b3db6cdab647141d15d56bc1f1f7c",
+      "cases": [
+        {
+          "kind": "static",
+          "dtb_sha256": "9e784226d8c4b9dfff8d4fef287c301fe919194646806ed01feec87032cd52c0",
+          "base": "BOOT",
+          "candidate": "BOOT"
+        },
+        {
+          "kind": "dynamic",
+          "dtb_sha256": "223b708b3d7a47c40972ba925bb44638f4ab7b8a13da66b2f42a8e3e2c774292",
+          "base": "BOOT",
+          "candidate": "SAFE_STOP"
+        },
+        {
+          "kind": "ranges",
+          "dtb_sha256": "aa6c3aa3de1788acd1a707353ad5fdd3ff6a417a730f5083bb1afe29692d10fb",
+          "base": "BOOT",
+          "candidate": "SAFE_STOP"
+        }
+      ],
+      "six_final_runs_exit0": true,
+      "all_input_readbacks_match": true,
+      "boot_frames": 60,
+      "summary_sha256": "c6ae406d117316b9ef6173cdc41a994a2a2cc19989b1623208fad2edad05c55b",
+      "physical": "NOT_RUN"
+    },
+    "invalid_attempts": "cached RED excluded and isolated rerun; four QEMU harness failures retained"
+  },
+  "service": {
+    "package": "R72-SVC-ROLE-RECOVERY-WITNESS-01",
+    "original_private_commit": "eb3a859d268d484cd92695e3cda12aecb5c65995",
+    "patch_sha256": "4324d7f018f68af26d04b6f5858cfce074d9269a36222b7235e46b4b29c657a2",
+    "red": {
+      "methods": 5,
+      "failed_subtests": 22,
+      "exit": 1
+    },
+    "green": {
+      "methods": 5,
+      "subcases": 46,
+      "exit": 0
+    },
+    "regression": 264,
+    "exact_ci_invocation": 193,
+    "overlap_not_additive": true,
+    "pr": 157,
+    "head": "c21252b852be5ac4620c71cc7435cf4d0e7c62bf",
+    "tree": "6b59d8b4e68c97de9030dd93baa72456939257e2",
+    "ci": [
+      46757530546,
+      46757496324
+    ],
+    "state": "DRAFT_CI_PENDING",
+    "scope": "evidence verifier + tests + CI registration"
+  },
+  "PR156": {
+    "state": "DRAFT_HOLD_G1",
+    "head": "c5358d303f3ecea522dd4c28d5f494ccb5ba9531",
+    "old_ci": [
+      46745916371,
+      46745879940
+    ],
+    "old_ci_success": 14,
+    "registry_pin": "403a0eb7f0d89ebf6ec08a7fedc5aa9b6718b6e37f308e8079885525e3679323",
+    "candidate_pin": "b957daa71d563ea2bb5b60e2b1a7f1683e54cc86a417524f1b6e85df25fde9fc",
+    "full_audit": "both fail existing resource.lock_copy_bytes anchor",
+    "unresolved": "old signed export continuity; unknown format/type and competing valid superblock epoch require G1 decision"
+  },
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "exit": 0,
+    "formal": "NOT_RUN"
+  },
+  "cluster_paths_known": 89,
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "formal_gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN"
+  },
+  "evidence_attachment": {
+    "filename": "CyxDev-R74-evidence.zip",
+    "bytes": 171922,
+    "members": 142,
+    "verified": 141,
+    "sha256": "83c58d159767cdfbb18c2eadd7a09b12c1c0264d28b954b93552a7f92a3a0635",
+    "private_full_upload": false
+  },
+  "automation_changes": 0,
+  "next": [
+    "consume #157 exact dual CI",
+    "resolve PR156 old archive and G1 registry decisions; no bypass",
+    "continue F12 custody, physical page, TCP, cluster retirement"
+  ]
+}
