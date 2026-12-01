@@ -1,0 +1,218 @@
+{
+  "package_id": "R68-FS-NATIVE-GC-COLD-HANDOFF-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "production_whitelist": [],
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "37123dc2ea693cfb44a7be42e639de48996e9e51",
+  "tree": "da84a2039e9169f5d2aa89e9d99cefce4b4106f9",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.7",
+    "F06 9.8.2,9.8.4,9.9,9.10.2",
+    "F08/F13/F14/F15"
+  ],
+  "ci": 46689974219,
+  "source_artifact": 15510364386,
+  "qemu_artifact": 15512016089,
+  "elf_sha256": "5a200769194319fee49737fa5ff1c3f612a9a2a967a8195927beb094ddbfd4a3",
+  "qemu_sha256": "a9d7e1a52d58a77143721352f1ee7edc4729e5deb143e6ad9a277d1c087905a2",
+  "test_config_sha256": "957750f91488eedf879e5a2fa329bf09285ac6c10f1f21c03ac373359bde43e2",
+  "seed_sha256": "37d3189e010384dc479eca0fd8c3627475c3028ea2f7a913a7fbb09ce884e481",
+  "seed": "verify_v020_g1_allocator.gc_checkpoint_pages(config,active=True); public test anchor only",
+  "core": {
+    "path": "core.tar.xz.b64",
+    "decoded_bytes": 4084,
+    "encoded_bytes": 5448,
+    "decoded_sha256": "e049b6a127060416171d5a3c72569d2e1dd9009d449242c1cb098beef5238416",
+    "encoded_sha256": "a43dc2f6687557b36462c772c059445e556d7ea02ad8baff49ae197be05fd973",
+    "encoded_git_blob": "31c4900b9cc200265456596c2f1bcd8514b48b03",
+    "commit": "928fb88e1148644bf8ca7c178afeaa12ed13f987"
+  },
+  "media_chain": [
+    {
+      "dir": "active-qmp",
+      "checkpoint": [
+        1,
+        0,
+        1
+      ],
+      "commit_lsn": 4,
+      "blocks": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "sha256": "90f01da1ef418e4656efdafa46a2366ab52b1f2f4d821cc877296590cf8b3c21",
+      "delta_sha256": "3189ca2ecef661c407ae8ae7550f340f36fd9bec6a6ecbfac9a88dec4d0fa9ef",
+      "allocated": [
+        true,
+        true
+      ],
+      "qmp": [
+        16704,
+        12,
+        2
+      ]
+    },
+    {
+      "dir": "expire-qmp",
+      "checkpoint": [
+        2,
+        17,
+        2
+      ],
+      "commit_lsn": 21,
+      "blocks": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        4118,
+        4130,
+        4131,
+        4252,
+        4259
+      ],
+      "sha256": "e3bdda28c2a4a4042a557e09550ab2aa69b2da034d4fab8197d8c2566ff62ad5",
+      "delta_sha256": "fbfb64b036a7ffe71791b497ea761a992275d3f8b7c858ebd97e0f5246284728",
+      "allocated": [
+        true,
+        true
+      ],
+      "qmp": [
+        17550,
+        116,
+        37
+      ]
+    },
+    {
+      "dir": "collect-qmp",
+      "checkpoint": [
+        3,
+        37,
+        3
+      ],
+      "commit_lsn": 41,
+      "blocks": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        4098,
+        4118,
+        4130,
+        4131,
+        4268
+      ],
+      "sha256": "67e07d1e3ccef0a454e0c0e16a3b4c144478e5f8007dd16a4be601435b8824e0",
+      "delta_sha256": "117e814392fae80efac4440d19071bd52b103b2320799708ac6bc91e6503d470",
+      "allocated": [
+        false,
+        false
+      ],
+      "qmp": [
+        9788,
+        154,
+        43
+      ],
+      "journal_init": "UNKNOWN"
+    },
+    {
+      "dir": "reopen-qmp",
+      "checkpoint": [
+        4,
+        41,
+        4
+      ],
+      "commit_lsn": 45,
+      "blocks": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        4118,
+        4130
+      ],
+      "sha256": "62337f1585f56261669b8eabc70184d2dab272de1d43adc2180cfffdcb3d1651",
+      "delta_sha256": "b519256ff0de8e7ee9794d40f9cc785c7458800d2b37a0725a058238546f59a9",
+      "allocated": [
+        false,
+        false
+      ],
+      "qmp": [
+        16888,
+        30,
+        11
+      ],
+      "allocator_checkpoint": [
+        4,
+        41,
+        2
+      ]
+    }
+  ],
+  "retained_slot": 0,
+  "retired_slot": 6,
+  "retired_generation": 1,
+  "released_blocks": [
+    4273,
+    4274
+  ],
+  "delete_lsn": 17,
+  "gc_lsn": 37,
+  "negative": [
+    {
+      "dir": "negative-released-bit",
+      "mutation": "4273 allocated",
+      "sha256": "15838ddc23edd553d44e3397cddbb0d60dd520599825478fe4cc997aa917b413",
+      "qmp": [
+        188,
+        0,
+        0
+      ],
+      "result": "Conflict unchanged"
+    },
+    {
+      "dir": "negative-retained-bit",
+      "mutation": "4272 free",
+      "sha256": "261399b7161da30541e9ef39bb99fb7e1bd375ff91bdcad39db46096bdcc4e36",
+      "qmp": [
+        188,
+        0,
+        0
+      ],
+      "result": "Conflict unchanged"
+    }
+  ],
+  "qmp_order": [
+    "read",
+    "write",
+    "flush"
+  ],
+  "tests": {
+    "python": 88,
+    "rust": 7,
+    "wire": 61,
+    "strict_media_audit_exit": 0,
+    "original_lifecycle_exit": 1,
+    "native_attempts": 7,
+    "full_lifecycle": "FAIL",
+    "native_reuse": "NOT_RUN",
+    "physical_powercut": "NOT_RUN"
+  },
+  "source_gap": "Six-home GC computes entire bitmap and publishes FREE; durable segmented cursor, extent-bound work, actual FSYNC reuse and physical proof not established.",
+  "patch": null,
+  "formal_closure": 0,
+  "delivery": "PARTIAL_REMOTE; full audit source/QMP/build/regression logs remain in local archive",
+  "local_complete": {
+    "bytes": 23868,
+    "sha256": "857320be6cbc5391a4180b4303446e487be38cb5732871a7cf97eeae47e3e6f9",
+    "internal_sha256_entries": 93
+  }
+}
