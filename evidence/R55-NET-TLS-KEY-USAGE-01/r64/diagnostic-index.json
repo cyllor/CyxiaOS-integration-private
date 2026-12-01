@@ -1,0 +1,229 @@
+{
+  "package_id": "R55-NET-TLS-KEY-USAGE-01",
+  "diagnostic_id": "R64-NET-TLS-REASSEMBLY-CCS-READONLY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "367ee4e0-1e2c-832b-b35c-bffeb0256eea",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "390ee6032884494c0d9b38fe41171a6b23f0acb9",
+  "tree_sha": "415a0cb9f60d83e679bc7fda21cd2f5ebdaf2a4b",
+  "ledger_blob": "502ccf9ce447bd405807c8c97c52e1655ef0af30",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 main 2.4/2.4.1, 8.10/8.12; security 4 SEC-N11/N12; F15 security 7.4",
+  "design_validation": {
+    "fixed_index_blob": "9596b1087ec3a528b8edb8cf6147feb9d4358d04",
+    "fixed_mapping_blob": "fc51318f76024f3229dc5aa6e6e35b2296f86825",
+    "verified_original_docx": 5,
+    "crc_members": 125,
+    "tables": 59,
+    "blocks": 984,
+    "source_tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "state": "BLOCKED_CONTRACT_REVIEW",
+  "integrable": false,
+  "candidate_patch": null,
+  "production_changes": 0,
+  "assigned_preimages": {
+    "crates/net-transport/src/tls_handshake_bound.rs": "c102eb10857ce9a71ba3b5e6540ce0adf2a12679",
+    "crates/net-transport/src/tls.rs": "42d02b638a85699168b37ca5069745d159e91376",
+    "crates/net-transport/tests/tls_local_security.rs": "d2c5e448727d79f7a66fd42a075bf12d670ef8ca"
+  },
+  "dependencies": [
+    "Main must approve TLS record-layer fallible send admission and actual directional epoch confirmation; receiver budget changes are not granted in R55 scope; R11 read-only."
+  ],
+  "authority": "existing local TLS sender key usage and update/close obligation only",
+  "ci": {
+    "run": 46644015117,
+    "jobs": "7/7 success queried",
+    "source_artifact": 15485773799,
+    "source_sha256": "de27108112fe1d50dfb1fbe400fdd680a420457d6cee33900d5e2cce90090ccb",
+    "host_artifact": 15486149523,
+    "host_sha256": "8be02414ad75ba1939b483c8de3d28a0415518dbd4845471d0c23a3fbd5e3dbc"
+  },
+  "regression": {
+    "rust": 96,
+    "python": 184,
+    "passed": 280,
+    "failed": 0,
+    "ignored": 0,
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "diagnostic": {
+    "ccs_cases": 8,
+    "matched_expected": 8,
+    "duplicate_run_identical": true,
+    "allocations": [
+      32768,
+      32768,
+      16384,
+      16384
+    ],
+    "total_bytes": 98304,
+    "receive_capacity_pending": 32768,
+    "receive_capacity_active": 32768,
+    "design_reassembly_bytes": 16645,
+    "scope": "real host library with test keys and System allocation wrapper; no native guest or physical memory proof. Receive buffer is also an aggregate backlog; exact record reassembly accounting not shown. Production runtime one serial session, not 20 active allocations. No claim that record length validation accepts oversized authentic records. Current valid CCS window and selected invalid cases behave as expected."
+  },
+  "proof": {
+    "RED": "NOT_RUN this round; historical key usage counterexamples not repeated",
+    "GREEN": "NOT_RUN",
+    "native_directed": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "archives": [
+    {
+      "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r64/diagnostic.tar.xz.b64",
+      "commit": "96ff25d61080960ac251a528d73588c079635206",
+      "encoded_blob": "b397265048386701172251585cf292c15ae8da1a",
+      "encoded_bytes": 6344,
+      "decoded_bytes": 4756,
+      "decoded_sha256": "64eff13ed81309ac26e4c48edecef5daafd2001faa4c2c21c00b99431d1b11f7",
+      "files": [
+        [
+          "tls_bounds_probe.rs",
+          6812,
+          "72273d52158daddb258f3471bb2f4356395bd8f3a7882a37e7e037ed2cdd510e"
+        ],
+        [
+          "probe-a.tsv",
+          1447,
+          "d52064c8b84a23a16fb7bdaeaeaabc3cf9b2a741bf55108a2bbae4c34729b9a1"
+        ],
+        [
+          "probe-b.tsv",
+          1447,
+          "d52064c8b84a23a16fb7bdaeaeaabc3cf9b2a741bf55108a2bbae4c34729b9a1"
+        ],
+        [
+          "probe-a.stderr",
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "probe-b.stderr",
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "probe-a.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "probe-b.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "probe-build.log",
+          310,
+          "8f53cc8fdb21278d0af93bca588ad76802cd707c7625c1f33e4db33a350d5bd8"
+        ],
+        [
+          "probe-build.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "probe-compare.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "source-audit.txt",
+          1813,
+          "ba8efbad3e05cf4e9b30dbb86a50fce7dfbf7e4fadc9677de804aad3babab942"
+        ],
+        [
+          "reproduce.sh",
+          1522,
+          "d04e0b190cc97907a0e7d510ce94424fdc14cecc1b29726932f6ee3a7a5cde71"
+        ],
+        [
+          "source-tree.txt",
+          41,
+          "df6c05b2557bfc6b853e0e2029ca9b4cd1242d6b0b5e8fff447d754094e1b06e"
+        ],
+        [
+          "authorized-blobs.txt",
+          279,
+          "facae716370a2a0044155690e342c4a81e03634678084a0e2d45403833850238"
+        ],
+        [
+          "source-unchanged.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ]
+      ]
+    },
+    {
+      "path": "evidence/R55-NET-TLS-KEY-USAGE-01/r64/regression.tar.xz.b64",
+      "commit": "7cb6df7de38465fb13664ca76e55866d57ea0667",
+      "encoded_blob": "4cab4604c42eaba60d9b1563544d0666242036a0",
+      "encoded_bytes": 11544,
+      "decoded_bytes": 8656,
+      "decoded_sha256": "9c2fde3dd173839677f7e062c63b85df16ae1826673abd15ce313aff7ad3f1d7",
+      "files": [
+        [
+          "net.log",
+          17330,
+          "6c996c58bca4afcbf5ae18dcc6d4f2dfa2b529176482b3d7673904827875e9e6"
+        ],
+        [
+          "local.log",
+          9179,
+          "aa98b0405a3bd85ecf45da3b565c0f8207f3d743248186b50d1cf32bab564d22"
+        ],
+        [
+          "signer.log",
+          564,
+          "cada886f181efd36f4f991b68d0726846a5e6156dd3e255865247ba66a90e5f1"
+        ],
+        [
+          "python-static.log",
+          28790,
+          "3948800e557903cbbdb1b567ab3869bc79f62acd10ac6363fbbf77cc08945a1c"
+        ],
+        [
+          "python-peer.log",
+          1655,
+          "2152c73e1a404f99be8cde6919a5480a3293e1ec24eef994fd24dad0c4057a8e"
+        ],
+        [
+          "net.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "local.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "signer.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "python-static.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ],
+        [
+          "python-peer.exit",
+          2,
+          "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        ]
+      ]
+    }
+  ],
+  "limits": "No provider modification, public write or product code change. Allocation mismatch needs owner reconciliation; positive CCS observations are limited to tested scenarios. Design path initial 404 resolved by fixed commit changed-file list; original DOCX bytes in verified exact-source archive hash match fixed SHA256SUMS. No G1 freeze."
+}
