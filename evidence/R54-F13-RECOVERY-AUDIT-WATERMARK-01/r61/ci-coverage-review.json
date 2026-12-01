@@ -1,0 +1,86 @@
+{
+  "kind": "SUPPLEMENTAL_READ_ONLY_CI_COVERAGE_REVIEW",
+  "integration_eligible": false,
+  "package_id": "R54-F13-RECOVERY-AUDIT-WATERMARK-01",
+  "observed_head": "62ef6a2db2e0752e1e5d2a4fb5c9296706e90a50",
+  "candidate_preimage": "35de22fb483dfe0af4b7c75f7a99abd25548f273",
+  "original_candidate_commit": "7c95d02a6489143b67d152a127e3575cfbc6dd91",
+  "original_patch_sha256": "8f4797b5cdc5da6f47b41eec571ed93501407665556a3874b96b9ea6fac8c725",
+  "ci_run": 46603994691,
+  "ci_source_commit": "17d3c76e3b08a86ac5a804e756af9f221f6f7596",
+  "ci_tree_reconstructed": "5d24d74802645fe2957c2de9b047ef51b69c5313",
+  "ci_tree_files": 3395,
+  "postimage_blobs": [
+    "783d7d93203a35b6b016a4cad2c9adb3991768b7",
+    "16c00f3489b7962f1782ce2bce9c682f2515031a",
+    "65440b0c99b0104bb7a4e2fe3eb02491ca279fd0"
+  ],
+  "artifacts": [
+    {
+      "id": 15465450887,
+      "sha256": "c53ce3c14e79bb834162581dc0e1124b3172e1dbf1048599cf9816c07fd89449",
+      "internal_source_sha256_check": "PASS"
+    },
+    {
+      "id": 15465689349,
+      "sha256": "8dc0dac2c3df5fda6054b7f8b6764352d27c0564e80e188313cae24d77325e0a",
+      "candidate_log": {
+        "passed": 1051,
+        "failed": 0,
+        "ignored": 1,
+        "summary_rows": 40
+      },
+      "python_evidence_regression": 171,
+      "source_guards": 58,
+      "directed_probe_observed": false
+    },
+    {
+      "id": 15465148124,
+      "sha256": "140bbad0909d69c130719e113969d293947f7c40db537469230d7f3c8d3d7248",
+      "diagnostic_source_manifest": {
+        "matched": 147,
+        "mismatch": 0
+      },
+      "diagnostic_scope": "native-v020-production-skeleton",
+      "full_authority": false,
+      "real_control_services": false,
+      "degraded_events_drive_gate": false,
+      "durable_audit_consumer_takeover": false,
+      "source_binding": "production-scoped (concurrent-wave whole-tree binding skipped)",
+      "resident_scope": "native-v020-resident-secure-degraded",
+      "resident_replies": 3
+    },
+    {
+      "id": 15464719193,
+      "sha256": "bc02a54707144ab465c41ed070fa32c168553e499917b6e69896d6253c05d9fd",
+      "smp_source_manifest": {
+        "matched": 3395,
+        "mismatch": 0
+      },
+      "scope": "native-execution-fixture",
+      "production_isolation_verified": false
+    }
+  ],
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F13 main 13.12.1; recovery-class contiguous ACK only",
+  "design_hashes": {
+    "F13": "477a95b04e0a97e244f95aaaa0288e8207a428c0673bbaf9b9ffdf66b63ac11f",
+    "index": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+    "mapping": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5"
+  },
+  "design_docx": {
+    "crc_members": 25,
+    "tables": 16,
+    "paragraphs": 1229
+  },
+  "findings": [
+    "CI v0301-development.yml lines 74-109 uses Cargo candidate tests plus explicit Python module lists that omit tools.test_v0301_volatile_audit_custody. No directed probe test name observed in candidate.log, python-evidence-regression.log or source-guards.log. Existing green CI is not proof that the new four-test host probe ran.",
+    "Native artifacts bind actual candidate production audit_record.rs bytes, but diagnostic/resident/stock scopes do not establish signed out-of-order ACK rejection and subsequent contiguous retry. Directed native verification remains NOT_RUN for this review.",
+    "Main owns workflow and native coordination; request explicit directed probe execution in approved workflow or equivalent separately recorded gate, and native negative/positive evidence. No change to workflow, source, budget or ABI.",
+    "R60 independent full library and directed probe evidence on current combination tree already durably handed off; no new duplicate test or candidate generated. No assertion about formal closure."
+  ],
+  "new_build": "NOT_RUN",
+  "new_test_execution": "NOT_RUN",
+  "new_production_patch": null,
+  "formal_closures": 0
+}
