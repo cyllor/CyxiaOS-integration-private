@@ -1,0 +1,39 @@
+{
+  "package_id": "R67-F14-IRQ-STOCK-PATCHED-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "adedd8de-3a68-8322-b800-a415e3e5ff8f",
+  "base_sha": "91f7b892bc0e03069cb12d816327d4faa28f9b92",
+  "source_commit": "32c7c2ea40a253fdfcb9f48c52701dfe387365b7",
+  "source_tree": "5708be9a9ade967decac79a3cf9e40fd1af559ba",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F12 main 3.2/3.5; F14 main 8.14/10; F15 main 11.6/11.6.1",
+  "scope": "Focused raw paused IRQ evidence for patched-1 and stock-1 only, with original timer-counts, scratch, timing, serial text and summary, identity, independent replay and SHA256SUMS. No full QMP or host logs in focused archive; full six-run evidence is separate. No product patch or formal closure.",
+  "format": "concatenate parts in order, base64 decode, tar.xz",
+  "archive_length": 4456,
+  "archive_sha256": "34158cd6c0bb76d9fd1bc40303cf148ab2b57a19ddceafbc4760f9ce584a9697",
+  "parts": [
+    {
+      "path": "evidence/R67-F14-IRQ-STOCK-PATCHED-01/part-00.b64",
+      "length": 2400,
+      "sha256": "684b563104afed01699f305bc7ed83bcd4c6bd77cc63b8f1aa7a8601cc2dc038",
+      "blob": "21f1cdb9013e8c23f8fe64f5fe35908d39f29545"
+    },
+    {
+      "path": "evidence/R67-F14-IRQ-STOCK-PATCHED-01/part-01.b64",
+      "length": 2400,
+      "sha256": "9fcb44f9f321cb4e315f3db204c31e6cfe2e5313b898268ddba3b09dca86b217",
+      "blob": "aee3b903c87faeb74bd4f1694b8272678ea83ce3"
+    },
+    {
+      "path": "evidence/R67-F14-IRQ-STOCK-PATCHED-01/part-02.b64",
+      "length": 1144,
+      "sha256": "fb464d3e32f3c2b48524b228d4f8b378218e10b99323d228c08665581e442c70",
+      "blob": "860f7409a2dc9a90eeda9603226016d3f4d8f5ee"
+    }
+  ],
+  "local_replay_exit": 0,
+  "guest_irq_status": "LIMIT_EXCEEDED for both",
+  "physical": "NOT_RUN",
+  "formal_closures": 0
+}
