@@ -1,0 +1,115 @@
+{
+  "review_id": "R77-NET-TCP-CROSS-BUILD-REVIEW-01",
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "review_only": true,
+  "integrable": false,
+  "new_patch": null,
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "base_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "candidate_tree": "34541b9b1d4719da582125dacdf3832cfaf352fe",
+  "ledger_blob": "8f3b9890c66b512485a5bcc8b2df2b959ac9c864",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1",
+    "F07 主§8.12",
+    "F07 安§4",
+    "SEC-N10",
+    "SEC-N11"
+  ],
+  "authority": "existing TCP tuple custody; no change to shared authority, vendor or ABI",
+  "prior_patch": {
+    "commit": "129429299214c6e3f2aafcc0431e89e74dd34423",
+    "index": "evidence/R72-NET-TCP-TIME-WAIT-01/r76-refresh-review/diagnostic-index.json",
+    "bytes": 22651,
+    "sha256": "808350a4b930cd3048cf173f7e44c6b47212fbd49ebb608fa35405826d3b1e7a"
+  },
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 16316,
+    "sha256": "6cbccd810176089765465705f5614092cab425f3ab8f29f27f338f3be188d5f9",
+    "encoding": "Concatenate base64 text in order then decode",
+    "parts": [
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r77-cross-build-review/part00.b64",
+        "git_blob": "c1f24b960e59bd78d415f1141f0effe40d2a21c1",
+        "encoded_bytes": 4000
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r77-cross-build-review/part01.b64",
+        "git_blob": "2144bff9a57f3f9cf71d407b34cc9b9522ab739b",
+        "encoded_bytes": 4000
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r77-cross-build-review/part02.b64",
+        "git_blob": "1983c75460c7f623c15f6ba05af7ce6c5352757b",
+        "encoded_bytes": 4000
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r77-cross-build-review/part03.b64",
+        "git_blob": "b08e7d50f730ec90d19169a398540b7b11285507",
+        "encoded_bytes": 4000
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r77-cross-build-review/part04.b64",
+        "git_blob": "610bccc359d9fe0eed837e373a7e6217df915d26",
+        "encoded_bytes": 4000
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r77-cross-build-review/part05.b64",
+        "git_blob": "3c58bd0783a4ac6502bbf073370df5dfb568dbc8",
+        "encoded_bytes": 1756
+      }
+    ]
+  },
+  "actual": {
+    "red": {
+      "pass": 11,
+      "fail": 4,
+      "exit": 101
+    },
+    "host": {
+      "rust": 103,
+      "python": 188,
+      "fail": 0,
+      "ignore": 0
+    },
+    "arm": {
+      "exit": 0,
+      "command": "cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --features v020-production-resident-net",
+      "elf_sha256": "c86c97b25bb60b1a776a71683e3f86e884272a3542302cde5134d9c4be08c4eb"
+    },
+    "x86": {
+      "exit": 0,
+      "command": "cargo check --locked --offline -p cyxia-net-transport --features smoltcp --target x86_64-unknown-none",
+      "scope": "component only"
+    },
+    "format": {
+      "baseline_exit": 0,
+      "candidate_exit": 1
+    },
+    "qemu": {
+      "preflight_exit": 127,
+      "missing": [
+        "libfdt.so.1",
+        "libslirp.so.0"
+      ],
+      "guest": "NOT_RUN"
+    },
+    "formal_model": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "baseline_ci": "46782964836",
+    "baseline_ci_success": 7
+  },
+  "remaining": [
+    "format gate failure",
+    "real TCP close duration and late FIN handling",
+    "refresh anchor not explicitly frozen",
+    "D12 close accounting and DMA evidence",
+    "SYN budget order",
+    "native QEMU and full x86 build",
+    "main candidate selection and review"
+  ],
+  "source_restored": true
+}
