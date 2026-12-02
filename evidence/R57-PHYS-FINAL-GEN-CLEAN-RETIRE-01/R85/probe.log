@@ -1,0 +1,11 @@
+
+running 2 tests
+test frames::r85_diagnostics::r85_alloc_zeroed_failure_selection_remains_distinct_from_cleanup ... indexed=false: alloc_zeroed returned ZeroFailed three times despite clean row 1; alloc_clean acquired 1; failed row remains quarantined; Inventory { free: 0, reserved: 0, allocated: 1, quarantined: 1, permanent: 0, arena: 0, firmware_extra: 0, metadata: 0, control: 0, progress: 0 }
+indexed=true: alloc_zeroed returned ZeroFailed three times despite clean row 1; alloc_clean acquired 1; failed row remains quarantined; Inventory { free: 0, reserved: 0, allocated: 1, quarantined: 1, permanent: 0, arena: 0, firmware_extra: 0, metadata: 0, control: 0, progress: 0 }
+ok
+test frames::r85_diagnostics::r85_wrap_revisits_new_lower_dirty_across_index_boundaries ... indexed=false: cleanup calls [63, 64, 4095, 4096, 0, 63, 63], terminal 4095 permanently retired; new lower dirty 0 visited on wrap; final inventory Inventory { free: 0, reserved: 0, allocated: 4, quarantined: 0, permanent: 4093, arena: 0, firmware_extra: 0, metadata: 0, control: 0, progress: 0 }
+indexed=true: cleanup calls [63, 64, 4095, 4096, 0, 63, 63], terminal 4095 permanently retired; new lower dirty 0 visited on wrap; final inventory Inventory { free: 0, reserved: 0, allocated: 4, quarantined: 0, permanent: 4093, arena: 0, firmware_extra: 0, metadata: 0, control: 0, progress: 0 }
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 61 filtered out; finished in 0.01s
+
