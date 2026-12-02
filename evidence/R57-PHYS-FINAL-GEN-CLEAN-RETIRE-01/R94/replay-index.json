@@ -1,0 +1,76 @@
+{
+  "package_id": "R94-PHYS-POOL-EXACT-TRACE-READONLY-01",
+  "parent_package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "2339a5c1-6758-8331-b23a-4dbb2bf00217",
+  "integrable": false,
+  "classification": "READONLY_DIAGNOSTIC_ONLY",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+  "base_tree": "58bb3d5ae9a4320f1d7dc513d191dc7deb8a2bd6",
+  "candidate_tree": "131cc89ef4ef55c72c8e9cdfa9e0fae7e3f8ae56",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "production_changes": 0,
+  "prior_patch": {
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "bytes": 39640,
+    "index_ref": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "index_path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json"
+  },
+  "archive": {
+    "encoding": "concatenated-base64",
+    "format": "tar.xz",
+    "bytes": 10140,
+    "encoded_bytes": 13520,
+    "sha256": "e0feba99da4b9b0cc3a4b61c60fae7169d7a8c8c2ccaf4357333ce46712490b5",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R94/diagnostic.b64.part00",
+        "bytes": 2800,
+        "sha256": "4f89a5b67f263d41f0d146e5765b90118a6f4c12135096d27b6713cb3e78c411",
+        "git_blob": "a3fc0a454f0c317129f3f1b615a77d9a22479c5d"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R94/diagnostic.b64.part01",
+        "bytes": 2800,
+        "sha256": "74dd230cfcccbeddd47c8d53bcde5cc2cfd9f852af03414c3135dd1e8d087bd5",
+        "git_blob": "6db4981866696f81fdf46fe60780dbdfb0df5370"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R94/diagnostic.b64.part02",
+        "bytes": 2800,
+        "sha256": "964d0118603f08b63e10d576019490f4b6bfc8a373b2aa50e7530572157b3ea0",
+        "git_blob": "8a66e5b77ccf09a047494c03137bf7519534c3ad"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R94/diagnostic.b64.part03",
+        "bytes": 2800,
+        "sha256": "6d98cd1ec14bdd85d9cefe90dd277bc6a9fd3df017b18ed281aa36ba94d915d0",
+        "git_blob": "f4f4605eb30ded693f1b8d7441fd550a55367261"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R94/diagnostic.b64.part04",
+        "bytes": 2320,
+        "sha256": "fc2004e8d3952d29beb864e282a1c42c5b0a109d50e74b396477328ef294fc3a",
+        "git_blob": "2229ba388e79e4312d09f8145adfcea3756bf1c8"
+      }
+    ],
+    "readback": "5/5 exact blob identity; decoded remote bytes SHA256 verified"
+  },
+  "results": {
+    "candidate_host_tests": {
+      "passed": 63,
+      "failed": 0,
+      "ignored": 0
+    },
+    "new_diagnostics": 2,
+    "trace_trials": 9,
+    "trace_operation_selections": 36864,
+    "trace_observations": 36882,
+    "production_red_green": "NOT_APPLICABLE",
+    "candidate_native_qemu": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "instructions": "Fetch all parts from immutable index commit, verify bytes and SHA256, concatenate in ascending order, base64 decode, verify archive bytes/SHA256, extract and check manifest. Use existing R84 patch separately. Do not integrate diagnostic as production patch."
+}
