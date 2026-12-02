@@ -1,0 +1,110 @@
+{
+  "package_id": "R85-FS-D7-PROOF-PIN-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "f717ee01876014e1e87a70aa6028b35aca74859a",
+  "source_tree": "5e44fe4386a9407538243b3d8b0c51898906aad9",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.6.1/9.7",
+    "F06 9.8–9.10.2",
+    "F13 安0.4"
+  ],
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "assignment": "R15-FS-NATIVE-REOPEN-01 read-only; R78 already integrated; no new production-file assignment",
+  "production_files_modified": [],
+  "patch": null,
+  "authority_objects": [
+    "read-only snapshot request-store and mounted protection proof diagnosis"
+  ],
+  "source_artifact": {
+    "id": 15587331276,
+    "sha256": "e44510cf3c890d66bff2233f7ded76ebd0c335eb4cbdba8d482d38aa0ea574f4"
+  },
+  "base_ci": {
+    "run_id": 46846454257,
+    "jobs_success": 7
+  },
+  "design_verification": {
+    "index_and_mapping_sha256_match": true,
+    "docx_sha256_match": [
+      "F05",
+      "F06",
+      "F13"
+    ],
+    "document_xml_parsed": true,
+    "table_count": 32,
+    "stable_id_count": 127,
+    "heading_index_count": 218
+  },
+  "historical_input": {
+    "package": "R75-FS-RECEIPT-SHARED-HOME-PROGRESS-01",
+    "archive_sha256": "161a7012ec4ef4c7f6770b340cec38ecc1d4a4fd1137cf3574237a7defee41bd",
+    "media_sha256": "b2e0058ddc3001f052912b91122799079bd98633d127ebd4512fdf52b345b98e",
+    "media_bytes": 536870912,
+    "source": "R73 historical actual cold recovery output, reconstructed from R75 core",
+    "private_commit": "177776e1338e906fe0daf670d0c474e4c6f94630"
+  },
+  "results": {
+    "component_checks": 42,
+    "component_exit": 0,
+    "mount_controls": 1,
+    "removed_proof_negative_cases": 2,
+    "negative_cases_result": "Conflict",
+    "pin_probe_exit": 0,
+    "reads": 12599,
+    "actual_writes": 0,
+    "actual_flushes": 0,
+    "regression_pass": 36,
+    "regression_fail": 0,
+    "regression_ignored": 0,
+    "regression_exit": 0,
+    "wire_vectors": 61,
+    "wire_exit": 0,
+    "red_green": "N/A no production modification",
+    "native_qemu": "NOT_RUN",
+    "physical_power_cut": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "finding": "Record-level permits_ack accepts exact terminal RESTORE and OPEN_WRITES records; current mounted protection still depends on both. Counterfactual in-memory removal of either on a verified historical input is rejected by mount. This is not an executed ACK transaction or actual disk mutation. Native D7 query/ack identity routing and proof-pin-aware retirement are not connected in audited sources. Host supervisor flag is simulated, not a native identity proof.",
+  "archive": {
+    "encoding": "Concatenate four ASCII base64 parts in order, then decode",
+    "length": 8428,
+    "sha256": "628cc571cd93839f86331360927d0b455aed79f23ee9f9191f93f9ee368faaba",
+    "internal_sha256_entries": 19,
+    "parts": [
+      {
+        "file": "core.b64.part-00",
+        "length": 2810,
+        "git_blob": "64d0a538c788c4354a88d5c2812f4258977d15f1",
+        "sha256": "7dbd78a0b39c1a2e753d754473f12bf6717076287d33912197c79ccb6c14b1c9"
+      },
+      {
+        "file": "core.b64.part-01",
+        "length": 2810,
+        "git_blob": "e6aa5b1297aa2bfb29dfec3d52f2b93dda4a9d84",
+        "sha256": "94ebb2b4a4b325a17748da4cb8ca94a6c8c167d715897ebfea25f1b44e2dfba9"
+      },
+      {
+        "file": "core.b64.part-02",
+        "length": 2810,
+        "git_blob": "29b4e5467e06a43c639bc450e9567e9143562ea9",
+        "sha256": "8381574dbadb6d9f0b216de5d7e1db9d576b1fce8c96e99e5fcca55b43544d97"
+      },
+      {
+        "file": "core.b64.part-03",
+        "length": 2810,
+        "git_blob": "59f5fbf0791b5d75d8294ee61c89f922bdb51190",
+        "sha256": "689d22489d12f76d8299ba5fb99a5eae86cb5a89d761b2522b3b99fac80eab06"
+      }
+    ]
+  },
+  "remaining": [
+    "main assignment for native D7 x3=0 authenticated principal route and retirement proof pinning",
+    "separate trusted recovery COMPLETE and cross-boot FSYNC ACK",
+    "G1 and segmented GC",
+    "actual native targeted persistence and power cut"
+  ],
+  "public_writes": 0,
+  "ci_triggers": 0
+}
