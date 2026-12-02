@@ -1,0 +1,45 @@
+{
+  "state": "PATCH_STORED_EVIDENCE_TRANSFER_INCOMPLETE_DO_NOT_INTEGRATE",
+  "package_id": "R82-HAL-FDT-STATUS-RESERVATION-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d532ee37bdabc1d6c0de946f89cc0c21893e0de3",
+  "base_tree": "698089421f9101781a444e0ec7a6eedeaef16641",
+  "candidate_tree": "b4e5e4817aa7fe1094d4291113c41e793e5cdd1d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "patch": {
+    "path": "candidates/R82-HAL-FDT-STATUS-RESERVATION-01/patch.diff",
+    "length": 9790,
+    "sha256": "77af06ff03b0d8d924bc59ab38f6a10ab76064c3ddda9bd42d9f535cd220adeb"
+  },
+  "local_evidence_archive": {
+    "length": 740292,
+    "sha256": "73fd680d75bf71beb40f8f3bfaaf6b38b37be7dc98c20593068a2ffff1962a0e",
+    "members": 362,
+    "remote_readback": "NOT_YET_TRANSFERRED"
+  },
+  "tests": {
+    "red": {
+      "pass": 52,
+      "fail": 6,
+      "exit": 101
+    },
+    "green": {
+      "default": 62,
+      "prototype": 62,
+      "large": 63,
+      "fail": 0,
+      "ignored": 0
+    },
+    "native": {
+      "baseline_abnormal": 6,
+      "candidate_positive": 8,
+      "candidate_correct_reject": 10,
+      "ram_mib": 256
+    },
+    "arm_build": 0,
+    "x86_build": 0,
+    "x86_boot": "NOT_RUN",
+    "formal_closed": 0
+  }
+}
