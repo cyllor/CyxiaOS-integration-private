@@ -1,0 +1,201 @@
+{
+  "package_id": "R78-F13-UNKNOWN-EXECUTION-BOUNDARY-01",
+  "review_id": "R79-F13-R78-EXACT-REBASE-HANDOFF-01",
+  "source_base_sha": "481ad30006c926a557f94e89245ddc01238ef89b",
+  "source_base_tree": "79e2a8ea87430fb17301c386d3f4357c2efa7e28",
+  "red_tree": "6cab8d7959dd51cf565772569ec96e6d5adc5099",
+  "green_tree": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+  "original_patch_commit": "d04bc90ce4ba84791826bc5d89bd8d08984f8fac",
+  "archive_path": "evidence/R78-F13-UNKNOWN-EXECUTION-BOUNDARY-01/raw-evidence.tar.xz.b64",
+  "archive_encoding": "base64 of tar.xz; SHA256 is decoded archive",
+  "archive_bytes": 7484,
+  "archive_sha256": "69de7aa97e9b809df399a82c082df892dbc41796b66b44be4a50550e2350dc76",
+  "encoded_bytes": 9981,
+  "encoded_sha256": "ba69025c58881e3f7f4cca6ceaa36d167eeb2692b3353ab232095f3cf88c076b",
+  "members": [
+    {
+      "path": "adjacent.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "adjacent.log",
+      "bytes": 605,
+      "sha256": "b53bbf85f59697f466f5c6bf2eeaf52e36ee56d6269e741bfbe99840e66f9872"
+    },
+    {
+      "path": "artifact-sha256.txt",
+      "bytes": 742,
+      "sha256": "cd0c8bf26e371fe60fab767bfb02f0b9cc94c3a212e058c4a4d8ce017ff0b1d3"
+    },
+    {
+      "path": "commands.txt",
+      "bytes": 1471,
+      "sha256": "0dc6cdd150de6c864e85fd07ac0039b330217942bf05eb927b516d49582351a6"
+    },
+    {
+      "path": "core-initial-unknown-exit.log",
+      "bytes": 960,
+      "sha256": "c3a46143eeb74dd01a9390580b986b5257c0bc38928f9e95ae2fc3105d5f10f9"
+    },
+    {
+      "path": "core.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "core.log",
+      "bytes": 960,
+      "sha256": "9c8fb99afd13307b0d2a6d9f43d114632ae77993c84b230a9bd653b4620d0f4e"
+    },
+    {
+      "path": "coverage.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "diffcheck.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "diffcheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "export.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "export.log",
+      "bytes": 119,
+      "sha256": "c1858c23e35f81991b2ae127aeb3ec031b696c4f1bcdbdd18d344c326ad5f3b9"
+    },
+    {
+      "path": "fmt.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "fmt.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "green-file_admission_flow_v1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "green-file_admission_flow_v1.log",
+      "bytes": 137,
+      "sha256": "5956a8ba5e2970d4513c6996425cfd87669ad3f86d2000f65514165b2c2a2d93"
+    },
+    {
+      "path": "green-file_auth_context_v1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "green-file_auth_context_v1.log",
+      "bytes": 133,
+      "sha256": "84b35248be846f30a6cde779fc8fc9b1a35b798a1177d65ca3b10d81c9a3b294"
+    },
+    {
+      "path": "green-tree.txt",
+      "bytes": 41,
+      "sha256": "47e50e584cb3494f8be670bfc8831e7b31cb0c721c4c50ad24db3397358c792e"
+    },
+    {
+      "path": "guards.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "guards.log",
+      "bytes": 157,
+      "sha256": "9376e9e9c1cb421aff3dfb1f051eb53933afd36a9a3b34efdd107c62198a3e34"
+    },
+    {
+      "path": "red-file_admission_flow_v1.exit",
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+    },
+    {
+      "path": "red-file_admission_flow_v1.log",
+      "bytes": 12879,
+      "sha256": "3364791f8d98b840a9c036c8aa30afd3ff89bd6ecf6f09b276e867cc4a97c52d"
+    },
+    {
+      "path": "red-file_auth_context_v1.exit",
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+    },
+    {
+      "path": "red-file_auth_context_v1.log",
+      "bytes": 6325,
+      "sha256": "c74d92beb61876ac6249ac9936bc3bdf29c15228fc500f453c3a0903fa54a04d"
+    },
+    {
+      "path": "red-reproduction.txt",
+      "bytes": 832,
+      "sha256": "d92b97be73998a24b6ef85fd90e77db04ecb92e7ca0adb423a430615ab9826ad"
+    },
+    {
+      "path": "red-tree.txt",
+      "bytes": 41,
+      "sha256": "9ee11b1a99cbd0f11b0ea46204067e3623562c58de85eefe3ee8a15537e4e6dd"
+    },
+    {
+      "path": "review.json",
+      "bytes": 9440,
+      "sha256": "bcd77b7173803b872ec6df00678266b0a04f466f2d164ac0f87f3c783a778ce1"
+    },
+    {
+      "path": "test-env.txt",
+      "bytes": 138,
+      "sha256": "27298324c6226d78f08ab47e7ec363d5bd736e58880ba4b5aeb3e0621ef84cd9"
+    },
+    {
+      "path": "tool-versions.txt",
+      "bytes": 117,
+      "sha256": "63553874161ed9545e48c9da311b1289913a04ed75c12766022a4d07045e56bf"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 2539,
+      "sha256": "6117edb7b4d042532e5a28fcfe0b9863d1eef9e736b7df1d4e2e74fe4026a85e"
+    }
+  ],
+  "external_raw": [
+    {
+      "path": "coverage.log",
+      "bytes": 84544,
+      "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+      "repo": "cyllor/CyxiaOS-integration-private",
+      "commit": "2e173916364f31ff5e9738ffb7be05e9b71305b4",
+      "remote_path": "evidence/R54-F13-RECOVERY-AUDIT-WATERMARK-01/r60/coverage.log",
+      "note": "This run executed strict coverage, identical complete raw bytes verified against immutable remote."
+    },
+    {
+      "path": "base-ci-candidate.log",
+      "bytes": 205460,
+      "sha256": "f12633a96a0fff456817cf3c74146137db4426ec99cd32d92a4842892a70014a",
+      "artifact_id": 15568278139,
+      "member": "candidate.log",
+      "artifact_sha256": "a9eba4cd4f8761ad36cb17b36e8f4c9a2d5b5659561546cefd028420cbf50ede",
+      "note": "Existing base-only CI log, not candidate run."
+    }
+  ],
+  "historical": {
+    "file_id": "file_00000000b94c820dbec66c81c4fc438b",
+    "bytes": 86195,
+    "sha256": "775a430cad147108948cfef09534efa056fdc009824fd5d6ad7bc2ca20670a46",
+    "note": "Historical R78 attachment rechecked, not asserted private-repo durable or cross-task accessible. Current rerun is complete independent evidence for the same patch."
+  },
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "candidate_status": "HOST_TDD_GREEN_PENDING_MAIN_REVIEW; candidate inputs only; not production authorization"
+}

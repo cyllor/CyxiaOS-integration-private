@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "package_id": "R78-F13-UNKNOWN-EXECUTION-BOUNDARY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "481ad30006c926a557f94e89245ddc01238ef89b",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/security/file_auth_context_v1.rs",
+    "crates/kernel-core/src/security/file_admission_flow_v1.rs"
+  ],
+  "patch_sha256": "f2f53ec43aa6d3d84ae6d9f08876851fc5c9abf39d0a115057000950b2d29483",
+  "evidence_sha256": "69de7aa97e9b809df399a82c082df892dbc41796b66b44be4a50550e2350dc76",
+  "tests": [
+    {
+      "command": "cargo test --quiet --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --lib -- --test-threads=2 --format terse",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools -p test_v19_native_security_source.py",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B tools/acceptance_coverage.py --strict",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --cached --check 79e2a8ea87430fb17301c386d3f4357c2efa7e28",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --quiet --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --test file_auth_wire --test v0301_capability --test v0301_native_lineage --test v0301_atomic_admission --test v0301_ipc_notify -- --test-threads=2 --format terse",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --quiet --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --test file_transactions_v1 authorization_export -- --test-threads=2 --format terse",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --quiet --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --lib security::file_auth_context_v1::tests -- --test-threads=2 --format terse",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --quiet --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --lib security::file_admission_flow_v1::tests -- --test-threads=2 --format terse",
+      "exit_code": 0,
+      "source_tree_sha": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --quiet --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --lib security::file_auth_context_v1::tests -- --test-threads=2 --format terse",
+      "exit_code": 101,
+      "source_tree_sha": "6cab8d7959dd51cf565772569ec96e6d5adc5099",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --quiet --locked --offline -j2 -p cyxia-kernel-core --features v0301-candidate --lib security::file_admission_flow_v1::tests -- --test-threads=2 --format terse",
+      "exit_code": 101,
+      "source_tree_sha": "6cab8d7959dd51cf565772569ec96e6d5adc5099",
+      "result": "FAIL"
+    }
+  ]
+}
