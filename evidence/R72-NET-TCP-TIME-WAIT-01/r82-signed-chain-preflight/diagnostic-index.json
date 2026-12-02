@@ -1,0 +1,20 @@
+{
+  "package_id": "R82-NET-SIGNED-CHAIN-PREFLIGHT-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "d532ee37bdabc1d6c0de946f89cc0c21893e0de3",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "archive": {
+    "path": "core.tar.xz",
+    "bytes": 3176,
+    "sha256": "8175e52949b1854e4e8e11199330cc8c41521223b0de2c41a99c4dcb5360011c",
+    "git_blob": "b010fa80e27932aabbb003cf927fdad63412d08f",
+    "members": 9
+  },
+  "scope": "Core raw UART, verdicts, component check log, source/fixture identities. Full local archive contains additional build/test logs and diagnostic scripts; not fully uploaded. No production patch. Two signed baseline QEMU runs fenced before TLS/Echo.",
+  "full_local_archive": {
+    "bytes": 20020,
+    "sha256": "cfe9762d0e5fdbea07c374a3c9e7c4393c71afff2e29d94e9f9f09b72f6c8896"
+  }
+}
