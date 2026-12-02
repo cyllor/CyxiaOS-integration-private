@@ -1,0 +1,93 @@
+{
+  "round": "R93",
+  "run_id": "0d709b35-e064-8325-9d62-3a67a5d2869f",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "base_tree": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+  "target_sha": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_verification": {
+    "manifest_sha256": "b00a3f60efb194257327f94c31d9356acbcb569e0855b5e057df9c5b919879cc",
+    "verified_docs": 16,
+    "verified_metadata": 3,
+    "docx_members": 400,
+    "mapped_blocks": 984,
+    "tables": 129,
+    "sections": 218,
+    "stable_ids": 127
+  },
+  "pr177": {
+    "already_merged_at_start": true,
+    "merge_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+    "ci": [
+      46921408615,
+      46921392629
+    ],
+    "success": 14,
+    "post_merge_run": "NOT_RETURNED"
+  },
+  "candidate": {
+    "id": "R93-MAIN-D01-NET-PREENTRY-01",
+    "pr": 178,
+    "head": "d2bebbae3b5ddf3d19be3616c9e69054d98a1daf",
+    "tree": "608884553075490af47a094dfa54490cae0da5a6",
+    "draft": true,
+    "patch_sha256": "47e1c70d93562c69b17ef5bcf072bcde05897df2e1593dfb6b70492d79568e0b",
+    "patch": "diff --git a/kernel/src/arch/aarch64/production/network_worker.rs b/kernel/src/arch/aarch64/production/network_worker.rs\nindex ede4b2a..4f53c5d 100644\n--- a/kernel/src/arch/aarch64/production/network_worker.rs\n+++ b/kernel/src/arch/aarch64/production/network_worker.rs\n@@ -146,13 +146,17 @@ pub(super) fn open(epoch: u64) -> Result<(), Error> {\n     Ok(())\n }\n \n-pub(super) fn advance(dispatch: Dispatch, started: u64) -> RunState {\n+/// Return the scheduler state and whether the existing Resident step returned Ok.\n+/// A known skipped or failed step must never acknowledge a workload. An Ok\n+/// still uses the legacy Resident step contract; it does not prove an inner\n+/// network effect (including the Resident's own deadline guard).\n+pub(super) fn advance(dispatch: Dispatch, started: u64) -> (RunState, bool) {\n     if cpu::slot() != CPU\n         || dispatch.cpu != CPU as u16\n         || dispatch.thread != thread(dispatch.core_generation)\n         || PUBLISHED.load(Ordering::Acquire) != dispatch.core_generation\n     {\n-        return RunState::Exited;\n+        return (RunState::Exited, false);\n     }\n     let now = now_ns();\n     let Some(end) = dispatch\n@@ -161,7 +165,7 @@ pub(super) fn advance(dispatch: Dispatch, started: u64) -> RunState {\n         .and_then(|w| w.checked_mul(WINDOW_NS))\n     else {\n         close();\n-        return RunState::Exited;\n+        return (RunState::Exited, false);\n     };\n     let remaining = dispatch\n         .reserved_ns\n@@ -169,16 +173,16 @@ pub(super) fn advance(dispatch: Dispatch, started: u64) -> RunState {\n         .min(end.saturating_sub(now))\n         .saturating_sub(EXIT_MARGIN_NS);\n     if remaining == 0 {\n-        return RunState::Runnable;\n+        return (RunState::Runnable, false);\n     }\n     // SAFETY: only CPU1 enters here under its exact single live dispatch.\n     // A concurrent close clears admission and never borrows the engine.\n     let engine = unsafe { (*addr_of_mut!(ENGINE)).assume_init_mut() };\n     if engine.step(now + remaining).is_err() {\n         close();\n-        return RunState::Exited;\n+        return (RunState::Exited, false);\n     }\n-    RunState::Runnable\n+    (RunState::Runnable, true)\n }\n \n pub(super) fn retire_owned() {\n@@ -281,10 +285,16 @@ fn run(epoch: u64) {\n             )\n         });\n         if let Some(Ok(Some(grant))) = selection {\n-            let state = advance(grant, start);\n+            let (state, step_succeeded) = advance(grant, start);\n             let settled = loop {\n                 if let Some(result) = with_scheduler(|scheduler| {\n-                    scheduler.complete(grant, timer::cpu_elapsed_ns(start), state, now_ns())\n+                    scheduler.settle_dispatch(\n+                        grant,\n+                        timer::cpu_elapsed_ns(start),\n+                        state,\n+                        now_ns(),\n+                        step_succeeded,\n+                    )\n                 }) {\n                     break result;\n                 }\ndiff --git a/kernel/src/arch/aarch64/production/signed_business.rs b/kernel/src/arch/aarch64/production/signed_business.rs\nindex 4a2b4f3..45e2cdd 100644\n--- a/kernel/src/arch/aarch64/production/signed_business.rs\n+++ b/kernel/src/arch/aarch64/production/signed_business.rs\n@@ -1015,10 +1015,16 @@ pub(crate) fn worker(slot: usize) -> ! {\n         };\n         #[cfg(cyxia_resident_net)]\n         if dispatch.thread == network_worker::thread(epoch) {\n-            let state = network_worker::advance(dispatch, started);\n+            let (state, step_succeeded) = network_worker::advance(dispatch, started);\n             let settled = loop {\n                 if let Some(result) = try_scheduler(|scheduler| {\n-                    scheduler.complete(dispatch, timer::cpu_elapsed_ns(started), state, now_ns())\n+                    scheduler.settle_dispatch(\n+                        dispatch,\n+                        timer::cpu_elapsed_ns(started),\n+                        state,\n+                        now_ns(),\n+                        step_succeeded,\n+                    )\n                 }) {\n                     break result;\n                 }\ndiff --git a/tools/test_v19_native_security_source.py b/tools/test_v19_native_security_source.py\nindex 64d9eb4..c323d85 100644\n--- a/tools/test_v19_native_security_source.py\n+++ b/tools/test_v19_native_security_source.py\n@@ -918,6 +918,21 @@ class NativeSecurityWiring(unittest.TestCase):\n         self.assertIn(\"authorize_business_core(\", worker)\n         self.assertIn(\"network_worker::worker(slot)\", source(arm / \"smp.rs\"))\n \n+    def test_network_dispatch_skips_do_not_acknowledge_work(self):\n+        production = ROOT / \"kernel/src/arch/aarch64/production\"\n+        worker = source(production / \"network_worker.rs\")\n+        advance = worker.split(\"pub(super) fn advance(\", 1)[1].split(\"pub(super) fn retire_owned(\", 1)[0]\n+        self.assertIn(\"if remaining == 0 {\\n        return (RunState::Runnable, false);\", advance)\n+        self.assertEqual(advance.count(\"return (RunState::Exited, false);\"), 3)\n+        self.assertIn(\"(RunState::Runnable, true)\", advance)\n+        worker_run = worker.split(\"fn run(epoch:\", 1)[1]\n+        self.assertIn(\"let (state, step_succeeded) = advance(grant, start);\", worker_run)\n+        self.assertRegex(worker_run, r\"scheduler\\.settle_dispatch\\(\\s*grant,\\s*timer::cpu_elapsed_ns\\(start\\),\\s*state,\\s*now_ns\\(\\),\\s*step_succeeded,?\\s*\\)\")\n+        business = source(production / \"signed_business.rs\")\n+        network = business.split(\"if dispatch.thread == network_worker::thread(epoch) {\", 1)[1].split(\"drop(permit);\", 1)[0]\n+        self.assertIn(\"let (state, step_succeeded) = network_worker::advance(dispatch, started);\", network)\n+        self.assertRegex(network, r\"scheduler\\.settle_dispatch\\(\\s*dispatch,\\s*timer::cpu_elapsed_ns\\(started\\),\\s*state,\\s*now_ns\\(\\),\\s*step_succeeded,?\\s*\\)\")\n+\n     def test_resident_ingress_retains_one_frame_across_preemption(self):\n         arm = ROOT / \"kernel/src/arch/aarch64\"\n         parser = source(arm / \"sec_n_broker/ingress.rs\")\n",
+    "patch_exact_verified": true,
+    "design_refs": [
+      "F02 main §8.1"
+    ],
+    "red_stdout": "worker weighted_skip: calls=0 actual=1 receipt=1 next=None expected=false\nworker fair_skip: calls=0 actual=1 receipt=0 next=Some((Weighted, 0)) expected=false\nworker step_ok: calls=1 actual=1 receipt=1 next=None expected=true\nworker step_error: calls=1 actual=1 receipt=1 next=None expected=false\nbusiness weighted_skip: calls=0 actual=1 receipt=1 next=None expected=false\nbusiness fair_skip: calls=0 actual=1 receipt=0 next=Some((Weighted, 0)) expected=false\nbusiness step_ok: calls=1 actual=1 receipt=1 next=None expected=true\nbusiness step_error: calls=1 actual=1 receipt=1 next=None expected=false",
+    "red_exit": 101,
+    "green_stdout": "worker weighted_skip: calls=0 actual=1 receipt=0 next=None expected=true\nworker fair_skip: calls=0 actual=1 receipt=0 next=Some((FairRecovery, 100000002)) expected=true\nworker step_ok: calls=1 actual=1 receipt=1 next=None expected=true\nworker step_error: calls=1 actual=1 receipt=0 next=None expected=true\nbusiness weighted_skip: calls=0 actual=1 receipt=0 next=None expected=true\nbusiness fair_skip: calls=0 actual=1 receipt=0 next=Some((FairRecovery, 100000002)) expected=true\nbusiness step_ok: calls=1 actual=1 receipt=1 next=None expected=true\nbusiness step_error: calls=1 actual=1 receipt=0 next=None expected=true",
+    "green_exit": 0,
+    "source_guard": {
+      "red_exit": 1,
+      "green": 59,
+      "exit": 0
+    },
+    "scheduler": {
+      "cmd": "cargo test --locked --offline -p cyxia-prototype --test domain_tasks",
+      "pass": 82,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "arm_check": {
+      "cmd": "cargo check --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --features v020-production-resident-net",
+      "exit": 0,
+      "scope": "No deployed startup catalog; actual signed network cfg not exercised"
+    },
+    "fmt_exit": 0,
+    "coverage_exit": 0,
+    "classification": "HOLD_DRAFT_NOT_INTEGRABLE",
+    "remaining": "R72 owns net_resident.rs; Resident::step inner Ok still conflates deadline skip, entropy, scrub and failure. Coordinate explicit outcome and signed native tests. No new actual QEMU run or formal verdict."
+  },
+  "f14": {
+    "artifact_id": 15627068862,
+    "outer_sha256": "8cfde4582fd16c3429804e1bffe18ceef915a9544865f8f0b4bedbcaf7740fbd",
+    "inner_hashes": 10,
+    "boot_work_ns": 12800,
+    "boot_lock_ns": 28624,
+    "boot_irq_off_ns": 41424,
+    "runtime_lock_ns": 2688,
+    "runtime_irq_off_ns": 3632,
+    "bridge_overruns": 4,
+    "bridge_max_ns": 8363456,
+    "policy_lock_budget_verified": false,
+    "specialist_selected_archive": {
+      "commit": "d47c38e10c33ed4e574a707b54be74821cfd983f",
+      "path": "evidence/R93-F14-SIGNED-SCRATCH-PROGRESS-01/signed-c-witness.json",
+      "bytes": 7128,
+      "sha256": "3e534d33ff855c676157c90d5ef2cf99f3f6f66ae5d3a8478506526b7d0ede7f",
+      "outer_match": true,
+      "internal_replay": "NOT_RUN"
+    }
+  },
+  "cluster_paths": 89,
+  "new_cluster_deletions": 0,
+  "l1_new": 0,
+  "l2_new": 0,
+  "l3_new": 0
+}
