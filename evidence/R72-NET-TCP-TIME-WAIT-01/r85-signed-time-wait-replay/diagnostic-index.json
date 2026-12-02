@@ -1,0 +1,42 @@
+{
+  "package_id": "R85-NET-SIGNED-TIME-WAIT-REPLAY-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "base_sha": "f717ee01876014e1e87a70aa6028b35aca74859a",
+  "base_tree": "5e44fe4386a9407538243b3d8b0c51898906aad9",
+  "candidate_tree": "3412ebd50cfe456da14117ca0091942cd69456b5",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": "R85-NET-SIGNED-TIME-WAIT-REPLAY-core.tar.xz",
+  "length": 11804,
+  "sha256": "fe31c060aafb007383ff7e8896cd903f4374d87a94a6abfd9564fa3715da745f",
+  "format": "raw binary segments, concatenate in listed order",
+  "parts": [
+    {
+      "name": "part00.xzpart",
+      "length": 3000,
+      "sha256": "c393facae5326c81a9cb28852ef4c08c3acd128de9d33f969e8885101bf634f9",
+      "git_blob": "2d55fd441a56c6a090938b0074a2a11cdb3e49f4"
+    },
+    {
+      "name": "part01.xzpart",
+      "length": 3000,
+      "sha256": "769916828a64e177b9726959b3cf869a9305a5ffa8193e57843eebfef20e365e",
+      "git_blob": "14d75cb4b245006c97f4b3b4039b15846a4d6d3e"
+    },
+    {
+      "name": "part02.xzpart",
+      "length": 3000,
+      "sha256": "86337b52474ddbffff9c9611d5e5e33e5dfe5d4807e4d965238a0a1a3347a0d7",
+      "git_blob": "f5dae7745273f7f02e9f7775adc6a02215403800"
+    },
+    {
+      "name": "part03.xzpart",
+      "length": 2804,
+      "sha256": "1c32cde290aa1620f870696dd23ea3bec3fbf43c7f0b51e4e4153fd0723b3854",
+      "git_blob": "aa12d71b1ad3d4449155f2724eb4a24b68601b54"
+    }
+  ],
+  "native": "2 PASS, 5 FAIL before ready, 1 INTERRUPTED",
+  "integrable": false,
+  "new_patch": null,
+  "scope": "Complete raw native witness files and replay, not full host/build logs. Full local archive is separate."
+}
