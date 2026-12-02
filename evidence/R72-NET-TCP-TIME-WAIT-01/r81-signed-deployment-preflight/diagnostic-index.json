@@ -1,0 +1,24 @@
+{
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "review_id": "R81-NET-SIGNED-DEPLOYMENT-PREFLIGHT-01",
+  "base_sha": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "candidate_patch": null,
+  "encoding": "Concatenate text parts in order, then base64 decode to tar.xz; verify archive SHA-256",
+  "archive_bytes": 5084,
+  "archive_sha256": "0d689d2f8f6f3d17dfa80d728e1c35d51ca343fd41c347a5ad42d9fa3e830f24",
+  "parts": [
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r81-signed-deployment-preflight/part0.b64",
+      "git_blob": "12c7931de61f7d36458863639b435b4347323ac2",
+      "bytes": 4000
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r81-signed-deployment-preflight/part1.b64",
+      "git_blob": "41179f1592f52db84aeae65c328e21398092fcc5",
+      "bytes": 2780
+    }
+  ],
+  "scope": "Actual host qualification of 3 compiled AArch64 scratch-test ELFs; not signed production boot, no new patch."
+}
