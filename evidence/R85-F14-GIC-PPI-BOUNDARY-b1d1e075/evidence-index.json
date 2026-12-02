@@ -1,0 +1,34 @@
+{
+  "package_id": "R85-F14-GIC-PPI-BOUNDARY-b1d1e075",
+  "classification": "DIAGNOSTIC_SELECTED_RAW_WITNESS_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "source_head": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "meter_blob": "714d4f9e78006b1f4fa153cc9306e833bee4f1e2",
+  "ci_run": 46837114326,
+  "elf_sha256": "aeb5bb2a737599136b5e7d9202ae042b268ac0901638babae24f9f138b469bfb",
+  "qemu_sha256": "4e83b9303c797a3cb18925c45db9383c3c3d96dfffba95f97dafe17b60ea8c5d",
+  "files": [
+    {
+      "path": "focus-compact.b64",
+      "bytes": 8396,
+      "sha256": "2c84f5295affaa2929e7ee3475eebef7694befc4c18cb62a05cdbcee097b94db",
+      "git_blob": "23283c81a9fa11ad3d6981d444b5821697192227",
+      "decoded_bytes": 6296,
+      "decoded_sha256": "c23cca4fb2c6195d23858aea7b2a15e5457311a1cb978bea293c4d457504bedf"
+    }
+  ],
+  "witness": {
+    "run": "dual1",
+    "rsp_records": 51,
+    "rsp_sha256": "d1f397c7328a1dbcb736728250aed850b1194d5aaaa38c8293dfde816f7425ba",
+    "gic_trace_bytes": 4335,
+    "gic_trace_sha256": "2dc9d6e5aa6d340b651577d25681f6d956b582c261911d724c668110b7924855",
+    "uart_bytes": 2046,
+    "uart_sha256": "7d9c681f23659fad5f6510213c92bbcc4dd068f5ce5bc4e236c3d9fe9f5762fc",
+    "replay": "python -B gic_replay.py dual1",
+    "exit": 0
+  },
+  "full_primary_raw_sha256": "73430d704db668aedc1823be75bbd3aadf52e2e34eabc323305af1bc4cfb9fea",
+  "limits": "Only dual1 raw RSP/GIC/UART, selected stage metadata and replay program are in this private archive. Six complete captures and one failed MMIO read are in the local full evidence. No direct final PPI readback, physical/WCET or formal p99. No source patch, no formal closures."
+}
