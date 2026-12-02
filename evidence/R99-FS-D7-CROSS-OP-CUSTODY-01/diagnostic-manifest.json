@@ -1,0 +1,92 @@
+{
+  "package_id": "R99-FS-D7-CROSS-OP-CUSTODY-01",
+  "parent_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "daa0fdf2f6ca77922f095908e8be8b135d6ff47c",
+  "base_tree": "1cb574da52c3dd57bd7ccb22eaba9619f6121092",
+  "tested_tree": "8680b44d3a2c2ab7d09af537059bc804e0143099",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 main 9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13/F14 custody"
+  ],
+  "source_artifact": 15659156826,
+  "prior_patch": {
+    "commit": "15eb2559e3b4cc9bec8a428c37a083a839192a5e",
+    "path": "evidence/R98-FS-D7-TERMINAL-RECONCILIATION-01/patch.xz.b64",
+    "sha256": "d548aafd9c3a9bd6a0cae04c0e53608e86f20b46e7ffddf050658eba46d2ff69"
+  },
+  "new_patch": null,
+  "core": {
+    "codec": "concatenate parts in numeric order then base64 -d; tar -xJf",
+    "parts": [
+      {
+        "path": "core.b64.part-00",
+        "bytes": 3980,
+        "git_blob": "f1a2f004051f7a1d5cc55b8299c74867bea06bdb"
+      },
+      {
+        "path": "core.b64.part-01",
+        "bytes": 3980,
+        "git_blob": "889b28ac90c80e416e916501afee268346ec85bb"
+      },
+      {
+        "path": "core.b64.part-02",
+        "bytes": 3980,
+        "git_blob": "9ae7014baddf311091748b89e64f14d270478994"
+      },
+      {
+        "path": "core.b64.part-03",
+        "bytes": 3976,
+        "git_blob": "03f51fb5415b853b7606a3a41e2f2f2e6f76f994"
+      }
+    ],
+    "decoded_bytes": 11936,
+    "sha256": "65f24d53ef1bce56bde497e969d13ffa5217f5e07c5d0d694d20b473047cfdcc",
+    "contents": "complete new diagnostic source files, fixture generator, reproduction script, both final original logs, initial failure logs and machine record"
+  },
+  "complete_archive": {
+    "location": "conversation attachment only, NOT fully persisted to private repository",
+    "name": "R99-FS-D7-cross-op-custody-complete.tar.xz",
+    "bytes": 35392,
+    "sha256": "ade9771ba03c716f0d84b063e1eec39378adad5f21c03662617c34b5c0c0b223"
+  },
+  "results": {
+    "early": {
+      "fault_cases": 12,
+      "no_fault_controls": 2,
+      "invalid_controls": 42,
+      "exit": 0
+    },
+    "cross_op": {
+      "cases": 2,
+      "typed_reopen_checkpoint": 2,
+      "writes_4KiB": 456,
+      "sync_data": 244,
+      "exit": 0
+    },
+    "core": {
+      "passed": 768,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "adjacent": {
+      "passed": 24,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "remaining": [
+    "Shared recovery watermark and same key/different digest custody must cover RESTORE; unlisted shared files require main coordination.",
+    "Early I/O failure invalidates writer without closing mounted eligibility; native FILE_AUTH not exercised.",
+    "Host sparse files and simulated grants only; actual native cold boot and physical loss NOT_RUN."
+  ]
+}
