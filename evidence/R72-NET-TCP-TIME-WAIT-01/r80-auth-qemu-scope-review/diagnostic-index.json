@@ -1,0 +1,59 @@
+{
+  "review_id": "R80-NET-AUTHENTICATED-QEMU-SCOPE-REVIEW-01",
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "9861fd25-a318-8327-bc9e-20e92b7736aa",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "481ad30006c926a557f94e89245ddc01238ef89b",
+  "base_tree": "79e2a8ea87430fb17301c386d3f4357c2efa7e28",
+  "candidate_tree": "5df3ae09e44a1b54cc7b479276e9b504df13aa80",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 2.4.1/8.12 SEC-N10/N11; F13 0.8; F15 proof classes",
+  "later_head": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+  "later_head_not_rebuilt": true,
+  "prior_patch": {
+    "bytes": 22651,
+    "sha256": "808350a4b930cd3048cf173f7e44c6b47212fbd49ebb608fa35405826d3b1e7a",
+    "private_commit": "129429299214c6e3f2aafcc0431e89e74dd34423"
+  },
+  "new_patch": null,
+  "integrable": false,
+  "archive": {
+    "bytes": 12264,
+    "sha256": "8b5833d7a959f2eefc250d0c9809fc05fbed97635ea51b77ceee5130d7694e06",
+    "encoding": "base64 decode each part independently and concatenate decoded bytes in listed order",
+    "parts": [
+      {
+        "path": "core-part00.b64",
+        "bytes": 4000,
+        "sha256": "5c1babe1a5ccfb994e7c2a4a5da6156348dc0ce9a55f802c430fefacbd7000f2",
+        "blob": "50cb49ff3071de134ae70fcddf034ed900648d16"
+      },
+      {
+        "path": "core-part01.b64",
+        "bytes": 4000,
+        "sha256": "2012549673a5547951bf8d5fab4b60addb0acae319ae654b495ad48b31f6e1b2",
+        "blob": "5253e3f30c96fd54bb5897b63c5ba1f21b60f4b6"
+      },
+      {
+        "path": "core-part02.b64",
+        "bytes": 4000,
+        "sha256": "0bf1cac1306b3963c5e260f9a71013c6274ad9f471e0ebf36c95ddcdbe24b2dd",
+        "blob": "5dd3646c963e7fb039b8d1f20e7abd89ce2d6414"
+      },
+      {
+        "path": "core-part03.b64",
+        "bytes": 4000,
+        "sha256": "525fcec65274d42f54f28a9add0c173afce8d7f3acdf699ec32fcd7934d8d916",
+        "blob": "7743f8343268afab350221bd1cc01c2e2a1c0300"
+      },
+      {
+        "path": "core-part04.b64",
+        "bytes": 352,
+        "sha256": "205989e649da9d60a6c93301dd3bae425c0b55163f15783e20a02e8bfa823b72",
+        "blob": "c278984887829da735e471b565758380c775483b"
+      }
+    ]
+  },
+  "result": "4 authenticated AArch64 QEMU diagnostic runs pass (base/candidate x normal/abrupt); 224 unique Python cases each pass; two CI baseline fixture replays pass; two unsigned resident-net profile checks fail, identical ELF and inactive signed cfg; signed resident, formal N10/N11, model and physical NOT_RUN; existing candidate RED remains. Core includes original UART and summaries, full build and regression logs in local review archive; no memory dumps, credentials or design bytes."
+}
