@@ -1,0 +1,70 @@
+{
+  "review_id": "R78-NET-REJECT-ORDER-REVIEW-01",
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "base_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "candidate_tree": "34541b9b1d4719da582125dacdf3832cfaf352fe",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 main 2.4.1/8.12, security section 4 SEC-N10/N11; F13 security 0.8; F15",
+  "prior_patch": {
+    "sha256": "808350a4b930cd3048cf173f7e44c6b47212fbd49ebb608fa35405826d3b1e7a",
+    "bytes": 22651,
+    "commit": "129429299214c6e3f2aafcc0431e89e74dd34423",
+    "index": "evidence/R72-NET-TCP-TIME-WAIT-01/r76-refresh-review/diagnostic-index.json"
+  },
+  "prior_full_regression_same_tree": {
+    "commit": "fc813e87fad750616bc948c437cd066ffce21416",
+    "index": "evidence/R72-NET-TCP-TIME-WAIT-01/r77-cross-build-review/diagnostic-index.json",
+    "sha256": "6cbccd810176089765465705f5614092cab425f3ab8f29f27f338f3be188d5f9"
+  },
+  "new_diagnostic": {
+    "cases": 3,
+    "controls_passed": 2,
+    "compatibility_red": 1,
+    "base_probe_exit": 0,
+    "candidate_probe_exit": 0,
+    "assessment_exit": 1,
+    "repeat_observations_match": true,
+    "classification": "component compatibility regression; native reachability and effect NOT_RUN",
+    "archive": {
+      "format": "tar.xz",
+      "bytes": 3984,
+      "sha256": "232d0700f4bc8df25e41f04eab09236a4fb235fa46693af5d4715f929311a3fa",
+      "reconstruction": "base64-decode each part independently; concatenate in order; verify archive SHA256",
+      "parts": [
+        {
+          "path": "diagnostic-part00.b64",
+          "decoded_bytes": 2400,
+          "encoded_bytes": 3200,
+          "sha256": "4d472e5164cebf4b45cd039a3c5073259749e1ea9644758150bd9cc203b28d42",
+          "blob": "7d0521bbc66d41498bc7fe7ef64bce7e149dffa4"
+        },
+        {
+          "path": "diagnostic-part01.b64",
+          "decoded_bytes": 1584,
+          "encoded_bytes": 2112,
+          "sha256": "b73486fa562d5a5bf9de70fd2f40afb60e1740ee1f9814721d3c3e80c98c3026",
+          "blob": "6a12de9c4f1a835caf88d7b35e0b13b1fc83e8c1"
+        }
+      ]
+    }
+  },
+  "current_regression": {
+    "rust": 103,
+    "python": 188,
+    "failures": 0,
+    "ignored": 0,
+    "full_local_archive_sha256": "02746ddddb83b8b075c8d4ba913922f270b8b6d7342e2c5a8ad7ccd12026b32d",
+    "full_local_archive_bytes": 15892,
+    "current_full_logs_uploaded": false
+  },
+  "new_patch": null,
+  "integrable": false,
+  "source_restored": true,
+  "native": "NOT_RUN",
+  "model": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "state": "PRIOR_CANDIDATE_COMPATIBILITY_RED"
+}
