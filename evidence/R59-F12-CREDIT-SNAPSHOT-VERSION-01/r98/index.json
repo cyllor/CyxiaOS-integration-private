@@ -1,0 +1,63 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R98-F12-REQUEST-REPLAY-OWNER-BOUNDARY",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "e3ff750e-5cac-8320-806e-4ac5f908c1c3",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+  "base_tree": "b51698b93ee3f5f06f4b9f79c726c25783bceb0f",
+  "candidate_tree": "c22ca0d84e1b2785c28fbe305520c30463894f6b",
+  "diagnostic_tree": "4493159a2eca0b1145ee0e75ec2638baa860a860",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 6864,
+  "archive_sha256": "1b2dc4833d95e0e14e9b309c2785d0f5bbbd197aef39e1913ee9bd25cc25dcdc",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "dc92056ec03b51b8bf60b7b44a552ee9155f801fe99ef4c2faed9111d58dce5d",
+      "blob": "2eb5367a80d4c14f0e7658a845b33448cfce2bf3"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "4c4e6bfbddab19976ea910f6f1e894f00933049db819c0469e8335ecac8a153b",
+      "blob": "c2b0715987aa8a12501d656c065b176e9ffe5adb"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 2264,
+      "sha256": "183b4145333a1a3c1332e22a1d726a4312ec01963ebd5d36deb76e6041a0c27a",
+      "blob": "91e183336cbdec93bfde5fc5b627009b34c98d5c"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 6727,
+    "sha256": "dc1e5e727f9e66ddb885ce4290f710a918e1a5f9387c184a0f63fb07a9208d37",
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "passed": 69,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "exit": 0
+  },
+  "note": "Concatenate numeric-order parts. Full isolated diagnostic patch and completed raw logs, record and hashes. Full lib timeout partial log only in conversation ZIP, not counted. Explicit caller-contract violations to demonstrate native retained request-owner dependency, not established production bypass. No production or ABI changes; no physical proof or formal closure."
+}
