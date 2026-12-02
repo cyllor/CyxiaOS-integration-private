@@ -1,0 +1,132 @@
+{
+  "iteration": "R95",
+  "recorded_utc": "2026-12-02T19:09:31Z",
+  "started_utc": "2026-12-02T18:54:03.969510Z",
+  "run_id": "032c91aa-e7cc-8327-86bf-7d3a5a7ddf7b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "start_dev": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+  "end_dev": "329761b8b1c062a1b6f9d38c864d5e1033030ade",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_verified_files": 19,
+  "docx_parsed": 16,
+  "docx_zip_members": 400,
+  "fixed_manifest_sha256": "b00a3f60efb194257327f94c31d9356acbcb569e0855b5e057df9c5b919879cc",
+  "source_artifact": {
+    "id": 15639151102,
+    "sha256": "21238a24fbe5fbf9fc8922610e30d1aac945189e76e138c54ad4bed8bb8a467c",
+    "tree": "6d3889ba1988c287bfed4238fc18faff7f3338b4"
+  },
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "merged": {
+    "pr": 157,
+    "head": "673d5d7afe8f65217d7a0e59b32d905bd59a1b95",
+    "merge": "329761b8b1c062a1b6f9d38c864d5e1033030ade",
+    "tree": "6d3889ba1988c287bfed4238fc18faff7f3338b4",
+    "ci": [
+      46938944497,
+      46939404715
+    ],
+    "jobs_pass": 14,
+    "red_failed_subcases": 71,
+    "red_exit": 1,
+    "green": 210,
+    "green_exit": 0,
+    "postmerge_ci": "NOT_RETURNED"
+  },
+  "candidates": [
+    {
+      "pr": 180,
+      "head": "f831c794be6331eaf20f254c9913d8d6bba1e879",
+      "tree": "58bba8b262bf154d3c13cc21e1f109a6c0d8d729",
+      "patch_sha256": "c72f98fa3fc55e43c9400f245888709a9b4bdfcfcbe9878bc41041b1c2750dc1",
+      "red_failed_subcases": 11,
+      "red_exit": 1,
+      "green": 212,
+      "green_exit": 0,
+      "ci": "NOT_RETURNED",
+      "debt": "generic recovery debit presence does not establish protected role/generation/window identity"
+    },
+    {
+      "pr": 181,
+      "head": "6917b1bd9816d338e45a9cf5da2470f72730ee62",
+      "tree": "b51698b93ee3f5f06f4b9f79c726c25783bceb0f",
+      "patch_sha256": "d3dd4848f392c53e9435a4a4198c9798426f6f9c847a516df3b94613e92b6ed7",
+      "red_pass": 58,
+      "red_fail": 5,
+      "red_exit": 101,
+      "green": [
+        67,
+        67,
+        68
+      ],
+      "green_exit": 0,
+      "fmt_exit": 0,
+      "arm_build_exit": 0,
+      "base_arm_build_exit": 0,
+      "native": {
+        "matrix": 24,
+        "red_malformed_accepted": 10,
+        "green_malformed_rejected": 10,
+        "normal_positive": 4,
+        "all_qemu_exit_0": true,
+        "all_input_readback_equal": true,
+        "transport_frames": 174,
+        "transport_loss": 0,
+        "transport_corrupt": 0,
+        "initial_batch": "TIMEOUT after 19; resumed remaining five, extra smoke and incomplete excluded",
+        "red_elf_sha256": "8e60abaaba3d01c4feec5a235dc379d24dd4402d5c141ac785a6d060c73c1490",
+        "green_elf_sha256": "e913cb47758629aa3cbffb233a50c0c29c3cfb12bfd7d7da8d9bd75db721c03c",
+        "matrix_json_sha256": "45950e394b50742f50c56ba88690f7e5dc21997f6f7d9c18d10c35852cdd6dec"
+      },
+      "ci": "NOT_RETURNED",
+      "debt": "other HAL findings, signed production, cross-ISA integration, physical proof NOT_RUN"
+    }
+  ],
+  "F14": {
+    "artifact": 15640137133,
+    "diagnostic_only": true,
+    "internal_sha256_matched": 10,
+    "boot_lock_ns": 35168,
+    "target_lock_ns": 6256,
+    "boot_irqoff_ns": 50032,
+    "bridge_overruns": 4,
+    "bridge_max_ns": 10543248,
+    "budget_verified": false
+  },
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "NOT_RUN"
+  },
+  "remaining_cluster_paths": 89,
+  "formal_status": "DRAFT",
+  "G0": "PENDING_REVIEW",
+  "G1": "NOT_READY",
+  "G4-QEMU": "NOT_RUN",
+  "G5-ARCH": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "evidence": {
+    "archive": "CyxDev-R95-evidence.zip",
+    "bytes": 1238114,
+    "members": 273,
+    "verified_member_hashes": 272,
+    "sha256": "fe873559fc87b1b320afa74345831de821eddccc1a79de9d6374000338e75270",
+    "local_record_sha256": "3ee414d81d70e5cf28f260012c58c26160fddf6c0eb49f16576aa709533afc59",
+    "cross_task_full_archive_access": "NOT_VERIFIED",
+    "log_hashes": {
+      "pr157-green.log": "25cd489b8cb15354a925c0e7a703b654acb3c5816db98f8c4c465ee72247964d",
+      "followup-green.log": "e7aa6a1a4656a374b37ed9f079cc36c5f533cb61ebc3e38abcc284adf25a29f7",
+      "hal-native-run.log": "a1f0e2a1c4d8255e28d49996cc47ac04d0cbe7f9454f1dd082981598b6e21e20"
+    }
+  },
+  "next": [
+    "recheck exact #157 postmerge and #180/#181 CI and heads",
+    "role/generation/window producer-level debit binding; #178 inner outcome HOLD",
+    "F12/F13/D7/TCP and standalone redo candidate dependency closure",
+    "continue F14 mechanism correction and actual cluster path removal"
+  ]
+}
