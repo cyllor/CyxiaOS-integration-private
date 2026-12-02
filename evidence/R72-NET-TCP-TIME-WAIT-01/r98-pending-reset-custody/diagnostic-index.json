@@ -1,0 +1,59 @@
+{
+  "schema": "cyxia-network-diagnostic-evidence/v1",
+  "package_id": "R98-NET-PENDING-RESET-CUSTODY-SUPPLEMENT-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "c1278b03-0c9c-8333-a5ff-03e154147210",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "daa0fdf2f6ca77922f095908e8be8b135d6ff47c",
+  "base_tree": "1cb574da52c3dd57bd7ccb22eaba9619f6121092",
+  "candidate_tree": "a99374ff9ee4c1451642200e982e8c9c12ea494b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "ledger_blob": "5fabb14ec67b758b29b21e78c523a608c5e98fa3",
+  "files": [
+    "crates/net-transport/src/tcp.rs",
+    "crates/net-transport/tests/tcp_contract.rs"
+  ],
+  "archive": {
+    "format": "tar.xz; concatenate raw blobs in listed order",
+    "bytes": 7228,
+    "sha256": "228ea255a6cad73ca60b43a366c85c23006f49ed1003304915a9686ad7cea95c",
+    "parts": [
+      {
+        "path": "part-00.bin",
+        "blob": "c7266b48d90a97fa15bd633144d0e81181c52a27",
+        "bytes": 2400,
+        "sha256": "ad48f5a162af2a6906ffd4d4f4fe26d1f86995a5e44c0e81723b8ce4e9e593c7"
+      },
+      {
+        "path": "part-01.bin",
+        "blob": "52e6493f7d3632ad1b6c763e83bb2acf81134813",
+        "bytes": 2400,
+        "sha256": "3e5dee6d7c3957f09bdf954a38e9b1bb048d0a4d18abc59c4c3360115d14d3a8"
+      },
+      {
+        "path": "part-02.bin",
+        "blob": "a973380a5e42d754c9a35e60c36c670e853e8fe0",
+        "bytes": 2400,
+        "sha256": "cb34d9d6a64ecc6eaadac0840eb1ee063b7cf1ee3fa362ffc3a491c1c0ddbe17"
+      },
+      {
+        "path": "part-03.bin",
+        "blob": "002798fc40da47c76a56cf3e47ca93d228e8867f",
+        "bytes": 28,
+        "sha256": "7d4579214d239257c6df724ef59fcdb2f2b4a6be950211fc760ebe5fc9c09617"
+      }
+    ]
+  },
+  "patch": {
+    "path": "r98-full-candidate.patch",
+    "bytes": 5116,
+    "sha256": "80f7c5bba62d296fa53b3ae783955bc874afc185c8498b9fe820e3a68c447a47"
+  },
+  "full_review_archive": {
+    "bytes": 28172,
+    "sha256": "ffeba223a4c9f3e2f6d2381b160c34c7cbcd372769ba1b9c49aa3fcf37c50173",
+    "private_persisted": false
+  },
+  "status": "candidate HOLD; no formal closure. Full patch and directed original logs in core; full regression and build logs only in full review archive. QEMU loader blocked and kernel build timed out; candidate native NOT_RUN."
+}
