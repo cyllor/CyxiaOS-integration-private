@@ -1,0 +1,98 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "supplement_id": "R84-PHYS-CLEANUP-RESUME-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "base_sha": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "base_tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+  "prior_candidate_tree": "7f27b582724ed919f6fc8fda38032fd7bb56e393",
+  "candidate_tree": "6f2e018cbc84e9351f13a9960bceac0416bfe239",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": {
+    "encoding": "Concatenate exactly part00 to part03 as ASCII, no delimiters, then base64 decode; tar.xz",
+    "decoded_bytes": 9964,
+    "sha256": "0a0e445b82666fc397c246e6e02a7758e9d7d28a544471391cf7d48dbc174da5",
+    "ref": "0a605a7b889ad5b53c44de865b9b508fec5ad83d",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/primary.b64.part00",
+        "bytes": 3400,
+        "git_blob": "ddad91d610064927279e2ce1c2d9cfc27b5b7db8"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/primary.b64.part01",
+        "bytes": 3400,
+        "git_blob": "2b8ed38727996ea89849e01b03984a79b8f80dce"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/primary.b64.part02",
+        "bytes": 3400,
+        "git_blob": "78ccd15eab2078cade44f039390b16c684650323"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/primary.b64.part03",
+        "bytes": 3088,
+        "git_blob": "1b91a270b0601bfbd80b7d3bd97d1908cdd4b380"
+      }
+    ]
+  },
+  "patch_chain": [
+    {
+      "ref": "1239821ca2247ab4e901d42fcc2e0b38c6a47d1b",
+      "path": "candidates/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/patch.diff",
+      "sha256": "cc9000578e23ff67180d24b1236ae93e8e763e1ef47ce3b30ab023deb2ee2550"
+    },
+    {
+      "ref": "c65f861304b1871e9eaae989fce85f34829e1e3d",
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R81/format-only.patch",
+      "sha256": "789a3a53afdd4961650beb097739f134c1ca918ac1eadfb5aea22c33d4197c2d"
+    },
+    {
+      "ref": "40b1c6bbcd62a3ede6e63a3dc1030c63fa63b707",
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R82/isolated-primary.tar.xz.b64",
+      "patch_sha256": "637714fb642273cc2a75ac47614dfee3a19154b115e66b94dad69eba16541e67"
+    },
+    {
+      "archive_path": "patches/R84-cleanup-resume.patch",
+      "bytes": 16994,
+      "sha256": "8f9eb325e2712301175bffd79963eb04ca2e83236a4f5af2e8e7623501bc5748"
+    }
+  ],
+  "complete_combined_diff": {
+    "bytes": 39640,
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "location": "complete attachment; equivalently reconstruct from verified patch chain and verify tree"
+  },
+  "red": {
+    "pass": 58,
+    "fail": 3,
+    "exit": 101
+  },
+  "green": {
+    "pass": 61,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "standard_core_lib": {
+    "pass": 792,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0,
+    "raw_log_sha256": "7a88ddd4259fa63fc787491ac239ad7f91849634f4f21cacf82d04a7ed8b8c73",
+    "raw_log_location": "complete run attachment; not contained in private compact archive"
+  },
+  "adjacent": {
+    "pass": 54,
+    "exit": 0
+  },
+  "arm_core_check": 0,
+  "format": 0,
+  "python": 137,
+  "trace_exit": 0,
+  "remaining": [
+    "desktop release does not schedule final retirement cleanup; requires main owner coordination",
+    "new native QEMU and physical proof NOT_RUN",
+    "timing/IRQ-off budget NOT_RUN",
+    "no L1/L2/L3 closure or public write"
+  ]
+}
