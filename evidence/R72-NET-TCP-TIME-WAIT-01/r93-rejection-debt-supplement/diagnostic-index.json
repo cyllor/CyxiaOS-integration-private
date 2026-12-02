@@ -1,0 +1,45 @@
+{
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "delivery_id": "R93-NET-REJECTION-DEBT-SUPPLEMENT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "candidate_tree": "4405c269959197cad2b2c40c49738712eec5fd4e",
+  "patch_sha256": "ae08eb8bda05e2d2bb3603d37b83218ac9c31431538a4c80d3e04a3f7b13f680",
+  "integrable": false,
+  "scope": "supplement only; exact old R73 candidate reconciliation required; no standalone TIME_WAIT integration",
+  "core_bytes": 9848,
+  "core_sha256": "832140b8d06dbd51b36188ae0b049dc0d569d73b6771d9aa6d6b10f9d3ba1690",
+  "parts": [
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r93-rejection-debt-supplement/core.part00.b64",
+      "bytes": 2500,
+      "encoded_bytes": 3336,
+      "git_blob": "6571c1ccbbc2df41471ea1a2b51cfc00844c4383",
+      "sha256": "02dce79fe313eb9dfd8c946030e605c39974a78e3c14d4ddbd7bf87fdfccbcdb"
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r93-rejection-debt-supplement/core.part01.b64",
+      "bytes": 2500,
+      "encoded_bytes": 3336,
+      "git_blob": "df2df965ee3465916d631f540bd4cc95fc5da21c",
+      "sha256": "161f26a8aa5fb0c28eb6acb1bdcacd2a8f5e9c3bc002a3423d00c054c10a1c69"
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r93-rejection-debt-supplement/core.part02.b64",
+      "bytes": 2500,
+      "encoded_bytes": 3336,
+      "git_blob": "85f015b0d4fcaf53f0f4984bfd5bf62f620b58a8",
+      "sha256": "cd0b04f5b7e0da0dfdad705a9594560f191505caf62cc7d1909acc98e01980c1"
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r93-rejection-debt-supplement/core.part03.b64",
+      "bytes": 2348,
+      "encoded_bytes": 3132,
+      "git_blob": "3ef6fe05febcd06a392687fce9e1a2c5117a0504",
+      "sha256": "77a9e799e0477f5c1763d1d988f2eb952fe5530852d4c883c55d13ad2debded2"
+    }
+  ],
+  "instructions": "Base64 decode each part independently and concatenate in order. Verify bytes/SHA-256 before unpacking; core includes complete supplement patch, expanded RED and final GREEN raw logs, source audit, step probe and reproducibility. Full regression and build logs are in separate local full archive, not claimed uploaded.",
+  "full_local_archive_bytes": 23588,
+  "full_local_archive_sha256": "4b62b501c76b5cda6b6f5fdf0e98eeba424b19418bb4bf47523632cd0fc32d1a"
+}
