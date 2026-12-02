@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "package_id": "R76-F15-FIXED-PEER-WITNESS-01",
+  "task_id": "Automation_589b698a2f0481918a63a3d47063cfdc",
+  "run_id": "3c53f411-6ca4-8321-b380-573a7f0d8270",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "base_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "candidate_tree": "5a25c32935288faa940ec9ea556b23604eec0bcf",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F15 主§11.4–11.5、安§7.4",
+    "F07 原生网络边界"
+  ],
+  "target_branch": "work/v0301-refactor-r01",
+  "assignment": "R18-F15-DENSE-OWNER-01 R75 network witness extension; PR #158 merged; not original dense owner candidate",
+  "files": [
+    "tools/test_verify_v020_production.py",
+    "tools/verify_v020_production.py"
+  ],
+  "patch_sha256": "670e88ee890231ea74f46f8bf8720b51f324c13f2644e4b5f050477f07d071a9",
+  "patch_bytes": 7138,
+  "evidence_sha256": "8467d7a45e6c44efcea619322591ac04e77ba3a9268a3f93255e486259207d15",
+  "evidence_bytes": 7680,
+  "evidence_path": "unit-evidence.tar.xz.b64",
+  "evidence_encoding": "base64 decode then tar xJf",
+  "evidence_scope": "Complete unit RED/GREEN and regression logs, probe program and native outcome summaries. Full original QMP/UART and stopped memory for all five fresh runs are in the separate conversation archive; private native raw byte transfer incomplete. Do not integrate until main obtains and independently verifies necessary raw evidence.",
+  "tests": [
+    {
+      "command": "python -B -m unittest -v tools.test_verify_v020_production.FixedPeerCaptureTests",
+      "exit_code": 1,
+      "source_tree_sha": "8b280a761563285633400976336972775cd468eb",
+      "result": "FAIL",
+      "details": "5 test methods; 12 failures"
+    },
+    {
+      "command": "python -B -m unittest -v tools.test_verify_v020_production.FixedPeerCaptureTests",
+      "exit_code": 0,
+      "source_tree_sha": "5a25c32935288faa940ec9ea556b23604eec0bcf",
+      "result": "PASS",
+      "details": "5 methods"
+    },
+    {
+      "command": "Python unittest targeted combination, full original log in evidence",
+      "exit_code": 0,
+      "source_tree_sha": "5a25c32935288faa940ec9ea556b23604eec0bcf",
+      "result": "PASS",
+      "details": "197/197, no failures or skips"
+    },
+    {
+      "command": "native-peer-probe.py prefix511 red",
+      "exit_code": 0,
+      "source_tree_sha": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+      "result": "FAIL_EXPECTED_ASSERTION",
+      "details": "Original verifier incorrectly reports PASS, sent=relay=511"
+    },
+    {
+      "command": "native-peer-probe.py prefix511 green",
+      "exit_code": 1,
+      "source_tree_sha": "5a25c32935288faa940ec9ea556b23604eec0bcf",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "command": "native-peer-probe.py full green",
+      "exit_code": 0,
+      "source_tree_sha": "5a25c32935288faa940ec9ea556b23604eec0bcf",
+      "result": "PASS_FIXTURE_ONLY"
+    },
+    {
+      "command": "native-peer-probe.py no-peer green",
+      "exit_code": 1,
+      "source_tree_sha": "5a25c32935288faa940ec9ea556b23604eec0bcf",
+      "result": "EXPECTED_REJECTION"
+    }
+  ],
+  "limitations": [
+    "No production code or HostPeer changes",
+    "No physical or formal proof",
+    "No real TLS or full authority",
+    "Late-send schedule tested by deterministic mocks, not freshly observed native race",
+    "Old Dense Owner remains separate and blocked"
+  ],
+  "status": "CANDIDATE_ONLY_RAW_HANDOFF_PARTIAL"
+}
