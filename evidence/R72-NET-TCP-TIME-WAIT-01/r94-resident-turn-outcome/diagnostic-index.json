@@ -1,0 +1,66 @@
+{
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "delivery_id": "R94-NET-RESIDENT-TURN-OUTCOME-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+  "base_tree": "58bb3d5ae9a4320f1d7dc513d191dc7deb8a2bd6",
+  "candidate_tree": "27a862e6acc30068329891ff36afd66820e215b6",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "files": [
+    "kernel/src/arch/aarch64/production/net_resident.rs"
+  ],
+  "patch_length": 7265,
+  "patch_sha256": "5fe46d8eaabc5c0446d1e67d7c39f6c8957863506bd0dee849fa761f6da77464",
+  "archive_length": 14072,
+  "archive_sha256": "bdd5c6c5bc48d59cb42cabab49973e046743a8fba4680a8757b7e845aa38f510",
+  "full_archive_length": 31884,
+  "full_archive_sha256": "1376f2dda6cf0a67850395f62fe4a396d074872ff2828a0691971891934d67be",
+  "format": "Concatenate decoded base64 parts in order, verify SHA256, extract tar.xz. Contains full patch and directed raw evidence. Full host/build logs retained separately in local review archive.",
+  "integrable": false,
+  "reason": "Separate from R73/R93; main consumer contract pending; signed QEMU baseline and candidate both failed before network ready",
+  "parts": [
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r94-resident-turn-outcome/part00.b64",
+      "decoded_length": 2400,
+      "encoded_length": 3200,
+      "sha256": "55a879c958de1e75b57073849ad24560265de5d6457145f904862839f45f17c7",
+      "git_blob": "ec197da86a0d033ca25bfc9c340bfc258c98367a"
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r94-resident-turn-outcome/part01.b64",
+      "decoded_length": 2400,
+      "encoded_length": 3200,
+      "sha256": "0e590ff5499cbf58b41d9f44bcf5fbec07c9551c363cb6725b1a183e3c8bcb0c",
+      "git_blob": "67fa69e2ef2a30f7bef3b55dac57d5514ddbe976"
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r94-resident-turn-outcome/part02.b64",
+      "decoded_length": 2400,
+      "encoded_length": 3200,
+      "sha256": "b6465036279c09cd725860236d78a393c323be0be355ce9082e59ca8e6898e64",
+      "git_blob": "728dee5384db778ef85777094f09e508b6145b25"
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r94-resident-turn-outcome/part03.b64",
+      "decoded_length": 2400,
+      "encoded_length": 3200,
+      "sha256": "6028d6fbf9a9f0e2242ad9633281c79363daa7bd6798cc764659164bf6597e20",
+      "git_blob": "7a6fffe7ae1494e456d81ee10bcfefb9b163d59b"
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r94-resident-turn-outcome/part04.b64",
+      "decoded_length": 2400,
+      "encoded_length": 3200,
+      "sha256": "4f13de79d4c23e4ad362c1b12b74e5a38d7dd6832ad8696720ec953054878502",
+      "git_blob": "fc0094fc63afb759cb8a085c28605bc7ae85a99b"
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r94-resident-turn-outcome/part05.b64",
+      "decoded_length": 2072,
+      "encoded_length": 2764,
+      "sha256": "80a393e11b7460db1f725336da04b42efe001af66da1ab53e1e9d327504f64a5",
+      "git_blob": "bf1cba3f665ad43a53a76dfbb7f62bda77632cf3"
+    }
+  ]
+}
