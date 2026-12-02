@@ -1,0 +1,65 @@
+{
+  "package_id": "R94-F14-SIGNED-PREFIX-CUSTODY-01",
+  "classification": "OFFLINE_DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "427ba2c9-be7c-832e-840a-8c21ca20b296",
+  "source_repo": "cyllor/CyxiaOS",
+  "actual_source_sha": "43867bf32937cf0c202f22a375ba9478f591874a",
+  "observed_head": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "source_tree": "e6e31929928689ba94a6fd30a64cf4d720161f2b",
+  "source_artifact_id": 15626907758,
+  "source_artifact_sha256": "50cc19adb2dbf9670a7db72cb530bc24910ac66e9b104975812a761ba3ffd84e",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "SAD-00 4",
+    "F11 13.7",
+    "F12 3.2/3.5",
+    "F14 8.14/10",
+    "F15 11.6/11.6.1"
+  ],
+  "patch": null,
+  "production_changed_files": [],
+  "encoding": "Concatenate ASCII parts in listed order, base64 decode, extract xz tar into ev/",
+  "archive_bytes": 7676,
+  "archive_sha256": "c40c87f69809f070849d294f0509e367982efe33598c09f3c649741cca1bd257",
+  "archive_file_count": 9,
+  "parts": [
+    {
+      "path": "diagnostic-00.b64",
+      "bytes": 5118,
+      "sha256": "719b0bf853b10196c1b085a02e75d2f6045acce91b69dc44384cefe11fd54f13",
+      "blob": "cd71af1e7f9a323b298761d148c4501cb7ab82b9"
+    },
+    {
+      "path": "diagnostic-01.b64",
+      "bytes": 5118,
+      "sha256": "d810077ffa3289167b1cf80ac3e01fa38bc4c43e0a22867a57f571016f118fe9",
+      "blob": "b138b34ef1b178976c9636209392790f7ab3a3be"
+    }
+  ],
+  "raw_dependency": {
+    "repo": "cyllor/CyxiaOS-integration-private",
+    "commit": "d47c38e10c33ed4e574a707b54be74821cfd983f",
+    "path": "evidence/R93-F14-SIGNED-SCRATCH-PROGRESS-01/signed-c-witness.json",
+    "blob": "d1b694b171d387e1bc3be2fc9ee3afa606f94441",
+    "archive_sha256": "3e534d33ff855c676157c90d5ef2cf99f3f6f66ae5d3a8478506526b7d0ede7f",
+    "archive_bytes": 7128,
+    "extract_into": "prior/"
+  },
+  "results": {
+    "original_prefix_matched": 3,
+    "not_covered": 2,
+    "synthetic_mutations_accepted_by_existing_verifier": 2,
+    "strict_diagnostic_rejections": 2,
+    "existing_tests_passed": 29,
+    "independent_tests_passed": 8,
+    "failed": 0,
+    "ignored": 0,
+    "production_red_green": "NOT_RUN",
+    "new_qemu": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_p99": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "dependency": "R11-F14-01 exact original candidate not recovered; no duplicate, main review required for combined revision. No production integration or approval implied."
+}
