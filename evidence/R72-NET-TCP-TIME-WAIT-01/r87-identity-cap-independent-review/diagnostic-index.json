@@ -1,0 +1,80 @@
+{
+  "package_id": "R87-NET-IDENTITY-CAP-INDEPENDENT-REVIEW-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "reviewed_main_package": "R87-NET-IDENTITY-CAP-01",
+  "scope": "Read-only independent coordination evidence for existing network assignment; no new production candidate or authority grant. R87 patch remains main-owned and HOLD.",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "base_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+  "candidate_tree": "d9c61aecf76f53268db7e45b899811ed79a75e28",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "ledger_blob": "2bd1ee6c4e57615252b4f6f0a0d9238a7f22bc4b",
+  "archive": "R87-NET-IDENTITY-CAP-INDEPENDENT-core.tar.xz",
+  "length": 8316,
+  "sha256": "5feeb74cac4deaa319989e0372a952a879b8a646e9ccb7e78993b2d1b118829d",
+  "format": "raw binary segments, concatenate in listed order",
+  "parts": [
+    {
+      "name": "part00.xzpart",
+      "length": 2772,
+      "sha256": "741853e383f7f77b56f6184d06bd9f2d94bdebf1bdd5b68e4fa180bde9918d83",
+      "git_blob": "5ce6dd31309a704b50cd72148335e3b4f306f24e"
+    },
+    {
+      "name": "part01.xzpart",
+      "length": 2772,
+      "sha256": "82c6f1d42f3e42deaebc980421f5d975b86badcfed70e7458a7e0d3d0fe820f2",
+      "git_blob": "f76a9031c121b216e258a11ba880e0fb9581f9d9"
+    },
+    {
+      "name": "part02.xzpart",
+      "length": 2772,
+      "sha256": "ab19f84f1440c52b957174a2b4927f43fbcbc7864eacb437b35a6d8c961b7604",
+      "git_blob": "54cdc03573a513e9847d686c839a8cac39380d3e"
+    }
+  ],
+  "original_main_patch": {
+    "commit": "6528fa02cc556e4eb65b8e4ca6b13f9de804aa52",
+    "path": "checkpoints/3805a131-c3e8-8333-988c-f919eb13e1c5/network-handoff.tar.xz",
+    "patch_bytes": 9294,
+    "patch_sha256": "63fd7a6f296e9419e04058926c518313e85418fa77e1557f3bcfe7d0cb2f6361"
+  },
+  "regression": {
+    "passed": 498,
+    "failed": 0,
+    "ignored": 0
+  },
+  "red": {
+    "accepted": 16,
+    "rejected": 1,
+    "exit": 101
+  },
+  "green": {
+    "accepted": 4,
+    "rejected": 13,
+    "exit": 0
+  },
+  "format_gate": {
+    "base": 0,
+    "candidate": 1
+  },
+  "arm_guest_build": {
+    "base": 0,
+    "candidate": 0
+  },
+  "x86_tls": {
+    "base": 101,
+    "candidate": 101
+  },
+  "x86_tcp": {
+    "candidate": 0
+  },
+  "native": "NOT_RUN",
+  "integrable": false,
+  "new_patch": null,
+  "full_local_archive": {
+    "length": 26652,
+    "sha256": "9bac3ab4261123fc39320208da5b727b708e89e720fbde320d04e1a749d25095",
+    "scope": "Complete original logs, diagnostic, reproduction and manifest; core private archive contains direct replay logs, source, cross-ISA errors and identities, formatting evidence and handoff."
+  }
+}
