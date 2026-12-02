@@ -1,0 +1,82 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R93-F12-RETIREMENT-DELEGATION-AND-ROOT-HEADROOM-BOUNDARY",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "30208913-e0ac-8324-b49a-d9101bd1e15f",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "43867bf32937cf0c202f22a375ba9478f591874a",
+  "base_tree": "e6e31929928689ba94a6fd30a64cf4d720161f2b",
+  "candidate_tree": "a3fa9dd6abf0d4a2eb4389eadd6e9ffafefab111",
+  "diagnostic_tree": "37b27cf37c6b222e294a6fc26390d5b2e5b3cf58",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 8084,
+  "archive_sha256": "013f09fd64b9af308f9398fbaaeae71053e495cc311ff6c2d709d06617f9d687",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "f1fcc33c135b0b3b68c16433d029de2b7bc155d2747379254383ebe1ebbdef5f",
+      "blob": "848f98060f85d5e7163d00b78892f94cd60b7b4c"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "311150c52b0d967f289944c2bc1f10e18ae95961e87b31a8613b2edd3dcc5b6b",
+      "blob": "15c6ffea41c56cf29e587b28f48176ea0a490302"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 2300,
+      "sha256": "03c6f69266da5fad189475adaaee37022c285a577384bb96097d3e434d1abda3",
+      "blob": "5aea8c4ddf9101dcecd66bf0e5634071a4a6f6ef"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "bytes": 1184,
+      "sha256": "97dc64f319f6d7a64caf31864b177094c20b6e465d877b85d3eb7f56efb9273e",
+      "blob": "c918b3a94a1440a9016e769ca7900a6d6dcee983"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 6947,
+    "sha256": "680fdef10f47d2c76f33082f6631e0207d0baf5bdfad414d0bbb41cbf7c94950",
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "passed": 83,
+    "failed": 0,
+    "ignored": 0,
+    "exits": [
+      0,
+      0
+    ],
+    "full_lib": "TIMEOUT: no final status"
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "note": "Current local log digest matches prior index"
+  },
+  "local_full_zip": {
+    "bytes": 95726,
+    "sha256": "6adfb52e58dcda5d65acad43d8ebb65bfe96602fcb77bc13f820548969d6d0d0"
+  },
+  "partial_full_lib_log": {
+    "compressed_bytes": 15088,
+    "compressed_sha256": "e4078e001c4c505e29922dcdfd3d49c9f879c590b3f22a2170e9c55bb6bbc51e",
+    "location": "conversation ZIP only; not uploaded to private branch; NOT counted as successful evidence"
+  },
+  "note": "Reassemble raw parts in numeric order and verify whole SHA256. Complete diagnostic-only patch, completed test logs and exits, exact source identity, toolchain and timeout state. No production changes or native/hardware proof. PR177 R91 extension still open when queried. Do not integrate."
+}
