@@ -1,0 +1,43 @@
+{
+  "package_id": "R84-NET-SIGNED-AUDIT-GATE-DIAG-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "base_tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 2.4/2.4.1, 13.3,13.8, SEC-N10/N11/N15; F13 13.12.1; F15 proof classes",
+  "source_changes": 0,
+  "patch": null,
+  "integrable": false,
+  "ci_run": 46837114326,
+  "source_artifact": 15582477149,
+  "fixture_delta": [
+    "role-services.bin",
+    "role-services.sig"
+  ],
+  "scope": "Existing signed Supervisor AUDIT_READ|AUDIT_ACK test grant; isolated single-peer diagnostic only; no product changes or R73 patch; all failed cases retained",
+  "native": {
+    "completed": 7,
+    "pass": 2,
+    "fail": 5,
+    "interrupted": 1
+  },
+  "host_regression": {
+    "passed": 492,
+    "failed": 0,
+    "ignored": 0
+  },
+  "archive": {
+    "path": "witness.tar.xz",
+    "bytes": 1920,
+    "sha256": "e6f5163762a9beaebe377ca85c3775b2aef966f6ef661be982366cf6219e5fcf",
+    "git_blob": "7cb7db9b3a5f99d3dd09fbb2e7cf806638857042",
+    "members": 8
+  },
+  "full_local_archive": {
+    "bytes": 29884,
+    "sha256": "824bc331e59528c87ac2adbf2d9c79cc8c1abb4f6424b327b76ff9dfccfc32dd",
+    "private_uploaded": false
+  },
+  "formal_closures": 0
+}
