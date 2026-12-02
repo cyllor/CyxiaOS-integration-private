@@ -1,0 +1,4 @@
+kernel/src/arch/aarch64/console.rs:5:static LOG_LOSS: AtomicU64 = AtomicU64::new(0);
+kernel/src/arch/aarch64/console.rs:20:        LOG_LOSS.fetch_add(1, Ordering::Relaxed);
+kernel/src/arch/aarch64/console.rs:43:                LOG_LOSS.fetch_add(1, Ordering::Relaxed);
+kernel/src/arch/aarch64/console.rs:74:            LOG_LOSS.fetch_add(1, Ordering::Relaxed);

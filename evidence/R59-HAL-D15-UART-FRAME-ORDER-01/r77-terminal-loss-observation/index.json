@@ -1,0 +1,120 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "diagnostic_id": "R77-HAL-D15-TERMINAL-LOSS-OBS-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "state": "READ_ONLY_DIAGNOSTIC_NOT_FOR_INTEGRATION",
+  "base_head": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "base_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "ledger_blob": "8f3b9890c66b512485a5bcc8b2df2b959ac9c864",
+  "source_artifact": {
+    "id": 15556849042,
+    "sha256": "41a071c29dbab0d724bdf09d14fa5111e7c46e9029f406d19939e42eb4372f2b"
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F01 main 8.15/D15, 13.13-13.13.1; F14 main 8.14/10; F08",
+  "fixed_index_sha256": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+  "fixed_mapping_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+  "preimages": {
+    "core_console": "0d7fe4a75cb0654da522668e72b2feed6b4c42f9",
+    "arch_console": "19f5b5d0fdab1f686bbfdd991c79a5f3446faa3f",
+    "resident": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+    "signed_resident": "5b487f56be46d78049ca349d40ea15061da2b8e3",
+    "host_decoder": "a90c18366d1eee55c8ce14cd2910c4d20457f1d1",
+    "transport": "315cbc124b145bc39e9a29bfdb843a5146d33a67"
+  },
+  "toolchain": {
+    "rust": "1.95.0 (59807616e 2026-04-14)",
+    "artifacts": [
+      15278195601,
+      15277573558
+    ]
+  },
+  "command": "python -B reproduce.py EXACT_SOURCE RUSTC PRIVATE_REPLAY_OUTPUT",
+  "exit": 0,
+  "results": {
+    "new_rust_diagnostic": 1,
+    "existing_console_replay": 6,
+    "prefix_scenarios": 125,
+    "terminal_drops": 124,
+    "terminal_sequence_gap_loss": 0,
+    "short_next_frame_held": 87,
+    "short_next_frame_prefix_range": [
+      8,
+      94
+    ],
+    "after_third_loss_matches": 125,
+    "first_full_recheck": "15 Rust tests: 1 new diagnostic, 8 prior diagnostic, 6 console; PL011 2/2; all pass; standalone 7 replay not counted twice",
+    "prior_R76_manifest_members": 14,
+    "CI": "46782964836 7/7 actual base CI"
+  },
+  "limits": "Synthetic device feedback, exact production Rust functions and actual host streaming decoder. Buffering an open stream is expected; loss gap zero at terminal does not prove delivery or no loss. No signed/physical runtime reachability, no protected audit loss claim. LOG_LOSS has only definition and increments in tracked Rust source. No production patch or ABI/budget change. Do not infer physical proof. Main owns cross-file decision; signed_resident remains service owner read-only.",
+  "not_run": [
+    "new production RED/GREEN",
+    "local ARM/x86 builds",
+    "new QEMU guest",
+    "signed guest",
+    "physical hardware",
+    "formal proof"
+  ],
+  "files": [
+    {
+      "path": "terminal-streams.tsv",
+      "length": 93015,
+      "sha256": "3a9d6150a4ba7a8d26dceac2803886feb42bd9b45915a9bbee175d1ed9d3dce6",
+      "blob": "7a1c48e20ccc4730a94baeb2d25b5c34e273c5ab"
+    },
+    {
+      "path": "decoder-observations.json",
+      "length": 84267,
+      "sha256": "2964875541264b0fab4d32d10f547600f2c066d9c362060138043136feae1a7f",
+      "blob": "4207ad5c903ac19a1afbe789cefebcc366403c8e"
+    },
+    {
+      "path": "decoder.log",
+      "length": 1167,
+      "sha256": "2050a22c39c6e2c1f6a8a442db185a4e962ae644285fc12b46e49b8cd25d5f1c",
+      "blob": "04bbe14c1fd7c6cbbd992b5bfe216557a90c3a74"
+    },
+    {
+      "path": "reproduce.py",
+      "length": 4164,
+      "sha256": "d844f885e4e1c23805665af22529835c4265d0fdf68a74e7dc59144aac281da5",
+      "blob": "a730feb83b9b37e8b0ab1007af791f86fa729c9f"
+    },
+    {
+      "path": "decode_probe.py",
+      "length": 1708,
+      "sha256": "26604dd7c9d0e43abb03a3c5ce6eef88f6b86b62d25ed4becf6b7117615d1a41",
+      "blob": "5bfe0c5ee7f19bcc78e70d30c8e89946112259c1"
+    },
+    {
+      "path": "probe.log",
+      "length": 828,
+      "sha256": "f30203a91678f6810ee45ed4122199f89846d5d9af91489e852319c429f5f59d",
+      "blob": "fea3f575e113e5cf5d5f4240f784613b6b1b1cbc"
+    },
+    {
+      "path": "loss-references.txt",
+      "length": 361,
+      "sha256": "c89bd800e89daeec807c1334bdd8e0aa0124d2edf11a1fc52439b6d6300ba103",
+      "blob": "49edc4d8de2bb9c163ce0fcd8d4bd07ba3ccab3e"
+    },
+    {
+      "path": "contracts-build.log",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probe-build.log",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "local_full_archive": {
+    "length": 38684,
+    "sha256": "c1ad3c87d2e5ef8d1c6a78d660c6e9fe548e52d147647870158c1862095a16a6",
+    "scope": "original full local recheck archive, not uploaded wholesale; this private set contains complete independently replayed new diagnostic and matching raw TSV/JSON plus logs; other regression logs local"
+  }
+}

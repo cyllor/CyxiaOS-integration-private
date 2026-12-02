@@ -1,0 +1,13 @@
+
+running 7 tests
+test console::tests::enqueue_matches_fifo_for_all_small_non_power_of_two_wrap_states ... ok
+test console::tests::one_byte_ring_keeps_empty_and_full_admission_distinct ... ok
+test console::tests::partial_frame_is_terminal_not_retryable ... ok
+test console::tests::queued_stream_keeps_partial_tail_across_again_and_wrap_without_duplication ... ok
+test console::tests::queued_stream_zero_budget_and_zero_progress_do_not_consume_data ... ok
+test console::tests::zero_progress_can_retry_same_sequence_without_corrupting_frame ... ok
+test terminal_loss_and_next_frame_capture ... 125 prefix scenarios; 124 true dropped ordinary frames and one intact frame; subsequent short and long valid frame; no hardware execution
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
