@@ -1,0 +1,20 @@
+{
+  "schema": "cyxia-physical-readonly-replay-erratum/v1",
+  "original_index_commit": "1414ded8269841a3c4b238293cd67a2dabaf9831",
+  "original_archive_sha256": "481821a3ffb357a63a86fd9ad337bcba49e0cb5c181d2b32368001d42a356a85",
+  "archive_bytes": 8900,
+  "integrable": false,
+  "reason": "Packaging command created SHA256SUMS before enumerating files, causing a self-referential checksum entry. This is the only failed checksum; all 32 actual evidence files matched. Immutable remote archive and index remain unchanged.",
+  "original_internal_manifest_sha256": "25e73ef93d4b9c1e46f5d9caf0615af36020853976916ef34e7369e88d8770ad",
+  "corrected_verification": [
+    "Verify all four part SHA256 values using replay-index.json and the reconstructed archive SHA256 before extracting.",
+    "Verify SHA256SUMS itself against original_internal_manifest_sha256 above.",
+    "Run grep -v '  ./SHA256SUMS$' SHA256SUMS | sha256sum -c - in the extracted archive; exactly 32 payload entries must pass.",
+    "A direct sha256sum -c SHA256SUMS will fail the manifest's self-entry; do not report that command as successful."
+  ],
+  "actual_local_payload_verification": "32/32 matched after excluding only manifest self-entry; no payload modifications. Full downloadable archive separately repackaged with correct manifest, 36/36 matched.",
+  "corrected_full_attachment": {
+    "bytes": 39164,
+    "sha256": "ecae5d3bd222a74b06c94f6af74fc153a826c0a141ca781e3bf46cb59db7e6fc"
+  }
+}
