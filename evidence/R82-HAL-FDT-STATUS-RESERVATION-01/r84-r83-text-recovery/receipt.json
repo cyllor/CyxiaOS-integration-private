@@ -1,0 +1,40 @@
+{
+  "package_id": "R82-HAL-FDT-STATUS-RESERVATION-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "scope": "Recovered exact historical R83 text evidence only; not complete raw native archive; do not integrate based on this receipt.",
+  "historical_base": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "latest_readonly_head": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "full_archive": {
+    "file_id": "file_00000000034881f5bcf0d4a76414f1ce",
+    "length": 1556560,
+    "sha256": "b44cb337ad499abc387f1c9be6f53f641623a02aba335a6081e2f8203b95ee05",
+    "state": "CROSS_TASK_BINARY_UNVERIFIED"
+  },
+  "files": [
+    {
+      "name": "handoff.json",
+      "length": 4727,
+      "sha256": "4a486aa8367205cacf942dc4f4e249e36e694efba0f2c0ba0022757a34bfc06f"
+    },
+    {
+      "name": "commands.txt",
+      "length": 1682,
+      "sha256": "603e1e2c621d95f597a5238e8bfbcf1e0e2caf8e5deb5f2308b875276d27b21f"
+    },
+    {
+      "name": "host-parse-1g.tsv",
+      "length": 808,
+      "sha256": "0a7e84e7f614d6b459a596605b4c2f3b2f8042b1cb1dacc1b2d6c14d23ab5fad"
+    },
+    {
+      "name": "audit_native.py",
+      "length": 8489,
+      "sha256": "942ad3ce66805d6b02ae2bb945f0ede459a56c16b36872b7ff53819db8cb21bb"
+    },
+    {
+      "name": "audit-native.json",
+      "length": 42803,
+      "sha256": "745f4677e073e30ccc4a748c9e5954059f6dc1a2b3309d3411d0dc13286aba16"
+    }
+  ]
+}

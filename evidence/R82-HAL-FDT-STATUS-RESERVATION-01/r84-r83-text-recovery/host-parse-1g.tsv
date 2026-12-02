@@ -1,0 +1,19 @@
+case	parse	reserved_count	first_reserved	pool_start
+1g-patched-control	OK	0		0x44000000
+1g-patched-disabled-child	OK	0		0x44000000
+1g-patched-disabled-parent	OK	0		0x44000000
+1g-patched-enabled-dynamic	Unsupported	-	-	-
+1g-patched-malformed-child	String	-	-	-
+1g-patched-malformed-parent	String	-	-	-
+1g-patched-missing-nul	String	-	-	-
+1g-patched-noncanonical-container	Structure	-	-	-
+1g-patched-static	OK	1	0x44000000+0x1000	0x44001000
+1g-stock-control	OK	0		0x44000000
+1g-stock-disabled-child	OK	0		0x44000000
+1g-stock-disabled-parent	OK	0		0x44000000
+1g-stock-enabled-dynamic	Unsupported	-	-	-
+1g-stock-malformed-child	String	-	-	-
+1g-stock-malformed-parent	String	-	-	-
+1g-stock-missing-nul	String	-	-	-
+1g-stock-noncanonical-container	Structure	-	-	-
+1g-stock-static	OK	1	0x44000000+0x1000	0x44001000

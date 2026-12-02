@@ -1,0 +1,18 @@
+cargo test --locked --offline -p cyxia-platform-virt
+cargo test --locked --offline -p cyxia-platform-virt --features prototype-memory
+cargo test --locked --offline -p cyxia-platform-virt --features large-memory
+cargo fmt --all -- --check
+python -B tools/acceptance_coverage.py --strict --json
+cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features smp-selftest
+cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features smp-selftest,prototype-memory
+cargo build --locked --offline -p cyxia-kernel --target x86_64-unknown-none --no-default-features
+
+python -B ev/run_r83.py # wrapper timeout, 13 complete; no exit code available
+python -B ev/run_r83.py 1g # exit 0; 13 reused + 5 new
+python -B ev/run_r83.py 256 # exit 0; 10 new
+python -B ev/audit_native.py # first exit 1; corrected symbol matcher, final exit 0
+rustc --edition=2024 --crate-name cyxia_contracts --crate-type rlib crates/contracts/src/lib.rs -o $P/libcyxia_contracts.rlib
+rustc --edition=2024 --crate-name cyxia_platform_virt --crate-type rlib crates/platform-virt/src/lib.rs [--cfg feature=prototype-memory] --extern cyxia_contracts=$P/libcyxia_contracts.rlib -L dependency=$P -o $P/$cfg/libcyxia_platform_virt.rlib
+rustc --edition=2024 ev/probe.rs --extern cyxia_platform_virt=$P/$cfg/libcyxia_platform_virt.rlib --extern cyxia_contracts=$P/libcyxia_contracts.rlib -L dependency=$P -o $P/$cfg/probe
+$P/$cfg/probe $P/$cfg/inputs # exit 0 both
+git diff --check BASE_TREE CANDIDATE_TREE; git diff --binary BASE_TREE CANDIDATE_TREE; cmp old.patch new.patch; git diff --exit-code # all exit 0

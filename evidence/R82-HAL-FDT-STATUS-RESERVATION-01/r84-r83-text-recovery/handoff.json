@@ -1,0 +1,142 @@
+{
+  "package_id": "R82-HAL-FDT-STATUS-RESERVATION-01",
+  "diagnostic_id": "R83-HAL-FDT-LATEST-HEAD-DUAL-RAM-RECHECK-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "base_tree": "dc6a352ae98c89292f548e56cd5b93b297036cd0",
+  "candidate_tree": "d6d6a383f25775c5e7537087c75e17ad38a48fcf",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F01 main 2.1/2.1.2; SAD-00 main 1.4; F03 main 9.1/SEC-M14; F08 SEC-D02; F15 G4/G5 gates",
+  "source_artifact": {
+    "id": 15581000927,
+    "sha256": "5e046f1dd87d40b4a89cf6b45a4c5fb3feac3ef533f2aa31c9d2baa111f761b9",
+    "tracked_files": 3399
+  },
+  "ci_base": {
+    "id": 46831528161,
+    "success": 7,
+    "scope": "unpatched latest HEAD only"
+  },
+  "files": {
+    "crates/platform-virt/src/fdt.rs": {
+      "pre": "3dd2c93fbd4631256feb0103c58d76a81fcfcd8f",
+      "post": "365ead7ed5170e2839a9db675fb8bd1bd91eaf0c"
+    },
+    "crates/platform-virt/tests/fdt.rs": {
+      "pre": "db7ac28f9d0429a3f155dd27879229558bc868ec",
+      "post": "20df7aa62afd804a5772db9e48b44f9e4e6b57d8"
+    }
+  },
+  "patch": {
+    "path": "patch.diff",
+    "sha256": "77af06ff03b0d8d924bc59ab38f6a10ab76064c3ddda9bd42d9f535cd220adeb",
+    "length": 9790,
+    "same_r82": true
+  },
+  "historical_archive": {
+    "path": "R82-original-evidence.tar.xz",
+    "file_id": "file_00000000d0a0820b8f6e20f19291b4af",
+    "length": 740292,
+    "sha256": "73fd680d75bf71beb40f8f3bfaaf6b38b37be7dc98c20593068a2ffff1962a0e",
+    "manifest_members_verified": 362,
+    "scope": "historical; independently rechecked raw records, not new native execution"
+  },
+  "host": {
+    "default": {
+      "passed": 62,
+      "failed": 0,
+      "ignored": 0
+    },
+    "prototype": {
+      "passed": 62,
+      "failed": 0,
+      "ignored": 0
+    },
+    "large": {
+      "passed": 63,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "native": {
+    "new": {
+      "runs": 28,
+      "positive": 12,
+      "negative": 16,
+      "frames": 180,
+      "qmp_pairs": 336,
+      "events": 84,
+      "gdb_write_blocks": 90
+    },
+    "historical": {
+      "runs": 24,
+      "positive": 14,
+      "negative": 10,
+      "frames": 210,
+      "qmp_pairs": 288,
+      "events": 72,
+      "gdb_write_blocks": 84
+    }
+  },
+  "new_native_by_ram": {
+    "1024": {
+      "runs": 18,
+      "positive": 8,
+      "negative": 10
+    },
+    "256": {
+      "runs": 10,
+      "positive": 4,
+      "negative": 6
+    }
+  },
+  "elfs": {
+    "x86-candidate.elf": {
+      "length": 1603592,
+      "sha256": "2936df76bba6d9a74fbd1365eb5bd1c67459ec93d7b3fcfaef7cea956e4b50ef"
+    },
+    "smp-candidate-1g.elf": {
+      "length": 1629872,
+      "sha256": "572e99f2a32eba62a1b04a500ceb3fe991de58d6050502c66879dbdf2aed53f7"
+    },
+    "smp-candidate-256.elf": {
+      "length": 1629936,
+      "sha256": "9ff21ec2a561634576d77442515da5512674e6bc857c3b4daa3492ceffa47646"
+    }
+  },
+  "exit_codes": {
+    "working-tree.exit": 0,
+    "patch-identical.exit": 0,
+    "host-prototype.exit": 0,
+    "host-default.exit": 0,
+    "coverage.exit": 0,
+    "host-parse-256.exit": 0,
+    "x86.exit": 0,
+    "arm-256.exit": 0,
+    "diff-check.exit": 0,
+    "fmt.exit": 0,
+    "audit-native.exit": 0,
+    "probe-build.exit": 0,
+    "native-resume-256.exit": 0,
+    "host-parse-1g.exit": 0,
+    "native-resume-1g.exit": 0,
+    "audit-native.first.exit": 1,
+    "arm-1g.exit": 0,
+    "host-large.exit": 0
+  },
+  "initial_native_wrapper": "TIMEOUT; 13 complete runs preserved; 2 partial case logs retained; remaining cases completed in two resume invocations",
+  "initial_audit": "exit 1 due to regex not matching mangled symbol; fixed isolated audit only; final exit 0",
+  "design_note": "First local DOCX lookup used fixed-repo layout and failed; corrected to docs/design/v0.30.1 and verified bytes. Fixed connector raw index/map/manifest and five docx SHA independently matched and OOXML parsed; design text excluded.",
+  "historical_toolchain": "Downloaded historical Rust 1.95.0 packages, registry, QEMU runtime deps; inner SHA256SUMS verified, outer SHA256 recorded. Current source/ARM/QEMU outer digest independently matched current GitHub listing.",
+  "new_production_changes_beyond_r82": 0,
+  "not_run": [
+    "signed production path",
+    "x86 boot",
+    "physical A53 hardware and G5-ARCH",
+    "full combined workspace and formal G4-QEMU",
+    "new RED on latest head (R82 historical RED only; unchanged preimages)"
+  ],
+  "formal_closed": 0,
+  "private_handoff": "Original full binary archives not yet transferred; no integration until complete cross-task readback or independently reproduced and accepted by main. Public writes 0."
+}
