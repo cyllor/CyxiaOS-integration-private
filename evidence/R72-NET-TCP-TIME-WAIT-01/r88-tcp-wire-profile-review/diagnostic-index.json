@@ -1,0 +1,61 @@
+{
+  "schema": "diagnostic-index/v1",
+  "package_id": "R88-NET-TCP-WIRE-PROFILE-REVIEW-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "base_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "ledger_blob": "2bd1ee6c4e57615252b4f6f0a0d9238a7f22bc4b",
+  "type": "read-only component diagnosis; not production patch",
+  "integrable": false,
+  "core": {
+    "filename": "R88-NET-TCP-WIRE-PROFILE-core.tar.xz",
+    "size": 8204,
+    "sha256": "def7d27aad93da3afd70c984dfeaa3d523d4047c9875aaa2d81edabb9ce64bc7",
+    "encoding": "concatenate raw parts in listed order",
+    "parts": [
+      {
+        "path": "part00.xzpart",
+        "size": 2800,
+        "sha256": "9651de60315903143c06d7635aab8a8e29f922f8c95080d72ff0433eb898b0d0",
+        "git_blob": "01bfaebb2173b94dae676b1ef0641eea106198d2"
+      },
+      {
+        "path": "part01.xzpart",
+        "size": 2800,
+        "sha256": "bf08aaec7f741f6095f44c6f9edce79abcf434ac5aa728b103f6fc75583c743f",
+        "git_blob": "7925f0ef240873aa758189fb2d83e61416352ee8"
+      },
+      {
+        "path": "part02.xzpart",
+        "size": 2604,
+        "sha256": "06c979cc29f64dfddf6f01b3975b8de5d4d1f51ad07e5637051c45d851d26c01",
+        "git_blob": "2f0de312d632ff8ca9e4d6aab90c633284f9bf5d"
+      }
+    ]
+  },
+  "local_full": {
+    "filename": "R88-NET-TCP-WIRE-PROFILE-review.tar.xz",
+    "size": 21392,
+    "sha256": "21cb92dfeef3e144bc1841603c7e34e1448cf8b6b2b09a40f7c9ad08dd7188e7",
+    "private_full_uploaded": false
+  },
+  "regression": {
+    "rust": 237,
+    "python": 264,
+    "pass": 501,
+    "fail": 0,
+    "ignored": 0
+  },
+  "assessment": {
+    "pass": 3,
+    "fail": 4,
+    "exit": 1,
+    "scope": "host component only"
+  },
+  "production_patch": null,
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closures": 0
+}
