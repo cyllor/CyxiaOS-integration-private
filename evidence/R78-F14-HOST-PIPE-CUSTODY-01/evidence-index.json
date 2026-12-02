@@ -1,0 +1,33 @@
+{
+  "package_id": "R78-F14-HOST-PIPE-CUSTODY-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "ci_source_commit": "3f09a59c47c188c8e6efac697598861be21ad6fe",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "production_patch": null,
+  "artifact": {
+    "path": "focus-host-pipe.b64",
+    "bytes": 7405,
+    "sha256": "f1443483c8a10b665f0767b464b800d8d6722e1c85dd51dd0337b836c609f2cc",
+    "git_blob": "3617fb8a71215a56dbe4555008c969863154fec0",
+    "decoded_bytes": 5552,
+    "decoded_sha256": "c1f9b9857631785230f92ca4da08bff7cdcf1d49cb17e489d7211d3d0b6beddb"
+  },
+  "host_records": {
+    "encoding": "lossless run-length delta; decode with host_pipe_codec.py",
+    "original_bytes": 1339818,
+    "original_sha256": "a1555b7b2bf5af0ee014a1bf90387b7c7597718499746eb76185a65b48d2911c",
+    "raw_events": 9955,
+    "roundtrip_byte_equal": true
+  },
+  "qemu_scope": "Four real QEMU runs; complete FIONREAD sample excerpts and original observation, trace, UART and QMP SHA256 identities. Full QEMU traces and slots are NOT in this private archive. Full local archive separate; no formal acceptance or integration.",
+  "validation": {
+    "qemu_capture_complete": 3,
+    "qemu_capture_fail": 1,
+    "host_regression_passed": 181,
+    "independent_tests_passed": 11,
+    "formal_closures": 0
+  }
+}
