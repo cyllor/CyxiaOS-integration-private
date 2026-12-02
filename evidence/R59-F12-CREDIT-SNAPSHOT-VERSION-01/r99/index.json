@@ -1,0 +1,76 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R99-F12-REGISTERED-REFILL-BOUNDARY",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "89b7813c-5508-8320-8407-97030ebab168",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "d7b278fa97faaff11de7617051ee1cff1998b133",
+  "base_tree": "d656b4f9fc5cbe7d81d8925f954548efc8f7ec3e",
+  "candidate_tree": "13f74040b562cc6b7be775acedb2bc0ef77cae10",
+  "diagnostic_tree": "49ced178b5619b56fc29559765c892512b9d3dae",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 7848,
+  "archive_sha256": "085458cadced9ede731f002b69a17632225e4191dc50925f81b69a9bfee90e26",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "7ee3b8dc5a9361ef3b1f2d84b70f5c6a37a52031c66614f9e0e39db597b0226e",
+      "blob": "6c955193edbf4296295f99f700dd7690e4fef5dc"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "ecef909057565077e1e356dd12dd78059fdd684670edfd6759bb06a5bedc51d1",
+      "blob": "2ded720e19e018005741bf53bf4e21605ba503e2"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 2300,
+      "sha256": "8b63f6bf58366910063320f3e35511ef43e692d5ddfc14370141e8ab59dec9bb",
+      "blob": "7ea9098ecc26b11c72e1e2f2c5883ed62926d92d"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "bytes": 948,
+      "sha256": "dae529c6e79baece91aba00aba8eb08ec7d6a047f3521ff4e91786f84db01a6e",
+      "blob": "ee90fcd25553afa4d2d89a6357645f749caae1e9"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 5915,
+    "sha256": "7e6aaa4a6e9b7afc7304825c54eb5c75002e1bae75ca78420c102e2f2ef5c2d3",
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0,
+    "initial_compile_exit": 101
+  },
+  "regression": {
+    "passed": 69,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "headroom": {
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "exit": 0
+  },
+  "note": "Concatenate parts by numeric suffix. Archive contains exact diagnostics, original compiler failure and corrected passing logs, 75 regression/headroom tests, hashes and source identity. Host-only tests. Existing registered page/credit owners cannot dynamically move subject U or refill ordinary credit. No production RED/GREEN; no physical proof; no formal closure; no production/ABI change. Full lib and format NOT_RUN. Do not integrate without main review."
+}
