@@ -1,0 +1,102 @@
+{
+  "package_id": "R86-FS-D7-EPOCH-FENCE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "assigned_package": "R15-FS-NATIVE-REOPEN-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "3aeaf27d2e53537257d0524f0e1a3b349d2fd497",
+  "source_tree": "69e2ad884916bddc74a2b452e1b7477b81313776",
+  "source_artifact": 15590394673,
+  "source_artifact_sha256": "7a7926a08215c505ed325b09e73e04b5fee0499c89022675b664e45f3968ee7a",
+  "observed_head": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "head_difference": "dispatch ledger only",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F05 9.6.1; F06 9.8–9.10.2; F13 security 0.4",
+  "design_verification": "5/5 SHA256; 75 OOXML member CRCs; 32 tables",
+  "production_whitelist": [],
+  "production_changes": [],
+  "patch": null,
+  "authority": "Read-only reproduction and isolated synthetic overlay; no production authorization",
+  "dependency": {
+    "package": "R75-FS-SHARED-RECEIPT-01",
+    "commit": "177776e1338e906fe0daf670d0c474e4c6f94630",
+    "archive_sha256": "161a7012ec4ef4c7f6770b340cec38ecc1d4a4fd1137cf3574237a7defee41bd",
+    "reconstructed_media_sha256": "b2e0058ddc3001f052912b91122799079bd98633d127ebd4512fdf52b345b98e"
+  },
+  "tests": {
+    "core": {
+      "passed": 768,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "integration": {
+      "passed": 24,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "wire": {
+      "matched": 61,
+      "exit": 0
+    },
+    "epoch_fence": {
+      "exit": 0,
+      "first_observer_attempt_exit": 101,
+      "first_failure": "unrelated transaction supplied to protection-only observer; corrected filter; not product failure"
+    },
+    "pin_matrix": {
+      "exit": 0,
+      "cases": 16,
+      "mount_ok": 4,
+      "mount_conflict": 12
+    }
+  },
+  "findings": [
+    "Same-log-epoch FREEZE receipt local ACK check succeeds; synthetic record removal in scratch overlay changes early Busy fence to reaching reserve callback (explicit Busy; no second FREEZE append); protection-only replay rejects synthetic removal.",
+    "Historical subset matrix: retaining RESTORE and OPEN_WRITES rows yields 4 valid mounts; missing either yields 12 Conflict; no automatic writes qualification.",
+    "No actual ACK execution, device persistence, restart, real authority or native exploit established."
+  ],
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "red_green": "N/A, no production changes",
+  "formal_closures": 0,
+  "core": {
+    "encoding": "concatenated base64, then xz tar",
+    "decoded_bytes": 7840,
+    "sha256": "566947a81e022b537f2a4be4d329cbf43ca78caea68fb55dd7458cfec65558d2",
+    "parts": [
+      {
+        "path": "core.b64.part-00",
+        "bytes": 2700,
+        "git_blob": "9004d2a109178c1eb0358f00eb1e71260bfc6274",
+        "sha256": "d066d9f0e7cb023af0d2ae321a4c999bce016521d7f20f97d257088c52cb1c3c"
+      },
+      {
+        "path": "core.b64.part-01",
+        "bytes": 2700,
+        "git_blob": "888a8de7d37df9c71cbc76639ba7f91f5077c930",
+        "sha256": "2210bf2a58e1692ae5927134c12d35e6563200d96924a1376b8fd032369e8385"
+      },
+      {
+        "path": "core.b64.part-02",
+        "bytes": 2700,
+        "git_blob": "ed55abd3239a013f1905ddb049c401c9ec5397bf",
+        "sha256": "aff44c66e416d0b4ab0aff2eb527dcf2ff9b0088dd81a9799c469367bf8d8861"
+      },
+      {
+        "path": "core.b64.part-03",
+        "bytes": 2356,
+        "git_blob": "e84c09f7ce38ebd2dfc59142be45787dc05846fe",
+        "sha256": "6b2015d0a04550900d5a5a6d788129b703bd50fcf15caac9b54ffa3a0504cbd1"
+      }
+    ]
+  },
+  "full_local_archive": {
+    "name": "R86-FS-D7-epoch-fence-complete.tar.xz",
+    "bytes": 26900,
+    "sha256": "93aa4db634d1dcfbebb2ee82aea93c14e989205601ada56eb4a2063d58ec301b",
+    "remote_complete": false,
+    "limitation": "core includes diagnostic original logs and full source; full regression logs and failed observer attempt retained in local attachment; cross-task attachment read not verified"
+  }
+}
