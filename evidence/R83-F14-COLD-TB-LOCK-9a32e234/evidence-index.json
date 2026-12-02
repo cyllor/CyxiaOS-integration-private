@@ -1,0 +1,53 @@
+{
+  "package_id": "R83-F14-COLD-TB-LOCK-9a32e234",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "9a32e234-67a4-8332-b000-68fcb08b4f54",
+  "classification": "DIAGNOSTIC_SELECTED_RAW_WITNESS_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d532ee37bdabc1d6c0de946f89cc0c21893e0de3",
+  "ci_source": "a41c488b7216fa27ee4bdd4924c5dde346a1fe16",
+  "ci_tree": "698089421f9101781a444e0ec7a6eedeaef16641",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F12 main 3.2/3.5; F14 main 8.14/10; F15 main 11.6/11.6.1; SAD 4",
+  "assignment": "R11-F14-01 R82 extension, merged PR164; meter.rs preimage 714d4f9e78006b1f4fa153cc9306e833bee4f1e2; no source modifications; preserve earlier pending candidate",
+  "elf_sha256": "aeb5bb2a737599136b5e7d9202ae042b268ac0901638babae24f9f138b469bfb",
+  "qemu_sha256": "f3c4c0fc960316be8e5a5831c84327a153ae153aa9527ba67e05da237a95a157",
+  "input_sha256": "c9d8e3352f9f790d8b0be13cb1c18ed7963009888be04acc065ee5efbd934076",
+  "files": {
+    "focus-lock-raw.b64": {
+      "bytes": 4072,
+      "sha256": "4554d5956d0f807a2f7c94cec334ffa33917e76ead0a5d6180b869e6476b8eaf",
+      "git_blob": "0384dbbcdc70430f9990153201a5a1a68a3a7e61"
+    },
+    "replay_focus.py": {
+      "bytes": 2691,
+      "sha256": "4b5e66c57ba0c34eeb5e196d54d54604da92c4663325239114fad47ae6962138",
+      "git_blob": "58d42443f3fb1d6cd68d1312af196d1224f39af2"
+    }
+  },
+  "decoded_archive": {
+    "bytes": 3052,
+    "sha256": "3216b515e5b48054c423e1da105ef58ee9582186d746a7db627fcdea632b31bf"
+  },
+  "members": {
+    "registers-1/meter.trace": {
+      "bytes": 21402,
+      "sha256": "80a354c3a6ba6ad36d77b78d27311902af8704aaa78995bf7b1e43baecfba169"
+    },
+    "registers-1/serial.bin": {
+      "bytes": 4801,
+      "sha256": "d92f25b564b6f51898fe7179b6d6ffd398e909cdac6969a46663d6c78d4c5ea3"
+    },
+    "registers-1/native-page.bin": {
+      "bytes": 4096,
+      "sha256": "bbdc6b2eb664760e50ffe083d387c86223c2c3d645acb932a525299a37660643"
+    },
+    "try-commit-body.bin": {
+      "bytes": 144,
+      "sha256": "9a0e2f84dafed53eb8bcb0d8e372fd68c66077261a3f47231b66e9b810573bf1"
+    }
+  },
+  "replay": "base64 -d focus-lock-raw.b64 > focus.tar.xz; tar -xJf focus.tar.xz; python -B replay_focus.py .",
+  "actual_replay_exit": 0,
+  "scope": "Selected raw full register trace, UART, stopped page and machine body of registers-1, not the entire ten-run QEMU logs; no patch, physical WCET, formal p99 or budget pass; 10 diagnostics, 4 target overhead overruns; no native forced Busy/Stale execution."
+}
