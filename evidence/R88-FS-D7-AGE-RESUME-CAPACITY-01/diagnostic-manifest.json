@@ -1,0 +1,98 @@
+{
+  "package_id": "R88-FS-D7-AGE-RESUME-CAPACITY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "source_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "source_artifact_id": 15602679800,
+  "source_artifact_sha256": "3916df7f5c855590dbeaa4a260d2f5c4eb3a45cc7e110a653fad99c8b7fbe048",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.4, 9.6.1",
+    "F06 9.8–9.10.2 protected online age, retention, D7 request capacity",
+    "F13 custody and fail-closed"
+  ],
+  "dispatch": "R15-FS-NATIVE-REOPEN-01, empty production whitelist; R78 integrated",
+  "production_patch": null,
+  "authority_objects_modified": [],
+  "core_archive_bytes": 10676,
+  "core_archive_sha256": "19563411e9bf141894895ce0a5ba155609e8c048070d1a94b3929352bda4872f",
+  "encoding": "concatenate ASCII parts without newline 00..04, then base64 decode",
+  "base64_bytes": 14236,
+  "parts": [
+    {
+      "path": "core.b64.part-00",
+      "bytes": 3200,
+      "sha256": "eaa6108f87b11c89d7f0c8ec356dca8f536cb8f9eb28b199eb5753de7e7d843d",
+      "git_blob": "8852182af9b71b0c5e6b403fedfccdc35d95a763"
+    },
+    {
+      "path": "core.b64.part-01",
+      "bytes": 3200,
+      "sha256": "3d3805209c94c11065b30d58688d71e922a768383060b747a8db2fbd4d5e6fc6",
+      "git_blob": "9bb9b0a76ab0f8d70e503b664c1ba957b1623501"
+    },
+    {
+      "path": "core.b64.part-02",
+      "bytes": 3200,
+      "sha256": "5749084082acaa04184f0f953bd0971eb8c246d0c899edd924e3224a1da943f5",
+      "git_blob": "550b18799ed4d10ea6073592e29f01d201d07372"
+    },
+    {
+      "path": "core.b64.part-03",
+      "bytes": 3200,
+      "sha256": "ca7544d4fbd9d2e93d3fe07699c25103576eeac6a1070f469b730f43384ad653",
+      "git_blob": "784c12d2779d94d97462fabcbea6399ccbd997ff"
+    },
+    {
+      "path": "core.b64.part-04",
+      "bytes": 1436,
+      "sha256": "3446f5c70b2b3911ff8af2a32ae066a9a727346dad4f472c618395b78623c1e9",
+      "git_blob": "9df6c21181ddae1fa1fcc193ef34de1a86104bea"
+    }
+  ],
+  "full_local_archive_bytes": 29672,
+  "full_local_archive_sha256": "62a79e3ce12bcc3e2ccc9c2b5669b45a8f365bf3251b7698db964214ceedd153",
+  "full_regression_logs_remote": false,
+  "diagnostics": {
+    "age_cases": 27,
+    "resume_cases": 9,
+    "readonly_controls": 4,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "fixture_media_hashes_unchanged": 7,
+    "reads": 323045,
+    "simulated_overlay_writes": 254,
+    "simulated_flush_calls": 96,
+    "original_media_writes": 0
+  },
+  "regression": {
+    "core_pass": 768,
+    "integration_pass": 24,
+    "ignored": 1,
+    "python_pass": 42,
+    "wire_vectors": 61,
+    "fail": 0,
+    "verified_exit_codes": 0
+  },
+  "errors": [
+    "initial cargo core call timed out after logging full passing test result; actual test binary rerun exit 0",
+    "first probe compilation exit 1 due to panic strategy; retry -C panic=abort exit 0"
+  ],
+  "fixture_dependency": {
+    "private_package": "R75-FS-RECEIPT-SHARED-HOME-PROGRESS-01",
+    "private_commit": "177776e1338e906fe0daf670d0c474e4c6f94630",
+    "local_verified_archive": "R76-FS-resident-receipt-proof-complete.tar.xz",
+    "test_config_sha256": "957750f91488eedf879e5a2fa329bf09285ac6c10f1f21c03ac373359bde43e2",
+    "test_pubkey_sha256": "21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9"
+  },
+  "finding": "AGE commits independently at 8/8 terminal maintenance occupancy, subject to exact witness/effect replay. Full partition with a valid existing pending DELETE can settle with unchanged header/watermark; unknown or wrong target cannot enter proof callback. Ordinary occupancy must not be conflated with maintenance occupancy.",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "red_green": "NOT_APPLICABLE_NO_PRODUCT_PATCH",
+  "formal_closures": 0,
+  "limits": "All new cases link actual Rust host components using synthetic test configuration, elapsed time and callbacks; only memory overlay effects. No device persistence, no native dispatcher execution, no actual new ACK or GC. Production dispatch and retirement need exclusive assignment."
+}
