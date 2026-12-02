@@ -1,0 +1,13 @@
+{
+  "package_id": "R77-F14-FIXED-WINDOW-PIPE-BOUNDARY-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "DIAGNOSTIC_RAW_EXCERPT_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "source_repository": "cyllor/CyxiaOS",
+  "source_head": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "ci_source_commit": "3f09a59c47c188c8e6efac697598861be21ad6fe",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "scope": "Selected original slot records around EAGAIN and MISSED_SLOT, and original capture stdout of window1trace_retry. This is not the full raw run or a production patch. Full original observations, PL011 trace, UART, QMP, scripts, failed captures and tests are in the conversation evidence ZIP. Full private transfer is incomplete; no integration or acceptance based on this excerpt.",
+  "files": [{"path":"focus-slots.json","bytes":2034,"sha256":"8039cfb9cc0fe793408901b4032e3f69854665d9ce4be47abd871f2b7ea8e657","git_blob":"fa95efb8367f3402ee1059abbfc29950e519eae1"}],
+  "formal_acceptance": "NOT_RUN",
+  "production_patch": null
+}
