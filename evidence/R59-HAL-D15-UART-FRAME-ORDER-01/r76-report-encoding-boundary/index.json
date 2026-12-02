@@ -1,0 +1,61 @@
+{
+  "id": "R76-HAL-D15-REPORT-ENCODING-BOUNDARY",
+  "package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "base_sha": "9cda4df1e37e7bdc506d630e971ec6dbc10ca27c",
+  "base_tree": "a88adf332e16dba7fbcf55d796e89dab277f7315",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "status": "DIAGNOSTIC_ONLY_SHARED_OWNER_PENDING",
+  "archive": {
+    "name": "R76-HAL-D15-REPORT-ENCODING-BOUNDARY-evidence.tar.xz",
+    "length": 12652,
+    "sha256": "18b0b78742446196c8d46501d633a767848c6677d51bb474ba5cf56c701b495f",
+    "manifest_sha256": "6fb07b79e6a4efbe2377d11aa47e76ccfd66f2ac79606d9c6109a7eb0932a3b6",
+    "parts": [
+      {
+        "path": "part-000.bin",
+        "length": 3000,
+        "sha256": "4b39dfe2baf94b9c5219427e257c3c11a5870e0e1c10f968551808823fa6b922",
+        "blob": "efc1c9ef9b1104cf559494e372e8602c8d2cb023"
+      },
+      {
+        "path": "part-001.bin",
+        "length": 3000,
+        "sha256": "05532e21390161279c59f2c2a324f7f7060ebf3092b58388d763180c00de566b",
+        "blob": "def929af24b09d5d934887eb8cb344b4c6800015"
+      },
+      {
+        "path": "part-002.bin",
+        "length": 3000,
+        "sha256": "de59f1befdb12fddd5c61152163257ef202b6d821fd8dcd7048f78ff1e76eb20",
+        "blob": "4d207813b5db4a513eb026dccf815aa67e6e5c59"
+      },
+      {
+        "path": "part-003.bin",
+        "length": 3000,
+        "sha256": "fbce4040edd1f3dc52e23796c3821e60d7a00999656baccc12905b7d889dd0be",
+        "blob": "15b077821c646dbb4a19b17f77d010634732b0c3"
+      },
+      {
+        "path": "part-004.bin",
+        "length": 652,
+        "sha256": "b0f2c8b2b1c2a7da4db9095cfd66cd960fc3a40c52bcc58034eba94e6c7bcc78",
+        "blob": "60b92328ca1601a7ae5db649401465ae94d85af6"
+      }
+    ]
+  },
+  "tests": {
+    "probe_pass": 14,
+    "pl011_pass": 2,
+    "failed": 0,
+    "ignored": 0,
+    "synthetic_width_combinations": 8000,
+    "encoding_accepted": 7780,
+    "encoding_denied": 220,
+    "local_arm_x86_build": "NOT_RUN",
+    "local_qemu": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "new_patch": null,
+  "limitation": "Exact extracted production functions on host with device adapter. Joint high-value signed input reachability not demonstrated. No production edit, no formal closure; shared signed_resident owner requires main serial assignment."
+}
