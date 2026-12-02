@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "package_id": "R76-IPC-D05-ADMISSION-EFFECT-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "round": "R78",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "base_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "red_tree": "c4e6922b580abb2047465444266690e34846b067",
+  "candidate_tree": "5950759c72ec1e03bb7f1de9097c439dbef2a7fa",
+  "ledger_blob": "8f3b9890c66b512485a5bcc8b2df2b959ac9c864",
+  "files": [
+    "crates/kernel-core/src/control_plane/d05_owner_v0199.rs",
+    "crates/kernel-core/tests/v0301_ipc_notify.rs"
+  ],
+  "preimages": [
+    "67d1daba1dee85214817ec4eac595a40c9170649",
+    "2a6a8f7f30ca1bb5c76c02d3b873e3bcfd22d57d"
+  ],
+  "authority": "Existing D05 Owner Work effect and queue admission evidence only",
+  "design_refs": [
+    "F04 2.2.2/8.5",
+    "F11 actual APPLIED and retained obligations",
+    "F15 proof classification"
+  ],
+  "patch_path": "candidates/R76-IPC-D05-ADMISSION-EFFECT-01/patch.diff",
+  "patch_bytes": 9914,
+  "patch_sha256": "cce4d5f085d2cd89515544c40adac18579d5e16c6e619f161f53127da67103eb",
+  "patch_blob": "6f67f842b786dc1a15b84132327b910a07fb85c4",
+  "evidence_sha256": "2c40fc04af761cdb8b18b649ce1d640b5efafb9c1bff0ce4f15219219b79469e",
+  "evidence_bytes": 9432,
+  "evidence_encoding": "Decode each base64 part separately, concatenate in listed order, verify SHA256, extract tar.xz and verify delivery/SHA256SUMS",
+  "evidence_parts": [
+    {
+      "path": "evidence/R76-IPC-D05-ADMISSION-EFFECT-01/focused-00.b64",
+      "bytes": 3144,
+      "sha256": "bc08fefcc0a367308e1065aa1a5fe78548e978fa49d4bbbad5d7ce2d1bb0a45e",
+      "blob": "0d5b860f345ac35dd89a906889ae27ab75efb07f"
+    },
+    {
+      "path": "evidence/R76-IPC-D05-ADMISSION-EFFECT-01/focused-01.b64",
+      "bytes": 3144,
+      "sha256": "d1125f346b357870638eba1daaea30dacb8bf257fff936730fe4458f0f4fd12b",
+      "blob": "5385739757b543b01e48fe7875e3412fc1de0bde"
+    },
+    {
+      "path": "evidence/R76-IPC-D05-ADMISSION-EFFECT-01/focused-02.b64",
+      "bytes": 3144,
+      "sha256": "7e03a89c86abaf2ec2a123f9aa061e029da8c53dc94e6d46882ee6288296d68e",
+      "blob": "8080b5297f87de8c01a4c6e08030d50c3f5712b8"
+    }
+  ],
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --test v0301_ipc_notify",
+      "exit_code": 101,
+      "source_tree_sha": "c4e6922b580abb2047465444266690e34846b067",
+      "result": "13 pass, 2 expected RED failures"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --test v0301_ipc_notify",
+      "exit_code": 0,
+      "source_tree_sha": "5950759c72ec1e03bb7f1de9097c439dbef2a7fa",
+      "result": "15 pass"
+    },
+    {
+      "command": "cargo test --locked --offline --quiet -p cyxia-kernel-core --lib --no-fail-fast",
+      "exit_code": 0,
+      "source_tree_sha": "5950759c72ec1e03bb7f1de9097c439dbef2a7fa",
+      "result": "751 pass"
+    },
+    {
+      "command": "cargo test --locked --offline --quiet -p cyxia-prototype --test domain_ipc_receive_v3 --test domain_ipc_grants --no-fail-fast",
+      "exit_code": 0,
+      "source_tree_sha": "5950759c72ec1e03bb7f1de9097c439dbef2a7fa",
+      "result": "23 pass"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel-core --target aarch64-unknown-none-softfloat; stock QEMU probe per delivery/reproduce.sh",
+      "exit_code": 2,
+      "source_tree_sha": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+      "result": "build/link exit 0; expected RED probe panic"
+    },
+    {
+      "command": "cargo build --locked --offline -p cyxia-kernel-core --target aarch64-unknown-none-softfloat; stock QEMU probe per delivery/reproduce.sh",
+      "exit_code": 0,
+      "source_tree_sha": "5950759c72ec1e03bb7f1de9097c439dbef2a7fa",
+      "result": "build/link exit 0; 3/3 component cases pass CPU1 EL1"
+    },
+    {
+      "command": "PYTHONPATH=.:tools PYTHONDONTWRITEBYTECODE=1 python -B tools/acceptance_coverage.py --strict",
+      "exit_code": 0,
+      "source_tree_sha": "5950759c72ec1e03bb7f1de9097c439dbef2a7fa",
+      "result": "HOST 82 FIXTURE 45 GAP 0; not acceptance"
+    }
+  ],
+  "full_local_archive": {
+    "bytes": 273816,
+    "sha256": "aebdff96ca7a22cf907bf5418f263c523acac18a949952c7d52582527bb60a2e",
+    "note": "Not uploaded to private repository; verbose historical attempts, coverage output and ELF binaries local only."
+  },
+  "limitations": [
+    "Initial core invocation timed out; retry and final run passed",
+    "rustfmt NOT_RUN: missing tool and DNS failure; verify before integration",
+    "QEMU component diagnostic uses deterministic time and test callbacks, not real F12/F13 authority or production Signed IPC",
+    "Full kernel boot, x86 bare-metal, physical and formal proof NOT_RUN",
+    "No candidate CI or public writes; main integration pending"
+  ],
+  "formal_closures": 0
+}
