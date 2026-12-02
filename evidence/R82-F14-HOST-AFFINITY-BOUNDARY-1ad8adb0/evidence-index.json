@@ -1,0 +1,17 @@
+{
+  "package_id": "R82-F14-HOST-AFFINITY-BOUNDARY-1ad8adb0",
+  "classification": "DIAGNOSTIC_RAW_EXCERPT_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "base_sha": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+  "tree": "cc768a301d9a9db6d2f3b91d41583fc88baafbca",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "files": [
+    {
+      "path": "focus-affinity-excerpt.json",
+      "bytes": 4369,
+      "sha256": "74450b688eef921c0b02049b96084af81675ebf46f7e602d480e70ba35292623",
+      "git_blob": "72767b3e187491ff3c78d616d439bf4d9eb83410"
+    }
+  ],
+  "scope": "Four fully verified host-affinity diagnostic runs; selected original raw rows, not full logs. Twelve guest runs yielded diagnostic PASS, four wrapper failures at process-exit sampling; eight complete wrapper captures, four with explicit per-thread affinity and paused-state verification. No product patch, no formal or physical acceptance.",
+  "handoff": "Full original logs not transferred to private repository; do not integrate or close formal evidence from excerpt."
+}
