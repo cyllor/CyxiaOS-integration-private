@@ -1,0 +1,9 @@
+PASS	False	29999	deadline=30000	synack=0	state=Listen
+PASS	False	30000	deadline=30000	synack=1	state=SynReceived
+PASS	False	38999	deadline=30000	synack=1	state=SynReceived
+PASS	False	39000	deadline=30000	synack=1	state=SynReceived
+PASS	True	29999	deadline=39000	synack=0	state=Listen
+RED	True	30000	deadline=39000	synack=1	state=SynReceived
+RED	True	38999	deadline=39000	synack=1	state=SynReceived
+PASS	True	39000	deadline=39000	synack=1	state=SynReceived
+6 pass; 2 fail; diagnostic predicate only

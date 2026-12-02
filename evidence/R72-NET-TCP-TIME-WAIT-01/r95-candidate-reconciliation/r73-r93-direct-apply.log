@@ -1,0 +1,4 @@
+error: patch failed: crates/net-transport/src/tcp.rs:505
+error: crates/net-transport/src/tcp.rs: patch does not apply
+error: patch failed: crates/net-transport/tests/tcp_contract.rs:13
+error: crates/net-transport/tests/tcp_contract.rs: patch does not apply

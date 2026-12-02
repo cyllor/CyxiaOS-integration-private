@@ -1,0 +1,99 @@
+{
+  "review_id": "R95-NET-CANDIDATE-RECONCILIATION-01",
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+  "base_tree": "b51698b93ee3f5f06f4b9f79c726c25783bceb0f",
+  "ledger_blob": "5fabb14ec67b758b29b21e78c523a608c5e98fa3",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 main 2.4.1/8.12, security 4 SEC-N10/N11; F02 main 8.1; F08/F13/F15 custody and evidence boundaries",
+  "source_artifact": 15648325240,
+  "ci_run": 46958046827,
+  "ci_jobs_success": 7,
+  "integrable": false,
+  "review_only": true,
+  "new_production_patch": false,
+  "original_patch_recovery": {
+    "ref": "129429299214c6e3f2aafcc0431e89e74dd34423",
+    "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r76-refresh-review/diagnostic-index.json",
+    "archive_bytes": 12248,
+    "archive_sha256": "e6f440d68185c8e75de6c119c2c21ddcecc0d920816fd28177808011be0dc880",
+    "patch_bytes": 22651,
+    "patch_sha256": "808350a4b930cd3048cf173f7e44c6b47212fbd49ebb608fa35405826d3b1e7a",
+    "all_five_parts_verified": true
+  },
+  "r73": {
+    "tree": "ccbadfbce46685ffc1eaba132a1b2cafb8049086",
+    "red": {
+      "passed": 11,
+      "failed": 4,
+      "exit": 101
+    },
+    "regression": {
+      "passed": 95,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "late_fin": {
+      "passed": 6,
+      "failed": 2,
+      "exit": 1,
+      "assumption": "30s from accepted FIN retry; diagnostic only, not frozen acceptance"
+    }
+  },
+  "r93": {
+    "tree": "0bd23e27af8b7f0bc3247204e9190ef3211c6dcd",
+    "patch_sha256": "ae08eb8bda05e2d2bb3603d37b83218ac9c31431538a4c80d3e04a3f7b13f680",
+    "red": {
+      "passed": 3,
+      "failed": 2,
+      "exit": 101
+    },
+    "green": {
+      "passed": 5,
+      "exit": 0
+    },
+    "regression": {
+      "passed": 92,
+      "exit": 0
+    },
+    "direct_apply_after_r73_exit": 1,
+    "tests_only_on_r73": {
+      "tree": "e702ea1c2aa63f12a0d70a437dd9cffbb639ce12",
+      "passed": 5,
+      "exit": 0,
+      "regression_passed": 99,
+      "regression_exit": 0
+    }
+  },
+  "r94": {
+    "tree": "5d1a5fcf0525ddfe15f338de6a0146a4e800e8f7",
+    "patch_sha256": "5fe46d8eaabc5c0446d1e67d7c39f6c8957863506bd0dee849fa761f6da77464",
+    "base_red_per_config": 29,
+    "base_exit": 1,
+    "green_per_config": 30,
+    "green_exit": 0,
+    "legacy_diff_empty": true,
+    "fixture_only": true
+  },
+  "baseline_regression": {
+    "passed": 88,
+    "exit": 0
+  },
+  "restored_tree": "b51698b93ee3f5f06f4b9f79c726c25783bceb0f",
+  "local_native": "NOT_RUN",
+  "local_cross_isa": "NOT_RUN",
+  "formal_closures": 0,
+  "raw_logs": {
+    "r73-r93-direct-apply.log": "3383d70034bc63621e06864650f305b9d136e6a3a289bdbe16443b10166c5bf0",
+    "r73-refresh-assessment.log": "cd48b25c60a6e6b79b8974b97ee67b8b3a5b56fa22e5d05b505f7d209598aaec",
+    "refresh-a.tsv": "67521767907adad9e88d93869c2d1e216e36a0d9c8057555d6553659b87bd619"
+  },
+  "local_full_archive": {
+    "bytes": 29968,
+    "sha256": "554f089366068c7c3d5f92e0c1fd3a3b78b14e8a740487eb3215169e5dd4afc5",
+    "note": "Not uploaded in entirety; full regression and fixture logs require local archive retrieval. Private records are partial evidence, not integrable candidate."
+  },
+  "next": "Do not mechanically merge R73 and R93. Preserve R93 tests; resolve late FIN and ACK/RST correctness and actual custody. R94 separate pending main D01 consumer contract."
+}
