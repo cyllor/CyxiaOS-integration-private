@@ -1,0 +1,74 @@
+{
+  "round": "R94",
+  "run": "fe4feba3-b3f4-8330-8642-7fdcaf8afc57",
+  "started_utc": "2026-12-02T17:53:25Z",
+  "checkpoint_utc": "2026-12-02T18:04:56Z",
+  "development_head": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "development_tree": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_verified": {
+    "manifest": 19,
+    "docx": 16,
+    "zip_members": 400
+  },
+  "pr179": {
+    "head": "d2a8aec52322b9a765ca09645e509721efcd089e",
+    "tree": "58bb3d5ae9a4320f1d7dc513d191dc7deb8a2bd6",
+    "state": "OPEN_READY",
+    "ci": "NOT_RETURNED",
+    "patch_sha256": "b7f38b248fef21cec13f044b05957a0919e5800abe67f91acbad39fb1b481750",
+    "activation": "only after actual merge and dependency/preimage reconciliation"
+  },
+  "pr157": {
+    "head": "f20e2a0b00a750c49e0b5bd2515b80bd3c1e34b0",
+    "tree": "7222fa7ca4e425667f2520393c29751f007fc5bc",
+    "state": "DRAFT_HOLD",
+    "ci": "NOT_RETURNED",
+    "red1": 64,
+    "green1": 8,
+    "regression1": 209,
+    "red2": 7,
+    "green2": 9,
+    "final_regression": 210,
+    "patch_sha256": "4c5991f75d57141c57c9290efbca8b8955e18dbe4e0ad504160f2eac50b4761a",
+    "progress_red_log_sha256": "c4f57317dfd924ceff77959f9d5931afdb4dc6e92f3d01afe838fdc93ac2ad95",
+    "final_regression_log_sha256": "74b59379bbc6a1b535aa290874dc7e5caee961a640db416d6a2464f66632c1d2",
+    "remaining": "two earlier service counterexamples require original evidence and reproduction; no new signed guest run"
+  },
+  "pr178": "HOLD internal resident result",
+  "source_artifacts": [
+    15626932868,
+    15562351217
+  ],
+  "new_rust_qemu_physical": "NOT_RUN",
+  "cluster_paths": 89,
+  "cluster_deleted": 0,
+  "coverage": {
+    "host": 82,
+    "fixture": 45,
+    "gap": 0,
+    "formal": "NOT_RUN"
+  },
+  "new_l1_merges": 0,
+  "new_l2_merges": 0,
+  "new_l3_closures": 0,
+  "local_evidence": {
+    "filename": "CyxDev-R94-evidence.zip",
+    "bytes": 91289,
+    "sha256": "e4f669b64ca471d4a92972cb6f9a78bdb8bcdf8046afa7e304f46f24a59df7a6",
+    "cross_task_zip_access": "UNVERIFIED"
+  },
+  "resume": [
+    "Read actual PR179 and PR157 CI and exact tree",
+    "Complete R91 authority and R72 inner outcome after dispatch merge",
+    "Reproduce remaining R92 service evidence contradictions",
+    "Continue F12/F13 production integration and no-cluster source removal"
+  ],
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN"
+  }
+}
