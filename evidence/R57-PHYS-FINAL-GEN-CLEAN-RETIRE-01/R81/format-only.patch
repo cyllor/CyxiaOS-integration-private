@@ -1,0 +1,74 @@
+diff --git a/crates/kernel-core/src/frames.rs b/crates/kernel-core/src/frames.rs
+index 26c56dd..1285836 100644
+--- a/crates/kernel-core/src/frames.rs
++++ b/crates/kernel-core/src/frames.rs
+@@ -975,10 +975,8 @@ mod tests {
+         assert_eq!(pool.alloc_zeroed(owner, &mut z), Err(FrameError::Exhausted));
+         assert_eq!(pool.check_owned(h, owner), Err(FrameError::Owner));
+         pool.begin_revoke(healthy, owner).unwrap();
+-        pool.finish_revoke(healthy, unsafe {
+-            RevokeComplete::after_unmap(healthy)
+-        })
+-        .unwrap();
++        pool.finish_revoke(healthy, unsafe { RevokeComplete::after_unmap(healthy) })
++            .unwrap();
+         assert!(pool.clean_one(&mut z).unwrap());
+         assert_eq!(pool.alloc_clean(owner).unwrap().index(), 1);
+         if attached {
+@@ -1028,19 +1026,31 @@ mod tests {
+                 Err(FrameError::Ledger)
+             );
+             assert_eq!(pool.snapshot(), held);
+-            assert_eq!(pool.alloc_zeroed(owner, &mut NoZero), Err(FrameError::Again));
++            assert_eq!(
++                pool.alloc_zeroed(owner, &mut NoZero),
++                Err(FrameError::Again)
++            );
+             mock.fail_on.set(None);
+             pool.finish_revoke(h, unsafe { RevokeComplete::after_unmap(h) })
+                 .unwrap();
+             assert_eq!(pool.snapshot(), held);
+             mock.fail_on.set(Some("zero_failed"));
+-            assert_eq!(pool.clean_one(&mut ToggleZero(true)), Err(FrameError::Ledger));
++            assert_eq!(
++                pool.clean_one(&mut ToggleZero(true)),
++                Err(FrameError::Ledger)
++            );
+             assert_eq!(pool.snapshot(), held);
+             mock.fail_on.set(Some("cleaned"));
+-            assert_eq!(pool.clean_one(&mut ToggleZero(false)), Err(FrameError::Ledger));
++            assert_eq!(
++                pool.clean_one(&mut ToggleZero(false)),
++                Err(FrameError::Ledger)
++            );
+             assert_eq!(pool.snapshot(), held);
+             assert_eq!(pool.next_dirty, 0);
+-            assert_eq!(pool.alloc_zeroed(owner, &mut NoZero), Err(FrameError::Exhausted));
++            assert_eq!(
++                pool.alloc_zeroed(owner, &mut NoZero),
++                Err(FrameError::Exhausted)
++            );
+             mock.fail_on.set(None);
+             assert!(pool.clean_one(&mut ToggleZero(false)).unwrap());
+             assert_eq!(
+@@ -1052,8 +1062,18 @@ mod tests {
+                 }
+             );
+             assert!(!pool.clean_one(&mut NoZero).unwrap());
+-            assert_eq!(pool.alloc_zeroed(owner, &mut NoZero), Err(FrameError::Exhausted));
+-            assert_eq!(mock.log.borrow().iter().filter(|x| x.0 == "cleaned").count(), 1);
++            assert_eq!(
++                pool.alloc_zeroed(owner, &mut NoZero),
++                Err(FrameError::Exhausted)
++            );
++            assert_eq!(
++                mock.log
++                    .borrow()
++                    .iter()
++                    .filter(|x| x.0 == "cleaned")
++                    .count(),
++                1
++            );
+         }
+     }
+ 
