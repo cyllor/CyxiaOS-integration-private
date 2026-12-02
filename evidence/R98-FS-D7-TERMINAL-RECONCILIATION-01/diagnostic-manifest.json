@@ -1,0 +1,84 @@
+{
+  "package_id": "R98-FS-D7-TERMINAL-RECONCILIATION-01",
+  "parent_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "base_sha": "d7b278fa97faaff11de7617051ee1cff1998b133",
+  "base_tree": "d656b4f9fc5cbe7d81d8925f954548efc8f7ec3e",
+  "candidate_tree": "805115edaffe26e7bd9730645f76462fda22827b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 主§9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13/F14 custody"
+  ],
+  "patch": {
+    "path": "patch.xz.b64",
+    "codec": "base64 then xz -dc",
+    "base64_bytes": 3688,
+    "blob": "2999dc17496756fc46a0c9be8f4abf53f1d1e1e0",
+    "xz_sha256": "290e0bbbe6031ac6c8d9d1a982787464399d320bda5a7fbd607063b22cb66192",
+    "decoded_bytes": 9442,
+    "decoded_sha256": "d548aafd9c3a9bd6a0cae04c0e53608e86f20b46e7ffddf050658eba46d2ff69"
+  },
+  "files": [
+    "crates/kernel-core/src/security/file_mount_v1.rs",
+    "crates/kernel-core/src/security/snapshot_mount_v1.rs",
+    "crates/kernel-core/src/security/snapshot_protection_tx_v1.rs"
+  ],
+  "green_log": {
+    "path": "final-green.log",
+    "bytes": 2417,
+    "sha256": "bcce276560f7f44c47001f3e37d95fd609fb6b0beb081c9a5ca73891b0077476"
+  },
+  "complete_archive": {
+    "location": "current conversation attachment only; NOT fully persisted to private repository",
+    "name": "R98-FS-D7-terminal-reconciliation-complete.tar.xz",
+    "bytes": 35596,
+    "sha256": "584ba2bff24f19cffd2c5aa79fb00feccaea9c8b733fa0330735bed8372f8670"
+  },
+  "results": {
+    "red": {
+      "baseline": "R94 partial",
+      "cases": 6,
+      "failed": 1,
+      "exit": 134,
+      "log_sha256": "48a87e43681e72ee6ad38d74523a473378e213c1770da6474eaa5aabf57704e5"
+    },
+    "green": {
+      "cases": 6,
+      "failed": 0,
+      "exit": 0,
+      "writes_4KiB": 188,
+      "sync_data": 132,
+      "injected_read_faults": 4
+    },
+    "negative": {
+      "cases": 2,
+      "exit": 0,
+      "synthetic_watermark_case": true
+    },
+    "core": {
+      "passed": 768,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0,
+      "log_sha256": "c79ad9914d3395cc839912b82fd96c6cd6ec42063361c0d8aadfc9fe2a837235"
+    },
+    "adjacent": {
+      "passed": 24,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "remaining": [
+    "Full private log and probe handoff incomplete; do not integrate",
+    "Host file-backed synthetic media and mock authorization, not physical power loss; simulated same-boot carry, native writer reopening not proved",
+    "R97 early authorization/watermark and RESTORE coordination remains blocked",
+    "Actual FILE_AUTH native gate and fresh independent OPEN not verified"
+  ]
+}
