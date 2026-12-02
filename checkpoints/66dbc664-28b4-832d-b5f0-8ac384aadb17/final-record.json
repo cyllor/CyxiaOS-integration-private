@@ -1,0 +1,98 @@
+{
+  "round": "R99",
+  "date": "2026-12-03",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "start_dev": "daa0fdf2f6ca77922f095908e8be8b135d6ff47c",
+  "end_dev": "cb2b83b250b97c6263426e0ea128f8acb1d63998",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "prior_ci": {
+    "run": 46981011422,
+    "success": 7
+  },
+  "packages": [
+    {
+      "id": "R99-MAIN-RECOVERY-ROSTER-01",
+      "pr": 183,
+      "head": "f3e33776636746676a83f1e9cb418f1a1dfd6f61",
+      "tree": "0e31c714530670549f7b310bba8fd442fd7fea77",
+      "merge": "cb2b83b250b97c6263426e0ea128f8acb1d63998",
+      "ci": 46990118399,
+      "ci_success": 7,
+      "postmerge_ci": 46991394503,
+      "patch_sha256": "a8afdaf4e93614327c6ddce7d9aa31ad47f95e9845afb35d4c3feb284014f870",
+      "red_false_accepts": 5,
+      "green_cases": 10,
+      "regression": 213,
+      "state": "L1_MERGED",
+      "signed_runtime_replay": "NOT_RUN"
+    },
+    {
+      "id": "R99-MAIN-HAL-DEVICE-CLASS-01",
+      "pr": 184,
+      "head": "69aeda242fb02d35d5b83358e03ec316ed23231c",
+      "tree": "c99d6e5a1dadb3190f9d3382ffe880998579683e",
+      "ci": 46991045441,
+      "ci_success": 3,
+      "patch_sha256": "353ffb0e1eb38d8fb4504dc30a22827b9af9530fb0c1b1e6a205714c3f1710db",
+      "red_pass": 66,
+      "red_fail": 1,
+      "green_pass": 214,
+      "native_runs": 16,
+      "native_rejects": 4,
+      "native_original_accepts_conflict": 4,
+      "native_controls": 8,
+      "state": "DRAFT_RECHECK_COMBINED_TREE_REQUIRED",
+      "signed_runtime": "NOT_RUN",
+      "hardware": "NOT_RUN"
+    }
+  ],
+  "F12_private_archive": {
+    "commit": "aada3017da1c77059d5d05b45e11c7179f23d5bc",
+    "bytes": 7848,
+    "sha256": "085458cadced9ede731f002b69a17632225e4191dc50925f81b69a9bfee90e26",
+    "parts_verified": 4,
+    "replay": "NOT_RUN",
+    "integrable": false
+  },
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal_closure": 0
+  },
+  "F14": {
+    "artifact": 15660957035,
+    "boot_lock_ns": 28640,
+    "target_lock_ns": 2656,
+    "boot_irq_off_ns": 40704,
+    "bridge_overruns": 4,
+    "bridge_max_ns": 16889456,
+    "policy_lock_budget_verified": false
+  },
+  "design_verified": 19,
+  "cluster_files": 89,
+  "cluster_removed": 0,
+  "L1_merges": 1,
+  "L2_merges": 0,
+  "L3_closure": 0,
+  "G0": "PENDING_REVIEW",
+  "G1": "NOT_READY",
+  "G4-QEMU": "NOT_RUN",
+  "G5-ARCH": "NOT_RUN",
+  "status": "DRAFT",
+  "archive": {
+    "name": "CyxDev-R99-evidence.zip",
+    "bytes": 1100481,
+    "sha256": "fc5b179b0c16fe8421fd488f6f926d85f2f8c517395f62759c196391cb5a628b",
+    "verified_files": 190,
+    "private_full_upload": false,
+    "cross_task_access": "UNCONFIRMED"
+  },
+  "limitations": [
+    "No full signed production replay or physical verification.",
+    "Toolchain inner hashes verified; six outer metadata queries rejected.",
+    "Direct Git DNS failure; exact source recovered by Actions artifacts.",
+    "Private checkpoint is not authorization or proof of exclusive execution."
+  ]
+}
