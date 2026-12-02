@@ -1,0 +1,96 @@
+{
+  "state": "PARTIAL_RAW_TEXT_RECOVERY_FULL_BINARY_READBACK_REQUIRED_DO_NOT_INTEGRATE",
+  "package_id": "R82-HAL-FDT-STATUS-RESERVATION-01",
+  "diagnostic_id": "R83-HAL-FDT-LATEST-HEAD-DUAL-RAM-RECHECK-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "base_tree": "dc6a352ae98c89292f548e56cd5b93b297036cd0",
+  "candidate_tree": "d6d6a383f25775c5e7537087c75e17ad38a48fcf",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "patch": {
+    "parent": "ef55cb09516a385b31b7272d4bfe8374956d7f06",
+    "path": "candidates/R82-HAL-FDT-STATUS-RESERVATION-01/patch.diff",
+    "length": 9790,
+    "sha256": "77af06ff03b0d8d924bc59ab38f6a10ab76064c3ddda9bd42d9f535cd220adeb"
+  },
+  "r82_original_archive": {
+    "file_id": "file_00000000d0a0820b8f6e20f19291b4af",
+    "length": 740292,
+    "sha256": "73fd680d75bf71beb40f8f3bfaaf6b38b37be7dc98c20593068a2ffff1962a0e",
+    "manifest_members_verified": 362,
+    "cross_task_readability": "UNCONFIRMED"
+  },
+  "r83_archive": {
+    "name": "CyxiaOS-R83-HAL-FDT-LATEST-HEAD-DUAL-RAM-evidence.tar.xz",
+    "length": 1556560,
+    "sha256": "b44cb337ad499abc387f1c9be6f53f641623a02aba335a6081e2f8203b95ee05",
+    "manifest_members_verified": 434,
+    "handoff_sha256": "4a486aa8367205cacf942dc4f4e249e36e694efba0f2c0ba0022757a34bfc06f",
+    "audit_sha256": "745f4677e073e30ccc4a748c9e5954059f6dc1a2b3309d3411d0dc13286aba16",
+    "storage": "conversation artifact; private binary transfer NOT_COMPLETE"
+  },
+  "recovered_r82_text_files": [
+    {
+      "name": "handoff.json",
+      "id": "file_00000000f570821298cbaa05b5d1920b",
+      "length": 3126,
+      "sha256": "bb6fe4ed58d0df888166697756b89190e3ce54997bf47d187246a51ed0e480aa",
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r83-text-recovery/handoff.json"
+    },
+    {
+      "name": "commands.txt",
+      "id": "file_00000000b808820b9aa41fa96dd2e3c0",
+      "length": 3883,
+      "sha256": "23cd68e1ded6d472a53c991a31edfe874aaf124d454a156129f7e1463fd0aadb",
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r83-text-recovery/commands.txt"
+    },
+    {
+      "name": "base-recheck.json",
+      "id": "file_000000003a3c8212a76027ea564bc8ae",
+      "length": 2437,
+      "sha256": "c6ab3f6bede7022a14f79337fe6cd2da27d4cbd34b56eeebad1b1f52e0f139c5",
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r83-text-recovery/base-recheck.json"
+    },
+    {
+      "name": "candidate-recheck.json",
+      "id": "file_00000000fcb8821183dc514346e4a32b",
+      "length": 6879,
+      "sha256": "cb6ce9d70adeed17195d9ed93921191ddca0a14ff0430b90afcea8b300d508e8",
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r83-text-recovery/candidate-recheck.json"
+    },
+    {
+      "name": "red.log",
+      "id": "file_00000000ff78820b96683ff87c00b93d",
+      "length": 105746,
+      "sha256": "67a9d894f63f42d879c829f9ff2b39a18a904c59752bfe2238c569329de3caa4",
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r83-text-recovery/red.log"
+    }
+  ],
+  "host": {
+    "default": 62,
+    "prototype_memory": 62,
+    "large_memory": 63,
+    "failed": 0,
+    "ignored": 0
+  },
+  "native": {
+    "new_runs": 28,
+    "new_positive": 12,
+    "new_reject": 16,
+    "ram_1024_runs": 18,
+    "ram_256_runs": 10,
+    "qmp_pairs": 336,
+    "lifecycle_events": 84,
+    "frames": 180,
+    "old_rechecked_runs": 24
+  },
+  "builds": {
+    "arm_256": 0,
+    "arm_1g": 0,
+    "x86": 0,
+    "x86_boot": "NOT_RUN"
+  },
+  "formal_closed": 0,
+  "prohibition": "No integration on this receipt alone; main must read full original binary archives or independently produce and accept equivalent mandatory evidence, reconcile current HEAD and actual authorization."
+}

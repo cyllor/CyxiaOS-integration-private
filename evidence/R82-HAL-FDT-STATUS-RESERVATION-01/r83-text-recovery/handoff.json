@@ -1,0 +1,86 @@
+{
+  "package_id": "R82-HAL-FDT-STATUS-RESERVATION-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "d532ee37bdabc1d6c0de946f89cc0c21893e0de3",
+  "base_tree": "698089421f9101781a444e0ec7a6eedeaef16641",
+  "dispatch_base": "b591cfaa1f520d93fc2e998d383e94c9ca45c481",
+  "candidate_tree": "b4e5e4817aa7fe1094d4291113c41e793e5cdd1d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F01 主§2.1/2.1.2; SAD-00 主§1.4; F03 主§9.1 and SEC-M14; F08 SEC-D02; F15 startup and evidence gates",
+  "design_hashes": {
+    "index": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+    "map": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+    "manifest": "b00a3f60efb194257327f94c31d9356acbcb569e0855b5e057df9c5b919879cc"
+  },
+  "files": {
+    "crates/platform-virt/src/fdt.rs": {
+      "pre": "3dd2c93fbd4631256feb0103c58d76a81fcfcd8f",
+      "post": "365ead7ed5170e2839a9db675fb8bd1bd91eaf0c"
+    },
+    "crates/platform-virt/tests/fdt.rs": {
+      "pre": "db7ac28f9d0429a3f155dd27879229558bc868ec",
+      "post": "20df7aa62afd804a5772db9e48b44f9e4e6b57d8"
+    }
+  },
+  "authority": "existing fixed-profile reserved-memory status and container identity validation only; R69 L1 predecessor; no ABI/budget/shared object change",
+  "patch": {
+    "path": "patch.diff",
+    "length": 9790,
+    "sha256": "77af06ff03b0d8d924bc59ab38f6a10ab76064c3ddda9bd42d9f535cd220adeb"
+  },
+  "ci_base": {
+    "id": 46823521081,
+    "success": 7
+  },
+  "red": {
+    "pass": 52,
+    "fail": 6,
+    "ignored": 0,
+    "exit": 101
+  },
+  "green": {
+    "default": 62,
+    "prototype": 62,
+    "large": 63,
+    "fail": 0,
+    "ignored": 0,
+    "exits": [
+      0,
+      0,
+      0
+    ]
+  },
+  "native": {
+    "base": 6,
+    "base_unexpected_accept": 6,
+    "candidate": 18,
+    "positive": 8,
+    "negative_reject": 10,
+    "QMP_pairs": 288,
+    "events": 72,
+    "UART_frames": 210,
+    "scope": "256 MiB SMP fixture, no signed production or physical proof",
+    "base_elf_sha256": "4eccb0436a094eec7d4ffadbc11b3e32041b3db6cdab647141d15d56bc1f1f7c",
+    "candidate_elf_sha256": "e432346c18e1fd7346e3d7ae04507e06a43bf8dc689a975022314560891fd70b"
+  },
+  "x86_build": {
+    "exit": 0,
+    "elf_sha256": "d647a7427f667a9fa533ac22763449fad04f1e2ab7faaa556cbfbf311f4d892e",
+    "boot": "NOT_RUN"
+  },
+  "not_run": [
+    "1 GiB native candidate",
+    "full signed production path",
+    "full candidate CI/workspace",
+    "physical hardware",
+    "formal proof"
+  ],
+  "policy": "okay/ok enable, disabled disables, absent inherits; malformed strings fail String; other statuses fail Unsupported conservatively; ambiguous noncanonical or duplicate/nested reserved-memory container rejected Structure; unknown status semantics not frozen. Missing ranges, mismatched cell widths and boot arena overlap not changed.",
+  "failures": [
+    "RED expected 6 failures",
+    "first native wrapper timeout; retained incomplete logs; resume completed all 24"
+  ],
+  "formal_closed": 0,
+  "state": "CANDIDATE_VERIFIED_PENDING_MAIN_REVIEW"
+}

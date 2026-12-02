@@ -1,0 +1,317 @@
+{
+  "rows": [
+    {
+      "run": "native-control",
+      "case": "control",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "native-disabled-child",
+      "case": "disabled-child",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "native-disabled-parent",
+      "case": "disabled-parent",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "native-enabled-dynamic",
+      "case": "enabled-dynamic",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "Unsupported",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "native-malformed-child",
+      "case": "malformed-child",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "String",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "native-malformed-parent",
+      "case": "malformed-parent",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "String",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "native-missing-nul",
+      "case": "missing-nul",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "String",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "native-noncanonical-container",
+      "case": "noncanonical-container",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "Structure",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "native-static",
+      "case": "static",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "1",
+        "0x44000000+0x1000",
+        "0x44001000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "patched-control",
+      "case": "control",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "patched-disabled-child",
+      "case": "disabled-child",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "patched-disabled-parent",
+      "case": "disabled-parent",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "patched-enabled-dynamic",
+      "case": "enabled-dynamic",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "Unsupported",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "patched-malformed-child",
+      "case": "malformed-child",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "String",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "patched-malformed-parent",
+      "case": "malformed-parent",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "String",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "patched-missing-nul",
+      "case": "missing-nul",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "String",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "patched-noncanonical-container",
+      "case": "noncanonical-container",
+      "platform_ok": false,
+      "fixture_pass": false,
+      "frames": 0,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "Structure",
+        "-",
+        "-",
+        "-"
+      ],
+      "unwind_symbol_confirmed": true
+    },
+    {
+      "run": "patched-static",
+      "case": "static",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "1",
+        "0x44000000+0x1000",
+        "0x44001000"
+      ],
+      "unwind_symbol_confirmed": false
+    }
+  ],
+  "qmp_pairs": 216,
+  "events": 54,
+  "frames": 120,
+  "unwind_range": [
+    "0xffffffc040289ed8",
+    "0xffffffc040289f20"
+  ]
+}

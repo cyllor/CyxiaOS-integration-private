@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "run": "native-malformed-child",
+      "case": "malformed-child",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "native-malformed-parent",
+      "case": "malformed-parent",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "native-noncanonical-container",
+      "case": "noncanonical-container",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "patched-malformed-child",
+      "case": "malformed-child",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "patched-malformed-parent",
+      "case": "malformed-parent",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    },
+    {
+      "run": "patched-noncanonical-container",
+      "case": "noncanonical-container",
+      "platform_ok": true,
+      "fixture_pass": true,
+      "frames": 15,
+      "qmp_pairs": 12,
+      "events": 3,
+      "original_properties": 240,
+      "host_parse_guest_dtb": [
+        "OK",
+        "0",
+        "",
+        "0x44000000"
+      ],
+      "unwind_symbol_confirmed": false
+    }
+  ],
+  "qmp_pairs": 72,
+  "events": 18,
+  "frames": 90,
+  "unwind_range": [
+    "0xffffffc040289ed8",
+    "0xffffffc040289f20"
+  ]
+}
