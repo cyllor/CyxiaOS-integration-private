@@ -1,0 +1,95 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "replay_id": "R81-PHYS-R57-EXACT-CARGO-NATIVE-REPLAY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "dda3d84c-c194-8321-9e18-9429d620941f",
+  "base_sha": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+  "base_tree": "cc768a301d9a9db6d2f3b91d41583fc88baafbca",
+  "source_artifact": 15572655947,
+  "source_ci": 46813773525,
+  "source_ci_success": "7/7",
+  "candidate_tree": "0d33469cf3d5e407d3b3cd0770e73ef367aa191a",
+  "red_tree": "4393d969c1410dda7979ce16e475b83bf1dd85d2",
+  "formatted_tree": "983a9df40d11ff5b842ebfada4fc3e975fc8dec2",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 main 9.1 SEC-M03/M04/M06/M07/M13/M14",
+    "F08 SEC-D04/D14",
+    "F12 main 7.5.1/7.5.2/7.5.6"
+  ],
+  "design_original_sha256": "5/5 matched; OOXML parsed CRC 75/75, 18 tables, 137 rows",
+  "authorized_files": [
+    "crates/kernel-core/src/frames.rs",
+    "crates/kernel-core/src/frame_meta_v0199.rs"
+  ],
+  "original_patch": {
+    "commit": "1239821ca2247ab4e901d42fcc2e0b38c6a47d1b",
+    "path": "candidates/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/patch.diff",
+    "bytes": 19207,
+    "sha256": "cc9000578e23ff67180d24b1236ae93e8e763e1ef47ce3b30ab023deb2ee2550",
+    "blob": "1ff803d215b3b388d736515dc35ed10f840a8863"
+  },
+  "format_supplement": {
+    "commit": "7cd265f862ede686b839e14f4c06b59ada65c909",
+    "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R81/format-only.patch",
+    "bytes": 3132,
+    "sha256": "789a3a53afdd4961650beb097739f134c1ca918ac1eadfb5aea22c33d4197c2d",
+    "blob": "3449d8d547211303784b40c83620f4395b6da4ad",
+    "note": "Test formatting only; cargo fmt exit0 and isolated 57/57. Full cargo/native ran on original patch tree."
+  },
+  "actual": {
+    "isolated_red": "exit101 52 pass 5 fail",
+    "isolated_green": "exit0 57/57",
+    "cargo_library": "exit0 771/771",
+    "cargo_adjacent": "exit0 15+39/54",
+    "arm_core_check": 0,
+    "x86_core_check": 0,
+    "arm_smp_build": 0,
+    "arm_resident_build": 0,
+    "arm_frame_pool_build": 0,
+    "x86_build": "exit0 BUILT_NOT_RUN",
+    "python": "exit0 137/137",
+    "strict_trace": "exit0 HOST82 FIXTURE45 GAP0, not acceptance",
+    "desktop": "base/candidate exit0 each; terminal release still lacks cleanup progress",
+    "boundary": "3 counterexamples reproduced; 60/60 diagnostic pass is not repair",
+    "initial_failures": [
+      "first cargo full build timed out",
+      "original rustfmt exit1",
+      "first ARM frame-pool build exit101 absent guest",
+      "initial QEMU --version exit127 missing libfdt and libslirp; recovered"
+    ]
+  },
+  "native_qemu": {
+    "scope": "native-v020-production-skeleton",
+    "qemu_version": "10.2.2 patched",
+    "qemu_artifact": 15573006495,
+    "qemu_sha256": "35ffaec7873165a7fb4bc7e92c4ee8c7f9f3386e126b89f41910a209e2311b6f",
+    "elf_sha256": "20e70da106052a6e44226d07029c9fb9db9f6c404e0dc01f8d1363680c1cc4c6",
+    "source_manifest_sha256": "2ad1d09cdba1a1d7fa4de8bd99d155200759f7bb788758b0a8586fbef1a3e531",
+    "source_manifest": "147/147 actual hashes matched",
+    "evidence": "10/10 actual hashes matched",
+    "serial": {
+      "commit": "d4927a36db9dd096de31551a6f47a3a85c1b1397",
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R81/serial.txt",
+      "bytes": 2895,
+      "sha256": "95379b92898413386e200c2e08cddbda1f85e297af1334caa6697bf87777f87f",
+      "blob": "008f3a3a171c9d4dfb3a47c6c882a9ae196327cc"
+    },
+    "exit": 0,
+    "w14": "V020_W14_FRAME_POOL a=1 b=4 c=4",
+    "ordinary_generation_only": true,
+    "revoke_completion_simulated": true,
+    "full_authority": false,
+    "real_models": false,
+    "policy_lock_overruns": 3,
+    "physical": "NOT_RUN"
+  },
+  "complete_archive": {
+    "filename": "CyxiaOS-R81-PHYS-R57-EXACT-CARGO-NATIVE-REPLAY-01.tar.xz",
+    "bytes": 140408,
+    "sha256": "586c86489d83bf26dc5150625de1db860f99a3f816a46cdb0633f6217221d76e",
+    "verified_members": 97,
+    "storage": "conversation attachment only; whole archive NOT copied to private GitHub; cross-task access to whole archive unconfirmed"
+  },
+  "conclusion": "Existing R57 candidate only. No new production patch, no public repo writes or CI triggers. L1/L2/L3 not declared. Main must independently evaluate remaining terminal cleanup liveness, invalid recorder callback, legacy max-dirty zero failure, lower-address zero failure, Memory/RuntimePool and paired F12 boundaries. Hardware DMA/TLBI/zero proof NOT_RUN. No formal closure."
+}
