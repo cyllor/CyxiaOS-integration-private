@@ -1,0 +1,35 @@
+{
+  "package_id": "R84-F14-PRIVATE-LOCK-NEGATIVE-d86c4b5e",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "d86c4b5e-2010-8332-9ad6-ea42eb5bb791",
+  "classification": "DIAGNOSTIC_DEBUGGER_FAULT_INJECTION_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d532ee37bdabc1d6c0de946f89cc0c21893e0de3",
+  "last_observed_head": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "ci_source": "a41c488b7216fa27ee4bdd4924c5dde346a1fe16",
+  "ci_tree": "698089421f9101781a444e0ec7a6eedeaef16641",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "meter_blob": "714d4f9e78006b1f4fa153cc9306e833bee4f1e2",
+  "files": [
+    {
+      "path": "witness-raw.b64",
+      "bytes": 6684,
+      "sha256": "325308834b9cc1108f3572a2f50b630c6f227c8063751a36cc3dc2af7801783c",
+      "decoded_bytes": 5012,
+      "decoded_sha256": "ac6d110d401fa21d5a4a6919c52eca0f41e7cddea592f2c67a69bd2be7310018",
+      "blob": "9e9eb0cae0e20fea7b79af7765f9549fa76bafc5",
+      "scope": "All 8 raw RSP transaction logs, raw serial and stderr logs, exact machine body and identity."
+    },
+    {
+      "path": "replay-code.b64",
+      "bytes": 8384,
+      "sha256": "657c3efee731f7e996c4a912fae357e1e558ee9650af5eae29499c9ef9c8cae6",
+      "decoded_bytes": 6288,
+      "decoded_sha256": "77dcd6d40013aa675564d391c7257780863e5e70864ababd8657b5189909aca8",
+      "blob": "359494b4690a8b5d8c436813715a3aab602b438a",
+      "scope": "Exact probe/replay/test Python, commands, 14-test raw log."
+    }
+  ],
+  "replay": "Decode both base64 files as tar.xz and extract into same isolated directory; python -B private_lock_replay.py {control,busy,stale,clock}{1,2}; python -B -m unittest -v test_private_lock_replay.py. --require-all-raw-return must exit 1.",
+  "limits": "Only private boot scratch object or its returned tick is deliberately changed under QEMU debugger; no registered authority mutation, no normal startup completion, no genuine timer hardware fault or physical timing. Full host regression/traceability logs are separate in conversation evidence ZIP. No patch, no formal closure."
+}
