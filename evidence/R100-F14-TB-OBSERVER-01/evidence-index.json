@@ -1,0 +1,71 @@
+{
+  "package_id": "R100-F14-TB-OBSERVER-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "SELECTED_RAW_DIAGNOSTIC_WITNESSES_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "cb2b83b250b97c6263426e0ea128f8acb1d63998",
+  "tree": "0e31c714530670549f7b310bba8fd442fd7fea77",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.2/3.5",
+    "F14 main 8.14/10",
+    "F15 main 11.6/11.6.1"
+  ],
+  "elf_sha256": "3b0d779166978033a079a4b1f64d8e8835d7013accc9f920c05e865c65620085",
+  "qemu_sha256": "8b402229b1ad934054ef61d05a1ee61c24920dc14eb41ad4a92085beb19e1ddc",
+  "archive": {
+    "path": "core.tar.xz.b64",
+    "base64_bytes": 4984,
+    "base64_sha256": "5d9d7b0f256572223f927f27c944245e3d18ddfb38320903a373a58c3f044919",
+    "decoded_bytes": 3736,
+    "decoded_sha256": "e64bfad316e8254a72020d49bcadb5d6ed674484ff3dd349583854e9466ae3d3",
+    "files": [
+      {
+        "path": "pair-1/rsp.jsonl",
+        "bytes": 3110,
+        "sha256": "6602fb37c87e56b464510e9ab22aafac129e73739bef6281e9a040bb8071e481"
+      },
+      {
+        "path": "pair-1/serial.bin",
+        "bytes": 2119,
+        "sha256": "d0b6af56ff1b3637c88c921b7178d2d38ce669ec5ac5a4221a73942e0669c3b9"
+      },
+      {
+        "path": "pair-1/result.json",
+        "bytes": 6266,
+        "sha256": "ddf3979ee8079bcf1676c310245b82db9d75fd48af4245d222dfce1c5e7ef4a5"
+      },
+      {
+        "path": "target-1/rsp.jsonl",
+        "bytes": 2037,
+        "sha256": "03364840ea93da342a20fdaa2e357fb19de6a072784f0656d330498bbfe223c3"
+      },
+      {
+        "path": "target-1/serial.bin",
+        "bytes": 2115,
+        "sha256": "c63b7302db9f8267d6968d32385b3b59c7e97eca83a22bdfc4b69104f8d9eb37"
+      },
+      {
+        "path": "target-1/result.json",
+        "bytes": 4621,
+        "sha256": "cb4584556a46567581759b701bfb47df479a45b65bae778775fc5717aae9f323"
+      },
+      {
+        "path": "sep-1/rsp.jsonl",
+        "bytes": 2818,
+        "sha256": "0dacebdb3c585a4980d7b97dc18a658ccc6644e7f91c486a3ed54f0c63375581"
+      },
+      {
+        "path": "sep-1/serial.bin",
+        "bytes": 2116,
+        "sha256": "d0ca46bc224d47c177997034e43bce19b70d9c7f9d97027d98c4ff3c68e1624c"
+      },
+      {
+        "path": "sep-1/result.json",
+        "bytes": 5768,
+        "sha256": "3ad7ed171af03289906d8e589be7d7349a8b9e0bbc965dd44d6c7424a5a28516"
+      }
+    ]
+  },
+  "limitations": "Three representative debugger captures, not full experiment delivery. Other 13 debugger runs, 3 non-debug runs, full TCG traces, tools and tests remain in downloadable local evidence. No patch, no production changes, no physical performance claim, no formal acceptance."
+}
