@@ -1,0 +1,50 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R87-F12-ROOT-INVENTORY-REGISTRATION-MODES-BOUNDARY",
+  "state": "HOLD_DIAGNOSTIC_ONLY_DO_NOT_INTEGRATE",
+  "base_sha": "3aeaf27d2e53537257d0524f0e1a3b349d2fd497",
+  "base_tree": "69e2ad884916bddc74a2b452e1b7477b81313776",
+  "candidate_tree": "f5e96f1c156e3547ab76f8410834734a24cf7de9",
+  "diagnostic_tree": "d3fbe115bc6b60b55ea529f9465bbbb498c1e114",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 7968,
+  "archive_sha256": "40f8c248ae33d9394deb0a3cbe6059af02159b47278aa4c5bd0773e449806de6",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "blob": "60166847bd9cf021d76ae787e2f3da41a4f1336d",
+      "bytes": 2300,
+      "sha256": "910b96482fa4fdfe13372b14259e9a7e1c37cf2d80df47f3c06b2c1ca74eb7f3"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "blob": "36cf7a3f950d2ed5a8337d8b8cc6e8e6d150ea2c",
+      "bytes": 2300,
+      "sha256": "c967e12c920fc20f44eb268114d34c19ac995d9c6fb27f4535c0eb92e4f79167"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "blob": "670c294cb32d3215dd2ffbe2b0e0c0e070164442",
+      "bytes": 2300,
+      "sha256": "8a00b671d16c13b65b46bb018d091357590fd5be3a5921c39f82a308a39394ef"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "blob": "6f80e83a81a56a624cd1d20bb6c1999ac5880c12",
+      "bytes": 1068,
+      "sha256": "86661f21d77591d325069bf9c35b8c7acd56704d760f623cd58582a96bfd4bcc"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json"
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "blob": "347497664adcfc7e6c302d2c308762a212784d8c"
+  },
+  "note": "Diagnostic only; concatenate parts in order and verify SHA256. No new candidate or production changes. Original hold manifest remains unchanged."
+}
