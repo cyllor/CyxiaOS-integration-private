@@ -1,0 +1,111 @@
+{
+  "diagnostic_id": "R97-PHYS-R84-FULL-CARGO-W14-REPLAY-01",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "base_sha": "d7b278fa97faaff11de7617051ee1cff1998b133",
+  "base_tree": "d656b4f9fc5cbe7d81d8925f954548efc8f7ec3e",
+  "candidate_tree": "ec8d7f5797aae0cf7564d41b6fcca9bfcbea40ae",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "new_patch": null,
+  "existing_patch": {
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "bytes": 39640,
+    "ref": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "index_path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json"
+  },
+  "archive": {
+    "ref": "8459b2ef323ae9e62c70f551dd289d9ec99a851f",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R97/replay.b64.part00",
+        "bytes": 4096,
+        "sha256": "abb6a2baabd680a590d8512837d65f181e0bd32b04eab54e3ad65dfadb63b81f",
+        "git_blob": "8c53f5dcda70dbeb4edd9686d06f92b2c0a60601"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R97/replay.b64.part01",
+        "bytes": 4096,
+        "sha256": "8e363aed911d92d67baf9b05a26db0f1c496db53862b51a55f6d431af9f2b8a6",
+        "git_blob": "4e41d9b3f2640dbb3a23bfc9a676f263da963c21"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R97/replay.b64.part02",
+        "bytes": 4096,
+        "sha256": "443b5a31afd2bfc76de87df9c52462fcc84b48b2d9e5d26b6d1bcc689fc7963f",
+        "git_blob": "811ecf01948babec2652b6a1720c50d2c159e79d"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R97/replay.b64.part03",
+        "bytes": 4096,
+        "sha256": "5a0ddbbe3f9be559719418c7bc9692d31dd91e236d0e0d042c8ae95c850ff580",
+        "git_blob": "30aa76a674723738b80c54509f2464f853c33a59"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R97/replay.b64.part04",
+        "bytes": 4096,
+        "sha256": "31fb2f537a107881314ec1fbadab8b3ff3f909cf8921008709930d68350b2b9a",
+        "git_blob": "e8aa0132d4130658b09898443d5e838bf7ab2b0a"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R97/replay.b64.part05",
+        "bytes": 3964,
+        "sha256": "16464f7ff4c4c1cc756e64ccd6d8cbdeb680fdb771ed9b3ce864f9c9cc736577",
+        "git_blob": "edc8ceac9f2baffe5c21d35c0ab19d3c8739157c"
+      }
+    ],
+    "base64_bytes": 24444,
+    "bytes": 18332,
+    "sha256": "5a1923eb735e6a94d7fee9cbfaa044d66e56c51f1eeee072d5589adfabe04a33",
+    "format": "concatenate parts 00..05 (no newline), base64 decode, tar.xz"
+  },
+  "restore": {
+    "command": "python restore.py HOST_ARTIFACT.zip QEMU_ARTIFACT.zip OUTPUT_DIR",
+    "host_artifact": 15655070458,
+    "host_sha256": "667079d11ad94d80eb081180905b2e80fb5e18af0924817259241d115029ea8d",
+    "qemu_artifact": 15655351316,
+    "qemu_sha256": "e7f211d15b6d7d9cfff09c07ba0d60d63022743bec32088f2506c8c429e0c4ca",
+    "local_restore_verified_files": 13,
+    "limitation": "requires the exact Actions ZIPs for byte-identical raw log reconstruction; complete direct raw logs also in conversation attachment"
+  },
+  "results": {
+    "cargo_candidate": {
+      "pass": 994,
+      "fail": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "baseline_ci": {
+      "pass": 986,
+      "fail": 0,
+      "ignored": 1,
+      "run_id": 46970117968
+    },
+    "w14": {
+      "scope": "native-v020-production-skeleton",
+      "frame_pool_mode": true,
+      "exit": 0,
+      "words": [
+        1,
+        4,
+        4
+      ],
+      "uart_frames": 70,
+      "lost": 0,
+      "corrupt": 0,
+      "policy_lock_budget_verified": false
+    },
+    "x86": "BUILT_NOT_RUN",
+    "candidate_required_ci": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "remaining": [
+    "main integration review",
+    "desktop retirement scheduling",
+    "shared proof identity",
+    "final generation native fault injection and physical DMA/TLBI/zero proof"
+  ]
+}
