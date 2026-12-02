@@ -1,0 +1,37 @@
+{
+  "F01": {
+    "sha256": "69cca1aea360db22edab45cb6b1510df732c93233b3cd46304ad05469ea7358b",
+    "zip_members": 25,
+    "body_paragraphs": 61,
+    "tables": 8,
+    "table_rows": 68
+  },
+  "F08": {
+    "sha256": "d067f5b2f07889187d9848982e14022cb5f7afb909c0abfb985216020fc3fc9c",
+    "zip_members": 25,
+    "body_paragraphs": 62,
+    "tables": 6,
+    "table_rows": 48
+  },
+  "F11": {
+    "sha256": "bf8c18d55f923c9795fffc14efc2db499b87088a5214e7677b2ec1b89fe8b9a6",
+    "zip_members": 25,
+    "body_paragraphs": 108,
+    "tables": 16,
+    "table_rows": 180
+  },
+  "F14": {
+    "sha256": "abba93003b7edae3c01528212daf16e8c273c34e8a8134a422c468bc1ae40683",
+    "zip_members": 25,
+    "body_paragraphs": 20,
+    "tables": 5,
+    "table_rows": 40
+  },
+  "F15": {
+    "sha256": "1205f2a0fc1302347bbe3679a7f7430a768260d18996e2498fe685f4e1cb7b38",
+    "zip_members": 25,
+    "body_paragraphs": 70,
+    "tables": 15,
+    "table_rows": 158
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "anchors": [
+    {
+      "git_blob": "2014af1dd298f6857d84b82ffb36491b0b07d6cc",
+      "lines": [
+        89
+      ],
+      "path": "kernel/Cargo.toml",
+      "sha256": "470c666271ab7cc2b2cf05c37eaff493f15fe860344d41521c0f0061835c315e",
+      "tag": "signed_profile"
+    },
+    {
+      "git_blob": "0f8148884eb0de1403414cd5e4617e34f02087d4",
+      "lines": [
+        17,
+        47
+      ],
+      "path": "kernel/build/startup_catalog.rs",
+      "sha256": "17faa08a9f66ec7b845169e1cd6c02be9e2721c76001c139c96ea0bcf120b860",
+      "tag": "signed_cfg"
+    },
+    {
+      "git_blob": "18886b6ce27cb2830b4e2c8fb47d79870c5d4c4f",
+      "lines": [
+        1213
+      ],
+      "path": "kernel/src/arch/aarch64/production.rs",
+      "sha256": "26a7648b407f015b4150fe048131e4b582595109be8b1b6fb8bb000a682948fb",
+      "tag": "signed_entry"
+    },
+    {
+      "git_blob": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+      "lines": [
+        36
+      ],
+      "path": "kernel/src/arch/aarch64/production/resident.rs",
+      "sha256": "9e4a66f29a048d2c36dfa781de78ca66b96d38b0ea2d4dd2395e7984d8638384",
+      "tag": "fixed_tx_limit"
+    },
+    {
+      "git_blob": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+      "lines": [
+        125
+      ],
+      "path": "kernel/src/arch/aarch64/production/resident.rs",
+      "sha256": "9e4a66f29a048d2c36dfa781de78ca66b96d38b0ea2d4dd2395e7984d8638384",
+      "tag": "fixed_tx_drain"
+    },
+    {
+      "git_blob": "5b487f56be46d78049ca349d40ea15061da2b8e3",
+      "lines": [
+        2640
+      ],
+      "path": "kernel/src/arch/aarch64/production/signed_resident.rs",
+      "sha256": "522b33ccbd615f0edc672fb79326b120a63b5b526035c28b4271f5d4797dbb76",
+      "tag": "signed_roster_drain"
+    },
+    {
+      "git_blob": "5b487f56be46d78049ca349d40ea15061da2b8e3",
+      "lines": [
+        2655
+      ],
+      "path": "kernel/src/arch/aarch64/production/signed_resident.rs",
+      "sha256": "522b33ccbd615f0edc672fb79326b120a63b5b526035c28b4271f5d4797dbb76",
+      "tag": "signed_steady_drain"
+    },
+    {
+      "git_blob": "5b487f56be46d78049ca349d40ea15061da2b8e3",
+      "lines": [
+        2841
+      ],
+      "path": "kernel/src/arch/aarch64/production/signed_resident.rs",
+      "sha256": "522b33ccbd615f0edc672fb79326b120a63b5b526035c28b4271f5d4797dbb76",
+      "tag": "fence_handoff"
+    },
+    {
+      "git_blob": "1c9db6f801dcc58af495a9903edacbbe1c66ee36",
+      "lines": [
+        58
+      ],
+      "path": "kernel/src/arch/aarch64/production/signed_control/native.rs",
+      "sha256": "f2ccaee7a1e06d269003394308eb175e102296e4d14d53d8f82be8ad1c5049b3",
+      "tag": "signed_native_domain"
+    },
+    {
+      "git_blob": "1c9db6f801dcc58af495a9903edacbbe1c66ee36",
+      "lines": [
+        294
+      ],
+      "path": "kernel/src/arch/aarch64/production/signed_control/native.rs",
+      "sha256": "f2ccaee7a1e06d269003394308eb175e102296e4d14d53d8f82be8ad1c5049b3",
+      "tag": "signed_target_registration"
+    },
+    {
+      "git_blob": "1c9db6f801dcc58af495a9903edacbbe1c66ee36",
+      "lines": [
+        353
+      ],
+      "path": "kernel/src/arch/aarch64/production/signed_control/native.rs",
+      "sha256": "f2ccaee7a1e06d269003394308eb175e102296e4d14d53d8f82be8ad1c5049b3",
+      "tag": "signed_desired_binding"
+    },
+    {
+      "git_blob": "6f6390070190fce24912246287b6fd67955ea1b2",
+      "lines": [
+        69
+      ],
+      "path": "kernel/src/arch/aarch64/production/signed_control/native/apply.rs",
+      "sha256": "2c9c1f3bf0f2a74cee57a710ae12370ae226c7022eb5c3f0dfcad61a275fcbae",
+      "tag": "signed_effect_executor"
+    },
+    {
+      "git_blob": "6f6390070190fce24912246287b6fd67955ea1b2",
+      "lines": [
+        138
+      ],
+      "path": "kernel/src/arch/aarch64/production/signed_control/native/apply.rs",
+      "sha256": "2c9c1f3bf0f2a74cee57a710ae12370ae226c7022eb5c3f0dfcad61a275fcbae",
+      "tag": "signed_effect_verify"
+    },
+    {
+      "git_blob": "68bdb4470eb52075d7799d90814a0c3dfe8e8ec6",
+      "lines": [
+        15
+      ],
+      "path": "crates/kernel-core/src/control_plane/d15_owner_v0199.rs",
+      "sha256": "e45d5b02c9d4ae2b50ed09fcb35aeaae1eaff78548c1c842e84f9a0c4011cf14",
+      "tag": "existing_d15_baseline"
+    },
+    {
+      "git_blob": "68bdb4470eb52075d7799d90814a0c3dfe8e8ec6",
+      "lines": [
+        17
+      ],
+      "path": "crates/kernel-core/src/control_plane/d15_owner_v0199.rs",
+      "sha256": "e45d5b02c9d4ae2b50ed09fcb35aeaae1eaff78548c1c842e84f9a0c4011cf14",
+      "tag": "existing_d15_retry_ns"
+    },
+    {
+      "git_blob": "9e62110c80926c0ed636a9069c2fde272581a05b",
+      "lines": [
+        86
+      ],
+      "path": "crates/kernel-core/src/control_plane/action_schema_v2.rs",
+      "sha256": "052deba035e55b53b8d7bd8e811bbd599a5a2d0a312c457920b10a3a3b7c9607",
+      "tag": "existing_schema"
+    },
+    {
+      "git_blob": "fd1fa3cd9fb492fcf66bd54bdc47f7d8c95acd9a",
+      "lines": [
+        140
+      ],
+      "path": "kernel/src/arch/aarch64/smp.rs",
+      "sha256": "b2a7c0e4642f180752d99af34e2e5cb40f66cb3723efa4cce55e6baddb34af6e",
+      "tag": "fixture_module"
+    },
+    {
+      "git_blob": "e335f61afdfd28926b2fc84743d95087c9c8e279",
+      "lines": [
+        557
+      ],
+      "path": "kernel/src/arch/aarch64/v0199_epoch_disk.rs",
+      "sha256": "5480e98e9930ccefa77c9cc0af0330f812462588025d3803908f627558d51d57",
+      "tag": "fixture_entry"
+    },
+    {
+      "git_blob": "40e0603c56377cb214f894590dda731544cf1270",
+      "lines": [
+        174
+      ],
+      "path": "kernel/src/arch/aarch64/v0199_d15_fixture.rs",
+      "sha256": "16642a7d80d3b854a3869f0804138bc026b51066360416f81f68e388afd45806",
+      "tag": "fixture_pump"
+    },
+    {
+      "git_blob": "19f5b5d0fdab1f686bbfdd991c79a5f3446faa3f",
+      "lines": [
+        35
+      ],
+      "path": "kernel/src/arch/aarch64/console.rs",
+      "sha256": "1fa419ac5c9e5ca5f93a33805339489569b648d13ff60e27f9a69f114d45a1a2",
+      "tag": "legacy_output_branch"
+    },
+    {
+      "git_blob": "dab9fec032d43ac7d74de8a882db0385e005becb",
+      "lines": [
+        119
+      ],
+      "path": "kernel/src/composition/aarch64.rs",
+      "sha256": "ed748636b55ddccd16ecf8fadef098fb6b9d40e23cb822b7fd3af39c07d094ce",
+      "tag": "legacy_services_module"
+    },
+    {
+      "git_blob": "d60ae1d394018168ea489eeef2fcb5443fcd3b2b",
+      "lines": [
+        484
+      ],
+      "path": "kernel/src/runtime/services/domain_services.rs",
+      "sha256": "0abf489f46cba144c433ba706769ca1c98196a62edef154911f5814c753ed8d0",
+      "tag": "legacy_pump"
+    }
+  ],
+  "base_sha": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "dag_edges": 61,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 8.15/D15, 13.13-13.13.1",
+    "F11 A05/A16/H05",
+    "F15 A05/A16/H05"
+  ],
+  "diagnostic_id": "R87-HAL-D15-OWNER-ROUTE-READONLY-01",
+  "explicit_production_owner_references": {
+    "ConsoleBatch": [],
+    "ConsolePump": [],
+    "d15_owner_v0199": [],
+    "enqueue_v0199": []
+  },
+  "findings": [
+    "Signed resident roster and steady-state console use resident drain with fixed 64-byte per-turn cap. This source path does not consume a D15 selected parameter; no active D15 grant is inferred.",
+    "The inspected signed native control target setup and apply/verify path are D01-specific. Existing D15 owner invocation is in the separately gated epoch-disk fixture.",
+    "The legacy unified-runtime service pump route depends on cluster transport/peer billing/legacy-cluster. It cannot be enabled as a shortcut for the required single-node production route.",
+    "Main must coordinate signed native target binding, existing service lifecycle cold-start owner, and the HAL ordinary output owner before a combined D15 production candidate. Preserve existing independent emergency owner and protected audit."
+  ],
+  "formal_closed": 0,
+  "hal_whitelist": [
+    "crates/kernel-core/src/console.rs",
+    "kernel/src/arch/aarch64/console.rs",
+    "kernel/src/arch/aarch64/production/resident.rs"
+  ],
+  "ledger_blob": "2bd1ee6c4e57615252b4f6f0a0d9238a7f22bc4b",
+  "ledger_packages": 82,
+  "main_shared_file": {
+    "blob": "1c9db6f801dcc58af495a9903edacbbe1c66ee36",
+    "owner": "MAIN",
+    "path": "kernel/src/arch/aarch64/production/signed_control/native.rs"
+  },
+  "not_run": [
+    "compiler-based reachability",
+    "new Rust tests",
+    "native signed guest",
+    "x86 boot",
+    "physical hardware"
+  ],
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "production_changes": 0,
+  "profile_feature_closures": {
+    "unified-runtime": [
+      "cyxia-arch-aarch64/software-pan",
+      "cyxia-platform-virt/prototype-memory",
+      "cyxia-prototype/legacy-cluster",
+      "dep:cyxia-cluster-transport",
+      "dep:cyxia-peer-billing",
+      "dep:sha2",
+      "legacy-desktop",
+      "prototype-memory",
+      "prototype-runtime",
+      "selftest",
+      "smp-selftest",
+      "unified-runtime"
+    ],
+    "v0199-epoch-disk-selftest": [
+      "cyxia-platform-virt/prototype-memory",
+      "dep:sha2",
+      "legacy-desktop",
+      "prototype-memory",
+      "selftest",
+      "smp-selftest",
+      "v0199-cpu0-role-selftest",
+      "v0199-epoch-disk-selftest"
+    ],
+    "v020-production-signed-resident": [
+      "cyxia-arch-aarch64/software-pan",
+      "cyxia-net-transport/smoltcp",
+      "cyxia-platform-virt/prototype-memory",
+      "dep:cyxia-net-transport",
+      "dep:sha2",
+      "dep:zeroize",
+      "legacy-desktop",
+      "prototype-memory",
+      "sec-n-native",
+      "selftest",
+      "smp-selftest",
+      "v020-production",
+      "v020-production-diagnostic",
+      "v020-production-media-signed",
+      "v020-production-media-staging",
+      "v020-production-signed-resident"
+    ]
+  },
+  "repository": "cyllor/CyxiaOS",
+  "result": "STATIC_SOURCE_DIAGNOSIS_ONLY",
+  "service_shared_file": {
+    "blob": "5b487f56be46d78049ca349d40ea15061da2b8e3",
+    "owner": "R11-SVC-01",
+    "path": "kernel/src/arch/aarch64/production/signed_resident.rs"
+  },
+  "source_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637"
+}

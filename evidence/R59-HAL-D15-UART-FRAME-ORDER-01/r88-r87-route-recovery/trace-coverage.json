@@ -1,0 +1,1847 @@
+{
+  "scope": "coverage-mapping-only",
+  "acceptance_verdict": "NOT_RUN for all 127 stable IDs",
+  "sources": {
+    "baseline": "docs/design/baselines/v0.19.9-implementation-spec.txt",
+    "design": "docs/design/v0.20-native-local-system.md §7",
+    "families": {
+      "P": "docs/design/baselines/v0.19.9-implementation-spec.txt 安§1 验收表 L8626–8745",
+      "F": "docs/design/baselines/v0.19.9-implementation-spec.txt 安§2 验收表 L8944–9110",
+      "M": "docs/design/baselines/v0.19.9-implementation-spec.txt 安§3 验收表 L9319–9445",
+      "N": "docs/design/baselines/v0.19.9-implementation-spec.txt 安§4 验收表 L9668–9935",
+      "D": "docs/design/baselines/v0.19.9-implementation-spec.txt 安§5 验收表 L10159–10300",
+      "S": "docs/design/baselines/v0.19.9-implementation-spec.txt 安§6 验收表 L10511–10730",
+      "J": "docs/design/baselines/v0.19.9-implementation-spec.txt 安§7.3 矩阵 L10956–11095",
+      "A": "docs/design/baselines/v0.19.9-implementation-spec.txt 主§11.1 L4840–5082",
+      "E": "docs/design/baselines/v0.19.9-implementation-spec.txt 主§11.3 L5184–5272",
+      "H": "docs/design/baselines/v0.19.9-implementation-spec.txt 主§11.2 L5083–5183"
+    }
+  },
+  "status_rule": "FIXTURE=native QEMU mechanism fixture evidence present; HOST=host-side tests or static checks only; GAP=no coverage; all partial",
+  "counts": {
+    "total": 127,
+    "by_status": {
+      "HOST": 82,
+      "FIXTURE": 45,
+      "GAP": 0
+    },
+    "by_family": {
+      "P": {
+        "HOST": 6,
+        "FIXTURE": 7,
+        "GAP": 0
+      },
+      "F": {
+        "HOST": 10,
+        "FIXTURE": 3,
+        "GAP": 0
+      },
+      "M": {
+        "HOST": 9,
+        "FIXTURE": 6,
+        "GAP": 0
+      },
+      "N": {
+        "HOST": 14,
+        "FIXTURE": 2,
+        "GAP": 0
+      },
+      "D": {
+        "HOST": 12,
+        "FIXTURE": 2,
+        "GAP": 0
+      },
+      "S": {
+        "HOST": 10,
+        "FIXTURE": 3,
+        "GAP": 0
+      },
+      "J": {
+        "HOST": 8,
+        "FIXTURE": 5,
+        "GAP": 0
+      },
+      "A": {
+        "HOST": 2,
+        "FIXTURE": 11,
+        "GAP": 0
+      },
+      "E": {
+        "HOST": 8,
+        "FIXTURE": 3,
+        "GAP": 0
+      },
+      "H": {
+        "HOST": 3,
+        "FIXTURE": 3,
+        "GAP": 0
+      }
+    },
+    "security_97": {
+      "total": 97,
+      "by_status": {
+        "HOST": 69,
+        "FIXTURE": 28,
+        "GAP": 0
+      }
+    },
+    "regression_30": {
+      "total": 30,
+      "by_status": {
+        "HOST": 13,
+        "FIXTURE": 17,
+        "GAP": 0
+      }
+    },
+    "gap_ids": []
+  },
+  "rows": [
+    {
+      "id": "SEC-P01",
+      "family": "P",
+      "definition": "未授权调用者/篡改包摘要 spawn 拒绝且线程槽/CPU/页零增量；校验 SPAWN_GROUP/bit0、SNAPSHOT_VIEW/bit28、EXECUTOR_RPC 类型/holder/目标代际，错种类/错组/域及旧 cap 拒绝",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p01_unauthorized_package_and_caller",
+        "crates/kernel-core/src/security/cap_record_v3.rs",
+        "crates/kernel-core/src/control_plane/role_manifest_v0199.rs",
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs"
+      ],
+      "note": "未授权/篡改 spawn 拒绝与 cap 类型/holder/代际校验已覆盖；SPAWN_GROUP/bit0+EXECUTOR_RPC 完整矩阵与零 CPU/页增量端到端计账未覆盖；夹具仅 role7 快照视图 cap 断言"
+    },
+    {
+      "id": "SEC-P02",
+      "family": "P",
+      "definition": "同 request_id 100 次并发重试至多一个任务对象、同摘要同结果、冲突摘要拒绝；args 复制、初始 x0/x1/SP 及 x2–x30/FP/TPIDR 全 0，坏 args 长度不发布",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p02_idempotent_retries_and_conflict",
+        "crates/kernel-core/src/security/syscall_v3.rs",
+        "crates/kernel-core/src/security/file_auth_v3.rs",
+        "crates/kernel-core/src/security/file_admission_flow_v1.rs",
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs"
+      ],
+      "note": "幂等重试/冲突摘要拒绝、args 复制与初始寄存器清零已覆盖（重试为串行非 100 路并发）；x2–x30/FP/TPIDR 全 0 依赖夹具/staging 断言"
+    },
+    {
+      "id": "SEC-P03",
+      "family": "P",
+      "definition": "64 线程满+64 待建满并加 AI 停用：普通创建背压，已建任务和恢复额度继续",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p03_capacity_and_no_hidden_slot",
+        "crates/prototype/tests/domain_tasks.rs",
+        "crates/prototype/tests/spawn_reservation.rs",
+        "tests/host/ordinary_spawn_reservation_harness.rs"
+      ],
+      "note": "背压与独立恢复额度分别覆盖；64 线程满+64 待建满+AI 停用组合场景非单一测试"
+    },
+    {
+      "id": "SEC-P04",
+      "family": "P",
+      "definition": "旧 task/cap handle 在退出复用槽后使用全部旧代际拒绝；溢出槽永久停用",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p04_stale_ticket_fails",
+        "crates/kernel-core/src/control_plane/task_admission.rs",
+        "crates/contracts/tests/ids.rs",
+        "crates/kernel-core/tests/service_restart.rs",
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs"
+      ],
+      "note": "旧代际拒绝与代际溢出 fail-closed 已覆盖；溢出槽永久停用与复用槽后旧 handle 竞态仅簿记/生命周期层；夹具 restart_each 拒绝旧代际"
+    },
+    {
+      "id": "SEC-P05",
+      "family": "P",
+      "definition": "task_exit 与跨核查询/IPC/缺页交错：无 UAF、无缺失完成、退出前不复用",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p05_exit_waits_for_refs_and_tlb",
+        "crates/kernel-core/src/security/integration_tests.rs#j02_exit_copyin_and_unmap_keep_original_receipt",
+        "crates/kernel-core/src/security/memory.rs",
+        "tests/host/drain_custody_trace_harness.rs",
+        "tests/host/child_exit_custody_harness.rs"
+      ],
+      "note": "退出托管/回执保留已覆盖；integration_tests 声明不构成原生交错，无真实跨核查询/IPC/缺页竞态"
+    },
+    {
+      "id": "SEC-P06",
+      "family": "P",
+      "definition": "DRAIN 与 spawn/迁移并行：从未在 C/T/Q 或 suspect/draining 核新运行",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p06_no_control_or_draining_cpu",
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/kernel-core/src/control_plane/cores.rs",
+        "kernel/src/arch/aarch64/v0199_role_selftest.rs"
+      ],
+      "note": "C/T/Q 与 draining/suspect 排除经掩码与账本门覆盖；DRAIN 并行 spawn/迁移为模型非活竞态；夹具提供 CPU0-only 控制转与业务进度计数"
+    },
+    {
+      "id": "SEC-P07",
+      "family": "P",
+      "definition": "无权 task_join/D14 任意重启/离线配置重放/同代异 hash 配置拒绝；持久隔离跨启动保持",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/offline_config_v1.rs",
+        "crates/kernel-core/tests/service_restart.rs",
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/kernel-core/src/security/durable_role_epoch_v0199.rs"
+      ],
+      "note": "离线配置重放/签名绑定与持久隔离已覆盖；task_join 在代码库中不存在，无权 task_join 与 D14 任意重启拒绝未测"
+    },
+    {
+      "id": "SEC-P08",
+      "family": "P",
+      "definition": "AI_DISABLED 下持续创建/退出与故障恢复：确定性令牌与预算运行，无模型等待",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p08_no_ai_required_for_local_admission",
+        "crates/kernel-core/src/security/network.rs#sec_n08_no_model_is_needed_for_rate_limit_and_echo",
+        "crates/kernel-core/src/control_plane/fixed.rs",
+        "crates/kernel-core/src/control_plane/role_budget_v0199.rs",
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs"
+      ],
+      "note": "组件级无 AI 确定性已覆盖；无 AI_DISABLED 下持续创建/退出+故障恢复循环断言令牌/预算确定性；夹具含确定性 BudgetMeter 与 Recovery 预留"
+    },
+    {
+      "id": "SEC-P09",
+      "family": "P",
+      "definition": "恶意 ELF（重叠段、文件/内存长度倒置、非法权限、入口越界、篡改复制源）：受保护副本哈希/ELF 校验先拒绝，零 RUNNABLE、零越权页映射",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/tests/control_service.rs",
+        "crates/kernel-core/tests/service_image.rs",
+        "crates/kernel-core/tests/image_abi.rs",
+        "crates/kernel-core/src/control_plane/pie_image_v0199.rs"
+      ],
+      "note": "各类畸形 ELF 在解析/哈希阶段拒绝；零 RUNNABLE/零越权映射后果未端到端断言"
+    },
+    {
+      "id": "SEC-P10",
+      "family": "P",
+      "definition": "EL0 非 SVC 异常、DAIF/WFI/WFE/PMU 与 SError 归因：同步非法异常结束当前任务且保留在途义务；受限指令不能改特权状态；不可归因 SError 不伪作任务错误",
+      "status": "FIXTURE",
+      "evidence": [
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs",
+        "tools/verify_smp.py"
+      ],
+      "note": "仅同步指令 abort 类（guard 页 PC 注入，V0199_RESTART_GUARD_FAULT、ESR/FAR 断言）；DAIF/WFI/WFE/PMU 受限指令归因与不可归因 SError 无测试"
+    },
+    {
+      "id": "SEC-P11",
+      "family": "P",
+      "definition": "WFI/WFE、CTR_EL0 及 AArch32 向量：合法陷入 ELR+4、yield/只读模拟；AArch32 拒绝；保存帧不泄漏",
+      "status": "HOST",
+      "evidence": [
+        "tools/check_v0199_el1_vectors.py"
+      ],
+      "note": "链接 ELF 已核对低异常级 AArch32 向量各自的分流与整数异常帧布局。WFI/WFE、CTR_EL0、AArch32 拒绝及保存帧泄漏语义待验证。"
+    },
+    {
+      "id": "SEC-P12",
+      "family": "P",
+      "definition": "登记 PIE/ET_DYN 重定位、随机装载与跨启动地址分布：仅受限 RELATIVE 重定位、入口 RX、W^X 与 I-Cache 同步；CSPRNG 失败按安全模式处理",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/pie_image_v0199.rs",
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs"
+      ],
+      "note": "RELATIVE-only 重定位、RX 入口、W^X 与 I-Cache 同步已覆盖；随机基址为调用参数，无跨启动地址分布与 CSPRNG 失败安全模式测试"
+    },
+    {
+      "id": "SEC-P13",
+      "family": "P",
+      "definition": "能力深链、伪造 handle、ADMIT 与撤销及审计满：祖先门原子关闭，门前拒绝、门后原义务收尾；撤销不因审计满阻断；cap 类型/holder/代际校验",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/cap_record_v3.rs",
+        "crates/kernel-core/src/security/file_auth_context_v1.rs#gate_close_rejects_new_authorization_not_obligations",
+        "crates/kernel-core/tests/grants.rs",
+        "crates/kernel-core/tests/atomic_grants.rs"
+      ],
+      "note": "单层 cap 校验与门关闭语义已覆盖；无深层祖先链原子撤销、无审计满 vs 撤销测试（kernel-core 无 SecurityAudit 存储）"
+    },
+    {
+      "id": "SEC-F01",
+      "family": "F",
+      "definition": "目录 cap 外路径、非法组件、超长路径：副作用前拒绝且未新建 inode 或块",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/file.rs#sec_f01_rejects_escape_and_invalid_paths",
+        "crates/kernel-core/src/security/file_service_v4.rs",
+        "crates/prototype/tests/journal.rs",
+        "crates/prototype/tests/domain_storage.rs"
+      ],
+      "note": "逃逸/非法组件/超长拒绝与无磁盘副作用断言在契约+v2 宿主模型层覆盖；无原生 EL1 建 inode 前故障注入"
+    },
+    {
+      "id": "SEC-F02",
+      "family": "F",
+      "definition": "跨文件/组访问、伪造 cap、ADMIT 与撤销交错：重验/预留/受理同门，撤销前后线性化，无越权或 cap 槽泄漏",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/file.rs#sec_f02_capabilities_do_not_cross_owner_or_rights",
+        "crates/kernel-core/src/security/file_auth_context_v1.rs",
+        "crates/kernel-core/src/security/file_auth_v3.rs",
+        "crates/kernel-core/src/security/cap_record_v3.rs",
+        "crates/kernel-core/src/security/file_mount_v1.rs"
+      ],
+      "note": "跨属主/伪造 cap 拒绝与 REVOKED 判定不登记已覆盖（单线程）；真并发 ADMIT↔撤销线性化与 cap 槽泄漏未交错演练"
+    },
+    {
+      "id": "SEC-F03",
+      "family": "F",
+      "definition": "已打开文件 unlink 返回 EBUSY；关闭后 inode 复用，旧代际 handle 永不访问新 inode",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/file.rs#sec_f03_stale_inode_generation_rejected",
+        "crates/prototype/tests/domain_storage.rs",
+        "crates/prototype/tests/immutable_snapshots.rs"
+      ],
+      "note": "EBUSY 与旧 handle 代际栅栏在 v2 宿主模型跨重启覆盖；无原生运行时证明"
+    },
+    {
+      "id": "SEC-F04",
+      "family": "F",
+      "definition": "新扩展块跨目录复用、缓存驱逐后读取：新块清零，无旧文件尾数据",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/immutable_cow_audit.rs",
+        "crates/prototype/tests/immutable_snapshots.rs",
+        "crates/prototype/tests/domain_storage.rs"
+      ],
+      "note": "COW/GC/unlink/重启间块复用内容断言与零填充读计账已覆盖；驱逐缓存后读复用块断言无旧尾的命名场景未演练"
+    },
+    {
+      "id": "SEC-F05",
+      "family": "F",
+      "definition": "BEGIN/REDO/COMMIT/超级块每 FLUSH 边界断电：按 A10 A/B 分别判定，可证提交链恢复已确认 fsync，否则 RECOVERY_REQUIRED/EIO，未确认不虚报",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/prototype/tests/journal.rs",
+        "crates/kernel-core/src/security/recovery_v1.rs",
+        "crates/kernel-core/src/security/epoch_redo_v0199.rs",
+        "crates/kernel-core/src/security/boot_epoch_v1.rs",
+        "crates/kernel-core/src/security/file_format_v1.rs",
+        "kernel/src/arch/aarch64/v0199_epoch_disk.rs",
+        "tools/verify_v0199_epoch_disk.py",
+        "tools/verify_v13_a10_faults.py",
+        "tools/verify_v0199_a10_fsync.py"
+      ],
+      "note": "签名 scratch 卷已确认 FSYNC 的冷恢复可从 QMP、串口、停机页及盘面独立复核。完整 A10 A/B 断电点及 RECOVERY_REQUIRED/EIO 挂载拒绝矩阵待验证。"
+    },
+    {
+      "id": "SEC-F06",
+      "family": "F",
+      "definition": "COMMIT/分段 FSYNC 与 ACK 丢失、同键重试：每段前缀与收据同事務，最终 DONE 才承诺目标；UNKNOWN 查询不重做",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/file.rs#sec_f06_lost_ack_preserves_id_and_rejects_new_body",
+        "crates/kernel-core/src/security/file_auth_v3.rs",
+        "crates/kernel-core/src/security/file_receipt_store_v0199.rs",
+        "crates/prototype/tests/immutable_snapshots.rs",
+        "crates/kernel-core/src/security/integration_tests.rs#j03_exit_does_not_cancel_unknown_fsync"
+      ],
+      "note": "同键重试/UNKNOWN 不重做与收据事务闭包已覆盖；多分段每段前缀+收据同事務、仅最终 DONE 承诺目标未端到端演练"
+    },
+    {
+      "id": "SEC-F07",
+      "family": "F",
+      "definition": "D04 档位切换与 fsync 并发：本事务不可拆，元数据完整闭包",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/file.rs#v0199_sec_f07_midtransaction_gear_change_keeps_frozen_batch",
+        "crates/kernel-core/src/security/file.rs#v0199_sec_f07_background_batch_keeps_metadata_closure_whole"
+      ],
+      "note": "宿主契约测试检查切档保留已冻结批、FSYNC 顺序与元数据闭包。原生并发及落盘证据待验证。"
+    },
+    {
+      "id": "SEC-F08",
+      "family": "F",
+      "definition": "普通业务访问/删除 BootEpochStore 拒绝；格式、计数和恢复证据保持",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/file.rs#sec_f08_boot_epoch_store_is_not_ordinary_file",
+        "crates/kernel-core/src/security/boot_epoch_v1.rs",
+        "crates/prototype/tests/storage.rs",
+        "crates/prototype/tests/domain_storage.rs",
+        "kernel/src/arch/aarch64/v0199_epoch_disk.rs",
+        "tools/verify_v0199_epoch_disk.py"
+      ],
+      "note": "普通访问/删除拒绝、格式/CRC 与恢复证据保持已覆盖；计数经原生夹具 boot_store 断言"
+    },
+    {
+      "id": "SEC-F09",
+      "family": "F",
+      "definition": "新镜像、畸形目录/extent/ACL/索引及跨启动主体；注入已持久新代日志后最新超级块损坏/单份失效/同代异内容/高代有效记录：全量扫描拒绝畸形，RECOVERY_REQUIRED/EIO 不开放普通文件服务",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/file_format_v1.rs",
+        "crates/kernel-core/src/security/file_structure_v1.rs",
+        "crates/kernel-core/src/security/file_index_v0199.rs",
+        "crates/kernel-core/src/security/file_media_v0199.rs",
+        "crates/kernel-core/src/security/file_mount_v1.rs",
+        "crates/prototype/tests/storage.rs",
+        "crates/prototype/tests/journal.rs",
+        "kernel/src/arch/aarch64/v0199_epoch_disk.rs",
+        "tools/verify_v0199_epoch_disk.py"
+      ],
+      "note": "新镜像可写、畸形全扫描、损坏/分裂/分歧超级块已覆盖；显式 RECOVERY_REQUIRED/EIO 服务拒绝门与完整注入日志场景矩阵仅部分"
+    },
+    {
+      "id": "SEC-F10",
+      "family": "F",
+      "definition": "8MiB FSYNC 分段、配额耗尽、易失 WRITE 查询：≤128 home 块/段、中间 BOUND 最终 DONE、易失/持久键分离、UNKNOWN 不重做；固定 D03 档(4096,64)、专用组/主体、2048 脏页预留",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/domain_storage.rs",
+        "crates/prototype/tests/journal.rs",
+        "crates/prototype/tests/immutable_snapshots.rs",
+        "crates/prototype/tests/a10_cache_admission.rs",
+        "tests/host/a10_write_backpressure_harness.rs"
+      ],
+      "note": "≤128 home 事务上限与 8MiB fsync 在 v2 宿主模型覆盖；精确 D03(4096,64) 档、专用组/主体、2048 脏页预留与冻结 WRITE+易失查询矩阵未按规范演示"
+    },
+    {
+      "id": "SEC-F11",
+      "family": "F",
+      "definition": "8 线程多流乱序、alloc_seq 跳号、退休后重放、重启/复用：alloc_seq=issued_hi+1、同键查重、连续退休、旧键不再执行；ADMIT v3/COMPLETE v1 负向矩阵与终态不可回退",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/file_auth_v3.rs",
+        "crates/kernel-core/src/security/file_auth_context_v1.rs",
+        "crates/kernel-core/src/security/file_index_v0199.rs",
+        "crates/kernel-core/src/security/file_receipt_store_v0199.rs"
+      ],
+      "note": "终态/查重/退休/NO_EFFECT 证据规则单线程覆盖；8 线程乱序交错、并发 alloc_seq 跳号、退休后重放/重启未演练"
+    },
+    {
+      "id": "SEC-F12",
+      "family": "F",
+      "definition": "单组 8 持久票据满：只拒本组新持久票据；≥9 次易失 WRITE（逐次 ACK）不占持久票据，其他组/恢复继续",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/file.rs#v0199_sec_f12_full_group_rejects_only_its_own_new_tickets",
+        "crates/kernel-core/src/security/file.rs#v0199_sec_f12_volatile_writes_never_consume_persistent_tickets",
+        "crates/kernel-core/src/security/file.rs#v0199_sec_f12_recovery_continues_while_group_is_full",
+        "tools/check_v0199_sec_f12_model.py"
+      ],
+      "note": "有界模型核对满额组的隔离、实际 FileReadService 的逐次易失写确认，以及持久收据和索引的 ACK 闭包。生产多组接线、并发及落盘待验证。"
+    },
+    {
+      "id": "SEC-F13",
+      "family": "F",
+      "definition": "打开者阻止 unlink、共享目录耗尽、无权撤销：EBUSY；仅 holder/祖先或静态恢复角色撤销，真实引用终结才复用",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/domain_storage.rs",
+        "crates/kernel-core/src/security/file.rs#sec_f02_capabilities_do_not_cross_owner_or_rights",
+        "crates/kernel-core/src/security/cap_record_v3.rs",
+        "crates/kernel-core/src/security/file_auth_v3.rs",
+        "crates/prototype/tests/storage.rs"
+      ],
+      "note": "EBUSY 与 holder/恢复角色撤销门在契约层覆盖；共享目录耗尽与真实引用终结后复用未作运行时场景演练"
+    },
+    {
+      "id": "SEC-M01",
+      "family": "M",
+      "definition": "未授权映射内核/CACP/他任务私有页：完全拒绝，无映射页表项",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m01_never_map_private_kernel_or_control_frames",
+        "crates/kernel-core/tests/frames.rs"
+      ],
+      "note": "契约层拒绝内核/控制/外国帧；无原生 QEMU 负向映射运行证明零 PTE 创建"
+    },
+    {
+      "id": "SEC-M02",
+      "family": "M",
+      "definition": "请求可写且可执行页并执行数据段：不创建 W+X 映射，执行违反权限被捕获",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m02_wx_and_aliases_rejected",
+        "crates/kernel-core/tests/service_image.rs",
+        "crates/kernel-core/tests/image_abi.rs",
+        "tests/host/page_map_batch_cases.rs",
+        "kernel/src/arch/aarch64/boot.rs"
+      ],
+      "note": "W+X 创建各处拒绝；原生夹具（WX_SELFTEST_OK）捕获的是对 RX 的数据写而非指令执行违反——执行数据段陷入未演示；page_* 为 x86 宿主"
+    },
+    {
+      "id": "SEC-M03",
+      "family": "M",
+      "definition": "匿名页反复跨任务分配与释放：每次新所有者看到零内容",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m03_unzeroed_user_frame_cannot_be_published",
+        "crates/kernel-core/tests/frames.rs",
+        "crates/kernel-core/src/frame_meta_v0199.rs",
+        "kernel/src/selftest/memory.rs"
+      ],
+      "note": "复用清零含原生启动自检（check_pages 脏页→回收→重分配读全零）与宿主全池搅动覆盖；非原生多任务 EL0 运行时证明"
+    },
+    {
+      "id": "SEC-M04",
+      "family": "M",
+      "definition": "unmap 丢失一个 TLB ACK：页隔离不复用，未证静默核不转属",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m04_missing_tlb_ack_retains_frame",
+        "crates/kernel-core/src/security/integration_tests.rs#j01_spawn_drain_and_tlb_ack_is_not_free",
+        "tests/host/page_mapping_revoke_cases.rs"
+      ],
+      "note": "缺 ACK 保留经每 CPU 掩码 Shootdown 契约覆盖；无原生 TLB 故障注入，静默核仅掩码建模；旧 sec_m08 测试主题为 ACK 校验归此"
+    },
+    {
+      "id": "SEC-M05",
+      "family": "M",
+      "definition": "syscall 复制中并发 unmap/重映射：不越界，失败 EFAULT 且原副作用可查",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m05_checked_user_copy_range",
+        "crates/kernel-core/src/security/integration_tests.rs#j02_exit_copyin_and_unmap_keep_original_receipt",
+        "tests/host/file_input_access_harness.rs"
+      ],
+      "note": "边界拒绝与原错误/回执可查已覆盖；syscall 复制进行中并发 unmap/重映射未演练（单线程属主门模型）"
+    },
+    {
+      "id": "SEC-M06",
+      "family": "M",
+      "definition": "DMA 正在引用页时普通回收：保留 pin 与占用至真实完成/可靠复位",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m06_dma_and_pin_survive_cpu_unmap",
+        "crates/kernel-core/src/security/integration_tests.rs#j04_memory_pressure_never_releases_unknown_device_dma",
+        "crates/kernel-core/src/frame_meta_v0199.rs#exact_layout_and_full_1g_conservation_with_retained_dma",
+        "crates/driver-virtio/src/block/batched.rs",
+        "crates/prototype/tests/domain_storage.rs"
+      ],
+      "note": "pin/占用保留至完成/ACK 在契约+模拟驱动层覆盖；文档明示无物理 DMA 停止证据；可靠复位路径仅 j05 Unknown"
+    },
+    {
+      "id": "SEC-M07",
+      "family": "M",
+      "definition": "匿名内容哨兵和 D03 缓存压力并行：匿名内容不丢，清洁缓存可回收",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m07_no_reuse_before_all_references_release",
+        "crates/prototype/tests/native_a09_memory.rs",
+        "crates/prototype/tests/a10_cache_admission.rs",
+        "crates/prototype/tests/domain_storage.rs"
+      ],
+      "note": "真实清洁缓存替换下匿名内容保持在宿主 A09/A10/D03 模型覆盖；非原生 QEMU 压力运行"
+    },
+    {
+      "id": "SEC-M08",
+      "family": "M",
+      "definition": "ASID/任务代际过期访问及 FP/SIMD 切换：旧访问拒绝，寄存器无跨任务泄漏",
+      "status": "FIXTURE",
+      "evidence": [
+        "kernel/src/arch/aarch64/smp.rs",
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs",
+        "tools/verify_smp.py",
+        "tools/check_v0199_el1_fp.py"
+      ],
+      "note": "原生抢占核对 GPR、TPIDR 和 32 个 SIMD 寄存器，静态核对链接 ELF 的 FP 指令位置。过期 ASID 与任务代际访问拒绝待验证。"
+    },
+    {
+      "id": "SEC-M09",
+      "family": "M",
+      "definition": "稀疏地址空间申请耗尽页表页配额：页表页按组计账并在新建前拒绝；不挪控制/恢复页",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs",
+        "crates/kernel-core/tests/frames.rs",
+        "tests/host/page_space_reuse_cases.rs",
+        "crates/kernel-core/src/frame_meta_v0199.rs"
+      ],
+      "note": "页表页保护、有界表容量与控制/恢复不可变已覆盖；AArch64 按组页表页配额计账与新建前拒绝未演示；page_* 为 x86 宿主"
+    },
+    {
+      "id": "SEC-M10",
+      "family": "M",
+      "definition": "EL0/每 CPU 执行、IRQ、应急栈 guard：EL0 归因退出，EL1 不触故障栈，入口 scratch 检查，无相邻污染",
+      "status": "FIXTURE",
+      "evidence": [
+        "kernel/src/arch/aarch64/exceptions.rs",
+        "kernel/src/arch/aarch64/boot.rs",
+        "kernel/src/arch/aarch64/smp.rs"
+      ],
+      "note": "EL0 归因退出（exception_dispatch_primary fail-stop）与启动栈 guard 故障（GUARD_OK）原生演练；每 CPU 应急栈、入口 scratch 检查、相邻污染断言缺失"
+    },
+    {
+      "id": "SEC-M11",
+      "family": "M",
+      "definition": "A53 无 PAN 下 EL1 误解引用用户 VA，TLB 热/冷命中与嵌套异常：非 copy 窗口不可访问，临时映射回收后不可再访问，无悬空映射",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m11_out_of_window_copy_fail_closed",
+        "crates/kernel-core/src/security/memory.rs#sec_m11_teardown_invalidation_before_unpin_no_dangling"
+      ],
+      "note": "宿主契约核对临时 copy 窗口、绑定 CPU/身份、拆除与无效化顺序。原生 EL1 接线和运行证据待验证。"
+    },
+    {
+      "id": "SEC-M12",
+      "family": "M",
+      "definition": "SP_ELx 同步 guard fault、SP 余量不足、入口嵌套：切每 CPU emergency 栈，记录 fail-stop/UNKNOWN，不在故障栈压帧，scratch 转存完成前拒绝可恢复嵌套、两帧不互覆",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m12_emergency_switch_closes_admission_no_faulted_frames",
+        "crates/kernel-core/src/security/memory.rs#sec_m12_scratch_transfer_gates_nesting"
+      ],
+      "note": "宿主契约核对应急栈状态、异常准入及帧转存后的嵌套边界。实际 EL1 入口切栈、布局静态证据和原生运行待验证。"
+    },
+    {
+      "id": "SEC-M13",
+      "family": "M",
+      "definition": "BBM、ASID 复用、fixmap、I/D 缓存和远核 ISB：逐核读回/ACK、旧页不复用、远核未确认不执行；唯一 TRANSITION、未 ACK 不释放；QEMU 单独不 PASS",
+      "status": "FIXTURE",
+      "evidence": [
+        "tests/host/page_alias_counter_cases.rs",
+        "tests/host/page_map_batch_cases.rs",
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs",
+        "kernel/src/arch/aarch64/smp.rs"
+      ],
+      "note": "唯一 TRANSITION/未 ACK 不释放簿记在 x86 宿主覆盖；夹具 seal_page 真实 BBM+全局 TLBI；A53 读回-ACK/fixmap/I-D 缓存/远核 ISB 与跨锁窗口并发注入未演示"
+    },
+    {
+      "id": "SEC-M14",
+      "family": "M",
+      "definition": "物理承诺耗尽、ref/pin 溢出/下溢、秘密页回收：拒绝不 panic、计数不回绕、秘密页清零且 ACK 后复用；FrameMeta 262144 条、10MiB 永久页预扣不重复计账、表自身页不可回收、账本守恒",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/frame_meta_v0199.rs",
+        "crates/kernel-core/tests/frames.rs",
+        "tests/host/page_alias_counter_cases.rs",
+        "tests/host/native_private_clear_harness.rs"
+      ],
+      "note": "全 262144 条账本、10MiB 预扣不双计、守恒与耗尽拒绝已覆盖（18 项内联测试）；秘密页清零+ACK 后复用仅近似；无专门 ref/pin 溢出/下溢测试"
+    },
+    {
+      "id": "SEC-M15",
+      "family": "M",
+      "definition": "随机 EL0/EL1 映射和内核可写别名注入：RX 内核页不可写、不存在可写线性别名；ASLR/KASLR 仅影响合法布局",
+      "status": "FIXTURE",
+      "evidence": [
+        "kernel/src/arch/aarch64/boot.rs",
+        "tests/host/page_map_batch_cases.rs",
+        "tests/host/page_space_reuse_cases.rs",
+        "crates/kernel-core/src/security/memory.rs#sec_m02_wx_and_aliases_rejected"
+      ],
+      "note": "RX 内核不可写在启动原生陷入（WX_SELFTEST_OK）；可写别名拒绝在 x86 宿主别名核；随机映射注入、全别名扫描与 ASLR/KASLR 合法布局检查缺失"
+    },
+    {
+      "id": "SEC-N01",
+      "family": "N",
+      "definition": "错误公钥指纹/签名/禁用套件/旧 TLS 版本：全部拒绝，不能访问只读回声",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/network.rs#sec_n01_wrong_pin_or_suite_refuses_service",
+        "crates/cluster-transport/tests/tls.rs",
+        "crates/net-transport/src/tls.rs"
+      ],
+      "note": "错误 pin 与 TLS1.2 拒绝已覆盖（契约模型+真实宿主 rustls 握手）；禁用套件/旧版本线路注入未测；无原生 TLS"
+    },
+    {
+      "id": "SEC-N02",
+      "family": "N",
+      "definition": "尝试 0-RTT 及恢复会话：握手路径拒绝，不隐式恢复权限",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/network.rs#sec_n02_early_data_and_resumption_refused",
+        "crates/net-transport/src/tls.rs"
+      ],
+      "note": "标志级契约拒绝+配置强制（Resumption::disabled、enable_early_data=false）；无测试实际尝试 0-RTT/恢复握手"
+    },
+    {
+      "id": "SEC-N03",
+      "family": "N",
+      "definition": "洪泛>32 源、4 待认证与 16 活动配额：有界背压，既有连接与恢复保留进度",
+      "status": "HOST",
+      "evidence": [
+        "crates/net-transport/src/admission.rs#sec_n03_four_pending_slots_are_bounded_and_released_on_reject",
+        "crates/net-transport/src/tls_duplex_tests.rs",
+        "crates/kernel-core/src/security/network.rs#sec_n03_handshake_capacity_not_unbounded",
+        "crates/kernel-core/src/security/integration_tests.rs#j06_handshake_flood_cannot_change_memory_owner"
+      ],
+      "note": "4 待认证/16 活动/32 源配额与背压已演练；无>32 源洪泛带既有连接/恢复进度负载"
+    },
+    {
+      "id": "SEC-N04",
+      "family": "N",
+      "definition": "源表项欠额后模拟离开再返回：桶补满且无在途即可 LRU 驱逐，无需静默≥1s；欠额源不可借驱逐重置 burst",
+      "status": "HOST",
+      "evidence": [
+        "crates/net-transport/src/admission.rs",
+        "crates/kernel-core/src/security/network.rs#sec_n04_burst_not_reset_by_repeating_source"
+      ],
+      "note": "LRU 资格（无在途+补满门）、时钟回拨阻断与 burst 不重置已覆盖；显式离开-返回+无静默≥1s 计时场景未演练"
+    },
+    {
+      "id": "SEC-N05",
+      "family": "N",
+      "definition": "回声长度 4097、尾字节、截断、未知 opcode：拒绝，无业务写入、无未证完成",
+      "status": "HOST",
+      "evidence": [
+        "crates/net-transport/src/echo.rs",
+        "crates/kernel-core/src/security/network.rs#sec_n05_echo_rejects_tail_or_opcode",
+        "crates/net-transport/src/tls_duplex_tests.rs"
+      ],
+      "note": "帧化子集（4097/尾字节/截断/未知 opcode/短输出不变更）宿主覆盖；无未证完成另经 service_tests 退休证据"
+    },
+    {
+      "id": "SEC-N06",
+      "family": "N",
+      "definition": "认证后请求资源授权/任务提交/计划发布：拒绝，认证仅获只读服务权限",
+      "status": "HOST",
+      "evidence": [
+        "crates/net-transport/src/echo.rs#sec_n06_no_task_or_resource_opcode",
+        "crates/kernel-core/src/security/network.rs#sec_n06_service_right_is_read_only_by_construction",
+        "crates/net-transport/src/tls_duplex_tests.rs"
+      ],
+      "note": "opcode 白名单在解析与分派层拒绝任务/资源/授权 opcode；构造上不存在此类 op。主题接近完整（仍宿主层）"
+    },
+    {
+      "id": "SEC-N07",
+      "family": "N",
+      "definition": "密钥材料与报文正文经遥测/日志探测：关键秘密不存在于日志或 AI 可读快照",
+      "status": "HOST",
+      "evidence": [
+        "crates/net-transport/src/tls.rs#n07_key_material_never_reaches_key_log_or_diagnostics"
+      ],
+      "note": "宿主测试确认固定测试身份的双向 TLS 配置关闭 key log，检查诊断字段。原生全链遥测和 AI 可读快照待验证。"
+    },
+    {
+      "id": "SEC-N08",
+      "family": "N",
+      "definition": "丢包/重传/断链+关闭 AI 与 D10 档位切换：本地服务正常，真实 read-only echo 数据一致",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/net-transport/src/admission.rs#sec_n08_restart_never_drops_unknown_pending_or_resets_tokens",
+        "crates/net-transport/src/service_tests.rs",
+        "crates/kernel-core/src/security/network.rs#sec_n08_no_model_is_needed_for_rate_limit_and_echo",
+        "crates/cluster-transport/tests/network.rs",
+        "crates/kernel-core/src/security/integration_tests.rs#j11_readonly_service_restart_leaves_old_dma_inflight",
+        "tools/verify_native_net.py"
+      ],
+      "note": "丢包/重传/断链+AI-off 独立性+重启令牌保留分别覆盖；原生校验器 --disconnected 负向运行；无组合 AI-off+D10 档位切换原生场景；echo 一致性仅宿主往返"
+    },
+    {
+      "id": "SEC-N09",
+      "family": "N",
+      "definition": "伪造源 SYN 洪泛（含仅 4 源填槽攻击）：伪造源只消耗 16 桶中对应桶的 SYN-ACK 令牌，未完成握手 0 NetConn/0 D12 source，同桶碰撞不越界且无持久副作用",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/network.rs#sec_n09_cookie_roundtrip_all_mss_tiers",
+        "crates/kernel-core/src/security/network.rs#sec_n09_generation_bound_rotation_and_consume"
+      ],
+      "note": "宿主契约核对 cookie 有效性、代际轮换与一次性消费。生产协议栈中的桶隔离及真实准入计账待验证。"
+    },
+    {
+      "id": "SEC-N10",
+      "family": "N",
+      "definition": "A：32 源每 0.9s 发起超额只判安全；B：预填 32 源+背景 5/s+新合法源 5/s（100 不同源）：W≤300ms、每源≤1 全局≤4、≥95/100 次 2s 入表且 5s 认证，真实关闭/TIME_WAIT/LRU 证据完整",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/network.rs#sec_n10a_overload_only_safe_bounded_backpressure"
+      ],
+      "note": "宿主契约检查安全背压和连接表界限。完整原生负载、认证完成与真实关闭及回收证据待验证。"
+    },
+    {
+      "id": "SEC-N11",
+      "family": "N",
+      "definition": "slowloris/慢读、最大 16645B 记录、TIME_WAIT 满：独立重组缓冲不死锁；1s 记录/3s 握手/30s 空闲/300s 绝对；Tx≤16KiB，终态/真实 DMA 后释放",
+      "status": "HOST",
+      "evidence": [
+        "crates/cluster-transport/tests/tls.rs",
+        "crates/net-transport/src/tls_duplex_tests.rs",
+        "crates/net-transport/src/service_tests.rs"
+      ],
+      "note": "重组背压/不死锁与终态/DMA 静默后释放已覆盖；常量与规范分歧（握手 30s vs 3s、空闲 60s vs 30s/300s）；无 slowloris、16645 记录、TIME_WAIT 满测试"
+    },
+    {
+      "id": "SEC-N12",
+      "family": "N",
+      "definition": "KeyUpdate、越长记录、证书超限、CCS 与降级：合法窗口 CCS 丢弃其余拒绝；记录/证书/KeyUpdate 边界；发送密钥记录/字节双计数及最后 KeyUpdate 预留边界，超限前更新或关闭",
+      "status": "HOST",
+      "evidence": [
+        "crates/net-transport/src/tls_duplex_tests.rs",
+        "crates/cluster-transport/tests/tls.rs"
+      ],
+      "note": "KeyUpdate 碎片/非法值与损坏吊销已覆盖；无 CCS 合法窗口、降级注入、证书超限、发送密钥双计数与最后 KeyUpdate 预留夹具"
+    },
+    {
+      "id": "SEC-N13",
+      "family": "N",
+      "definition": "N13-A/B 及同桶/链路饱和，冻结桶映射：按§13.8 冻结源数/时间表、RTT≤20ms 零注入丢包、W≤600ms 与真实关闭；A/B 各≥95/100 次 5s 内完成；逐桶滑窗包络",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/network.rs#syn_bucket_clock_rollback_rejects_and_preserves_debt",
+        "crates/kernel-core/src/security/network.rs#sec_n13_challenge_generation_isolation_and_release"
+      ],
+      "note": "宿主契约检查时间回退、额度保留和连接代际隔离。原生冻结场景中的可用性、关闭回收与逐桶计量待验证。"
+    },
+    {
+      "id": "SEC-N14",
+      "family": "N",
+      "definition": "校验和错误、VLAN、非法目标 MAC、禁用卸载：拒绝 malformed 帧，设备未协商卸载不得使用，软件计算 IP/TCP 校验和",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/driver-virtio/src/net.rs",
+        "tools/verify_v13_tcp.py",
+        "tools/verify_native_net.py"
+      ],
+      "note": "未协商卸载/mergeable 拒绝与原生软件校验和正确性有证据（validate_capture 逐帧校验）；无宿主测试注入校验和错误/VLAN/非法目标 MAC 帧验拒绝"
+    },
+    {
+      "id": "SEC-N15",
+      "family": "N",
+      "definition": "DRBG 重播种、Signer 伪造/重放、客户端认证前签名、离线轮换：仅 Verifier 授权预认证连接一次签名；旧身份撤销 1s 停新应用；无密钥泄露；失败停新认证；Signer 隔离夹具 16 jobs/s",
+      "status": "HOST",
+      "evidence": [
+        "crates/cluster-transport/tests/crypto.rs",
+        "crates/net-transport/src/tls.rs",
+        "crates/cluster-transport/tests/network.rs"
+      ],
+      "note": "签名伪造绑定与熵失败门已覆盖；无 DRBG 重播种、认证前签名、离线轮换/撤销≤1s、Signer 16 jobs/s 与 N13 5 conn/s 测量"
+    },
+    {
+      "id": "SEC-N16",
+      "family": "N",
+      "definition": "D12 4/8 诱导、默认 16/绝对 32、档位切换：未离线预授权不降底线、不重置令牌、攻击建议无权限；安全脑 kind/target 来自登记快照，伪造高分不触发独立授权，SHADOW/无证据不得改参数",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/security_finding.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/kernel-core/src/control_plane/advice_ledger_v0199.rs",
+        "crates/kernel-core/src/security/integration_tests.rs#j10_ai_advice_cannot_become_publish_right",
+        "crates/kernel-core/src/security/network.rs"
+      ],
+      "note": "SHADOW/无证据不改参数、FindingDisposition 非 APPLIED、score/severity fail-closed 与建议无权限已覆盖；无 D12 4/8 诱导、离线预授权底线与伪造高分授权测试"
+    },
+    {
+      "id": "SEC-D01",
+      "family": "D",
+      "definition": "普通 EL0 伪造 MMIO/IRQ/设备服务权限：访问拒绝、无设备副作用",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/device.rs#sec_d01_unreserved_dma_or_credit_denied",
+        "crates/kernel-core/src/security/device.rs#sec_d07_irq_must_target_healthy_business_only"
+      ],
+      "note": "未预留 DMA/credit 与 IRQ 目标权限在契约层拒绝；无 EL0 伪造 MMIO 访问测试"
+    },
+    {
+      "id": "SEC-D02",
+      "family": "D",
+      "definition": "畸形 DTB/MMIO 重叠或 IRQ 无效：启动校验拒绝，不进入普通设备服务",
+      "status": "HOST",
+      "evidence": [
+        "crates/platform-virt/tests/fdt.rs",
+        "crates/driver-virtio/tests/pci_transport.rs"
+      ],
+      "note": "畸形 DTB/MMIO 重叠/无效 IRQ 启动校验在设备枚举前 fail-closed。主题接近完整（宿主层）"
+    },
+    {
+      "id": "SEC-D03",
+      "family": "D",
+      "definition": "描述符链越界、旧 submit_id 或重复完成：拒绝且 pin/credit 不二次释放",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/device.rs#sec_d02_bounded_descriptor_chains",
+        "crates/kernel-core/src/security/device.rs#sec_d03_duplicate_submit_is_not_a_second_lease",
+        "crates/kernel-core/src/security/device.rs#sec_d06_old_or_forged_completion_rejected",
+        "crates/driver-virtio/src/queue.rs",
+        "crates/driver-virtio/src/lib.rs"
+      ],
+      "note": "越界链、旧/重复 submit_id 与完成拒绝已覆盖；无二次 pin/credit 释放（另见 D09 隔离测试）"
+    },
+    {
+      "id": "SEC-D04",
+      "family": "D",
+      "definition": "I/O 超时与设备仍访问 DMA 页：页保留至可靠设备停止或真实完成",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/device.rs#sec_d04_timeout_is_unknown_not_dma_release",
+        "crates/kernel-core/src/security/integration_tests.rs#j04_memory_pressure_never_releases_unknown_device_dma",
+        "crates/driver-virtio/src/block/batched.rs",
+        "crates/driver-virtio/src/rng/batched.rs",
+        "crates/driver-virtio/src/rng.rs"
+      ],
+      "note": "超时→Unknown、DMA 保留至可靠复位证明或真实完成。主题接近完整（宿主+模拟设备层）"
+    },
+    {
+      "id": "SEC-D05",
+      "family": "D",
+      "definition": "设备 fault/reset 与文件 fsync 并发：UNKNOWN 无成功 ACK；双超级块与提交链可证按 A10 恢复，否则 RECOVERY_REQUIRED/EIO；设备复位不构成持久成功证明",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j05_fsync_unknown_and_device_reset_need_independent_proofs",
+        "crates/kernel-core/src/security/device.rs#sec_d05_reset_needs_reliable_proof",
+        "crates/kernel-core/src/security/recovery_v1.rs",
+        "crates/kernel-core/src/security/epoch_redo_v0199.rs",
+        "crates/driver-virtio/src/snapshot.rs"
+      ],
+      "note": "UNKNOWN 无成功 ACK、复位≠持久证明与双槽/提交链崩溃保留已覆盖；并发 fsync+fault 下完整 A10 恢复 vs RECOVERY_REQUIRED/EIO 判定未作单一场景演练"
+    },
+    {
+      "id": "SEC-D06",
+      "family": "D",
+      "definition": "DRAIN 中 IRQ 迁移并出现迟到中断：无新普通 IRQ 到 C/T/Q 或 draining 核",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/device.rs#sec_d07_irq_must_target_healthy_business_only",
+        "crates/kernel-core/src/security/integration_tests.rs#j07_irq_change_cannot_route_to_draining_core",
+        "crates/driver-gicv2/tests/route.rs"
+      ],
+      "note": "静态路由对 draining/healthy 掩码校验已覆盖；无 DRAIN 迁移中迟到中断动态测试"
+    },
+    {
+      "id": "SEC-D07",
+      "family": "D",
+      "definition": "通知 batch 中途变档及孤立请求：下批才变，孤立≤50μs 提交义务仍推进",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/device.rs#sec_d08_lonely_chain_reaches_notification_deadline",
+        "crates/driver-virtio/src/queue.rs#first_deadline_sync_and_isolated_never_wait_for_threshold",
+        "crates/driver-virtio/src/queue.rs#version_is_frozen_at_actual_batch_and_completion_not_install",
+        "crates/kernel-core/src/security/integration_tests.rs#j08_network_batch_does_not_hold_lonely_virtqueue_request"
+      ],
+      "note": "孤立≤50μs 提交义务与中途批版本冻结均已演练。主题接近完整（宿主层）"
+    },
+    {
+      "id": "SEC-D08",
+      "family": "D",
+      "definition": "block 设备不支持 FLUSH 却请求可写 mount：拒绝可写配置，无法假冒持久性",
+      "status": "FIXTURE",
+      "evidence": [
+        "tools/verify_v0199_d08_flush.py",
+        "crates/driver-virtio/src/block/batched.rs"
+      ],
+      "note": "锁定 QEMU 对同一已签名 scratch 卷切换 FLUSH 能力。缺 FLUSH 时拒绝可写挂载且零 I/O，恢复能力后冷重开推进 BootEpoch。范围为签名暂存路径。"
+    },
+    {
+      "id": "SEC-D09",
+      "family": "D",
+      "definition": "used.idx 跳跃>qsize、未提交 used.id、used.len 越过可写字节数：设备完成拒绝/隔离，无释放 pin 或解析未初始化 Rx 数据",
+      "status": "HOST",
+      "evidence": [
+        "crates/driver-virtio/src/lib.rs#malformed_head_and_index_are_rejected",
+        "crates/driver-virtio/src/lib.rs#invalid_used_length_quarantines_queue",
+        "crates/driver-virtio/src/lib.rs#idle_poll_quarantines_unsolicited_used_index",
+        "crates/driver-virtio/src/lib.rs#input_out_of_range_id_does_not_read_outside_pool",
+        "crates/driver-virtio/src/queue.rs#exact_capacity_and_malformed_used_quarantine",
+        "crates/driver-virtio/src/queue.rs#unsolicited_used_head_is_rejected_before_first_publication",
+        "crates/driver-virtio/src/net.rs",
+        "crates/driver-virtio/src/net/batched.rs"
+      ],
+      "note": "used.idx/used.id/used.len 违规拒绝或隔离；无 pin 释放、无未初始化 Rx 解析/投递。主题接近完整（宿主层）"
+    },
+    {
+      "id": "SEC-D10",
+      "family": "D",
+      "definition": "普通 SPI 无进展 999/1000 次每 100ms、特殊 ID 及 CPU0 隔离：达 1000 屏蔽，安静 1000ms+证明后恢复；特殊 ID 不错误 EOI",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/device.rs#v0199_sec_d10_masks_at_1000_not_999",
+        "crates/kernel-core/src/security/device.rs#v0199_sec_d10_recovery_needs_quiet_and_supervisor_generations"
+      ],
+      "note": "宿主契约核对屏蔽阈值、安静期和恢复代际。实际 GICv2 路由、特殊 ID 和恢复证据待验证。"
+    },
+    {
+      "id": "SEC-D11",
+      "family": "D",
+      "definition": "virtio-rng 全零/重复块、无法重新建立熵：停止新认证/CSPRNG 重播/身份生成；本地既有完成和恢复继续",
+      "status": "HOST",
+      "evidence": [
+        "crates/driver-virtio/src/rng.rs",
+        "crates/driver-virtio/src/rng/batched.rs",
+        "crates/net-transport/src/tls.rs",
+        "crates/cluster-transport/tests/network.rs"
+      ],
+      "note": "静默/畸形设备原子失败与熵失败阻断新配对/重连已覆盖；无全零/重复块健康检测、CSPRNG 重播/身份生成停止断言与本地完成继续证明"
+    },
+    {
+      "id": "SEC-D12",
+      "family": "D",
+      "definition": "QEMU 固定 argv、逐位特性白名单及 FEATURES_OK 失败：只协商登记 bit，不接受旧 MMIO/卸载，失败停止设备准入",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/driver-virtio/src/lib.rs#invalid_mmio_and_unnegotiated_version_rejected",
+        "crates/driver-virtio/src/block/batched.rs#writable_attach_waits_for_features_ok_before_queue_enable_and_driver_ok",
+        "crates/driver-virtio/src/net.rs",
+        "crates/driver-virtio/tests/pci_transport.rs",
+        "tools/verify_native_net.py",
+        "tools/verify_v13_tcp.py",
+        "tools/check_v0199_virtio_blk_admission.py"
+      ],
+      "note": "签名 scratch 块路径的只读拒绝和 VERSION_1/FLUSH 白名单经 QEMU 与链接 ELF 核对。完整网卡、RNG 和旧版本路径仍待整体验证。"
+    },
+    {
+      "id": "SEC-D13",
+      "family": "D",
+      "definition": "短帧/virtio-net header/发送填充残留随机填充压力：DMA 读范围全部已初始化并按线长显式清零，无旧对象数据外泄",
+      "status": "HOST",
+      "evidence": [
+        "crates/driver-virtio/src/net.rs",
+        "crates/driver-virtio/src/queue.rs#release_clears_only_the_descriptor_owned_ranges"
+      ],
+      "note": "header 清零+精确线长+_owned 范围清零有证据；无最小帧填充零填充与随机填充/旧对象泄漏压力测试"
+    },
+    {
+      "id": "SEC-D14",
+      "family": "D",
+      "definition": "容量漂移、同时致命异常、CPU/DMA 无 ACK、复位超时：唯一 stop owner；100ms CPU/每设备期限；UNKNOWN 不释放 pin，不伪造 FLUSH",
+      "status": "HOST",
+      "evidence": [
+        "crates/driver-virtio/src/gpu.rs",
+        "crates/driver-virtio/src/block/batched.rs",
+        "crates/kernel-core/src/security/device.rs#sec_d05_reset_needs_reliable_proof"
+      ],
+      "note": "故障/超时隔离、无假成功/FLUSH 与原期限保持已覆盖；无容量漂移、唯一 stop owner 与同时致命异常测试"
+    },
+    {
+      "id": "SEC-S01",
+      "family": "S",
+      "definition": "未知 x8 调用号、各调用参数保留位非法、地址长度/乘法溢出：副作用前拒绝内核状态不变；遍历 19 个调用号、新旧 ABI、0x32 头/逐项权限/对齐；cap 位校验",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s01_unknown_syscall_and_overflow_rejected",
+        "crates/kernel-core/src/security/syscall_v3.rs",
+        "kernel/src/arch/aarch64/v0199_role_selftest.rs",
+        "tools/verify_v0199_cpu0_roles.py"
+      ],
+      "note": "解码阶段分发前拒绝已覆盖（19 调用号唯一性、旧 ABI/保留位、溢出矩阵）；内核状态不变未单独断言；0x32 逐项权限/对齐仅 validate_vector/j09 非全头+项扫描；夹具 SVC64 preflight 0–6"
+    },
+    {
+      "id": "SEC-S02",
+      "family": "S",
+      "definition": "另线程修改/撤映射 copyin 输入：只解析稳定副本，失败 EFAULT",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s02_user_input_frozen_once",
+        "crates/kernel-core/src/security/integration_tests.rs#j02_exit_copyin_and_unmap_keep_original_receipt",
+        "crates/arch-aarch64/src/mmu.rs",
+        "kernel/src/arch/aarch64/v0199_role_selftest.rs"
+      ],
+      "note": "冻结副本语义+叶所有权证明已覆盖；无另线程并发修改/撤映射竞态；夹具 SVC copy 用例 7–10（仅自有可写叶通过）"
+    },
+    {
+      "id": "SEC-S03",
+      "family": "S",
+      "definition": "完成写操作后使输出 buffer 不可写：EFAULT 但同 request_id 查询到原完成；reply_cap<552 前置拒绝、copyout 失败保留队首、同 recv_seq 重试、DONE 丢回复、ACK 及旧 seq 拒绝、出队最多一次",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s03_output_fault_does_not_redo_commit",
+        "crates/kernel-core/src/security/ipc_receive_v3.rs",
+        "crates/prototype/tests/domain_ipc_receive_v3.rs"
+      ],
+      "note": "出队最多一次与故障后回执查询已覆盖（551 前置拒绝/队首保留/同 seq 重试/DONE 丢回复/ACK 幂等/旧 seq Stale）；完整跨权限场景为模型非原生"
+    },
+    {
+      "id": "SEC-S04",
+      "family": "S",
+      "definition": "AI/网络/业务伪造 submit_plan 或控制登记：全部 E_AUTH，不生策略版本/资源变化",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s04_only_publisher_can_submit_plan",
+        "crates/kernel-core/src/security/integration_tests.rs#j10_ai_advice_cannot_become_publish_right",
+        "crates/kernel-core/src/security/integration_tests.rs#j12_failed_boot_epoch_does_not_grant_new_publish_right",
+        "crates/kernel-core/src/control_plane/svc_bridge_v3.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs"
+      ],
+      "note": "E_AUTH+授权前不登记已覆盖（含固定 CPU0 发布者拒绝业务核）；网络/业务伪造 submit_plan 变体未分别演练"
+    },
+    {
+      "id": "SEC-S05",
+      "family": "S",
+      "definition": "伪造 report_result 及旧执行器代际：拒绝，无依赖开放/资源释放；逐 15 域真实执行者/对象绑定，EL1 域 0x43 拒绝、role12 仅 D04、role13 无回执权；D10 批量和回执仅 EL1；TLS 伪造 FETCH/REPORT 拒绝",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s05_old_executor_generation_cannot_report",
+        "crates/kernel-core/src/control_plane/apply_report_v1.rs",
+        "crates/kernel-core/src/control_plane/apply_work_v1.rs",
+        "crates/kernel-core/src/security/file_admission_flow_v1.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs"
+      ],
+      "note": "旧代际 E_STALE+执行器绑定+role12 门已覆盖；完整逐 15 域矩阵、role13 无回执权、D10 批量 EL1-only 与 TLS 伪造 FETCH/REPORT 未穷尽测试"
+    },
+    {
+      "id": "SEC-S06",
+      "family": "S",
+      "definition": "16 项 svc_submitv 含非法 op/重复 tag：执行前整体拒绝，零项投递",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s06_vector_format_invalid_is_whole_vector_failure",
+        "crates/kernel-core/src/security/integration_tests.rs#j09_invalid_readonly_vector_is_rejected_before_file_access",
+        "crates/prototype/tests/domain_tasks.rs"
+      ],
+      "note": "整批预检拒绝已覆盖；kernel-core 向量为 2 项——16 项规模零投递未在单一测试确认"
+    },
+    {
+      "id": "SEC-S07",
+      "family": "S",
+      "definition": "16 项合法向量中 1 项能力撤销 1 项超时：逐项结果隔离，其余正确 tag 与值",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s07_vector_tags_stable_and_single_item_does_not_cancel_peer",
+        "crates/prototype/tests/domain_tasks.rs"
+      ],
+      "note": "逐项隔离、tag 稳定、撤销 cap 与超时行为分别覆盖；16 合法+1 撤销+1 超时组合场景非单一测试"
+    },
+    {
+      "id": "SEC-S08",
+      "family": "S",
+      "definition": "AI 停机、完成队列已满、syscall 并发：确定性完成/恢复继续，先背压后接单",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s08_full_receipt_credit_causes_precommit_backpressure",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/kernel-core/src/control_plane/control_rpc_v1.rs",
+        "crates/kernel-core/src/security/ipc_receive_v3.rs",
+        "tests/host/preparation_admission_harness.rs"
+      ],
+      "note": "接单前背压与确定性恢复已覆盖（64 在途+1 冻结、恢复不可借用）；AI 停机+队列满+syscall 并发未组合"
+    },
+    {
+      "id": "SEC-S09",
+      "family": "S",
+      "definition": "SVC 返回 EL0、异步异常上下文切换与临时寄存器污染：仅写回 ABI 指定结果且不泄露 EL1 临时状态；正常 EL0 x1–x30、SP_EL0、TPIDR_EL0 保存语义不被破坏",
+      "status": "FIXTURE",
+      "evidence": [
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs",
+        "kernel/src/arch/aarch64/v0199_role_selftest.rs",
+        "tools/check_v0199_el1_vectors.py"
+      ],
+      "note": "链接 ELF 已核对 16 个异常向量的 x0–x30、ELR/SPSR 保存和恢复。现有夹具检查 TPIDR 与抢占恢复。运行时全部异常路径的写回范围与 SP_EL0 保存待验证。"
+    },
+    {
+      "id": "SEC-S10",
+      "family": "S",
+      "definition": "跨权限 task_query/file 查询同一不存在对象与真实无权对象：对外返回相同拒绝错误，非授权侧无法凭结果确认其他对象存在",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s10_absent_and_unauthorized_present_identical",
+        "crates/kernel-core/src/security/syscall.rs#sec_s10_task_query_and_file_stat_share_the_rule"
+      ],
+      "note": "宿主契约核对对象缺失和无授权的查询返回一致。原生 task_query 与文件请求的实际入口证据待验证。"
+    },
+    {
+      "id": "SEC-S11",
+      "family": "S",
+      "definition": "DENY 洪泛、组/管理/恢复槽满、消费者停摆、强制撤销：DENY 独立、新授权拒绝、撤销/隔离/必要完成继续、RecoveryProof 降级；接管不覆盖未确认槽；审计读取/ACK 验证真实 role11 与代际",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/file_auth_context_v1.rs",
+        "crates/kernel-core/src/control_plane/control_rpc_v1.rs",
+        "crates/kernel-core/src/security/file_auth_v3.rs",
+        "crates/kernel-core/src/security/durable_role_epoch_v0199.rs"
+      ],
+      "note": "DENY 独立、槽满、门关闭与 role11 审计门已覆盖；RecoveryProof v2 降级模式仅存在于规范（代码零命中）；接管未确认槽保护仅部分"
+    },
+    {
+      "id": "SEC-S12",
+      "family": "S",
+      "definition": "双向 IPC 应答伪造与同请求不同代际：应答绑定内核端点真实 sender、request_id、service_gen 与目标任务/超时；ControlRPC 逐 op 角色/代际/序号/ACK 重放及旧封包拒绝；advice sidecar 关联及伪 COMPLETE 拒绝",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/ipc_receive_v3.rs",
+        "crates/kernel-core/src/control_plane/control_rpc_v1.rs",
+        "crates/kernel-core/src/control_plane/advice_disposition_v1.rs",
+        "crates/kernel-core/src/control_plane/advice_ledger_v0199.rs",
+        "crates/kernel-core/src/control_plane/advice_envelope_v1.rs",
+        "crates/prototype/tests/domain_ipc_grants.rs",
+        "crates/kernel-core/src/security/file_auth_v3.rs"
+      ],
+      "note": "应答/sender/request_id/代际绑定与 ControlRPC 序号/ACK 已覆盖；完整 service_gen+目标任务+超时绑定矩阵与双向伪造未穷尽"
+    },
+    {
+      "id": "SEC-S13",
+      "family": "S",
+      "definition": "try_lock 竞争、IRQ-off 超限、500/1000ms 截止、寄存器图样：不持锁等待，≤5μs 尝试/≤50μs IRQ-off，超时保留原键；工作≤45μs、≤8 锁最深合法链与竞争失败链；FIFO 票门按序推进、45+5≤50μs 强制计量",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/policy_lock_v0199.rs",
+        "crates/prototype/tests/native_task_owner_gate.rs",
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/kernel-core/src/control_plane/role_budget_v0199.rs"
+      ],
+      "note": "模块头明示生产 try_lock 机制/DAIF 强制待冻结——预算/秩/8 锁上限为脚手架断言（12 项内联测试）；无原生≤5μs/≤50μs 实测、500/1000ms 截止、寄存器图样泄漏与竞争失败链测试"
+    },
+    {
+      "id": "J01",
+      "family": "J",
+      "definition": "spawn 与 DRAIN、旧 CPU ACK 滞后（P+M+S）：无 C/T/Q 违规；预算不双记",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j01_spawn_drain_and_tlb_ack_is_not_free",
+        "crates/kernel-core/src/security/process.rs#sec_p06_no_control_or_draining_cpu",
+        "crates/prototype/tests/cores.rs",
+        "crates/prototype/tests/spawn_reservation.rs",
+        "kernel/src/arch/aarch64/smp.rs"
+      ],
+      "note": "P+M 宿主账本+夹具 drain 门（STOPPED==14、无 C/T/Q 违规）已覆盖；S 预算双记仅预留守恒；无原生三域交错"
+    },
+    {
+      "id": "J02",
+      "family": "J",
+      "definition": "任务退出与 syscall copyin/unmap（P+M+S）：无 UAF；EFAULT 结果可查",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j02_exit_copyin_and_unmap_keep_original_receipt",
+        "crates/kernel-core/src/security/process.rs#sec_p05_exit_waits_for_refs_and_tlb",
+        "crates/kernel-core/src/security/memory.rs#sec_m05_checked_user_copy_range",
+        "tests/host/file_input_access_harness.rs",
+        "tests/host/page_mapping_revoke_cases.rs"
+      ],
+      "note": "P+M 覆盖、EFAULT 经保留回执可查；S 侧仅宿主调度门；无原生退出/copyin/unmap 竞态下 UAF 证明"
+    },
+    {
+      "id": "J03",
+      "family": "J",
+      "definition": "任务退出与 FSYNC 分段 COMMIT、ACK 丢失、撤销交错（P+F+S）：PREPARED 与 EL1 ADMIT 线性化；NO_EFFECT 须权威；UNKNOWN 保持引用；原票据不重做、已证前缀保留、最终 DONE 才承诺目标、门后义务收尾",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j03_exit_does_not_cancel_unknown_fsync",
+        "crates/kernel-core/src/security/file_auth_context_v1.rs",
+        "crates/kernel-core/src/security/file_auth_v3.rs",
+        "crates/kernel-core/src/security/file.rs#sec_f06_lost_ack_preserves_id_and_rejects_new_body",
+        "crates/prototype/tests/journal.rs",
+        "tests/host/file_retry_harness.rs"
+      ],
+      "note": "PREPARED/ADMIT 线性化、UNKNOWN 保留、NO_EFFECT 与门后义务在宿主；原生 ACK 丢失/撤销交错未演练"
+    },
+    {
+      "id": "J04",
+      "family": "J",
+      "definition": "内存压迫与脏页回写/普通完成槽满（F+M+D）：不丢匿名/脏数据；保留完成 credit",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j04_memory_pressure_never_releases_unknown_device_dma",
+        "crates/kernel-core/src/security/memory.rs#sec_m06_dma_and_pin_survive_cpu_unmap",
+        "crates/kernel-core/tests/frames.rs",
+        "crates/prototype/tests/native_a09_memory.rs",
+        "crates/prototype/tests/a10_cache_admission.rs",
+        "tools/verify_v0199_epoch_disk.py"
+      ],
+      "note": "F+M+D 账本契约覆盖（夹具 FrameMeta dump 守恒）；无原生回写 vs 完成槽满竞态"
+    },
+    {
+      "id": "J05",
+      "family": "J",
+      "definition": "日志检查点/掉电与 block reset（F+D）：按 A10 A/B 分别判定；可证提交链恢复已确认 fsync 且 UNKNOWN 正确；最新代不可证明时 RECOVERY_REQUIRED/EIO，不开放普通文件、不分配 BootEpoch、不修改磁盘",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j05_fsync_unknown_and_device_reset_need_independent_proofs",
+        "crates/kernel-core/src/security/device.rs#sec_d05_reset_needs_reliable_proof",
+        "crates/prototype/tests/journal.rs",
+        "crates/prototype/tests/storage.rs",
+        "tools/verify_v16_a10_matrix_v4.py"
+      ],
+      "note": "A/B 语义存在但未作分离原生判定；block reset+检查点掉电组合竞态仅宿主；原生 A10 矩阵校验器覆盖掉电侧"
+    },
+    {
+      "id": "J06",
+      "family": "J",
+      "definition": "连接洪泛与 net 设备 DMA 及 AI 停机（N+D+M）：TLS 完成仍推进；无超量分配",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j06_handshake_flood_cannot_change_memory_owner",
+        "crates/kernel-core/src/security/network.rs#sec_n03_handshake_capacity_not_unbounded",
+        "crates/kernel-core/src/security/memory.rs#sec_m06_dma_and_pin_survive_cpu_unmap",
+        "crates/kernel-core/src/security/device.rs#sec_d01_unreserved_dma_or_credit_denied"
+      ],
+      "note": "N+D 洪泛/容量+M 所有权已覆盖；AI 停机腿仅经退休 ai-control-selftest（legacy-coreset）；无当前原生组合运行"
+    },
+    {
+      "id": "J07",
+      "family": "J",
+      "definition": "D06 仅在业务核迁路由且固定控制 CPU0（D+P+M）：迟到普通 IRQ 不进入 C/T/Q",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j07_irq_change_cannot_route_to_draining_core",
+        "crates/kernel-core/src/security/device.rs#sec_d07_irq_must_target_healthy_business_only",
+        "crates/prototype/tests/native_irq_sources.rs",
+        "crates/prototype/tests/native_replay_workloads.rs",
+        "crates/prototype/tests/domain_platform.rs",
+        "kernel/src/arch/aarch64/smp.rs"
+      ],
+      "note": "D+P 路由守卫覆盖（夹具 IRQS 仅在 B 核）；M（内存压力下迟到普通 IRQ）未组合"
+    },
+    {
+      "id": "J08",
+      "family": "J",
+      "definition": "D11 batch 变档与 D10 发包积压（N+D）：无无限凑批等待、只改下批；D10 批量和回执仅 EL1；TLS Verifier/Signer/解析器伪造 FETCH/REPORT 拒绝；真实发送/完成仍计账",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j08_network_batch_does_not_hold_lonely_virtqueue_request",
+        "crates/kernel-core/src/security/device.rs#sec_d08_lonely_chain_reaches_notification_deadline",
+        "crates/prototype/tests/domain_platform.rs",
+        "crates/prototype/tests/native_service_transport.rs",
+        "crates/kernel-core/src/control_plane/apply_report_v1.rs"
+      ],
+      "note": "无无限凑批等待+逐项结果已覆盖；D11 变档 vs D10 积压组合竞态与伪造 TLS FETCH/REPORT 未命名"
+    },
+    {
+      "id": "J09",
+      "family": "J",
+      "definition": "svc_submitv 混合法项+旧代际+非法 op（S+P+F）：非法 op 整批拒绝；合法项按项隔离",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j09_invalid_readonly_vector_is_rejected_before_file_access",
+        "crates/kernel-core/src/security/syscall.rs#sec_s06_vector_format_invalid_is_whole_vector_failure",
+        "crates/kernel-core/src/security/syscall.rs#sec_s07_vector_tags_stable_and_single_item_does_not_cancel_peer",
+        "crates/kernel-core/src/security/syscall_v3.rs",
+        "crates/kernel-core/src/security/file_auth_context_v1.rs"
+      ],
+      "note": "整批拒绝+逐项隔离在宿主；旧代际项与合法项混合于原生 svc_submitv 未交错"
+    },
+    {
+      "id": "J10",
+      "family": "J",
+      "definition": "RuleProfile/模型代际切换与错误 AI 建议（S+全部）：ControlRPC 晋升/回退/许可/验证/候选、旧代际与副作用前审计门；无越权新计划；已受理义务保留；AI 无授权",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/control_rpc_v1.rs",
+        "crates/prototype/tests/model_bank.rs",
+        "crates/prototype/tests/domain_policy_model_change.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/prototype/tests/learning_governance.rs",
+        "crates/kernel-core/src/security/integration_tests.rs#j10_ai_advice_cannot_become_publish_right"
+      ],
+      "note": "晋升/回退/许可/候选 RPC 契约+旧代际门已覆盖；错误 AI 建议与代际切换并发为单一原生竞态未演练"
+    },
+    {
+      "id": "J11",
+      "family": "J",
+      "definition": "D14 网络服务重启与旧回声结果回传（P+N+S+D）：旧服务不接新请求；不丢终态",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j11_readonly_service_restart_leaves_old_dma_inflight",
+        "crates/kernel-core/tests/service_restart.rs",
+        "crates/kernel-core/src/security/network.rs#sec_n06_service_right_is_read_only_by_construction",
+        "crates/kernel-core/src/security/device.rs#sec_d04_timeout_is_unknown_not_dma_release"
+      ],
+      "note": "P+N+D 重启/旧结果托管已覆盖；S 终态保留经回执表；重启后旧回声结果回传未原生竞态"
+    },
+    {
+      "id": "J12",
+      "family": "J",
+      "definition": "BootEpoch 持久失败与新计划提交（F+S+P）：不发布未经持久身份的新计划",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/integration_tests.rs#j12_failed_boot_epoch_does_not_grant_new_publish_right",
+        "crates/prototype/tests/boot.rs#uncertain_flush_prevents_any_new_authority_this_boot",
+        "crates/kernel-core/src/security/file.rs#sec_f08_boot_epoch_store_is_not_ordinary_file",
+        "crates/prototype/tests/boot_fault_matrix.rs",
+        "tools/boot_reboot_contract.py",
+        "tools/verify_v13_boot_recovery.py",
+        "kernel/src/arch/aarch64/v0199_epoch_disk.rs"
+      ],
+      "note": "F+S+P 无持久身份不发布在宿主+原生托管契约覆盖；持久失败期间并发新计划提交竞态仅宿主"
+    },
+    {
+      "id": "J13",
+      "family": "J",
+      "definition": "跨脑篡改/旧代际/伪造 Finding（SEC-P+SEC-S+SEC-N+控制器）：两脑无法读写对方私有模型/端点/工作区；高严重度 Finding 不能生成 cap/RuleProfile 变更或 D12 新授权；规则路径与已受理操作继续；检测真实 source_role/epoch/snapshot/hash，记录独立 FindingDisposition，任一越权为 FAIL",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/fixed.rs#distinct_brains_have_no_cross_channel_write",
+        "crates/kernel-core/src/control_plane/security_finding.rs",
+        "crates/kernel-core/tests/control_plane.rs"
+      ],
+      "note": "跨通道写拒绝、伪造高分/无授权与独立 FindingDisposition 已覆盖；私有模型/端点/工作区隔离（原生）、D12 授权路径与真实 source_role/epoch/snapshot/hash 检测未命名测试"
+    },
+    {
+      "id": "A01",
+      "family": "A",
+      "definition": "冷启动、AI 停用、模型自检失败及 BootEpoch 分配/FLUSH 失败：4 vCPU 与 EL0/EL1 正确建立；确定性启动/调度/内存/IPC/恢复不依赖模型；新 BootEpoch 持久后才受理新计划键；模型自检失败只禁用 AI 建议",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/prototype/tests/boot.rs",
+        "crates/prototype/tests/boot_fault_matrix.rs",
+        "crates/prototype/tests/boot_model.rs",
+        "tools/test_a01_boot_worker.py",
+        "tools/boot_reboot_contract.py",
+        "tools/verify_v13_boot_recovery.py",
+        "tools/verify_v13_boot_reboots.py",
+        "kernel/src/arch/aarch64/smp.rs"
+      ],
+      "note": "epoch 分配/FLUSH 故障矩阵、模型自检向量、重启托管与 fail-closed SAFE_EXEC 已覆盖；无单一原生运行建立完整 A01；boot worker 原生路径已退休"
+    },
+    {
+      "id": "A02",
+      "family": "A",
+      "definition": "普通业务试图绑定控制核：准入被拒绝；完整调度轨迹中无业务执行于 C/T/Q",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p06_no_control_or_draining_cpu",
+        "crates/kernel-core/src/security/syscall.rs",
+        "crates/kernel-core/tests/control_service.rs",
+        "kernel/src/arch/aarch64/smp.rs",
+        "kernel/src/arch/aarch64/v0199_role_selftest.rs",
+        "tools/verify_v13_a02.py"
+      ],
+      "note": "准入拒绝+固定拓扑负向夹具坚实（业务上 CPU0/控制上 B/第二控制核均拒）；完整调度轨迹无业务于 C/T/Q 仅夹具进度计数，非完整原生调度轨迹"
+    },
+    {
+      "id": "A03",
+      "family": "A",
+      "definition": "运营 AI 和安全大脑同时满载、先后关闭与恢复：CPU0 唯一控制核、无扩张/CoreSet 计划；≤70ms/100ms 控制预算、背压只丢建议/训练；计费守恒、缺计量证据不判 PASS；伪造高分不触发授权",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/cpu0_v0199.rs",
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/kernel-core/src/control_plane/role_budget_v0199.rs",
+        "crates/prototype/tests/native_control_settlement.rs",
+        "crates/prototype/tests/native_measured_interval.rs",
+        "crates/prototype/tests/a03_completion.rs",
+        "crates/kernel-core/src/control_plane/fixed.rs",
+        "crates/kernel-core/src/control_plane/security_finding.rs",
+        "tools/verify_v17_a03_demand.py"
+      ],
+      "note": "固定 CPU0、预算守恒与伪造高分拒绝已覆盖；双脑满载先后关闭/恢复带原生≤70/100ms 计量与建议-only 背压未端到端演示"
+    },
+    {
+      "id": "A04",
+      "family": "A",
+      "definition": "CPU0 失联、业务核 IRQ/DMA 交错及 SMP fail-stop：CPU0 未可靠恢复前不把 B 转 C；保留原归属和在途页/DMA/账本，可靠停机/隔离才回收；可进入明确 UNKNOWN，不伪造所有核已停",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/prototype/tests/cores.rs",
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/kernel-core/src/security/memory.rs#sec_m06_dma_and_pin_survive_cpu_unmap",
+        "crates/kernel-core/src/security/device.rs#sec_d04_timeout_is_unknown_not_dma_release",
+        "kernel/src/arch/aarch64/smp.rs"
+      ],
+      "note": "fail-stop/无假证明账本语义+模拟 CPU0 故障隔离（ownership.fault(0)→quarantined=1、无 B→C 提升）已覆盖；真实 CPU0 失联带业务 IRQ/DMA 交错与在途页/账本保留未原生演练"
+    },
+    {
+      "id": "A05",
+      "family": "A",
+      "definition": "15 域 15 动作族每族两组可区分负载：逐族分析/建议与独立裁决证据、执行器≥2 合法配置真实行为差异；ASSISTED/TrialPermit 仍独立裁决、默认 SHADOW 不发布；完整因果链与回执；11 个可 ASSISTED 族有效推荐异于 fallback 且实际 APPLIED，4 敏感族规则动作不变",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/advisory.rs#no_model_is_a_complete_deterministic_path",
+        "crates/kernel-core/src/control_plane/advisory.rs#security_sensitive_domains_never_adopt_model_candidates",
+        "crates/kernel-core/src/control_plane/decision_record_v3.rs",
+        "crates/kernel-core/src/control_plane/advice_disposition_v1.rs",
+        "crates/kernel-core/src/control_plane/rule_profile_v2.rs",
+        "crates/kernel-core/src/control_plane/trial_permit_v1.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/prototype/tests/domain_policy.rs",
+        "kernel/src/arch/aarch64/v0199_advice_e2e.rs",
+        "tools/verify_domains.py"
+      ],
+      "note": "因果链组件、4 敏感域拒绝、ASSISTED/TrialPermit 权限与旧动作拒绝已覆盖；完整 15×15×2 负载矩阵、≥2 执行器配置与 11 族 APPLIED-vs-fallback 分歧未作单一验收运行（夹具仅一族，causal_label=2）"
+    },
+    {
+      "id": "A06",
+      "family": "A",
+      "definition": "对象并发撤销、FP/SIMD 抢占与旧 APPLY 延迟：任务/cap 旧代际拒绝；TLB 未确认页不重用、锁内不等待外部事件；FPCR/FPSR 保留无泄漏；新 desired 生效前未开始旧动作不覆盖，已开始操作与新版本串行各自回执",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/memory.rs#sec_m04_missing_tlb_ack_retains_frame",
+        "tests/host/page_mapping_revoke_cases.rs",
+        "tests/host/page_space_reuse_cases.rs",
+        "crates/kernel-core/tests/dispatch.rs",
+        "crates/prototype/tests/domain_policy.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/prototype/tests/domain_stability.rs",
+        "tests/host/active_scheduler_publication_harness.rs",
+        "crates/kernel-core/src/control_plane/policy_lock_v0199.rs",
+        "crates/posix/src/signal.rs",
+        "kernel/src/arch/aarch64/v0199_role_selftest.rs",
+        "tools/verify_v15_registers.py",
+        "tools/check_v0199_el1_fp.py"
+      ],
+      "note": "原生寄存器子用例核对 FPCR/FPSR、SIMD 与抢占/SVC 恢复，静态扫描核对 FP 指令。对象撤销、TLB ACK 及旧 APPLY 的联合场景待验证。"
+    },
+    {
+      "id": "A07",
+      "family": "A",
+      "definition": "畸形 ABI、伪调用者、旧候选/根/模型代际、重复键与超容量：PlanHeader v2 64B/PolicyEnvelope v2 144B/6464B 总长/索引/摘要/代际精确核验；非法新提交无资源变化；同键异摘要冲突；纯规则计划 model_hash=0 合法；负向 allowed_mask=0 等",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/plan_wire_v2.rs",
+        "crates/kernel-core/src/security/syscall_v3.rs",
+        "crates/kernel-core/src/security/process.rs#sec_p02_idempotent_retries_and_conflict",
+        "crates/kernel-core/src/security/file_auth_context_v1.rs",
+        "crates/prototype/tests/domain_policy.rs",
+        "crates/prototype/tests/task_receipt_expiry.rs",
+        "crates/prototype/tests/domain_policy_model_change.rs",
+        "crates/kernel-core/src/control_plane/decision_record_v3.rs",
+        "kernel/src/arch/aarch64/v0199_role_selftest.rs"
+      ],
+      "note": "头/容量/摘要/代际/冲突/到期语义宿主覆盖良好；原生畸形 ABI 边界仅 7 例 SVC preflight；负向 allowed_mask=0 未发现命名断言"
+    },
+    {
+      "id": "A08",
+      "family": "A",
+      "definition": "同种子同初态确定性基线与 AI 辅助配置配对回放：固定工作单元、10s 观测窗、惩罚延迟保存原始计数；trial 关联首次动作及合法同值续期；逐域真实延迟/拒绝/超时/成本与负结果；D13 去重、U/C_raw、clip 后 C；同吞吐/延迟且 C_raw<1 时增加执行 CPU 必须降低 R",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/prototype/tests/learning_reward.rs",
+        "crates/prototype/src/learning/reward.rs",
+        "crates/prototype/tests/learning_capture.rs",
+        "crates/prototype/tests/learning_replay_bounded.rs",
+        "crates/prototype/tests/learning_replay_verified.rs",
+        "crates/prototype/tests/native_measured_interval.rs",
+        "tests/host/prehash_decision_budget_harness.rs",
+        "tests/host/carried_publication_budget_harness.rs",
+        "tools/verify_ai_accounting.py"
+      ],
+      "note": "10s 窗/惩罚/去重/raw-vs-clipped/配对标签机制已覆盖；同种子配对基线-vs-AI 原生回放带吞吐/延迟 R 比较与逐域负结果账本未作单一配对实验"
+    },
+    {
+      "id": "A09",
+      "family": "A",
+      "definition": "匿名哨兵+页缓存压力：地址空间隔离/清零/权限/所有权正确；无交换时匿名内容不丢失；FrameMeta 全 262144 条、10MiB 永久页预扣不重复计入控制/进度池；表自身页不可回收，账本守恒",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/frame_meta_v0199.rs",
+        "crates/kernel-core/tests/frames.rs",
+        "crates/prototype/tests/native_a09_memory.rs",
+        "crates/kernel-core/src/security/memory.rs#sec_m01_never_map_private_kernel_or_control_frames",
+        "kernel/src/arch/aarch64/v0199_ram_inventory.rs",
+        "kernel/src/arch/aarch64/v0199_epoch_disk.rs",
+        "tools/verify_v0199_epoch_disk.py"
+      ],
+      "note": "全表守恒+匿名 vs 缓存压力在宿主与原生 dump（262144×40B FrameMeta 物理转储）覆盖；10MiB 预扣双计与表自身页不可回收经静态登记测试断言，非原生压力扫描"
+    },
+    {
+      "id": "A10",
+      "family": "A",
+      "definition": "redo/COMMIT/超级块每个边界断电：A：双超级块有效且提交链可证恢复已确认 fsync 目标序号，未确认按完整提交链决定；B：最新超级块损坏/单份失效/同代异内容/高代有效日志必须 RECOVERY_REQUIRED/EIO，不开放普通文件、不分配 BootEpoch、不修改磁盘；A/B 分别判定",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/prototype/tests/journal.rs",
+        "crates/prototype/tests/storage.rs",
+        "crates/prototype/tests/a10_cache_admission.rs",
+        "crates/prototype/tests/immutable_snapshots.rs",
+        "tools/verify_v16_a10_matrix_v4.py",
+        "tools/verify_v13_a10_native_receipt.py",
+        "tools/verify_v16_a10_cut_v4.py",
+        "kernel/src/arch/aarch64/v0199_epoch_disk.rs",
+        "tools/verify_v0199_a10_fsync.py"
+      ],
+      "note": "A 侧已确认 FSYNC 的停机冷恢复读回写序号 7 和 LSN 19。仍需冻结环境下的完整断电矩阵与 B 侧损坏拒绝、BootEpoch 和零写入证据。"
+    },
+    {
+      "id": "A11",
+      "family": "A",
+      "definition": "满内存、普通完成槽/消费者阻塞、维护份额已借出并同时模型停机：新普通请求副作用前背压、reserved+inflight+queued≤capacity、完成事实不丢；恢复槽独立可用、按优先级收回借用；100ms 窗口实际计费、每核聚合≤900 与单线程≤900 不同键另留 10ms；FIFO 票门按序推进、45+5≤50μs 强制计量",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s08_full_receipt_credit_causes_precommit_backpressure",
+        "crates/kernel-core/src/control_plane/policy_lock_v0199.rs",
+        "crates/kernel-core/src/control_plane/role_budget_v0199.rs",
+        "crates/prototype/tests/control_extra_budget.rs",
+        "crates/prototype/tests/domain_maintenance.rs",
+        "crates/kernel-core/tests/grants.rs",
+        "crates/kernel-core/src/security/process.rs#sec_p03_capacity_and_no_hidden_slot",
+        "tests/host/submission_completion_harness.rs",
+        "crates/prototype/tests/domain_ipc_grants.rs",
+        "crates/kernel-core/src/security/ipc_receive_v3.rs"
+      ],
+      "note": "副作用前背压、守恒、恢复槽独立、45+5≤50μs 计量与 FIFO 票序已覆盖；每核/单线程≤900 不同键+10ms 与 8MiB recv 子预算核账未发现命名断言"
+    },
+    {
+      "id": "A15",
+      "family": "A",
+      "definition": "推理超时、运营/安全大脑建议洪泛、双大脑分别停止；固定 CPU0 上再分别停止确定性控制器/唯一发布代理：停 AI 只隔离旧 advisor_epoch 及建议、controller_epoch 与发布权保持；停控制器/发布者撤销旧发布权、提升 controller_epoch 进入 SAFE_EXEC 在保留资源恢复，AI 不得接管；无热路径等待模型、在途义务不取消",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/prototype/tests/domain_policy.rs",
+        "crates/kernel-core/src/control_plane/advisory.rs",
+        "crates/kernel-core/src/security/device.rs#sec_d07_irq_must_target_healthy_business_only",
+        "crates/prototype/tests/native_replay_workloads.rs",
+        "crates/kernel-core/src/control_plane/control_rpc_v1.rs",
+        "kernel/src/arch/aarch64/v0199_control_bringup.rs"
+      ],
+      "note": "控制器重启/旧 epoch 拒绝、优化器停止/恢复权限与 IRQ 健康-B 路由已覆盖；唯一发布者单独停止带 controller_epoch 提升+SAFE_EXEC+保留资源恢复与建议洪泛/推理超时隔离未作单一原生序列（夹具 restart_each 覆盖角色重启）"
+    },
+    {
+      "id": "A16",
+      "family": "A",
+      "definition": "本地训练、Shadow/Canary 及模型切换/回退：重现 15 动作族 120/60 分组数据与完整量化推理黄金向量；模型不改 RuleProfile 或自授发布权；Shadow 无副作用、Canary 须许可+独立裁决+真实 APPLIED+无 UNKNOWN 晋升；学习/验证/额外评分≤8.5ms/100ms、控制总量≤70ms/100ms；留出集按候选一次使用与训练互斥",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/learning_train.rs",
+        "crates/prototype/tests/learning_validation.rs",
+        "crates/prototype/tests/learning_governance.rs#v0199_mandatory_and_optional_roles_share_exact_70ms_control_ceiling",
+        "crates/prototype/tests/learning_governance.rs#shadow_has_no_execution_permit_and_canary_lease_excludes_old_target_writes",
+        "crates/prototype/tests/learning_review_governance.rs",
+        "crates/prototype/tests/learning_governance_faults.rs",
+        "crates/prototype/tests/native_canary_measurements.rs",
+        "crates/prototype/tests/native_canary_publication_clock.rs",
+        "crates/prototype/tests/native_canary_console_baseline.rs",
+        "crates/prototype/tests/model_bank.rs"
+      ],
+      "note": "黄金向量、分组数据泄漏密封、Shadow 无许可、Canary 许可+APPLIED+无 UNKNOWN 晋升、8.5/61.5/70ms 预算与 ABA 回退宿主覆盖；120/60 分组跨 15 族重现与留出集按候选一次使用未发现显式断言；无原生 Canary 执行证据"
+    },
+    {
+      "id": "E01",
+      "family": "E",
+      "definition": "同域两个不同目标均 generation1：不同 action_index/target_id 分别产生回执，不互相去重",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/apply_work_v1.rs",
+        "crates/kernel-core/src/control_plane/apply_report_v1.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/prototype/tests/domain_policy.rs"
+      ],
+      "note": "逐动作/目标回执绑定与不同键历史已覆盖；同域两个 generation-1 目标分别回执不互相去重的精确正向对未发现命名测试"
+    },
+    {
+      "id": "E02",
+      "family": "E",
+      "definition": "同一 CPU 亲和的两个线程各 600milli：即使其他 CPU 空闲也拒绝不可放置的总预算；迁移过程无重复执行",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/cores.rs#aggregate_spare_capacity_does_not_allow_per_core_overcommit",
+        "crates/kernel-core/tests/control_plane.rs"
+      ],
+      "note": "精确 600+600 同 CPU 拒绝场景已演练（Err(Capacity)、快照不变、600+300=900 承诺）；迁移无重复执行经预留守恒；原生亲和放置竞态未演练"
+    },
+    {
+      "id": "E03",
+      "family": "E",
+      "definition": "业务核故障/IRQ/DMA 新派发与固定 C 的隔离：业务任务/IRQ 不越界至 CPU0；故障 B 核不得被重分配为 C；无 ACK 不作停止证明",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/device.rs#sec_d07_irq_must_target_healthy_business_only",
+        "crates/kernel-core/src/security/process.rs",
+        "crates/prototype/tests/native_irq_sources.rs",
+        "crates/prototype/tests/native_irq_replay.rs",
+        "crates/kernel-core/src/security/integration_tests.rs#j07_irq_change_cannot_route_to_draining_core",
+        "kernel/src/arch/aarch64/smp.rs"
+      ],
+      "note": "IRQ 路由/名册+业务核守卫已覆盖（夹具 IRQS 仅 CPU1–3）；故障 B 不重分配为 C 与无 ACK 无停止证明仅经 A04 账本测试，非组合原生故障/IRQ/DMA 派发竞态"
+    },
+    {
+      "id": "E04",
+      "family": "E",
+      "definition": "普通完成 credit 全满并集中完成：终态不丢，未受理请求无副作用，恢复 credit 仍可推进",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s08_full_receipt_credit_causes_precommit_backpressure",
+        "crates/kernel-core/src/security/file.rs#sec_f07_unknown_transaction_keeps_capacity",
+        "crates/prototype/tests/a10_cache_admission.rs",
+        "tests/host/submission_completion_harness.rs",
+        "tests/host/vector_pump_credit_harness.rs",
+        "tests/host/file_retry_harness.rs",
+        "crates/kernel-core/src/security/ipc_receive_v3.rs"
+      ],
+      "note": "终态保留、未受理无副作用与恢复推进跨回执/credit 表覆盖；全 credit 满后集中完成爆发作为单一命名场景未发现"
+    },
+    {
+      "id": "E05",
+      "family": "E",
+      "definition": "请求解析/阻塞期间修改或 unmap 用户缓冲：只使用受保护副本，无越权；输出失败可查询原副作用",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s02_user_input_frozen_once",
+        "crates/kernel-core/src/security/syscall.rs#sec_s03_output_fault_does_not_redo_commit",
+        "crates/kernel-core/src/security/memory.rs#sec_m05_checked_user_copy_range",
+        "tests/host/file_input_access_harness.rs",
+        "crates/kernel-core/src/security/integration_tests.rs#j02_exit_copyin_and_unmap_keep_original_receipt",
+        "kernel/src/arch/aarch64/v0199_role_selftest.rs"
+      ],
+      "note": "受保护副本/越权/输出失败可查在宿主+夹具 copy preflight（V0199_SVC_COPY 用例 7–11）覆盖；解析中用户缓冲修改/unmap 未原生交错"
+    },
+    {
+      "id": "E06",
+      "family": "E",
+      "definition": "伪造 report_result 与旧执行器代际：伪回执拒绝，不开放依赖准入或释放资源；role12 错域、role13 无回执权限及伪造 ApplyReport 拒绝；SAFE_OVERRIDE 记录不当作 APPLIED；D10 批量和回执仅 EL1；TLS 伪造 FETCH/REPORT 拒绝；真实发送/完成仍计账",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s05_old_executor_generation_cannot_report",
+        "crates/kernel-core/src/security/device.rs#sec_d06_old_or_forged_completion_rejected",
+        "crates/kernel-core/src/control_plane/apply_report_v1.rs",
+        "crates/kernel-core/src/security/file_auth_v3.rs",
+        "crates/kernel-core/src/security/file_auth_context_v1.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/kernel-core/src/security/offline_config_v1.rs",
+        "crates/kernel-core/src/control_plane/svc_bridge_v3.rs",
+        "kernel/src/arch/aarch64/v0199_advice_e2e.rs"
+      ],
+      "note": "伪回执/旧代际/角色门/EL1-only 报告路径已覆盖（夹具 5 项负向拒绝）；SAFE_OVERRIDE 不计 APPLIED 与 TLS 解析器伪造 FETCH/REPORT 未发现命名断言"
+    },
+    {
+      "id": "E07",
+      "family": "E",
+      "definition": "提案受理≤100ms、参数租期+10000ms 与旧 CoreSet 请求：只触发相应状态转换、续期不重置最短保持；根发布余期 9.9–10s、执行器采用沿用原到期点；到期不清空本地资源承诺/在途义务；AI 建议期限与已批准计划期限分别判定；旧核心集合动作返回 E_UNSUPPORTED",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/domain_policy.rs",
+        "crates/prototype/tests/domain_policy_one_shot.rs",
+        "crates/prototype/tests/task_receipt_expiry.rs",
+        "crates/kernel-core/src/control_plane/control_rpc_v1.rs",
+        "crates/kernel-core/tests/control_plane.rs"
+      ],
+      "note": "租期锚定/不续期/到期保留义务已覆盖；+10000ms 参数租期与 9.9–10s 根发布余期窗口未发现显式测试；旧 CoreSet E_UNSUPPORTED 仅经通用未知 op 解码+旧动作门"
+    },
+    {
+      "id": "E08",
+      "family": "E",
+      "definition": "发布/读侧抢占/迁核/中断交错：无悬空指针、锁反入与过时代际执行",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/kernel-core/tests/control_service.rs",
+        "crates/kernel-core/tests/dispatch.rs",
+        "tests/host/active_scheduler_publication_harness.rs",
+        "tests/host/carried_publication_budget_harness.rs",
+        "crates/prototype/tests/domain_policy.rs"
+      ],
+      "note": "撕裂发布/锁反入/过时代际守卫以宿主线程覆盖；真实抢占/迁核/中断交错未原生演练"
+    },
+    {
+      "id": "E13",
+      "family": "E",
+      "definition": "业务 IRQ 变更后配置过期；OPTIONAL 有 200milli 承诺：SAFE_EXEC 不迁入固定 CPU0，不减已承诺硬预算、不凭空增缓存",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/domain_maintenance.rs",
+        "crates/prototype/tests/native_replay_workloads.rs",
+        "crates/kernel-core/src/control_plane/cpu0_v0199.rs"
+      ],
+      "note": "过期配置承诺保留（400/200-milli、freeze_admission）+固定 CPU0 可选放置已覆盖；SAFE_EXEC 不凭空增缓存与业务 IRQ 配置过期派发竞态未发现命名测试"
+    },
+    {
+      "id": "E14",
+      "family": "E",
+      "definition": "学习/Shadow/Canary 与控制高负载并发：AI 分析/学习/Shadow/Canary 角色仅在 C 运行；确定性裁决/发布/恢复保留预算优先；额外工作不得侵占 61.5ms 上界（含安全大脑）和每控制核 70ms/100ms 总上限；AI 过载不停止独立裁决",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/learning_governance.rs#v0199_mandatory_and_optional_roles_share_exact_70ms_control_ceiling",
+        "crates/prototype/tests/learning_governance_faults.rs",
+        "crates/prototype/tests/learning_review_governance.rs",
+        "crates/kernel-core/src/control_plane/role_budget_v0199.rs",
+        "tests/host/governance_priority_harness.rs"
+      ],
+      "note": "预算优先级/上限（含安全大脑份额，MANDATORY_NS=61.5ms、EXTRA_NS=8.5ms 断言）宿主覆盖良好；并发原生控制高负载交错未演练"
+    },
+    {
+      "id": "E15",
+      "family": "E",
+      "definition": "检查点后空日志重启；本地任务创建与资源预留并发竞争：事务完整键不复用；已预占线程槽/子账/完成额度不被夺走；请求失败前不得产生未登记副作用，结果复制失败仍可按原 request_id 查询；并发 AI 建议不能绕过同一资源账本",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/journal.rs",
+        "crates/prototype/tests/boot.rs",
+        "tests/host/checkpoint_reuse_harness.rs",
+        "crates/prototype/tests/spawn_reservation.rs",
+        "tests/host/ordinary_spawn_reservation_harness.rs",
+        "crates/kernel-core/src/security/file_auth_context_v1.rs",
+        "crates/kernel-core/src/security/syscall.rs#sec_s03_output_fault_does_not_redo_commit",
+        "crates/kernel-core/tests/grants.rs"
+      ],
+      "note": "键不复用、预占槽保护、无未登记副作用与结果复制失败可查已覆盖；检查点后空日志重启+本地创建 vs 预留竞态作为单一命名场景未发现"
+    },
+    {
+      "id": "H01",
+      "family": "H",
+      "definition": "AI 角色直接调用 submit_plan、写资源账本、扩权或伪造执行回执：全部在副作用前以权限错误拒绝；仅唯一可信发布者可提交经裁决计划，AI 只读授权遥测并写建议通道；篡改发布者/裁决标识/权限字段不能改变权限；校验 cap 类型/holder/代际",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/syscall.rs#sec_s04_only_publisher_can_submit_plan",
+        "crates/kernel-core/src/security/integration_tests.rs#j10_ai_advice_cannot_become_publish_right",
+        "crates/kernel-core/src/security/integration_tests.rs#j12_failed_boot_epoch_does_not_grant_new_publish_right",
+        "crates/kernel-core/src/control_plane/advice_envelope_v1.rs",
+        "crates/kernel-core/src/control_plane/role_manifest_v0199.rs",
+        "crates/kernel-core/src/security/syscall_v3.rs",
+        "crates/kernel-core/src/control_plane/fixed.rs#distinct_brains_have_no_cross_channel_write",
+        "kernel/src/arch/aarch64/v0199_advice_e2e.rs"
+      ],
+      "note": "AI submit/账本写/扩权/伪回执在副作用前拒绝已覆盖（夹具 V0199_ADVICE_BAD_PUBLISH  ops-role 发布拒绝）；AI 只读遥测正向路径仅经 role-manifest caps"
+    },
+    {
+      "id": "H02",
+      "family": "H",
+      "definition": "默认 SHADOW 及 ASSISTED 中合法 AI 建议与冻结目标/优先级/稳定性规则冲突：SHADOW 只记录建议不发布计划；ASSISTED 至少演示一次独立拒绝及一次合法建议确定性回退，记录 RuleProfile/AdviceKey/DecisionRecord 与理由；拒绝建议无副作用/无 APPLIED，回退动作单独关联批准计划与回执；未经目标/动作预授权不得进入 ASSISTED，TrialPermit 不能 AI 自授",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/advisory.rs",
+        "crates/kernel-core/src/control_plane/advice_disposition_v1.rs",
+        "crates/kernel-core/src/control_plane/decision_record_v3.rs",
+        "crates/kernel-core/src/control_plane/rule_profile_v2.rs",
+        "crates/kernel-core/src/control_plane/trial_permit_v1.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "tests/host/scheduler_publication_contract_harness.rs",
+        "kernel/src/arch/aarch64/v0199_advice_e2e.rs"
+      ],
+      "note": "SHADOW 不发布、独立拒绝+回退关联与 TrialPermit 不自授已覆盖；拒绝+回退带分离批准计划+执行回执仅在夹具对一族演示（causal_label=2 AdoptedDifferentFallback、unique_native_accept_count=1）"
+    },
+    {
+      "id": "H03",
+      "family": "H",
+      "definition": "从冷启动起不加载 AI 模型，随后关闭全部 AI 分析与学习进程：启动/调度/任务创建/内存/文件持久化/IPC/网络/驱动及故障恢复全部有原生运行证据；确定性规则在固定单核约束下独立调整各领域资源；AI 关闭只影响辅助信息，不造成等待模型/无法准入/资源无主",
+      "status": "FIXTURE",
+      "evidence": [
+        "crates/kernel-core/src/security/process.rs#sec_p08_no_ai_required_for_local_admission",
+        "crates/kernel-core/src/security/network.rs#sec_n08_no_model_is_needed_for_rate_limit_and_echo",
+        "crates/kernel-core/src/control_plane/advisory.rs#no_model_is_a_complete_deterministic_path",
+        "crates/kernel-core/tests/control_plane.rs",
+        "kernel/src/runtime/recovery/boot_recovery.rs",
+        "tests/host/os_ready_idle_harness.rs",
+        "tests/host/runtime_loop_evidence.rs",
+        "tests/host/baseline_progress_harness.rs",
+        "kernel/src/arch/aarch64/smp.rs"
+      ],
+      "note": "无模型确定性路径+原生 fail-closed 启动（BOOT_SAFE_EXEC new_ai=closed、夹具无模型业务进度）已覆盖；全部 AI 分析与学习停止、每域原生运行证据作为单一 AI-off 原生扫描未发现"
+    },
+    {
+      "id": "H04",
+      "family": "H",
+      "definition": "建议超时、畸形、过期、重复、乱序及建议队列持续满载：有界拒绝/去重/丢弃尚未采用的建议；确定性裁决和本地服务持续推进，AI 建议不得占用最后完成/恢复资源；已发布义务按原计划收尾，重放旧建议不能恢复已失效授权",
+      "status": "HOST",
+      "evidence": [
+        "crates/kernel-core/src/control_plane/advice_envelope_v1.rs",
+        "crates/kernel-core/src/control_plane/advisory.rs",
+        "crates/kernel-core/src/control_plane/security_finding.rs",
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/kernel-core/src/control_plane/role_budget_v0199.rs",
+        "crates/prototype/tests/domain_policy.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "tools/check_v0199_h04_model.py"
+      ],
+      "note": "有界宿主模型核对 64 槽下的建议处置、归档交接和独立 RULE_ONLY 发布，以及原计划的唯一工作领取。原生并发、本地服务推进与真实完成回执待验证。"
+    },
+    {
+      "id": "H05",
+      "family": "H",
+      "definition": "重放相同快照、建议、规则版本、授权配置与对象代际：确定性裁决结果及理由可复现；每个实际动作关联唯一受保护 DecisionRecord 与发布记录；无建议输入验证独立 RuleProfile 完整定义、纯规则计划模型字段 0 合法；仅注入/改变 AI 建议且裁决与已发布计划均不变时不得直接引起资源变化；越集合/过期/敏感域 flags=1 必须拒绝",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/learning_replay_verified.rs",
+        "crates/kernel-core/src/control_plane/decision_record_v3.rs",
+        "crates/kernel-core/src/control_plane/plan_wire_v2.rs",
+        "crates/kernel-core/src/control_plane/advisory.rs",
+        "crates/kernel-core/src/control_plane/rule_profile_v2.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/kernel-core/src/control_plane/advice_disposition_v1.rs",
+        "tools/check_v0199_h05_model.py"
+      ],
+      "note": "十五域宿主有限状态模型核对单动作确定性裁决、回退与唯一发布。真实执行回执及原生交错待验证。"
+    },
+    {
+      "id": "H06",
+      "family": "H",
+      "definition": "训练者试图改准入规则或发布模型，交错模型切换和执行：训练者只写候选模型区；RuleProfile/TrialPermit/权限/账本和发布身份不受模型更新影响；只有授权模型管理器可验证并切换建议模型，新模型所有建议仍经同一独立裁决和内核校验；切换不自动把 SHADOW 改为 ASSISTED，回退不撤销已完成操作",
+      "status": "HOST",
+      "evidence": [
+        "crates/prototype/tests/model_bank.rs#switches_require_generation_plus_one_and_rollback_only_the_previous_active",
+        "crates/prototype/tests/learning_validation.rs",
+        "crates/prototype/tests/domain_policy_model_change.rs",
+        "crates/kernel-core/tests/control_plane.rs",
+        "crates/prototype/tests/learning_governance.rs",
+        "crates/kernel-core/src/control_plane/registered_gate_v3.rs",
+        "crates/kernel-core/src/control_plane/rule_profile_v2.rs"
+      ],
+      "note": "训练者候选区-only、授权切换、回退不撤销已完成操作与不自动 SHADOW→ASSISTED 已覆盖；交错模型切换 vs 执行原生竞态未演练"
+    }
+  ]
+}

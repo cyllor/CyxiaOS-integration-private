@@ -1,0 +1,66 @@
+{
+  "schema": "HAL read-only evidence recovery receipt",
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "diagnostic_id": "R87-HAL-D15-OWNER-ROUTE-READONLY-01",
+  "recovery_id": "R88-HAL-D15-EVIDENCE-RECOVERY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "historical_base": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "current_observed_head": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "source_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+  "current_ledger_blob": "2bd1ee6c4e57615252b4f6f0a0d9238a7f22bc4b",
+  "current_diff_paths": [
+    "tools/test_verify_v020_production.py",
+    "tools/v020_production_qemu.py",
+    "tools/verify_v020_production.py"
+  ],
+  "current_owner_preimages": {
+    "crates/kernel-core/src/console.rs": "0d7fe4a75cb0654da522668e72b2feed6b4c42f9",
+    "kernel/src/arch/aarch64/console.rs": "19f5b5d0fdab1f686bbfdd991c79a5f3446faa3f",
+    "kernel/src/arch/aarch64/production/resident.rs": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+    "kernel/src/arch/aarch64/production/signed_resident.rs": "5b487f56be46d78049ca349d40ea15061da2b8e3"
+  },
+  "design_verified_this_run": {
+    "fixed_index_and_mapping": 2,
+    "docx": 5,
+    "zip_crc_members": 125
+  },
+  "files": [
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r88-r87-route-recovery/d15-route-audit.json",
+      "size": 10027,
+      "sha256": "52ad9a560addebfe0b7ab1a96d3b33f912f8def3706330cfcc83ee5b142da41a",
+      "blob": "f32412841f01ee8701c73e1527628526a7e8b3c2",
+      "source_file_id": "file_0000000067a882308cc3258c46de9c4a"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r88-r87-route-recovery/audit_d15_route.py",
+      "size": 8244,
+      "sha256": "da9e8c3c4288199a1c78cc2369f81dcb355766bc88496cc54253eeae99849d6d",
+      "blob": "1e87d20c204a68a5120f81678b9ab0bde28b5b6e",
+      "source_file_id": "file_00000000604081f59e8a38094f19eafa"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r88-r87-route-recovery/design-check.json",
+      "size": 938,
+      "sha256": "b1c6f16f47ce09a8e5cc11df02755feb01f275ae6bd2b465612a4501f9cbeb75",
+      "blob": "9df845ab2132ccdbd64143aa3072402ad0131451",
+      "source_file_id": "file_000000005a9881f8937ddff08ae2338a"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r88-r87-route-recovery/trace-coverage.json",
+      "size": 104179,
+      "sha256": "dcc9ea768cc106abfc3322a2da3e7a98c72ec6e7d8adf85775bf6011ed0a9a64",
+      "blob": "2295fc2057c150d7f2a8f89bbe0068b1cdc7a81f",
+      "source_file_id": "file_00000000e56c8230b1e4502ab891ae31"
+    }
+  ],
+  "scope": "Historical source diagnostics only. No production patch or new runtime proof. Shared signed control/service ownership still pending. No acceptance closure.",
+  "not_run": [
+    "latest full source reconstruction",
+    "new Rust tests",
+    "ARM/x86 local builds",
+    "QEMU native run",
+    "physical hardware"
+  ]
+}
