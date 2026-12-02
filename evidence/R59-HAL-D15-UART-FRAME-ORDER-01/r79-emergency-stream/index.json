@@ -1,0 +1,35 @@
+{
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "diagnostic_id": "R79-HAL-D15-EMERGENCY-STREAM-OBS-01",
+  "base_head": "752ec03725e8a7337ce0df91cda37431964cdd76",
+  "archive_name": "R79-private-evidence.tar.xz",
+  "length": 10460,
+  "sha256": "4fa3c6291d515a326fb033aeb0c5a122a96da06ea34eb2c807f3d06058baca77",
+  "parts": [
+    {
+      "path": "part-00.bin",
+      "length": 3000,
+      "sha256": "4263494706f228c405058a10fb958a0c07a535b4402af68fda6e8a4649bf163a",
+      "blob": "0de2b6f9d6e8aaf290feb0acfe6061305f89bde6"
+    },
+    {
+      "path": "part-01.bin",
+      "length": 3000,
+      "sha256": "c2577d00e6258461746e7a9e8be6d9a28eb26b00da5d4c09c1cb561efdd44504",
+      "blob": "7d5998558dd6596ac0d21f264b3334f21a4ef653"
+    },
+    {
+      "path": "part-02.bin",
+      "length": 3000,
+      "sha256": "094906c971d97220899eb8d2b92389878052d4dabeeb3d41c254be359c2ee634",
+      "blob": "e21fce24c08a9e799ab4370d870dba2ee616f2b1"
+    },
+    {
+      "path": "part-03.bin",
+      "length": 1460,
+      "sha256": "5f165c5614bd6969ec86c894e99c76639fd52d010d75d7a7a5eb618919897e07",
+      "blob": "bf1333d2c660babb0db88f874a0fe40bb74da43d"
+    }
+  ],
+  "scope": "Read-only diagnostic; no production patch. Matrix losslessly packed; unpack_matrix.py verifies original JSON. Native historical replay and synthetic emergency splice distinguished."
+}
