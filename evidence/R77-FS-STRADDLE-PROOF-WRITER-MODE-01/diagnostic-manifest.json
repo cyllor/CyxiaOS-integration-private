@@ -1,0 +1,121 @@
+{
+  "package_id": "R77-FS-STRADDLE-PROOF-WRITER-MODE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "d5f7b728-5f60-8325-836e-c4671708d678",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "source_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 main 9.4,9.5,9.6.1,9.7",
+    "F06 main 9.10",
+    "F13 security 0.4"
+  ],
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "active_assignment": "R15-FS-NATIVE-REOPEN-01",
+  "production_files": [],
+  "patch": null,
+  "proposed_assignment": "R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01 PR 161 unmerged at observation",
+  "authority_objects": [
+    "read-only receipt proof diagnostics"
+  ],
+  "core_archive": {
+    "encoding": "concatenate parts in listed order then base64 decode",
+    "format": "tar.xz",
+    "bytes": 6156,
+    "sha256": "c57ed334eb0253ac8bf0878d41aad6b05a47618646b4d49b5306766a2105829d",
+    "parts": [
+      {
+        "path": "core.b64.part-00",
+        "bytes": 3200,
+        "sha256": "1cb7a73c96a0049f31f1a2f783958eda1e90849b6e73d8e2e5c71001f7e5ffa0",
+        "git_blob": "577c3e9cda7353e538bcf802f4d36fb6725fcaf0"
+      },
+      {
+        "path": "core.b64.part-01",
+        "bytes": 3200,
+        "sha256": "d71e8b374eb5751534f2ec3c3730c194759af890b9c87c20e774ff4e705178e0",
+        "git_blob": "a4e8bebda952e18d37bb903e0a61f3cf26b6cff2"
+      },
+      {
+        "path": "core.b64.part-02",
+        "bytes": 1808,
+        "sha256": "416275245a229540f9dc076849c2ac2d111d4b6ea4e9f2dceae66de911545968",
+        "git_blob": "0d06ab3a3ca9c91ce4f818f9f9f917cbf9ad60aa"
+      }
+    ],
+    "files": [
+      {
+        "path": "straddle_history_probe.rs",
+        "bytes": 14144,
+        "sha256": "3e2cdb233c67c52cd5a43fcb58447fe09f78c75554be6c1405fbbe47760af0d5"
+      },
+      {
+        "path": "writer_mode_probe.rs",
+        "bytes": 12462,
+        "sha256": "2ece1c27c7539e9957c9e2025c6f884e36507dc78e1cffe99722150faef952b9"
+      },
+      {
+        "path": "straddle-probe.log",
+        "bytes": 1815,
+        "sha256": "52cdc1b86ad61ef68b0b372d20abb9e975adbe6b657989139758b6e61f297995"
+      },
+      {
+        "path": "writer-mode-probe.log",
+        "bytes": 476,
+        "sha256": "4430232c483d36516104acb60cbd11a6fef9ff7d0cd5cea14022466383b17caf"
+      },
+      {
+        "path": "straddle-probe.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "writer-mode-probe.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "reproduce.sh",
+        "bytes": 1318,
+        "sha256": "21891c505a3324ed6df6a92818508df3064eba181cafdad29571d3bd5eaa42bc"
+      }
+    ]
+  },
+  "expanded_attachment": {
+    "bytes": 14524,
+    "sha256": "947c265e7c95d3d8757a11bc260ba6492d7e7f42fc81ad21f03ae595e3785844",
+    "remote_status": "not uploaded; core only"
+  },
+  "results": {
+    "straddling_slots": [
+      21,
+      42,
+      85,
+      106
+    ],
+    "shared_index_interleavings": 4,
+    "missing_home_rejections": 12,
+    "identity_rejections": 12,
+    "writer_modes": 2,
+    "python_passed": 66,
+    "rust_passed": 24,
+    "rust_failed": 0,
+    "rust_ignored": 1,
+    "auth_vectors": 53,
+    "snapshot_vectors": 61,
+    "probe_exit_codes": [
+      0,
+      0
+    ],
+    "initial_failures": [
+      "compiler missing constants exit 1",
+      "generic writer inspect Conflict exit 101"
+    ],
+    "extended_lib": "compilation timeout, no test result",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "limitations": "Synthetic in-memory fixture, simulated NO_EFFECT, no real production authorization, device writes or ACK. Proof phases zero writes and flushes. Resident journal ordinal and generic writer txid sequence differ after checkpoint; preserve exact proof and seek main review if shared interface changes needed. No production patch or repair RED/GREEN. No public writes."
+}
