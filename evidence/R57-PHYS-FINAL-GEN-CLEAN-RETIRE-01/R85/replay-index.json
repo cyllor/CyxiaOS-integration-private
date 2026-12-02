@@ -1,0 +1,139 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "replay_id": "R85-PHYS-R84-NATIVE-AND-SELECTION-DIAGNOSTIC-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "base_sha": "f717ee01876014e1e87a70aa6028b35aca74859a",
+  "base_tree": "5e44fe4386a9407538243b3d8b0c51898906aad9",
+  "candidate_tree": "a41e989fe8f0e28e46829cf8448781337395057d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 main 9.1 SEC-M03/M04/M06/M07/M13/M14",
+    "F08 SEC-D03/D04/D14",
+    "F12 main 7.5.6 and 3.2"
+  ],
+  "candidate_chain_index": {
+    "ref": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json",
+    "sha256_combined_patch": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "bytes_combined_patch": 39640,
+    "remote_r84_archive_sha256": "0a0e445b82666fc397c246e6e02a7758e9d7d28a544471391cf7d48dbc174da5"
+  },
+  "native_archive": {
+    "ref": "887b1df3a0989f83bf25446ddc2cecffec127b6d",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/native.b64.part00",
+        "bytes": 3200,
+        "git_blob": "aaf22b3a90cd3e185b4cca5bf95abd3918f42fe5",
+        "verified": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/native.b64.part01",
+        "bytes": 3200,
+        "git_blob": "92af19c430f33768c1c7ed5b6fecf297f6fa673d",
+        "verified": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/native.b64.part02",
+        "bytes": 3200,
+        "git_blob": "da7c61779339da78215cee6c0e6d84e73ab8339a",
+        "verified": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/native.b64.part03",
+        "bytes": 3200,
+        "git_blob": "800c23cad2a75ac9b8b23f4858c588b9109f7c1c",
+        "verified": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/native.b64.part04",
+        "bytes": 3200,
+        "git_blob": "cb20621440058df7c7382743f36bdf45e721a8f8",
+        "verified": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/native.b64.part05",
+        "bytes": 3200,
+        "git_blob": "7b9faf13a9761687b1e2cbbcf1ba4faabbf3fee9",
+        "verified": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/native.b64.part06",
+        "bytes": 8,
+        "git_blob": "63e93f85d2c81279dbba60388ead2c5e314f8eec",
+        "verified": true
+      }
+    ],
+    "encoding": "Concatenate exactly part00 through part06 in order as ASCII without delimiters then base64 decode; tar.xz",
+    "decoded_bytes": 14404,
+    "sha256": "cfbe94566978eacd46fd53affebd722573c634921d851af9b2d52c04f21dd63b",
+    "contains": "complete raw QEMU output directory, UART binary/text, QMP, memory samples, source manifest and summary"
+  },
+  "raw_diagnostic": {
+    "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/probe.log",
+    "bytes": 1469,
+    "git_blob": "ca397187239d051b91dd382f1ab53cc16bf24d6c",
+    "sha256": "2ab9c39cd1b5371103590c63d1cb75fd2c731833318579e6f9a4a375e47b6ae9"
+  },
+  "raw_uart": {
+    "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R85/serial-verified.txt",
+    "bytes": 2895,
+    "git_blob": "68d8138d8895c8fe163da54669aa41d5765f1ec5",
+    "sha256": "3961c6540244cd5d654d82489c15e8991d5c98fdf4fe6dead63d8fa6695c523a",
+    "invalid_transcription": "serial.txt blob edc3455e105056af9893b9878ab7cb9819cb5dcc is NOT evidence; retained for audit and superseded by serial-verified.txt"
+  },
+  "results": {
+    "red": {
+      "pass": 58,
+      "fail": 3,
+      "exit": 101
+    },
+    "green": {
+      "pass": 61,
+      "exit": 0
+    },
+    "combined_diagnostics": {
+      "pass": 63,
+      "exit": 0,
+      "one_counterexample": true
+    },
+    "adjacent_cargo": {
+      "pass": 54,
+      "exit": 0
+    },
+    "standard_full_core": "TIMEOUT twice, exit unknown",
+    "arm_check": 0,
+    "x86_core_check": 0,
+    "arm_native_build": 0,
+    "guest_build": 0,
+    "python": 142,
+    "trace_exit": 0,
+    "format": 0,
+    "qemu": {
+      "exit": 0,
+      "scope": "native-v020-production-skeleton",
+      "W14": "a=1 b=4 c=4",
+      "elf_sha256": "2c5a4bfcf745ded2790bb6d45968100d5db693c8bb6082d3f414674f4e446966",
+      "qemu_sha256": "1fb6973295c68c9fc3bc44f4b23c54375531d4d3de5d14bd786c269bdd8650d0",
+      "full_authority": false,
+      "real_models": false,
+      "policy_lock_budget_verified": false,
+      "physical": "NOT_RUN",
+      "forced_terminal_fault_native": "NOT_RUN"
+    }
+  },
+  "remaining": [
+    "desktop caller does not schedule terminal cleanup; main dispatch required",
+    "alloc_zeroed repeatedly selects failing lower dirty page despite clean higher page; component diagnostic, not yet a production-reachable violation",
+    "standard full core TIMEOUT",
+    "physical DMA/TLBI/zero and timing NOT_RUN",
+    "Memory/RuntimePool paired F12 custody contract unassigned",
+    "L1/L2/L3 zero"
+  ],
+  "complete_attachment": {
+    "filename": "CyxiaOS-R85-PHYS-R84-NATIVE-AND-SELECTION-DIAGNOSTIC-01.tar.xz",
+    "bytes": 63748,
+    "sha256": "0adf63c99723b39ffeb46bc1216e9714a348f9b214a3387e64c8f4ab997bc851",
+    "note": "full RED/GREEN, standard cargo, fixture source, complete patch and other logs; cross-task attachment access unconfirmed, not stored here"
+  }
+}
