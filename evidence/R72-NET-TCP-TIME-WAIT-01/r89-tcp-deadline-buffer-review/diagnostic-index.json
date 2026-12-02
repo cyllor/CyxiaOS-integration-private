@@ -1,0 +1,60 @@
+{
+  "diagnostic_id": "R89-NET-TCP-DEADLINE-BUFFER-REVIEW-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "base_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 main 2.4.1, security appendix 4, SEC-N08/N11",
+  "integrable": false,
+  "production_patch": null,
+  "archive": {
+    "format": "tar.xz; concatenate original binary parts in listed order",
+    "bytes": 9672,
+    "sha256": "2f32dfc841b75e2bc28371322f5cee7f9b1efdc4a9b2a739d5038d1be59bc861",
+    "parts": [
+      {
+        "name": "core.part00",
+        "bytes": 2500,
+        "sha256": "1134d8af885dea2a4bca7ad8050b0b0b01b02688137dbf33f1ce6bca8c5c4ebb",
+        "blob": "64ad6130c5369348e0eb3779a222dd3534343ded"
+      },
+      {
+        "name": "core.part01",
+        "bytes": 2500,
+        "sha256": "f8abf05967d4c2f983b67d32a43ae502b64521d122f2510a9bd6dbbeeb333a2e",
+        "blob": "d2cefa2831a11b30037714c1f4ce7cb38e457058"
+      },
+      {
+        "name": "core.part02",
+        "bytes": 2500,
+        "sha256": "615db8856d21ea4f58ad92e67e9434dd7746a3519442b730acd54a227592fad5",
+        "blob": "652a1b5de1e0036a78cb12139b9fe09b24c1f03e"
+      },
+      {
+        "name": "core.part03",
+        "bytes": 2172,
+        "sha256": "89657ac1f239a120e85bb7f4ae470c0b43129c6a5d748dca53c712e782e7a7ff",
+        "blob": "e57beb688a2e7fc4777731fa58dbe903a4a4eee4"
+      }
+    ]
+  },
+  "assessment": {
+    "pass": 1,
+    "fail": 5,
+    "exit": 1
+  },
+  "host_regression": {
+    "pass": 501,
+    "fail": 0,
+    "ignored": 0
+  },
+  "new_native": "NOT_RUN",
+  "scope": "Full new diagnostic source and raw repeated observations, assessment, identities and reproduction script. Complete 501-test raw regression logs remain in full conversation artifact, not included in private core.",
+  "full_artifact": {
+    "name": "R89-NET-TCP-DEADLINE-BUFFER-review.tar.xz",
+    "bytes": 22360,
+    "sha256": "61bea72d8e5fef4fb7e52b5e21ef754cc5e6082af71f36e83827dbca7c6bccc0"
+  }
+}
