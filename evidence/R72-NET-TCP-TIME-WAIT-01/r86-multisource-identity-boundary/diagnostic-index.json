@@ -1,0 +1,60 @@
+{
+  "package_id": "R86-NET-MULTISOURCE-IDENTITY-BOUNDARY-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "3aeaf27d2e53537257d0524f0e1a3b349d2fd497",
+  "base_tree": "69e2ad884916bddc74a2b452e1b7477b81313776",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "ledger_blob": "45fb070aa5c5c7c8e166697d4f7c8f3c01986d1d",
+  "archive": "R86-NET-MULTISOURCE-IDENTITY-core.tar.xz",
+  "length": 14432,
+  "sha256": "0ad6275fe95587afbd5ccda56d1d024a3262cdff53743fa75e09bac9abca65f6",
+  "format": "raw binary segments, concatenate in listed order",
+  "parts": [
+    {
+      "name": "part00.xzpart",
+      "length": 3072,
+      "sha256": "96c5e35081c88eadf26d4ed66525726365922171709aa95683608eff27fbe65b",
+      "git_blob": "4db8964a669d3c21b9e455bc5a35a61056ef65b3"
+    },
+    {
+      "name": "part01.xzpart",
+      "length": 3072,
+      "sha256": "1d26761e3faa6b5ad8428d88d47058e84633be0761cc80060f5b28f8c170f2da",
+      "git_blob": "37efa038be9d827d6a339bc9d8c1522083dee61d"
+    },
+    {
+      "name": "part02.xzpart",
+      "length": 3072,
+      "sha256": "ae96252976de8d9dd3b12ef79e0c1dd5e08a3f579bc2a2215515d380103a1c0b",
+      "git_blob": "9d676178df65685f337dd38f80d5555f61b4deb8"
+    },
+    {
+      "name": "part03.xzpart",
+      "length": 3072,
+      "sha256": "6e4bd93a049893ee0f03565714a6d6169c809fb7e6b7e059f24c2a3683d368df",
+      "git_blob": "b71bc75420c3751a0f82442bfa2b67d903b934a7"
+    },
+    {
+      "name": "part04.xzpart",
+      "length": 2144,
+      "sha256": "d815397cf1915557dc4a3d89979e3035a11db2314b40aee190e8de93bc22df0d",
+      "git_blob": "7a068cdff059319863fccdc888474dd90e085647"
+    }
+  ],
+  "regression": {
+    "passed": 497,
+    "failed": 0,
+    "ignored": 0
+  },
+  "assessment_exit": 1,
+  "diagnostic": "same authenticated fingerprint fifth accepted, actual TLS+Admission component RED; fixed single-peer production path cannot run multi-source frozen workload. No end-to-end exploit or acceptance claim.",
+  "native": "NOT_RUN",
+  "integrable": false,
+  "new_patch": null,
+  "scope": "Complete new diagnostic sources/raw logs/reproduction and assessment. Full regression logs remain in separate local complete archive.",
+  "full_local_archive": {
+    "length": 26208,
+    "sha256": "dda36ddda50bc8615b64dc9ee6d11df44cafb26e54a3ee069efa137557db0027"
+  }
+}
