@@ -1,0 +1,67 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R92-F12-PERMANENT-CREDIT-RETIREMENT-ROOT-VERSION-BOUNDARY",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "8fb98ead-17b0-8324-a7a2-357af6ac39e2",
+  "base_sha": "633c73a8571bbbb62d320625c21bdad91333d259",
+  "base_tree": "7bf1f03cc0d1fff0cd8ac1f9a381e3b3559995e3",
+  "candidate_tree": "ae2abdb569067db98f76b5629ccf551c409404a0",
+  "observed_head": "499debb1d410d2ba3a901303eeed4f1b0d64d764",
+  "archive": "focused.tar.xz",
+  "archive_bytes": 5832,
+  "archive_sha256": "255642a02d40a01f54a751d27f26f4157e013922a0223c5290993baa87df5ab6",
+  "parts": [
+    {
+      "path": "focused.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "7bf0e34bf76f9e5a729c2a82ba68b59366b4bbb1978a9ef64df606cdb31975ff",
+      "blob": "dad26082906cca526ad6ab66984cb1797556eb38"
+    },
+    {
+      "path": "focused.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "720a62a5fe2def41fe4bfc58401c3259c613e7ee43590929e7e780bc1c90e97e",
+      "blob": "ba5325ec8439ffd99beb25464d7f3b4698f4b593"
+    },
+    {
+      "path": "focused.tar.xz.part-02",
+      "bytes": 1232,
+      "sha256": "f760d81feba400ad4ea47f1656b29c2f81af987623bde3e0801ce77052797123",
+      "blob": "b225e377ef17b9f64ba099172ea848b1c2e575c8"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "combined_patch_sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "bytes": 81048
+  },
+  "diagnostic": {
+    "patch_bytes": 3800,
+    "patch_sha256": "961050534962a40e857022906daf6a4348498f239bed91bd7048d08c882e1e13",
+    "exit": 0,
+    "passed": 1,
+    "usable_registered_credit_capacity_before": 2,
+    "usable_registered_credit_capacity_after": 1,
+    "root_generation_before": 7,
+    "root_generation_after": 7,
+    "selected_other_shard_snapshot": "validates",
+    "both_shard_snapshot": "Stale",
+    "scope": "candidate boundary diagnosis, no native proof or demonstrated authorization bypass; main must decide global capacity evidence contract"
+  },
+  "regression": {
+    "passed": 69,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0,
+    "format_exit": 0,
+    "coverage_exit": 0
+  },
+  "local_full_zip": {
+    "bytes": 50362,
+    "sha256": "0ebb4cd78287b971e92241975d7cf26a7a3886b6a251717992c12227abcc5fea"
+  },
+  "note": "Concatenate raw parts in order and verify complete SHA256. Full test-only patch, diagnostic and regression raw logs, exits, record and per-file hashes. Detailed coverage log and unchanged original production patch in conversation ZIP. No new production changes; no formal closure."
+}
