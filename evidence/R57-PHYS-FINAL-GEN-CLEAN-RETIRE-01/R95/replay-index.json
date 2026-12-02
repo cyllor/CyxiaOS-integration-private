@@ -1,0 +1,38 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R95-PHYS-NATIVE-ROOT-BATCH-CUSTODY-READONLY-01",
+  "base_sha": "329761b8b1c062a1b6f9d38c864d5e1033030ade",
+  "base_tree": "6d3889ba1988c287bfed4238fc18faff7f3338b4",
+  "candidate_tree": "f4c29fcf2250a1362cd0565cdcc3c355a84f2197",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "production_patch_new": false,
+  "archive_bytes": 6204,
+  "archive_sha256": "e2681e07204854ef7101303860fdfca6aa6631dac1542756c82d90f650ed2303",
+  "encoding": "concatenate in listed order, base64 decode to tar.xz",
+  "parts": [
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R95/batch-custody.part00.b64",
+      "bytes": 4140,
+      "sha256": "f4304fd6a2d17aa2c7924bb07120780b0cc2a47eb88fefca3cb0a4efc7031643",
+      "git_blob": "36b4642b64c4153e82e4d866d154ac6a7f9bf90e"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R95/batch-custody.part01.b64",
+      "bytes": 4132,
+      "sha256": "f8735031936cb1eaf2acdd35d636f89520545191abcf5184c78b3d74fc216272",
+      "git_blob": "1ec5dce8537fdf7b873766dc846a9988685d059f"
+    }
+  ],
+  "tests": {
+    "targeted": 2,
+    "regression": 63,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "physical": "NOT_RUN",
+  "native": "NOT_RUN",
+  "source_artifact": 15642918420,
+  "prior_patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519"
+}
