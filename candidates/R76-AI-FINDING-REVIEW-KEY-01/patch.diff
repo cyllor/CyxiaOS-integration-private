@@ -1,0 +1,238 @@
+diff --git a/crates/kernel-core/src/control_plane/security_finding.rs b/crates/kernel-core/src/control_plane/security_finding.rs
+index 8bc9749..ec34f9f 100644
+--- a/crates/kernel-core/src/control_plane/security_finding.rs
++++ b/crates/kernel-core/src/control_plane/security_finding.rs
+@@ -309,3 +309,4 @@ pub struct RegisteredObservation {
+ pub struct ReviewTarget {
+-    pub finding_seq: u64,
++    /// Exact admitted identity; never reconstruct from the current epoch.
++    pub key: FindingKey,
+     pub domain_id: u16,
+@@ -472,10 +473,2 @@ impl FindingCustody {
+ 
+-    fn current_key(&self, finding_seq: u64) -> FindingKey {
+-        FindingKey {
+-            boot_epoch: self.boot_epoch,
+-            security_epoch: self.security_epoch,
+-            finding_seq,
+-        }
+-    }
+-
+     fn time(&mut self, now: u64) -> Result<(), Error> {
+@@ -636,3 +629,7 @@ impl FindingCustody {
+         self.time(current.scope.now_ns)?;
+-        let key = self.current_key(finding_seq);
++        let key = FindingKey {
++            boot_epoch: current.scope.boot_epoch,
++            security_epoch: current.scope.security_epoch,
++            finding_seq,
++        };
+         let row = self
+@@ -663,3 +660,3 @@ impl FindingCustody {
+         Ok(ReviewTarget {
+-            finding_seq,
++            key: f.key(),
+             domain_id: current.scope.domain_id,
+@@ -690,12 +687,3 @@ impl FindingCustody {
+     /// either rule outcome. No score/hint can establish those facts.
+-    pub fn finalize(
+-        &mut self,
+-        actor: Identity,
+-        finding_seq: u64,
+-        resolution: FindingResolution,
+-        now: u64,
+-    ) -> Result<FindingDisposition, Error> {
+-        self.finalize_for_key(actor, self.current_key(finding_seq), resolution, now)
+-    }
+-
++    /// The caller carries the original review key, including for delayed settlement.
+     pub fn finalize_for_key(
+@@ -744,10 +732,2 @@ impl FindingCustody {
+     }
+-    pub fn query_disposition(
+-        &self,
+-        actor: Identity,
+-        finding_seq: u64,
+-    ) -> Result<FindingDisposition, Error> {
+-        self.query_disposition_for_key(actor, self.current_key(finding_seq))
+-    }
+-
+     pub fn query_disposition_for_key(
+@@ -771,12 +751,2 @@ impl FindingCustody {
+     /// until its evaluation lifetime expires.
+-    pub fn acknowledge_disposition(
+-        &mut self,
+-        actor: Identity,
+-        finding_seq: u64,
+-        digest: [u8; 32],
+-        now: u64,
+-    ) -> Result<(), Error> {
+-        self.acknowledge_disposition_for_key(actor, self.current_key(finding_seq), digest, now)
+-    }
+-
+     pub fn acknowledge_disposition_for_key(
+@@ -945,2 +915,7 @@ mod tests {
+     };
++    const ORIGINAL_KEY: FindingKey = FindingKey {
++        boot_epoch: 1,
++        security_epoch: 2,
++        finding_seq: 3,
++    };
+     fn registered() -> RegisteredObservation {
+@@ -999,5 +974,5 @@ mod tests {
+         let disp = q
+-            .finalize(ROLE11, 3, FindingResolution::IndependentRuleRejected, 152)
++            .finalize_for_key(ROLE11, ORIGINAL_KEY, FindingResolution::IndependentRuleRejected, 152)
+             .unwrap();
+-        q.acknowledge_disposition(ROLE11, 3, finding_sha256(&disp.encode().unwrap()), 153)
++        q.acknowledge_disposition_for_key(ROLE11, ORIGINAL_KEY, finding_sha256(&disp.encode().unwrap()), 153)
+             .unwrap();
+@@ -1055,3 +1030,3 @@ mod tests {
+         let receipt = custody
+-            .finalize(ROLE11, 3, FindingResolution::Recorded, 151)
++            .finalize_for_key(ROLE11, ORIGINAL_KEY, FindingResolution::Recorded, 151)
+             .unwrap();
+@@ -1110,3 +1085,3 @@ mod tests {
+         assert_eq!(
+-            custody.query_disposition(supervisor, 3),
++            custody.query_disposition_for_key(supervisor, FindingKey { security_epoch: 3, ..old_key }),
+             Err(Error::NotReady)
+@@ -1182,3 +1157,3 @@ mod tests {
+         assert_eq!(q.query_disposition_for_key(ROLE11, key), Err(Error::Stale));
+-        assert!(q.query_disposition(ROLE11, 1).is_ok());
++        assert!(q.query_disposition_for_key(ROLE11, FindingKey { boot_epoch: 1, security_epoch: 3, finding_seq: 1 }).is_ok());
+     }
+@@ -1228,3 +1203,3 @@ mod tests {
+         assert_eq!(
+-            q.finalize(ROLE11, 3, FindingResolution::IndependentRuleEntered, 151),
++            q.finalize_for_key(ROLE11, ORIGINAL_KEY, FindingResolution::IndependentRuleEntered, 151),
+             Err(Error::Denied)
+@@ -1232,3 +1207,3 @@ mod tests {
+         assert_eq!(
+-            q.finalize(ROLE7, 3, FindingResolution::Recorded, 151),
++            q.finalize_for_key(ROLE7, ORIGINAL_KEY, FindingResolution::Recorded, 151),
+             Err(Error::Denied)
+@@ -1236,3 +1211,3 @@ mod tests {
+         let d = q
+-            .finalize(ROLE11, 3, FindingResolution::Recorded, 151)
++            .finalize_for_key(ROLE11, ORIGINAL_KEY, FindingResolution::Recorded, 151)
+             .unwrap();
+@@ -1247,3 +1222,3 @@ mod tests {
+         assert_eq!(
+-            q.finalize(ROLE11, 3, FindingResolution::Recorded, 152),
++            q.finalize_for_key(ROLE11, ORIGINAL_KEY, FindingResolution::Recorded, 152),
+             Ok(d)
+@@ -1251,3 +1226,3 @@ mod tests {
+         assert_eq!(
+-            q.finalize(ROLE11, 3, FindingResolution::IgnoredPolicy, 152),
++            q.finalize_for_key(ROLE11, ORIGINAL_KEY, FindingResolution::IgnoredPolicy, 152),
+             Err(Error::Denied)
+@@ -1257,9 +1232,9 @@ mod tests {
+         assert_eq!(
+-            q.acknowledge_disposition(ROLE11, 3, [0; 32], 100 + MAX_FINDING_AGE_NS),
++            q.acknowledge_disposition_for_key(ROLE11, ORIGINAL_KEY, [0; 32], 100 + MAX_FINDING_AGE_NS),
+             Err(Error::Denied)
+         );
+-        q.acknowledge_disposition(ROLE11, 3, finding_sha256(&bytes), 100 + MAX_FINDING_AGE_NS)
++        q.acknowledge_disposition_for_key(ROLE11, ORIGINAL_KEY, finding_sha256(&bytes), 100 + MAX_FINDING_AGE_NS)
+             .unwrap();
+         assert_eq!(q.reap_expired(ROLE11, 100 + MAX_FINDING_AGE_NS), Ok(1));
+-        assert_eq!(q.query_disposition(ROLE11, 3), Err(Error::Stale));
++        assert_eq!(q.query_disposition_for_key(ROLE11, ORIGINAL_KEY), Err(Error::Stale));
+     }
+@@ -1272,3 +1247,3 @@ mod tests {
+         assert_eq!(q.reap_expired(ROLE11, 190), Ok(0));
+-        let d = q.query_disposition(ROLE11, 3).unwrap();
++        let d = q.query_disposition_for_key(ROLE11, ORIGINAL_KEY).unwrap();
+         assert_eq!((d.state, d.reason_code, d.processed_ns), (3, 3, 190));
+@@ -1276,5 +1251,3 @@ mod tests {
+         assert_eq!(
+-            q.finalize(
+-                ROLE11,
+-                3,
++            q.finalize_for_key(ROLE11, ORIGINAL_KEY,
+                 FindingResolution::IndependentRuleEntered,
+@@ -1295,3 +1268,3 @@ mod tests {
+             let terminal = q
+-                .finalize(ROLE11, 3, FindingResolution::InvalidTarget, 151)
++                .finalize_for_key(ROLE11, ORIGINAL_KEY, FindingResolution::InvalidTarget, 151)
+                 .unwrap();
+@@ -1300,3 +1273,3 @@ mod tests {
+             if acknowledged {
+-                q.acknowledge_disposition(ROLE11, 3, digest, 152).unwrap();
++                q.acknowledge_disposition_for_key(ROLE11, ORIGINAL_KEY, digest, 152).unwrap();
+             }
+@@ -1312,3 +1285,3 @@ mod tests {
+             assert_eq!(
+-                q.query_disposition(ROLE11, 3).unwrap().encode().unwrap(),
++                q.query_disposition_for_key(ROLE11, ORIGINAL_KEY).unwrap().encode().unwrap(),
+                 terminal_wire
+@@ -1317,3 +1290,3 @@ mod tests {
+             assert_eq!(
+-                q.finalize(ROLE11, 3, FindingResolution::IndependentRuleEntered, 154),
++                q.finalize_for_key(ROLE11, ORIGINAL_KEY, FindingResolution::IndependentRuleEntered, 154),
+                 Err(Error::Denied)
+@@ -1331,4 +1304,4 @@ mod tests {
+                 assert_eq!(q.occupied(), 1);
+-                assert_eq!(q.query_disposition(ROLE11, 3), Ok(terminal));
+-                q.acknowledge_disposition(ROLE11, 3, digest, context_end)
++                assert_eq!(q.query_disposition_for_key(ROLE11, ORIGINAL_KEY), Ok(terminal));
++                q.acknowledge_disposition_for_key(ROLE11, ORIGINAL_KEY, digest, context_end)
+                     .unwrap();
+@@ -1339,2 +1312,56 @@ mod tests {
+     }
++
++    #[test]
++    fn review_targets_distinguish_reused_sequence_after_security_recovery() {
++        for mode in [FindingMode::Shadow, FindingMode::Assisted] {
++            let mut q = FindingCustody::new(ROLE7, ROLE11, 1, 2).unwrap();
++            let old_observation = registered();
++            q.reserve(ROLE7, old_observation, mode).unwrap();
++            q.submit(ROLE7, &wire(), 150).unwrap();
++            let old = q.consume(ROLE11, 3, old_observation, mode, true).unwrap();
++            let next = Identity { generation: 2, ..ROLE7 };
++            q.suspend_role(Role::Security, ROLE7).unwrap();
++            q.restore_role(Role::Security, ROLE7, next, 1).unwrap();
++            let mut current = old_observation;
++            current.scope.security_epoch = 3;
++            current.scope.now_ns = 152;
++            let mut new_wire = wire();
++            new_wire[16..24].copy_from_slice(&3u64.to_le_bytes());
++            q.reserve(next, current, mode).unwrap();
++            q.submit(next, &new_wire, 152).unwrap();
++            let new = q.consume(ROLE11, 3, current, mode, true).unwrap();
++            assert_eq!(old.target, new.target);
++            assert_eq!(old.evidence_digest, new.evidence_digest);
++            assert_ne!(old, new, "review targets must preserve the admitted full FindingKey");
++            assert_eq!(old.key, ORIGINAL_KEY);
++            assert_eq!(new.key, FindingKey { security_epoch: 3, ..ORIGINAL_KEY });
++            let resolution = if mode == FindingMode::Shadow {
++                FindingResolution::Recorded
++            } else {
++                FindingResolution::IndependentRuleRejected
++            };
++            for forged in [FindingKey { boot_epoch: 2, ..old.key },
++                FindingKey { security_epoch: 99, ..old.key },
++                FindingKey { finding_seq: 4, ..old.key }] {
++                assert_eq!(q.finalize_for_key(ROLE11, forged, resolution, 153), Err(Error::Stale));
++            }
++            assert_eq!(q.finalize_for_key(ROLE7, old.key, resolution, 153), Err(Error::Denied));
++            let old_disposition = q.finalize_for_key(ROLE11, old.key, resolution, 153).unwrap();
++            assert_eq!(old_disposition.security_epoch, old.key.security_epoch);
++            assert_eq!(old_disposition.finding_digest, finding_sha256(&wire()));
++            assert_eq!(q.query_disposition_for_key(ROLE11, new.key), Err(Error::NotReady));
++            assert_eq!(q.finalize_for_key(ROLE11, old.key, resolution, 154), Ok(old_disposition));
++            let new_disposition = q.finalize_for_key(ROLE11, new.key, resolution, 155).unwrap();
++            assert_eq!(new_disposition.security_epoch, new.key.security_epoch);
++            assert_eq!(new_disposition.finding_digest, finding_sha256(&new_wire));
++            let digest = finding_sha256(&old_disposition.encode().unwrap());
++            assert_eq!(q.acknowledge_disposition_for_key(ROLE11, new.key, digest, 156), Err(Error::Denied));
++            q.acknowledge_disposition_for_key(ROLE11, old.key, digest, 156).unwrap();
++            assert_eq!(q.reap_expired(ROLE11, 100 + MAX_FINDING_AGE_NS), Ok(1));
++            assert_eq!(q.query_disposition_for_key(ROLE11, old.key), Err(Error::Stale));
++            assert_eq!(q.query_disposition_for_key(ROLE11, new.key), Ok(new_disposition));
++            assert_eq!(q.finalize_for_key(ROLE11, old.key, resolution, 100 + MAX_FINDING_AGE_NS), Err(Error::Stale));
++            assert_eq!(q.occupied(), 1);
++        }
++    }
+ }

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "package_id": "R76-AI-FINDING-REVIEW-KEY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/control_plane/security_finding.rs"
+  ],
+  "patch_sha256": "2b4e2d97336a571f8f5351f62540e3053378c7de35d2b583be421491e95f2c1e",
+  "evidence_sha256": "33550ca765331d3eb3c810b58ef55a42c6cbcb9accf767a017947fa4123e51fb",
+  "tests": [
+    {
+      "command": "rustc --edition=2024 --test \"$EV/red-harness.rs\" -o red && RUST_BACKTRACE=0 ./red --nocapture --test-threads=1",
+      "exit_code": 101,
+      "source_tree_sha": "9abce45b8340df2a67775e6d57191214c8e16650",
+      "result": "FAIL"
+    },
+    {
+      "command": "rustc --edition=2024 --test \"$EV/harness.rs\" -o green && ./green --nocapture --test-threads=1",
+      "exit_code": 0,
+      "source_tree_sha": "334a4da2a826a8d729d2f7c28a6c811f76b537b7",
+      "result": "PASS"
+    },
+    {
+      "command": "rustc --edition=2024 --test \"$EV/adjacent.rs\" -o adjacent && ./adjacent --nocapture --test-threads=1",
+      "exit_code": 0,
+      "source_tree_sha": "334a4da2a826a8d729d2f7c28a6c811f76b537b7",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools python3 -B -m unittest tools.test_v19_native_security_source tools.test_control_settlement_evidence tools.test_v0199_budget_trace tools.test_v020_signed_budget tools.test_v0301_runtime_coverage tools.test_verify_v020_signed_resident -v",
+      "exit_code": 0,
+      "source_tree_sha": "334a4da2a826a8d729d2f7c28a6c811f76b537b7",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B tools/acceptance_coverage.py --strict",
+      "exit_code": 0,
+      "source_tree_sha": "334a4da2a826a8d729d2f7c28a6c811f76b537b7",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "source_tree_sha": "334a4da2a826a8d729d2f7c28a6c811f76b537b7",
+      "result": "PASS"
+    }
+  ]
+}

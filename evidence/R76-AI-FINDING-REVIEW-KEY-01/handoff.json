@@ -1,0 +1,47 @@
+{
+  "package_id": "R76-AI-FINDING-REVIEW-KEY-01",
+  "task_id": "Automation_c3e231a7a9a881918c39deeff3ffa2dd",
+  "status": "CANDIDATE_ONLY",
+  "base_sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "base_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "ledger_blob": "8f3b9890c66b512485a5bcc8b2df2b959ac9c864",
+  "preimage_blob": "8bc9749cca284cf36c02067424bf8e70f1901637",
+  "candidate_blob": "ec34f9fe36db2415ed53d1d1f8b53fc9dde785ba",
+  "candidate_tree": "334a4da2a826a8d729d2f7c28a6c811f76b537b7",
+  "design_refs": [
+    "F11 13.1/13.7/13.8",
+    "SAD-00 4.2",
+    "F13 independent deterministic review",
+    "F15 A15/J13"
+  ],
+  "patch": {
+    "path": "candidates/R76-AI-FINDING-REVIEW-KEY-01/patch.diff",
+    "bytes": 11760,
+    "sha256": "2b4e2d97336a571f8f5351f62540e3053378c7de35d2b583be421491e95f2c1e",
+    "git_blob": "577bbd72c265b5fc315e45392dd3fa2182d30ef4"
+  },
+  "evidence": {
+    "path": "evidence/R76-AI-FINDING-REVIEW-KEY-01/evidence.tar.xz",
+    "bytes": 13824,
+    "sha256": "33550ca765331d3eb3c810b58ef55a42c6cbcb9accf767a017947fa4123e51fb",
+    "git_blob": "f5d1045ab1888d2b8ff00cff80133295a5f714c0"
+  },
+  "results": {
+    "red": "23 pass, 1 fail, exit 101",
+    "green": "24 pass, exit 0",
+    "adjacent": "28 pass including same 24, exit 0",
+    "python": "128 pass, exit 0",
+    "native": "NOT_RUN",
+    "full_cargo": "NOT_RUN",
+    "cross_isa": "NOT_RUN",
+    "qemu": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limitations": [
+    "Host-only OpenSSL SHA256 adapter with known-vector test; not production crypto build.",
+    "Verbose strict coverage stdout available in full local supplement only; checksum recorded in evidence.",
+    "First green compile failed due local editing artifact; corrected and rerun.",
+    "Native async review adapter owned by main; no production routing proven."
+  ],
+  "formal_closures": 0
+}
