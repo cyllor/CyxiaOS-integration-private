@@ -1,0 +1,73 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R95-F12-PAIRED-RETIREMENT-PREDEBIT-HEADROOM",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "eccbc9f2-708c-8324-afe7-78e40867e8ba",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "base_tree": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+  "candidate_tree": "152b6b04de7ca52444e5506cf644c7dc2228c48b",
+  "diagnostic_tree": "3516768d439740e9e1c1ca0ff3f759968a8988db",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 7304,
+  "archive_sha256": "dc9e417eb4ae68a62da3b22e904a99b6bcdd56f4f3b82bc86582e25e9ec44423",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "4dafe22aef5e6ce3a18becf047b4aef53921cf721e6dda2e11b701a40674c15c",
+      "blob": "0a0f1930a67729df14cfe1cb478555552d8918ed"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "8c352f4d9c96be860e275b7665dd0c26b5e209091912baa52983a75c01a28d00",
+      "blob": "492a0aca019668ed939fd7cf1432c3541cd29aed"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 2300,
+      "sha256": "5f9d93439b3cc305262f6cb19269094f2b282da4218e6cacd6da75824d38516c",
+      "blob": "494fea622b92830d107ee61815a34df460d73531"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "bytes": 404,
+      "sha256": "4ea7f94b22dd1981f8c67ade2112648855fdde38cac55bde5fc1bef32c7fa377",
+      "blob": "3ceaa2d66c9aaf2b99426e97087e62a1133629cb"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 7280,
+    "sha256": "7e12fabd461f5f30b646ebe9e999803982219fdc60810fc5d669f475f94c844a",
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "integration_passed": 69,
+    "final_gen_passed": 14,
+    "failed": 0,
+    "ignored": 0,
+    "exits": [
+      0,
+      0
+    ],
+    "full_lib": "TIMEOUT; partial log in local ZIP only"
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "note": "Numeric-order concatenation of four parts. Includes full diagnostic patch and completed raw logs, exits, exact identities and record. No production change; no speculative root increment. Full core timeout, new RED/GREEN, formatting/native/hardware NOT_RUN. Keep HOLD."
+}
