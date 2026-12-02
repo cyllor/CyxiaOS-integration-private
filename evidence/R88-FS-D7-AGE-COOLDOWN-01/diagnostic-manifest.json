@@ -1,0 +1,74 @@
+{
+  "package_id": "R88-FS-D7-AGE-COOLDOWN-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "type": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "authorization": "R15-FS-NATIVE-REOPEN-01",
+  "base_sha": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "tree_sha": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 9.8.3, 9.8.4, 9.9, 9.10.2",
+    "F05 9.6.1",
+    "F13 security custody"
+  ],
+  "file_whitelist": [],
+  "patch": null,
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate ordered base64 parts and decode",
+    "bytes": 9868,
+    "sha256": "5045eb094f4cb2034434ab9b04653e4e1bc4f1620027157978379430871d030f",
+    "parts": [
+      {
+        "path": "evidence/R88-FS-D7-AGE-COOLDOWN-01/core.b64.part-00",
+        "bytes": 2700,
+        "sha256": "46d43dfab075e5d99466ffca91e754d4132d081c4d3f46b9b5e056a86a15d836",
+        "blob": "e172890e25ef58f3769a8999a4c4eee153383fb3",
+        "match": true
+      },
+      {
+        "path": "evidence/R88-FS-D7-AGE-COOLDOWN-01/core.b64.part-01",
+        "bytes": 2700,
+        "sha256": "959e2e8ce713ab285f6f6ee73d9ed8e72ba0e5ef38f7c5cbf92dccc50d7f1b82",
+        "blob": "1e52c5b22361e4a7fc20b7ec30dfea01a83f5fe1",
+        "match": true
+      },
+      {
+        "path": "evidence/R88-FS-D7-AGE-COOLDOWN-01/core.b64.part-02",
+        "bytes": 2700,
+        "sha256": "258126e4b6c7886a9bb6562885e66355627f5d4ac676dbe36279db43c6ab7cb3",
+        "blob": "78c861ecfb9163ad69a1ce07cb14777f6ea6d3a2",
+        "match": true
+      },
+      {
+        "path": "evidence/R88-FS-D7-AGE-COOLDOWN-01/core.b64.part-03",
+        "bytes": 2700,
+        "sha256": "1253f19a9f11ceb96cddbeee4de9f5456810f7c8202d3136322583ce6a3ad853",
+        "blob": "a6b78f0ed4e9cd003add9735185d86868e865cad",
+        "match": true
+      },
+      {
+        "path": "evidence/R88-FS-D7-AGE-COOLDOWN-01/core.b64.part-04",
+        "bytes": 2360,
+        "sha256": "b22b31b3bb989eb4e6be384069925241961d6a6d2d35f0a907d2ffd974f4d377",
+        "blob": "77ebada897c5ffbc778ddd033451aacccdd4727e",
+        "match": true
+      }
+    ],
+    "internal_sha256_entries": 28
+  },
+  "ci_run": 46881221319,
+  "source_artifact": 15602679800,
+  "host_ci_artifact": 15601559187,
+  "results": {
+    "scheduler_extracted_mock_harness": "5 groups exit 0; no native kernel or media run",
+    "python_pass": 72,
+    "wire_match": 61,
+    "local_core": "TIMEOUT, exit unknown",
+    "remote_ci_core": "768 passed; 0 failed; 0 ignored",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "finding": "R87 maintenance slot exhaustion remains. Existing 60 s expiration-only backoff enables AGE during cooldown; source-extracted mock test progresses AGE at 60.1 s with 100 ms eligible windows and competing owners. Sparse phase-aligned polling reproduces repeated DELETE but not proven in native."
+}
