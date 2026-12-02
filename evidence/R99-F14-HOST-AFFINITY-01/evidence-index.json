@@ -1,0 +1,53 @@
+{
+  "package_id": "R99-F14-HOST-AFFINITY-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "SELECTED_RAW_DIAGNOSTIC_WITNESSES_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "daa0fdf2f6ca77922f095908e8be8b135d6ff47c",
+  "tree": "1cb574da52c3dd57bd7ccb22eaba9619f6121092",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "ci_run": 46981011422,
+  "scope": "A3/B3 guest UART and native memory, host summaries, 256 MiB diagnostic only, no product or safety budget edits; host thread samples and QMP transcripts not included in this selected archive",
+  "archive": {
+    "path": "focus.tar.xz.b64",
+    "encoded_bytes": 4016,
+    "decoded_bytes": 3012,
+    "sha256": "d44b20e67ae065a23ccee48ed32e923fa1dcc963345c14066e4a10f743b7c6b0"
+  },
+  "files": [
+    {
+      "path": "ev/aff-a3/guest/serial.bin",
+      "bytes": 4795,
+      "sha256": "942dfc3831e7994697e884d57c033ba53d6a76f1f5300c7190fe50bf36076a10"
+    },
+    {
+      "path": "ev/aff-a3/guest/native-page.bin",
+      "bytes": 4096,
+      "sha256": "9e6caaff5bc14dcc3bdbc680021d0c7c4dc93195de9f4454c0cfa2c4f46c2e5c"
+    },
+    {
+      "path": "ev/aff-b3/guest/serial.bin",
+      "bytes": 4795,
+      "sha256": "97c5818eff8b1c7175365b0dbc97cc509d0e15a29e0a63b8dcb1c30acb69f266"
+    },
+    {
+      "path": "ev/aff-b3/guest/native-page.bin",
+      "bytes": 4096,
+      "sha256": "5e181d6db066c102d9629db4ce85d2de41123ff6e165a6e6d5c5f7be9aa5a12d"
+    },
+    {
+      "path": "ev/aff-a3/host-summary.json",
+      "bytes": 1790,
+      "sha256": "a086f0d426e32baa4ad200e10712bd14c56f12d41365c169d5b0acc8c9db4fe8"
+    },
+    {
+      "path": "ev/aff-b3/host-summary.json",
+      "bytes": 1796,
+      "sha256": "de513d6a5b99f7c9cb98fc7704ef322f03985612d872658dba1c8278cdf418b0"
+    }
+  ],
+  "elf_sha256": "3b0d779166978033a079a4b1f64d8e8835d7013accc9f920c05e865c65620085",
+  "qemu_sha256": "d14087fc76615eaeb612e0db2e3bd94c0ee34f6d3864962295c29cfc3e6c7e75",
+  "integration_allowed": false,
+  "formal_proof_count": 0
+}
