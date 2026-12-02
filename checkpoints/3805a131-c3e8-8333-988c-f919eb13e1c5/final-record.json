@@ -1,0 +1,95 @@
+{
+  "round": "R87",
+  "phase": "END",
+  "run_id": "3805a131-c3e8-8333-988c-f919eb13e1c5",
+  "previous_run": "4d57f227-07ec-8326-b6bd-cb16e7fd6187",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "historical_code": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "base": "3aeaf27d2e53537257d0524f0e1a3b349d2fd497",
+  "head": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "head_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "docx_sha256_verified": 16,
+    "members": 400,
+    "mapped_blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127,
+    "strict_coverage_exit": 0,
+    "index_blob": "9596b1087ec3a528b8edb8cf6147feb9d4358d04",
+    "mapping_blob": "fc51318f76024f3229dc5aa6e6e35b2296f86825"
+  },
+  "integration": {
+    "pr": 169,
+    "head": "697f48a7fd6481f82adc2b45371500cd61374d98",
+    "merge": "3fded1db5fb53bc4354e10b0523ee93555687320",
+    "ci": [
+      46858050102,
+      46858038274,
+      46868435216
+    ],
+    "each": "7/7",
+    "packages": 82,
+    "active": 21,
+    "paths": 58,
+    "edges": 61,
+    "visited": 85,
+    "scope": "dispatch only",
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "network": {
+    "package_id": "R87-NET-IDENTITY-CAP-01",
+    "status": "HOLD_LOCAL_CANDIDATE_NEEDS_SCOPE_RECONCILIATION_AND_REQUIRED_VALIDATION",
+    "design": "F07 main 2.4.1; SEC-N03",
+    "tree": "d9c61aecf76f53268db7e45b899811ed79a75e28",
+    "files": [
+      "crates/net-transport/src/admission.rs",
+      "crates/net-transport/src/tls.rs",
+      "crates/net-transport/src/tls_duplex_tests.rs"
+    ],
+    "patch_bytes": 9294,
+    "patch_sha256": "63fd7a6f296e9419e04058926c518313e85418fa77e1557f3bcfe7d0cb2f6361",
+    "red_exit": 101,
+    "red": "fifth session incorrectly accepted",
+    "fresh_target_green_exit": 0,
+    "green": 87,
+    "fail": 0,
+    "ignored": 0,
+    "cache_reuse_recheck_exit": 101,
+    "arm_softfloat_check_exit": 101,
+    "arm_correct_target": "NOT_RUN",
+    "x86_native": "NOT_RUN",
+    "qemu": "NOT_RUN",
+    "ci": "NOT_RUN",
+    "archive": {
+      "path": "checkpoints/3805a131-c3e8-8333-988c-f919eb13e1c5/network-handoff.tar.xz",
+      "bytes": 5020,
+      "sha256": "08cbcbc1a51514978646fb0acee0183dd6aa11b757fbbaaeaf9097146027524f",
+      "blob": "99ae4da33d6eabc28e3462632a264ab31a942dfc"
+    }
+  },
+  "F14": {
+    "artifact": 15593091811,
+    "hashes": 10,
+    "cpu0_ns": 1249392,
+    "boot_lock_ns": 28112,
+    "boot_irqoff_ns": 39616,
+    "target_lock_ns": 2896,
+    "bridge_overruns": 4,
+    "bridge_max_ns": 8337120,
+    "budget_verified": false,
+    "physical": "NOT_RUN"
+  },
+  "remaining": [
+    "R55/R72 shared scope reconciliation",
+    "Rustfmt and correct ARM target, x86 and QEMU candidate proof",
+    "R57 desktop retirement and full evidence",
+    "F12 HOLD",
+    "G0 pending review; G1 NOT_READY; G4/G5 NOT_RUN; decluster incomplete"
+  ],
+  "new_qemu_runs": 0,
+  "formal": "DRAFT"
+}
