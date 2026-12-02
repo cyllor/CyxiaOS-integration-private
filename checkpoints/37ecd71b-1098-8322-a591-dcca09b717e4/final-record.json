@@ -1,0 +1,135 @@
+{
+  "round": "R82",
+  "date": "2026-12-02",
+  "previous_record": "a78a5e51-4130-832b-a526-da68a0bcccaf",
+  "initial_dev": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+  "final_dev": "d532ee37bdabc1d6c0de946f89cc0c21893e0de3",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design": {
+    "hashes": "19/19",
+    "docx_members": "400/400",
+    "blocks": 984,
+    "tables": 129,
+    "heading_segments": 218,
+    "stable_ids": 127,
+    "coverage": {
+      "HOST": 82,
+      "FIXTURE": 45,
+      "GAP": 0,
+      "exit": 0
+    }
+  },
+  "pr163": {
+    "merge": "b591cfaa1f520d93fc2e998d383e94c9ca45c481",
+    "tree": "a49e8d96dc69a32a08722fe4386add32ccf2ecc1",
+    "ci": {
+      "46814820688": 7,
+      "46814811387": 7,
+      "46821812082": 7,
+      "46822288304": 7
+    },
+    "source_artifact": 15572366966,
+    "host_artifact": 15573206492,
+    "python": {
+      "pass": 128,
+      "exit": 0
+    },
+    "historical_red_fail": 1,
+    "ci_library": 752,
+    "ci_default_workspace": {
+      "pass": 2616,
+      "ignored": 1,
+      "fail": 0
+    },
+    "remaining": "signed native integration; original historical evidence archive internal audit"
+  },
+  "pr164": {
+    "head": "a1d59df907d5f77cbf76b0905b9bd4cbf3201aa7",
+    "merge": "d532ee37bdabc1d6c0de946f89cc0c21893e0de3",
+    "tree": "698089421f9101781a444e0ec7a6eedeaef16641",
+    "ledger_blob": "45fb070aa5c5c7c8e166697d4f7c8f3c01986d1d",
+    "ci": {
+      "46822325107": 7,
+      "46822292860": 7,
+      "46823521081": "QUEUED"
+    },
+    "packages": 79,
+    "active": 21,
+    "unique_paths": 55,
+    "unique_authorities": 22,
+    "dag_edges": 61,
+    "exact_preimages": 6,
+    "new_packages": [
+      "R82-HAL-FDT-STATUS-RESERVATION-01",
+      "R82-IPC-D05-TRANSITION-EFFECT-01",
+      "R82-SINGLE-LOCAL-TASK-RECEIPT-PORT-01"
+    ]
+  },
+  "pr165": {
+    "state": "DRAFT",
+    "base": "b591cfaa1f520d93fc2e998d383e94c9ca45c481",
+    "head": "d9132bf28f7745d2b92f008705024ce666bd587e",
+    "tree": "39232aaca75ab859a0f7130605427a07dd1928a6",
+    "red_tree": "8a8d8b8db24ebed002be3814075ae32377671a88",
+    "patch_sha256": "f2f53ec43aa6d3d84ae6d9f08876851fc5c9abf39d0a115057000950b2d29483",
+    "red": {
+      "pass": 30,
+      "fail": 6,
+      "exit": 101
+    },
+    "green_default": {
+      "pass": 757,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "green_candidate_feature": {
+      "pass": 773,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "guards": {
+      "pass": 58,
+      "exit": 0
+    },
+    "arm_check": 0,
+    "diff_check": 0,
+    "ci": {
+      "46823235170": "IN_PROGRESS",
+      "46823225355": "IN_PROGRESS"
+    },
+    "debt": "rebind latest ledger-only merge base, full CI, x86 local and original evidence archive members, signed native reconciliation not run"
+  },
+  "f14": {
+    "artifact": 15573810164,
+    "outer_sha256": "e21ba464647a204fb2c8978b5cd5f666900859987ab011e61d2539b1623b7ec7",
+    "diagnostic_hashes": "10/10",
+    "boot_lock_ns": 26064,
+    "target_lock_ns": 4192,
+    "boot_irq_off_ns": 36816,
+    "target_irq_off_ns": 5760,
+    "bridge_overruns": 3,
+    "bridge_max_ns": 7469984,
+    "resident_notice": "not observed this sample",
+    "specialist_scope": "four raw excerpts only; full logs pending",
+    "physical": "NOT_RUN"
+  },
+  "tool_failures": [
+    "branch percent-encoded endpoint HTTP400 recovered by git/ref",
+    "local RED wrapper tool TIMEOUT, executable independently rerun exit101",
+    "candidate feature wrapper TIMEOUT, repeated cached command exit0"
+  ],
+  "L1_new": 2,
+  "L2_new": 0,
+  "L3_new": 0,
+  "status": "DRAFT",
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "next": "consume PR165 actual CI, recheck against final dev, new HAL IPC local task assignments now active, F12 physical authority candidates hold until full evidence, no budget changes"
+}
