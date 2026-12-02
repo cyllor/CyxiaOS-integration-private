@@ -1,0 +1,46 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R96-PHYS-REFERENCE-COUNTER-ADMISSION-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "base_sha": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+  "base_tree": "b51698b93ee3f5f06f4b9f79c726c25783bceb0f",
+  "candidate_tree": "b33bfc8e2c5be854857dac406363c90142669241",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "production_patch": null,
+  "existing_patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+  "format": "concat base64 fragments then decode tar.xz",
+  "archive_bytes": 7416,
+  "archive_sha256": "af01c13fa71789780e103d686f1d625b6ce68d45f641ebc88b30f54f66789508",
+  "parts": [
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R96/part-00.b64",
+      "bytes": 4000,
+      "sha256": "5c32141cca664016f63004437da097a45a542e460655e1aab90dae38af094a71",
+      "git_blob": "a8201d67dfa9eccf4dfb350dffa30f3246b8e892"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R96/part-01.b64",
+      "bytes": 4000,
+      "sha256": "85038d87fc45202d78001bf27008720bdec4978abd278d767b779316192ae6df",
+      "git_blob": "96472ce17e34f3c78381cf831cc08ca45adb9fd9"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R96/part-02.b64",
+      "bytes": 1888,
+      "sha256": "f3537ce7d2eb4851b4bb67fcc19560b4ab3503fcaa9e927da753e6cc4e065cc8",
+      "git_blob": "904dbc010f1c15d16eecadb9aa2c41154e850910"
+    }
+  ],
+  "results": {
+    "base_passed": 55,
+    "candidate_passed": 63,
+    "new_diagnostics": 2,
+    "failed": 0,
+    "ignored": 0,
+    "physical": "NOT_RUN",
+    "candidate_qemu": "NOT_RUN",
+    "red_green": "NOT_APPLICABLE"
+  },
+  "limitation": "read-only diagnostic; injected callback side effect before UNKNOWN is not proven reachable production path; synthetic counter initialization; no physical proof"
+}
