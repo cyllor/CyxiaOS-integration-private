@@ -1,0 +1,71 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R97-F12-NATIVE-SNAPSHOT-VERSION-NAMESPACE-BOUNDARY",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "04d65a05-4e30-8320-92f7-0e37c0b0600c",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "329761b8b1c062a1b6f9d38c864d5e1033030ade",
+  "base_tree": "6d3889ba1988c287bfed4238fc18faff7f3338b4",
+  "candidate_tree": "aa65e38935ce2fc92f614562e19fadf88c40badb",
+  "diagnostic_tree": "cd01c073cfc7acbc1b1fec4da955f43bd1910c7b",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 8812,
+  "archive_sha256": "2cd6317ec82e56d3e6e08b0af42cf177e6d573fca3cdc2a1e53402f915e06ace",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "3c1ef06d6d4f09bdb26122e0d37c0baeab3b99febc1a4b080b643da7be093e06",
+      "blob": "14652135210d7d788495dfe73218319d2ad3cf8b"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "6fbad1751c769a61d6879e1d12b6ccf3d603505200881167f6f57b07cba88993",
+      "blob": "853a6b301dfcf21bea1ce2aeb1e1de68392d10bc"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 2300,
+      "sha256": "0c8b0e6dbbedf25c90eaf774a68a20215cc8af2aaf1310615342186d09f65472",
+      "blob": "c2d26e3327531320a4801ebec775d769814aa6a7"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "bytes": 1912,
+      "sha256": "d86f7035999e237543e058ab6616fe31b8feb4bc6acc5a0714a6cd5e10f799d7",
+      "blob": "20d015b95e1acbb07e84aa63cb96a1baf9e9f76f"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 3434,
+    "sha256": "82712777cf7fa323724aab5b8ad26e7de56251d9b17520d9276fcef40149e92c",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "integration_passed": 94,
+    "unique_lib_passed": 18,
+    "existing_total": 112,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "exit": 0
+  },
+  "note": "Numeric-order concatenate parts. Contains original completed logs, full isolated diagnostic patch, record, read-only source map and member SHA256SUMS. Full lib timed out; partial raw log retained in complete conversation ZIP only, digest in record; not counted. Fixed-layout D01 BootEpoch scalar vs Custody root namespace, hypothetical integration boundary, not demonstrated current native bug. No production change, no native or physical proof, no formal closure."
+}
