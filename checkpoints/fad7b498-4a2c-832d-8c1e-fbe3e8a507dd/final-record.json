@@ -1,0 +1,147 @@
+{
+  "schema": "cyxdev-round-record-v1",
+  "round": "R83",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "base": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "base_tree": "dc6a352ae98c89292f548e56cd5b93b297036cd0",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "observed_merge": {
+    "pr": 165,
+    "sha": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+    "performed_this_run": false,
+    "ci": [
+      46829323688,
+      46829316807,
+      46831528161
+    ],
+    "each_jobs_success": 7,
+    "native_diagnostic_manifest_changed_files": "0/2"
+  },
+  "candidate": {
+    "package": "R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01",
+    "private_ref": "47ed83008d8bb2a579f2e8b0397fb68c09af9029",
+    "patch_sha256": "ffc6f26906ff946bdc4d9d9b3af0cd4c41ee2647e2d917b5f38e9fad2abb405c",
+    "historical_retest_sha256": "8e0532a2771f1e360dd7c93ea4b3b7616ef30c5a7091381137225c4405270931",
+    "historical_archive_members_verified": 15,
+    "red_tree": "0e2b761d6fbad3be3bdce45f550c7323aedac92d",
+    "tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+    "commit": "5545fac39d17caee159b71c442f535d072aca3e5",
+    "pr": 166,
+    "draft": true,
+    "red": {
+      "pass": 8,
+      "fail": 6,
+      "exit": 101
+    },
+    "green": {
+      "pass": 14,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "adjacent": {
+      "initial_exit": 134,
+      "repeat_host_stack_bytes": 16777216,
+      "pass": 50,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "full_local_suite": "TIMEOUT",
+    "arm_check_exit": 0,
+    "x86_local": "NOT_RUN",
+    "native": "NOT_RUN",
+    "ci": [
+      {
+        "id": 46834775338,
+        "jobs": [
+          {
+            "name": "arm-build",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "x86-build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "host-tests",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "exact-source",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 46834770175,
+        "jobs": [
+          {
+            "name": "arm-build",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "exact-source",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "x86-build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "host-tests",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "fixed_index_mapping_report_sha_verified": 3,
+    "docx_sha_verified": 16,
+    "docx_members": 400,
+    "coverage": {
+      "host": 82,
+      "fixture": 45,
+      "gap": 0,
+      "formal": "NOT_RUN"
+    }
+  },
+  "f14": {
+    "artifact": 15580548206,
+    "sha256": "159d302624f692476648985b794042c292855614c2944cf70fb2aa071f6199e1",
+    "boot_lock_ns": 29952,
+    "boot_lock_limit_ns": 5000,
+    "boot_irqoff_ns": 42672,
+    "target_lock_ns": 2304,
+    "bridge_overrun": 4,
+    "bridge_in_budget": 0,
+    "bridge_max_ns": 8753232,
+    "resident_overrun_notice_in_sample": false,
+    "physical": "NOT_RUN"
+  },
+  "cluster_remaining_path_files": 89,
+  "counts": {
+    "new_pr": 1,
+    "L1_merge_performed": 0,
+    "L1_merge_observed": 1,
+    "L2_merge": 0,
+    "L3_closure": 0
+  },
+  "next": "Read PR166 exact CI and inspect stack abort on baseline/normal profile; do not merge if mandatory verification missing. Native receipt/history hookup and F13 runtime proof remain separate. Continue F14 and single-device retirement.",
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN",
+    "release": "DRAFT"
+  }
+}
