@@ -1,0 +1,46 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R89-F12-FULL-BOUND-RECOVERY-RECHECK",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "base_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+  "candidate_tree": "ee350d12d47fd1bbf36398df453650f1858b9d5e",
+  "diagnostic_tree": "af38e2caf739f86bf1cdeec2232c8c134f22499e",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 8880,
+  "archive_sha256": "66c5db5efe88297347dfe421a40be6ba0e417c2885c8d9207ce83078c7e0ff38",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "2f93bb6bf6514807ddbcf31b9d2edc792cfe3d649c10add30794e3463a97fa06",
+      "blob": "77e3628f5efb747dd801d09fa7b113a495f75bdd"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "d5290aa9ba7e2c20615da155064c33503e7102000c4fafe6ccd3dad174d4a55d",
+      "blob": "df38153c3a0039b5f178e331bd5e14c3635fb564"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 2300,
+      "sha256": "cf6d6461f7976d412698babe8fd6f3c1ede244ff3df14b771ebb6d3b1d418588",
+      "blob": "beeb5bb2de1253c9c1a57e007de2652b0b94b553"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "bytes": 1980,
+      "sha256": "befa71617886c0ed7cb730a996b9fdb22542fd698d8902163fe0aed63b3fcddb",
+      "blob": "489c0d45abec82b61ed61c1e4c12ef233bd45cdc"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "combined_patch_sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "bytes": 81048
+  },
+  "note": "Concatenate raw parts in order and verify SHA256. Complete two diagnostic patches and focused raw test logs included; partial timed-out full library log and full coverage log in conversation ZIP, member hashes in record. No new production changes, native authorization, formal model or physical proof. Existing hold retained."
+}
