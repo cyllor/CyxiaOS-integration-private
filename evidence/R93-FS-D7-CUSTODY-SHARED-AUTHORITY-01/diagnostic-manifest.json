@@ -1,0 +1,76 @@
+{
+  "package_id": "R93-FS-D7-CUSTODY-SHARED-AUTHORITY-01",
+  "assigned_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "329d670f-2e5c-8321-b99a-85c5211c5560",
+  "base_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "source_tree": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13 emergency closure and family gate",
+    "F14 recovery"
+  ],
+  "patch": null,
+  "authority_changes": [],
+  "blocking_dependency": {
+    "path": "kernel/src/arch/aarch64/production/signed_business/file_owner/client_read.rs",
+    "blob": "35aed3e7ecce7b7d77075d2f55c18caa8b0ce5f5",
+    "ledger_other_package": "R44-F13-NATIVE-FILE-GRANT-AUDIT-01",
+    "state": "HOLD READ-ONLY per scope; main serial ownership decision required",
+    "main_reserved_reexport": "kernel/src/arch/aarch64/production/signed_business.rs"
+  },
+  "core": {
+    "bytes": 6388,
+    "sha256": "f4b0c48eed1abf683b32be3797eb8749bf2ab715f567d6613eb280156ca8de11",
+    "encoding": "concatenate text parts in numeric order, base64 decode, tar.xz",
+    "internal_hashes": 10,
+    "parts": [
+      {
+        "name": "core.b64.part-00",
+        "bytes": 2800,
+        "blob": "bb8548837d73b5289898e0ad452fe2d91d7f8e4a",
+        "sha256": "b213726c577137328a9f7a3be76bb9b01f882a4207902f82fe64cb4bde257f73"
+      },
+      {
+        "name": "core.b64.part-01",
+        "bytes": 2800,
+        "blob": "99988adf449241dc5c97e30e6aded272ba32d325",
+        "sha256": "c1dfcd34193a030707c32a30baf5aae5829445e50f5c1ccefb1b55eb15cec535"
+      },
+      {
+        "name": "core.b64.part-02",
+        "bytes": 2800,
+        "blob": "5259fd71de84ffe3d5932152022e7e1b28b8dcbf",
+        "sha256": "9a88b7b643c44f309dd11950e771574385d8ee415497b4e9a02db1db8d3ca1df"
+      },
+      {
+        "name": "core.b64.part-03",
+        "bytes": 120,
+        "blob": "e7d080eb9a131e201cb40cd02b9edcf6633d3b88",
+        "sha256": "f88aec23ca6976d0858ff10125fd2ddd71d500d20b1b21e8da5cd1c19b143c4a"
+      }
+    ]
+  },
+  "full_archive": {
+    "bytes": 14628,
+    "sha256": "db03a000b422a5ae38029384d9c07036f4b6927cc548877792caad69687e5f7e",
+    "internal_hashes": 28,
+    "status": "conversation attachment only; complete cross-task transfer not verified"
+  },
+  "tests": {
+    "rust_diagnostic": 8,
+    "compile_exit": 0,
+    "run_exit": 0,
+    "python_pass": 100,
+    "python_environment_error": 1,
+    "trace_family_F": "exit 0 coverage only",
+    "new_native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "red_green": "NOT_RUN",
+    "prior_hashes": 70
+  },
+  "note": "Existing gate APIs cannot establish the complete close obligation under the synthetic borrowed and maintenance states. Mock CPU/mount/retirement; no native reachability claim. Do not integrate; main must coordinate exact shared gate ownership before production edit."
+}
