@@ -1,0 +1,102 @@
+{
+  "round": "R94",
+  "run_id": "fe4feba3-b3f4-8330-8642-7fdcaf8afc57",
+  "date": "2026-12-02",
+  "start_utc": "18:09:40",
+  "stage": "remote readback and evidence packaging",
+  "development_before": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "development_after": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+  "development_tree": "58bb3d5ae9a4320f1d7dc513d191dc7deb8a2bd6",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_manifest_matches": 19,
+  "docx_parsed": 16,
+  "docx_members": 400,
+  "pr179": {
+    "merge": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+    "head": "d2a8aec52322b9a765ca09645e509721efcd089e",
+    "ci": 46935214510,
+    "exact_jobs": "7/7 success",
+    "source_artifact": 15635143256,
+    "postmerge": 46937448266,
+    "postmerge_status": "in_progress at last read",
+    "scope": "dispatch only",
+    "packages": 84,
+    "active": 19,
+    "exclusive_paths": 69,
+    "explicit_edges": 62,
+    "union_edges": 64,
+    "acyclic_nodes": 87,
+    "local_tests": "92/92 baseline and 92/92 candidate; initial missing-module invocation errors retained",
+    "next": "R91 sole existing client_read.rs authority; R44 parked; R72 explicit Resident outcome in separate candidate; verify preimages"
+  },
+  "pr157": {
+    "old_head": "f20e2a0b00a750c49e0b5bd2515b80bd3c1e34b0",
+    "old_ci": 46935530861,
+    "old_jobs": "7/7 success",
+    "new_head": "673d5d7afe8f65217d7a0e59b32d905bd59a1b95",
+    "tree": "6d3889ba1988c287bfed4238fc18faff7f3338b4",
+    "red": "9 methods, 71 failed subtests, exit 1",
+    "green": "33/33 including carrier",
+    "workflow_group": "210/210 old candidate; 210/210 combined",
+    "status": "DRAFT; exact new CI not yet observed; nonforce update verified"
+  },
+  "pr178": {
+    "head": "d2bebbae3b5ddf3d19be3616c9e69054d98a1daf",
+    "ci": 46933135896,
+    "jobs": "7/7 success",
+    "status": "HOLD inner Resident outcome unresolved"
+  },
+  "private_archives": {
+    "net": [
+      9848,
+      "832140b8d06dbd51b36188ae0b049dc0d569d73b6771d9aa6d6b10f9d3ba1690"
+    ],
+    "fs": [
+      6388,
+      "f4b0c48eed1abf683b32be3797eb8749bf2ab715f567d6613eb280156ca8de11"
+    ],
+    "phys": [
+      7556,
+      "11e02a0180e1ce968fbb061de0937d233f41ba4f56d3d0165c83f4d7b538abab"
+    ],
+    "f14": [
+      7676,
+      "c40c87f69809f070849d294f0509e367982efe33598c09f3c649741cca1bd257"
+    ],
+    "parts": "13/13",
+    "scope": "original archive bytes reconstructed and hashed; inner replay NOT_RUN"
+  },
+  "f14": {
+    "artifact": 15636367946,
+    "sha256": "4577e6a41c672c77ffb0d1ef4ef9f97396ab65a6e766310fca5e6bbe7461c17c",
+    "internal_hashes": "10/10",
+    "boot_lock_ns": 27456,
+    "boot_irq_off_ns": 39440,
+    "target_lock_ns": 2496,
+    "target_irq_off_ns": 3328,
+    "bridge_overruns": "4/4",
+    "bridge_max_ns": 8405184,
+    "budget_verified": false,
+    "full_authority": false
+  },
+  "remaining_cluster_paths": 89,
+  "coverage_strict_exit": 0,
+  "new_local_rust": "NOT_RUN",
+  "new_local_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "l1_new": 1,
+  "l2_new": 0,
+  "l3_new": 0,
+  "formal": "DRAFT; G0 pending review; G1 NOT_READY; G4-QEMU/G5-ARCH NOT_RUN",
+  "evidence_zip": {
+    "name": "CyxDev-R94-evidence.zip",
+    "bytes": 110061,
+    "sha256": "c7e9725c973ee3d06f9780df09e7488d24012227561c41cd41880635ba9bf1bf",
+    "members": 25,
+    "local_record_sha256": "aa6d406d64a153e824e87d73360840777efeabadd288a9632a29512a7cb3ae82",
+    "cross_task_zip_storage": "NOT_VERIFIED"
+  },
+  "next": "verify exact new PR157 CI and postmerge PR179 CI, D7 and D01 owner activation, R72 original candidate reconciliation, F12 root authority, R86 redo overlap with PR156; no stop or release"
+}
