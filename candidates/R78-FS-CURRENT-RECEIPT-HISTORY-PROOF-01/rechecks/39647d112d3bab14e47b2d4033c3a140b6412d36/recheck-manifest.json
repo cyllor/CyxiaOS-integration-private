@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "evidence_id": "R78-FS-RECHECK-39647d11-01",
+  "package_id": "R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "base_tree": "dc6a352ae98c89292f548e56cd5b93b297036cd0",
+  "candidate_tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.4/9.6.1/SEC-F11",
+    "F06 9.10",
+    "F13 0.4"
+  ],
+  "original_candidate_commit": "47ed83008d8bb2a579f2e8b0397fb68c09af9029",
+  "patch": {
+    "path": "candidates/R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01/patch.diff",
+    "bytes": 26477,
+    "sha256": "ffc6f26906ff946bdc4d9d9b3af0cd4c41ee2647e2d917b5f38e9fad2abb405c",
+    "blob": "25aebd2fbd7ada354f80d42c678e1ff0a9c03490",
+    "unchanged": true
+  },
+  "core": {
+    "path": "candidates/R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01/rechecks/39647d112d3bab14e47b2d4033c3a140b6412d36/core.tar.xz.b64",
+    "commit": "f4a26455334b38c52c1a053e3cf799c025eb9526",
+    "encoded_bytes": 7592,
+    "encoded_sha256": "f284f14b99b197582dc11bebc99872e9272c7b49dc21492192f225144c006f27",
+    "blob": "ab9367944c7a69234fc4f3b51056172778aff356",
+    "decoded_bytes": 5692,
+    "decoded_sha256": "bc7cac40d2d58786aec7d78fb71940ce6abec7f0dce8d466149d452fc9fd3ec3",
+    "kind": "partial core: exact relevant test excerpts, full integration log, first timeout log, record and member checksums"
+  },
+  "full_local_archive": {
+    "bytes": 26272,
+    "sha256": "71a77fe3372f07f060b208ceccf71d58b462e33ad20c90302c71c1e5d1eb67bf",
+    "remote": false
+  },
+  "source_artifact": 15579198569,
+  "source_artifact_sha256": "861a886015c950a1cc7e3ef1d29a87d099152949e043af37b34e3e12d672c72a",
+  "baseline_pr": 165,
+  "baseline_pr_ci": 46829323688,
+  "baseline_pr_ci_success": "7/7",
+  "tests": {
+    "default_core": {
+      "pass": 768,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "snapshot_history_candidate_core": {
+      "pass": 768,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "seven_integration_targets": {
+      "pass": 24,
+      "fail": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "red_this_run": "NOT_RUN; historical RED on d532ee37 8 pass 6 fail exit101",
+    "two_timeouts": "retained; first compilation, second test run; cached default rerun exit0",
+    "candidate_native": "NOT_RUN",
+    "candidate_cross_isa": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "new_patch_count": 0,
+  "public_writes": 0,
+  "formal_closures": 0,
+  "delivery": "EXISTING_CANDIDATE_RECHECK_PARTIAL_REMOTE_LOGS_NOT_NEW_CANDIDATE"
+}
