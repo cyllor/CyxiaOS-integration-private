@@ -1,0 +1,95 @@
+{
+  "package_id": "R88-F14-CONTENT-IDENTITY-87a11e7e",
+  "classification": "DIAGNOSTIC_RAW_CORE_WITNESS_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "87a11e7e-c07c-832e-9ec8-bfee6ba203b0",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "ci_commit": "e6c54e286a43e3dbae2d49a45773fc72321660f8",
+  "ci_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.2/3.5",
+    "F14 main 8.14/10",
+    "F15 main 11.6/11.6.1"
+  ],
+  "artifact_ids": {
+    "source": 15591544982,
+    "arm": 15592825516,
+    "qemu": 15593091811,
+    "libs": 15278310146
+  },
+  "elf_sha256": "ce7fff0e9e50f3330db0cc785adf6ec793fe63e3eb2c832cd3938728ae83f380",
+  "qemu_sha256": "05482c6108264b3057fbe592d0588ca1c88335eb402744c7fe98b8f71bed81e1",
+  "archive": {
+    "format": "concatenate ASCII base64 parts in order, decode to tar.xz",
+    "bytes": 12848,
+    "sha256": "ed7d799da859902ae1f8a0ed1b8e803705ce544427041bbd918a55a17a4e22bf",
+    "members": [
+      "full/actual-input.bin",
+      "full/wire.pcap",
+      "full/summary.json",
+      "full/boundary-meta.json",
+      "full/native-page.bin",
+      "full/serial.bin",
+      "full/qmp.jsonl",
+      "mutate-last/actual-input.bin",
+      "mutate-last/wire.pcap",
+      "mutate-last/summary.json",
+      "mutate-last/boundary-meta.json",
+      "mutate-last/native-page.bin",
+      "mutate-last/serial.bin",
+      "mutate-last/qmp.jsonl",
+      "mutate-middle/actual-input.bin",
+      "mutate-middle/wire.pcap",
+      "mutate-middle/summary.json",
+      "mutate-middle/boundary-meta.json",
+      "mutate-middle/native-page.bin",
+      "mutate-middle/serial.bin",
+      "mutate-middle/qmp.jsonl"
+    ],
+    "parts": [
+      {
+        "file": "primary-00.b64",
+        "bytes": 4000,
+        "sha256": "db71ef09ae4df454146b741c5a53ed5e71bf43e227069cc6ddd1cf4a5697d233",
+        "git_blob": "504c77525f662d0948347e01dc103f30a7c66f6a"
+      },
+      {
+        "file": "primary-01.b64",
+        "bytes": 4000,
+        "sha256": "4dc77e4bd20f412f786db1bc527c66c072c68bf2815c157f3d0bbe9e99bf1ad7",
+        "git_blob": "203b8087b49f18e8f8a8c8446a1b9ce93cc97929"
+      },
+      {
+        "file": "primary-02.b64",
+        "bytes": 4000,
+        "sha256": "d9d9813806c7166954d611269e2b5aec222b277694a1e0c0a5d633d38a05a624",
+        "git_blob": "adb5071808edadcabe4a302eee4a0163d73e362b"
+      },
+      {
+        "file": "primary-03.b64",
+        "bytes": 4000,
+        "sha256": "195be118d436f6c06618b8c1acfbab5e3398bebd7e53861ccc8c589020c27357",
+        "git_blob": "33cbda5e9d8f8c2e940111f1affd421dae6259bb"
+      },
+      {
+        "file": "primary-04.b64",
+        "bytes": 1132,
+        "sha256": "8788884fd689b1844d0a6d82282d13c9e9e3ccb226daf0558e8a43cd92ecde15",
+        "git_blob": "9cfb25297f46f3d07c2a2b1eee609a1fd26f15a1"
+      }
+    ]
+  },
+  "results": {
+    "actual_verifier_pass": 3,
+    "canonical_input_pass": 1,
+    "wrong_input_accepted": 2,
+    "independent_strict_exit": 1,
+    "independent_replay_exit": 0,
+    "independent_tests": 13,
+    "host_regressions": 186,
+    "formal_closures": 0
+  },
+  "limits": "No production patch; F15 owns verifier correction. Core raw witness only. Full independent scripts, copied-page evidence, regression logs and full evidence bundle are conversation artifacts. No signed workload or physical hardware evidence. R11 original patch still pending."
+}
