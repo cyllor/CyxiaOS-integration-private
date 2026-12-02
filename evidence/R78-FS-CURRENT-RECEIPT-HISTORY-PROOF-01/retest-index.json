@@ -1,0 +1,49 @@
+{
+  "package_id": "R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "2b3a6690-dfd4-8325-90f6-8b4aab8a8cbd",
+  "archive": "R78-FS-exact-retest.tar.xz",
+  "bytes": 6016,
+  "sha256": "8e0532a2771f1e360dd7c93ea4b3b7616ef30c5a7091381137225c4405270931",
+  "encoding": "Concatenate three ASCII Base64 parts in listed order, no added line separators, decode once",
+  "parts": [
+    {
+      "path": "evidence/R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01/retest.b64.part-00",
+      "bytes": 3500,
+      "sha256": "8a032ca5970a9259a423650579bb6a82fa6a448bb3011fc72fb7f99d9bc213f3",
+      "git_blob": "b6f0464af5d67a79e72e44f2375c4ebacd301402"
+    },
+    {
+      "path": "evidence/R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01/retest.b64.part-01",
+      "bytes": 3500,
+      "sha256": "d644281ac058c7b5d8a4ce9f1f7c76d5d0c0f8afdbc150619f53a91fc2af8c39",
+      "git_blob": "9558ef90a1a35edcbc8563421fba341f345f6f4a"
+    },
+    {
+      "path": "evidence/R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01/retest.b64.part-02",
+      "bytes": 1024,
+      "sha256": "8f76475266d5a3f617ceb557fb5369d8fa636924034883cefe0a0e5cc9f1d9be",
+      "git_blob": "36d91d6168cf29ce14fb823308dbb8c0cfcfa8b2"
+    }
+  ],
+  "patch": {
+    "path": "candidates/R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01/patch.diff",
+    "bytes": 26477,
+    "sha256": "ffc6f26906ff946bdc4d9d9b3af0cd4c41ee2647e2d917b5f38e9fad2abb405c",
+    "git_blob": "25aebd2fbd7ada354f80d42c678e1ff0a9c03490",
+    "recovered_at": "34f0d45a4b1018487df62d58c6c56ccdb1a09557"
+  },
+  "tested_base": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+  "base_tree": "cc768a301d9a9db6d2f3b91d41583fc88baafbca",
+  "red_tree": "720abacdbc8fb382eaa3302ced28ada5dda4738f",
+  "green_tree": "c6347c89d50de4be3cf093f2037014b243848f17",
+  "design_refs": "F05 9.4, 9.6.1, 9.7; F06 9.10, 9.10.2; F13 security 0.4",
+  "status": "Recovered same candidate, exact patch independently retested; candidate for main L1 review only; no formal closure",
+  "not_run": [
+    "candidate native QEMU",
+    "candidate cross-ISA builds",
+    "physical fault",
+    "candidate whole-workspace CI"
+  ],
+  "limitation": "Old evidence.b64.part-00/01 intentionally preserved incomplete, not consumed. The new retest archive has complete original logs for exact RED, GREEN and adjacent regression; local separate diagnostic patch not for integration. Latest observed public HEAD d532ee37bdabc1d6c0de946f89cc0c21893e0de3 (two assigned preimages unchanged) is not the test base. Recheck and retest latest tree before integration."
+}
