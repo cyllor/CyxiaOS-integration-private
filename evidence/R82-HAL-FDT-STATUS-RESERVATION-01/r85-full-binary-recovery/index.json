@@ -1,0 +1,129 @@
+{
+  "package_id": "R82-HAL-FDT-STATUS-RESERVATION-01",
+  "diagnostic_id": "R85-HAL-FDT-FULL-ARCHIVE-RECOVERY-01",
+  "historical_evidence_only": true,
+  "source_base": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "current_development_head": "f717ee01876014e1e87a70aa6028b35aca74859a",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "pr": 168,
+  "pr_head": "66ee4dca41ae43b2c9bdb147878c927cbdca7d84",
+  "archive_name": "CyxiaOS-R83-HAL-FDT-LATEST-HEAD-DUAL-RAM-evidence.tar.xz",
+  "archive_length": 1556560,
+  "archive_sha256": "b44cb337ad499abc387f1c9be6f53f641623a02aba335a6081e2f8203b95ee05",
+  "carrier_sha256": "89ed3942cb856b6cd57ef2dd9597d6410fff054c62c7d911b56fa7333d4dace8",
+  "patch_sha256": "77af06ff03b0d8d924bc59ab38f6a10ab76064c3ddda9bd42d9f535cd220adeb",
+  "nested_r82_sha256": "73fd680d75bf71beb40f8f3bfaaf6b38b37be7dc98c20593068a2ffff1962a0e",
+  "parts": [
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-000.b64.txt",
+      "start_line": 1,
+      "end_line": 200,
+      "text_length": 205000,
+      "text_sha256": "41155045d6e2639dcca12f7fa8cb9953b9b117578d096c1e16024e7b660c74fe",
+      "length": 153600,
+      "sha256": "5b692b86c882286dfb9b3ce42df68d62dad85c765ba4afef306383fd1449bb90",
+      "blob": "00124a4cf253b686863e57c18fa281b3dc43d305"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-001.b64.txt",
+      "start_line": 201,
+      "end_line": 400,
+      "text_length": 205000,
+      "text_sha256": "e64b0af78c7fe2a9754f31f335b0cee65624f437c2bbe9b3d23d43132dc1cbb1",
+      "length": 153600,
+      "sha256": "fdb6f9edc36eaf521386fce9bd74d6c77f94e5178d3177cc999102a0957c7371",
+      "blob": "093a9af8072d3bd3b48571c1f1716e77b249de5e"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-002.b64.txt",
+      "start_line": 401,
+      "end_line": 600,
+      "text_length": 205000,
+      "text_sha256": "89898678f45e15a15d17acff860a762b43c83750c94e18166cc028f175580fbe",
+      "length": 153600,
+      "sha256": "68e2b0e97805827456a823075ee083ea6699372f0f7d4fbdf092086bc12e8d86",
+      "blob": "323448a455282b862660ba1e354fc02a766a6c9f"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-003.b64.txt",
+      "start_line": 601,
+      "end_line": 800,
+      "text_length": 205000,
+      "text_sha256": "48fdc22b103b8f9c9f59a04481afa159b3e40cfed2d2517c78eb38b9c5f4d3d8",
+      "length": 153600,
+      "sha256": "c44d20d7c64ae1f6ed8fca02f098253941cc5c14db8c8944c21af53d53ed37dc",
+      "blob": "9846dc05640b121a85c9b4360d89615dfd628bf9"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-004.b64.txt",
+      "start_line": 801,
+      "end_line": 1000,
+      "text_length": 205000,
+      "text_sha256": "b9833206550dc169af85febec5020a098ae7bc97387677b7a5f363e30605f480",
+      "length": 153600,
+      "sha256": "d1528515378cd8547bfe91466c6a71fbdcd9716c14858e71ccdf606796586fb5",
+      "blob": "8a611eb05af118c17516611dfbca9c074d054688"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-005.b64.txt",
+      "start_line": 1001,
+      "end_line": 1200,
+      "text_length": 205000,
+      "text_sha256": "082e83588b6a31beb1da86566df3bd8ad46c4bfdcf4f89ede1efcd77088a11da",
+      "length": 153600,
+      "sha256": "1691eed4bf00a6a57b71cb72c3d1df0ffb13c64e91d02c1083d832f7dc6c4e33",
+      "blob": "6c4f4cbfac09c99ce113a35b9f57e45ef7ee85ed"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-006.b64.txt",
+      "start_line": 1201,
+      "end_line": 1400,
+      "text_length": 205000,
+      "text_sha256": "cb3298a3f448b54d94ec9799e15f1c63465ee77911fcf68cd00bfb281b711d4b",
+      "length": 153600,
+      "sha256": "225a6853b642af389d410aba490abef1319773b540bb5ca740262770e88102bd",
+      "blob": "116c22fa93f76fdc83a9e2eb77494a166ef5db60"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-007.b64.txt",
+      "start_line": 1401,
+      "end_line": 1600,
+      "text_length": 205000,
+      "text_sha256": "cd99debb3c2389c402d6a10420278ee359877bc4c20a46c29e0f635dc8d36ae7",
+      "length": 153600,
+      "sha256": "000377ea61fff248d46e1a2ee5898e3ba0cd0b731a51390027c23de3d62e001f",
+      "blob": "1feb585c6c820e9a96c3a98d92fd1af333b14c15"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-008.b64.txt",
+      "start_line": 1601,
+      "end_line": 1800,
+      "text_length": 205000,
+      "text_sha256": "619e6b6b83017ac1891126b900edf84bf26315ee4650cc07017c97d26a750916",
+      "length": 153600,
+      "sha256": "c2e9eca1c68f4129b47f5025f01f1958cea609904967fb19a4101693292d3493",
+      "blob": "eff403d11b4d0d38547bebf32af79d7d8acff1e6"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-009.b64.txt",
+      "start_line": 1801,
+      "end_line": 2000,
+      "text_length": 205000,
+      "text_sha256": "590a880f0a72e5e11115e777ae8e6f1e3732848543fe89d71f228f971c24129a",
+      "length": 153600,
+      "sha256": "1f23f3b15367371fa922c201d2ae95ae3060bc1f29b21b45cc5e11b894f82a98",
+      "blob": "2a3d967e650068cfdc7c4d81d3c3cc589c9f4043"
+    },
+    {
+      "path": "evidence/R82-HAL-FDT-STATUS-RESERVATION-01/r85-full-binary-recovery/part-010.b64.txt",
+      "start_line": 2001,
+      "end_line": 2027,
+      "text_length": 27443,
+      "text_sha256": "9cf2c1b303453df3c26dcd4c175e843e4cab082d43ad8777de8a062c343e6fe1",
+      "length": 20560,
+      "sha256": "e3555e050608d8353c15630435489e55e29bb4e9206522b0aed87072e2eb79b3",
+      "blob": "5d5885e72469447c08d1902c39c47c68c5a345be"
+    }
+  ],
+  "reassembly": "For each listed UTF-8 text file, verify text_length/text_sha256, Base64-decode its lines, verify raw length/SHA-256; concatenate raw parts in order and verify archive_length/archive_sha256 before extracting. Historical evidence only, not new runtime or approval."
+}
