@@ -1,0 +1,115 @@
+{
+  "package_id": "R76-IPC-D05-ADMISSION-EFFECT-01",
+  "supplement_id": "R79-IPC-ADMISSION-RECEIPT-CUSTODY-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": "96007227-d96c-8322-9372-6beaee369ac8",
+  "date": "2026-12-02",
+  "repo": "cyllor/CyxiaOS",
+  "base_sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "base_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "candidate_tree": "5950759c72ec1e03bb7f1de9097c439dbef2a7fa",
+  "ledger_blob": "8f3b9890c66b512485a5bcc8b2df2b959ac9c864",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F04 main 2.2.2/8.5",
+    "F11 actual APPLIED/obligations",
+    "F15 A05/H03/E06"
+  ],
+  "original_candidate": {
+    "commit": "eef209f2e0262e4ffc030cb707cd83422e80aa02",
+    "manifest": "candidates/R76-IPC-D05-ADMISSION-EFFECT-01/manifest.json",
+    "patch_bytes": 9914,
+    "patch_sha256": "cce4d5f085d2cd89515544c40adac18579d5e16c6e619f161f53127da67103eb",
+    "unchanged": true
+  },
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 11672,
+    "sha256": "f8380610d377c3ba9218c7f6a5a0a888a7c00c8177c5fe3db823969abfa4e1ca",
+    "parts_commit": "b6803dab9952573b6324e0e7d63c040873a70740",
+    "parts": [
+      {
+        "path": "evidence/R76-IPC-D05-ADMISSION-EFFECT-01/r79-receipt-custody/part00.b64",
+        "bytes": 2918,
+        "sha256": "ba91a3a7e4fd2f7108d630aed74ddfe1c651c53eb61cb24569b05da8783d30c9",
+        "git_blob": "6443d12e5b0286050820c5f0f524bdebc6dd19a9"
+      },
+      {
+        "path": "evidence/R76-IPC-D05-ADMISSION-EFFECT-01/r79-receipt-custody/part01.b64",
+        "bytes": 2918,
+        "sha256": "6ffce6bd36caea47c0261e6b4bcc4168b9e928930e26b65f533c5b7af53a02c8",
+        "git_blob": "f7d0b54295438f3c7ceb62f04f98c5e7fd43e574"
+      },
+      {
+        "path": "evidence/R76-IPC-D05-ADMISSION-EFFECT-01/r79-receipt-custody/part02.b64",
+        "bytes": 2918,
+        "sha256": "1eaab563f54b33409de096093508add6c469c99ced23e2216cdd365aa2bc71bd",
+        "git_blob": "a680b6c1ffd169c0ff1255919341b4ac4b43cdf7"
+      },
+      {
+        "path": "evidence/R76-IPC-D05-ADMISSION-EFFECT-01/r79-receipt-custody/part03.b64",
+        "bytes": 2918,
+        "sha256": "23d0a5e5ba0591ca19ffce2b811131715bab3804fd3cd5f155abbea939e08fe1",
+        "git_blob": "d7a7debb58751753e111509d94b8b28f37d6909e"
+      }
+    ],
+    "reassemble": "Decode each part separately, concatenate in ascending order, verify SHA256, extract and run sha256sum -c SHA256SUMS within focused directory.",
+    "remote_readback": "4/4 part bytes and Git blobs and whole archive SHA256 verified"
+  },
+  "local_full_archive": {
+    "bytes": 194656,
+    "sha256": "2a0462618bb1baea9145b2daeb52113ab30fa032ad66d8ebae85b45c5e8078f2",
+    "remote_upload": false
+  },
+  "results": {
+    "host_component_baseline_exits": [
+      134,
+      134
+    ],
+    "host_component_candidate_exits": [
+      0,
+      0
+    ],
+    "arm_stock_qemu_baseline_exits": [
+      2,
+      2
+    ],
+    "arm_stock_qemu_candidate_exits": [
+      0,
+      0
+    ],
+    "host_regression": {
+      "passed": 38,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "x86_component_build_exit": 0,
+    "x86_rlib_sha256": "673795607535ca1ac927352b4004380dceacba8f36a6bb8652c6fd966101f72b",
+    "full128": {
+      "delivered": 128,
+      "batches": 32,
+      "reservations": 128,
+      "releases": 128,
+      "ack_replays": 128,
+      "send_replays": 128,
+      "receipt": "unchanged",
+      "next_plan": "accepted"
+    },
+    "active": {
+      "queued_retained": 32,
+      "reservations": 1,
+      "releases": 1,
+      "receipt": "unchanged across failed copy, failed ACK, retries, fence, denied custody"
+    },
+    "coverage": "HOST82 FIXTURE45 GAP0; not formal pass"
+  },
+  "limits": [
+    "No new production patch, existing candidate awaiting main integration",
+    "Deterministic time and test callbacks, not actual F12/F13 ledger or authorization",
+    "QEMU CPU1 EL1 product component, not full boot, production signed IPC, physical recovery or x86 runtime",
+    "rustfmt NOT_RUN",
+    "formal closures 0"
+  ],
+  "formal_closures": 0
+}
