@@ -1,0 +1,77 @@
+{
+  "package_id": "R87-FS-D7-MAINTENANCE-CAPACITY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "authorization": "R15-FS-NATIVE-REOPEN-01 (read-only)",
+  "base_sha": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "source_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3/9.6.1 SEC-F11",
+    "F06 9.8–9.10.2",
+    "F13 safety custody"
+  ],
+  "production_patch": null,
+  "source_archive": {
+    "artifact_id": 15596807267,
+    "sha256": "adcb9f34b608968fedc5f28d66cfdad5c515d484727aeec3205f2d81cd89af1e",
+    "ci_run": 46868435216
+  },
+  "core": {
+    "bytes": 6532,
+    "sha256": "535de6ac9c3480c61d934ae31602e31df76847e06166275dc465591534c35561",
+    "encoding": "concatenate base64 part-00 through part-02, decode, then xz/tar",
+    "parts": [
+      {
+        "name": "core.b64.part-00",
+        "bytes": 3000,
+        "sha256": "b92ee51f742862bdab0bac47f5d4defba4d998a59697c2a936c24800f6dcaeb3",
+        "git_blob": "0f21f44888503e2c8de2b40c1eb71bbd8ebb201b"
+      },
+      {
+        "name": "core.b64.part-01",
+        "bytes": 3000,
+        "sha256": "27b96750a003c3fef90daf79b534d5c29bcc329c4608c6d48b7856bc9089f707",
+        "git_blob": "eccf2c7668301f4ff085e9af289d2276eb744645"
+      },
+      {
+        "name": "core.b64.part-02",
+        "bytes": 2712,
+        "sha256": "cd1e9dd610d1a5b2c78eebdd551d4b8d0108d1e5fbce907d62a9899c5766b69b",
+        "git_blob": "62330cabf08d2a374aa9efa8efa2ecb8b016583e"
+      }
+    ]
+  },
+  "fixture_dependency": {
+    "repo": "cyllor/CyxiaOS-integration-private",
+    "package_id": "R75-FS-RECEIPT-SHARED-HOME-PROGRESS-01",
+    "commit": "177776e1338e906fe0daf670d0c474e4c6f94630",
+    "files": [
+      "offline-config.bin",
+      "offline-ed25519-pubkey.bin"
+    ],
+    "note": "test-only; not included; no production authorization"
+  },
+  "complete_local": {
+    "bytes": 27112,
+    "sha256": "a51f69f867b2448e319b5fadb3a1f3c78db7a6167826307e437e3857be153ad5",
+    "note": "complete regression and failure logs not uploaded to private repo"
+  },
+  "results": {
+    "diagnostic": "9 attempts exit 0; 0/7 controls Busy from deliberate refusal; 8/8 Ok(false) before proof callback, no GC target, eligibility true",
+    "reads": 12819,
+    "writes": 0,
+    "flushes": 0,
+    "core_tests": "768 passed, 0 failed, 0 ignored",
+    "integration": "24 passed, 0 failed, 1 ignored",
+    "python": "72 passed, 0 failed",
+    "wire": "61 matched",
+    "first_compile": "exit 1 wrong module import, corrected",
+    "first_gc_build": "tool timeout, retry exit 0",
+    "red_green": "N/A no patch",
+    "native": "NOT_RUN new native; existing CI not equivalent",
+    "physical": "NOT_RUN"
+  },
+  "limits": "Synthetic checkpoints, read-only product component reproduction; native Age starvation is conditional static inference, no actual guest hang or effect proven. No ABI/Schema change; no early retirement.",
+  "next": "Main exclusive assignment for capacity-aware progress and proof-preserving retirement; integrate only after RED/GREEN and native evidence."
+}
