@@ -1,0 +1,9 @@
+{
+  "applies_to_commit": "6fa4c19d28691d95a3af38ac9baf783c4eae649d",
+  "field": "dependency.package",
+  "correct_value": "R75-FS-RECEIPT-SHARED-HOME-PROGRESS-01",
+  "dependency_commit": "177776e1338e906fe0daf670d0c474e4c6f94630",
+  "dependency_manifest_path": "evidence/R75-FS-RECEIPT-SHARED-HOME-PROGRESS-01/diagnostic-manifest.json",
+  "dependency_manifest_git_blob": "5f012475e44b2a05bd1037c1bd075b69b8fb16b3",
+  "note": "Corrects package label only; original dependency commit and archive digest are unchanged. No candidate or evidence bytes overwritten."
+}
