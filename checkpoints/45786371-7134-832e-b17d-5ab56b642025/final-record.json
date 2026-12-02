@@ -1,0 +1,155 @@
+{
+  "round": "R92",
+  "scope": "engineering integration; no formal acceptance",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "start_head": "6a44a49e9ff070e3d89c39ab098f295b25459a87",
+  "final_dev_head": "43867bf32937cf0c202f22a375ba9478f591874a",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_check": {
+    "fixed_manifest_entries": 19,
+    "verified_DOCX": 16,
+    "verified_original_index_mapping_review": 3,
+    "OOXML_members": 400,
+    "body_blocks_including_presentation": 1137,
+    "tables_including_presentation": 131,
+    "heading_index_entries": 218,
+    "stable_ids": 127
+  },
+  "merged": [
+    {
+      "pr": 176,
+      "head": "b444c95f8741128d6df12faed8b995f491ad9be9",
+      "tested_merge": "082e4d18acce19a462c56ebc48556ebdf87b1ac5",
+      "tree": "e6e31929928689ba94a6fd30a64cf4d720161f2b",
+      "actual_merge": "43867bf32937cf0c202f22a375ba9478f591874a",
+      "PR_CI": 46916107428,
+      "push_CI": 46916087199,
+      "post_merge_CI": 46921209175,
+      "premerge_jobs": "14/14 success",
+      "postmerge_last_observed": "3 success, 3 in_progress, evidence-summary not yet listed",
+      "patch_sha256": "2fdca0fd816269a03e510bf6c67e3a1f1f3709d8923dcc54bf9a22a88991fa9e",
+      "test": "108 Python tests pass after correcting import path; 3 unmodified ARM ELFs accepted; 21 static mutants old ACCEPT/new REJECT; no mutant execution. STATIC_EL1 full proof remains NOT_RUN"
+    }
+  ],
+  "pending": [
+    {
+      "pr": 177,
+      "previous_head": "7dfb3563c4a83089c8397a0fb99c11f2a539d5b1",
+      "head": "5f7ce7f4f550f2431b5bad1031cfdad4eafd82df",
+      "base": "43867bf32937cf0c202f22a375ba9478f591874a",
+      "tree": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+      "PR_CI": 46921408615,
+      "push_CI": 46921392629,
+      "last_observed": "both 3 success, 3 in_progress, summary absent; not merged",
+      "patch_sha256": "1eff4d4c34b7bcc16c2b52f3551d82627cadead0df2edf4eaa6c51a4185b76e2",
+      "packages": 84,
+      "active": 20,
+      "unique_paths": 71,
+      "edges": 61,
+      "cycle": false,
+      "preimages_checked": 12,
+      "dispatch_activation": "only after actual merge and current preimages"
+    }
+  ],
+  "diagnostic": {
+    "package": "R18-F15-DENSE-OWNER-01",
+    "status": "HOLD; independent synthetic host replay only; existing assigned owner retains write boundary",
+    "exact_base_tree": "e6e31929928689ba94a6fd30a64cf4d720161f2b",
+    "script": "import sys, pathlib, json\nfrom unittest.mock import patch\nroot=pathlib.Path(sys.argv[1]);sys.path.insert(0,str(root/'tools'))\nimport test_verify_v020_production as tests\nv=tests.v; original=v.w11_rows\nresults=[]\nfor clock,gen in [(1,1),(2,1),(3,1),(2,2),(1,2)]:\n def rows(lines,name):\n  r=original(lines,name)\n  if name=='V020_PROD_PIE_ROLE': return [(a,clock,c) for a,b,c in r]\n  if name=='V020_SEC_M_DENSE_FRAME_OWNER':return [(a,b,gen) for a,b,c in r]\n  return r\n with patch.object(v,'w11_rows',side_effect=rows):\n  try:\n   result=tests.DenseGenerationTests().replay(0,1)\n   out='ACCEPT'; detail=f\"reported actor generation {result['actor_generation']}\"\n  except ValueError as e:out='REJECT';detail=str(e)\n results.append(dict(clock_calls=clock,declared_actor_generation=gen,outcome=out,detail=detail))\nprint(json.dumps(results,indent=2));assert [r['outcome'] for r in results]==['ACCEPT','REJECT','REJECT','ACCEPT','REJECT']\n",
+    "script_sha256": "4f82d7ca917152ac7d1cacc56fab52ad4f91857497802d74d79a0fbe664b3ffb",
+    "raw_log_sha256": "9c65e483f65a0053867af9722ca256e24c5b3501b861056eba75552672c6c553",
+    "exit": 0,
+    "results": [
+      [
+        1,
+        1,
+        "ACCEPT"
+      ],
+      [
+        2,
+        1,
+        "REJECT"
+      ],
+      [
+        3,
+        1,
+        "REJECT"
+      ],
+      [
+        2,
+        2,
+        "ACCEPT"
+      ],
+      [
+        1,
+        2,
+        "REJECT"
+      ]
+    ],
+    "columns": [
+      "clock_calls",
+      "declared_actor_generation",
+      "actual_outcome"
+    ],
+    "root_cause": "V020_PROD_PIE_ROLE b is clocks, not actor generation. Dense probe uses protected NativeRoleManifest; diagnostic load_role passes generation 1. False rejection and synthetic false acceptance reproduced. Bind exact ELF to stopped protected role-table readback; do not replace generation proof with literal or clock value. No production authority violation established."
+  },
+  "performance": {
+    "artifact": 15623784164,
+    "archive_sha256": "7c6b8ed3ee177529ee69a2b42b557bc0acaa27c75e9fda514ed503be9aa0e736",
+    "diagnostic_members": 10,
+    "diagnostic_members_verified": 10,
+    "boot_lock_ns": 47232,
+    "boot_work_ns": 20048,
+    "boot_irq_off_ns": 67280,
+    "target_lock_overhead_ns": 6608,
+    "target_irq_off_ns": 8784,
+    "resident_overrun_ns": 2303312,
+    "bridge_overruns": 4,
+    "bridge_max_elapsed_ns": 15178656,
+    "policy_lock_budget_verified": false,
+    "offline_reviewer_exit": 0,
+    "scope": "CONSISTENT_FIXTURE_ONLY; 147 sources, 69 UART frames, 5 stopped pages; no new local QEMU run"
+  },
+  "artifacts": [
+    {
+      "id": 15622923989,
+      "sha256": "565ac595884166d48da66dfeffa9222ce8fa729e8665b58505ba52c1d4a1df42"
+    },
+    {
+      "id": 15622629555,
+      "sha256": "a2ce86a1aad4dc0514e43744441239c305b32a7f7c040194747bc2da5e44d68b"
+    }
+  ],
+  "formal": {
+    "coverage_exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "proof_groups": {
+      "RUNTIME_QEMU": 127,
+      "STATIC_EL1": 51,
+      "MODEL_CHECK": 84,
+      "ARCH_A53": 27,
+      "total": 289
+    },
+    "L1_new_merges": 1,
+    "L2_new_merges": 0,
+    "L3_new_closures": 0,
+    "cluster_paths_remaining": 89,
+    "cluster_files_removed": 0,
+    "G0": "pending review",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN",
+    "version": "DRAFT"
+  },
+  "errors": [
+    "Direct git ls-remote failed DNS exit 128; used GitHub connector. Initial Python module import errors retained; corrected PYTHONPATH=.:tools yielded 108 tests OK. No Rust toolchain locally; no new native execution."
+  ],
+  "next": [
+    "Re-read exact PR177 current head/base/CI, merge only if all mandatory jobs pass; recheck assignment preimages.",
+    "F15 R18 dense owner: recover protected role table evidence; keep old candidate and new diagnostic distinct.",
+    "F12 permanent-credit retirement capacity/version; physical COMMIT_RESERVE progress; D7 FREEZE closure; TCP TIME_WAIT; redo closure; unresolved PR170; F14 performance budgets. No candidate promoted from specialist report alone."
+  ]
+}
