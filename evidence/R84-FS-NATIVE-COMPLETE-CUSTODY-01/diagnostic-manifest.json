@@ -1,0 +1,105 @@
+{
+  "package_id": "R84-FS-NATIVE-COMPLETE-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "e983cc71-a460-8325-b9e1-5738fc8c7e73",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "assignment": "R15-FS-NATIVE-REOPEN-01 (read-only; R78 already merged via PR166)",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+  "source_artifact": {
+    "id": 15582477149,
+    "sha256": "f6537ea5454c0787a3f3845f9957e73b8f9266d55f91aac0d83936c488294d39",
+    "tracked_files": 3399
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 main 9.6.1, 9.7",
+    "F06 main 9.10.2",
+    "F13 security 0.4"
+  ],
+  "design_verification": {
+    "index_sha256": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+    "map_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+    "docx_sha256": [
+      "a3078054cad10844848a8bda4fd017aef7c1e01a6058bc325df11be7ff4db3e5",
+      "aaa1148b8d4072e03d536c200d3ea7f89e6b1d3c0feae3db89e061ed5b559bd0",
+      "477a95b04e0a97e244f95aaaa0288e8207a428c0673bbaf9b9ffdf66b63ac11f"
+    ],
+    "zip_members_crc_checked": 75,
+    "tables": 32
+  },
+  "integrated_candidate": {
+    "package": "R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01",
+    "pr": 166,
+    "merged_sha": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+    "patch_sha256": "ffc6f26906ff946bdc4d9d9b3af0cd4c41ee2647e2d917b5f38e9fad2abb405c",
+    "reverse_tree": "dc6a352ae98c89292f548e56cd5b93b297036cd0",
+    "reapply_tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+    "postmerge_ci_run": 46837114326,
+    "ci_success": 7
+  },
+  "findings": [
+    {
+      "file": "kernel/src/arch/aarch64/production/signed_business/file_owner/client_read.rs",
+      "blob": "35aed3e7ecce7b7d77075d2f55c18caa8b0ce5f5",
+      "lines": "1746-1839,2099-2174",
+      "observation": "Durable error sets job.durable_error. Persistent COMPLETE requires delivered and durable_evidence, then Done only. Current owner only; protected successor flag false. No direct UNKNOWN/PARTIAL/NO_EFFECT native path found here. Keep fail closed; no proof of premature release."
+    },
+    {
+      "file": "kernel/src/arch/aarch64/production/signed_business/file_owner/durable.rs",
+      "blob": "e8dec51b41f2ef47f448c25a9c25752aeedb7d8e",
+      "lines": "137-165,304-382",
+      "observation": "No reconciliation command; existing CPU0 exclusive writer is a candidate reuse point, not an authorization."
+    },
+    {
+      "file": "kernel/src/arch/aarch64/production/media_staging/online_maintenance.rs",
+      "blob": "883208df59560fa4e02c2ce9aecc8d8d355b1891",
+      "lines": "33-47",
+      "observation": "Unresolved mounted receipt count suppresses maintenance selection, including Age/Delete/GC. Quiescence gate also retains outstanding local admission. Need bounded recovery progress verification; no unsafe GC claimed."
+    }
+  ],
+  "kernel_rust_files_scanned": 300,
+  "reconcile_receipt_kernel_token_matches": 0,
+  "tests": [
+    {
+      "command": "PYTHONPATH=tools python -m unittest discover -s tools -p 'test_v020_g1_file_budget.py' -v",
+      "exit": 0,
+      "passed": 13
+    },
+    {
+      "command": "PYTHONPATH=tools python -m unittest discover -s tools -p 'test_package_v020_recovery_store.py' -v",
+      "exit": 0,
+      "passed": 3
+    },
+    {
+      "command": "PYTHONPATH=tools python -m unittest discover -s tools -p 'test_v020_snapshot_envelopes.py' -v",
+      "exit": 0,
+      "passed": 26
+    },
+    {
+      "command": "python audit_native.py <exact source root>",
+      "exit": 0,
+      "scope": "source locators, NOT formal STATIC_EL1 or native execution"
+    }
+  ],
+  "evidence": {
+    "path": "evidence/R84-FS-NATIVE-COMPLETE-CUSTODY-01/diagnostic.tar.xz.b64",
+    "commit": "e5661cd8d608e2f33122a8f63bf2cf0474894a78",
+    "blob": "fd1d70f9fa8ab0da004010b462d9499b74903b19",
+    "encoding": "base64",
+    "encoded_bytes": 5800,
+    "decoded_bytes": 4348,
+    "decoded_sha256": "3e7a91ba9eb8c93b7350011bde9178fb1213c5ed07a0d9acb881cfcb59067192",
+    "internal_sha256_members": 7
+  },
+  "new_patch": null,
+  "product_writes": 0,
+  "actions_triggered": 0,
+  "red_green": "N/A no new patch",
+  "new_native": "NOT_RUN",
+  "new_rust": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "dependency": "Main must assign native recovery owner and F13 protected completion authority before product changes; keep same writer, exact original identity and independent actual effect proof; do not change ABI/schema/write gate or G1",
+  "formal_closures": 0
+}
