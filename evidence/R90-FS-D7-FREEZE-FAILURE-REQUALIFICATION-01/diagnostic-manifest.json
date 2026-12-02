@@ -1,0 +1,86 @@
+{
+  "package_id": "R90-FS-D7-FREEZE-FAILURE-REQUALIFICATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "17893485-de5c-8321-b9f5-db00221ee6d7",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "df0dcf828c6c1577c74993bcabb7814d535c726d",
+  "ci_tested_commit": "1ecf94f1835ecff6f2a00ad58c3ebd05d441594b",
+  "source_tree": "23d9cd5f318f1e8c9f7dc225e208745c22a48e85",
+  "ci_run": 46897571285,
+  "source_artifact": 15615435269,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 9.10.1",
+    "F06 9.10.2",
+    "F05 SEC-F11 and F13 custody cross-reference"
+  ],
+  "dispatch": "R15-FS-NATIVE-REOPEN-01",
+  "production_file_whitelist": [],
+  "patch": null,
+  "formal_closures": 0,
+  "core_archive": {
+    "format": "tar.xz",
+    "bytes": 9892,
+    "sha256": "bc1bec7d9be3f60f02c81b610727bfbe822a9992de23fbc79f093f63e9db141d",
+    "encoded_bytes": 13192,
+    "encoding": "Concatenate exact parts in numeric order, no newlines, then base64 decode",
+    "parts": [
+      {
+        "path": "core.b64.part-00",
+        "bytes": 3300,
+        "sha256": "a451a4736a946cc5940b39dc655ba935745dccf2a932888583d1e4a63d3e9ac5",
+        "git_blob_sha1": "0fc1ee28c59c71781e1618027ea00d82c2809e6a"
+      },
+      {
+        "path": "core.b64.part-01",
+        "bytes": 3300,
+        "sha256": "77718355e137a6fdbf9d550ec5b06b318aaf13be552d20cfd2ac296a4aba827d",
+        "git_blob_sha1": "c7c53dea477f95e269822b471bff9d8eab09eaba"
+      },
+      {
+        "path": "core.b64.part-02",
+        "bytes": 3300,
+        "sha256": "e4fc1dc34be5577d268fe13c5bbaf2003aee1246b753cdb30d7d02ca36847b7a",
+        "git_blob_sha1": "3aa87a0bab3964682ccc1fc54ab0de84b125ace0"
+      },
+      {
+        "path": "core.b64.part-03",
+        "bytes": 3292,
+        "sha256": "d25ec847e0fd8295194a0c1cf828d0f6ae03ed183f885e82db9a30e8c5dcf4ca",
+        "git_blob_sha1": "c03ee237cf7393185f2287fcaf9b3d739fff5ecc"
+      }
+    ],
+    "internal_file_hashes": 19,
+    "scope": "Complete new diagnostic source, fixture generator, raw diagnostic log, repro, identities, exit codes, regression result extracts, not full core/adjacent logs"
+  },
+  "complete_archive": {
+    "status": "PARTIAL_REMOTE_ONLY",
+    "bytes": 26400,
+    "sha256": "8ada32756fb2bd7a931410b9ab5fd8aaf5d30a30ba12ca02ba50c6645443d181",
+    "remote_part_00": {
+      "path": "full.b64.part-00",
+      "bytes": 4000,
+      "git_blob_sha1": "ec55db5521326504d24a098ea0369a027b22087d"
+    },
+    "remaining": "Full original regression/build logs in current run attachment. Upload part-01 failed with server disconnect; re-read confirmed 404. Do not decode or use partial full archive. No overwrite."
+  },
+  "results": {
+    "probe_cases": 9,
+    "preappend_read_fault_requalifies": 2,
+    "first_write_refusal_blocks": 2,
+    "capacity_before_reserve": 3,
+    "reserve_refusal": 2,
+    "core": "768 pass, 0 fail, 0 ignored; exit 0",
+    "adjacent": "24 pass, 0 fail, 1 ignored; exit 0",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "red_green": "N/A diagnostic-only",
+    "actual_media_writes": 0,
+    "actual_media_flushes": 0,
+    "read_calls": 38530,
+    "injected_read_faults": 2,
+    "refused_write_calls": 2
+  },
+  "limitations": "Real host product components, synthetic media and simulated IO and grant, no actual native authorization, no real writes or device FLUSH. Prior durable proof can requalify volatile gate after preappend failure. No evidence of real unauthorized writes or a global protection bypass. No schema/ABI/G1 change. Full record and reproduction script inside core archive."
+}
