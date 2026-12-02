@@ -1,0 +1,127 @@
+{
+  "round": "R91",
+  "date": "2026-12-02",
+  "run_id": "56387c06-7738-8323-870c-51680f8fc3eb",
+  "started_at": "2026-12-02T15:23:27.265544Z",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "immutable_code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design_verification": {
+    "files": 19,
+    "docx": 16,
+    "zip_members": 400,
+    "migrated_blocks": 984,
+    "original_tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127,
+    "scope": "raw digest verification against fixed checksum list and OOXML parse; no formal acceptance"
+  },
+  "initial_dev": "499debb1d410d2ba3a901303eeed4f1b0d64d764",
+  "observed_before_run": {
+    "pr": 174,
+    "merge": "499debb1d410d2ba3a901303eeed4f1b0d64d764",
+    "ci": [
+      46899845635,
+      46899833119,
+      46909339250
+    ]
+  },
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "merged": {
+    "pr": 175,
+    "head": "bbf39f0aec769b2118eea23910335c4a2ee573f5",
+    "merge": "6a44a49e9ff070e3d89c39ab098f295b25459a87",
+    "tree": "23cbaf6a016b648218f7792576229110039ac8f5",
+    "tested_pr_merge": "77b46eeb934aa554f89e06cde5265897bd91d080",
+    "ci": [
+      46910211883,
+      46910185205,
+      46915122610
+    ],
+    "ci_pass": "7/7 each",
+    "source_artifact": 15622065195,
+    "host_artifact": 15619947234,
+    "patch_sha256": "0281c0b17eed169603dc152a7ea12612db3a191772d9218eea764f42b2076b77",
+    "tests": "88/88 actual CI; prior independently verified R90 RED/GREEN; no new local Rust",
+    "debt": "signed concurrent SEC-N03 workload, x86 TLS applicability, physical and formal acceptance"
+  },
+  "candidates": [
+    {
+      "pr": 176,
+      "head": "b444c95f8741128d6df12faed8b995f491ad9be9",
+      "tree": "e6e31929928689ba94a6fd30a64cf4d720161f2b",
+      "state": "DRAFT_CI_IN_PROGRESS",
+      "ci": [
+        46916107428,
+        46916087199
+      ],
+      "package": "R86-MODEL-FP-DIRECT-CONTROL-FLOW-01",
+      "private_candidate_commit": "5fd15fe3744e862e96d314b947c19fed7020ffb3",
+      "patch_sha256": "2fdca0fd816269a03e510bf6c67e3a1f1f3709d8923dcc54bf9a22a88991fa9e",
+      "arm_artifact": 15619751539,
+      "tests": {
+        "python": 78,
+        "valid_elf": 3,
+        "mutants": 21,
+        "old_false_accept": 21,
+        "new_false_accept": 0,
+        "exit": 0
+      },
+      "audit_sha256": "7c12fe3c9b8b5048381df0edf3255af95e98260dafde0b14e9ec9ae165db4490",
+      "script_sha256": "3b0682cd87dfeea8c4279510f424470f77a56284d60b9e0e982df0ea1e53dc90",
+      "debt": "indirect control flow, caller and exception flag provenance, stress, full STATIC_EL1"
+    },
+    {
+      "pr": 177,
+      "head": "7dfb3563c4a83089c8397a0fb99c11f2a539d5b1",
+      "tree": "6640bf245314f1261eba909a151f3a524a7757d6",
+      "ci": [
+        46917231014,
+        46917215253
+      ],
+      "state": "CI_IN_PROGRESS_DISPATCH_NOT_ACTIVE",
+      "patch_sha256": "1eff4d4c34b7bcc16c2b52f3551d82627cadead0df2edf4eaa6c51a4185b76e2",
+      "audit": {
+        "packages": 84,
+        "active": 20,
+        "paths": 71,
+        "edges": 61,
+        "duplicates": 0,
+        "cycles": 0
+      },
+      "scope": "D7 freeze custody, R72 TCP reactivation, redo provenance and F12 retirement observation"
+    }
+  ],
+  "performance": {
+    "artifact": 15621687458,
+    "scope": "QEMU diagnostic only",
+    "startup_lock_ns": 35456,
+    "startup_irq_off_ns": 50400,
+    "target_lock_overhead_ns": 5856,
+    "resident_overrun_ns": 1281184,
+    "bridge_max_elapsed_ns": 10775472,
+    "bridge_overruns": 4,
+    "budget_verified": false
+  },
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "exit": 0,
+    "dispatch_coverage": "byte-identical"
+  },
+  "cluster_paths_remaining": 89,
+  "L1_new_merges": 1,
+  "L2_new_merges": 0,
+  "L3_new_closures": 0,
+  "formal": "DRAFT; G0 pending; G1 NOT_READY; G4/G5 NOT_RUN",
+  "environment": "No local cargo/rustc; DNS failed; reused exact verified Actions artifacts; local Python and LLVM static tests only",
+  "next": [
+    "verify and serialize #176/#177 CI and merges against latest HEAD",
+    "D7 actual remediation after ledger activation",
+    "F12 HOLD root-version/headroom and model #170",
+    "native SEC-N03 and F14 budget failure",
+    "redo provenance closure and actual cluster deletion"
+  ],
+  "fp_raw_summary": "valid 3 mutants 21 old false accepts 21 new false accepts 0",
+  "evidence_location": "local run archive; complete archive cross-task access not independently verified"
+}
