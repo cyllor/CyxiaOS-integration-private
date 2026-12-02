@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "round": "R88",
+  "date": "2026-12-02",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "fixed_code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "development_base": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "development_head": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "manifest_matches": 19,
+    "docx": 16,
+    "docx_zip_members": 400,
+    "migrated_blocks": 984,
+    "tables": 129,
+    "heading_index": 218
+  },
+  "f15": {
+    "package": "R88-F15-FIXED-CONTENT-WITNESS-01",
+    "pr": 171,
+    "head": "a4241e1cd16089252026cb7ad67f50512334a675",
+    "tested_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+    "pr_test_commit": "f0d77aa4d5629e60b3b6ea5d8d66610a77f68264",
+    "ci_source_artifact": 15603045264,
+    "ci": [
+      46879520915,
+      46879480258
+    ],
+    "ci_pass": 14,
+    "red_exit": 1,
+    "green": 9,
+    "regression": 202,
+    "qemu_runs": 5,
+    "pcap_verified": 2,
+    "scope": "host sendall only; no wire or guest attestation implied",
+    "patch_sha256": "bf9b5247357e5210d6ad30fee6a90a0fb326013aa10c4e5c3091badffcad0907",
+    "state": "L1_MERGED",
+    "postmerge_ci": "NOT_VERIFIED"
+  },
+  "cpu": {
+    "package": "R86-CPU-D07-EXPIRED-HARD-PROGRESS-01",
+    "candidate_tree": "07ece434e9fcc34e3ed22e0125979db483554b34",
+    "red_exit": 101,
+    "green": 125,
+    "source_guard_base_exit": 1,
+    "source_guard_candidate_exit": 1,
+    "caller_probe_exit": 0,
+    "component_accepted": 3,
+    "caller_dispatched": 0,
+    "fixture_drain_first_dispatched": 3,
+    "scope": "component diagnostic and source analysis; native reachability NOT_RUN",
+    "state": "HOLD"
+  },
+  "f14": {
+    "artifact": 15596237999,
+    "source": "3fded1db5fb53bc4354e10b0523ee93555687320",
+    "boot_lock_ns": 28864,
+    "boot_irq_off_ns": 41280,
+    "target_lock_ns": 2560,
+    "bridge_overruns": 4,
+    "bridge_max_elapsed_ns": 8670864,
+    "physical": "NOT_RUN"
+  },
+  "other_pr": {
+    "number": 170,
+    "ci": [
+      46865499891,
+      46865152811
+    ],
+    "failed": [
+      "host-tests",
+      "evidence-summary"
+    ],
+    "state": "BLOCKED"
+  },
+  "l1_new": 1,
+  "l2_new": 0,
+  "l3_new": 0,
+  "formal": "DRAFT",
+  "key_evidence_sha256": "5d1156567dd5d8756eb1cf28feade9386df505021c6dcf12da34c0384c1b1830",
+  "key_evidence_blob": "30803e71fd37fac6850732f7965a4d9017cefd1b"
+}
