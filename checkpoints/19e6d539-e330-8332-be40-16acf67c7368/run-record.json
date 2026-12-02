@@ -1,0 +1,86 @@
+{
+  "round": "R78",
+  "date": "2026-12-02",
+  "run_id": "19e6d539-e330-8332-be40-16acf67c7368",
+  "started_at": "2026-12-02T01:58:16.430661Z",
+  "observation_at": "2026-12-02T02:12:01Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "original_code": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "dev": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "manifest_entries_verified": 19,
+    "docx_parsed": 16,
+    "zip_members_verified": 400,
+    "coverage_exit": 0,
+    "host": 82,
+    "fixture": 45,
+    "gap": 0
+  },
+  "batches": [
+    {
+      "pr": 157,
+      "head": "9f04384c49fedf5df74fec4a2d291abb2aae95d8",
+      "tree": "3b079efe0489413317312f5069e20482c41a2830",
+      "red_exit": 1,
+      "red_subtest_failures": 6,
+      "green": 133,
+      "green_exit": 0,
+      "ci_runs": [
+        46791971650,
+        46791963383
+      ],
+      "ci_success": 14,
+      "state": "DRAFT",
+      "remaining": "Supervisor normal exit identity/time proof"
+    },
+    {
+      "pr": 160,
+      "head": "112340f1fd1cb3be4b3e6cbbc7e227473331328f",
+      "tree": "0e01f75a2045932cfe38504e28ac742168a9b56e",
+      "red_exit": 1,
+      "green": 104,
+      "green_exit": 0,
+      "ci_runs": [
+        46792455124,
+        46792448164
+      ],
+      "ci_success": 9,
+      "state": "DRAFT",
+      "remaining": "CI and real historical archive compatibility; no fallback"
+    },
+    {
+      "pr": 161,
+      "head": "6d9fd6692948ef0ca110b38f959788ea419aeb9d",
+      "tree": "681683591502e815f838ed088a6874704d4175aa",
+      "ledger_blob": "701f70449ccd406c400e9e4e9bb2482a4e26afd0",
+      "packages": 76,
+      "assigned": 20,
+      "paths": 52,
+      "authorities": 21,
+      "edges": 59,
+      "acyclic": true,
+      "preimages_verified": 4,
+      "ci_runs": [
+        46793170379,
+        46793164027
+      ],
+      "ci_success": 0,
+      "state": "READY_NOT_MERGED",
+      "remaining": "CI and actual merge before assignment activation"
+    }
+  ],
+  "l1_merged": 0,
+  "l2_merged": 0,
+  "l3_closed": 0,
+  "local_rust": "NOT_RUN",
+  "local_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "g0": "PENDING_REVIEW",
+  "g1": "NOT_READY",
+  "g4": "NOT_RUN",
+  "g5": "NOT_RUN",
+  "status": "DRAFT",
+  "previous_artifact_sha256": "c67688148c8d278676db335b8e80f3aa2002e974d74ec3e9acfe91dfac675171",
+  "next": "Recheck PR160/161 CI, integrate independently only when qualified; address PR157 supervisor witness; consume ready production patches and de-clustering."
+}
