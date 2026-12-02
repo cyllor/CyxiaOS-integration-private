@@ -1,0 +1,105 @@
+{
+  "run_id": "4326c720-f050-8327-93a9-1831d2f9151b",
+  "round": "R77",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "started_at": "2026-12-02T00:53:11.282386Z",
+  "last_observed": "2026-12-02T01:00:02Z",
+  "last_successful_stage": "remote PR merge/readback, candidate tree readback, host regression, coverage",
+  "design_verification": {
+    "original_manifest_entries_matched": 19,
+    "docx": 16,
+    "zip_members": 400,
+    "mapping": {
+      "migrated_blocks": 984,
+      "source_tables": 129,
+      "heading_index": 218,
+      "stable_ids": 127
+    },
+    "note": "Fixed original index/review/map raw base64 verified; DOCX bytes from verified source archive matched fixed manifest. Moved index and review differ from fixed originals; not substituted."
+  },
+  "source": {
+    "artifact_id": 15553837828,
+    "artifact_sha256": "dfc4e1b164a47dab64e789f4ea1c53ceec5b72b8997a44d509591cd1bb5c32fe",
+    "candidate_commit": "611db94aef8b7f0774330d87e9e8e75f0dafa431",
+    "tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+    "base_before": "9cda4df1e37e7bdc506d630e971ec6dbc10ca27c",
+    "base_tree_before": "a88adf332e16dba7fbcf55d796e89dab277f7315"
+  },
+  "merged": {
+    "pr": 159,
+    "sha": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+    "tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+    "ci": [
+      46776291148,
+      46776284114
+    ],
+    "ci_jobs_success": 14,
+    "post_merge_ci": 46782964836,
+    "dispatch": {
+      "packages": 74,
+      "active": 18,
+      "paths": 48,
+      "authorities": 19,
+      "dag_edges": 57,
+      "preimages": "3/3",
+      "cycle": false
+    }
+  },
+  "candidate": {
+    "package": "R77-SINGLE-VENDOR-SOURCE-CUSTODY-01",
+    "pr": 160,
+    "head": "34f5291155c1ccd63ebfad3078b10da2cb8a6b43",
+    "base": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+    "tree": "0d4c9baf46612741b1c4a1dff7a2148145985e7d",
+    "patch_sha256": "76dfd43ced5f88273c0df6a6ef4e34059059bd3681d92c88c119c20632aec128",
+    "files": 4,
+    "red": {
+      "tests": 80,
+      "failing_assertions": 9,
+      "exit": 1
+    },
+    "green": {
+      "tests": 102,
+      "failures": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "tracked_ring_bound": "392/392",
+    "wider_suites": "two TIMEOUT; no exit status; known historical closure test fails both base and candidate (47 vs 44)",
+    "native": "NOT_RUN locally",
+    "ci": [
+      46783474639,
+      46783449743
+    ],
+    "state": "DRAFT"
+  },
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "l1_merges": 1,
+  "l2_merges": 0,
+  "l3_closed": 0,
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "exit": 0,
+    "formal": "NOT_RUN"
+  },
+  "cluster_known_paths_tracked": 89,
+  "other_open": [
+    {
+      "pr": 157,
+      "ci_success": 14,
+      "blocker": "Supervisor terminal identity evidence; rebase on current head and retest"
+    },
+    {
+      "pr": 156,
+      "blocker": "G1 continuity and parameter binding"
+    },
+    {
+      "pr": 143,
+      "blocker": "D02 production boundary"
+    }
+  ],
+  "next": "Recheck #160 exact CI and historical compatibility; #157 exit witness; consume F12 evidence and root-authority diagnostics; actual cluster retirement; no extra infrastructure gates."
+}
