@@ -1,0 +1,44 @@
+{
+  "review_id": "R76-NET-TIME-WAIT-REFRESH-REVIEW-01",
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "9cda4df1e37e7bdc506d630e971ec6dbc10ca27c",
+  "base_tree": "a88adf332e16dba7fbcf55d796e89dab277f7315",
+  "review_only": true,
+  "integrable": false,
+  "prior_patch_only": true,
+  "prior_patch_sha256": "808350a4b930cd3048cf173f7e44c6b47212fbd49ebb608fa35405826d3b1e7a",
+  "prior_private_candidate_unchanged": "211c6a612195528079a3e80133304dcda32bc1f4",
+  "core_archive_bytes": 12248,
+  "core_archive_sha256": "e6f440d68185c8e75de6c119c2c21ddcecc0d920816fd28177808011be0dc880",
+  "instructions": "Decode each part independently as base64, concatenate decoded bytes in order, verify archive length and SHA-256, then xz/tar unpack. Contains prior exact patch, diagnostic source and complete new probe logs, assessment and design metadata. Full current RED and regression logs are in separate local full review archive only; not in this private core. This evidence is not a new candidate, does not complete the historical candidate root, and is not authority to integrate.",
+  "parts": [
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r76-refresh-review/part00.b64",
+      "git_blob": "969297d3448b6bb6a75d758cfb1981639d2a6489",
+      "encoded_bytes": 4000
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r76-refresh-review/part01.b64",
+      "git_blob": "52b7a5a181a2ef0e70a6ac30ebe3e9a1c4f4a0e3",
+      "encoded_bytes": 4000
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r76-refresh-review/part02.b64",
+      "git_blob": "5e38604dba9b0e0b7c86ed05f0385c5610d34347",
+      "encoded_bytes": 4000
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r76-refresh-review/part03.b64",
+      "git_blob": "e5a5a5c54a3d355f043a0a6270329b61548a7d22",
+      "encoded_bytes": 4000
+    },
+    {
+      "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r76-refresh-review/part04.b64",
+      "git_blob": "adcfd84e831c183a39b35c245016e5e3b01d00c5",
+      "encoded_bytes": 332
+    }
+  ],
+  "full_local_archive_sha256": "9631f583a71bcb5bb42072d48d65c9d8b1836d084d4bb00aedd2ec04b65c6247",
+  "full_local_archive_bytes": 23408
+}
