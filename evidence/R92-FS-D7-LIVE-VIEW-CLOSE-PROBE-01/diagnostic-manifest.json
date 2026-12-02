@@ -1,0 +1,76 @@
+{
+  "package_id": "R92-FS-D7-LIVE-VIEW-CLOSE-PROBE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "43867bf32937cf0c202f22a375ba9478f591874a",
+  "tree_sha": "e6e31929928689ba94a6fd30a64cf4d720161f2b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13 custody",
+    "F14 recovery"
+  ],
+  "assignment": "R15-FS-NATIVE-REOPEN-01 read-only diagnostics; R91-FS-D7-FREEZE-CUSTODY-01 pending PR 177 merge, not activated",
+  "file_whitelist": [],
+  "production_patch": null,
+  "archive": {
+    "name": "R92-FS-D7-live-view-close-diagnostic.tar.xz",
+    "encoding": "concatenate four base64 text parts then decode",
+    "bytes": 7428,
+    "sha256": "86231c75dfb08c0b528946a15fdb9371a0dfbc2ad6dcf04d3a9c38bf618a227e",
+    "internal_sha256_entries": 22,
+    "parts": [
+      {
+        "path": "evidence/R92-FS-D7-LIVE-VIEW-CLOSE-PROBE-01/full.b64.part-00",
+        "bytes": 2476,
+        "git_blob_sha": "cb96c945ba56039a83bfe2c52b20f0dde979eb04",
+        "sha256": "d7aec3c24d9a257e6c469701c7b96a7eb0af7208b9e5537b074d84490f7f5471"
+      },
+      {
+        "path": "evidence/R92-FS-D7-LIVE-VIEW-CLOSE-PROBE-01/full.b64.part-01",
+        "bytes": 2476,
+        "git_blob_sha": "cc264fe197c60834fdbf7b2245a223b445bd3948",
+        "sha256": "9f1390808b377ba6fd733ae87937fe7eb112694c74a9922c3f75c33e459de16c"
+      },
+      {
+        "path": "evidence/R92-FS-D7-LIVE-VIEW-CLOSE-PROBE-01/full.b64.part-02",
+        "bytes": 2476,
+        "git_blob_sha": "a401eeb510e2fa0e17831145e2cc506bb98693fa",
+        "sha256": "427a403943ae3525cb7eb54ebfd406578c1387f593113786274d8d513bbc352b"
+      },
+      {
+        "path": "evidence/R92-FS-D7-LIVE-VIEW-CLOSE-PROBE-01/full.b64.part-03",
+        "bytes": 2476,
+        "git_blob_sha": "3a3c787ac7e3bb9ba5f70b8a5f2e2bc5deb1a0bd",
+        "sha256": "aaf10dd22c9a4db6dfc1cb3909d33009eb24fd7a0c6ab636ee5eb2e588165399"
+      }
+    ]
+  },
+  "evidence": {
+    "rustc": "1.95.0",
+    "extracted_gate_assertions": 9,
+    "compile_exit": 0,
+    "diagnostic_exit": 0,
+    "initial_compile_exit": 1,
+    "python_regression_passed": 42,
+    "failed": 0,
+    "ignored": 0,
+    "python_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "actual_writes": 0,
+    "actual_flushes": 0,
+    "red_green": "N/A"
+  },
+  "dependencies": [
+    "Actual PR 177 ledger merge and exact preimage recheck",
+    "Main review of FILE_AUTH LIVE_VIEW owner outside pending four-file whitelist; do not edit it without assignment"
+  ],
+  "limits": "Synthetic sequential atomic states with mock CPU, actual extracted Rust gate functions only; not a native concurrency or full FILE_AUTH proof. No unauthorized business write or production patch. No formal closure."
+}
