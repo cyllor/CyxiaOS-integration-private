@@ -1,0 +1,473 @@
+diff --git a/crates/kernel-core/src/control_plane/d05_owner_v0199.rs b/crates/kernel-core/src/control_plane/d05_owner_v0199.rs
+index a429b658993be5e8ac6ae9d6d2498b8e875ef58c..b542cc48988b2340a0c5e40a316b3d63765a3a13 100644
+--- a/crates/kernel-core/src/control_plane/d05_owner_v0199.rs
++++ b/crates/kernel-core/src/control_plane/d05_owner_v0199.rs
+@@ -32,6 +32,7 @@ struct Work {
+     index: u16,
+     version: u64,
+     budget: u16,
++    previous_budget: u16,
+     batch: u8,
+     until: u64,
+     accepted: u64,
+@@ -233,6 +234,7 @@ impl Owner {
+             index: w.action_index,
+             version: w.plan_version,
+             budget,
++            previous_budget: b,
+             batch,
+             until,
+             accepted: now,
+@@ -255,29 +257,37 @@ impl Owner {
+         authorize()?;
+         let (budget, _, version) = self.current(now);
+         let before = self.pending();
+-        self.queue
+-            .send_limited(
+-                actor,
+-                self.target.generation,
+-                request,
+-                payload,
+-                usize::from(budget),
+-            )
+-            .map_err(rpc)?;
+-        // A successful send may be an exact replay. Only a new queue entry
+-        // admitted above the baseline witnesses use of the expanded budget.
+-        // This owner holds exclusive access throughout the send and the
+-        // observation; no separate counter or credit authority is needed.
+-        if before >= 32
+-            && self.pending() == before + 1
+-            && let Some(w) = self.work.as_mut()
++        let result = self.queue.send_limited(
++            actor,
++            self.target.generation,
++            request,
++            payload,
++            usize::from(budget),
++        );
++        // The predecessor is the effective budget at accept(), including
++        // fallback after expiry, not the fixed baseline for every plan.
++        // A successful replay leaves the FIFO depth unchanged. In the exact
++        // send_limited contract, Again is returned only for a fresh, valid
++        // request after sender, generation, format and replay checks, at the
++        // quota boundary. Authorization errors have already returned above.
++        if let Some(w) = self.work.as_mut()
+             && w.effect.is_none()
+             && version == w.version
+             && now >= w.accepted
+             && now < w.until
++            && ((result.is_ok()
++                && self.queue.pending() == before + 1
++                && before >= usize::from(w.previous_budget))
++                || (result == Err(RpcError::Again)
++                    && before < usize::from(w.previous_budget)
++                    && before >= usize::from(budget)))
+         {
+             w.effect = Some((ActionStatus::Applied, now));
++            // A recorded rejection is an executor effect even though it
++            // leaves the FIFO unchanged. Protect its observed timestamp.
++            self.last = now;
+         }
++        result.map_err(rpc)?;
+         self.last = now;
+         Ok(())
+     }
+@@ -561,8 +571,7 @@ mod tests {
+         assert_eq!(owner.pending(), 1);
+     }
+ 
+-    #[test]
+-    fn shrink_keeps_fifo_and_exact_retry_batch_effect_after_copy() {
++    fn shrink_fifo_and_exact_retry(quota_rejection_first: bool) {
+         let ep = Endpoint {
+             id: 5,
+             generation: 1,
+@@ -591,10 +600,22 @@ mod tests {
+         o.accept(&w, 0, 10_000_000, 101, || Ok(())).unwrap();
+         assert_eq!(o.pending(), 10);
+         o.send(SEND, 1, &[1], 102, || Ok(())).unwrap();
+-        assert_eq!(
+-            o.send(SEND, 11, &[11], 102, || Ok(())),
+-            Err(Error::NotReady)
+-        );
++        let mut out = [0; MAX_APPLY_REPORT_BYTES];
++        // Installation and exact replay alone never witness an effect.
++        assert_eq!(o.report(&mut out), Err(Error::NotReady));
++        if quota_rejection_first {
++            assert_eq!(
++                o.send(SEND, 11, &[11], 102, || Ok(())),
++                Err(Error::NotReady)
++            );
++            let n = o.report(&mut out).unwrap();
++            let r = ApplyReportV1::decode(&out[..n]).unwrap();
++            assert_eq!(
++                (r.state, r.completed_ns, r.action),
++                (ActionStatus::Applied, 102, &[8, 0, 1][..])
++            );
++        }
++        let before_copy = out;
+         let k = o.start_batch(103).unwrap().unwrap();
+         let t = o.reserve(k, RECV, 1, 104, || Ok(()), || Ok(())).unwrap();
+         assert_eq!(t.message().request_id(), 1);
+@@ -602,8 +623,12 @@ mod tests {
+             o.finish_copy(k, t, 105, |_| Err(Error::Denied)),
+             Err(Error::Denied)
+         );
+-        let mut out = [0; MAX_APPLY_REPORT_BYTES];
+-        assert_eq!(o.report(&mut out), Err(Error::NotReady));
++        if quota_rejection_first {
++            assert!(o.report(&mut out).is_ok());
++            assert_eq!(out, before_copy);
++        } else {
++            assert_eq!(o.report(&mut out), Err(Error::NotReady));
++        }
+         o.finish_copy(k, t, 106, |m| {
+             assert_eq!(m.request_id(), 1);
+             Ok(())
+@@ -622,8 +647,21 @@ mod tests {
+         let r = ApplyReportV1::decode(&out[..n]).unwrap();
+         assert_eq!(
+             (r.state, r.completed_ns, r.action),
+-            (ActionStatus::Applied, 106, &[8, 0, 1][..])
++            (
++                ActionStatus::Applied,
++                if quota_rejection_first { 102 } else { 106 },
++                &[8, 0, 1][..]
++            )
++        );
++        // Rejection after copy must neither consume the request nor replace
++        // the first exact receipt (whether it came from quota or dequeue).
++        assert_eq!(
++            o.send(SEND, 11, &[11], 111, || Ok(())),
++            Err(Error::NotReady)
+         );
++        let mut after = [0; MAX_APPLY_REPORT_BYTES];
++        assert_eq!(o.report(&mut after), Ok(n));
++        assert_eq!(out, after);
+         o.retire(&r, || Ok(())).unwrap();
+         let k = o.start_batch(112).unwrap().unwrap();
+         let t = o.reserve(k, RECV, 2, 113, || Ok(()), || Ok(())).unwrap();
+@@ -646,4 +684,13 @@ mod tests {
+         }
+         assert!(o.drained());
+     }
++    #[test]
++    fn shrink_keeps_fifo_and_exact_retry_batch_effect_after_copy() {
++        shrink_fifo_and_exact_retry(false);
++    }
++
++    #[test]
++    fn shrink_quota_effect_survives_copy_fault_retry_and_recovery() {
++        shrink_fifo_and_exact_retry(true);
++    }
+ }
+diff --git a/crates/kernel-core/tests/v0301_ipc_notify.rs b/crates/kernel-core/tests/v0301_ipc_notify.rs
+index 61de8b1863f10ff20fc4a66f2989d10a4e4a5bfa..0360b61e796dc27912a551f25859fc2c308ccbd9 100644
+--- a/crates/kernel-core/tests/v0301_ipc_notify.rs
++++ b/crates/kernel-core/tests/v0301_ipc_notify.rs
+@@ -641,3 +641,305 @@ fn d05_admission_at_exact_lease_end_never_uses_expired_budget() {
+     );
+     assert_eq!(o.report(&mut raw), Err(OwnerError::NotReady));
+ }
++
++// Compare actual fresh sends against the previously effective policy, not the
++// fixed fallback. Each independent branch starts with the same FIFO contents.
++const TRANSITION_AT: u64 = 100_000_020;
++const TRANSITION_OLD_END: u64 = 900_000_000;
++const TRANSITION_END: u64 = 1_500_000_000;
++
++fn ipc_params(budget: u16) -> [u8; 3] {
++    let b = budget.to_le_bytes();
++    [b[0], b[1], (budget / 8) as u8]
++}
++
++fn transition_seed(old: u16, depth: u64, until: u64) -> Box<Owner> {
++    use cyxia_kernel_core::control_plane::apply_report_v1::{
++        ApplyReportV1, MAX_APPLY_REPORT_BYTES,
++    };
++    let mut o = Box::new(Owner::bind(1, 1, EP, S, |_, _| Ok(())).unwrap());
++    o.send(S, 1, &1u64.to_le_bytes(), 10, || Ok(())).unwrap();
++    o.accept(&admission_work(1, &ipc_params(old)), 0, until, 20, || Ok(()))
++        .unwrap();
++    let k = o.start_batch(21).unwrap().unwrap();
++    let t = o.reserve(k, R, 1, 22, || Ok(()), || Ok(())).unwrap();
++    o.finish_copy(k, t, 23, |_| Ok(())).unwrap();
++    o.ack(k, R, 1, 24, || Ok(()), || Ok(())).unwrap();
++    assert_eq!(o.end_batch(k, 25), Ok(1));
++    let mut raw = [0; MAX_APPLY_REPORT_BYTES];
++    let n = o.report(&mut raw).unwrap();
++    o.retire(&ApplyReportV1::decode(&raw[..n]).unwrap(), || Ok(()))
++        .unwrap();
++    for id in 2..=depth + 1 {
++        o.send(S, id, &id.to_le_bytes(), 26, || Ok(())).unwrap();
++    }
++    assert_eq!(o.pending(), depth as usize);
++    o
++}
++
++fn transition_case(old: u16, new: u16) {
++    use cyxia_kernel_core::control_plane::apply_report_v1::{
++        ActionStatus, ApplyReportV1, MAX_APPLY_REPORT_BYTES,
++    };
++    let depth = u64::from(old.min(new));
++    let mut control = transition_seed(old, depth, TRANSITION_OLD_END);
++    let mut changed = transition_seed(old, depth, TRANSITION_OLD_END);
++    let payload = ipc_params(new);
++    let work = admission_work(2, &payload);
++    changed
++        .accept(&work, 1, TRANSITION_END, TRANSITION_AT, || Ok(()))
++        .unwrap();
++    let id = depth + 2;
++    let mut raw = [0; MAX_APPLY_REPORT_BYTES];
++    // Even a callback returning the mapped quota error cannot witness policy.
++    assert_eq!(
++        changed.send(S, id, &id.to_le_bytes(), TRANSITION_AT + 1, || Err(OwnerError::NotReady)),
++        Err(OwnerError::NotReady)
++    );
++    assert_eq!(
++        changed.send(S, id, b"denied", TRANSITION_AT + 1, || Err(OwnerError::Denied)),
++        Err(OwnerError::Denied)
++    );
++    assert_eq!(
++        changed.send(R, id, b"wrong sender", TRANSITION_AT + 1, || Ok(())),
++        Err(OwnerError::Denied)
++    );
++    assert_eq!(
++        changed.send(
++            Identity {
++                id: S.id,
++                generation: S.generation + 1,
++            },
++            id,
++            b"old holder",
++            TRANSITION_AT + 1,
++            || Ok(())
++        ),
++        Err(OwnerError::Stale)
++    );
++    assert_eq!(
++        changed.send(S, 0, b"invalid", TRANSITION_AT + 1, || Ok(())),
++        Err(OwnerError::Invalid)
++    );
++    assert_eq!(
++        changed.send(S, id, &[0; 513], TRANSITION_AT + 1, || Ok(())),
++        Err(OwnerError::Invalid)
++    );
++    assert_eq!(
++        changed.send(S, id - 1, b"conflict", TRANSITION_AT + 1, || Ok(())),
++        Err(OwnerError::Invalid)
++    );
++    changed
++        .send(S, id - 1, &(id - 1).to_le_bytes(), TRANSITION_AT + 1, || Ok(()))
++        .unwrap();
++    assert_eq!(changed.pending(), depth as usize);
++    assert_eq!(changed.report(&mut raw), Err(OwnerError::NotReady));
++    let a = control.send(S, id, &id.to_le_bytes(), TRANSITION_AT + 2, || Ok(()));
++    let b = changed.send(S, id, &id.to_le_bytes(), TRANSITION_AT + 2, || Ok(()));
++    let not_ready = Err(OwnerError::NotReady);
++    assert_eq!(
++        (a, b),
++        if new > old {
++            (not_ready, Ok(()))
++        } else {
++            (Ok(()), not_ready)
++        }
++    );
++    let expected = depth + u64::from(b.is_ok());
++    assert_eq!(changed.pending(), expected as usize);
++    let n = changed
++        .report(&mut raw)
++        .expect("real transition needs exact receipt");
++    let receipt = ApplyReportV1::decode(&raw[..n]).unwrap();
++    assert_eq!(
++        receipt,
++        ApplyReportV1 {
++            key: work.key,
++            action_index: work.action_index,
++            domain_id: 5,
++            state: ActionStatus::Applied,
++            target: work.target,
++            executor_generation: work.executor_generation,
++            plan_version: work.plan_version,
++            result: 0,
++            completed_ns: TRANSITION_AT + 2,
++            action: work.payload,
++        }
++    );
++    // Quota-only rejection is an actual effect too, so its timestamp is protected.
++    assert_eq!(
++        changed.send(S, id, &id.to_le_bytes(), TRANSITION_AT + 1, || panic!("clock regressed")),
++        Err(OwnerError::Clock)
++    );
++    assert_eq!(
++        changed.send(S, id, &id.to_le_bytes(), TRANSITION_AT + 3, || Ok(())),
++        b
++    );
++    assert_eq!(changed.pending(), expected as usize);
++    assert_eq!(
++        changed.expire(TRANSITION_END, || panic!("effect cannot cancel")),
++        Err(OwnerError::Busy)
++    );
++    let mut seq = 2;
++    let mut now = TRANSITION_END + 1;
++    let mut releases = 0;
++    let mut reservations = 0;
++    let mut batches = 0;
++    while changed.pending() != 0 {
++        let k = changed.start_batch(now).unwrap().unwrap();
++        now += 1;
++        let mut count = 0;
++        for _ in 0..4 {
++            if changed.pending() == 0 {
++                break;
++            }
++            let t = changed
++                .reserve(k, R, seq, now, || Ok(()), || {
++                    reservations += 1;
++                    Ok(())
++                })
++                .unwrap();
++            now += 1;
++            changed
++                .finish_copy(k, t, now, |m| {
++                    assert_eq!(m.request_id(), seq);
++                    assert_eq!(&m.bytes()[40..], &seq.to_le_bytes());
++                    Ok(())
++                })
++                .unwrap();
++            now += 1;
++            changed
++                .ack(k, R, seq, now, || Ok(()), || {
++                    releases += 1;
++                    Ok(())
++                })
++                .unwrap();
++            now += 1;
++            changed
++                .ack(k, R, seq, now, || Ok(()), || panic!("duplicate credit release"))
++                .unwrap();
++            now += 1;
++            count += 1;
++            seq += 1;
++        }
++        assert_eq!(changed.end_batch(k, now), Ok(count));
++        now += 1;
++        batches += 1;
++    }
++    assert_eq!(
++        (seq - 2, reservations, releases, batches),
++        (expected, expected, expected, expected.div_ceil(4))
++    );
++    let mut after = [0; MAX_APPLY_REPORT_BYTES];
++    assert_eq!(changed.report(&mut after), Ok(n));
++    assert_eq!(after, raw);
++    assert_eq!(
++        changed.retire(&receipt, || Err(OwnerError::Denied)),
++        Err(OwnerError::Denied)
++    );
++    assert_eq!(changed.report(&mut after), Ok(n));
++    assert_eq!(after, raw);
++    changed.retire(&receipt, || Ok(())).unwrap();
++    changed
++        .accept(&admission_work(3, &[32, 0, 4]), 2, now + 100, now, || Ok(()))
++        .unwrap();
++}
++
++macro_rules! transition_test {
++    ($name:ident, $old:expr, $new:expr) => {
++        #[test]
++        fn $name() {
++            transition_case($old, $new);
++        }
++    };
++}
++transition_test!(d05_transition_8_to_32, 8, 32);
++transition_test!(d05_transition_8_to_64, 8, 64);
++transition_test!(d05_transition_8_to_128, 8, 128);
++transition_test!(d05_transition_32_to_8, 32, 8);
++transition_test!(d05_transition_32_to_64, 32, 64);
++transition_test!(d05_transition_32_to_128, 32, 128);
++transition_test!(d05_transition_64_to_8, 64, 8);
++transition_test!(d05_transition_64_to_32, 64, 32);
++transition_test!(d05_transition_64_to_128, 64, 128);
++transition_test!(d05_transition_128_to_8, 128, 8);
++transition_test!(d05_transition_128_to_32, 128, 32);
++transition_test!(d05_transition_128_to_64, 128, 64);
++
++#[test]
++fn d05_transition_no_effect_when_both_allow_or_refuse() {
++    use cyxia_kernel_core::control_plane::apply_report_v1::MAX_APPLY_REPORT_BYTES;
++    let mut raw = [0; MAX_APPLY_REPORT_BYTES];
++    // A new send at depth 32 is not evidence of 64 -> 128: both allow it.
++    let mut o = transition_seed(64, 32, TRANSITION_OLD_END);
++    o.accept(&admission_work(2, &ipc_params(128)), 1, TRANSITION_END, TRANSITION_AT, || Ok(()))
++        .unwrap();
++    o.send(S, 34, b"both allow", TRANSITION_AT + 1, || Ok(())).unwrap();
++    assert_eq!(o.report(&mut raw), Err(OwnerError::NotReady));
++    // Same policy renewal above the baseline is not a transition either.
++    let mut o = transition_seed(64, 32, TRANSITION_OLD_END);
++    o.accept(&admission_work(2, &ipc_params(64)), 1, TRANSITION_END, TRANSITION_AT, || Ok(()))
++        .unwrap();
++    o.send(S, 34, b"renewal", TRANSITION_AT + 1, || Ok(())).unwrap();
++    assert_eq!(o.report(&mut raw), Err(OwnerError::NotReady));
++    for old in [64, 128] {
++        let mut o = transition_seed(old, u64::from(old), TRANSITION_OLD_END);
++        o.accept(&admission_work(2, &ipc_params(8)), 1, TRANSITION_END, TRANSITION_AT, || Ok(()))
++            .unwrap();
++        assert_eq!(
++            o.send(S, u64::from(old) + 2, b"both refuse", TRANSITION_AT + 1, || Ok(())),
++            Err(OwnerError::NotReady)
++        );
++        assert_eq!(o.report(&mut raw), Err(OwnerError::NotReady));
++        assert_eq!(o.pending(), usize::from(old));
++        o.expire(TRANSITION_END, || Ok(())).unwrap();
++    }
++}
++
++#[test]
++fn d05_transition_uses_effective_fallback_and_exact_lease_boundary() {
++    use cyxia_kernel_core::control_plane::apply_report_v1::MAX_APPLY_REPORT_BYTES;
++    let mut raw = [0; MAX_APPLY_REPORT_BYTES];
++    let mut o = transition_seed(8, 8, TRANSITION_AT);
++    // The prior 8-slot lease has already expired: at accept the prior effective
++    // quota is 32, even though the retained installed version is nonzero.
++    o.accept(&admission_work(2, &ipc_params(64)), 1, TRANSITION_END, TRANSITION_AT, || Ok(()))
++        .unwrap();
++    o.send(S, 10, b"fallback allows", TRANSITION_AT + 1, || Ok(())).unwrap();
++    assert_eq!(o.report(&mut raw), Err(OwnerError::NotReady));
++    let mut o = transition_seed(32, 8, TRANSITION_OLD_END);
++    o.accept(&admission_work(2, &ipc_params(8)), 1, TRANSITION_END, TRANSITION_AT, || Ok(()))
++        .unwrap();
++    o.send(S, 10, b"at exact expiry", TRANSITION_END, || Ok(())).unwrap();
++    assert_eq!(o.report(&mut raw), Err(OwnerError::NotReady));
++}
++
++#[test]
++fn d05_transition_rejected_request_can_retry_after_expiry() {
++    use cyxia_kernel_core::control_plane::apply_report_v1::{
++        ActionStatus, ApplyReportV1, MAX_APPLY_REPORT_BYTES,
++    };
++    let mut o = transition_seed(32, 8, TRANSITION_OLD_END);
++    let payload = ipc_params(8);
++    o.accept(&admission_work(2, &payload), 1, TRANSITION_END, TRANSITION_AT, || Ok(()))
++        .unwrap();
++    assert_eq!(
++        o.send(S, 10, b"retry", TRANSITION_AT + 1, || Ok(())),
++        Err(OwnerError::NotReady)
++    );
++    assert_eq!(o.pending(), 8);
++    let mut raw = [0; MAX_APPLY_REPORT_BYTES];
++    let n = o.report(&mut raw).unwrap();
++    let receipt = ApplyReportV1::decode(&raw[..n]).unwrap();
++    assert_eq!(
++        (receipt.state, receipt.completed_ns),
++        (ActionStatus::Applied, TRANSITION_AT + 1)
++    );
++    // Exact same request remains eligible, not consumed by quota rejection.
++    o.send(S, 10, b"retry", TRANSITION_END, || Ok(())).unwrap();
++    o.send(S, 10, b"retry", TRANSITION_END + 1, || Ok(())).unwrap();
++    assert_eq!(o.pending(), 9);
++    let mut after = [0; MAX_APPLY_REPORT_BYTES];
++    assert_eq!(o.report(&mut after), Ok(n));
++    assert_eq!(after, raw);
++}
