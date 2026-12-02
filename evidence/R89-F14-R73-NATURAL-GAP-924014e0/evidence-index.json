@@ -1,0 +1,55 @@
+{
+  "package_id": "R89-F14-R73-NATURAL-GAP-924014e0",
+  "classification": "DIAGNOSTIC_SELECTED_RAW_WITNESS_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "924014e0-1268-832e-b564-3292f7e25937",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_head": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "ci_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+  "ci_run": 46868435216,
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F14 8.14/10",
+    "F15 11.6/11.6.1",
+    "F12 3.2/3.5"
+  ],
+  "elf_sha256": "ce7fff0e9e50f3330db0cc785adf6ec793fe63e3eb2c832cd3938728ae83f380",
+  "qemu_sha256": "31c9e311668e901120eddb399c6e113a4f32210620c6bdf48455a4aba7f3020f",
+  "scope": "Selected complete raw files from gap100a. Non-TLS diagnostic only. Natural time gap without STOP synchronization. No production patch or formal proof. Complete five-run QMP, UART, replay and remaining logs not in this private archive.",
+  "archive": {
+    "path": "focus-stage.b64",
+    "encoding": "base64 then tar.xz",
+    "encoded_bytes": 3760,
+    "encoded_sha256": "ec7f705022d5dd07a9b7676954d2e7b1a89394aa28f7cb81e57a83863177e799",
+    "decoded_bytes": 2820,
+    "decoded_sha256": "d4c3b30cda30192699da8d5efec759ea2862e95fe5f847bd21285afd0287d0b5",
+    "files": [
+      {
+        "path": "gap100a/boundary-meta.json",
+        "bytes": 9623,
+        "sha256": "c85b5fa632d1c973e18bce20f9de1dc50496bc5be5da704d8f91450cfb5be006"
+      },
+      {
+        "path": "gap100a/wire.pcap",
+        "bytes": 824,
+        "sha256": "567302f61952060050136302b256e977b404e825f4431eb27dc4350626e931c9"
+      },
+      {
+        "path": "gap100a/native-page.bin",
+        "bytes": 4096,
+        "sha256": "97d2d8e033252a7fe73d5e115b3ca100a1a1c00113e9a78a367871858349ad7a"
+      },
+      {
+        "path": "gap100a/intended-input.bin",
+        "bytes": 512,
+        "sha256": "c9d8e3352f9f790d8b0be13cb1c18ed7963009888be04acc065ee5efbd934076"
+      }
+    ]
+  },
+  "historical": {
+    "package_id": "R73-F14-SPLIT-PEER-CUSTODY-01",
+    "commit": "8a6d670f0dc931a4f15314849c9f55a13424ba74",
+    "archive_sha256": "b487cd4ac9978c8ad7fc6bb5f5a50e2fd789e5d917e3748719e028fb114a1251",
+    "scope": "Full original private representative archive recovered; no historical full UART/QMP or pre-STOP read."
+  }
+}
