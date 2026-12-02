@@ -1,0 +1,47 @@
+{
+  "round": "R85",
+  "phase": "premerge-verified",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "dev_base": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "dev_tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "pr": 167,
+  "head": "2c6ac6ba45caaf72056c483d7467d89a5c2dbb2e",
+  "tested_tree": "5e44fe4386a9407538243b3d8b0c51898906aad9",
+  "sources": [
+    15583470429,
+    15585712654
+  ],
+  "native_artifacts": [
+    15583207909,
+    15582628356
+  ],
+  "red": {
+    "exit": 1,
+    "assertion_failures": 8
+  },
+  "green": {
+    "exit": 0,
+    "tests": 5
+  },
+  "combined": {
+    "exit": 0,
+    "tests": 193
+  },
+  "native": {
+    "red511": "original incorrectly PASS",
+    "green511": "candidate correctly FAIL",
+    "green512": "PASS",
+    "scope": "diagnostic only"
+  },
+  "ci": {
+    "initial_pr": "FAIL exact-source/evidence-summary network",
+    "retry_pr": "7/7 success",
+    "push": "7/7 success",
+    "runs": [
+      46837714475,
+      46837704266
+    ]
+  },
+  "formal": "NOT_RUN"
+}
