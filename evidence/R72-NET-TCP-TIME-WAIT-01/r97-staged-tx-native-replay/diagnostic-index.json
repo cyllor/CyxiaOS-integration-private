@@ -1,0 +1,48 @@
+{
+  "schema": "cyxia-network-diagnostic-evidence/v1",
+  "package": "R97-NET-STAGED-TX-NATIVE-REPLAY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "date": "2026-12-03",
+  "repository": "cyllor/CyxiaOS",
+  "base": "d7b278fa97faaff11de7617051ee1cff1998b133",
+  "base_tree": "d656b4f9fc5cbe7d81d8925f954548efc8f7ec3e",
+  "candidate_tree": "25cdede41249303546d2477865324cf0f88cc1d7",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "ledger_blob": "5fabb14ec67b758b29b21e78c523a608c5e98fa3",
+  "prior_patch": {
+    "commit": "f0f8e9b8e3c8cde800e7a95f378d0493bbeb6c11",
+    "index": "evidence/R72-NET-TCP-TIME-WAIT-01/r96-staged-tx-custody/diagnostic-index.json",
+    "sha256": "e5355c51f228fd42774901484820a262ad07bc3063bfb2524b4077cb2bc7138d"
+  },
+  "archive": {
+    "format": "tar.xz; concatenate raw blob bytes in order",
+    "bytes": 5908,
+    "sha256": "a95fc472aea02eee5a886b925a6db65276bcaefd7cf797cb2a70c8f7bc4677b1",
+    "parts": [
+      {
+        "file": "part-00",
+        "bytes": 2200,
+        "sha256": "d84c3de3504361118fd18d0c7f7d61aa13d44444f33e4f873cd0da62f3e809e4",
+        "blob": "67b742f31198c389135ebba74fded824e4aeef91"
+      },
+      {
+        "file": "part-01",
+        "bytes": 2200,
+        "sha256": "a3521f1b43feb6f882208ae27aeb519ad0e4d9d3fd278275988ef7d9e6d6de4c",
+        "blob": "dfd7fbd429c257ff8469008bd03d892f8bb05fc9"
+      },
+      {
+        "file": "part-02",
+        "bytes": 1508,
+        "sha256": "22de4cc06a5788e2d6d7e54bb6eb6a0142e9f91ab02618c0e97a45bd3bae0dc8",
+        "blob": "ce95a00babe78ac36ade2d21c78939a982207442"
+      }
+    ]
+  },
+  "full_archive": {
+    "bytes": 41812,
+    "sha256": "2244fe1c3e5f3f2d299906f8b3805db272d52792507f2c218e45b7c4e1ed9903",
+    "private_persisted": false
+  },
+  "scope": "Existing R96 revalidation. R73+R96 local formatting-only experiment not submitted for integration. Actual diagnostic QEMU baseline/candidate exit 0; no signed TLS, no directed native staged-frame test, no physical proof. Overall HOLD; no new formal closure."
+}
