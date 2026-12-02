@@ -1,0 +1,46 @@
+{
+  "package_id": "R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01",
+  "supplement": "full-core-regression-retry",
+  "prior_manifest_commit": "495cd8babaaed85e05ed1c622f7725d33b12467b",
+  "base_sha": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+  "patch_sha256": "e2ee3394f7c8c10071e71287cdb16f1cebad3f71a65245e76299de10f76bda65",
+  "integrable": false,
+  "command": "timeout 35s cargo test --locked --offline -p cyxia-kernel-core --features snapshot-history-candidate --lib -- --test-threads=4",
+  "exit": 0,
+  "passed": 768,
+  "failed": 0,
+  "ignored": 0,
+  "previous_timeout_retained": true,
+  "archive": {
+    "bytes": 16540,
+    "sha256": "aeba29afd7ed23c68813c7ecf63553d8f3389c1e6ccf2904c3d4c7ead5ccc538",
+    "encoding": "concatenate ordered ASCII base64 parts, decode, xz tar",
+    "parts": [
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/retry.b64.part-00",
+        "blob": "b23db1a1a05a78418e11742af616ffdc340480b6",
+        "bytes": 4500
+      },
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/retry.b64.part-01",
+        "blob": "cc9ba4ab0d42f986478547b11f42cfa85e23f0fb",
+        "bytes": 4500
+      },
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/retry.b64.part-02",
+        "blob": "ca36b5c29ea712daf01da5a5b34c05f0265dfb3c",
+        "bytes": 4500
+      },
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/retry.b64.part-03",
+        "blob": "917d17001214a3b38ba1b5378ff4a03c992f87f2",
+        "bytes": 4500
+      },
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/retry.b64.part-04",
+        "blob": "ddfcfdbd88b36875cc2144675488afa966dfaf5b",
+        "bytes": 4056
+      }
+    ]
+  }
+}
