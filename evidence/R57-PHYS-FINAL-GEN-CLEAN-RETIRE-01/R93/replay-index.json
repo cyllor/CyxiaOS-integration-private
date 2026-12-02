@@ -1,0 +1,45 @@
+{
+  "package_id": "R93-PHYS-FIRMWARE-RESERVATION-IDENTITY-READONLY-01",
+  "parent_package": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "240d7b45-79d8-8331-899b-bb2c34ecbcee",
+  "base_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "source_tree": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+  "candidate_tree": "20a6ab21a1a1faff3400135837c63878b9875bd0",
+  "parts_commit": "a1c4b8d3b423373d89b591b37e346e21e0ed56d8",
+  "parts": [
+    {
+      "path": "primary.b64.part00",
+      "bytes": 4000,
+      "sha256": "31b1248513a2d20873fdc8ad27127b82d663f15fd71b6e9a2fdbab674d5f52ff"
+    },
+    {
+      "path": "primary.b64.part01",
+      "bytes": 4000,
+      "sha256": "c651615484e2bcb350d8f481e34a730f3a6288e204a0e8bd8cb3f97561d23637"
+    },
+    {
+      "path": "primary.b64.part02",
+      "bytes": 2076,
+      "sha256": "0e63b79483c9d9a9f76219ee45ae6101dcd5286826640574d68cf2669cf4fc86"
+    }
+  ],
+  "encoding": "concatenate in listed order, then base64 decode to tar.xz; verify SHA256SUMS within archive",
+  "encoded_bytes": 10076,
+  "decoded_bytes": 7556,
+  "sha256": "11e02a0180e1ce968fbb061de0937d233f41ba4f56d3d0165c83f4d7b538abab",
+  "readback_verified": true,
+  "prior_patch": {
+    "index_commit": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "index_path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json",
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "bytes": 39640
+  },
+  "new_production_patch": null,
+  "base_host_tests": "55/55",
+  "candidate_host_tests": "63/63",
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "diagnosis": "Pre-existing firmware-only reservation identity diagnostic blind spot under deliberate protected metadata corruption; not a demonstrated production-reachable vulnerability or R84 regression."
+}
