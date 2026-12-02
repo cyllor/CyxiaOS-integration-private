@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-03",
+  "run_id": "f864163e-bcc8-832b-96cb-3dc67365db11",
+  "status": "DRAFT",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "immutable_original_code": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "base": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+  "dev_head": "d7b278fa97faaff11de7617051ee1cff1998b133",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "merge_180_tree": "d656b4f9fc5cbe7d81d8925f954548efc8f7ec3e",
+  "ci_success_runs": [
+    46958046827,
+    46958344838,
+    46958335374,
+    46970117968
+  ],
+  "pr180": {
+    "merged": true,
+    "red_exit": 1,
+    "green_exit": 0,
+    "green_tests": 212,
+    "scope": "presence/order and representability only; role generation and actual debit-window binding unproven"
+  },
+  "pr182": {
+    "head": "12b0230ac5648d39afa0d05518f0e3ae216b6dc6",
+    "tree": "1cb574da52c3dd57bd7ccb22eaba9619f6121092",
+    "patch_sha256": "4941927897bff16af7a100f90130676ab9bf9425c1b0cf3049ee9868d97917fd",
+    "patch_bytes": 6855,
+    "draft": true,
+    "host_passes": 208,
+    "host_red_exit": 101,
+    "initial_arm_build_exit": 101,
+    "final_arm_build_exit": 0,
+    "native_runs": 20,
+    "native_wrong_accept_base": 8,
+    "native_candidate_correct_reject": 8,
+    "native_valid_boots": 4,
+    "native_readbacks": 20,
+    "native_frames": 124,
+    "pr_ci": 46971532607,
+    "push_ci": 46971516161,
+    "remaining": "strong CI, signed production, cross-core hardware frequency agreement and physical verification"
+  },
+  "F14": {
+    "artifact_id": 15648307244,
+    "inner_hashes_verified": 10,
+    "boot_lock_ns": 27280,
+    "target_lock_ns": 2656,
+    "boot_irq_off_ns": 38944,
+    "boot_critical_ns": 11664,
+    "target_irq_off_ns": 3824,
+    "policy_budget_verified": false
+  },
+  "cluster_files": 89,
+  "cluster_deleted": 0,
+  "l1_merges": 1,
+  "l2_merges": 0,
+  "l3_closed": 0,
+  "archive": {
+    "name": "CyxDev-R97-evidence.zip",
+    "bytes": 409525,
+    "sha256": "d2d3a7ca28d7e1b33030c0dc9bb96743fd5c605f90705a73bb73bb3b2e00cf90",
+    "members": 229,
+    "verified_members": 228,
+    "cross_task_access": "unverified; only checkpoint persisted, not full ZIP"
+  },
+  "stop_tasks": false,
+  "next": "Recheck PR182 CI/tree and local scope; F14 early retirement and exact D13 window, F12 version namespace, D7 recovery and R72 network obligations need independent original evidence and authority coordination. Full release acceptance remains open."
+}
