@@ -1,0 +1,11 @@
+boot=6 checkpoint=118 receipt_epoch=5 terminal_lsn=118 prefix=0 writes_open=false
+SIMULATED_ONLY cancelled=126 no authoritative effect proof
+original simulated terminal: reconcile=Confirmed(6,126) query_state=6 query_commit=126 original_receipt=identical
+independent bind commit=Some(129)
+after independent index update: reconcile=Retained query_state=6 query_commit=126 original_receipt=identical
+independent alloc commit=Some(133)
+after independent ticket allocation: reconcile=Retained query_state=6 query_commit=126 original_receipt=identical
+SIMULATED_ONLY checkpoint=133 retired_log_blocks=18
+after simulated checkpoint: reconcile=Confirmed(6,126), unresolved_new_ticket=1
+changed checkpoint home blocks=[4118, 4119, 4125, 4130]; no file data or history home changed
+overlay reads=21033 writes=39 flushes=9 original file opened read-only; no production proof or ACK
