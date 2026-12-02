@@ -1,0 +1,66 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R94-F12-ROOT-INVENTORY-SNAPSHOT-DEPENDENCY",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "e5845cf8-5854-8324-b55f-fb8ebdadfcd3",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "43867bf32937cf0c202f22a375ba9478f591874a",
+  "base_tree": "e6e31929928689ba94a6fd30a64cf4d720161f2b",
+  "candidate_tree": "a3fa9dd6abf0d4a2eb4389eadd6e9ffafefab111",
+  "diagnostic_tree": "3b173caf363c7ba429d22547452250605fe1ac87",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 5892,
+  "archive_sha256": "3b1469a70c6c6eb8485e3418c101dfc892331e2b62361d0472217187609d35b1",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "6bbd644869e646559e4e08c9e1cf87064f5ada7e2682dc6118800b7225e48b19",
+      "blob": "0d13d4d9f9a89ddc38b23a5c5d88634bf2f5d249"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "75ea37ab7cbe03725a8b7dfd422764c14419d1f0af50124176eacbd6a9be388e",
+      "blob": "66e8305b70fb8df08cf041e20c2dee48c72893e6"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 1292,
+      "sha256": "c80a3105717f17b7f53710e66513c814845d79301259ca3ab204519248956164",
+      "blob": "029af60769802355d6db4e528a5982238b08cc78"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 3649,
+    "sha256": "e4ccec2b925f4b0a02d4e52c1cfd95d5bfe3cb30910aecc22c0a4605700e9407",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "passed": 69,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "local_full_zip": {
+    "bytes": 57737,
+    "sha256": "f62f83c4968f6f8987c47f37c080660e5d2bc7d3e81d356703664f3f3712525d"
+  },
+  "note": "Reassemble parts in numeric order; original diagnostic and regression logs, patch, exact identities and exits inside. All-shard snapshot excludes direct root stock sequence. Existing candidate scoped behavior, not proven production bug. No production changes, no new RED/GREEN, full core/format/native/hardware NOT_RUN."
+}
