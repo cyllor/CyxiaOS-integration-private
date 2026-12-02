@@ -1,0 +1,114 @@
+{
+  "round": "R98",
+  "date": "2026-12-03",
+  "stage": "END: remote merge readback, local diagnostic candidate and private handoff",
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "verified_files": 19,
+    "docx": 16,
+    "zip_members": 400,
+    "mapped_blocks": 984,
+    "technical_tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "source": {
+    "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+    "dev_start": "d7b278fa97faaff11de7617051ee1cff1998b133",
+    "dev_end": "daa0fdf2f6ca77922f095908e8be8b135d6ff47c",
+    "dev_end_tree": "1cb574da52c3dd57bd7ccb22eaba9619f6121092",
+    "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+    "verified_source_artifact": 15654554055
+  },
+  "L1": [
+    {
+      "pr": 182,
+      "head": "12b0230ac5648d39afa0d05518f0e3ae216b6dc6",
+      "merge": "daa0fdf2f6ca77922f095908e8be8b135d6ff47c",
+      "ci_pr": 46971532607,
+      "attempt": 2,
+      "ci_push": 46971516161,
+      "successful_jobs_each": 7,
+      "first_failure": "Stock QEMU meson external git fetch HTTP 500, fatal expected packfile; failed jobs rerun once; attempt 2 success",
+      "postmerge_ci": 46981011422,
+      "postmerge_status": "in_progress",
+      "independent_host_pass": 208,
+      "fail": 0,
+      "ignored": 0,
+      "prior_native_records_reverified": 20,
+      "prior_archive_member_hashes": 228,
+      "remaining": "cross-core hardware frequency consistency; full signed production startup and physical validation"
+    }
+  ],
+  "candidate": {
+    "package": "R98-MAIN-JOINT-D01-ROUTE-01",
+    "classification": "diagnostic fixture only HOLD",
+    "base": "daa0fdf2f6ca77922f095908e8be8b135d6ff47c",
+    "tree": "3eaf1c821c61fd7c7f93230f33c24287e38d11d7",
+    "design_refs": [
+      "F11 main 5.2/13.1",
+      "F15 main 11.6/11.6.1"
+    ],
+    "files": [
+      "user/v0199-control/snapshot_load_fixture.rs"
+    ],
+    "patch_sha256": "c589d30e42bac889c6170ded7854b92ed67520316d798abd91a53f4937510862",
+    "patch_bytes": 1905,
+    "archive_commit": "7bcb954f99b604e4bd30eaeb4ec88e9ca0960bb1",
+    "archive_path": "checkpoints/7da2efa2-1688-8322-9b92-8f1ee71edb5c/joint-d01-core.tar.xz.b64",
+    "archive_decoded_sha256": "206a39e58acf7a2dd8d4766b89eeeb6d47d5391e89b79c15b62bc6b3070eab94",
+    "archive_bytes": 4524,
+    "archive_readback": true,
+    "red": {
+      "pass": 3,
+      "fail": 1,
+      "exit": 101
+    },
+    "green": {
+      "pass": 4,
+      "fail": 0,
+      "exit": 0
+    },
+    "python_regression": 22,
+    "arm_role_builds": 8,
+    "ordinary_elf_byte_identical": 2,
+    "production_gate_changed": false,
+    "full_signed_joint_qemu": "NOT_RUN: exact complete public test catalog and historical signed fixture not restored; selected specialist witness only",
+    "CI": "NOT_RUN",
+    "integrable": false
+  },
+  "F14": {
+    "artifact": 15654873356,
+    "hashes": 10,
+    "boot_lock_ns": 29360,
+    "target_lock_ns": 4480,
+    "boot_irq_off_ns": 41712,
+    "bridge_ns": 8450896,
+    "overruns": 4,
+    "physical": "NOT_RUN"
+  },
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal_verdict": "NOT_RUN"
+  },
+  "cluster": {
+    "known_path_files": 89,
+    "deleted": 0
+  },
+  "L2": 0,
+  "L3": 0,
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "next": [
+    "read postmerge CI for 182",
+    "recover exact signed joint catalog and full native replay, preserve authentication and budgets",
+    "review D7 terminal reconciliation and F12 deduplication/root authority",
+    "continue de-clustering migration and actual source removal when proven"
+  ]
+}
