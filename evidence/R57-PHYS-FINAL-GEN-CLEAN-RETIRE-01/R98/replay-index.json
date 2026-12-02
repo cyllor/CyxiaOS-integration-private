@@ -1,0 +1,51 @@
+{
+  "schema": "cyxia-physical-readonly-replay/v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R98-PHYS-DESKTOP-TERMINAL-DISPATCH-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "5bd93749-d410-832d-a8f7-4bb0b879bf5c",
+  "integrable": false,
+  "base_sha": "daa0fdf2f6ca77922f095908e8be8b135d6ff47c",
+  "base_tree": "1cb574da52c3dd57bd7ccb22eaba9619f6121092",
+  "candidate_tree": "0e515aacc430582d0fd5b81237aecb5c396b687e",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "parts_commit": "c48be33f1a4a0b1d2aa2b3e02015dd384b081e91",
+  "encoding": "Concatenate all UTF-8 part contents in given order without separators, base64 decode, tar -xJf, then sha256sum -c SHA256SUMS",
+  "base64_bytes": 11868,
+  "archive_bytes": 8900,
+  "archive_sha256": "481821a3ffb357a63a86fd9ad337bcba49e0cb5c181d2b32368001d42a356a85",
+  "parts": [
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R98/primary.tar.xz.b64.part-00",
+      "bytes": 3000,
+      "sha256": "d92bd77c6613be9b97d093fa2eb52d0acb63cec4f7a2c0421fd505327edd8060",
+      "git_blob": "b61e8fd6d25f17393a3dbad990e3d2841c55130f"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R98/primary.tar.xz.b64.part-01",
+      "bytes": 3000,
+      "sha256": "28b8902227f82ec5e6f43027adb6d80d605dba74822ceb28a81f9bdf0cb71cc2",
+      "git_blob": "3c635ca9241ecacda9bcbbd59e9b64f34f133986"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R98/primary.tar.xz.b64.part-02",
+      "bytes": 3000,
+      "sha256": "2376fefda0bc7a33708de2a508ba4c82a11544f088d01e601b7ce45d199fd531",
+      "git_blob": "e07309968f4a134c7465b30fe5ef97cf64481d53"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R98/primary.tar.xz.b64.part-03",
+      "bytes": 2868,
+      "sha256": "4bdade8f570b62085374f3981cd5b144fadaf4d7522895f72b1674e5195664e9",
+      "git_blob": "24f1384a6819d065e7b1bf234ecf05026cab42fe"
+    }
+  ],
+  "previous_patch": {
+    "commit": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json",
+    "bytes": 39640,
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519"
+  },
+  "new_product_patch": null,
+  "proof_scope": "Host actual desktop pool caller plus test-only generation initialization and host backing; no full POSIX/desktop boot, PTE, DMA or hardware proof. Test-only clean_one closes candidate pending retirement; production caller needs dispatch. No formal closure."
+}
