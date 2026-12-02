@@ -1,0 +1,59 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R86-F12-THREE-SHARD-METADATA-BOUNDARY",
+  "run_id": "5c1ac749-6f40-8328-a153-b009ed154546",
+  "state": "HOLD_DIAGNOSTIC_ONLY_DO_NOT_INTEGRATE",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "base_tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+  "candidate_tree": "e013c67b1414b1a80b77175cbb300093219ef79d",
+  "diagnostic_tree": "23272c2841f2321d0ac4a0b89767bf72233303ee",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 7956,
+  "archive_sha256": "509744fd813155a30e21dbd9510270364e38ff6e4254417e8fc9540bbb80b7d8",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "64279d6142be50f3d4214ef9c94a95201d40cac1ffec69c9ee977dd786231f22",
+      "blob": "976a516b0199a3d29df1120e04f35e0efb4007cf"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "e6b9aa8cfec0a6c66b06ff5bdbb50640805f89859e7497095d3f93a3d5d0796b",
+      "blob": "87e9fd51e412b9185045a67cc9fdfc327eecaa27"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 2300,
+      "sha256": "0bd225430a7a84fed87d30cd71ef210bf953d59278b9998bc1995d26f3426900",
+      "blob": "293d6a91c77fbe790bc30f09139bcabb9e526986"
+    },
+    {
+      "path": "primary.tar.xz.part-03",
+      "bytes": 1056,
+      "sha256": "2e79b95d5e30504bb9eb79c82ce5d68369622dc2e4de05acfead881c3d9ba2de",
+      "blob": "9128c246a6aaf729e70933ce139febe1f383db9b"
+    }
+  ],
+  "diagnostic_patch": {
+    "bytes": 7900,
+    "sha256": "809130c07c647f7dc185f9218728eee97e061aeb3cabe0bb2dec985aaa81b33c"
+  },
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "patch_bytes": 81048,
+    "patch_sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "note": "Reassemble parts in listed order, verify lengths and SHA256 before extraction. Diagnostic is host-only; initial compile error is not production RED. No production edits or integration permission."
+}
