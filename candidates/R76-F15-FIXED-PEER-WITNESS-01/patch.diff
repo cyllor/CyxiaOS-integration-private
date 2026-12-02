@@ -1,0 +1,122 @@
+diff --git a/tools/test_verify_v020_production.py b/tools/test_verify_v020_production.py
+index 1452174..18fcfe9 100644
+--- a/tools/test_verify_v020_production.py
++++ b/tools/test_verify_v020_production.py
+@@ -1533,6 +1533,82 @@ class MediaWorkflowPartition(unittest.TestCase):
+             self.assertIn("if: always()", job)
+ 
+ 
++class FixedPeerCaptureTests(unittest.TestCase):
++    """Exercise the real run() control flow with synthetic capture boundaries."""
++
++    def run_peer(self, before_stop, relay, *, after_stop=None, after_join=None,
++                 alive=False):
++        from types import SimpleNamespace
++        from unittest.mock import Mock
++        import base64
++        import zlib
++
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            elf = root / "kernel.elf"
++            elf.write_bytes(b"fixture ELF")
++            binary = root / "qemu-system-aarch64"
++            binary.write_bytes(b"fixture QEMU")
++            peer = Mock()
++            peer.result = {"sent": before_stop, "received": 0, "closed_by_guest": True}
++            peer.is_alive.return_value = alive
++            if after_join is not None:
++                peer.join.side_effect = lambda **kw: peer.result.update(sent=after_join)
++            cpu = [{"cpu-index": i, "target": "aarch64", "qom-type": "cortex-a53-arm-cpu"}
++                   for i in range(4)]
++            frame = struct.pack("<4sBBHQQ", b"CYX1", 1, 0, len(v.COMPLETION), 1, 1) + v.COMPLETION
++            frame += struct.pack("<I", zlib.crc32(frame))
++            proc = SimpleNamespace(poll=lambda: None, returncode=0)
++            qmp = Mock()
++            qmp.transcript = []
++            qmp.receive.return_value = {"QMP": {"version": {"qemu": {"major": 10, "minor": 2, "micro": 2}}}}
++
++            def execute(command, args=None):
++                if command == "query-cpus-fast":
++                    return cpu
++                if command == "ringbuf-read":
++                    return base64.b64encode(frame).decode("ascii")
++                if command == "stop" and after_stop is not None:
++                    peer.result["sent"] = after_stop
++                if command == "pmemsave":
++                    Path(args["filename"]).write_bytes(bytes(4096))
++
++            qmp.execute.side_effect = execute
++            with (patch.object(v.Production, "profile", return_value={"pa": 0}),
++                  patch.object(v.Production, "validate", return_value={"echo_bytes_relayed": relay}),
++                  patch.object(v, "source_manifest", return_value={}),
++                  patch.object(v, "supervisor_copy_windows", return_value={}),
++                  patch.object(v, "HostPeer", return_value=peer),
++                  patch.object(v, "Qmp", return_value=qmp),
++                  patch.object(v, "connect_qmp", return_value=Mock()),
++                  patch.object(v, "shutdown"),
++                  patch.object(v.shutil, "which", return_value=str(binary)),
++                  patch.object(v.subprocess, "check_output", return_value="QEMU emulator version 10.2.2\n"),
++                  patch.object(v.subprocess, "Popen", return_value=proc)):
++                return v.run(elf, root / "evidence", timeout=10)
++
++    def test_exact_completed_sample(self):
++        self.assertEqual(self.run_peer(512, 512)["status"], "PASS")
++
++    def test_short_matching_samples_are_not_complete(self):
++        for size in (1, 64, 128, 256, 511):
++            with self.subTest(size=size):
++                self.assertEqual(self.run_peer(size, size)["status"], "FAIL")
++
++    def test_late_send_cannot_repair_stopped_witness(self):
++        for before in (0, 256, 511):
++            with self.subTest(before=before):
++                self.assertEqual(self.run_peer(before, 512, after_stop=512)["status"], "FAIL")
++
++    def test_join_cannot_change_completed_send(self):
++        self.assertEqual(self.run_peer(512, 512, after_join=511)["status"], "FAIL")
++        self.assertEqual(self.run_peer(512, 512, alive=True)["status"], "FAIL")
++
++    def test_noninteger_or_mismatching_counts(self):
++        for sent, relay in ((512.0, 512), (512, 512.0), (512, 511), (513, 513)):
++            with self.subTest(sent=sent, relay=relay):
++                self.assertEqual(self.run_peer(sent, relay)["status"], "FAIL")
++
+ class DenseGenerationTests(unittest.TestCase):
+     """Synthetic 1 GiB table; isolate retirement, not owner identity or live DMA."""
+ 
+diff --git a/tools/verify_v020_production.py b/tools/verify_v020_production.py
+index d861293..7acd5a3 100644
+--- a/tools/verify_v020_production.py
++++ b/tools/verify_v020_production.py
+@@ -1190,6 +1190,11 @@ def run(elf: Path, output: Path, timeout: float = 120, staging: bool = False,
+                 if acceptance.completion in decoded:
+                     if host_samples is not None:
+                         host_samples.observe(len(decoded), phase="completion")
++                    # HostPeer publishes sent only after sendall completes. Capture
++                    # the scalar before requesting STOP; a later send must not
++                    # repair an incomplete witness from the stopped guest.
++                    if peer is not None and not modes.authenticated_net:
++                        report["host_peer_sent_before_stop"] = peer.result.get("sent")
+                     qmp.execute("stop")
+                     qmp.execute("pmemsave", {"val": location["pa"], "size": 4096,
+                                             "filename": str(output / "native-page.bin")})
+@@ -1230,9 +1235,16 @@ def run(elf: Path, output: Path, timeout: float = 120, staging: bool = False,
+                         require(peer is not None, "missing authenticated host peer")
+                         peer.join(timeout=min(max(end - time.monotonic(), 0), PEER_WAIT_SECONDS))
+                         authenticated_echo(peer.result, relay_bytes, modes.orderly_close)
+-                    else:
+-                        require(peer is None or relay_bytes == peer.result["sent"],
++                    elif peer is not None:
++                        sent = report["host_peer_sent_before_stop"]
++                        require(type(sent) is int and sent == len(PEER_SAMPLE),
++                                "fixed non-TLS host sample was not completely sent before STOP")
++                        require(type(relay_bytes) is int and relay_bytes == sent,
+                                 "relayed bytes (word 141) differ from the bytes the host peer sent")
++                        peer.join(timeout=min(max(end - time.monotonic(), 0), PEER_WAIT_SECONDS))
++                        final_sent = peer.result.get("sent")
++                        require(not peer.is_alive() and type(final_sent) is int and final_sent == sent,
++                                "non-TLS host send witness did not remain stable through peer completion")
+                     require(sha(elf) == report["elf_sha256"], "ELF changed during guest run")
+                     require(sha(binary_path) == report["qemu_sha256"],
+                             "QEMU executable changed during guest run")
