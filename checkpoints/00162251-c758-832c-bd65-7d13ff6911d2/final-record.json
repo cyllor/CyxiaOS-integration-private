@@ -1,0 +1,148 @@
+{
+  "round": "R90",
+  "status": "DRAFT",
+  "start_dev": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "end_dev": "df0dcf828c6c1577c74993bcabb7814d535c726d",
+  "end_tree": "23d9cd5f318f1e8c9f7dc225e208745c22a48e85",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design": {
+    "docx_sha_matches": 16,
+    "other_originals_sha_matches": 3,
+    "docx_crc_members": 400,
+    "migrated_blocks": 984,
+    "mapped_tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "merged": [
+    {
+      "pr": 172,
+      "commit": "633c73a8571bbbb62d320625c21bdad91333d259",
+      "tree": "7bf1f03cc0d1fff0cd8ac1f9a381e3b3559995e3",
+      "pr_ci": 46889415425,
+      "push_ci": 46889402073,
+      "post_ci": 46897434654,
+      "post_success": 7,
+      "green": 39,
+      "regression": 200
+    },
+    {
+      "pr": 173,
+      "commit": "df0dcf828c6c1577c74993bcabb7814d535c726d",
+      "tested_head": "1c1835ddf13b6b53d13a9f2f31d7a30cb5ef184e",
+      "tree": "23d9cd5f318f1e8c9f7dc225e208745c22a48e85",
+      "pr_ci": 46897571285,
+      "pr_success": 7,
+      "parallel_push_ci": 46897559126,
+      "parallel_push_success": 5,
+      "parallel_push_stock": "in_progress",
+      "post_ci": [
+        46899752031,
+        46899824469,
+        46900301600
+      ],
+      "post_status": "in_progress",
+      "scope": "L1 engineering dispatch"
+    }
+  ],
+  "new_prs": [
+    {
+      "pr": 174,
+      "head": "dcabf2e4ac2e7962a894c1310904380982560404",
+      "tree": "8e5ce75a6b74c75b11e69b03e0d85e62fdb3885a",
+      "patch_sha256": "d74e09bbde3d13d8de8205d080a1185a36e3a569a576b3a7f39e9ef1e6f3d240",
+      "red_exit": 1,
+      "green": 201,
+      "replay_exits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "pipefail_exit": 1,
+      "pr_ci": 46899845635,
+      "push_ci": 46899833119,
+      "status": "OPEN CI_PENDING"
+    },
+    {
+      "pr": 175,
+      "head": "da09171cd33b6c048002a43f1b280a1ae31b22ca",
+      "tree": "c285858f7a39becaedab49351909c86d8e8b8284",
+      "patch_sha256": "0281c0b17eed169603dc152a7ea12612db3a191772d9218eea764f42b2076b77",
+      "red_exit": 101,
+      "green": 88,
+      "arm_build": 0,
+      "fmt": 0,
+      "x86_tcp": 0,
+      "pr_ci": 46900318416,
+      "push_ci": 46900308729,
+      "status": "DRAFT CI_PENDING",
+      "native_multisession": "NOT_RUN"
+    }
+  ],
+  "f12": {
+    "pr": 170,
+    "head": "5d474c9564a525838c5461901b29fb88cb9a74cc",
+    "tree": "f0ecd49c40cb66278624aa462b2cd5de0df96aa6",
+    "artifact": 15593809653,
+    "original_fingerprints": 319,
+    "bfs": 434,
+    "depth_aware": 434,
+    "omitted": 115,
+    "shallower_skipped": 68,
+    "depth_distribution": [
+      1,
+      4,
+      13,
+      31,
+      65,
+      119,
+      201
+    ],
+    "original_exit": 0,
+    "diagnostic_exit": 0,
+    "physical": "TIMEOUT 120s",
+    "scope": "same fingerprint bounded search only; no ledger violation or formal proof",
+    "diagnostic_script_sha256": "85474a8ea4de3603d8a74c5a9ca4a713950cc18936f57d01cf10c9aeba6f610f",
+    "diagnostic_patch_sha256": "27972f93dcfebaa46a52285f8743e9860913eecd999871ac2473331b2f67ca43",
+    "raw_diagnostic_log_sha256": "98c8df5097c05d9fe7b8035450c29cecf34b20ab692331b5df64f6e70eca4381"
+  },
+  "f14": {
+    "artifact": 15606194839,
+    "startup_overhead_ns": 22352,
+    "startup_irq_off_ns": 31872,
+    "target_overhead_ns": 2592,
+    "target_irq_off_ns": 3600,
+    "policy_measured_overruns": 4,
+    "policy_max_elapsed_ns": 8491472,
+    "resident_budget_ns": 1240784,
+    "scope": "archived QEMU only"
+  },
+  "coverage": {
+    "strict_exit": 0,
+    "host": 82,
+    "fixture": 45,
+    "gap": 0,
+    "formal": "NOT_RUN"
+  },
+  "new_L1_merges": 2,
+  "new_L2_merges": 0,
+  "new_L3_closures": 0,
+  "local_new_qemu_runs": 0,
+  "local_qemu_blocker": "libfdt.so.1 missing",
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "evidence_zip": {
+    "name": "CyxDev-R90-evidence.zip",
+    "bytes": 80512,
+    "sha256": "6731a1c2b09e52466fd3648e1984f9170e20733f77174a0348fb49b236dc6e1e",
+    "members": 63,
+    "scope": "local downloadable archive; complete cross-task access not verified"
+  }
+}
