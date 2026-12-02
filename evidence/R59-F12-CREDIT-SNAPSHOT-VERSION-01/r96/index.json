@@ -1,0 +1,62 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R96-F12-COMBINED-SNAPSHOT-ROOT-IDENTITY",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "73d4d72b-29c4-8324-80a3-03cdcbb60cc7",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+  "base_tree": "58bb3d5ae9a4320f1d7dc513d191dc7deb8a2bd6",
+  "candidate_tree": "a103ca622026350641a26802feda3449a43cc04c",
+  "diagnostic_tree": "6983c61c0f4169b8a7d4cff286f7728c7e201246",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 5604,
+  "archive_sha256": "b11b67b1d6348c89a471a54c27e12209a018a4f186461250f1e71c3791d6eb68",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "3bcf6ad2910c9b8bb3de41adcf702ba324c5718f537095370e9de2f0762f8b4a",
+      "blob": "cb47eb7769965d84347c3e7510365d3d1d2f9ac1"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "cc0a847a630afe4731365714fcf8f3b4c17de48233704650656f73fa716e94eb",
+      "blob": "c3b71abb1d1d542c0e047fa9192755edc865ee7b"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 1004,
+      "sha256": "d24f8ad4b949050d44a27c49ac78fc492fba789c5ff7de4a9450a2880aee5735",
+      "blob": "96e09fac51e84a277f5e8b59e6eafcc773d21f6b"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 3100,
+    "sha256": "a7f0b6bd9e57e7c4a1b5f4d252b47698b68833bd3baba949e5fec425fef289b0",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "integration_passed": 69,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "note": "Numeric-order concatenate 3 parts. Full diagnostic patch, raw run logs, record, member SHA256SUMS. R96 fresh coverage identical to referenced log. Two independent fixture roots, no native bypass demonstrated; caller-binding contract. No production changes or formal closure; full lib/format/native/physical NOT_RUN. Original candidate HOLD."
+}
