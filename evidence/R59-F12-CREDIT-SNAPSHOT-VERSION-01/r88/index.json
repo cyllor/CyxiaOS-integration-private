@@ -1,0 +1,46 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R88-F12-EXACT-BASE-HEADROOM-RED-GREEN-RECHECK",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "3aeaf27d2e53537257d0524f0e1a3b349d2fd497",
+  "base_tree": "69e2ad884916bddc74a2b452e1b7477b81313776",
+  "red_tree": "82ecece891c3f44e1e006b1cbd536dd8b0db71a6",
+  "candidate_tree": "f5e96f1c156e3547ab76f8410834734a24cf7de9",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 6392,
+  "archive_sha256": "7d218bd80192b5e3941ff9507f00a989405b4b116dda1783f4dcdfe531fd267d",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "cc6d2500df6c99e856f62f925b1c484bf73c77b22d69fa863a715e645d49477e",
+      "blob": "fd6587702f197eb854395cd9ee0e8cb5ff45c777"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "3e38771f4bd86bde4d87dac9bebe7ceecb3ba1f69bfac05463ae17943228a232",
+      "blob": "ea4ce69a7760ab87a5f8b4b7909f3e817f3c4738"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 1792,
+      "sha256": "07e2ccdf08114a2e2cc506b2ceaed5c3ed28b7ce346fb4a2e0352dee9fa09b67",
+      "blob": "04afc680ae292d8122f72380bbe8e752361c8e0b"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "combined_patch_sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "bytes": 81048
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "bytes": 84544
+  },
+  "note": "Concatenate raw parts in order and verify SHA256; primary includes record, exact RED test patch, raw RED/GREEN logs, quiet complete host results, timeouts and member checksums. Full verbose logs and original patch are in the conversation ZIP; no new production patch or native authorization. R71 original archive outer verified, R86/R87 outer and local inner verified. Existing hold retained."
+}
