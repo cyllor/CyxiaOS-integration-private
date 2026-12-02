@@ -1,0 +1,53 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "evidence_revision": "R84-F13-UNKNOWN-COMBINED-RECHECK",
+  "status": "CANDIDATE_ONLY_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "candidate_tree": "1eea622ab2c2c95044d219f61434f5063952e1c1",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": {
+    "name": "primary.tar.xz",
+    "bytes": 6548,
+    "sha256": "6521f2ee9578fe4902626d475ea256f33aec1bae83a8df007caf567fef32d2c1",
+    "parts": [
+      {
+        "name": "primary.tar.xz.part-00",
+        "bytes": 2300,
+        "sha256": "406c6e4b00963e93d6029dcb6a0988cd97e720df3d89208da3eea92618e5de98",
+        "blob": "5416c2eb5fbb49b0d5fe354fa14b20e85e443732"
+      },
+      {
+        "name": "primary.tar.xz.part-01",
+        "bytes": 2300,
+        "sha256": "deae7ec2df7212a66c4acd5dd3ad3478193d46bfb3c1e8498b06e31733606e1d",
+        "blob": "9234a5ea982b3f9001d14b21559378ee46506e71"
+      },
+      {
+        "name": "primary.tar.xz.part-02",
+        "bytes": 1948,
+        "sha256": "28c0c0b055c6fc144ef38f135924c1d33200ecf18594caa3d9e9075a969701db",
+        "blob": "2cc8afb422668c353bdd2246710bef8188fcb731"
+      }
+    ]
+  },
+  "reassemble": "cat primary.tar.xz.part-00 primary.tar.xz.part-01 primary.tar.xz.part-02 > primary.tar.xz; verify SHA-256 before extracting",
+  "existing_patch": {
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "index": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json"
+  },
+  "coverage_log": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "host": {
+    "passed": 857,
+    "failed": 0,
+    "ignored": 1
+  },
+  "native": "NOT_RUN",
+  "formal_closed": 0,
+  "new_patch": false
+}
