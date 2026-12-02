@@ -1,0 +1,84 @@
+{
+  "package_id": "R89-FS-D7-RECOVERY-CAPACITY-FENCE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "source_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "source_artifact_id": 15602679800,
+  "source_artifact_sha256": "3916df7f5c855590dbeaa4a260d2f5c4eb3a45cc7e110a653fad99c8b7fbe048",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.6.1",
+    "F06 9.9, 9.10.1, 9.10.2",
+    "F13 security custody"
+  ],
+  "dispatch": "R15-FS-NATIVE-REOPEN-01; empty production file whitelist",
+  "production_patch": null,
+  "authority_objects_modified": [],
+  "full_archive_bytes": 10404,
+  "full_archive_sha256": "aca53643018d219ecf8f3aa946dabbfe3343d13a252a1531ad87f94ca18fefe1",
+  "encoding": "Concatenate full.b64.part-00 through 04 without added whitespace, base64 decode, xz test and tar extract; verify SHA256SUMS (27 entries).",
+  "parts": [
+    {
+      "path": "full.b64.part-00",
+      "bytes": 3000,
+      "git_blob": "feeab232aadab1ace9d10f87bc8bad8a45787160",
+      "sha256": "e11591290fd70e10f872afe88961f623aa7ca700ed92a87803880adfe2831018"
+    },
+    {
+      "path": "full.b64.part-01",
+      "bytes": 3000,
+      "git_blob": "10b17212c7bb7aeb9518e18a606840364d3e866b",
+      "sha256": "abe93a924023595a6d2c451e78dcad453cb0448b84a7be12598d6af8264f1351"
+    },
+    {
+      "path": "full.b64.part-02",
+      "bytes": 3000,
+      "git_blob": "ed84965a50206b63b5615773aaecdfee8481a091",
+      "sha256": "af93c4de347b3ec94cd3b36816d301506e872c36320c5e6bbb58584466f769b9"
+    },
+    {
+      "path": "full.b64.part-03",
+      "bytes": 3000,
+      "git_blob": "18de85eb6b595957ce157178b02b20abf878f491",
+      "sha256": "796199a829827ca89713d3a32bea3f93bab235d3366755d2e64f720e4e3b5dc0"
+    },
+    {
+      "path": "full.b64.part-04",
+      "bytes": 1872,
+      "git_blob": "90e2f8ef42e81a9bf5dbb9d16a95496f10858a7f",
+      "sha256": "bbf7f78d924e8201fe1fecfbb284dc95e705713ec4761fcae5bc443b76356a6d"
+    }
+  ],
+  "results": {
+    "synthetic_media": 3,
+    "freeze_calls": 9,
+    "exact_open_retries": 3,
+    "synthetic_failed_local_ack_checks": 11,
+    "reads": 12986,
+    "writes": 0,
+    "flushes": 0,
+    "probe_exit": 0,
+    "host_build_exit": 0,
+    "core_test": "TIMEOUT_NO_EXIT_CODE",
+    "adjacent": {
+      "pass": 24,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "python": {
+      "pass": 42,
+      "failed": 0,
+      "exit": 0
+    },
+    "wire_vectors": 61,
+    "initial_probe_compile_exit": 1,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "finding": "Full 8-slot recovery partition returns Capacity before reservation callback; mount remains write-qualified after exact OPEN retry on synthetic checkpoint. Native FreezeSet handler calls file_snapshot_writes(false) inside that reservation callback. Other security fences not exercised, no evidence of unauthorized real write or actual native bypass. Test grant simulated, nonfull Busy intentionally injected. No actual ACK.",
+  "dependency": "Main assign unique file/protection and security authority boundaries, verify immediate protected volatile closure independently of durable receipt capacity; actual native risk/recovery fault tests and G1 decisions remain required."
+}
