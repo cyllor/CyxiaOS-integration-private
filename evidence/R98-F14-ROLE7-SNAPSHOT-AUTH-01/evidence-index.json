@@ -1,0 +1,93 @@
+{
+  "package_id": "R98-F14-ROLE7-SNAPSHOT-AUTH-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "SELECTED_RAW_DEBUG_WITNESSES_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "observed_development_head": "d7b278fa97faaff11de7617051ee1cff1998b133",
+  "historical_elf_source": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F11 sections 5/6 and security brain scope",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.1/11.6/11.6.1",
+    "SAD main 4"
+  ],
+  "archive": {
+    "path": "core.tar.xz.b64",
+    "encoding": "base64",
+    "encoded_bytes": 5980,
+    "encoded_sha256": "8d133824b222494239ab54ec96289c99559619c88d998d614a6eb6af156c6067",
+    "git_blob": "8430ab845340ae5b639b9da15d56474dcc84c874",
+    "decoded_bytes": 4484,
+    "decoded_sha256": "61eef554ab30f3fd835ed2e66ea3a39840486f71f3e9d94df527b6f441630940",
+    "files": [
+      [
+        "ev/run5/rsp.jsonl",
+        4470,
+        "411b9ff550ae9263b0ebdc3a7088ebe1d590b052a7203dbf8785222309d9f590"
+      ],
+      [
+        "ev/run5/qmp.jsonl",
+        1534,
+        "66a9a2ed07aeab7ad88b7448cb1c0f417507da3fa9a9d40c55a737141825753a"
+      ],
+      [
+        "ev/run5/result.json",
+        1674,
+        "68a258e62526c5706bd081c1aed5f7f65e733f7a6c9b3aacd43385c23847c87f"
+      ],
+      [
+        "ev/run5/first-stop-registers.hex",
+        537,
+        "802ca3cf67fc7077dc7dfbf6ee64b8b44474bd31929bed5bbb6f5ba26ee238f5"
+      ],
+      [
+        "ev/run5/g-registers.hex",
+        537,
+        "7e72b597e6e74c5c6ee13a2432c39ea7c9fb478112295fc43494054618b9a4ad"
+      ],
+      [
+        "ev/run5/serial.bin",
+        4477,
+        "5e330537976494c6b335633434ebd732cf9a31717423504a3cc6c2cd10afa714"
+      ],
+      [
+        "ev/run5/serial.txt",
+        2741,
+        "573e078c0d753926557bb8dd87496bac93f5ebd04d115c2a366efd3bc99a3425"
+      ],
+      [
+        "prior/ev/recover-a/rsp.jsonl",
+        3943,
+        "0ba417dd0a2c8fdadef35148f22c18c8d55bcc30b35de05128137d61fa380924"
+      ],
+      [
+        "prior/ev/recover-a/result.json",
+        1119,
+        "640c89831956e018ab50e0cac94a2880f652f6f9d72cb3502983430dddfeb818"
+      ],
+      [
+        "prior/ev/recover-a/first-stop-registers.hex",
+        537,
+        "1bb200cfecae494d71ae9b9bf5deddbe871ee06aa28ddea495dbecfdf6b69750"
+      ],
+      [
+        "ev/replay-role.json",
+        609,
+        "b67ec8bf66011dc03770c1b70dcde77ecbded39db30b16d4ebc353109c50ef75"
+      ],
+      [
+        "ev/source-equality.txt",
+        708,
+        "d1b0385a53393f5126c1fec345cd1d3f1908430a1fb7d54b6e149f7e39379ea3"
+      ]
+    ]
+  },
+  "kernel_sha256": "df81986d92ee99d7b624b29bda2c8c4f3b918888d2334cc17bf571df6d2391d4",
+  "role7_elf_sha256": "a75c30648901a5fc92308a93a03bdd699e8ea38195d8b55e265ce639e1c18de0",
+  "run5_trace_sha256": "43d7e69b0d6e55e07a610a372685117dfc4d6bcf8c50103786798a537e02a063",
+  "missing_from_private_archive": "Full traces, exact ELF and role binaries, replay program, other seven run records, tests and disk sparse original are only in the user evidence ZIP. Do not promote this selected handoff to complete proof.",
+  "finding": "Historical joint fixture role7 requests domain12 target256. Raw actual x0=-1 at failure branch, output unchanged. Native target is domain1. Prior R97 raw stop exit status7. New fence error5. Never relax authorization or minimum sealing window.",
+  "production_patch": null,
+  "formal_closures": 0
+}
