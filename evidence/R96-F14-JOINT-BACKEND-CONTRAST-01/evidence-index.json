@@ -1,0 +1,66 @@
+{
+  "package_id": "R96-F14-JOINT-BACKEND-CONTRAST-01",
+  "classification": "SELECTED_RAW_DIAGNOSTIC_WITNESSES_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "3ee32a88-26c8-832e-843a-78c008f31811",
+  "repository": "cyllor/CyxiaOS",
+  "elf_source_commit": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "verifier_source_commit": "a3872f3dc05820b08fd3c7f46fd55f1b16917ece",
+  "observed_head": "329761b8b1c062a1b6f9d38c864d5e1033030ade",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F11 CPU0 100ms accounting",
+    "F12 3.2/3.5",
+    "F14 8.14/10",
+    "F15 11.6/11.6.1"
+  ],
+  "archive": {
+    "file": "raw-witness.tar.xz.b64",
+    "decoded_bytes": 3308,
+    "sha256": "9cbced6feced4c61d3ab01491812e5b78a5b098f02c0633156d5b1e9822d642a",
+    "files": {
+      "ev/run-a/serial.bin": {
+        "bytes": 2261,
+        "sha256": "192802b20b2785021607945bd5ef32936d80070b89497b00f82040bebc33720f"
+      },
+      "ev/run-a/qmp.jsonl": {
+        "bytes": 2280,
+        "sha256": "be751a1d873944ddceb17027256509576c71382ba5c5a628795126412834946f"
+      },
+      "ev/run-a/verification.json": {
+        "bytes": 566,
+        "sha256": "f33c6db41aa6698233d4878701bba965e031bb3beae877a6b1d387670c496a98"
+      },
+      "ev/run-b/serial.bin": {
+        "bytes": 4477,
+        "sha256": "b561a5aa56ed6c350183f5e01acf3525a1b2a854f62bc3ee83e265f9f2d25f8e"
+      },
+      "ev/run-b/qmp.jsonl": {
+        "bytes": 1955,
+        "sha256": "d27bbdbd8572e7a7a6ddfdf5a1c3038293c15e81c80e2950c2e16a38837d3968"
+      },
+      "ev/run-b/verification.json": {
+        "bytes": 566,
+        "sha256": "f33c6db41aa6698233d4878701bba965e031bb3beae877a6b1d387670c496a98"
+      },
+      "ev/run-c/serial.bin": {
+        "bytes": 4474,
+        "sha256": "e9f7bca6575808f769b23401758565720976a4c51d3e58c2b29cabe415664500"
+      },
+      "ev/run-c/qmp.jsonl": {
+        "bytes": 1967,
+        "sha256": "e23f50a4fc5b6b15dd56f3f085ff6236f78bcee43676902735c3bd938d1b1344"
+      },
+      "ev/run-c/verification.json": {
+        "bytes": 566,
+        "sha256": "f33c6db41aa6698233d4878701bba965e031bb3beae877a6b1d387670c496a98"
+      }
+    }
+  },
+  "runs": {
+    "a": "overlayfs cache=none FAIL block read error",
+    "b": "overlayfs cache=writeback FAIL Exhausted",
+    "c": "tmpfs cache=none FAIL Exhausted"
+  },
+  "limitations": "All 3 original UART streams, QMP transcripts and verification JSON files included. Budget trace and other captures are in complete local bundle only. Same historical ELF/QEMU/seed, new host, RNG not frozen; no performance comparison or formal proof."
+}
