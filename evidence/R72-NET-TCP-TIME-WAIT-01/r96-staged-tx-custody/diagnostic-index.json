@@ -1,0 +1,78 @@
+{
+  "schema": "cyxia-private-candidate-diagnostic-index/v1",
+  "package_id": "R96-NET-STAGED-TX-CUSTODY-SUPPLEMENT-01",
+  "parent_assignment": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+  "base_tree": "b51698b93ee3f5f06f4b9f79c726c25783bceb0f",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "ledger_blob": "5fabb14ec67b758b29b21e78c523a608c5e98fa3",
+  "candidate_tree": "428360d0dd29f5d778b63fc9ee024f7cb93d8025",
+  "combined_tree": "693adb0522d09decbc36428e8df0d3adcc1acd49",
+  "archive": {
+    "name": "R96-NET-STAGED-TX-CUSTODY-core.tar.xz",
+    "bytes": 10904,
+    "sha256": "b24c161ad5cb5be9f0e12153dadf47a6ca0e069500f035639db4acec186b0c10",
+    "assembly": "Retrieve raw binary Git blob bytes (GitHub API base64 must be decoded individually); concatenate in order, verify each byte length/SHA256 and archive SHA256, extract. Includes complete supplement patch, targeted original logs, source audit, handoff and reproducibility scripts.",
+    "parts": [
+      {
+        "path": "part-00",
+        "bytes": 2200,
+        "sha256": "9ba69e8a28f71d74ac99fd6c09f6e480f2bb7f293693df84be63744defcaed7f",
+        "git_blob": "6c73d4a5f94cefdfacfe2544470921215979fbb7"
+      },
+      {
+        "path": "part-01",
+        "bytes": 2200,
+        "sha256": "50c49d540f2ab8d2357dd848c9e74577719e8b9a1853ab0a1371f80c32fd0b64",
+        "git_blob": "6113d0167e080ec675af25587853feb1576fcb70"
+      },
+      {
+        "path": "part-02",
+        "bytes": 2200,
+        "sha256": "0010420f12a81b0f1a3e9019159c6e3bf4f0f3d9fcc250d68b0eeab08ae9317f",
+        "git_blob": "a604124071e132a3410953856dc774f6b98cad64"
+      },
+      {
+        "path": "part-03",
+        "bytes": 2200,
+        "sha256": "7fb6410e7f0faf5574a5c0a84561b0387f81d4d1ac1d76cb201be8741905a6ea",
+        "git_blob": "b69aa7615da7fa8cb0be76f5da1ffc5a7678e53f"
+      },
+      {
+        "path": "part-04",
+        "bytes": 2104,
+        "sha256": "c4536aeadafa107bfa4dea94b7053cdffc8b6b7ef043f0a8dd605304878fb4fd",
+        "git_blob": "754a8db91d335c3b126240d7c4531f26cd3795d8"
+      }
+    ]
+  },
+  "patch": {
+    "path": "r96-staged-tx.patch",
+    "bytes": 4512,
+    "sha256": "e5355c51f228fd42774901484820a262ad07bc3063bfb2524b4077cb2bc7138d",
+    "files": [
+      "crates/net-transport/src/tcp.rs",
+      "crates/net-transport/tests/tcp_contract.rs"
+    ]
+  },
+  "full_review": {
+    "bytes": 26268,
+    "sha256": "bd24f03a661d0a9ca46573e32ae21d690e20537f6ff8c06ca563195ac55ebb93",
+    "private_upload": "core only, full adjacent regression and build logs not yet persisted here"
+  },
+  "state": "HOLD_FOR_MAIN_REVIEW; component RED/GREEN, no L1/L2/L3 closure, no native or physical proof",
+  "results": {
+    "base_red": 101,
+    "r73_red": 101,
+    "candidate_green": 0,
+    "combined_green": 0,
+    "regression_pass": 441,
+    "combined_network_pass": 96,
+    "candidate_fmt": 0,
+    "combined_fmt": 1,
+    "non_tls_cross_compile": 2,
+    "native": "NOT_RUN"
+  }
+}
