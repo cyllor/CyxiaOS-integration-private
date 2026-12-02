@@ -1,0 +1,67 @@
+{
+  "schema": "cyxia-private-replay-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R99-PHYS-DESKTOP-CLEAN-TARGET-READONLY-01",
+  "base_sha": "cb2b83b250b97c6263426e0ea128f8acb1d63998",
+  "base_tree": "0e31c714530670549f7b310bba8fd442fd7fea77",
+  "candidate_tree": "1c2c8fdd544977fd6ee591cdda35fe25c0bbdcd9",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "production_patch_new": null,
+  "encoding": "concatenate exact ASCII parts in order, then base64 decode to tar.xz; verify SHA256SUMS after extraction",
+  "archive_bytes": 9728,
+  "archive_sha256": "25a8aa18f0e228980ee62772475b39970b4f606e1464a4d2eb3d122ff3a1ea67",
+  "encoded_bytes": 12972,
+  "parts_ref": "575bcc2a82da0d8bd0943380398499d33266f64c",
+  "parts": [
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R99/part-00.b64",
+      "bytes": 2600,
+      "sha256": "b47e5c9d03f091ace7b6792087d7b2ca3b5e2273ad8c4cc8c0a96388388dc1a4",
+      "git_blob": "cea9e999c4369613ef62827edaff7881b8c72add"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R99/part-01.b64",
+      "bytes": 2600,
+      "sha256": "66a3f8386fdf908b77273b65545ed15d8eb7e3520f88e3b050a1a9a5812fe22e",
+      "git_blob": "540ccb29e91796f67159a6557a884062fd5d4e89"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R99/part-02.b64",
+      "bytes": 2600,
+      "sha256": "01b07cb4389ec480c996a42990c9e81926241ec4365c20ba3923ffdbf8491708",
+      "git_blob": "6a52e667819f16d29449684525b88e1e8d0fee53"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R99/part-03.b64",
+      "bytes": 2600,
+      "sha256": "d9072e96055e80a5e05b3d7b223db7df2d21606abcd1b53f140b56e8902d53fb",
+      "git_blob": "7099cd72ea51790d5e6b7a44a8eaf100253c3f32"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R99/part-04.b64",
+      "bytes": 2572,
+      "sha256": "5b8b766660e871d110d949e01928b071ec1d449e433c923b98b0f062f43b0d7b",
+      "git_blob": "206ae211d20a586d9b994d9c6c2f4bc9e7f0dcab"
+    }
+  ],
+  "existing_patch": {
+    "ref": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json",
+    "bytes": 39640,
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519"
+  },
+  "verification": "Remote fetch at exact parts_ref: 5/5 Git blobs and byte lengths match local. Local concatenation/base64 decode SHA256 and archive SHA256 match. Final logs, scripts and manifest in archive; no production modification, no physical evidence.",
+  "results": {
+    "base_pass": 68,
+    "base_fail": 1,
+    "base_exit": 101,
+    "candidate_pass": 77,
+    "candidate_fail": 0,
+    "candidate_exit": 0,
+    "ignored": 0,
+    "physical": "NOT_RUN",
+    "native": "NOT_RUN",
+    "formal_closed": 0
+  }
+}
