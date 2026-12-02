@@ -1,0 +1,61 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R90-F12-DQ-DFS-DEPTH-PRUNING-AUDIT",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "base_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "candidate_tree": "fb74131b1913f684b334a5f7229f90e198f9066e",
+  "proof_pr_head": "5d474c9564a525838c5461901b29fb88cb9a74cc",
+  "proof_pr_tree": "f0ecd49c40cb66278624aa462b2cd5de0df96aa6",
+  "archive": "focused.tar.xz",
+  "archive_bytes": 7056,
+  "archive_sha256": "cf1bf11c59ff2a7c4bca237e689f9497616ce83aa0efbf525b99b64be0efbe54",
+  "parts": [
+    {
+      "path": "focused.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "ae32424ab23270944eaad0af0e217278e82fac9d132f940c3a2bbe71051a2718",
+      "blob": "51ca5e3bc272ecce1826e684a4b4f44a928be35c"
+    },
+    {
+      "path": "focused.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "d4ad69929f8f27d09156237a3721aec0a3d05a61b75b7f42eb612704a62f1df2",
+      "blob": "0a0e0fb1a2fa85e14bd9bd0c2421ec23a3ca7857"
+    },
+    {
+      "path": "focused.tar.xz.part-02",
+      "bytes": 2300,
+      "sha256": "7189ea47d5188606fb46e560957b56ca7aa2e035bc72b56c426b4cd86731efcc",
+      "blob": "1a373ed599a598ca0123d987d074452db704fb50"
+    },
+    {
+      "path": "focused.tar.xz.part-03",
+      "bytes": 156,
+      "sha256": "e61df91a6d7a0daa4ee79275e9702a8e6d6598273570152335c3e1b3d5e38649",
+      "blob": "2f63b013b1b5a2025c1ba2a983cec00602a9b787"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "combined_patch_sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "bytes": 81048
+  },
+  "diagnostic": {
+    "original_first_hit_dfs_fingerprints": 319,
+    "bfs_fingerprints": 434,
+    "missing_in_first_hit_dfs": 115,
+    "shallower_revisits_skipped": 68,
+    "common_reached_too_deep": 59,
+    "original_dfs_exit": 0,
+    "diagnostic_exit": 0,
+    "scope": "Read-only coverage counterexample using exact PR170 original checker fixtures and public API, same fingerprint. No ledger violation asserted; not formal model proof."
+  },
+  "local_full_zip": {
+    "bytes": 84236,
+    "sha256": "f3cf77955a6c3cae38eda040a29785b13c17db99830226f062b1233490dc5f73"
+  },
+  "note": "Concatenate four raw parts in order and verify SHA256. Complete append-only scratch diagnostic, focused test logs, exits and record included; full timed-out partial logs and coverage log are preserved in the conversation ZIP, not the focused archive. No new production edits or formal closure. No authorization change."
+}
