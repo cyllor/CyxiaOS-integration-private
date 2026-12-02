@@ -1,0 +1,97 @@
+{
+  "round": "R81",
+  "run_id": "a78a5e51-4130-832b-a526-da68a0bcccaf",
+  "date": "2026-12-02",
+  "started_utc": "2026-12-02T04:55:19.501918Z",
+  "stage": "remote-readback-and-evidence",
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "files_sha256": "19/19",
+    "docx_crc": "400/400",
+    "mapping": {
+      "blocks": 984,
+      "tables": 129,
+      "sections": 218,
+      "stable_ids": 127
+    },
+    "original_ooxml_parsed": true
+  },
+  "repo": "cyllor/CyxiaOS",
+  "dev_base": "481ad30006c926a557f94e89245ddc01238ef89b",
+  "dev_final": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "packages": [
+    {
+      "id": "PR160-build-source",
+      "pr": 160,
+      "merge": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+      "tree": "cc768a301d9a9db6d2f3b91d41583fc88baafbca",
+      "red": "4 methods,7 failed assertions exit1",
+      "green": "104/104",
+      "ring_files": "392/392",
+      "ci": {
+        "46807096199": "7/7",
+        "46807091534": "7/7",
+        "46813773525": "7/7"
+      },
+      "level": "L1"
+    },
+    {
+      "id": "R76-AI-FINDING-REVIEW-KEY-01",
+      "pr": 163,
+      "head": "f4e5491c282690df06a90e14d07f35fcdab156cd",
+      "tree": "a49e8d96dc69a32a08722fe4386add32ccf2ecc1",
+      "patch_sha256": "e8d261b10f65df9bec42b043071835e165154048ebaf62417d46f39bea13055e",
+      "red": "12 passed,1 failed exit101",
+      "green": "13/13 final actual cargo test binary; 128/128 Python; ARM and x86 core check, fmt exit0",
+      "ci": {
+        "46814820688": "4/7 success",
+        "46814811387": "3/7 success"
+      },
+      "full_local": "TIMEOUT",
+      "original_archive_sha256_verified": true,
+      "archive_members": "NOT_RUN",
+      "native": "NOT_RUN",
+      "level": "draft"
+    },
+    {
+      "id": "R78-F13-UNKNOWN-EXECUTION-BOUNDARY-01",
+      "private_commit": "c74cbb979e5a7a080e3c751bd601e16f7c2a68a3",
+      "patch_sha256": "f2f53ec43aa6d3d84ae6d9f08876851fc5c9abf39d0a115057000950b2d29483",
+      "original_tree": "911eb9dfb4eaa0709da954559d1e42e989b9f92a",
+      "current_candidate_tree": "c5e686f0172686b57e539d538540a46a9398c748",
+      "red": "30 pass 6 fail; two exit101",
+      "green": "36/36 exit0; 58/58 source guards exit0; fmt exit0",
+      "raw_archive_member_review": "NOT_RUN",
+      "native": "NOT_RUN",
+      "level": "local candidate only"
+    }
+  ],
+  "performance": {
+    "artifact": 15568983075,
+    "sha256": "a7a5b85d6f464edff0fbf61e3340a0cdbd1274e760867e4c6079aa1961360be7",
+    "tree": "cc768a301d9a9db6d2f3b91d41583fc88baafbca",
+    "internal_hashes": "10/10",
+    "cpu0_ns": 1399856,
+    "boot_lock_ns": 34800,
+    "target_lock_ns": 6128,
+    "boot_irq_off_ns": 49072,
+    "target_irq_off_ns": 8192,
+    "bridge_elapsed_max_ns": 13574080,
+    "bridge_overruns": 4,
+    "physical": "NOT_RUN",
+    "local_qemu": "NOT_RUN"
+  },
+  "formal": {
+    "L1_new": 1,
+    "L2_new": 0,
+    "L3_new": 0,
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN",
+    "coverage": "exit0, not formal acceptance",
+    "version": "DRAFT"
+  },
+  "next": "PR163 complete CI and original archive member verification; F13 evidence archive and cross-ISA/native scope; coordinate HAL status reservation and IPC restriction receipt; F14 causal meter split; continue cluster deletion with real dependency closure."
+}
