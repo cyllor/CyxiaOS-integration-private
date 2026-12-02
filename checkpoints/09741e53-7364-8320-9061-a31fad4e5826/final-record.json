@@ -1,0 +1,83 @@
+{
+  "round": "R80",
+  "date": "2026-12-02",
+  "development_head": "481ad30006c926a557f94e89245ddc01238ef89b",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "pr162": {
+    "merged": true,
+    "tree": "79e2a8ea87430fb17301c386d3f4357c2efa7e28",
+    "ci": [
+      46800715546,
+      46800689241,
+      46806208969
+    ],
+    "all_jobs_passed": 21,
+    "new_local_ipc": 15,
+    "new_local_guards": 94
+  },
+  "vendor": {
+    "pr": 160,
+    "head": "7f30d2bf0f1a6cf455c605cd0cb07839e55ed8dd",
+    "tree": "cc768a301d9a9db6d2f3b91d41583fc88baafbca",
+    "python_tests": 104,
+    "expanded_tests": 24,
+    "initial_failure": "5 test setup failures due to missing Cargo; actual toolchain recovered, 24/24 retry pass",
+    "ci": [
+      46807096199,
+      46807091534
+    ],
+    "ci_observed_success": 6,
+    "ci_total_expected": 14,
+    "state": "Draft, pending current CI"
+  },
+  "ai": {
+    "package": "R76-AI-FINDING-REVIEW-KEY-01",
+    "private_commit": "1c423460e60fdacd751dfb02c067488de88be72a",
+    "patch_sha256": "2b4e2d97336a571f8f5351f62540e3053378c7de35d2b583be421491e95f2c1e",
+    "archive_sha256": "33550ca765331d3eb3c810b58ef55a42c6cbcb9accf767a017947fa4123e51fb",
+    "archive_bytes": 13824,
+    "archive_internal_check": "not run",
+    "local_tree": "f1a75cec42c752e6a4d802ed94086e2b17a6a987",
+    "red": "1 failed as expected; real linked dependency module harness; initial full crate test timeout",
+    "green": "13 pass; actual core types and sha2; host and ARM cargo check exit 0",
+    "pending": "full crate suite, rustfmt, x86 bare-metal and native async path; no new remote branch or PR"
+  },
+  "f14": {
+    "artifact": 15566423768,
+    "boot_lock_overhead_ns": 28640,
+    "boot_work_ns": 12112,
+    "boot_irq_off_ns": 40752,
+    "target_lock_overhead_ns": 2512,
+    "target_work_ns": 896,
+    "target_irq_off_ns": 3408,
+    "bridge_overruns": 4,
+    "bridge_max_elapsed_ns": 8188720,
+    "policy_lock_budget_verified": false,
+    "resident_overrun_notice": "not observed in this capture; not proof of compliance",
+    "new_local_qemu": "NOT_RUN"
+  },
+  "toolchain": {
+    "rust": "1.95.0",
+    "cargo": "1.95.0",
+    "artifacts": [
+      15277573558,
+      15277982468,
+      15278056906,
+      15278195601,
+      15278156269
+    ],
+    "all_external_and_internal_sha256_match": true
+  },
+  "formal": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0,
+    "coverage": "HOST 82 FIXTURE 45 GAP 0",
+    "historical_cluster_files": 89,
+    "status": "DRAFT",
+    "G0": "PENDING",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  }
+}
