@@ -1,0 +1,21 @@
+{
+  "package_id": "R76-F14-UART-FIFO-CUSTODY-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "source_repository": "cyllor/CyxiaOS",
+  "source_head": "9cda4df1e37e7bdc506d630e971ec6dbc10ca27c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "scope": "One representative trace-5-2: original PL011 trace, UART, QMP, trace configuration; projected raw slot records, identity, standard-library offline replay. Full host observations, other six runs, and full test logs are in the local evidence ZIP, not this compact archive.",
+  "files": [
+    {
+      "path": "focus-uart-compact.tar.xz",
+      "bytes": 7332,
+      "sha256": "dbe74d25b348334d5ebcfdcb46221bdbefbf60d1f26317693b5046fb1494765f",
+      "git_blob": "94fef5b0e3faa04f583aca986014d0bbe3b76166"
+    }
+  ],
+  "replay": "tar -xJf focus-uart-compact.tar.xz; python -B replay_compact.py .",
+  "local_replay_exit": 0,
+  "formal_acceptance": "NOT_RUN",
+  "production_patch": null
+}
