@@ -1,0 +1,101 @@
+{
+  "round": "R76",
+  "run_id": "a05214a3-34d4-8332-bda2-3c6451b5fffd",
+  "start_utc": "2026-12-01T23:57:54.604426Z",
+  "prior_run": "8467c7f6-63d8-8327-92ce-5cada06e64e4",
+  "stage": "remote-readback and evidence checkpoint",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_verified": {
+    "manifest_files": 19,
+    "docx": 16,
+    "docx_zip_members": 400,
+    "body_blocks": 984,
+    "tables": 129,
+    "clause_index": 218
+  },
+  "dev_before": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+  "dev_after": "9cda4df1e37e7bdc506d630e971ec6dbc10ca27c",
+  "dev_tree": "a88adf332e16dba7fbcf55d796e89dab277f7315",
+  "target_unchanged": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "batches": [
+    {
+      "pr": 158,
+      "state": "L1_MERGED",
+      "merge": "9cda4df1e37e7bdc506d630e971ec6dbc10ca27c",
+      "ci_before": [
+        46766813103,
+        46766802968
+      ],
+      "ci_after": 46774895471,
+      "results": "14/14 premerge, 7/7 postmerge; dispatch only"
+    },
+    {
+      "pr": 157,
+      "state": "DRAFT",
+      "head": "f1966986c31acb56014ed7a36f3137ccb8fe565a",
+      "tree": "b2afd917724a810e1441eb8effa57c69b060e29c",
+      "ci": [
+        46775215787,
+        46775205320
+      ],
+      "ci_state": "IN_PROGRESS",
+      "red_exit": 1,
+      "red_failures": 12,
+      "green_tests": 7,
+      "green_exit": 0,
+      "regression_tests": 225,
+      "regression_exit": 0,
+      "blocker": "Supervisor normal exit versus generic exit reason requires independent witness"
+    },
+    {
+      "pr": 159,
+      "state": "READY_PENDING_CI",
+      "head": "611db94aef8b7f0774330d87e9e8e75f0dafa431",
+      "tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+      "ci": [
+        46776291148,
+        46776284114
+      ],
+      "ci_state": "IN_PROGRESS",
+      "packages": 74,
+      "active": 18,
+      "paths": 48,
+      "authority_labels": 19,
+      "edges": 57,
+      "preimages": "3/3",
+      "first_validation_exit": 1,
+      "validation_exit": 0,
+      "scope": "IPC and AI bounded dispatch only; activate after merge and exact preimages"
+    }
+  ],
+  "f12": {
+    "state": "HOLD",
+    "patch_bytes": 40290,
+    "patch_sha256": "e72ef4077a0f822ddd26cbc42e099ca8d77f04f62eada84c5ee0b005ee0b8315",
+    "new_evidence_bytes": 6308,
+    "new_evidence_sha256": "ea1b7300c604f15488123256619a7ab4d9837ba26ecdbb0f2df5c71b4820afd8",
+    "archive_extraction": "NOT_RUN",
+    "missing_historical_members": 14
+  },
+  "coverage": {
+    "exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "NOT_RUN"
+  },
+  "local_new_rust_qemu_hardware": "NOT_RUN",
+  "L1_merges": 1,
+  "L2_merges": 0,
+  "L3_new_closed": 0,
+  "attachment": {
+    "name": "CyxDev-R76-evidence.zip",
+    "bytes": 44189,
+    "sha256": "455fe1984d8e1857d4ac0f7a2e37cd626b7caf3abb5f3051fdc5820791990d40",
+    "members": 18,
+    "verified_hashes": 17,
+    "local_run_record_sha256": "96d4c34e9d019d4ef14f4c94400ca472deaac936dcdfe675bcc8500b1f52015e",
+    "private_archive_upload": "NOT_RUN"
+  },
+  "next": "Recheck new CI; Supervisor exit witness; G1 continuity and F12 historical evidence; IPC/AI scope after merge; D16 executable default residue and D15 custody."
+}
