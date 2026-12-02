@@ -1,0 +1,148 @@
+{
+  "round": "R79",
+  "run_id": "678e1584-e2d8-8329-9d85-b163ac260fe9",
+  "date": "2026-12-02",
+  "started_at": "2026-12-02T02:57:05Z",
+  "checkpoint_at": "2026-12-02T03:14:28Z",
+  "stage": "final remote readback",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "immutable_code_base": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design": {
+    "manifest_files_verified": 19,
+    "docx_parsed": 16,
+    "docx_zip_members_crc": 400,
+    "original_blocks": 984,
+    "original_technical_tables": 129,
+    "trace_index": 218,
+    "stable_ids": 127
+  },
+  "source": {
+    "artifact": 15561934264,
+    "sha256": "42e4b4ac3945517ad1a8d94127275e85a5b3f023aadbf916b6abfe8dc2a3ecf9",
+    "base": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+    "tree": "681683591502e815f838ed088a6874704d4175aa"
+  },
+  "development_head": "752ec03725e8a7337ce0df91cda37431964cdd76",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "integrated": [
+    {
+      "pr": 161,
+      "level": "L1 engineering dispatch only",
+      "commit": "752ec03725e8a7337ce0df91cda37431964cdd76",
+      "tree": "681683591502e815f838ed088a6874704d4175aa",
+      "ci": [
+        46793170379,
+        46793164027,
+        46799216205
+      ],
+      "all_jobs_pass": true,
+      "packages": 76,
+      "active": 20,
+      "paths": 52,
+      "authorities": 21,
+      "dag_edges": 59,
+      "preimages": "4/4"
+    }
+  ],
+  "candidates": [
+    {
+      "package": "R76-IPC-D05-ADMISSION-EFFECT-01",
+      "pr": 162,
+      "status": "draft; CI in progress",
+      "base": "752ec03725e8a7337ce0df91cda37431964cdd76",
+      "head": "9e1245500213db25f50490c48c341f359fe14864",
+      "tree": "79e2a8ea87430fb17301c386d3f4357c2efa7e28",
+      "patch_sha256": "cce4d5f085d2cd89515544c40adac18579d5e16c6e619f161f53127da67103eb",
+      "private_archive_sha256": "2c40fc04af761cdb8b18b649ce1d640b5efafb9c1bff0ce4f15219219b79469e",
+      "private_archive_members_verified": 25,
+      "red": {
+        "pass": 13,
+        "fail": 2,
+        "exit": 101
+      },
+      "green": {
+        "pass": 15,
+        "fail": 0,
+        "exit": 0
+      },
+      "core_retry": {
+        "pass": 751,
+        "exit": 0
+      },
+      "adjacent": {
+        "pass": 23,
+        "exit": 0
+      },
+      "rustfmt": 0,
+      "arm_component_build": 0,
+      "x86_component_build": 0,
+      "ci": [
+        46800715546,
+        46800689241
+      ],
+      "native_signed_ipc": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "initial_core": "TIMEOUT, exit unknown"
+    }
+  ],
+  "f14": {
+    "specialist_report": "R78; four real QEMU runs; three complete captures, one FAIL; not independently rerun",
+    "budget_us": 1000,
+    "reported_us": [
+      1183.616,
+      1106.304,
+      1056.992,
+      1017.648
+    ],
+    "reported_pipe_bytes": {
+      "accepted": 139346,
+      "unread_pipe": 128526,
+      "fifo_retained": 64,
+      "guest_read": 10756
+    },
+    "private_index_commit": "921af1586c785eabc545d860ae79731abec277bf",
+    "independent_ci_artifact": 15563076300,
+    "artifact_sha256": "dac0a4f6642186ce7c0404989ca3a34b2884b9cabe98947aaf9605486a3ff3b8",
+    "internal_diagnostic_hashes": "10/10",
+    "resident_overrun_report": "absent in this single CI capture",
+    "bridge_overruns": 4,
+    "bridge_in_budget": 0,
+    "bridge_max_ns": 8651568,
+    "policy_lock_budget_verified": false,
+    "target_lock_overhead_ns": 2688,
+    "target_lock_irq_off_ns": 3696,
+    "formal": "NOT_RUN"
+  },
+  "coverage": {
+    "host": 82,
+    "fixture": 45,
+    "gap": 0,
+    "exit": 0
+  },
+  "cluster_legacy_paths_tracked": 89,
+  "formal": {
+    "L1_new": 1,
+    "L2_new": 0,
+    "L3_new": 0,
+    "trace_items": 150,
+    "mandatory_proofs": 289,
+    "G0": "pending",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN"
+  },
+  "limitations": [
+    "Direct git DNS failure exit 128; recovered via connector and verified artifacts",
+    "Initial full core timeout; independent cached retry exit 0",
+    "No new local QEMU or hardware run",
+    "F14 full specialist traces unavailable in private archive",
+    "F12 batch atomicity unresolved",
+    "PR157 supervisor witness; PR160 historical evidence and new base; PR156 G1; PR143 production wiring"
+  ],
+  "next": [
+    "Read back PR162 exact CI and test tree before L1",
+    "Consume AI and F15 private candidates only after full-byte and evidence checks",
+    "F12 batch atomicity and F13/FS dispatch",
+    "F14 CPU0 and bridge timing remain open"
+  ]
+}
