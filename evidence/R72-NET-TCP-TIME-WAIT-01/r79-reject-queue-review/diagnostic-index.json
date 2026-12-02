@@ -1,0 +1,35 @@
+{
+  "review_id": "R79-NET-REJECT-QUEUE-CUSTODY-REVIEW-01",
+  "package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "752ec03725e8a7337ce0df91cda37431964cdd76",
+  "base_tree": "681683591502e815f838ed088a6874704d4175aa",
+  "candidate_tree": "b30a766c6b9b27b1436f32d349387b973e642bba",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "new_patch": null,
+  "archive": {
+    "bytes": 5516,
+    "sha256": "16919c745da6f1dac011ee8d8e0e6bf0e76d0d6b949ff8933f4861cecfba0635",
+    "encoding": "base64 decode each part independently and concatenate decoded bytes in order",
+    "parts": [
+      {
+        "path": "diagnostic-part00.b64",
+        "bytes": 4000,
+        "sha256": "7d98eb20d2cd39254b65837214c5138232bd0b1669b3046ab200887a883e7f8b",
+        "blob": "95f30aabe3224e923f90a8e390233d2fa189b8ed"
+      },
+      {
+        "path": "diagnostic-part01.b64",
+        "bytes": 3356,
+        "sha256": "cbb61558a269bdf6e0d8f5c117a70f74a0cc6e1cae8e69153bc952146be10fd0",
+        "blob": "4737290e0c6daf858f2e5e0002533d8c77584751"
+      }
+    ]
+  },
+  "observation": "3 isolated host scenarios; 1 control pass, 2 compatibility RED. No formal runtime/model/physical claim. Original source and diagnostic logs included. Full regression logs local only.",
+  "prior_patch": {
+    "private_commit": "129429299214c6e3f2aafcc0431e89e74dd34423",
+    "sha256": "808350a4b930cd3048cf173f7e44c6b47212fbd49ebb608fa35405826d3b1e7a"
+  }
+}
