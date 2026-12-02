@@ -1,0 +1,203 @@
+diff --git a/crates/prototype/src/domains/platform/timer.rs b/crates/prototype/src/domains/platform/timer.rs
+index 1bce52eb0283a0b7ea23fe518f7cc5842644ce1a..d1a7a09fc218c5b0bdce9ca1c6c50968de8d519a 100644
+--- a/crates/prototype/src/domains/platform/timer.rs
++++ b/crates/prototype/src/domains/platform/timer.rs
+@@ -133,13 +133,14 @@ impl Timers {
+         self.time(now)?;
+         let i = self.index(key)?;
+         let entry = self.entries[i].unwrap();
+-        let live = entry.class == TimerClass::Soft && self.stamp.live(now);
++        // Already-due soft arms take the baseline path even with a live stamp.
++        let live = deadline > now && entry.class == TimerClass::Soft && self.stamp.live(now);
+         let quantum = if live {
+             u64::from(self.coalesce_us) * 1000
+         } else {
+             0
+         };
+-        let programmed = if deadline > now && quantum != 0 {
++        let programmed = if quantum != 0 {
+             let rounded = u128::from(deadline).div_ceil(u128::from(quantum)) * u128::from(quantum);
+             rounded.min(u128::from(deadline.saturating_add(entry.slack))) as u64
+         } else {
+@@ -172,6 +173,7 @@ impl Timers {
+     ) -> Result<usize, Error> {
+         self.time(now)?;
+         let mut fired = 0;
++        let mut soft_error = None;
+         for _ in 0..TIMER_CAPACITY {
+             if fired == budget {
+                 break;
+@@ -190,6 +192,13 @@ impl Timers {
+             match backend.fire(entry.key) {
+                 Ok(()) => {}
+                 Err(Error::Busy | Error::Again) => continue,
++                // A failed soft callback retains its arm. Remember its error
++                // without preventing independent due timers from progressing
++                // within the existing scan and successful-delivery bounds.
++                Err(e) if entry.class == TimerClass::Soft => {
++                    soft_error.get_or_insert(e);
++                    continue;
++                }
+                 Err(e) => return Err(e),
+             }
+             self.entries[i].as_mut().unwrap().arm = None;
+@@ -205,7 +214,7 @@ impl Timers {
+                 }
+             }
+         }
+-        Ok(fired)
++        soft_error.map_or(Ok(fired), Err)
+     }
+     pub fn registered(&self) -> usize {
+         self.entries.iter().flatten().count()
+diff --git a/crates/prototype/tests/domain_platform.rs b/crates/prototype/tests/domain_platform.rs
+index ac47375f03751822f6f56fb51806362eedd8ef62..04e17b8024f6eea48aafeedee0d8f859a5ac7f23 100644
+--- a/crates/prototype/tests/domain_platform.rs
++++ b/crates/prototype/tests/domain_platform.rs
+@@ -379,6 +379,146 @@ fn timers_round_only_new_soft_arms_preserve_hard_and_expired_deadlines() {
+     );
+     assert_eq!(timers.soft_observation(), (1, 30_000, 1, 1));
+ }
++#[test]
++fn due_soft_arms_bypass_live_coalescing_without_policy_attribution() {
++    let mut timers = Timers::new();
++    let mut clock = Clock::default();
++    let soft = key(9100);
++    timers.register(soft, TimerClass::Soft, 80_000).unwrap();
++    timers.install(stamp(1, 1), 200, 1).unwrap();
++    for deadline in [999, 1000] {
++        let arm = timers.arm(soft, deadline, 1000, &mut clock).unwrap();
++        assert_eq!((arm.programmed_ns, arm.policy_version), (deadline, 0));
++        assert_eq!(clock.arms.last(), Some(&arm));
++    }
++    // A future deadline on a quantum boundary is still a policy execution.
++    let aligned = timers.arm(soft, 200_000, 1000, &mut clock).unwrap();
++    assert_eq!((aligned.programmed_ns, aligned.policy_version), (200_000, 1));
++    let future = timers.arm(soft, 201_000, 1000, &mut clock).unwrap();
++    assert_eq!((future.programmed_ns, future.policy_version), (281_000, 1));
++    let expiry = stamp(1, 1).installed_until_ns;
++    let expired = timers.arm(soft, expiry + 1, expiry, &mut clock).unwrap();
++    assert_eq!((expired.programmed_ns, expired.policy_version), (expiry + 1, 0));
++}
++
++#[derive(Default)]
++struct FaultClock {
++    errors: Vec<(ObjectKey, Error)>,
++    attempted: Vec<ObjectKey>,
++    fired: Vec<ObjectKey>,
++}
++impl TimerBackend for FaultClock {
++    fn arm(&mut self, _: TimerArm) -> Result<(), Error> {
++        Ok(())
++    }
++    fn cancel(&mut self, _: ObjectKey) -> Result<(), Error> {
++        Ok(())
++    }
++    fn fire(&mut self, key: ObjectKey) -> Result<(), Error> {
++        self.attempted.push(key);
++        if let Some((_, error)) = self.errors.iter().find(|(k, _)| *k == key) {
++            return Err(*error);
++        }
++        self.fired.push(key);
++        Ok(())
++    }
++}
++
++#[test]
++fn soft_callback_fault_preserves_error_and_all_due_hard_obligations_progress() {
++    let mut timers = Timers::new();
++    let mut clock = FaultClock::default();
++    let soft = key(9200);
++    let hard = key(9201);
++    let lease = key(9202);
++    let recovery = key(9203);
++    for (k, class) in [
++        (soft, TimerClass::Soft),
++        (hard, TimerClass::HardDeadline),
++        (lease, TimerClass::Lease),
++        (recovery, TimerClass::Recovery),
++    ] {
++        timers.register(k, class, 0).unwrap();
++        let arm = timers.arm(k, 100, 1, &mut clock).unwrap();
++        assert_eq!((arm.programmed_ns, arm.policy_version), (100, 0));
++    }
++    clock.errors.push((soft, Error::Stale));
++    assert_eq!(timers.poll(100, 0, &mut clock), Ok(0));
++    assert!(clock.attempted.is_empty());
++    assert_eq!(timers.poll(100, 3, &mut clock), Err(Error::Stale));
++    assert_eq!(clock.attempted, vec![soft, hard, lease, recovery]);
++    assert_eq!(clock.fired, vec![hard, lease, recovery]);
++    assert_eq!(timers.wakeups, 3);
++    assert_eq!(timers.soft_observation(), (1, 0, 0, 0));
++    assert_eq!(timers.unregister(soft), Err(Error::Busy));
++    // A later poll cannot redeliver successful callbacks. The failed arm
++    // remains due, and is retired only when its backend accepts it.
++    assert_eq!(timers.poll(100, 3, &mut clock), Err(Error::Stale));
++    assert_eq!(clock.fired, vec![hard, lease, recovery]);
++    clock.errors.clear();
++    assert_eq!(timers.poll(100, 3, &mut clock), Ok(1));
++    assert_eq!(clock.fired, vec![hard, lease, recovery, soft]);
++    assert_eq!(timers.poll(100, 3, &mut clock), Ok(0));
++    assert_eq!(timers.wakeups, 4);
++    assert_eq!(timers.soft_observation(), (1, 0, 1, 0));
++}
++
++#[test]
++fn soft_callback_errors_do_not_expand_success_budget_or_mask_hard_faults() {
++    let mut timers = Timers::new();
++    let mut clock = FaultClock::default();
++    let soft = key(9300);
++    let hard = key(9301);
++    let lease = key(9302);
++    let recovery = key(9303);
++    for (k, class) in [
++        (soft, TimerClass::Soft),
++        (hard, TimerClass::HardDeadline),
++        (lease, TimerClass::Lease),
++        (recovery, TimerClass::Recovery),
++    ] {
++        timers.register(k, class, 0).unwrap();
++        timers.arm(k, 100, 1, &mut clock).unwrap();
++    }
++    clock.errors.push((soft, Error::Io));
++    assert_eq!(timers.poll(100, 1, &mut clock), Err(Error::Io));
++    assert_eq!(clock.attempted, vec![soft, hard]);
++    assert_eq!(clock.fired, vec![hard]);
++    assert_eq!(timers.wakeups, 1);
++    assert_eq!(timers.poll(100, 1, &mut clock), Ok(1));
++    assert_eq!(clock.fired, vec![hard, lease]);
++    // A hard-class non-retryable failure retains its existing fail-fast
++    // behavior and its arm. It cannot be hidden behind the soft error.
++    clock.errors.push((recovery, Error::Auth));
++    assert_eq!(timers.poll(100, 1, &mut clock), Err(Error::Auth));
++    assert_eq!(clock.fired, vec![hard, lease]);
++    assert_eq!(timers.unregister(recovery), Err(Error::Busy));
++    assert_eq!(timers.wakeups, 2);
++    clock.errors.clear();
++    assert_eq!(timers.poll(100, 2, &mut clock), Ok(2));
++    assert_eq!(timers.wakeups, 4);
++}
++
++#[test]
++fn all_failed_soft_callbacks_remain_armed_and_scan_is_bounded() {
++    let mut timers = Timers::new();
++    let mut clock = FaultClock::default();
++    for id in 10_000..10_000 + TIMER_CAPACITY as u64 {
++        let k = key(id);
++        timers.register(k, TimerClass::Soft, 0).unwrap();
++        timers.arm(k, 100, 1, &mut clock).unwrap();
++        clock.errors.push((k, Error::Io));
++    }
++    assert_eq!(timers.poll(100, 1, &mut clock), Err(Error::Io));
++    assert_eq!(clock.attempted.len(), TIMER_CAPACITY);
++    assert!(clock.fired.is_empty());
++    assert_eq!(timers.wakeups, 0);
++    assert_eq!(timers.soft_observation(), (TIMER_CAPACITY, 0, 0, 0));
++    for id in 10_000..10_000 + TIMER_CAPACITY as u64 {
++        assert_eq!(timers.unregister(key(id)), Err(Error::Busy));
++    }
++}
++
+ #[test]
+ fn timer_registration_is_bounded_and_keys_are_opaque() {
+     let mut timers = Timers::new();

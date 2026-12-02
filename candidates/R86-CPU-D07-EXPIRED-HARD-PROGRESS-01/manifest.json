@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "package_id": "R86-CPU-D07-EXPIRED-HARD-PROGRESS-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/prototype/src/domains/platform/timer.rs",
+    "crates/prototype/tests/domain_platform.rs"
+  ],
+  "patch_sha256": "f3b1bf124b6e45e6836fd716cffc3ca7a37ff3d1bb96fb5a31293bc65de2c341",
+  "evidence_sha256": "a72abbb01e9aa23d33ecd704af0e6649ba50d0dc25ccb05db3bbe2868b6842c8",
+  "tests": [
+    {
+      "command": "cargo test --quiet --locked --offline -j4 -p cyxia-prototype --test domain_platform -- --test-threads=2",
+      "exit_code": 101,
+      "source_tree_sha": "287e94449a7d28759b8cbbb3cf354a665fcaaf77",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --quiet --locked --offline -j4 -p cyxia-prototype --test domain_platform -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "07ece434e9fcc34e3ed22e0125979db483554b34",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --quiet --locked --offline -j4 -p cyxia-prototype --test domain_tasks --test domain_platform --test domain_maintenance -- --test-threads=2",
+      "exit_code": 0,
+      "source_tree_sha": "07ece434e9fcc34e3ed22e0125979db483554b34",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B tools/test_v19_native_security_source.py",
+      "exit_code": 0,
+      "source_tree_sha": "07ece434e9fcc34e3ed22e0125979db483554b34",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B tests/host/test_timer_preparation_projection.py -v",
+      "exit_code": 1,
+      "source_tree_sha": "07ece434e9fcc34e3ed22e0125979db483554b34",
+      "result": "FAIL"
+    }
+  ]
+}
