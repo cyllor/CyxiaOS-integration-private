@@ -1,0 +1,75 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R91-F12-PROOF-CANDIDATE-COMPATIBILITY-AUDIT",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "a9c20166-d914-8324-a496-36359defc4ac",
+  "base_sha": "633c73a8571bbbb62d320625c21bdad91333d259",
+  "base_tree": "7bf1f03cc0d1fff0cd8ac1f9a381e3b3559995e3",
+  "candidate_tree": "ae2abdb569067db98f76b5629ccf551c409404a0",
+  "proof_pr_head": "5d474c9564a525838c5461901b29fb88cb9a74cc",
+  "proof_pr_tree": "f0ecd49c40cb66278624aa462b2cd5de0df96aa6",
+  "archive": "focused.tar.xz",
+  "archive_bytes": 7332,
+  "archive_sha256": "712b746cf00728b963cf66e3c7ee098a83abb79f73e35e8a689f154004072424",
+  "parts": [
+    {
+      "path": "focused.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "c35c58681225c6315b042d4982b2dc7b7777760581514a26b0e71e7d5ef52bba",
+      "blob": "eeaec81e9e1b5e5f7830316ef70b52c9a41eae30"
+    },
+    {
+      "path": "focused.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "c128dd0f0198bd827af7ba9af42ba051a13101c15dcf3ad70fddb767d08540c8",
+      "blob": "790bd57c31a185a08b73905f92fdb2f71ec2735d"
+    },
+    {
+      "path": "focused.tar.xz.part-02",
+      "bytes": 2300,
+      "sha256": "aaee7de4ca4e501102cdad31a5990d903cb4df561e4f1c3573f47fab0c5bee5f",
+      "blob": "674c8e4b1165a165ba56720e36be43f31c4864be"
+    },
+    {
+      "path": "focused.tar.xz.part-03",
+      "bytes": 432,
+      "sha256": "11688ca0db0864fc9ef2046cdc64a256f095a898b1ca386f042e283fac1afb3c",
+      "blob": "4c831580c74cf5751349b8ce26a3a80cd6fa6b11"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "combined_patch_sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "bytes": 81048
+  },
+  "diagnostic": {
+    "append_sha256": "97fd82ae3b61c26c0123dee1644b682f1aee6889a24c53f8063eed3694e04115",
+    "dq_compile_exit": 1,
+    "dq_obsolete_export_sites": 2,
+    "refill_compile_exit": 1,
+    "refill_obsolete_export_sites": 4,
+    "first_fixture_exit": 101,
+    "final_diagnostic_exit": 0,
+    "old_fingerprint_equal": true,
+    "semantic_sequences": [
+      7,
+      8
+    ],
+    "scope": "prospective R71 candidate proof compatibility only; replay worlds have different registration IDs, numeric sequence explicitly compared; no proof of original DQ accounting error"
+  },
+  "regression": {
+    "passed": 864,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0,
+    "headroom_subset": 6
+  },
+  "local_full_zip": {
+    "bytes": 75060,
+    "sha256": "7705900313903fd46403a31db8ba6333e6062b07f81e1dd53ed8792285824106"
+  },
+  "note": "Concatenate raw parts in order, verify SHA256. Full append-only diagnostic, original failed compile/run logs, actual quiet complete regression logs, exits and record. Detailed full test and coverage logs plus unchanged original candidate patch in conversation ZIP. No new production or proof edits; no authority changes."
+}
