@@ -1,0 +1,74 @@
+{
+  "package_id": "R74-FS-BOUND-RECONCILE-GATE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "classification": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "9cda4df1e37e7bdc506d630e971ec6dbc10ca27c",
+  "source_artifact": {
+    "id": 15545184537,
+    "commit": "81eac2041fb95659ffe21cacb6ba9dff060e382b",
+    "tree": "13a49f005f55babbdbcb56b03ca3ebaf4d94dccf",
+    "sha256": "8f06fa23c94af2119379af60490ae0fa6d84806775ec9efebd4f11a5f9484a37",
+    "compare": "Only docs/implementation/v0301-parallel-work.json differs at observed HEAD"
+  },
+  "assignment": "R15-FS-NATIVE-REOPEN-01",
+  "production_whitelist": [],
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 9.3-9.7, 9.6.1 and SEC-F",
+    "F06 9.8.2, 9.10.2"
+  ],
+  "core": {
+    "commit": "b06d8d9e6a8e64dffb015c97b790ecb86b99c611",
+    "path": "core.tar.xz.b64",
+    "encoded_length": 6492,
+    "decoded_length": 4868,
+    "sha256": "7e9768691dc9a75069f4e116152032f053bef53cb5e9d9bd9aad6d397e0630a2",
+    "encoded_git_blob": "10a908c0c2af8c119f27258bfdb9d23b179e9905",
+    "members": [
+      "reconcile_actual.rs",
+      "reconcile-actual.log",
+      "reconcile-actual.exit",
+      "reconcile-build.log",
+      "reconcile-build.exit",
+      "recheck-cut.json",
+      "reconcile-callers.log",
+      "reproduce.sh"
+    ]
+  },
+  "complete_attachment": {
+    "name": "R74-FS-bound-reconcile-gate-complete.tar.xz",
+    "length": 9708,
+    "sha256": "eee0511e3fb379a4ff2e65bb3d8fc4ff0a57cbfcf0993d53feea1d6960421544",
+    "remote_full": false
+  },
+  "historical_dependency": {
+    "archive": "R73-FS-fsync-commit-cut-complete.tar.xz",
+    "sha256": "ba9cf14851c919e9ec20780fdbbd89b2e55b51cfa93d4b26f1bef06dad2ae217",
+    "private_core_commit": "a60b7c1ffd77c856a4ec762cc4ac9508953623b8",
+    "required_for_full_reproduction": true
+  },
+  "results": {
+    "python_passed": 48,
+    "rust_passed": 24,
+    "rust_ignored": 1,
+    "wire_vectors": 61,
+    "reconcile_matrix": 20,
+    "read_operations": 8646,
+    "write_operations": 0,
+    "flush_operations": 0,
+    "exit": 0,
+    "proof_callbacks": "host diagnostic inputs, no genuine effect proof or terminal publication",
+    "extra_library_test": "timeout during compilation",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "production_patch": null,
+    "formal_closures": 0
+  },
+  "remaining": [
+    "native effect-proof owner and COMPLETE/retirement wiring",
+    "role admission reliability",
+    "D7 independent QUERY/ACK",
+    "segmented GC and G1"
+  ]
+}
