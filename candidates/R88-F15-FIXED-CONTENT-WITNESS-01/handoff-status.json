@@ -1,0 +1,125 @@
+{
+  "package_id": "R88-F15-FIXED-CONTENT-WITNESS-01",
+  "state": "HOLD_PENDING_FULL_ORIGINAL_RUNTIME_CUSTODY",
+  "source_repo": "cyllor/CyxiaOS",
+  "target_branch": "work/v0301-refactor-r01",
+  "task_id": "Automation_589b698a2f0481918a63a3d47063cfdc",
+  "run_id": "cac782be-9ac0-8331-bac5-5daefc481d76",
+  "assignment": "R18-F15-DENSE-OWNER-01 R86 followup only, PR169 merged; historical dense owner candidate remains separate",
+  "base_sha": "3fded1db5fb53bc4354e10b0523ee93555687320",
+  "base_tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+  "candidate_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F15 主§11.4–11.5、13.5；安§0.9、7.4",
+    "F07 主§2.4、8.10、8.12"
+  ],
+  "preimages": {
+    "tools/verify_v020_production.py": "e3dc90345b4779602e7edb6c509205dd57859c72",
+    "tools/test_verify_v020_production.py": "86a318b7d7ba380e7e3bb6434ed6213c20a56392",
+    "tools/v020_production_qemu.py": "bc9782782244f61cab59d24296b1bcc29211af7e"
+  },
+  "patch": {
+    "bytes": 10077,
+    "sha256": "bf9b5247357e5210d6ad30fee6a90a0fb326013aa10c4e5c3091badffcad0907",
+    "git_blob": "3024dd820a8a0141d9048869be815e183a0380e2"
+  },
+  "durable_core": {
+    "commit": "142a8bd058ca491abf87607061b60be461f8cf30",
+    "path": "candidates/R88-F15-FIXED-CONTENT-WITNESS-01/patch-and-target.tar.xz.b64",
+    "encoding": "base64 of tar.xz",
+    "bytes": 5080,
+    "git_blob": "d1ba893eeb49842becbc61d5962b43e6ae61818f",
+    "sha256": "9a0659a6d0d2ff4f1c9245104c4cd30b9a5f52c2f40a968b9502e67cb56844da",
+    "decoded_bytes": 3808,
+    "decoded_sha256": "b69ff1702092c2773a1ee95d763a30b8ec3112bff465142e053623923223f53c",
+    "decoded_git_blob": "71a3cdc5a9034cd1e4682b2f37c22735a64c9c33",
+    "contains": "complete patch and actual targeted RED/GREEN logs and exit codes"
+  },
+  "local_delivery": {
+    "name": "CyxiaOS-R88-F15-fixed-content-witness.zip",
+    "bytes": 146619,
+    "sha256": "f5f65d7712a9dd077f54144a82d2c3cb8ebeaad1432eab6bd879b5bda7327efb",
+    "members": 102,
+    "verified_members": 101,
+    "raw_runtime_archive": {
+      "bytes": 18796,
+      "sha256": "1982f46c4618a51674c8565cd1660543422a4fc543b3c22b97b8298c8b016747"
+    },
+    "candidate_archive": {
+      "bytes": 35448,
+      "sha256": "809330b3bd5ce876230068739aa51fc875f0ad01dc69ccf16c7c3cde45212d73"
+    },
+    "full_archive": {
+      "bytes": 39408,
+      "sha256": "e8cf95c796790237d885bdfaadf7ae1afce7631bb4c6b4e3b67cb728c1966747"
+    },
+    "warning": "The complete runtime archive and full regression log have not yet been transferred to this private repository. Do not consume as a complete integration-ready package."
+  },
+  "ci": {
+    "runs": [
+      46858050102,
+      46858038274,
+      46868435216
+    ],
+    "jobs_success": 21,
+    "jobs_total": 21,
+    "applies_to": "base, not candidate",
+    "source_artifact": 15591544982,
+    "arm_artifact": 15592825516,
+    "qemu_artifact": 15593091811,
+    "merge_source_artifact": 15596807267,
+    "merge_arm_artifact": 15597152107,
+    "merge_qemu_artifact": 15596237999
+  },
+  "tests": {
+    "red": {
+      "methods": 9,
+      "assertion_failures": 10,
+      "errors": 2,
+      "exit_code": 1
+    },
+    "green": {
+      "methods": 9,
+      "passed": 9,
+      "exit_code": 0
+    },
+    "regression": {
+      "passed": 201,
+      "failed": 0,
+      "ignored": 0,
+      "exit_code": 0
+    },
+    "new_native_runs": [
+      {
+        "mode": "base-mutant-pcap",
+        "exit_code": 0,
+        "expected": "reproduce false acceptance"
+      },
+      {
+        "mode": "candidate-canonical-pcap",
+        "exit_code": 0
+      },
+      {
+        "mode": "candidate-mutant-pcap",
+        "exit_code": 1,
+        "expected": "reject wrong fixed digest"
+      },
+      {
+        "mode": "candidate-canonical-pinned",
+        "exit_code": 0
+      }
+    ],
+    "native_binary": {
+      "elf_sha256": "ce7fff0e9e50f3330db0cc785adf6ec793fe63e3eb2c832cd3938728ae83f380",
+      "qemu_sha256": "05482c6108264b3057fbe592d0588ca1c88335eb402744c7fe98b8f71bed81e1"
+    },
+    "scope": "host sendall witness only; independent PCAP diagnostic, not authenticated or actual guest payload attestation",
+    "strict_coverage": "unchanged",
+    "formal_closed": 0,
+    "physical": "NOT_RUN",
+    "new_rust_build": "NOT_RUN",
+    "static_model": "NOT_RUN"
+  },
+  "integration_authorization": false
+}
