@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "package_id": "R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f8d6960cc0cbfffb27b86f8434dc96d0be60a136",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "crates/kernel-core/src/security/file_receipt_store_v0199/reconcile.rs",
+    "crates/kernel-core/src/security/file_receipt_store_v0199/reconcile_tests.rs"
+  ],
+  "patch_sha256": "ffc6f26906ff946bdc4d9d9b3af0cd4c41ee2647e2d917b5f38e9fad2abb405c",
+  "evidence_sha256": "8e0532a2771f1e360dd7c93ea4b3b7616ef30c5a7091381137225c4405270931",
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features snapshot-history-candidate --lib file_receipt_store_v0199::reconcile::tests::current_receipt_survives_independent_shared_home_updates -- --test-threads=1",
+      "exit_code": 101,
+      "source_tree_sha": "720abacdbc8fb382eaa3302ced28ada5dda4738f",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-kernel-core --features snapshot-history-candidate --lib file_receipt_store_v0199::reconcile::tests -- --test-threads=4",
+      "exit_code": 0,
+      "source_tree_sha": "c6347c89d50de4be3cf093f2037014b243848f17",
+      "result": "PASS"
+    },
+    {
+      "command": "cyxia_kernel_core-d0325226e6c841a9 --test-threads=4 security::recovery_v1 security::file_receipt_query_v4 security::file_mount_v1 security::file_receipt_store_v0199 --skip security::file_receipt_store_v0199::reconcile::tests",
+      "exit_code": 0,
+      "source_tree_sha": "c6347c89d50de4be3cf093f2037014b243848f17",
+      "result": "PASS"
+    }
+  ]
+}
