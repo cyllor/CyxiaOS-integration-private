@@ -1,0 +1,82 @@
+{
+  "package_id": "R86-MODEL-FP-DIRECT-CONTROL-FLOW-01",
+  "task_id": "Automation_42a2145b73108191946e20b927ad7fe3",
+  "run_id": "0ff1254d-d088-832f-87e9-6911165851f6",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "assigned_base_sha": "3aeaf27d2e53537257d0524f0e1a3b349d2fd497",
+  "base_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "candidate_tree": "25d4d6d906e65974f9f01fc31cbc9e6cb210740a",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§1.2/2.2.1/13.2",
+    "F03 SEC-M08",
+    "F15 A06/安§7.4"
+  ],
+  "authority": "existing EL1 FP/SIMD static checker only",
+  "file_whitelist": [
+    "tools/check_v0199_el1_fp.py",
+    "tools/test_check_v0199_el1_fp.py"
+  ],
+  "preimages": [
+    "ee65fd8c2f21661741f73835f1f8b3d736cad0dc",
+    "fb7185c3a9827251ecbdf443adfc4d7d1710cb64"
+  ],
+  "postimages": [
+    "68403cf8b6403ff4b44974ea403b8efbad27777e",
+    "9d1ac89426ebb6b8e0233319fb97b7b5da4110f6"
+  ],
+  "patch_bytes": 16219,
+  "patch_sha256": "2fdca0fd816269a03e510bf6c67e3a1f1f3709d8923dcc54bf9a22a88991fa9e",
+  "artifacts": {
+    "source": {
+      "id": 15602679800,
+      "sha256": "3916df7f5c855590dbeaa4a260d2f5c4eb3a45cc7e110a653fad99c8b7fbe048"
+    },
+    "arm": {
+      "id": 15603610450,
+      "sha256": "deb008ffcc9713273e00d6054a7b02fb21852ca83d9847850470ec3330148664"
+    }
+  },
+  "tests": {
+    "strict_old": {
+      "exit": 1,
+      "tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+      "result": "72 false accepts"
+    },
+    "strict_new": {
+      "exit": 0,
+      "tree": "25d4d6d906e65974f9f01fc31cbc9e6cb210740a",
+      "result": "90/90 match; 18 valid accepted"
+    },
+    "unit_red": {
+      "exit": 1,
+      "result": "missing new API, not substantive regression RED"
+    },
+    "regression": {
+      "exit": 0,
+      "tree": "25d4d6d906e65974f9f01fc31cbc9e6cb210740a",
+      "passed": 78,
+      "failed": 0,
+      "ignored": 0
+    },
+    "fresh_recheck": {
+      "exit": 0,
+      "tree": "25d4d6d906e65974f9f01fc31cbc9e6cb210740a",
+      "passed": 78,
+      "original_elf_pass": 3
+    },
+    "wrapper": "NOT_RUN (syntax checked)",
+    "native_build": "NOT_RUN",
+    "qemu": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limits": [
+    "Finite diagnosis, not complete ISA or formal proof",
+    "Direct branch targets only; indirect branches and returns, caller Boolean provenance and exception stack identity unresolved",
+    "Reviewed exact shape is intentionally conservative; new legitimate shape needs review",
+    "R86 historical 1536 histories not rerun",
+    "No formal acceptance closure",
+    "Private persistence not yet verified; no production writes or Actions trigger"
+  ]
+}

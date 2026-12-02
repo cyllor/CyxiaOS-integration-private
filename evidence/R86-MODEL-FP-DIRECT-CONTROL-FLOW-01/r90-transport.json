@@ -1,0 +1,44 @@
+{
+  "package_id": "R86-MODEL-FP-DIRECT-CONTROL-FLOW-01",
+  "original_worker_run_id": "0ff1254d-d088-832f-87e9-6911165851f6",
+  "task_id": "Automation_42a2145b73108191946e20b927ad7fe3",
+  "observed_dev_head": "df0dcf828c6c1577c74993bcabb7814d535c726d",
+  "source_base": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "original_zip": {
+    "file_id": "file_00000000ff3081f581a4338d14e13012",
+    "bytes": 37271,
+    "sha256": "1e8c71eacb5bb03fe5a4d418d57b1f09799ded4657c46a995d042c9e0288a2b3"
+  },
+  "archive": {
+    "path": "evidence/R86-MODEL-FP-DIRECT-CONTROL-FLOW-01/r89-original-files.tar.xz",
+    "bytes": 21396,
+    "sha256": "e1e8f51542085d4d770b773c694b2dbe6c33d5a5619c207eb76e62a6466bc870",
+    "git_blob": "b7e5cd518df544d6bc8e325cd17fb105d8416585",
+    "format": "tar.xz lossless repack of all original ZIP members; verify embedded SHA256SUMS (39 files); original ZIP container bytes differ"
+  },
+  "patch": {
+    "bytes": 16219,
+    "sha256": "2fdca0fd816269a03e510bf6c67e3a1f1f3709d8923dcc54bf9a22a88991fa9e",
+    "git_blob": "5987f5ca8d6b76d61a9f7a615896a462cc79ef22"
+  },
+  "design_refs": [
+    "F01 主§1.2/2.2.1/13.2",
+    "F03 SEC-M08",
+    "F15 A06/安§7.4"
+  ],
+  "base_ci": {
+    "run_id": 46881221319,
+    "jobs_success": 7
+  },
+  "r90_recheck": {
+    "candidate_tree": "25d4d6d906e65974f9f01fc31cbc9e6cb210740a",
+    "regression": {
+      "exit": 0,
+      "passed": 78,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "30ec09c072da6707d9ad29f80380f9dc1db7cfdbc85987e48acde0d5262a4f96"
+    }
+  },
+  "limits": "Candidate only; original finite matrix is not a new R90 execution; no native/physical or full formal proof, no production writes. Review current HEAD and rerun before integration."
+}
