@@ -1,0 +1,39 @@
+final n=2 mode=reserve_refusal first=Err(Busy) gate=false writer_lsn=Some(64)
+first-session writes=12 flushes=4 faults=0
+typed replay confirmed transactions=2 lsn=72 pending=false checkpoint_epoch=4 checkpoint_lsn=72
+same-boot carry/retry terminal lsn=72 gate=false
+next distinct authorized FREEZE reserve_calls=1 result=Err(Busy) gate=false
+recovery-session writes=16 flushes=15 faults=0
+final n=2 mode=settlement_prewrite first=Err(Unknown) gate=false writer_lsn=Some(68)
+same active extent retry=Pending
+first-session writes=6 flushes=2 faults=1
+typed replay confirmed transactions=1 lsn=68 pending=true checkpoint_epoch=4 checkpoint_lsn=68
+same-boot carry/retry terminal lsn=75 gate=false
+resumed checkpoint lsn=75
+next distinct authorized FREEZE reserve_calls=1 result=Err(Busy) gate=false
+recovery-session writes=32 flushes=26 faults=0
+final n=2 mode=terminal_readback first=Err(Unknown) gate=false writer_lsn=None
+first-session writes=12 flushes=4 faults=1
+typed replay confirmed transactions=2 lsn=72 pending=false checkpoint_epoch=4 checkpoint_lsn=72
+negative controls: digest Conflict; holder Unauthorized; newer FREEZE remains blocked before exact reconciliation
+same-boot carry/retry terminal lsn=72 gate=false
+next distinct authorized FREEZE reserve_calls=1 result=Err(Busy) gate=false
+recovery-session writes=16 flushes=15 faults=0
+final n=7 mode=reserve_refusal first=Err(Busy) gate=false writer_lsn=Some(64)
+first-session writes=12 flushes=4 faults=0
+typed replay confirmed transactions=2 lsn=72 pending=false checkpoint_epoch=4 checkpoint_lsn=72
+same-boot carry/retry terminal lsn=72 gate=false
+recovery-session writes=16 flushes=15 faults=0
+final n=7 mode=settlement_prewrite first=Err(Unknown) gate=false writer_lsn=Some(68)
+same active extent retry=Pending
+first-session writes=6 flushes=2 faults=1
+typed replay confirmed transactions=1 lsn=68 pending=true checkpoint_epoch=4 checkpoint_lsn=68
+same-boot carry/retry terminal lsn=75 gate=false
+resumed checkpoint lsn=75
+recovery-session writes=32 flushes=26 faults=0
+final n=7 mode=terminal_readback first=Err(Unknown) gate=false writer_lsn=None
+first-session writes=12 flushes=4 faults=1
+typed replay confirmed transactions=2 lsn=72 pending=false checkpoint_epoch=4 checkpoint_lsn=72
+same-boot carry/retry terminal lsn=72 gate=false
+recovery-session writes=16 flushes=15 faults=0
+host-backed cases executed: 6/6 (final), reconciliation_failures=0
