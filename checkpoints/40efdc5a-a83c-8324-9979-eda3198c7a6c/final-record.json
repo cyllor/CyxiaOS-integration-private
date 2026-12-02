@@ -1,0 +1,95 @@
+{
+  "round": "R84",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "historical_base": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "start_head": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "end_head": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "end_tree": "f5c66d776b9e48d5826bb54d54606c309e10da3a",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "l1_merge": {
+    "pr": 166,
+    "head": "5545fac39d17caee159b71c442f535d072aca3e5",
+    "ci": [
+      46834775338,
+      46834770175,
+      46837114326
+    ],
+    "jobs": "21/21",
+    "native_receipt_hook": "NOT_RUN"
+  },
+  "f15": {
+    "package": "R79-F15-FIXED-PEER-WITNESS-01",
+    "pr": 167,
+    "head": "2c6ac6ba45caaf72056c483d7467d89a5c2dbb2e",
+    "tree": "5e44fe4386a9407538243b3d8b0c51898906aad9",
+    "patch_sha256": "f833dfbcc26e3587c010fd9f5bb3b6e34388a48ce268f32d61e38b2d1331de74",
+    "red_exit": 1,
+    "red_failed_subtests": 8,
+    "green_exit": 0,
+    "green_tests": 5,
+    "combined_exit": 0,
+    "combined_tests": 193,
+    "archive_parts_verified": 22,
+    "archive_replay": "NOT_RUN",
+    "ci": [
+      46837714475,
+      46837704266
+    ],
+    "state": "DRAFT"
+  },
+  "hal": {
+    "package": "R82-HAL-FDT-STATUS-RESERVATION-01",
+    "tree": "8d55c8ef81edf10f49ca28dbacbf394bbf129c11",
+    "patch_sha256": "77af06ff03b0d8d924bc59ab38f6a10ab76064c3ddda9bd42d9f535cd220adeb",
+    "red": {
+      "pass": 52,
+      "fail": 6,
+      "exit": 101
+    },
+    "green": {
+      "default": 62,
+      "prototype_memory": 62,
+      "large_memory": 63,
+      "exit": 0
+    },
+    "arm_check_exit": 0,
+    "raw_native_handoff": "file not visible",
+    "state": "LOCAL_CANDIDATE_HOLD"
+  },
+  "f14": {
+    "artifact": 15581933560,
+    "boot_lock_ns": 46032,
+    "target_lock_ns": 7008,
+    "boot_irqoff_ns": 65888,
+    "resident_ns": 1787216,
+    "bridge_over": 4,
+    "bridge_max_ns": 16038240,
+    "physical": "NOT_RUN"
+  },
+  "design_verify": {
+    "docx": 16,
+    "crc_members": 400,
+    "index_mapping_report": 3,
+    "source_map": {
+      "blocks": 984,
+      "tables": 129,
+      "headings": 218
+    },
+    "coverage": {
+      "HOST": 82,
+      "FIXTURE": 45,
+      "GAP": 0
+    }
+  },
+  "cluster_path_files": 89,
+  "formal": {
+    "l2_merge": 0,
+    "l3_closed": 0,
+    "version": "DRAFT",
+    "G0": "PENDING",
+    "G1": "NOT_READY",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN"
+  },
+  "next": "Review PR167 exact CI and raw native transfer; resolve HAL full binary handoff; preserve F14 overruns; no target merges without L2."
+}
