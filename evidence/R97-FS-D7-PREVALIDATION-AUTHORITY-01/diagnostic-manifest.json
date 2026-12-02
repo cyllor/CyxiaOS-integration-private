@@ -1,0 +1,57 @@
+{
+  "package_id": "R97-FS-D7-PREVALIDATION-AUTHORITY-01",
+  "assigned_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "bcaea394-35ec-8331-968d-4d1b4fb8705b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+  "source_tree": "b51698b93ee3f5f06f4b9f79c726c25783bceb0f",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 主§9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13/F14 custody cross-reference"
+  ],
+  "state": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "patch": null,
+  "prior_partial_candidate": {
+    "commit": "0612ab043525cbd74b6cdd508e680f84993a606b",
+    "sha256": "e2ee3394f7c8c10071e71287cdb16f1cebad3f71a65245e76299de10f76bda65"
+  },
+  "archive": {
+    "encoding": "base64 -> xz tar",
+    "path": "evidence/R97-FS-D7-PREVALIDATION-AUTHORITY-01/core.b64",
+    "blob": "36bbfa8adbe3b6dfb19365ec94e20eb512075a9f",
+    "base64_bytes": 4048,
+    "bytes": 3036,
+    "sha256": "5694edef2a10a9e722d3ea66fc99d7c4884aa61a176bafe8e3976c5bb9cf0bc4",
+    "members": [
+      "audit.py",
+      "authority-audit.log",
+      "record.json",
+      "base-regression.log",
+      "partial-reapply.log",
+      "wire.log"
+    ]
+  },
+  "actual": {
+    "base_python": 130,
+    "partial_candidate_source_budget": 71,
+    "wire_vectors": 61,
+    "source_anchors": 13,
+    "ci_run": 46958046827,
+    "ci_jobs_success": 7,
+    "local_Rust": "NOT_RUN",
+    "native_fault_reboot": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "production_changes": 0,
+    "formal_closures": 0
+  },
+  "blockers": [
+    "Mounted request evidence lacks exact recovery watermark; grant alone is insufficient to distinguish new/current from stale or gapped request before writer I/O.",
+    "RESTORE also advances the same recovery watermark. A cached witness contract must cover its updates, not only FREEZE.",
+    "Compiler/Cargo 1.95.0 absent and static.rust-lang.org DNS failed; no new product RED/GREEN.",
+    "No second gate/ledger; main must coordinate any unlisted file or authority. Prior partial component candidate remains non-integrable."
+  ]
+}
