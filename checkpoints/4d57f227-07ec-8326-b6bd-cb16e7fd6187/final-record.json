@@ -1,0 +1,136 @@
+{
+  "round": "R86",
+  "phase": "END",
+  "run_id": "4d57f227-07ec-8326-b6bd-cb16e7fd6187",
+  "previous_run": "68e7f5ad-8670-832f-a696-0071c95102ab",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "base": "f717ee01876014e1e87a70aa6028b35aca74859a",
+  "head": "3aeaf27d2e53537257d0524f0e1a3b349d2fd497",
+  "head_tree": "69e2ad884916bddc74a2b452e1b7477b81313776",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "verified_manifest_entries": 19,
+    "docx": 16,
+    "zip_members": 400,
+    "mapped_blocks": 984,
+    "tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127,
+    "coverage": "HOST82 FIXTURE45 GAP0, formal NOT_RUN",
+    "checksum_manifest_sha256": "b00a3f60efb194257327f94c31d9356acbcb569e0855b5e057df9c5b919879cc"
+  },
+  "L1_new_merges": 1,
+  "L2_new_merges": 0,
+  "L3_new_closures": 0,
+  "HAL": {
+    "pr": 168,
+    "merge": "3aeaf27d2e53537257d0524f0e1a3b349d2fd497",
+    "tree": "69e2ad884916bddc74a2b452e1b7477b81313776",
+    "ci_runs": [
+      46847772442,
+      46847762529,
+      46856435896
+    ],
+    "each": "7/7",
+    "replay": {
+      "prior_original_bad_accept": 6,
+      "prior_candidate_legal_boot": 14,
+      "prior_candidate_expected_reject": 32,
+      "invalid_fixtures_excluded": 2
+    },
+    "native_rerun_this_round": 0,
+    "physical": "NOT_RUN",
+    "source_artifact": 15587374387,
+    "source_digest": "085c922a1e7a24d7e1ce088c215ae99fbae8081d564dddd41f09172faa203d79"
+  },
+  "F15": {
+    "scope": "historical PCAP and raw-input independent byte-level verification, not new QEMU run",
+    "private_commit": "7568acb6c2f6a4643a5cfee09dfa6d0a9eb4ac2f",
+    "archive_sha256": "44110e0b34b0da6fc916ce163a5850a9b325e2ec8b90b594bf227644309ebd27",
+    "captured_bytes": [
+      512,
+      512
+    ],
+    "mutant_offset": 511,
+    "recorded_online_verdicts": [
+      "PASS",
+      "PASS"
+    ],
+    "full_archive": "pending",
+    "new_production_patch": false
+  },
+  "F14": {
+    "artifact": 15588111431,
+    "internal_hashes": "10/10",
+    "boot_work_ns": 11888,
+    "boot_overhead_ns": 28448,
+    "boot_irqoff_ns": 40336,
+    "target_work_ns": 912,
+    "target_overhead_ns": 2624,
+    "target_irqoff_ns": 3536,
+    "bridge_overruns": 4,
+    "bridge_max_elapsed_ns": 9536096,
+    "policy_lock_budget_verified": false,
+    "resident_overrun_notice_in_this_capture": false,
+    "physical": "NOT_RUN"
+  },
+  "dispatch": {
+    "pr": 169,
+    "commit": "697f48a7fd6481f82adc2b45371500cd61374d98",
+    "tree": "97fd70176afa086e6d7df99ce331e5127b5fc637",
+    "blob": "2bd1ee6c4e57615252b4f6f0a0d9238a7f22bc4b",
+    "packages": 82,
+    "active": 21,
+    "paths": 58,
+    "authority_descriptions": 22,
+    "dag_edges": 61,
+    "dag_nodes_including_main_milestones": 85,
+    "preimages": 10,
+    "ci_runs": [
+      46858050102,
+      46858038274
+    ],
+    "each_at_last_check": "3/7",
+    "state": "PROPOSED_UNTIL_MERGED",
+    "scope": "scheduling only; 3 added and 2 extended"
+  },
+  "host_new_tests": {
+    "passed": 183,
+    "failed": 0,
+    "ignored": 0,
+    "modules": 6
+  },
+  "physical": {
+    "package": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+    "private_commit": "f8d765290a68eb5a26c8bb0cb65106595d314680",
+    "reassembled_parts": 7,
+    "bytes": 14404,
+    "sha256": "cfbe94566978eacd46fd53affebd722573c634921d851af9b2d52c04f21dd63b",
+    "raw_probe_and_uart_hashes": "2/2",
+    "remaining": "complete patch chain and internal archive audit, full regression TIMEOUT in worker, desktop cleanup and forced terminal native evidence; HOLD"
+  },
+  "F12": {
+    "private_commit": "79b354e016b064bf5de775ecf9ccb5dbead48fcc",
+    "parts": 4,
+    "bytes": 7956,
+    "sha256": "509744fd813155a30e21dbd9510270364e38ff6e4254417e8fc9540bbb80b7d8",
+    "state": "HOLD_DIAGNOSTIC_ONLY_DO_NOT_INTEGRATE"
+  },
+  "single_machine": {
+    "historical_cluster_tracked_files": 89,
+    "legacy_feature_paths_remaining": true
+  },
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "No new Rust compilation or QEMU execution this round; previous raw HAL replay independently audited.",
+    "Private physical/F12 archive outer bytes verified, internal archive member and candidate patch chain not fully consumed.",
+    "PR169 CI incomplete, dispatch not active.",
+    "Daily approval and cancelled extra coordinator conditions not restored."
+  ],
+  "next": "Verify PR169 final exact CI and merge if eligible; consume remaining physical candidate bytes and resolve F12 HOLD; advance assigned D07/FP/redo/F15/service scopes only after activation."
+}
