@@ -1,0 +1,91 @@
+{
+  "round": "R85",
+  "phase": "END",
+  "run_id": "68e7f5ad-8670-832f-a696-0071c95102ab",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "base": "7eca52cda327e47058c6b6a0fa4558b037819e4a",
+  "head": "f717ee01876014e1e87a70aa6028b35aca74859a",
+  "head_tree": "5e44fe4386a9407538243b3d8b0c51898906aad9",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": {
+    "verified": 19,
+    "docx": 16,
+    "zip_members": 400,
+    "mapped_blocks": 984,
+    "tables": 129,
+    "heading_index": 218,
+    "formal": "NOT_RUN"
+  },
+  "L1_new_merges": 1,
+  "L2_new_merges": 0,
+  "L3_new_closures": 0,
+  "F15": {
+    "pr": 167,
+    "merge": "f717ee01876014e1e87a70aa6028b35aca74859a",
+    "red_assertions": 8,
+    "green": 5,
+    "combined": 193,
+    "native": [
+      "original 511 incorrect accept",
+      "candidate 511 correct reject",
+      "candidate 512 accept"
+    ],
+    "runs": [
+      46837714475,
+      46837704266,
+      46846454257
+    ],
+    "initial_failure": "git checkout network exit 128, 5/7",
+    "final_each": "7/7"
+  },
+  "HAL": {
+    "pr": 168,
+    "head": "66ee4dca41ae43b2c9bdb147878c927cbdca7d84",
+    "tree": "69e2ad884916bddc74a2b452e1b7477b81313776",
+    "patch_sha256": "77af06ff03b0d8d924bc59ab38f6a10ab76064c3ddda9bd42d9f535cd220adeb",
+    "red": {
+      "pass": 52,
+      "fail": 6
+    },
+    "green": [
+      58,
+      58,
+      58
+    ],
+    "native": {
+      "original_incorrect_accept": 6,
+      "candidate_legal_boot": 14,
+      "candidate_correct_reject": 32,
+      "invalid_fixture_attempts": 2
+    },
+    "ci": 46847772442,
+    "status": "draft, exact-source success, others pending",
+    "physical": "NOT_RUN",
+    "historic_binary": "unavailable; new independent reproduction"
+  },
+  "F14": {
+    "artifact": 15582628356,
+    "cpu0_ns": 1052032,
+    "startup_lock_ns": 28368,
+    "irq_off_ns": 40560,
+    "target_lock_ns": 4192,
+    "bridge_overruns": 3,
+    "bridge_observations": 4,
+    "bridge_max_elapsed_ns": 7679424
+  },
+  "evidence": {
+    "name": "CyxDev-R85-evidence.zip",
+    "bytes": 515817,
+    "sha256": "10ce8024b355dae22a5a77c791e1916ed6fd8ee8899ec9cd1728fa6ff595932f",
+    "members": 559,
+    "verified": 558,
+    "record_sha256": "0c8e55d3c51e67edd873da5ac70ae2cc4ae12a2c3ed417caf4e2286d91239f7e"
+  },
+  "remaining": [
+    "HAL full CI; physical and signed production not run",
+    "R84 physical candidate archive and patch chain independent replay; desktop retirement scheduling remains unresolved",
+    "F12 HOLD; F13 native wiring",
+    "F14 overrun",
+    "complete declustering and all formal gates"
+  ]
+}
