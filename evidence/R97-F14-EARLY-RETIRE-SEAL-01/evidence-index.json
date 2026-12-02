@@ -1,0 +1,57 @@
+{
+  "package_id": "R97-F14-EARLY-RETIRE-SEAL-01",
+  "classification": "SELECTED_RAW_DIAGNOSTIC_WITNESSES_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "b9aac0ff-c2bc-832a-b861-e7c0e0796ccc",
+  "repository": "cyllor/CyxiaOS",
+  "elf_source_commit": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "observed_head": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F11 CPU0 100ms accounting",
+    "F12 3.2/3.5",
+    "F14 8.14/10",
+    "F15 11.6/11.6.1"
+  ],
+  "archive": {
+    "file": "selected.tar.xz.b64",
+    "decoded_bytes": 3308,
+    "sha256": "6514d1081f0d568beaff378201d7a7eaef4ea6985bff8cc403c2c4510e8e6190",
+    "files": {
+      "ev/recover-a/result.json": {
+        "bytes": 1119,
+        "sha256": "640c89831956e018ab50e0cac94a2880f652f6f9d72cb3502983430dddfeb818"
+      },
+      "ev/recover-a/rsp.jsonl": {
+        "bytes": 3943,
+        "sha256": "0ba417dd0a2c8fdadef35148f22c18c8d55bcc30b35de05128137d61fa380924"
+      },
+      "ev/recover-a/qmp.jsonl": {
+        "bytes": 1796,
+        "sha256": "b67da9bd8305a625d5aeb74ade378c473a3b9cee03bec846a6924ba1bd7b538d"
+      },
+      "ev/recover-a/serial.bin": {
+        "bytes": 4476,
+        "sha256": "4410f5b08f690ede4ade4cd83013ff02333b1516dddebbb9898739081af7405e"
+      },
+      "ev/recover-a/first-stop-registers.hex": {
+        "bytes": 537,
+        "sha256": "1bb200cfecae494d71ae9b9bf5deddbe871ee06aa28ddea495dbecfdf6b69750"
+      },
+      "ev/recover-a/g-registers.hex": {
+        "bytes": 537,
+        "sha256": "744c7cb1813d0f0c96193a8d91af2421771d6c17b2f0f6faf67b55a68e2d9b61"
+      },
+      "ev/replay.json": {
+        "bytes": 508,
+        "sha256": "fffc4268af187a7b5b5d25b3ea028e654a88f4a1b7482f56ea2d4e9a95995cd1"
+      }
+    }
+  },
+  "trace": {
+    "bytes": 266240,
+    "sha256": "0d02ffb6cbcba757f64f8b8db407880693d4792d13b12b5bc72ad2b7e717854e",
+    "custody": "not included in selected archive"
+  },
+  "limitation": "Original seven debug captures lost in environment reset; recover-a is a new actual eighth capture. Debug stops perturb timings; no formal proof. Full recovery ZIP not uploaded to private branch. No production patch."
+}
