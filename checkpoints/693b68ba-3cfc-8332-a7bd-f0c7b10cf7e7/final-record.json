@@ -1,0 +1,127 @@
+{
+  "round": "R96",
+  "stage": "END_PENDING_CI",
+  "version": "V0.30.1 DRAFT",
+  "started_at": "2026-12-02T19:54:41.987097Z",
+  "observed_at": "2026-12-02T20:03:53.483Z",
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "originals_sha256_match": 19,
+    "docx_parsed": 16,
+    "docx_members": 400,
+    "migration_blocks": 984,
+    "technical_tables": 129,
+    "headings": 218,
+    "stable_ids": 127,
+    "manifest_sha256": "b00a3f60efb194257327f94c31d9356acbcb569e0855b5e057df9c5b919879cc"
+  },
+  "base": "329761b8b1c062a1b6f9d38c864d5e1033030ade",
+  "dev_head": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "rulesets": {
+    "dev": 28390443,
+    "target": 28390350,
+    "active": true,
+    "bypass": false
+  },
+  "pr181": {
+    "status": "L1_MERGED",
+    "head": "6917b1bd9816d338e45a9cf5da2470f72730ee62",
+    "merge": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+    "tree": "b51698b93ee3f5f06f4b9f79c726c25783bceb0f",
+    "source_artifact": 15643337589,
+    "pre_merge_ci": [
+      46948856657,
+      46948769690
+    ],
+    "pre_merge_jobs": "14/14 success",
+    "post_merge_ci": 46958046827,
+    "post_merge_jobs": "4/7 success; remaining pending",
+    "r95_archive_sha256": "fe873559fc87b1b320afa74345831de821eddccc1a79de9d6374000338e75270",
+    "replay": {
+      "cases": 24,
+      "valid": 4,
+      "old_invalid_accepted": 10,
+      "new_invalid_rejected": 10,
+      "uart_frames": 174,
+      "qmp_pairs": 1444,
+      "new_qemu_runs": 0
+    },
+    "debt": "signed production, x86 runtime, physical; unrelated HAL identity/timer observations"
+  },
+  "pr180": {
+    "status": "DRAFT_PENDING_EXACT_CI",
+    "old_head": "f831c794be6331eaf20f254c9913d8d6bba1e879",
+    "new_head": "e0877a7b866629f65e0fcd122fc452db0c591eac",
+    "base": "c3d7d64bee19a48ba58da452cbec0c937800cf1c",
+    "tree": "d656b4f9fc5cbe7d81d8925f954548efc8f7ec3e",
+    "patch_sha256": "c6726efcf870f46d12ea678babb62e332444b3bc942308acf9e12b0a2ea9e03f",
+    "patch_bytes": 1998,
+    "files": [
+      "tools/test_v0301_role_recovery_identity.py",
+      "tools/verify_v020_role_recovery.py"
+    ],
+    "max_window": 184467440737,
+    "red": {
+      "exit": 1,
+      "negative_subcases": 3
+    },
+    "green": {
+      "exit": 0,
+      "tests": 11
+    },
+    "regression": {
+      "exit": 0,
+      "tests": 212
+    },
+    "new_ci": 46958344838,
+    "new_ci_jobs": "3/7 success; remaining pending",
+    "debt": "role/generation/window producer identity and actual timing proof not closed"
+  },
+  "f14": {
+    "artifact": 15642303395,
+    "internal_hashes": "10/10",
+    "boot_lock_ns": 51328,
+    "boot_irqoff_ns": 64016,
+    "target_lock_ns": 2624,
+    "bridge_max_elapsed_ns": 8579168,
+    "bridge_overruns": 4,
+    "policy_lock_budget_verified": false,
+    "physical": "NOT_RUN"
+  },
+  "coverage": {
+    "exit": 0,
+    "host": 82,
+    "fixture": 45,
+    "gap": 0,
+    "legacy_paths": 89,
+    "deleted": 0
+  },
+  "increments": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "blockers": [
+    "No local Rust/QEMU toolchain this round; historical QEMU raw replay only",
+    "PR180 exact new CI pending",
+    "R94 network candidate explicitly integrable=false; signed boot failed before network ready; full private archive not yet replayed",
+    "D7 partial candidate explicitly not standalone integrable",
+    "F12 root identity binding, higher-epoch redo continuity, and formal evidence gaps",
+    "First PR180 ref check stale base; recovered by comparing actual branch and common-parent trees; no force or stale write",
+    "Unscoped staged diff check compared reconstructed index against empty base; scoped incremental diff check passed"
+  ],
+  "next": [
+    "Verify 46958046827 and 46958344838",
+    "Recheck PR180 candidate exact tree and CI before any merge",
+    "Combine explicit network outcomes with PR178 only after complete evidence and custody tests",
+    "Continue D7, F12/F13, HAL remaining identities, F14, de-clustering"
+  ],
+  "automation_changes": 0
+}
