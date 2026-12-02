@@ -1,0 +1,70 @@
+{
+  "package": "R80-F14-IRQ-INTERVAL-D05-HOST-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "95fc08d2-d434-8332-8c62-2a4d534ce8f9",
+  "classification": "DIAGNOSTIC_SELECTED_RAW_WITNESS_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "481ad30006c926a557f94e89245ddc01238ef89b",
+  "tree": "79e2a8ea87430fb17301c386d3f4357c2efa7e28",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "ci_run": 46806208969,
+  "artifacts": [
+    15569320399,
+    15569071235,
+    15568796883
+  ],
+  "files": [
+    {
+      "path": "irq-part-00.b64",
+      "bytes": 2400,
+      "sha256": "2a4ce9967dede54893226f016552a3dc5ad8df9d8ee670aac843baa982c9bd66",
+      "blob": "51c7b095083293788cf6814aa00352f6d65e4745",
+      "match": true
+    },
+    {
+      "path": "irq-part-01.b64",
+      "bytes": 2400,
+      "sha256": "c15bdb78c46f23396119778cc2eeda0579c3f6f202440eb6dad5ff26dbdcd6e5",
+      "blob": "c592755c7f3fe8d69c1a42aa4aeca466e1b54d31",
+      "match": true
+    },
+    {
+      "path": "irq-part-02.b64",
+      "bytes": 2400,
+      "sha256": "70002cd2a6a01ab98005ffab7758a8439daab11781a6206d72e9c493e1f8cdfc",
+      "blob": "56e2ce48b8ff1154bd80983470cf86d2a3d60b81",
+      "match": true
+    },
+    {
+      "path": "irq-part-03.b64",
+      "bytes": 2400,
+      "sha256": "fceb532421902706a593d6ef2f572122f7e3ebe64aa73e4372d5d79eb71ec15c",
+      "blob": "ae5fad33d41c550527ceba62234ceea08525d2a5",
+      "match": true
+    },
+    {
+      "path": "irq-part-04.b64",
+      "bytes": 72,
+      "sha256": "cff35ce4f982bccdf9fcb116d82fe3d179745d098fcbb98b662a19d8db95499c",
+      "blob": "d2fb142c521a479e92cab4366ade4b9c185324fc",
+      "match": true
+    },
+    {
+      "path": "focus-private.json",
+      "bytes": 2574,
+      "sha256": "24aa10478d30f4707e74e7c84b08daab3be82b108d015d9d51e4f641fcea61ed",
+      "blob": "77df01e3ce182263d9de49334cabff9c551f73b0",
+      "match": true
+    }
+  ],
+  "archive": {
+    "decoded_bytes": 7252,
+    "sha256": "cc4b690ffaa061e11775b965caf4e8b4597b94d7897188a675af4ce2969f0142",
+    "format": "concatenate irq-part-00.b64 through irq-part-04.b64 in numeric order, then base64 decode and tar -xJf",
+    "replay": "python -B ev/irq_interval_replay.py ev/shared1",
+    "scope": "complete shared1 raw run with all four stopped memory dumps, QMP, UART, report and independent replay; expected interval n=232/233/217, ack_overruns=4/3/7, completion_overruns=31/26/76"
+  },
+  "host_witness": "selected actual events and full one initial/final 99-byte receipt, not a complete host trial",
+  "missing": "other three IRQ runs, full host raw CSVs, pilot logs, CI native-page and lock evidence, full identity and test logs remain in complete local evidence ZIP; no production patch, not a formal proof",
+  "safety": "no public writes, no new production assignment, no budget change"
+}
