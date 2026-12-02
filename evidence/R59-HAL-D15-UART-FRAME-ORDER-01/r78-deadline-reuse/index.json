@@ -1,0 +1,58 @@
+{
+  "schema": "cyxia-diagnostic-archive-v1",
+  "package_id": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "diagnostic_id": "R78-HAL-D15-DEADLINE-REUSE-DIAG-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "base_head": "d8f7269939fe66855aeb904e2abf0a11b9ba0000",
+  "base_tree": "64443aa7064f3062868a2a2bf3be28730cb07be7",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 8.15 D15",
+    "F01 13.13-13.13.1",
+    "F08 device boundary",
+    "F14 8.14/10"
+  ],
+  "scope": "Read-only host diagnostic; synthetic clock/MMIO; no production patch, no native or physical pass. Full diagnostic commands, source, raw logs, manifest, failures included. Separate local full archive also includes mapping-only coverage JSON.",
+  "archive": {
+    "name": "R78-private-diagnostic.tar.xz",
+    "bytes": 10636,
+    "sha256": "1a621b2ab04548d1f9ac9c078b39eabeae95f1f341d478b81b03bc58bc4c8525",
+    "segments": [
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r78-deadline-reuse/part-00.bin",
+        "blob": "9ec2ac49d2272944b981ea5243e1df02c20981ac",
+        "sha256": "cc7dcea8e67018552b2a3b857d5c33259ce6b4ef1f4e7d3587cdc229ab8d483b",
+        "bytes": 2400
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r78-deadline-reuse/part-01.bin",
+        "blob": "aa43eaf1094691caf34c2dd9b402dabfcd8c6b58",
+        "sha256": "205ed3dad074cf57d4a72ce70746955f656baa2b728d48e01e59c4a6ca973831",
+        "bytes": 2400
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r78-deadline-reuse/part-02.bin",
+        "blob": "fd438a3f2c481f53e999a4781d91201a939520b6",
+        "sha256": "c3e991c3f4dee416212d8e9e058f0c301aaeca016d9fc7b7aa5dd6b90db2b6a5",
+        "bytes": 2400
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r78-deadline-reuse/part-03.bin",
+        "blob": "66acce5426afd9edff31c43dd9e92e7ce073c07c",
+        "sha256": "e5f2d8871dd1de31ab2a577543360d39b91617c8cd534c38902c3e8b13c9afe5",
+        "bytes": 2400
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r78-deadline-reuse/part-04.bin",
+        "blob": "c43be9dc03887dc8bd380975f5fc780c8a6817db",
+        "sha256": "c0dec8853b08bb4056938fc53f82aa2af72ddbef4d376b7548bb0b63ca171b57",
+        "bytes": 1036
+      }
+    ]
+  },
+  "local_full_archive": {
+    "bytes": 34276,
+    "sha256": "d94035f3f11b4e9800ca06a9fdc2d27ceed507cae2cae44853653f2c7b85b2c3"
+  },
+  "status": "HOST_DIAGNOSTIC_ONLY_SHARED_OWNER_PENDING"
+}
