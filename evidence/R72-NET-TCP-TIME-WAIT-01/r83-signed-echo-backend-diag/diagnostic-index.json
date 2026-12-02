@@ -1,0 +1,28 @@
+{
+  "package_id": "R83-NET-SIGNED-ECHO-BACKEND-DIAG-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "39647d112d3bab14e47b2d4033c3a140b6412d36",
+  "base_tree": "dc6a352ae98c89292f548e56cd5b93b297036cd0",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "patch": null,
+  "archive": {
+    "path": "core.tar.xz",
+    "bytes": 4252,
+    "sha256": "13665afa333aa5871862ddba5e8f20b64cf3aac5204183236dcf0383f21c8470",
+    "git_blob": "030f59860a21c7977c8b1ceec7fdf183d072c6e0",
+    "members": 13
+  },
+  "scope": "Read-only baseline diagnostic; direct 2048-byte host EIO reproduced, two signed resident ready observations with TCP ACK of TLS initiation but handshake timeout; no authenticated flow. Core includes raw UART, host read logs, raw direct trace, buffered trace prefix, derived TCP headers and verdicts. Full local archive includes all other raw evidence and reproducer. No product patch.",
+  "full_local_archive": {
+    "bytes": 88244,
+    "sha256": "31f2095e923b7a3dcffec5249921cb05c6cd743c77c30bfab28cdd0b1325536e"
+  },
+  "regression": {
+    "passed": 482,
+    "failed": 0,
+    "ignored": 0
+  },
+  "formal_closures": 0
+}
