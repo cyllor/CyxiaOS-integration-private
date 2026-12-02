@@ -1,0 +1,51 @@
+{
+  "round": "R80",
+  "date": "2026-12-02",
+  "development_base": "752ec03725e8a7337ce0df91cda37431964cdd76",
+  "development_head": "481ad30006c926a557f94e89245ddc01238ef89b",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_check": {
+    "manifest_entries_verified": 19,
+    "docx": 16,
+    "zip_members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "clause_index": 218
+  },
+  "integration": {
+    "pr": 162,
+    "head": "9e1245500213db25f50490c48c341f359fe14864",
+    "tree": "79e2a8ea87430fb17301c386d3f4357c2efa7e28",
+    "pr_ci": 46800715546,
+    "push_ci": 46800689241,
+    "ci_success": 14,
+    "post_merge_ci": 46806208969,
+    "post_merge_state": "in_progress",
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "f14": {
+    "artifact": 15566423768,
+    "sha256": "c50de9f540da7e97f086a717c0d9a5eefb4cef81c381120abf14528a60a5b981",
+    "target_lock_overhead_ns": 2512,
+    "target_lock_work_ns": 896,
+    "target_irq_off_ns": 3408,
+    "bridge_overruns": 4,
+    "bridge_max_elapsed_ns": 8188720,
+    "policy_lock_budget_verified": false,
+    "resident_overrun_notice": "not observed in this capture; not proof of compliance"
+  },
+  "vendor": {
+    "pr": 160,
+    "local_tree": "cc768a301d9a9db6d2f3b91d41583fc88baafbca",
+    "python_regression": 104,
+    "expanded_tests": 24,
+    "expanded_failures": 5,
+    "reason": "real Cargo is required; no Cargo in this environment",
+    "state": "local candidate; unmerged"
+  },
+  "next": "Complete vendor cache validation, examine remaining candidates and production integration; F14 budget and phase attribution still open.",
+  "formal_status": "DRAFT; G0 pending; G1 NOT_READY; G4-QEMU/G5-ARCH NOT_RUN"
+}
