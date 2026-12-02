@@ -1,0 +1,65 @@
+{
+  "package_id": "R95-F14-JOINT-BUDGET-UNSEALED-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "DIAGNOSTIC_SELECTED_RAW_WITNESS_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "latest_observed_head": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+  "tree": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F11 CPU0 budget; F12 3.2/3.5; F14 8.14/10/10.1; F15 11.6/11.6.1; SAD-00",
+  "elf_sha256": "df81986d92ee99d7b624b29bda2c8c4f3b918888d2334cc17bf571df6d2391d4",
+  "qemu_sha256": "c77a09c985628cbb890d753f72449d65535361b7e670e4501d0afa72289922a5",
+  "seed_sha256": "c9c3f1c005129ba98e813948a066b7478c9dc42aa5b6bd7fa140080b3a408cda",
+  "encoding": "base64 ASCII, no newline",
+  "encoded_length": 5728,
+  "encoded_sha256": "5ac15fa5f1a70daf693267e85e2abd11f0959855fe00bf9457f36bee84b623a2",
+  "archive_length": 4296,
+  "archive_sha256": "661764dd0ec56cb090042a3b790a24ea77eb62e7f3ef63c72c631de71e248656",
+  "files": {
+    "ev/joint-a/cpu0-budget-trace.bin": {
+      "length": 266240,
+      "sha256": "396efc6bc301d494fb881d5307837e212b79bbea19ee61893025715aaf050c2b"
+    },
+    "ev/joint-a/serial.bin": {
+      "length": 2261,
+      "sha256": "a640b95d01a31e06ae24e58a170fd1ce2d8c55d8a2d81c89d16bc45c29cb21ae"
+    },
+    "ev/joint-a/qmp.jsonl": {
+      "length": 2292,
+      "sha256": "24e637e32bef5c1f7aed07fbef7457d1922c2dcffa3e40a531cbd4feec99c8f2"
+    },
+    "ev/joint-a/verification.json": {
+      "length": 566,
+      "sha256": "f33c6db41aa6698233d4878701bba965e031bb3beae877a6b1d387670c496a98"
+    },
+    "ev/joint-b/serial.bin": {
+      "length": 4481,
+      "sha256": "f36f51a4dcda67ecb853c13533c8926eefeb84950775f9d34fccc3523c7b8fd3"
+    },
+    "ev/joint-b/qmp.jsonl": {
+      "length": 1967,
+      "sha256": "31f3f59c9ff50613d15f0c5febd06fbbad83a480907245a401f688edf112158f"
+    },
+    "ev/joint-b/verification.json": {
+      "length": 566,
+      "sha256": "f33c6db41aa6698233d4878701bba965e031bb3beae877a6b1d387670c496a98"
+    },
+    "ev/unsealed-replay.json": {
+      "length": 3647,
+      "sha256": "3870cc95a3cbb16c9abbce0c1a88499109b2e01c7a8665a1d3b41cfa1a3f5236"
+    }
+  },
+  "missing_from_private_focus": [
+    "B raw CPU0 trace (sha256 1a13da1976458b20c681fe81222c00c07fd9c203c35180278e9a56fee71b2940)",
+    "both shared IO queues/probes",
+    "compiled fixture/ELF",
+    "sparse complete disk snapshots",
+    "independent scripts and test logs; available in full downloadable evidence ZIP"
+  ],
+  "full_zip_sha256": "4b9fd910d32b85293b1a621656bf84efc2d715ef72aa6692e03ef21a0b324258",
+  "run_a": "cache=none: BLOCK_IO_ERROR read, SECURE_DEGRADED signed_media_unavailable, exit 1",
+  "run_b": "cache=writeback contrast, media recovered, role fence operation Exhausted, exit 1",
+  "strict_trace": "both unsealed rejected; diagnostic nonzero slots not seal",
+  "formal_proof_count": 0
+}
