@@ -1,0 +1,82 @@
+{
+  "round": "R89",
+  "base_head": "d9aa3f82bab439e65775586487a5076a6300d760",
+  "base_tree": "39627b5dac63487b0eeae81b5e02f15e422a0c47",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_sha_matches": 19,
+  "docx_crc_members": 400,
+  "prior_pr171_post_ci": {
+    "id": 46881221319,
+    "success": 7
+  },
+  "new_prs": [
+    {
+      "number": 172,
+      "head": "1832df0621516c08c7d1acfcca82f9aa453d3b70",
+      "tree": "7bf1f03cc0d1fff0cd8ac1f9a381e3b3559995e3",
+      "tests": 205,
+      "replays": 15,
+      "runs": [
+        46889415425,
+        46889402073
+      ]
+    },
+    {
+      "number": 173,
+      "head": "3f81ec31cab8672477f41eaf8ac5e52255273b98",
+      "tree": "4a74b8fb12a4d419a1ce27828fddbc64d1ec85d9",
+      "runs": [
+        46889793006,
+        46889782803
+      ],
+      "state": "PROPOSED_UNTIL_MERGED"
+    }
+  ],
+  "last_ci": "each run 3 success, host/QEMU ongoing, summary pending; not eligible for merge yet",
+  "network": {
+    "package": "R89-NET-IDENTITY-CAP-01",
+    "state": "HOLD",
+    "tree": "c2b1e8c156721c1200ce14d0edd997c492f6382a",
+    "patch_bytes": 11713,
+    "patch_sha256": "0281c0b17eed169603dc152a7ea12612db3a191772d9218eea764f42b2076b77",
+    "patch_commit": "26db67f0c3ef7b82c508fa25aede35e84b596739",
+    "patch_blob": "d5d4a777b0189679d70d71c6f16dd26dd16002fb",
+    "patch_path": "checkpoints/f01543fb-2150-8321-a792-ee2890ea5c01/network-candidate.patch.xz.b64",
+    "xz_sha256": "1ff39b6f58f8678eb269486c4ad543ae0b35da0f5bac934e492638411ea2a9d4",
+    "red_exit": 101,
+    "reissued_red_exit": 101,
+    "green": 88,
+    "fmt": 0,
+    "arm_elf_build": 0,
+    "x86_tcp": 0,
+    "x86_tls_baseline": 101,
+    "x86_tls_candidate": 101,
+    "native_signed": "NOT_RUN"
+  },
+  "f14": {
+    "artifact": 15603166421,
+    "hashes": 10,
+    "boot_lock_ns": 27952,
+    "bridge_overruns": 4,
+    "bridge_max_ns": 8756048
+  },
+  "new_l1_merges": 0,
+  "new_l2_merges": 0,
+  "new_l3_closures": 0,
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "archive": {
+    "filename": "CyxDev-R89-evidence.zip",
+    "bytes": 106809,
+    "sha256": "3d48d93bcf3d41e9fc7b460abdf13f26c0ab18ff9ba0f1ad1774ac189a9ac95f",
+    "entries": 47,
+    "verified": 46,
+    "full_cross_task_visibility": "NOT independently verified"
+  },
+  "next": "Recheck PR172/173 CI and latest base; serial merge only if applicable evidence and exact checks pass. Preserve network HOLD until ownership active and signed native applicability resolved. F12/physical held; no legacy D07 caller promoted. Keep formal gates."
+}
