@@ -1,0 +1,88 @@
+{
+  "package_id": "R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01",
+  "assigned_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "6edcee49c99dcd8a7c8c7c11ee8087136eb1f678",
+  "source_tree": "58bb3d5ae9a4320f1d7dc513d191dc7deb8a2bd6",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 主§9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13 custody cross-reference"
+  ],
+  "state": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "changed_files": [
+    "crates/kernel-core/src/security/file_mount_v1.rs",
+    "crates/kernel-core/src/security/snapshot_mount_v1.rs",
+    "crates/kernel-core/src/security/snapshot_protection_tx_v1.rs"
+  ],
+  "patch": {
+    "archive_member": "component.patch",
+    "bytes": 7113,
+    "sha256": "e2ee3394f7c8c10071e71287cdb16f1cebad3f71a65245e76299de10f76bda65"
+  },
+  "archive": {
+    "encoding": "concatenate ordered ASCII base64 parts, decode, xz tar",
+    "bytes": 13532,
+    "sha256": "43734cc9f685903ee469fd3c250d6426972db93396e29af598ff69fb1d86a080",
+    "internal_manifest": "SHA256SUMS",
+    "members_index": "record.json",
+    "parts": [
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/full.b64.part-00",
+        "blob": "ea5e5bc8f71c1c9b2eafaa230ac72e3cf1aabeca",
+        "bytes": 4500
+      },
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/full.b64.part-01",
+        "blob": "0290425b0bb074a454f86c66b266835a73122fcd",
+        "bytes": 4500
+      },
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/full.b64.part-02",
+        "blob": "f8651ffbf50a8a639ebeca4b643acfa521383cf5",
+        "bytes": 4500
+      },
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/full.b64.part-03",
+        "blob": "a76b2d8e3fa031170fa0411e1d4f7fa731b0c008",
+        "bytes": 4500
+      },
+      {
+        "path": "evidence/R94-FS-D7-FREEZE-CUSTODY-COMPONENT-01/full.b64.part-04",
+        "blob": "1be31af7186aaf702667077539b8db45daf0c4b6",
+        "bytes": 44
+      }
+    ]
+  },
+  "actual": {
+    "base_build_exit": 0,
+    "candidate_build_exit": 0,
+    "red_exit": 134,
+    "red_failures": 7,
+    "green_exit": 0,
+    "green_failures": 0,
+    "cases": 9,
+    "invalid_request_controls": 27,
+    "adjacent": {
+      "passed": 24,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "full_lib": "TIMEOUT_COMPILATION",
+    "native_build": "NOT_RUN",
+    "native_fault_reboot": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "successful_media_writes": 0,
+    "flushes": 0
+  },
+  "blockers": [
+    "Native shared FILE_AUTH LIVE_VIEW linearization, BORROWED/MAINTENANCE/REBIND/CAS and deferred OPEN remain unmodified.",
+    "Early writer availability and prevalidation I/O failures not addressed; fresh independent OPEN positive path and durable settlement/reboot not proved.",
+    "Do not apply or integrate this partial patch alone. Preserve exact bytes for next authorized iteration."
+  ],
+  "formal_closures": 0
+}
