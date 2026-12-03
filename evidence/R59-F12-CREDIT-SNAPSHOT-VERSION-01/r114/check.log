@@ -1,0 +1,4 @@
+source anchors 12/12
+capacity projections 3002 root landing projections 3432
+version boundary examples 15; record-based headroom conserved
+scope: fixed registered universe, trusted gates, one successful root landing per record; no native proof or new capacity

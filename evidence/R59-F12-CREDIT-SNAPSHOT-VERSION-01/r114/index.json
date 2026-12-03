@@ -1,0 +1,39 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R114-F12-ROOT-FALLBACK-CAPACITY-BOUND",
+  "state": "READ_ONLY_DIAGNOSTIC_NOT_NEW_CANDIDATE",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "base_tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+  "candidate_tree": "58a74eca6293a725188d936ba3327567d14e5668",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.1",
+    "F12 7.5.2",
+    "F12 7.5.6"
+  ],
+  "source_artifact": 15722123177,
+  "source_artifact_sha256": "add061b5814f075bcfaf2186c08ffc14430edd5ed95815bfc250a097797b854b",
+  "prior_patch": {
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "reference": "9cefce7a0e59197719c781460fe9bc7069119ebb:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json"
+  },
+  "command": "python -B check.py (cwd: exact source + prior patch; check.py is external read-only diagnostic)",
+  "exit_code": 0,
+  "files": [
+    {
+      "path": "check.py",
+      "bytes": 1949,
+      "sha256": "6f794b24f644477e4ca751a1894d4088d144d704988420bf197da600f9a15a44",
+      "blob": "a56d9e85ef7689ba47c2bda0c998446576ccb06e"
+    },
+    {
+      "path": "check.log",
+      "bytes": 260,
+      "sha256": "e5900bcabaa628720ae6e0204d86f1aafd793e385f1ac096fb6b597fb5526689",
+      "blob": "c631bc27cb04d5b5047c47bb166bbb1e13063945"
+    }
+  ],
+  "limits": "Arithmetic projection conditional on fixed initial inventory, exact IDs, trusted gates; no full-inventory, physical, native, model proof or Rust rerun; no production changes. Candidate remains HOLD."
+}
