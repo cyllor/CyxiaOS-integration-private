@@ -1,0 +1,139 @@
+{
+  "package_id": "R113-FS-D7-NATIVE-GATE-BRIDGE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "2edaf905-8dcc-832d-b0c0-52f52833c312",
+  "dispatch": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "status": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "c4320a86043a503d72635c38bb6515c4a07ed68f",
+  "base_tree": "9a96cd7fd35f1ff0df7a7cac1445f0e42edfdfbd",
+  "candidate_tree": "ae47cca61ee47b77798da24d981fb29760fc23d5",
+  "base_ci": [
+    47121856404,
+    47126121783
+  ],
+  "source_artifact": 15731707011,
+  "source_sha256": "f137bdf82722e346bf2c0521056ce2d5f99bca677526164d89ce544529d1aad4",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 §9.10.1/9.10.2",
+    "F05 §9.6.1 SEC-F11",
+    "F13 §2.5.1",
+    "F14 §10.1"
+  ],
+  "preimages_matched": 11,
+  "new_product_patch": null,
+  "prior": {
+    "commit": "63f90e89f549d95c6acef033f1774483a7c03e93",
+    "manifest": "evidence/R112-FS-D7-PRECOMMIT-FREEZE-EXECUTION-CUSTODY-01/diagnostic-manifest.json",
+    "patch_sha256": "f11752cc0be7b7ee96ca9fda7f0b2994afc87c1c3a75e51c488e7742571555df",
+    "size": 48220
+  },
+  "archive": {
+    "size": 8016,
+    "sha256": "619a3819dcbf4bbbe8918daa66ecb5542292d984e8994158bc27c706680b2cca",
+    "encoding": "Concatenate ordered ASCII parts including line separators, base64 decode, tar -xJf. Verify internal SHA256SUMS. Contains complete standalone gate_bridge.rs, synthetic media builder, original bridge stdout/build/exit, exact tree identity and reproduction script (commands executed separately).",
+    "parts": [
+      {
+        "path": "evidence/R113-FS-D7-NATIVE-GATE-BRIDGE-01/core.b64.part-00",
+        "size": 3501,
+        "git_blob": "f1a7c5685f40071b7bbc0cb92db4cb850ee329dc"
+      },
+      {
+        "path": "evidence/R113-FS-D7-NATIVE-GATE-BRIDGE-01/core.b64.part-01",
+        "size": 3501,
+        "git_blob": "c2fdb83ca005ff3374b71c4fac91ea28c48ad368"
+      },
+      {
+        "path": "evidence/R113-FS-D7-NATIVE-GATE-BRIDGE-01/core.b64.part-02",
+        "size": 3501,
+        "git_blob": "8aabf451befbbfc91a15e0b4d0c684ece75c8acd"
+      },
+      {
+        "path": "evidence/R113-FS-D7-NATIVE-GATE-BRIDGE-01/core.b64.part-03",
+        "size": 188,
+        "git_blob": "b9942321088e25f78ea0dbd8a7f356e1b3d4b4c2"
+      }
+    ]
+  },
+  "results": {
+    "bridge": {
+      "exit": 0,
+      "assertions": 9,
+      "gate_mismatches": 4,
+      "labels": [
+        "borrowed",
+        "rebind_borrowed",
+        "capacity",
+        "capacity_borrowed"
+      ],
+      "host_4k_writes": 24,
+      "sync_data": 8,
+      "reopens": 9,
+      "scope": "real production core + source-extracted native gate, mocked CPU slot and reservation callback composition; no guest concurrency proof"
+    },
+    "namespace": {
+      "exit": 0,
+      "pass": 18,
+      "writes": 1284,
+      "sync_data": 858,
+      "reopens": 36
+    },
+    "regression": {
+      "exit": 0,
+      "core_pass": 769,
+      "core_fail": 0,
+      "core_ignore": 0,
+      "adjacent_pass": 8,
+      "adjacent_fail": 0,
+      "adjacent_ignore": 1
+    },
+    "signed_arm": {
+      "candidate_exit": 0,
+      "baseline_exit": 0
+    },
+    "qemu": {
+      "version": "10.2.2",
+      "artifact": 15690877296,
+      "sha256": "11ae2f6887aeef1fc45600410a1f2340c0fe39eef657c23fa059974ee4ed454c",
+      "candidate_elf": "516365d73eab71d1974c3bb169a38015f0f54d9373dd38335e258ff7cc883308",
+      "baseline_elf": "208bc5031c7cdf0c7a2a56692767493bd0b0261cac88090198c8c970c267b2b7",
+      "candidate_exit": 1,
+      "baseline_exit": 1,
+      "seed_and_both_scratch_sha256": "eed58883a4694f46ec254d655f332531803b71c808e8de1f6848f92bb7055779",
+      "serial": [
+        {
+          "path": "evidence/R113-FS-D7-NATIVE-GATE-BRIDGE-01/qemu-candidate-serial.txt",
+          "size": 685,
+          "sha256": "ce4c91b9e02751298a4378e0bb870ee432cfe8985eb7d94436eafc6b9f6c392c",
+          "git_blob": "59762d70da795256db5de45959d337e038db9043"
+        },
+        {
+          "path": "evidence/R113-FS-D7-NATIVE-GATE-BRIDGE-01/qemu-baseline-serial.txt",
+          "size": 685,
+          "sha256": "890d518c302caf708618d2be1d72c7cd97ad386f3b9caea25633b76de7ef21f7",
+          "git_blob": "1163a027dd18773691215e57242154708f7905c0"
+        }
+      ],
+      "failure": "signed resident fenced before file owner verification; SECURE_DEGRADED catalog_rejected; both before file workload; root cause not established"
+    },
+    "restart": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "new_x86": "NOT_RUN",
+    "new_product_red_green": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "full_attachment": {
+    "size": 62496,
+    "sha256": "c82899558bdc3a2484995ada8b901bd6fdb935652b1f045b9fe72b6ebc12c3e8",
+    "name": "R113-FS-D7-native-gate-bridge-complete.tar.xz",
+    "internal_hashes": 61
+  },
+  "limitations": [
+    "No new product source change. No production repair or formal closure claimed.",
+    "Candidate and baseline boot fail before file owner; no demonstrated guest file persistence/reboot. Host reopen does not replace device/physical proof.",
+    "Full auxiliary namespace regression, signed build logs, raw binary UART, independent cumulative patch and scripts remain in conversation attachment; private archive complete for new bridge diagnostic only. Cross-task whole evidence handoff incomplete."
+  ]
+}
