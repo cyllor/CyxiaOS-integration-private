@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "package_id": "R86-SINGLE-REDO-PRIMITIVES-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "tools/check_v13_boot_disk.py",
+    "tools/check_v13_disk.py",
+    "tools/local_redo_primitives.py",
+    "tools/run_v13_boot_evidence.py",
+    "tools/run_v13_boot_reboots.py",
+    "tools/test_boot_disk_consumers.py",
+    "tools/test_check_v13_boot_disk.py",
+    "tools/test_local_redo_primitives.py",
+    "tools/test_run_v13_boot_diagnostics.py",
+    "tools/test_v16_a12_outer.py",
+    "tools/test_v16_learning_pair.py",
+    "tools/test_verify_v13_boot_receipt.py",
+    "tools/v16_learning_pair.py",
+    "tools/verify_v13_a02.py",
+    "tools/verify_v13_boot_receipt.py",
+    "tools/verify_v16_a12.py"
+  ],
+  "patch_sha256": "120dce02495ac591d8f59ddd410e7b8f2aa123feee2152e6150ad56b6b58ddca",
+  "evidence_sha256": "c30269a2f7cae9d55934b05f57e1ae4950b52ac21f624e9a3892b0787b9e4e0f",
+  "tests": [
+    {
+      "command": "PYTHONPATH=tools:tests/host:. python -B -X pycache_prefix=<fresh-private-cache> -m unittest -v tools.test_v16_learning_pair.FrozenProducerProvenance tools.test_v16_a12_outer",
+      "exit_code": 0,
+      "source_tree_sha": "0aed83f819735615384c7b4578bf466e43412bfd",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools:tests/host:. python -B -X pycache_prefix=<fresh-private-cache> -m unittest -v tools.test_v16_learning_archive.ArchiveTests.test_saved_exports_are_exclusive_and_independent_replay_rejects_rehashed_tampering tools.test_v16_learning_archive.ArchiveTests.test_separate_offline_exports_roundtrip_tamper_and_capture_alias_refusal",
+      "exit_code": 1,
+      "source_tree_sha": "0aed83f819735615384c7b4578bf466e43412bfd",
+      "result": "FAIL"
+    },
+    {
+      "command": "PYTHONPATH=tools:tests/host:. python -B -X pycache_prefix=<fresh-private-cache> -m unittest -v tools.test_v16_learning_archive.ArchiveTests.test_saved_exports_are_exclusive_and_independent_replay_rejects_rehashed_tampering tools.test_v16_learning_archive.ArchiveTests.test_separate_offline_exports_roundtrip_tamper_and_capture_alias_refusal",
+      "exit_code": 1,
+      "source_tree_sha": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+      "result": "FAIL"
+    }
+  ]
+}

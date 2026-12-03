@@ -1,0 +1,56 @@
+{
+  "state": "HOLD_DO_NOT_APPLY",
+  "candidate_id": "R93-SINGLE-REDO-FROZEN-A12-PROVENANCE-01",
+  "package_id": "R86-SINGLE-REDO-PRIMITIVES-01",
+  "task_id": "Automation_8001a86224148191b7111f2d84ee2559",
+  "original_base_sha": "4c3fab29554e774bc851469741e3a80957e3b026",
+  "original_base_tree": "164d5c5c5af306a93f62298745746bfa2d5f0307",
+  "original_candidate_tree": "0aed83f819735615384c7b4578bf466e43412bfd",
+  "design_refs": [
+    "SAD-00 主§1.1/1.3/1.4",
+    "F05 主§9.2–9.5",
+    "F06 主§9.8–9.10",
+    "F15 proof source identity"
+  ],
+  "authority": "read-only generic local CRC/redo parser extraction; no ABI/schema/G1 change",
+  "files": [
+    {
+      "path": "candidates/R86-SINGLE-REDO-PRIMITIVES-01/patch.diff",
+      "bytes": 72115,
+      "sha256": "120dce02495ac591d8f59ddd410e7b8f2aa123feee2152e6150ad56b6b58ddca",
+      "git_blob": "71a14f5249eef6232e949aeab46d88bc02e35e08"
+    },
+    {
+      "path": "evidence/R86-SINGLE-REDO-PRIMITIVES-01/R93-original.zip",
+      "bytes": 140851,
+      "sha256": "c30269a2f7cae9d55934b05f57e1ae4950b52ac21f624e9a3892b0787b9e4e0f",
+      "git_blob": "360698bea64d680ad6b221a476b2e36d8a9f8fda"
+    },
+    {
+      "path": "evidence/R86-SINGLE-REDO-PRIMITIVES-01/R99-core-evidence.tar.xz",
+      "bytes": 32040,
+      "sha256": "c6132253346ca0afa8e99e4e27b3db317febfc8b6b4e55db54f71cd86a782754",
+      "git_blob": "c8ccaa88f79cabc3193ed256310b187146c435e9"
+    }
+  ],
+  "original_tests": {
+    "completed_passes": 281,
+    "errors": 2,
+    "baseline_same_errors": 2,
+    "ignored": 0,
+    "red_exit": 1,
+    "green_exit": 0,
+    "large_groups": "timeouts recorded in original zip",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "remaining": [
+    "A10 legacy fixed provenance and SEC-D08 source closure require serial review",
+    "R92 actual Python bytecode execution identity unresolved",
+    "historical archive schema mismatch in base and candidate",
+    "seven role recovery redo differences and six legacy reader consumers remain",
+    "R95–R97 G1 higher-epoch and checkpoint lineage counterexamples; not fixed",
+    "no actual cluster deletion or formal proof closure"
+  ],
+  "note": "Durable candidate storage only. Do not apply, authorize, or promote any proof. Original R93 zip contains original patch, RED/GREEN, source verification, failures and prior R90 raw evidence. R99 supplemental archive contains historical review diagnostics, not a new patch. Original historical handoff statuses are preserved. Later review is not a rebase authorization."
+}

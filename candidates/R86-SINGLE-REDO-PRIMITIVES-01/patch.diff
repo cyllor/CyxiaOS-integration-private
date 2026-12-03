@@ -1,0 +1,1353 @@
+diff --git a/tools/check_v13_boot_disk.py b/tools/check_v13_boot_disk.py
+index d8941226e8e2b71b78ee28d1560896e4d23dca69..63c676b53015292a9a9ed8558f0b2dc7142ee489 100644
+--- a/tools/check_v13_boot_disk.py
++++ b/tools/check_v13_boot_disk.py
+@@ -11,7 +11,13 @@ from check_v13_disk import BLOCK, committed_volume, crc32c, inspect_reserved_com
+ from check_v13_filesystem import inspect_committed
+ from verify_smp import require
+ 
+-TOOL_FILES = ('check_v13_boot_disk.py', 'check_v13_filesystem.py', 'check_v13_disk.py')
++# Exact local import closure of the reviewed decoder, including verify_smp's
++# require helper and its imports. Never discover it from archive contents.
++DECODER_REVISION = 'v13-boot-disk-local-redo-v1'
++TOOL_FILES = ('check_v13_boot_disk.py', 'check_v13_filesystem.py', 'check_v13_disk.py',
++              'local_redo_primitives.py', 'verify_smp.py', 'build_sources.py',
++              'check_elf.py', 'elf64.py', 'qmp_stdio.py', 'run_qemu.py',
++              'transport.py', 'doctor.py')
+ 
+ 
+ def inspect(path: Path) -> dict:
+diff --git a/tools/check_v13_disk.py b/tools/check_v13_disk.py
+index 8bce9f303930bd13c351f7d0422b9bf02ec03499..e0b1cd9ab88139c743f5d0d964f7e2ccc3d8348f 100644
+--- a/tools/check_v13_disk.py
++++ b/tools/check_v13_disk.py
+@@ -1,23 +1,10 @@
+ #!/usr/bin/env python3
+ """Independent read-only decoder of the reserved v1.3 boot volume and redo log."""
+-import hashlib
+ from contextlib import contextmanager
+ from pathlib import Path
+ import struct
+ from verify_smp import require
+-
+-BLOCK = 4096
+-COUNT = 131072
+-
+-def crc32c(data: bytes) -> int:
+-    value = 0xffffffff
+-    for byte in data:
+-        value ^= byte
+-        for _ in range(8): value = (value >> 1) ^ (0x82f63b78 if value & 1 else 0)
+-    return value ^ 0xffffffff
+-
+-def checksum(data: bytes, offset: int) -> None:
+-    require(crc32c(data[:offset]+bytes(4)+data[offset+4:]) == struct.unpack_from('<I',data,offset)[0], 'disk CRC32C mismatch')
++from local_redo_primitives import BLOCK, COUNT, crc32c, checksum, decode_record, decode_transaction
+ 
+ def superblock(data: bytes) -> dict:
+     require(len(data)==BLOCK, 'short superblock'); checksum(data,76)
+@@ -50,48 +37,10 @@ def committed_volume(path: Path, *, superblock_decoder=superblock, redo_end=COUN
+             require(old['generation']==new['generation'] or old['epoch']<new['epoch'],'checkpoint epoch did not advance')
+         sb=copies[-1]; cursor=2; lsn=sb['checkpoint']+1; txid=0; overlays={}; commits=0; discarded_tail=False
+         def record(block):
+-            head=read(block); checksum(head[:64],56)
+-            magic,version,kind,length,payload_crc,r_txid,r_lsn,epoch,home,index,count=struct.unpack_from('<IHHIIQQQQII',head)
+-            require(magic==0x43594c47 and version==1 and kind in (1,2,3) and head[60:64]==bytes(4),'invalid log header')
+-            expected={1:16,2:4096,3:64}[kind]
+-            require(length==64+expected,'invalid log record length')
+-            data=head+(read(block+1) if kind==2 else b'')
+-            body=data[64:64+expected]
+-            require(crc32c(body)==payload_crc and not any(data[64+expected:]),'invalid redo body/padding')
+-            require(epoch==sb['epoch'] and r_txid>0 and r_lsn>0,'stale record identity')
+-            if kind==1:
+-                redos,reserved,total=struct.unpack('<IIQ',body)
+-                require(home==index==count==reserved==0 and 1<=redos<=128 and total==redos*BLOCK
+-                        and r_lsn+redos+1<2**64,'invalid BEGIN payload')
+-            elif kind==2:
+-                begin=r_lsn-index-1
+-                require(4098<=home<redo_end and 0<=index<count<=128 and begin>0
+-                        and begin+count+1<2**64,'invalid REDO fields')
+-            else:
+-                found,begin,last,redos,reserved=struct.unpack_from('<QQQII',body)
+-                require(home==index==count==reserved==0 and found==r_txid and 1<=redos<=128
+-                        and begin>0 and begin+redos==last and last+1==r_lsn,'invalid COMMIT fields')
+-            return kind,r_txid,r_lsn,home,index,count,body
++            return decode_record(read, block, epoch=sb['epoch'], redo_end=redo_end)
+ 
+         def transaction(cursor,lsn,txid):
+-            kind,found,seq,home,index,count,body=record(cursor)
+-            require(kind==1 and found>txid and seq==lsn and home==index==count==0,'invalid BEGIN chain')
+-            count=struct.unpack_from('<I',body)[0]
+-            require(1<=count<=128,'invalid BEGIN count')
+-            require(struct.unpack('<IIQ',body)==(count,0,count*BLOCK),'invalid BEGIN payload')
+-            pending={}; digest=hashlib.sha256(); begin=lsn
+-            for item in range(count):
+-                at=cursor+1+2*item
+-                require(at+1<4098,'REDO outside journal')
+-                k,t,s,h,i,n,image=record(at)
+-                require((k,t,s,i,n)==(2,found,begin+1+item,item,count) and 4098<=h<redo_end and h not in pending,'invalid REDO chain')
+-                pending[h]=image; digest.update(struct.pack('<Q',h));digest.update(image)
+-            at=cursor+1+2*count
+-            require(at<4098,'COMMIT outside journal')
+-            k,t,s,h,i,n,body=record(at)
+-            require((k,t,s,h,i,n)==(3,found,begin+count+1,0,0,0),'invalid COMMIT chain')
+-            require(struct.unpack_from('<QQQII',body)==(found,begin,begin+count,count,0) and body[32:]==digest.digest(),'COMMIT digest mismatch')
+-            return pending,at,s,found
++            return decode_transaction(read, cursor, lsn, txid, epoch=sb['epoch'], redo_end=redo_end)
+ 
+         while cursor<4098:
+             try:
+diff --git a/tools/local_redo_primitives.py b/tools/local_redo_primitives.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..791d8a69f2c5d4655f79d4e8b4bc55d6089e44e1
+--- /dev/null
++++ b/tools/local_redo_primitives.py
+@@ -0,0 +1,94 @@
++"""Read-only v1 CRC and strict redo record/transaction decoding.
++
++No media selection, mount, replay writes, or cluster object interpretation.
++The caller must separately establish the trusted dual-superblock relation,
++epoch, checkpoint and complete journal scan. Legacy prefix/torn-tail policy
++is deliberately not part of these primitives.
++"""
++import hashlib
++import struct
++
++
++def require(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++BLOCK = 4096
++COUNT = 131072
++
++
++def crc32c(data: bytes) -> int:
++    value = 0xffffffff
++    for byte in data:
++        value ^= byte
++        for _ in range(8): value = (value >> 1) ^ (0x82f63b78 if value & 1 else 0)
++    return value ^ 0xffffffff
++
++
++def checksum(data: bytes, offset: int) -> None:
++    require(0 <= offset <= len(data)-4, 'CRC32C field outside input')
++    require(crc32c(data[:offset]+bytes(4)+data[offset+4:]) == struct.unpack_from('<I',data,offset)[0], 'disk CRC32C mismatch')
++
++
++def decode_record(read, block, *, epoch, redo_end=COUNT):
++    """Decode one v1 record for the explicitly selected journal epoch."""
++    require(0 < epoch < 2**64, 'invalid expected epoch')
++    require(4098 <= redo_end <= COUNT, 'invalid redo home limit')
++    require(2 <= block < 4098, 'record outside journal')
++    head=read(block)
++    require(len(head)==BLOCK, 'short log block')
++    checksum(head[:64],56)
++    magic,version,kind,length,payload_crc,r_txid,r_lsn,record_epoch,home,index,count=struct.unpack_from('<IHHIIQQQQII',head)
++    require(magic==0x43594c47 and version==1 and kind in (1,2,3) and head[60:64]==bytes(4),'invalid log header')
++    expected={1:16,2:4096,3:64}[kind]
++    require(length==64+expected,'invalid log record length')
++    require(kind!=2 or block+1<4098, 'REDO outside journal')
++    tail=read(block+1) if kind==2 else b''
++    require(kind!=2 or len(tail)==BLOCK, 'short redo block')
++    data=head+tail
++    body=data[64:64+expected]
++    require(crc32c(body)==payload_crc and not any(data[64+expected:]),'invalid redo body/padding')
++    require(record_epoch==epoch and r_txid>0 and r_lsn>0,'stale record identity')
++    if kind==1:
++        redos,reserved,total=struct.unpack('<IIQ',body)
++        require(home==index==count==reserved==0 and 1<=redos<=128 and total==redos*BLOCK
++                and r_lsn+redos+1<2**64,'invalid BEGIN payload')
++    elif kind==2:
++        begin=r_lsn-index-1
++        require(4098<=home<redo_end and 0<=index<count<=128 and begin>0
++                and begin+count+1<2**64,'invalid REDO fields')
++    else:
++        found,begin,last,redos,reserved=struct.unpack_from('<QQQII',body)
++        require(home==index==count==reserved==0 and found==r_txid and 1<=redos<=128
++                and begin>0 and begin+redos==last and last+1==r_lsn,'invalid COMMIT fields')
++    return kind,r_txid,r_lsn,home,index,count,body
++
++
++def decode_transaction(read, cursor, lsn, txid, *, epoch, redo_end=COUNT):
++    """Validate a whole contiguous transaction; return no overlays on failure.
++
++    The caller supplies the trusted epoch, expected LSN and prior txid. This
++    function selects no superblock and makes no torn-tail or recovery decision.
++    """
++    require(0 < lsn < 2**64 and 0 <= txid < 2**64, 'invalid expected transaction identity')
++    def record(block):
++        return decode_record(read, block, epoch=epoch, redo_end=redo_end)
++    kind,found,seq,home,index,count,body=record(cursor)
++    require(kind==1 and found>txid and seq==lsn and home==index==count==0,'invalid BEGIN chain')
++    count=struct.unpack_from('<I',body)[0]
++    require(1<=count<=128,'invalid BEGIN count')
++    require(struct.unpack('<IIQ',body)==(count,0,count*BLOCK),'invalid BEGIN payload')
++    pending={}; digest=hashlib.sha256(); begin=lsn
++    for item in range(count):
++        at=cursor+1+2*item
++        require(at+1<4098,'REDO outside journal')
++        k,t,s,h,i,n,image=record(at)
++        require((k,t,s,i,n)==(2,found,begin+1+item,item,count) and 4098<=h<redo_end and h not in pending,'invalid REDO chain')
++        pending[h]=image; digest.update(struct.pack('<Q',h));digest.update(image)
++    at=cursor+1+2*count
++    require(at<4098,'COMMIT outside journal')
++    k,t,s,h,i,n,body=record(at)
++    require((k,t,s,h,i,n)==(3,found,begin+count+1,0,0,0),'invalid COMMIT chain')
++    require(struct.unpack_from('<QQQII',body)==(found,begin,begin+count,count,0) and body[32:]==digest.digest(),'COMMIT digest mismatch')
++    return pending,at,s,found
+diff --git a/tools/run_v13_boot_evidence.py b/tools/run_v13_boot_evidence.py
+index b9df370d32dbab65beb99a5fc6a82be9f91718f7..bf24f842345fcd83bdc7c7f781acf2f88630419f 100644
+--- a/tools/run_v13_boot_evidence.py
++++ b/tools/run_v13_boot_evidence.py
+@@ -20,12 +20,25 @@ from run_v13_boot_recovery import ROOT, run_case, write_json
+ from verify_v13_model import loaded_bytes
+ from verify_v13_boot_recovery import MODES, require
+ from verify_v13_boot_receipt import BUILD_INPUTS, TOOL_FILES, verify_matrix, verify_receipt
++from check_v13_boot_disk import DECODER_REVISION
++from verify_v13_a02 import decoder_source_hashes
++
++
++def capture_tool_hashes(project):
++    """Freeze current producer tools and bind the loaded decoder before boot."""
++    decoder = decoder_source_hashes(project)
++    hashes = {name: sha256(safe_path(project, 'tools/' + name)) for name in TOOL_FILES}
++    require(all(hashes.get(name) == digest for name, digest in decoder.items()),
++            'decoder source changed during producer capture')
++    return hashes
+ 
+ 
+ def preserve_evidence(output, project, trusted_qemu, original_tool_hashes):
+     producer = output / 'summary.json'
+     original = producer.read_bytes()
+     (output / 'producer-summary.json').write_bytes(original)
++    require(original_tool_hashes == capture_tool_hashes(project),
++            'tool manifest changed or incomplete during native run')
+     receipt = json.loads(original)
+     for name in TOOL_FILES:
+         source = safe_path(project, 'tools/' + name)
+@@ -45,7 +58,8 @@ def preserve_evidence(output, project, trusted_qemu, original_tool_hashes):
+     require(tools.get('qemu_pmu_patch_attested') is True, 'pinned PMU-patched QEMU required')
+     tools['qemu_source_directory'] = str(trusted_qemu)
+     write_json(output / 'tools.json', tools)
+-    receipt.update(receipt_schema=1, test_id='A01_BOOT_REGRESSION',
++    receipt.update(receipt_schema=1, decoder_revision=DECODER_REVISION,
++                   test_id='A01_BOOT_REGRESSION',
+                    native_acceptance_status='NOT_RUN', native_execution_verified=False,
+                    runtime_truth_attested=False, full_v13_acceptance=False)
+     receipt['files'] = {
+@@ -83,7 +97,7 @@ def main(argv=None):
+     root = args.output.resolve()
+     root.mkdir(parents=True, exist_ok=False)
+     project = ROOT.resolve(strict=True)
+-    tool_hashes = {name: sha256(safe_path(project, 'tools/' + name)) for name in TOOL_FILES}
++    tool_hashes = capture_tool_hashes(project)
+     report = dict(scope='A01 native boot regression, not formal A01 acceptance',
+                   status='RUNNING', native_acceptance_status='NOT_RUN',
+                   native_execution_verified=False, runtime_truth_attested=False,
+diff --git a/tools/run_v13_boot_reboots.py b/tools/run_v13_boot_reboots.py
+index 15d32168c8bcb8f0183a4bb76d2321bd8eec2278..1d480d24cd631babcce2410d7497a33739bdaff6 100755
+--- a/tools/run_v13_boot_reboots.py
++++ b/tools/run_v13_boot_reboots.py
+@@ -13,10 +13,8 @@ import subprocess
+ import sys
+ 
+ from boot_reboot_contract import SCENARIOS
+-from check_prototype_evidence import safe_path, sha256
+-from run_v13_boot_evidence import preserve_and_verify
++from run_v13_boot_evidence import capture_tool_hashes, preserve_and_verify
+ from run_v13_boot_recovery import ROOT, run_case, write_json
+-from verify_v13_boot_receipt import TOOL_FILES
+ from verify_v13_boot_reboots import verify_chain
+ from verify_v13_boot_recovery import require
+ 
+@@ -33,7 +31,7 @@ def main(argv=None):
+     require(qemu == (trusted_qemu/'build/qemu-system-aarch64').resolve(strict=True),
+             'emulator differs from explicit trusted build')
+     root = args.output.resolve(); root.mkdir(parents=True, exist_ok=False)
+-    tools = {name: sha256(safe_path(ROOT, 'tools/' + name)) for name in TOOL_FILES}
++    tools = capture_tool_hashes(ROOT)
+     report = dict(scope='A01 sequential reboots; not formal acceptance or power-loss',
+                   status='RUNNING', native_acceptance_status='NOT_RUN', boots={})
+     previous, failed = None, False
+diff --git a/tools/test_boot_disk_consumers.py b/tools/test_boot_disk_consumers.py
+index f3f3922fc6cc99ffa772ffee66c2abd7c0176013..e1eee81d22d885d4209192fba2212c4824b0f981 100644
+--- a/tools/test_boot_disk_consumers.py
++++ b/tools/test_boot_disk_consumers.py
+@@ -1,9 +1,12 @@
+ """Trusted local decoder/tool-custody boundaries; no native PASS fixtures."""
+ import hashlib
++import ast
+ import inspect as reflection
+ from pathlib import Path
+ import shutil
+ import tempfile
++import sys
++from unittest import mock
+ import unittest
+ 
+ import check_v13_boot_disk as boot
+@@ -72,6 +75,87 @@ class BootDiskConsumers(unittest.TestCase):
+                     with self.assertRaises(ValueError):
+                         a02.disk_decoder(archive, trusted, changed, 'current')
+ 
++    def test_decoder_manifest_includes_transitive_local_sources(self):
++        # Explicit closure, not whatever happens to exist in a capture directory.
++        expected = {'check_v13_boot_disk.py', 'check_v13_disk.py',
++                    'check_v13_filesystem.py', 'local_redo_primitives.py',
++                    'verify_smp.py', 'build_sources.py', 'check_elf.py',
++                    'elf64.py', 'qmp_stdio.py', 'run_qemu.py', 'transport.py',
++                    'doctor.py'}
++        self.assertEqual(set(boot.TOOL_FILES), expected)
++        self.assertEqual(len(boot.TOOL_FILES), len(expected))
++        self.assertTrue(expected <= set(a01.TOOL_FILES))
++        # A new import must be explicitly reviewed, even if its file is missing.
++        directory = Path(reflection.getfile(boot)).parent
++        pending = ['check_v13_boot_disk.py']
++        visited = set()
++        while pending:
++            name = pending.pop()
++            if name in visited:
++                continue
++            visited.add(name)
++            for node in ast.walk(ast.parse((directory / name).read_text())):
++                if isinstance(node, ast.Import):
++                    deps = [alias.name.split('.')[0] for alias in node.names]
++                elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
++                    deps = [node.module.split('.')[0]]
++                elif isinstance(node, ast.ImportFrom) and node.level:
++                    self.assertEqual(node.level, 1)
++                    deps = [node.module.split('.')[0]] if node.module else [alias.name for alias in node.names]
++                else:
++                    continue
++                for dep in deps:
++                    if dep not in sys.stdlib_module_names:
++                        self.assertIn(dep + '.py', expected)
++                        pending.append(dep + '.py')
++        self.assertEqual(visited, expected)
++
++    def test_missing_redo_source_and_path_substitution_fail_closed(self):
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            trusted, archive = root / 'trusted', root / 'archive'
++            (trusted / 'tools').mkdir(parents=True)
++            archive.mkdir()
++            local = Path(reflection.getfile(boot)).parent
++            artifacts = {}
++            names = set(boot.TOOL_FILES) | {'local_redo_primitives.py'}
++            for name in names:
++                data = (local / name).read_bytes()
++                (trusted / 'tools' / name).write_bytes(data)
++                (archive / name).write_bytes(data)
++                artifacts[name] = hashlib.sha256(data).hexdigest()
++            target = 'local_redo_primitives.py'
++            for directory in (trusted / 'tools', archive):
++                path = directory / target
++                original = path.read_bytes()
++                path.unlink()
++                with self.subTest(directory=directory, case='missing'), self.assertRaises(ValueError):
++                    a02.disk_decoder(archive, trusted, artifacts, 'current')
++                path.symlink_to(local / target)
++                with self.subTest(directory=directory, case='link'), self.assertRaises(ValueError):
++                    a02.disk_decoder(archive, trusted, artifacts, 'current')
++                path.unlink()
++                path.write_bytes(original)
++            tools = trusted / 'tools'
++            moved = trusted / 'tools-real'
++            tools.rename(moved)
++            tools.symlink_to(moved, target_is_directory=True)
++            with self.assertRaises(ValueError):
++                a02.disk_decoder(archive, trusted, artifacts, 'current')
++            tools.unlink()
++            moved.rename(tools)
++            loaded = sys.modules['local_redo_primitives']
++            with mock.patch.object(loaded, '__file__', str(archive / target)):
++                with self.assertRaises(ValueError):
++                    a02.disk_decoder(archive, trusted, artifacts, 'current')
++            with mock.patch.object(loaded.__spec__, 'origin', str(archive / target)):
++                with self.assertRaises(ValueError):
++                    a02.disk_decoder(archive, trusted, artifacts, 'current')
++            with mock.patch.dict(sys.modules, {'local_redo_primitives': None}):
++                with self.assertRaises(ValueError):
++                    a02.disk_decoder(archive, trusted, artifacts, 'current')
++            self.assertIs(a02.disk_decoder(archive, trusted, artifacts, 'current'), boot.inspect)
++
+     def test_caller_source_cannot_define_a_new_current_revision(self):
+         with tempfile.TemporaryDirectory() as temporary:
+             root = Path(temporary)
+diff --git a/tools/test_check_v13_boot_disk.py b/tools/test_check_v13_boot_disk.py
+index a080f10ee6bd01790a76d21e770294623bdfb232..b3b56f2eff030be1a886591636a7757d2ece5d92 100644
+--- a/tools/test_check_v13_boot_disk.py
++++ b/tools/test_check_v13_boot_disk.py
+@@ -223,5 +223,40 @@ class BootDiskAdapter(unittest.TestCase):
+                     inspect(volume.path)
+ 
+ 
++    def test_legacy_compatibility_exports_use_local_primitives(self):
++        import check_v13_disk as legacy
++        import local_redo_primitives as local
++        for name in ('BLOCK', 'COUNT', 'crc32c', 'checksum'):
++            self.assertIs(getattr(legacy, name), getattr(local, name))
++
++    def test_legacy_prefix_and_torn_tail_policy_is_preserved(self):
++        from check_v13_disk import committed_volume
++        from test_local_redo_primitives import transaction_pages, corrupt_commit_digest
++        for case in ('valid', 'torn', 'broken_committed', 'one_valid_superblock'):
++            with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
++                volume = Volume(directory)
++                first = transaction_pages([(4118, b'A' * BLOCK)], lsn=9, epoch=2)
++                second = transaction_pages([(4118, b'B' * BLOCK)], start=6, lsn=12, txid=2, epoch=2)
++                if case == 'torn':
++                    del second[9]
++                elif case == 'broken_committed':
++                    corrupt_commit_digest(second, 9)
++                elif case == 'one_valid_superblock':
++                    volume.blocks[0] = bytes(BLOCK)
++                volume.blocks.update(first)
++                volume.blocks.update(second)
++                volume.flush()
++                if case == 'broken_committed':
++                    with self.assertRaisesRegex(ValueError, 'valid current-epoch COMMIT after broken chain'):
++                        with committed_volume(volume.path):
++                            self.fail('accepted corrupt committed chain')
++                else:
++                    with committed_volume(volume.path) as (current, meta):
++                        self.assertEqual(meta['committed_transactions'], 1 if case == 'torn' else 2)
++                        self.assertEqual(meta['last_commit_lsn'], 11 if case == 'torn' else 14)
++                        self.assertEqual(meta['discarded_tail'], case == 'torn')
++                        self.assertEqual(current(4118), (b'A' if case == 'torn' else b'B') * BLOCK)
++
++
+ if __name__ == '__main__':
+     unittest.main()
+diff --git a/tools/test_local_redo_primitives.py b/tools/test_local_redo_primitives.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ccc2da81a236b36511ac84807d24fdc8b9111e7
+--- /dev/null
++++ b/tools/test_local_redo_primitives.py
+@@ -0,0 +1,157 @@
++"""Independent strict-record tests, without a historical volume or mount."""
++import hashlib
++import struct
++import unittest
++
++from local_redo_primitives import BLOCK, COUNT, crc32c, checksum, decode_record, decode_transaction
++
++
++def transaction_pages(images, *, start=2, lsn=1, txid=1, epoch=1):
++    pages = {}
++    count = len(images)
++
++    def put(block, kind, seq, body, home=0, index=0, n=0):
++        header = bytearray(64)
++        struct.pack_into('<IHHIIQQQQII', header, 0, 0x43594c47, 1, kind,
++                         64 + len(body), crc32c(body), txid, seq, epoch, home, index, n)
++        struct.pack_into('<I', header, 56, crc32c(header))
++        raw = header + body
++        for offset in range(0, len(raw), BLOCK):
++            pages[block + offset // BLOCK] = bytes(raw[offset:offset + BLOCK]).ljust(BLOCK, b'\0')
++
++    put(start, 1, lsn, struct.pack('<IIQ', count, 0, count * BLOCK))
++    digest = hashlib.sha256()
++    for i, (home, data) in enumerate(images):
++        put(start + 1 + i * 2, 2, lsn + i + 1, data, home, i, count)
++        digest.update(struct.pack('<Q', home) + data)
++    put(start + 1 + count * 2, 3, lsn + count + 1,
++        struct.pack('<QQQII', txid, lsn, lsn + count, count, 0) + digest.digest())
++    return pages
++
++
++def read_pages(pages):
++    return lambda block: pages.get(block, bytes(BLOCK))
++
++
++def change_header(pages, block, offset, value):
++    page = bytearray(pages[block])
++    struct.pack_into('<I', page, offset, value)
++    struct.pack_into('<I', page, 56, 0)
++    struct.pack_into('<I', page, 56, crc32c(page[:64]))
++    pages[block] = bytes(page)
++
++
++def corrupt_commit_digest(pages, block):
++    page = bytearray(pages[block])
++    page[96] ^= 1
++    struct.pack_into('<I', page, 12, crc32c(page[64:128]))
++    struct.pack_into('<I', page, 56, 0)
++    struct.pack_into('<I', page, 56, crc32c(page[:64]))
++    pages[block] = bytes(page)
++
++
++class LocalRedoPrimitives(unittest.TestCase):
++    def test_crc_golden_and_field_zeroing(self):
++        self.assertEqual(crc32c(b'123456789'), 0xe3069283)
++        self.assertEqual(crc32c(b''), 0)
++        raw = bytearray(b'1234\0\0\0\0abcd')
++        struct.pack_into('<I', raw, 4, crc32c(raw))
++        checksum(raw, 4)
++        for offset in (-1, len(raw)-3, len(raw)):
++            with self.subTest(offset=offset), self.assertRaises(ValueError):
++                checksum(raw, offset)
++        raw[-1] ^= 1
++        with self.assertRaisesRegex(ValueError, 'CRC32C'):
++            checksum(raw, 4)
++
++    def test_valid_ordered_bootpair_and_restart(self):
++        images = [(4118, b'A' * BLOCK), (4119, b'B' * BLOCK)]
++        pages = transaction_pages(images)
++        pages.update(transaction_pages([(4118, b'C' * BLOCK)], start=8, lsn=5, txid=2))
++        self.assertEqual(decode_transaction(read_pages(pages), 2, 1, 0, epoch=1),
++                         (dict(images), 7, 4, 1))
++        self.assertEqual(decode_transaction(read_pages(pages), 8, 5, 1, epoch=1),
++                         ({4118: b'C' * BLOCK}, 11, 7, 2))
++
++    def test_seven_recovery_counterexamples(self):
++        # R85/R86: five structurally malformed records with valid CRCs,
++        # plus corrupt cold commit digest and absent cold BEGIN.
++        cases = [(3, 48, 1), (3, 52, 2), (3, 60, 1), (2, 40, 4098), (5, 60, 1)]
++        for block, offset, value in cases:
++            with self.subTest(block=block, offset=offset):
++                pages = transaction_pages([(4118, b'A' * BLOCK)])
++                change_header(pages, block, offset, value)
++                with self.assertRaises(ValueError):
++                    decode_transaction(read_pages(pages), 2, 1, 0, epoch=1)
++        for missing_begin in (False, True):
++            with self.subTest(missing_begin=missing_begin):
++                pages = transaction_pages([(4118, b'A' * BLOCK), (4119, b'B' * BLOCK)])
++                if missing_begin:
++                    del pages[2]
++                else:
++                    corrupt_commit_digest(pages, 7)
++                with self.assertRaises(ValueError):
++                    decode_transaction(read_pages(pages), 2, 1, 0, epoch=1)
++
++    def test_duplicate_home_wrong_epoch_lsn_and_txid(self):
++        for images, lsn, txid, epoch in (
++            ([(4118, b'A' * BLOCK), (4118, b'B' * BLOCK)], 1, 0, 1),
++            ([(4118, b'A' * BLOCK)], 2, 0, 1),
++            ([(4118, b'A' * BLOCK)], 1, 1, 1),
++            ([(4118, b'A' * BLOCK)], 1, 0, 2),
++        ):
++            with self.subTest(lsn=lsn, txid=txid, epoch=epoch, count=len(images)):
++                pages = transaction_pages(images)
++                with self.assertRaises(ValueError):
++                    decode_transaction(read_pages(pages), 2, lsn, txid, epoch=epoch)
++
++    def test_home_and_journal_bounds(self):
++        for home in (4097, COUNT):
++            with self.subTest(home=home):
++                pages = transaction_pages([(home, b'A' * BLOCK)])
++                with self.assertRaises(ValueError):
++                    decode_transaction(read_pages(pages), 2, 1, 0, epoch=1)
++        pages = transaction_pages([(4118, b'A' * BLOCK)])
++        with self.assertRaises(ValueError):
++            decode_transaction(read_pages(pages), 2, 1, 0, epoch=1, redo_end=4118)
++        pages = transaction_pages([(4118, b'A' * BLOCK)], start=4096)
++        reads = []
++        def read(block):
++            reads.append(block)
++            return read_pages(pages)(block)
++        with self.assertRaises(ValueError):
++            decode_transaction(read, 4096, 1, 0, epoch=1)
++        self.assertTrue(all(2 <= b < 4098 for b in reads))
++        for epoch, limit in ((0, COUNT), (1, COUNT+1), (1, 4097)):
++            with self.subTest(epoch=epoch, limit=limit), self.assertRaises(ValueError):
++                decode_record(read, 4096, epoch=epoch, redo_end=limit)
++        # The first two blocks are a genuine BEGIN and REDO at the journal end.
++        with self.assertRaisesRegex(ValueError, 'REDO outside journal'):
++            decode_record(read, 4097, epoch=1)
++        self.assertTrue(all(2 <= b < 4098 for b in reads))
++        end = transaction_pages([(4118, b'A' * BLOCK)], start=4094)
++        self.assertEqual(decode_transaction(read_pages(end), 4094, 1, 0, epoch=1)[1], 4097)
++
++    def test_bad_padding_crc_and_missing_commit_fail_closed(self):
++        for block, offset in ((2, 100), (3, 64), (4, 100), (5, 96)):
++            with self.subTest(block=block, offset=offset):
++                pages = transaction_pages([(4118, b'A' * BLOCK)])
++                bad = bytearray(pages[block]); bad[offset] ^= 1; pages[block] = bytes(bad)
++                with self.assertRaises(ValueError):
++                    decode_transaction(read_pages(pages), 2, 1, 0, epoch=1)
++        pages = transaction_pages([(4118, b'A' * BLOCK)])
++        del pages[5]
++        with self.assertRaises(ValueError):
++            decode_transaction(read_pages(pages), 2, 1, 0, epoch=1)
++
++    def test_max_lsn_overflow_and_short_read(self):
++        pages = transaction_pages([(4118, b'A' * BLOCK)], lsn=(1 << 64) - 3)
++        self.assertEqual(decode_transaction(read_pages(pages), 2, (1 << 64) - 3, 0, epoch=1)[2], (1 << 64) - 1)
++        # Rehash a BEGIN with a start LSN that cannot fit its complete chain.
++        pages = transaction_pages([(4118, b'A' * BLOCK)])
++        page = bytearray(pages[2]); struct.pack_into('<Q', page, 24, (1 << 64) - 2)
++        struct.pack_into('<I', page, 56, 0); struct.pack_into('<I', page, 56, crc32c(page[:64])); pages[2] = bytes(page)
++        with self.assertRaises(ValueError):
++            decode_record(read_pages(pages), 2, epoch=1)
++        with self.assertRaises(ValueError):
++            decode_record(lambda _: bytes(63), 2, epoch=1)
+diff --git a/tools/test_run_v13_boot_diagnostics.py b/tools/test_run_v13_boot_diagnostics.py
+index 49a537c51b319d0651db0748b0732a1f97a138c3..fb34c6c82dddddf8899579a4c852b7061d166329 100644
+--- a/tools/test_run_v13_boot_diagnostics.py
++++ b/tools/test_run_v13_boot_diagnostics.py
+@@ -1,5 +1,6 @@
+ """Host-only A01 failure diagnostics; these fixtures never establish native PASS."""
+ import base64
++import tempfile
+ from pathlib import Path
+ import unittest
+ from unittest.mock import Mock, patch
+@@ -197,6 +198,69 @@ class BootFailureDiagnostics(unittest.TestCase):
+         self.assertIn('serial', result['failure_capture_errors'])
+         decoder.feed.assert_not_called()
+ 
++    def test_producer_manifest_includes_decoder_and_retains_failed_raw_summary(self):
++        from run_v13_boot_evidence import capture_tool_hashes, preserve_evidence
++        from verify_v13_boot_receipt import TOOL_FILES
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            project, output = root / 'project', root / 'output'
++            (project / 'tools').mkdir(parents=True)
++            output.mkdir()
++            for name in TOOL_FILES:
++                (project / 'tools' / name).write_bytes((Path(__file__).parent / name).read_bytes())
++            hashes = capture_tool_hashes(project)
++            self.assertEqual(set(hashes), set(TOOL_FILES))
++            self.assertIn('local_redo_primitives.py', hashes)
++            raw = b'{"status":"FAIL","error":"fixture"}'
++            (output / 'summary.json').write_bytes(raw)
++            missing = dict(hashes); del missing['local_redo_primitives.py']
++            with self.assertRaises(ValueError):
++                preserve_evidence(output, project, root, missing)
++            self.assertEqual((output / 'producer-summary.json').read_bytes(), raw)
++            self.assertEqual((output / 'summary.json').read_bytes(), raw)
++            target = project / 'tools/local_redo_primitives.py'
++            original = target.read_bytes()
++            target.write_bytes(original + b'# changed')
++            with self.assertRaises(ValueError):
++                capture_tool_hashes(project)
++            target.unlink()
++            with self.assertRaises(ValueError):
++                capture_tool_hashes(project)
++
++    def test_producer_preserves_current_decoder_bytes_in_receipt(self):
++        # Host manifest fixture only: ELF symbol/loading helpers are stubbed,
++        # not a native proof, but actual source copy and inventory are used.
++        from check_v13_boot_disk import DECODER_REVISION, TOOL_FILES as DECODER_FILES
++        from run_v13_boot_evidence import capture_tool_hashes, preserve_evidence
++        from verify_v13_boot_receipt import BUILD_INPUTS, TOOL_FILES, verify_decoder_manifest
++        import json
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            project, output = root / 'project', root / 'output'
++            (project / 'tools').mkdir(parents=True)
++            output.mkdir()
++            for name in TOOL_FILES:
++                (project / 'tools' / name).write_bytes((Path(__file__).parent / name).read_bytes())
++            for name in BUILD_INPUTS:
++                target = project / name
++                target.parent.mkdir(parents=True, exist_ok=True)
++                target.write_bytes(b'fixture')
++            (output / 'summary.json').write_text('{"status":"FAIL"}')
++            (output / 'node-a.elf').write_bytes(b'fixture')
++            (output / 'tools.json').write_text('{"qemu_pmu_patch_attested":true}')
++            hashes = capture_tool_hashes(project)
++            with patch('run_v13_boot_evidence.symbol', return_value={'va': 0, 'size': 4}), \
++                 patch('run_v13_boot_evidence.loaded_bytes', return_value=b'test'):
++                receipt = preserve_evidence(output, project, root, hashes)
++            self.assertEqual(receipt['decoder_revision'], DECODER_REVISION)
++            self.assertEqual(receipt, json.loads((output / 'summary.json').read_text()))
++            self.assertIs(receipt['native_execution_verified'], False)
++            for name in DECODER_FILES:
++                key = 'tooling/' + name
++                self.assertEqual((output / key).read_bytes(), (project / 'tools' / name).read_bytes())
++                self.assertEqual(receipt['files'][key]['sha256'], hashes[name])
++            verify_decoder_manifest(output, project, receipt)
++
+     def test_failed_producer_is_preserved_but_never_sent_to_pass_verifier(self):
+         with patch('run_v13_boot_evidence.preserve_evidence',
+                    return_value={'status': 'FAIL', 'error': 'mount'}) as preserve, \
+diff --git a/tools/test_v16_a12_outer.py b/tools/test_v16_a12_outer.py
+index 38ff86d33ad1d71cd152f0da375a5183a49cfeae..f6e731a24da5fc3bb1f32a2099ab6e1212b1806d 100644
+--- a/tools/test_v16_a12_outer.py
++++ b/tools/test_v16_a12_outer.py
+@@ -44,6 +44,37 @@ class CaptureIntegrity(unittest.TestCase):
+             a12._json(path)
+ 
+ 
++class SourceClosure(unittest.TestCase):
++    def test_reviewed_sets_equal_actual_transitive_local_imports(self):
++        import ast
++        import sys
++        def closure(entry):
++            pending = [entry]
++            found = set()
++            while pending:
++                module = pending.pop()
++                if module in found:
++                    continue
++                found.add(module)
++                path = a12.ROOT / 'tools' / (module + '.py')
++                tree = ast.parse(path.read_bytes(), filename=str(path))
++                for node in ast.walk(tree):
++                    if isinstance(node, ast.Import):
++                        names = [alias.name for alias in node.names]
++                        relative = False
++                    elif isinstance(node, ast.ImportFrom):
++                        names = [node.module] if node.module else [alias.name for alias in node.names]
++                        relative = bool(node.level)
++                    else:
++                        continue
++                    for name in names:
++                        if relative or name.split('.')[0] not in sys.stdlib_module_names:
++                            pending.append(name)
++            return {'tools/' + module + '.py' for module in found}
++        self.assertEqual(closure('verify_v16_a12'), set(a12.VERIFIER_FILES))
++        self.assertEqual(closure('verify_unified'), set(a12.CAPTURE_FILES))
++
++
+ class ReceiptReplay(unittest.TestCase):
+     def setUp(self):
+         self.temp = tempfile.TemporaryDirectory()
+@@ -52,7 +83,7 @@ class ReceiptReplay(unittest.TestCase):
+         for name in a12.VERIFIER_FILES:
+             path = self.root / name
+             path.parent.mkdir(parents=True, exist_ok=True)
+-            path.write_text('# fixed verifier test stand-in\n')
++            path.write_bytes((a12.ROOT / name).read_bytes())
+         self.directory = self.root / 'receipt'
+         self.directory.mkdir()
+         (self.root / 'capture').mkdir()
+@@ -67,6 +98,70 @@ class ReceiptReplay(unittest.TestCase):
+     def write(self):
+         (self.directory / 'summary.json').write_text(json.dumps(self.receipt))
+ 
++    def test_new_redo_and_transitive_sources_are_required(self):
++        required = ('tools/local_redo_primitives.py', 'tools/build_sources.py',
++                    'tools/elf64.py', 'tools/qmp_stdio.py')
++        for name in required:
++            with self.subTest(name=name):
++                self.assertIn(name, a12.VERIFIER_FILES)
++                original = copy.deepcopy(self.receipt)
++                self.receipt['verifier_files_sha256'].pop(name)
++                self.write()
++                with patch.object(a12, 'verify_capture') as replay, self.assertRaises(ValueError):
++                    a12.verify_native(self.directory, **self.context)
++                replay.assert_not_called()
++                self.receipt = copy.deepcopy(original)
++                self.write()
++                path = self.root / name
++                raw = path.read_bytes()
++                path.write_bytes(raw + b'# substituted source\n')
++                self.receipt['verifier_files_sha256'][name] = a12.sha256(path)
++                self.write()
++                with patch.object(a12, 'verify_capture') as replay, self.assertRaises(ValueError):
++                    a12.verify_native(self.directory, **self.context)
++                replay.assert_not_called()
++                path.write_bytes(raw)
++                self.receipt = original
++                self.write()
++
++    def test_new_dependency_path_and_historical_version_are_not_interchangeable(self):
++        old = copy.deepcopy(self.receipt)
++        old['verifier_version'] = 'v16-a12-local-native-v1'
++        self.receipt = old
++        self.write()
++        original = (self.directory / 'summary.json').read_bytes()
++        with patch.object(a12, 'verify_capture') as replay, self.assertRaises(ValueError):
++            a12.verify_native(self.directory, **self.context)
++        replay.assert_not_called()
++        self.assertEqual((self.directory / 'summary.json').read_bytes(), original)
++        self.receipt['verifier_version'] = a12.VERSION
++        self.write()
++        path = self.root / 'tools/local_redo_primitives.py'
++        raw = path.read_bytes(); path.unlink()
++        with patch.object(a12, 'verify_capture') as replay, self.assertRaises((OSError, ValueError)):
++            a12.verify_native(self.directory, **self.context)
++        replay.assert_not_called()
++        path.symlink_to(a12.ROOT / 'tools/local_redo_primitives.py')
++        with patch.object(a12, 'verify_capture') as replay, self.assertRaises(ValueError):
++            a12.verify_native(self.directory, **self.context)
++        replay.assert_not_called()
++        path.unlink(); path.write_bytes(raw)
++
++    def test_capture_source_manifest_requires_actual_transitive_producer_sources(self):
++        names = set(a12.VERIFIER_FILES) - {'tools/verify_v16_a12.py',
++                  'tools/v16_a12_local.py', 'tools/v16_a12_pair.py'}
++        captured = {name: a12.sha256(self.root / name) for name in names}
++        a12.verify_capture_sources(captured, self.root)
++        for name in ('tools/local_redo_primitives.py', 'tools/build_sources.py',
++                     'tools/elf64.py', 'tools/qmp_stdio.py'):
++            with self.subTest(name=name):
++                altered = dict(captured); altered.pop(name)
++                with self.assertRaises(ValueError):
++                    a12.verify_capture_sources(altered, self.root)
++                altered[name] = '0' * 64
++                with self.assertRaises(ValueError):
++                    a12.verify_capture_sources(altered, self.root)
++
+     def test_replays_with_caller_context(self):
+         self.write()
+         with patch.object(a12, 'verify_capture', return_value=self.observed) as replay:
+diff --git a/tools/test_v16_learning_pair.py b/tools/test_v16_learning_pair.py
+index 774353eb47793d2704691b995c6e6a5706ce15f7..10caddf091223faf1138134f60a31d9f57bd4d18 100644
+--- a/tools/test_v16_learning_pair.py
++++ b/tools/test_v16_learning_pair.py
+@@ -460,6 +460,88 @@ class Provenance(unittest.TestCase):
+ 
+ 
+ class FrozenProducerProvenance(unittest.TestCase):
++    def test_declared_dependency_never_disappears_from_frozen_closure(self):
++        import tempfile
++        from pathlib import Path
++        module = api()
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            tools = root / 'tools'; tools.mkdir()
++            (tools / 'qemu').mkdir()
++            (tools / 'qemu/cyxia-per-vcpu-pmu.patch').write_bytes(b'patch')
++            (tools / 'run_v16_learning_pair.py').write_text('import v16_learning_pair\n')
++            (tools / 'v16_learning_pair.py').write_text('import check_v13_disk\n')
++            disk = tools / 'check_v13_disk.py'
++            disk.write_text('import hashlib\n')
++            historical = module.tool_closure(root)
++            # Old producer had no redo import. Its exact map is not rewritten.
++            self.assertNotIn('tools/local_redo_primitives.py', historical)
++            disk.write_text('import hashlib\nfrom local_redo_primitives import crc32c\n')
++            redo = tools / 'local_redo_primitives.py'
++            with self.assertRaises(ValueError):
++                module.tool_closure(root)
++            redo.write_text('from . import elf64\n')
++            with self.assertRaises(ValueError):
++                module.tool_closure(root)
++            elf = tools / 'elf64.py'
++            elf.write_text('import struct\n')
++            current = module.tool_closure(root)
++            self.assertEqual(set(current) - set(historical),
++                             {'tools/local_redo_primitives.py', 'tools/elf64.py'})
++            # Removing an imported module may not select an older closure.
++            elf.unlink()
++            with self.assertRaises(ValueError):
++                module.tool_closure(root)
++            disk.write_text('import hashlib\n')
++            self.assertEqual(module.tool_closure(root), historical)
++
++    def test_frozen_paths_reject_missing_linked_and_shadowed_dependencies(self):
++        import tempfile
++        from pathlib import Path
++        module = api()
++        with tempfile.TemporaryDirectory() as directory:
++            base = Path(directory)
++            root = base / 'root'; root.mkdir()
++            tools = root / 'tools'; tools.mkdir()
++            (tools / 'qemu').mkdir()
++            patch_file = tools / 'qemu/cyxia-per-vcpu-pmu.patch'
++            patch_file.write_bytes(b'patch')
++            (tools / 'run_v16_learning_pair.py').write_text('import v16_learning_pair\n')
++            (tools / 'v16_learning_pair.py').write_text('import hashlib\nimport local_redo_primitives\n')
++            redo = tools / 'local_redo_primitives.py'; redo.write_bytes(b'# redo\n')
++            expected = module.tool_closure(root)
++            outside = base / 'external.py'; outside.write_bytes(redo.read_bytes())
++            redo.unlink()
++            for target in (base / 'absent.py', outside):
++                with self.subTest(target=target):
++                    redo.symlink_to(target)
++                    try:
++                        with self.assertRaises(ValueError):
++                            module.tool_closure(root)
++                    finally:
++                        redo.unlink()
++            redo.write_bytes(outside.read_bytes())
++            patch_file.unlink(); patch_file.symlink_to(outside)
++            with self.assertRaises(ValueError):
++                module.tool_closure(root)
++            patch_file.unlink(); patch_file.write_bytes(b'patch')
++            folder = tools / 'qemu'; external_folder = base / 'qemu'
++            folder.rename(external_folder); folder.symlink_to(external_folder, target_is_directory=True)
++            with self.assertRaises(ValueError):
++                module.tool_closure(root)
++            folder.unlink(); external_folder.rename(folder)
++            external_tools = base / 'tools'; tools.rename(external_tools)
++            tools.symlink_to(external_tools, target_is_directory=True)
++            with self.assertRaises(ValueError):
++                module.tool_closure(root)
++            tools.unlink(); external_tools.rename(tools)
++            # A stdlib name cannot shadow a reviewed runtime dependency.
++            shadow = tools / 'hashlib.py'; shadow.write_text('# shadow\n')
++            with self.assertRaises(ValueError):
++                module.tool_closure(root)
++            shadow.unlink()
++            self.assertEqual(module.tool_closure(root), expected)
++
+     def test_caller_frozen_root_is_ast_hashed_never_executed_and_keeps_five_paths(self):
+         import hashlib, json, shutil, tempfile
+         from pathlib import Path
+@@ -513,7 +595,7 @@ class FrozenProducerProvenance(unittest.TestCase):
+                     decode_application_requests decode_capture_provenance decode_discovery
+                     decode_local_requests decode_replay_quiescing decode_runtime_loop
+                     decode_session_activity decode_session_exits discovery_capture doctor
+-                    elf64 memory_v15_client publication_cost qmp_stdio run_qemu run_v13_a02
++                    elf64 local_redo_primitives memory_v15_client publication_cost qmp_stdio run_qemu run_v13_a02
+                     run_v13_boot_recovery run_v16_learning_pair transport v16_learning_archive
+                     v16_learning_pair verify_domains verify_ed25519 verify_qemu_attestation
+                     verify_smp verify_unified verify_unified_capture verify_unified_disk
+diff --git a/tools/test_verify_v13_boot_receipt.py b/tools/test_verify_v13_boot_receipt.py
+index d87dfea2273d677a2265ee3982530fd4128137d1..1478baeb9d07fb465db40616bf9aa614bb026efb 100644
+--- a/tools/test_verify_v13_boot_receipt.py
++++ b/tools/test_verify_v13_boot_receipt.py
+@@ -208,6 +208,58 @@ class QmpProvenance(unittest.TestCase):
+ 
+ 
+ class ReceiptInventory(unittest.TestCase):
++    def test_current_decoder_dependency_is_mandatory(self):
++        from verify_v13_boot_receipt import MANDATORY, TOOL_FILES
++        self.assertIn('local_redo_primitives.py', TOOL_FILES)
++        self.assertIn('tooling/local_redo_primitives.py', MANDATORY)
++
++    def test_decoder_manifest_binds_revision_and_every_source(self):
++        from check_v13_boot_disk import DECODER_REVISION, TOOL_FILES
++        from verify_v13_boot_receipt import verify_decoder_manifest
++        with tempfile.TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            project, archive = root / 'project', root / 'archive'
++            (project / 'tools').mkdir(parents=True)
++            (archive / 'tooling').mkdir(parents=True)
++            local = Path(__file__).parent
++            files = {}
++            for name in TOOL_FILES:
++                data = (local / name).read_bytes()
++                (project / 'tools' / name).write_bytes(data)
++                (archive / 'tooling' / name).write_bytes(data)
++                files['tooling/' + name] = dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
++            receipt = dict(decoder_revision=DECODER_REVISION, files=files)
++            verify_decoder_manifest(archive, project, receipt)
++            for revision in (None, 'reviewed-v4', 'legacy'):
++                with self.subTest(revision=revision), self.assertRaises(ValueError):
++                    verify_decoder_manifest(archive, project, dict(receipt, decoder_revision=revision))
++            key = 'tooling/local_redo_primitives.py'
++            missing = dict(files); del missing[key]
++            with self.assertRaises(ValueError):
++                verify_decoder_manifest(archive, project, dict(receipt, files=missing))
++            directory = archive / 'tooling'
++            moved = archive / 'tooling-real'
++            directory.rename(moved)
++            directory.symlink_to(moved, target_is_directory=True)
++            with self.assertRaises(ValueError):
++                verify_decoder_manifest(archive, project, receipt)
++            directory.unlink()
++            moved.rename(directory)
++            path = archive / key
++            original = path.read_bytes()
++            path.write_bytes(original + b'# changed')
++            with self.assertRaises(ValueError):
++                verify_decoder_manifest(archive, project, receipt)
++            path.write_bytes(original)
++            # Archive and caller collusion cannot redefine the local decoder.
++            changed = original + b'# changed'
++            path.write_bytes(changed)
++            (project / 'tools/local_redo_primitives.py').write_bytes(changed)
++            altered = dict(files)
++            altered[key] = dict(bytes=len(changed), sha256=hashlib.sha256(changed).hexdigest())
++            with self.assertRaises(ValueError):
++                verify_decoder_manifest(archive, project, dict(receipt, files=altered))
++
+     def test_inventory_checks_bytes_and_never_promotes_producer_flags(self):
+         with tempfile.TemporaryDirectory() as directory:
+             root = Path(directory)
+diff --git a/tools/v16_learning_pair.py b/tools/v16_learning_pair.py
+index e46b64cf10137853498db006cda734ac15f6e935..fe2bfbca0114c82f5ad9eac7de16f0600fdad50a 100644
+--- a/tools/v16_learning_pair.py
++++ b/tools/v16_learning_pair.py
+@@ -8,9 +8,11 @@ import os
+ import re
+ from pathlib import Path
+ import struct
++import sys
+ 
+ from build_unified import code_source_map
+ from check_elf import inspect_elf, symbol, boot_profile
++from check_prototype_evidence import safe_path
+ from run_v13_a02 import config_write_packet
+ from transport import FrameDecoder
+ from verify_unified import attest_qemu
+@@ -18,7 +20,7 @@ from verify_v13_boot_recovery import CONFIG_MAGIC, require, verify_samples
+ from verify_v13_model import loaded_bytes
+ 
+ VERSION = 'v16-learning-pair-v1'
+-CHECKER_VERSION = 'v16-learning-checker-v2'
++CHECKER_VERSION = 'v16-learning-checker-v3'
+ TOOL_ROOT = Path(__file__).resolve().parents[1]
+ BANKS = {'boot': ('A01_BOOT_EVIDENCE', 512), 'config': ('A01_BOOT_CONFIG', 512),
+          'replay': ('REPLAY_V13_EVIDENCE', 512), 'control': ('DOMAIN_CONTROL_EVIDENCE', 4096),
+@@ -63,26 +65,54 @@ def fatal_evidence(replay, control):
+ 
+ 
+ def tool_closure(tool_root=TOOL_ROOT):
+-    """Static transitive local imports, including function-local imports."""
+-    root = Path(tool_root).resolve(strict=True)
++    """Hash the static local imports of the caller-selected producer revision.
++
++    Old producer manifests stay byte-for-byte comparable: the set comes from
++    that producer's declared import graph, not the current checkout or the
++    receipt. Missing imports are errors, never a signal to choose an older set.
++    The supported graph consists of flat local tool modules and Python's stdlib;
++    an unreviewed package/import shape needs a new reviewed checker revision.
++    No frozen source is imported or executed by this routine.
++    """
++    root = Path(tool_root).absolute()
++    require(root.resolve(strict=True) == root and not root.is_symlink(),
++            'linked/noncanonical trusted tool root')
+     pending = ['run_v16_learning_pair', 'v16_learning_pair']
+     found = {}
+     while pending:
+         name = pending.pop()
+         if name in found:
+             continue
+-        path = root / 'tools' / (name + '.py')
+-        require(path.is_file() and not path.is_symlink(), 'missing/linked trusted tool ' + name)
+-        found[name] = sha(path)
+-        for node in ast.walk(ast.parse(path.read_text())):
+-            imports = ([node.module] if isinstance(node, ast.ImportFrom) else
+-                       [x.name for x in node.names] if isinstance(node, ast.Import) else [])
++        path = safe_path(root, 'tools/' + name + '.py')
++        raw = path.read_bytes()
++        found[name] = hashlib.sha256(raw).hexdigest()
++        for node in ast.walk(ast.parse(raw, filename=str(path))):
++            if isinstance(node, ast.ImportFrom):
++                relative = node.level != 0
++                require(node.level <= 1, 'unreviewed relative tool import')
++                imports = ([node.module] if node.module is not None else
++                           [x.name for x in node.names])
++            elif isinstance(node, ast.Import):
++                relative = False
++                imports = [x.name for x in node.names]
++            else:
++                continue
+             for item in imports:
+-                if item and (root / 'tools' / (item + '.py')).is_file():
+-                    pending.append(item)
++                top = item.split('.')[0]
++                if not relative and top in sys.stdlib_module_names:
++                    # A local module/package cannot silently replace an excluded
++                    # stdlib import, even via a dangling link.
++                    for shadow in (root / 'tools' / (top + '.py'), root / 'tools' / top):
++                        require(not shadow.exists() and not shadow.is_symlink(),
++                                'stdlib shadow in trusted tools: ' + top)
++                    continue
++                require(item.isidentifier(), 'unreviewed local tool import: ' + item)
++                # Always enqueue a declared local dependency. Do not probe for
++                # existence here: safe_path must reject missing/linked files.
++                pending.append(item)
+     result = {'tools/' + name + '.py': digest for name, digest in sorted(found.items())}
+     patch = 'tools/qemu/cyxia-per-vcpu-pmu.patch'
+-    result[patch] = sha(root / patch)
++    result[patch] = sha(safe_path(root, patch))
+     return result
+ 
+ 
+diff --git a/tools/verify_v13_a02.py b/tools/verify_v13_a02.py
+index bd0345b5aeac02398db5ddc509d7ca5f12bb6f7d..208f5313990f2ee54446b441b1e842504648308a 100644
+--- a/tools/verify_v13_a02.py
++++ b/tools/verify_v13_a02.py
+@@ -154,9 +154,9 @@ def verify_native_qemu(tools: dict, binary: Path, *, qemu_source: Path | None =
+ 
+ 
+ def verify_capture_revision(runner_sha256: str, verifier_sha256: str, *, source_root=None):
+-    local = Path(__file__).resolve().parent
++    local = Path(__file__).absolute().parent.parent
+     names = ('run_v13_a02.py', 'verify_v13_a02.py')
+-    current = tuple(sha256(local / name) for name in names)
++    current = tuple(sha256(safe_path(local, 'tools/' + name)) for name in names)
+     # Exact archived tools of the real 2026-10-26 v4 run, independently replayed
+     # before enrolment. Preserve replay after verifier maintenance without ever
+     # importing/executing archive code or trusting a manifest-selected checker.
+@@ -173,27 +173,55 @@ def verify_capture_revision(runner_sha256: str, verifier_sha256: str, *, source_
+     return 'current'
+ 
+ 
++def decoder_source_hashes(source_root: Path) -> dict[str, str]:
++    """Bind the reviewed local decoder closure to an explicitly selected source.
++
++    File identity is not an attestation of a hostile Python interpreter. The
++    local interpreter and this checkout are trusted; the archive is never code.
++    """
++    import check_v13_boot_disk as boot_disk
++    local = Path(__file__).absolute().parent.parent
++    hashes = {}
++    for name in boot_disk.TOOL_FILES:
++        expected_path = safe_path(local, 'tools/' + name)
++        module = sys.modules.get(Path(name).stem)
++        loaded_file = getattr(module, '__file__', None)
++        loaded_origin = getattr(getattr(module, '__spec__', None), 'origin', None)
++        require(isinstance(loaded_file, str) and isinstance(loaded_origin, str)
++                and Path(loaded_file).absolute() == expected_path.absolute()
++                and Path(loaded_origin).absolute() == expected_path.absolute(),
++                'unreviewed boot disk decoder revision: loaded source ' + name)
++        expected = sha256(expected_path)
++        require(sha256(safe_path(source_root, 'tools/' + name)) == expected,
++                'unreviewed boot disk decoder revision: trusted source ' + name)
++        hashes[name] = expected
++    return hashes
++
++
++def verify_decoder_sources(directory: Path, source_root: Path, artifacts: dict,
++                           *, prefix: str = '') -> dict[str, str]:
++    """Require every reviewed dependency in both manifest and archived bytes."""
++    hashes = decoder_source_hashes(source_root)
++    for name, expected in hashes.items():
++        key = prefix + name
++        require(artifacts.get(key) == expected
++                and sha256(safe_path(directory, key)) == expected,
++                'unreviewed boot disk decoder revision: archive ' + name)
++    return hashes
++
++
+ def disk_decoder(directory: Path, source_root: Path, artifacts: dict, revision: str):
+     """Select only reviewed local decoding code; archived files are hash data."""
+     if revision == 'reviewed-v4':
+         # The reviewed historical v4 capture keeps its original reserved-only
+-        # contract; it cannot borrow current ordinary-volume decoding rules.
++        # contract. Do not retrofit its historical archive hashes or require
++        # sources which did not exist at capture time.
+         from check_v13_disk import inspect
++        decoder_source_hashes(Path(__file__).absolute().parent.parent)
+         return inspect
+     require(revision == 'current', 'unreviewed disk decoder revision')
+     import check_v13_boot_disk as boot_disk
+-    import check_v13_filesystem as filesystem
+-    import check_v13_disk as reserved_disk
+-    modules = {'check_v13_boot_disk.py': boot_disk,
+-               'check_v13_filesystem.py': filesystem, 'check_v13_disk.py': reserved_disk}
+-    local = Path(__file__).resolve().parent
+-    for name in boot_disk.TOOL_FILES:
+-        expected = sha256(local / name)
+-        require(sha256(Path(modules[name].__file__).resolve()) == expected
+-                and sha256(safe_path(source_root, 'tools/' + name)) == expected
+-                and artifacts.get(name) == expected
+-                and sha256(safe_path(directory, name)) == expected,
+-                'unreviewed boot disk decoder revision: ' + name)
++    verify_decoder_sources(directory, source_root, artifacts)
+     return boot_disk.inspect
+ 
+ 
+diff --git a/tools/verify_v13_boot_receipt.py b/tools/verify_v13_boot_receipt.py
+index a489d59c742c5408a5233666d72f3699ffdf62b4..c00afe01e8321aec30e04e9ab1ee64d6202974f0 100755
+--- a/tools/verify_v13_boot_receipt.py
++++ b/tools/verify_v13_boot_receipt.py
+@@ -19,10 +19,11 @@ import sys
+ from check_prototype_evidence import _pairs, read_json, safe_path, sha256
+ from boot_reboot_contract import verify_origin, verify_process
+ from verify_v13_boot_recovery import MODES, require, verify_samples
+-from verify_v13_a02 import verify_native_qemu, verify_stopped_status
++from verify_v13_a02 import verify_native_qemu, verify_stopped_status, verify_decoder_sources
++from check_v13_boot_disk import DECODER_REVISION, TOOL_FILES as DECODER_TOOL_FILES
+ from transport import FrameDecoder
+ 
+-VERSION = 'a01-boot-provenance-v2'
++VERSION = 'a01-boot-provenance-v3'
+ MAX_STOPPED_PROBE_STOPS = 64
+ TOOL_FILES = (
+     'run_v13_boot_recovery.py', 'run_v13_boot_evidence.py',
+@@ -30,12 +31,12 @@ TOOL_FILES = (
+     'run_qemu.py', 'run_v13_a02.py', 'verify_v13_a02.py',
+     'verify_unified.py', 'verify_qemu_attestation.py', 'build_unified.py', 'check_elf.py',
+     'verify_v13_model.py', 'check_prototype_evidence.py', 'transport.py',
+-    'boot_reboot_contract.py', 'check_v13_disk.py',
+-    'check_v13_boot_disk.py', 'check_v13_filesystem.py',
++    'boot_reboot_contract.py',
+     'run_v13_boot_reboots.py', 'verify_v13_boot_reboots.py',
+     'verify_v15_a01.py', 'run_v15_a01.py',
+     'verify_v15_ownership.py', 'run_v15_a03.py',
+ )
++TOOL_FILES = tuple(dict.fromkeys(TOOL_FILES + DECODER_TOOL_FILES))
+ BUILD_INPUTS = ('Cargo.toml', 'Cargo.lock', '.cargo/config.toml',
+                 'crates/prototype/src/features.rs', 'crates/prototype/src/policy_wire.rs')
+ SYMBOLS = {'boot': 'A01_BOOT_EVIDENCE', 'config': 'A01_BOOT_CONFIG',
+@@ -71,6 +72,15 @@ def verify_inventory(root: Path, receipt: dict) -> None:
+         require(total <= 1024 * 1024 * 1024, 'boot inventory exceeds bound')
+ 
+ 
++def verify_decoder_manifest(root: Path, project: Path, receipt: dict) -> None:
++    """Only current version-bound decoder manifests can use current rules."""
++    require(receipt.get('decoder_revision') == DECODER_REVISION,
++            'missing or unreviewed boot disk decoder revision')
++    inventory = receipt['files']
++    artifacts = {name: item['sha256'] for name, item in inventory.items()}
++    verify_decoder_sources(root, project, artifacts, prefix='tooling/')
++
++
+ def _absolute(value: str) -> PurePosixPath:
+     require(type(value) is str and '\\' not in value and '\x00' not in value,
+             'invalid captured path')
+@@ -292,6 +302,7 @@ def verify_receipt(directory: Path, *, source_root: Path, qemu_source: Path,
+     document = lambda name: read_json(path(name))
+     receipt = document('summary.json')
+     verify_inventory(root, receipt)
++    verify_decoder_manifest(root, project, receipt)
+     for name in TOOL_FILES:
+         require(sha256(path('tooling/' + name)) == sha256(safe_path(project, 'tools/' + name)),
+                 'unreviewed tooling revision: ' + name)
+diff --git a/tools/verify_v16_a12.py b/tools/verify_v16_a12.py
+index 58c855cfa6e80af4e1c06ef2d5b8712ae266f6c9..e6411fe7a47272d3d76055bd5896185d8a62a974 100644
+--- a/tools/verify_v16_a12.py
++++ b/tools/verify_v16_a12.py
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env python3
+ """Replay A12's native boot/discovery/auth/config/admission conjunction.
+ 
+-Version 1 supports the reviewed C4 normal-pair capture and genuine Local
+-admission. A13's remote STARTED/result/ACK/close predicate remains separate.
++Version 2 requires the complete producer and verifier source closures for
++the reviewed C4 normal-pair capture and genuine Local admission. Version 1
++receipts retain their original bytes and are not current-version receipts. A13's remote STARTED/result/ACK/close predicate remains separate.
+ Producer verdicts, READY, client exit0, host fixtures and passive TLS packet
+ inspection cannot independently establish this result.
+ """
+@@ -24,11 +25,12 @@ from v16_a12_pair import verify_pair_components
+ import verify_domains
+ import verify_unified
+ 
+-VERSION = 'v16-a12-local-native-v1'
++VERSION = 'v16-a12-local-native-v2'
+ ROOT = Path(__file__).resolve().parents[1]
+ # Fixed transitive local-module closure for the independent replay,
+ # including parsers and signature verification; never selected by a receipt.
+ VERIFIER_FILES = (
++    'tools/build_sources.py',
+     'tools/build_unified.py',
+     'tools/check_elf.py',
+     'tools/check_prototype_evidence.py',
+@@ -47,8 +49,11 @@ VERIFIER_FILES = (
+     'tools/decode_session_exits.py',
+     'tools/discovery_capture.py',
+     'tools/doctor.py',
++    'tools/elf64.py',
++    'tools/local_redo_primitives.py',
+     'tools/memory_v15_client.py',
+     'tools/publication_cost.py',
++    'tools/qmp_stdio.py',
+     'tools/run_qemu.py',
+     'tools/transport.py',
+     'tools/v16_a12_local.py',
+@@ -63,6 +68,10 @@ VERIFIER_FILES = (
+     'tools/verify_v13_tcp.py',
+     'tools/verify_v16_a12.py',
+ )
++# The native capture producer's transitive imports are exactly this subset.
++# A12-only replay modules must not be retroactively attributed to a producer.
++CAPTURE_FILES = tuple(name for name in VERIFIER_FILES if name not in (
++    'tools/v16_a12_local.py', 'tools/v16_a12_pair.py', 'tools/verify_v16_a12.py'))
+ NORMAL_PROFILE = dict(fault='normal', leave=False, memory_probe=False,
+                       selftest=True, service_fault='none',
+                       service_fault_nodes={'a': 'none', 'b': 'none'},
+@@ -97,6 +106,32 @@ def _path(root, relative, *, directory=False):
+     return path
+ 
+ 
++def _source_root(value):
++    root = Path(value).absolute()
++    require(root.resolve(strict=True) == root and not root.is_symlink(),
++            'linked/noncanonical A12 source root')
++    return root
++
++
++def _verifier_hashes(root, message='A12 fixed verifier source differs'):
++    # The checker is the trusted local revision, not code from the receipt or
++    # an arbitrary caller-selected tree. The runtime/interpreter remains a
++    # separate trust assumption; these are source-byte identities.
++    local = {name: sha256(_path(ROOT, name)) for name in VERIFIER_FILES}
++    selected = {name: sha256(_path(root, name)) for name in VERIFIER_FILES}
++    require(selected == local, message)
++    return local
++
++
++def verify_capture_sources(captured_sources, source_root):
++    """Require the current producer's complete fixed source manifest subset."""
++    root = _source_root(source_root)
++    require(type(captured_sources) is dict, 'invalid capture source manifest')
++    for name in CAPTURE_FILES:
++        require(captured_sources.get(name) == sha256(_path(root, name)),
++                'bound capture tool changed/missing: ' + name)
++
++
+ def _inventory(capture, summary):
+     inventory = summary.get('evidence_sha256')
+     require(type(inventory) is dict and 0 < len(inventory) <= 2000,
+@@ -159,7 +194,8 @@ def _actor_join(join, task, bound_ms):
+ 
+ 
+ def verify_capture(capture, *, source_root, build_manifest, formatter, qemu_source):
+-    source_root = Path(source_root).resolve(strict=True)
++    source_root = _source_root(source_root)
++    verifier_before = _verifier_hashes(source_root)
+     capture = Path(capture).resolve(strict=True)
+     require(capture.is_relative_to(source_root) and capture != source_root,
+             'capture must be inside caller source root')
+@@ -200,17 +236,7 @@ def verify_capture(capture, *, source_root, build_manifest, formatter, qemu_sour
+     require(sha256(capture / 'source-manifest.json') == summary['source_manifest_sha256']
+             and all(captured_sources.get(name) == value for name, value in before.items()),
+             'capture native source differs')
+-    # These fixed tools actually produced/decoded the native capture. New A12
+-    # receipt/catalogue entrypoints were not executed during that earlier run.
+-    capture_tools = ('verify_unified.py', 'verify_qemu_attestation.py', 'verify_domains.py', 'build_unified.py',
+-                     'check_elf.py', 'transport.py', 'check_v13_boot_disk.py',
+-                     'check_v13_disk.py', 'check_v13_filesystem.py',
+-                     'cluster_native_journal.py', 'verify_unified_capture.py',
+-                     'verify_v13_tcp.py', 'decode_discovery.py', 'discovery_capture.py',
+-                     'verify_unified_disk.py', 'verify_ed25519.py', 'verify_smp.py')
+-    for name in capture_tools:
+-        require(captured_sources.get('tools/' + name) == sha256(source_root / 'tools' / name),
+-                'bound capture tool changed: ' + name)
++    verify_capture_sources(captured_sources, source_root)
+     publics = [paths['node-a.pub'], paths['node-b.pub']]
+     binding = verify_unified.bind_build(build_manifest, paths['node-a.elf'],
+                 paths['node-b.elf'], publics, paths['task.elf'], 'normal')
+@@ -252,6 +278,8 @@ def verify_capture(capture, *, source_root, build_manifest, formatter, qemu_sour
+             and sha256(build_manifest) == manifest_sha,
+             'capture or caller build changed during A12 verification')
+     require(code_source_map(source_root) == before, 'source changed during A12 verification')
++    require(_verifier_hashes(source_root, 'A12 verifier changed during replay') == verifier_before,
++            'A12 verifier changed during replay')
+     return dict(test_id='A12', native_acceptance_status='PASS',
+                 native_execution_verified=True, full_a12_verified=True,
+                 runtime_truth_attested=False, verifier_version=VERSION,
+@@ -269,7 +297,7 @@ def verify_capture(capture, *, source_root, build_manifest, formatter, qemu_sour
+ 
+ 
+ def verify_native(receipt_directory, *, source_root=ROOT, build_manifest, formatter, qemu_source):
+-    root = Path(source_root).resolve(strict=True)
++    root = _source_root(source_root)
+     directory = Path(receipt_directory).resolve(strict=True)
+     require(directory.is_relative_to(root), 'A12 receipt outside source root')
+     receipt = _json(directory / 'summary.json')
+@@ -277,12 +305,12 @@ def verify_native(receipt_directory, *, source_root=ROOT, build_manifest, format
+                             'verifier_files_sha256', 'verification'}, 'A12 receipt keys differ')
+     require(receipt['schema_version'] == 1 and receipt['test_id'] == 'A12'
+             and receipt['verifier_version'] == VERSION, 'wrong A12 receipt version')
+-    expected = {name: sha256(root / name) for name in VERIFIER_FILES}
++    expected = _verifier_hashes(root)
+     require(receipt['verifier_files_sha256'] == expected, 'A12 fixed verifier source differs')
+     capture = _path(root, receipt['capture'], directory=True)
+     observed = verify_capture(capture, source_root=root, build_manifest=build_manifest,
+                               formatter=formatter, qemu_source=qemu_source)
+-    require({name: sha256(root / name) for name in VERIFIER_FILES} == expected,
++    require(_verifier_hashes(root, 'A12 verifier changed during replay') == expected,
+             'A12 verifier changed during replay')
+     require(receipt['verification'] == observed, 'A12 receipt differs from independent raw replay')
+     return observed
+@@ -300,14 +328,14 @@ def main(argv=None):
+     parser.add_argument('--output', type=Path, help='new receipt directory for --capture')
+     args = parser.parse_args(argv)
+     try:
+-        root = args.source_root.resolve(strict=True)
++        root = _source_root(args.source_root)
+         context = dict(source_root=root, build_manifest=args.build_manifest,
+                        formatter=args.formatter, qemu_source=args.qemu_source)
+         if args.capture:
+             require(args.output is not None and not args.output.exists(), 'fresh --output required')
+-            verifier_files = {name: sha256(root / name) for name in VERIFIER_FILES}
++            verifier_files = _verifier_hashes(root)
+             observed = verify_capture(args.capture, **context)
+-            require({name: sha256(root / name) for name in VERIFIER_FILES} == verifier_files,
++            require(_verifier_hashes(root, 'A12 verifier changed during receipt issuance') == verifier_files,
+                     'A12 verifier changed during receipt issuance')
+             receipt = dict(schema_version=1, test_id='A12', verifier_version=VERSION,
+                            capture=str(args.capture.resolve().relative_to(root)),
