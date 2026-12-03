@@ -1,0 +1,101 @@
+{
+  "package_id": "R115-FS-D7-VOLATILE-WRITE-CUSTODY-DIAG-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "dispatch": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "state": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+  "base_tree": "3aacaeec2b85fb9e493d14893fcb998d1c98f023",
+  "candidate_tree": "812cb074048cc28450f02612494bb82be81571cc",
+  "design_sha": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 main 9.10.1-9.10.2",
+    "F05 main 9.6.1",
+    "SEC-F06",
+    "SEC-F11"
+  ],
+  "source_artifact": {
+    "id": 15745583678,
+    "sha256": "a404aae6de1aa586a36c4c0deeb0425ed4bf2d84870e666cfc301582bfa8e7df"
+  },
+  "baseline_ci": {
+    "id": 47145344084,
+    "success": 7,
+    "total": 7,
+    "applies_to": "base only"
+  },
+  "prior": {
+    "commit": "f91f9fbfafc1b8ffb27c521dee4f1007c5cb61c1",
+    "manifest": "evidence/R114-FS-D7-EARLY-NATIVE-GATE-CLOSE-01/diagnostic-manifest.json",
+    "patch_sha256": "94f941c81bf5bb0250ebe86d072452d33bde490c7ba204e5961a85778f2824f3",
+    "patch_bytes": 55214,
+    "status": "HOLD"
+  },
+  "production_delta": false,
+  "archive": {
+    "encoding": "concatenate ASCII parts in listed order then base64 decode",
+    "filename": "R115-FS-D7-volatile-write-custody-core.tar.xz",
+    "bytes": 12788,
+    "sha256": "c66639234f713454e9fcffaf827a5d0ff7dcd1c9b89398f64b6bf8beeedf9a65",
+    "parts": [
+      {
+        "path": "evidence/R115-FS-D7-VOLATILE-WRITE-CUSTODY-DIAG-01/core.b64.part-00",
+        "blob": "1e759f3c65df53907ef213811758e348bee98c4f",
+        "bytes": 4000
+      },
+      {
+        "path": "evidence/R115-FS-D7-VOLATILE-WRITE-CUSTODY-DIAG-01/core.b64.part-01",
+        "blob": "53bc6d036d2e1dec26bc6adfedafcbdce9696eff",
+        "bytes": 4000
+      },
+      {
+        "path": "evidence/R115-FS-D7-VOLATILE-WRITE-CUSTODY-DIAG-01/core.b64.part-02",
+        "blob": "98b3bab8e0f054afe0a6e72dbdbf6f94f9fa4770",
+        "bytes": 4000
+      },
+      {
+        "path": "evidence/R115-FS-D7-VOLATILE-WRITE-CUSTODY-DIAG-01/core.b64.part-03",
+        "blob": "59c0e0d0d046ef52d61010cb80fcf2279c61ff71",
+        "bytes": 4000
+      },
+      {
+        "path": "evidence/R115-FS-D7-VOLATILE-WRITE-CUSTODY-DIAG-01/core.b64.part-04",
+        "blob": "a10389fd67a61ec9597f6f7f4d55f46333bd6631",
+        "bytes": 1052
+      }
+    ]
+  },
+  "complete_attachment": {
+    "filename": "R115-FS-D7-volatile-write-custody-complete.tar.xz",
+    "bytes": 39520,
+    "sha256": "9a8ac37cde6f02503edd87240d6bcdf8ac6a260ed7c2b86f2d2c910675830b01"
+  },
+  "results": {
+    "diagnostic": {
+      "exit": 0,
+      "assertions": 4,
+      "observed_gaps": 2,
+      "host_4k_writes": 48,
+      "sync_data": 16,
+      "reopens": 4
+    },
+    "regression": {
+      "exit": 0,
+      "core_pass": 769,
+      "adjacent_pass": 8,
+      "ignored": 1,
+      "fail": 0
+    },
+    "product_red_green": "NOT_RUN",
+    "native_candidate": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closure": 0
+  },
+  "limitations": [
+    "Sequential controlled composition of actual core methods and extracted native atomics/guards; not actual multicore/native COMPLETE/cache execution. EAGAIN sentinel -11 is diagnostic only.",
+    "Synthetic host files and reopen, not real crash or power cut.",
+    "Full auxiliary regression raw log and prior patch/probe template not contained in remote core archive; complete attachment includes prior patch and expanded diagnostic/raw logs. Cross-task full evidence remains incomplete.",
+    "Main latest result truncated; no inferred R114 approval. No public writes."
+  ]
+}
