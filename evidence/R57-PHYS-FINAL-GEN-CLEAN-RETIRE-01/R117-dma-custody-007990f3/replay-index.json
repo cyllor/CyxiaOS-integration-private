@@ -1,0 +1,85 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R117-PHYS-DMA-REFERENCE-RESET-CUSTODY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "base_sha": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+  "base_tree": "9fac2bec4e8593878cae9599a3d14ed4b5c85bc4",
+  "candidate_tree": "007990f3e1bad25628a1a24bf0f68dc0e5ac3d9f",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F03 SEC-M04/M06/M14; F08 SEC-D03/D04/D09/D14; F12 7.5.6; F15 A09/V30-10",
+  "diagnostic_only": true,
+  "integrable": false,
+  "status": "HOLD_PENDING_MAIN_DISPOSITION_AND_DESKTOP_ASSIGNMENT",
+  "parts": [
+    {
+      "name": "part-00.b64",
+      "bytes": 3200,
+      "sha256": "c28964852946fdbb7251c9e7608220a35e52f8bd84ca107e51f2bcf61cddad94",
+      "blob_sha": "ad37e8cd0283e28b9cbc49380ee677049d9eac75",
+      "match": true
+    },
+    {
+      "name": "part-01.b64",
+      "bytes": 3200,
+      "sha256": "d43ef1f010874abd8f0a0f44dab6bdbd2795b4c3c898c3f99c9a0274b28feae9",
+      "blob_sha": "23ac59d0de19e09aa4df5c8ba00985bb0b969f9b",
+      "match": true
+    },
+    {
+      "name": "part-02.b64",
+      "bytes": 3200,
+      "sha256": "1f9f855d506371a7dff475d431f6859e95331042ef19516d3d720f558aef594b",
+      "blob_sha": "ac691bf0db21f8c6e16c743fffea6de55b3f18ca",
+      "match": true
+    },
+    {
+      "name": "part-03.b64",
+      "bytes": 3200,
+      "sha256": "2b531ca19d6f1a71911a8578b2500484f02bedad81d52c08209a0a81d16384b3",
+      "blob_sha": "f471d760ad85a7adc0a99ff518dfb5644b6a787f",
+      "match": true
+    },
+    {
+      "name": "part-04.b64",
+      "bytes": 40,
+      "sha256": "7d1b230c58afcdd7700a2d6e2c8801224d18975ce38641112bdaf0a3621dadbf",
+      "blob_sha": "3982bce1d393d7123d5d75f90792a1bffd76b294",
+      "match": true
+    }
+  ],
+  "encoding": "concatenate parts without added bytes, then base64 decode tar.xz; validate internal SHA256SUMS",
+  "archive_bytes": 9628,
+  "archive_sha256": "f80013c7b798958d3a68fba6c914c92770fbea26a2db162fb03c69c24355f17e",
+  "base64_bytes": 12840,
+  "verified_parts_ref": "2fa2c208a3fdf7c49cadbf3d0b9ec0013b0419fa",
+  "raw_log_handoff_complete": true,
+  "test_results": {
+    "base": {
+      "passed": 55,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "candidate": {
+      "passed": 64,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    }
+  },
+  "native": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "formal_closed": 0,
+  "prior_patches": [
+    {
+      "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+      "bytes": 39640,
+      "url": "https://github.com/cyllor/CyxiaOS-integration-private/blob/4d91731e4b279185b8ef64b01c714aec9d35556e/evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/replay-index.json"
+    },
+    {
+      "sha256": "0851f40f282b46f273978f31e0cd88d67cf8bb75e80601ad7bf6e1840d8a41f9",
+      "bytes": 7249,
+      "url": "https://github.com/cyllor/CyxiaOS-integration-private/blob/1dd78133677df0e1717f0cca87e1dbdb2e4fbf72/checkpoints/29b710ad-7870-8332-af3c-2eeb9adcea32/r84-exact-increment.patch.gz.b64"
+    }
+  ]
+}
