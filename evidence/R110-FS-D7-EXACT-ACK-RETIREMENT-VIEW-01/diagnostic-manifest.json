@@ -1,0 +1,114 @@
+{
+  "package_id": "R110-FS-D7-EXACT-ACK-RETIREMENT-VIEW-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "5d753741-b2dc-8331-acd0-a546bc28de14",
+  "dispatch": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+  "base_tree": "d2ddc9b5ced9fb1780750b88a089381fa107b40b",
+  "candidate_tree": "6246160f72b8c6d518f7248201a439a7ade67c8b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 主§9.10.1/9.10.2",
+    "F05 主§9.6.1 SEC-F06 SEC-F11 FILE_ACK_RESULT COMPLETE v1",
+    "F13 custody cross-reference"
+  ],
+  "files_changed_this_increment": [
+    "crates/kernel-core/src/security/file_mount_v1.rs",
+    "kernel/src/arch/aarch64/production/signed_business/file_owner/client_read.rs",
+    "kernel/src/arch/aarch64/production/signed_business/file_owner/durable.rs"
+  ],
+  "patch": {
+    "archive_member": "combined.patch",
+    "size": 32913,
+    "sha256": "09a04de219f1c8ab4a7423b6883ecb782d787a3869a48d7f290aa71bb2cb9dc6"
+  },
+  "increment_patch": {
+    "archive_member": "r110-increment.patch",
+    "size": 6340,
+    "sha256": "21eb7aa811467fb28dfb210d83cc1434bac7428ab0d98f5859775211d19588f1"
+  },
+  "archive": {
+    "name": "R110-FS-D7-ack-retirement-core.tar.xz",
+    "size": 16832,
+    "sha256": "49a0b079c536f2458297c0a452bb5419a6749f0de3c1ce5810a719b8542bc906",
+    "encoding": "Concatenate ordered ASCII parts, base64 decode, then tar -xJf; verify internal SHA256SUMS. All 6 Git blobs and decoded SHA256 read back successfully.",
+    "parts": [
+      {
+        "path": "evidence/R110-FS-D7-EXACT-ACK-RETIREMENT-VIEW-01/core.b64.part-00",
+        "size": 3800,
+        "git_blob": "fc75e872061e6928d71a2b977185fb76b274c1e2"
+      },
+      {
+        "path": "evidence/R110-FS-D7-EXACT-ACK-RETIREMENT-VIEW-01/core.b64.part-01",
+        "size": 3800,
+        "git_blob": "6eb7a58d65af767a28fae613d0569a6701f073e6"
+      },
+      {
+        "path": "evidence/R110-FS-D7-EXACT-ACK-RETIREMENT-VIEW-01/core.b64.part-02",
+        "size": 3800,
+        "git_blob": "e4e7ca403affbf310a2aae21c5cb387d3d329f53"
+      },
+      {
+        "path": "evidence/R110-FS-D7-EXACT-ACK-RETIREMENT-VIEW-01/core.b64.part-03",
+        "size": 3800,
+        "git_blob": "ad8deefab7436e90a79372fa40a11bb4f6088e14"
+      },
+      {
+        "path": "evidence/R110-FS-D7-EXACT-ACK-RETIREMENT-VIEW-01/core.b64.part-04",
+        "size": 3800,
+        "git_blob": "22a9afb9f4dca80276826e39512ccde1fd6615e6"
+      },
+      {
+        "path": "evidence/R110-FS-D7-EXACT-ACK-RETIREMENT-VIEW-01/core.b64.part-05",
+        "size": 3444,
+        "git_blob": "db5add40c7851ae60cb17528ce9282af6481f90c"
+      }
+    ]
+  },
+  "results": {
+    "red_predicate_adapter": {
+      "exit": 1,
+      "eligible": 6,
+      "cases": 12,
+      "failed_assertions": 12
+    },
+    "green_final": {
+      "exit": 0,
+      "cases": 12,
+      "passed": 12,
+      "host_4k_writes": 864,
+      "sync_data": 588,
+      "reopens": 24,
+      "checkpoints": 12
+    },
+    "host_core": {
+      "passed": 769,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "adjacent": {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "signed_arm": {
+      "exit": 0,
+      "elf_sha256": "aa4dc7f1c86da800baa872b93350fb5ede38e0018bddd2599b78d4c936cccbe9",
+      "test_fixture_only": true
+    },
+    "native_QEMU": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "x86": "NOT_RUN"
+  },
+  "limitations": [
+    "Core archive contains complete cumulative patch, reproduction generator, RED/GREEN raw logs and signed ARM build log. Full auxiliary regression logs, expanded diagnostic and initial failure records in complete attachment, not all persisted privately.",
+    "RED is a diagnostic adapter of old production view predicate, not old native whole-chain execution.",
+    "Still need actual native gate close, in-flight execution custody, native ACK and restart, and physical proof. No G1/ABI/media changes. No public writes."
+  ]
+}
