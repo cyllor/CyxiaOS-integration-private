@@ -1,0 +1,214 @@
+{
+  "package_id": "R111-NET-R72-REJECTION-GENERATION-RECONCILIATION-01",
+  "assigned_package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "a7e17411-efb4-832f-8458-c3cc17d93b6b",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "7c02813b832b0da98a145603e05d5aca43b7b38c",
+  "base_tree": "fc55d6f392d3f00f57dbdddf53b42f2fbcfe61ff",
+  "candidate_tree": "2d13ff5bd9cd769987610213a8134c0df5e8c29c",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1",
+    "F07 主§8.12",
+    "F07 安§4 SEC-N10/N11",
+    "F08 device completion",
+    "F13 UNKNOWN custody",
+    "F15 proof classification"
+  ],
+  "source_artifact": {
+    "id": 15706884926,
+    "sha256": "38f15dc8bc8051c72e3cc0bcb91055a417cf60598a12b50d3ab44cc5fc732c06",
+    "base_ci_run": 47083788394,
+    "jobs_success": 7
+  },
+  "files": [
+    {
+      "path": "crates/net-transport/src/tcp.rs",
+      "before": "6e84509ca203a070b78b22a8e86b94372b4dcd7a",
+      "after": "d5fbf64b96dd009e47fd743df305dea175f25ea8"
+    },
+    {
+      "path": "crates/net-transport/tests/tcp_contract.rs",
+      "before": "d76a662fd5c3e96da1b92536ee84dd412a15e331",
+      "after": "6ecbb186d897416c5a14be466978ca843daeb4fb"
+    }
+  ],
+  "authority": "single local TCP tuple retirement/custody and close reason; existing observation reset on successful open",
+  "dependencies": [
+    "R48 integrated",
+    "R94/D01 consumer coordination pending",
+    "R55 parked"
+  ],
+  "patch": {
+    "bytes": 29338,
+    "sha256": "a38e34d5ed53cbc9e84721921124956b4deeb864698099ad03ee8afb21f5e7f7",
+    "reconstruct": "cat patch.00 patch.01 patch.02 | xz -dc > r111-cumulative.patch",
+    "compressed_bytes": 6632,
+    "compressed_sha256": "fc95d156881030858a1e6ca8319aa65256e595b6ea80e1c157eec3249613368c",
+    "note": "Complete cumulative patch against exact base; do not stack with R104 or R101."
+  },
+  "raw_logs": {
+    "reconstruct": "cat logs.00 logs.01 > r111-repeat-logs.tar.xz",
+    "bytes": 2996,
+    "sha256": "e0aebaa33fdb7de1194c5f3029e2d71fcd9f2fb25e4738a8d685bb8546df3489",
+    "note": "Complete four repeat RED/GREEN raw logs and exits. Other logs in local full archive; not all remotely persisted."
+  },
+  "parts": [
+    {
+      "path": "patch.00",
+      "bytes": 2400,
+      "sha256": "202c335fd59951b2a4d234f604731a6fecc565401b9dd8d09da0d72a7349ded5",
+      "blob": "308c98471cc141eeec8891ddac041bfe56dce698"
+    },
+    {
+      "path": "patch.01",
+      "bytes": 2400,
+      "sha256": "896710465fc72a1315a6466de382f1df55c512ba0ed838a91430c6f4426df72f",
+      "blob": "bf3d6d92cdcc8f3046167fc5c30ac9dd26ca3718"
+    },
+    {
+      "path": "patch.02",
+      "bytes": 1832,
+      "sha256": "6e17ae513329cbeb3770a151f5f013d07b999c93e3669af5a8527c09042e98f0",
+      "blob": "433ddb8c58a7233be3ba7bc5d708cb267fb2aee9"
+    },
+    {
+      "path": "logs.00",
+      "bytes": 2400,
+      "sha256": "f66411136261ad85bc72e727c27cf55912af187d3c8e98e2801731869fb24f07",
+      "blob": "02f6f38b9f0cfdcb4645cdcc13df26bb38ad16a4"
+    },
+    {
+      "path": "logs.01",
+      "bytes": 596,
+      "sha256": "088bfa287384038ce5430f3d4a810f7331488362cb61cf8ad9c7ce9910f9dac3",
+      "blob": "0714576c1d39b5798b4a6680057655900ae2a302"
+    }
+  ],
+  "prior": {
+    "patch_sha256": "a25992d90a08fc4cae83f077125d0c5e4b45c5162b521b0817c41231987e4a5a",
+    "private_commit": "f7fe1a51bd1c31623e619872d19c6bd9410e19e5",
+    "note": "Verified historical local patch. Original R101 contract fixture in R104 evidence, unchanged."
+  },
+  "tests": {
+    "original_R101": {
+      "red": [
+        26,
+        2,
+        0,
+        101
+      ],
+      "green": [
+        28,
+        0,
+        0,
+        0
+      ]
+    },
+    "new_generation": {
+      "red": [
+        0,
+        2,
+        0,
+        101
+      ],
+      "green": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "repeat": "same results",
+    "close_reason": [
+      12,
+      0,
+      0,
+      0
+    ],
+    "r105": [
+      6,
+      0,
+      0,
+      0
+    ],
+    "r109": [
+      5,
+      0,
+      0,
+      0
+    ],
+    "r106": [
+      6,
+      4,
+      0,
+      101
+    ],
+    "r108_phase": [
+      3,
+      2,
+      0,
+      101
+    ],
+    "r108_data": [
+      1,
+      1,
+      0,
+      101
+    ],
+    "r110": [
+      1,
+      4,
+      0,
+      101
+    ],
+    "network": [
+      97,
+      0,
+      0,
+      0
+    ],
+    "virtio": [
+      141,
+      0,
+      0,
+      0
+    ],
+    "echo": [
+      7,
+      0,
+      0,
+      0
+    ],
+    "signer": [
+      3,
+      0,
+      0,
+      0
+    ],
+    "cross_compile": {
+      "arm_net": 0,
+      "x86_net": 0,
+      "arm_resident": 0
+    },
+    "native_qemu": "NOT_RUN",
+    "physical_DMA": "NOT_RUN",
+    "model_check": "NOT_RUN"
+  },
+  "commands": [
+    "cargo test --locked --offline -p cyxia-net-transport --features tls --test r104_original_r101_contract -- --nocapture --test-threads=1",
+    "cargo test --locked --offline -p cyxia-net-transport --features tls --test tcp_contract completed_rejection_direct -- --nocapture --test-threads=1"
+  ],
+  "assumptions": "Proposed direct reopen only after registered local rejection and terminal tx quiescence. Main must resolve contract including same tuple and late old packets. New peer fixture clears old frames, host completion only. Unregistered peer reset/timeout not reusable. No G1 freeze.",
+  "remaining": "11 failures in known R106/R108/R110 diagnostics. R107 and late FIN timing not repeated. TIME_WAIT/16-slot, full native signed and physical proof not closed. No public remote writes.",
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "formal_closure": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  }
+}
