@@ -1,0 +1,107 @@
+{
+  "package_id": "R112-PHYS-R84-FULL-CORE-CLOSEOUT-RECHECK-01",
+  "parent_package": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "c199d8c0-a334-8329-8c11-c36f90205ca4",
+  "repository": "cyllor/CyxiaOS",
+  "tested_base": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "base_tree": "6d6a4753e52ec5d235d2fd0068b4ee39f4c4eadb",
+  "tested_candidate_tree": "dff441dd24f6466650801b44f4e85e5b49048f4e",
+  "latest_observed_head": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "latest_base_tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+  "latest_candidate_tree": "761ce6ad702e08d78fabcf2089bf64c51f5f4fd1",
+  "latest_validation": "apply/diff check only; 3402 tree entries each; only two Python D01 verifier files differ; no new candidate runtime or full regression on latest tree",
+  "mainline_ci": {
+    "tested_base": 47091489587,
+    "latest": 47111555644,
+    "jobs_success": 7,
+    "jobs_total": 7
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 main 9.1 SEC-M03/M04/M06/M07/M13/M14",
+    "F08 SEC-D03/D04/D14 DEC03",
+    "F12 7.5.1/7.5.1.1/7.5.2/7.5.6",
+    "F15 A09/V30-02/V30-10/V301-01"
+  ],
+  "patch": {
+    "bytes": 39640,
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "ref": "4d91731e4b279185b8ef64b01c714aec9d35556e",
+    "index": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/replay-index.json",
+    "preimages": {
+      "crates/kernel-core/src/frames.rs": "801a9d71c14c5ec17fc32ff3745aa2634e6bc132",
+      "crates/kernel-core/src/frame_meta_v0199.rs": "77f4eb93e8bfe025f9c45ca0bdc4658553152375"
+    },
+    "new_production_changes": 0
+  },
+  "test": {
+    "scope": "default feature core lib and integration binaries only; 39 executables including 7 zero-test groups; doctests/optional features/workspace NOT_RUN",
+    "build": "cargo test --locked --offline -j3 -p cyxia-kernel-core --lib --tests --no-run",
+    "build_exit": 0,
+    "rust": "1.95.0",
+    "host_profile": "opt-level=0 debug=0 RUST_MIN_STACK=16777216",
+    "library_pass": 776,
+    "integration_pass": 218,
+    "pass": 994,
+    "fail": 0,
+    "ignored": 1,
+    "filtered": 0,
+    "all_final_exits": 0,
+    "media_staging": {
+      "pass": 15,
+      "exit": 0,
+      "seconds": 67.28
+    },
+    "initial_wrapper_timeout": "retained; bounded retry completed; no inferred test result",
+    "strict_coverage_exit": 0,
+    "new_red_green": "NOT_APPLICABLE"
+  },
+  "native": {
+    "historical_ref": "4c622e01924b77e363da254edb99ccdb91fe2cd3",
+    "historical_index": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R111/replay-index.json",
+    "this_run": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "candidate_ci": "NOT_RUN"
+  },
+  "raw_remote": [
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R112-recheck-c199d8c0/media-staging.log",
+      "ref": "a46534d30bedf5e3739c64d1fc82cac533a007ed",
+      "bytes": 1282,
+      "sha256": "49c675a3749ebc5cd65e7cb5db7326c0aed03dbf28924f84bba2bbc3332a3b11"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R112-recheck-c199d8c0/results.tsv",
+      "ref": "7ce27ce7353246ea6fa54ad289512c794c43065b",
+      "bytes": 4537,
+      "sha256": "45feb5c0e8d17c853236d9718f00405bdd06a1b487920004397a120f9162068c"
+    }
+  ],
+  "partial_archive": {
+    "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R112-recheck-c199d8c0/compact.b64.part00",
+    "ref": "ad8fd28919a0932c45f2101b357e96fe14a27e16",
+    "parts_available": 1,
+    "parts_required": 7,
+    "complete": false,
+    "older_partial_chunks_not_combinable": true
+  },
+  "full_attachment": {
+    "name": "CyxiaOS-R112-PHYS-R84-FULL-CORE-CLOSEOUT-RECHECK-01.tar.xz",
+    "bytes": 69504,
+    "sha256": "58f76429e26bd0fab0654b92f0c3737007da7c47f5aa77362f1371b9bf547604",
+    "verified_manifest_entries": 173,
+    "cross_task_retrievability": "NOT_VERIFIED"
+  },
+  "complete_private_log_handoff": false,
+  "integrable": false,
+  "formal_closures": 0,
+  "public_writes": 0,
+  "ci_triggers": 0,
+  "remaining": [
+    "main independent patch integration review",
+    "complete private raw logs or main independent rerun",
+    "candidate CI/native final generation and actual hardware DMA/TLBI/zero proof",
+    "caller allocation and F12 paired interface assignment"
+  ]
+}
