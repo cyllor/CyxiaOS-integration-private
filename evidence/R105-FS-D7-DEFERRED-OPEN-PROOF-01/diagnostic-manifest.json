@@ -1,0 +1,92 @@
+{
+  "package_id": "R105-FS-D7-DEFERRED-OPEN-PROOF-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "assignment": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "d129b47d134441db272502027f21d5585220a6e6",
+  "base_tree": "5af623c400bc33cb1fc049df18d656a8dedda30c",
+  "candidate_tree": "4d5c1bb19b101c1eb1925d6368ee6e43b8f3d41e",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 主§9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13 custody cross-reference"
+  ],
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "patch": {
+    "encoding": "concatenate parts in order, base64 decode, then xz decompress",
+    "bytes": 24668,
+    "sha256": "44ac6522b245181e5d57c939ea39d2bb4ec223339fbe8ab6cd77420e08d0ecfd",
+    "encoded_sha256": "0512ff81a51475bce6d9f545015b27e877fefd1103ccf702ca70f5a9a77f9ac2",
+    "parts": [
+      {
+        "path": "evidence/R105-FS-D7-DEFERRED-OPEN-PROOF-01/patch.xz.b64.part-00",
+        "bytes": 4004,
+        "sha256": "e74b73c9b0e4117c39177c931408b481bc7fede259c3e4729ebbeb6f4d25553b",
+        "git_blob": "376f1c2d6356dae0f6cffb742f373199511af7c2"
+      },
+      {
+        "path": "evidence/R105-FS-D7-DEFERRED-OPEN-PROOF-01/patch.xz.b64.part-01",
+        "bytes": 4004,
+        "sha256": "24fb4094020a359c8f646a7189b68b671055066f2b84216a364fa3ac52f651cb",
+        "git_blob": "81ef39f854347fd6041f87976485e2e83049ea20"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "path": "evidence/R105-FS-D7-DEFERRED-OPEN-PROOF-01/red.log",
+      "bytes": 771,
+      "sha256": "aa1eee42129988ab68eb06564e208a8bdb015b3642d63413b360cc4e10d4383d",
+      "exit": 1,
+      "scope": "diagnostic adapter of former boot/view predicate; not actual old native execution"
+    },
+    {
+      "path": "evidence/R105-FS-D7-DEFERRED-OPEN-PROOF-01/green.log",
+      "bytes": 792,
+      "sha256": "1615c9109048d699b1f9db5ed82acb66699e1129ffdfe777bbd95df742067809",
+      "exit": 0,
+      "scope": "actual production core helper; mock grant"
+    },
+    {
+      "path": "evidence/R105-FS-D7-DEFERRED-OPEN-PROOF-01/persistence.log",
+      "bytes": 2072,
+      "sha256": "8ae5e19fccb97e559c10aea785f2817497efc2381288f7372671cd8ffcefe9da",
+      "exit": 0,
+      "scope": "host file-backed media; 310 writes and 176 sync_data calls"
+    }
+  ],
+  "core": {
+    "passed": 769,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "adjacent": {
+    "passed": 24,
+    "failed": 0,
+    "ignored": 1,
+    "exit": 0
+  },
+  "cross_isa_core": {
+    "arm_softfloat": 0,
+    "x86_none": 0
+  },
+  "native_signed_compile": "NOT_RUN",
+  "native_qemu": "NOT_RUN",
+  "physical_power_loss": "NOT_RUN",
+  "full_archive": {
+    "name": "R105-FS-D7-deferred-open-proof-complete.tar.xz",
+    "bytes": 50024,
+    "sha256": "03d04ba974f232c500e6eee30cf62c4b9673542b8feac9a7fd8e414b8d650237",
+    "location": "current task attachment, not all archived files copied to private repository"
+  },
+  "blockers": [
+    "early Writer-unavailable request witness freshness",
+    "actual FILE_AUTH close and in-flight completion; durable.rs not assigned",
+    "deferred OPEN Busy/Unknown disposition and stack/IO budget",
+    "signed native build and fault/restart/physical proof"
+  ],
+  "formal_closures": 0
+}
