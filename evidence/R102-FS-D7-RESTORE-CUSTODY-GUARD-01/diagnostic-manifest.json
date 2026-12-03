@@ -1,0 +1,88 @@
+{
+  "package_id": "R102-FS-D7-RESTORE-CUSTODY-GUARD-01",
+  "parent_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "6efe1b5db43ca7a246b7a601345338c641642cd4",
+  "base_tree": "36feed7dce1382e0191f1bc8b836a5e7ba4c4b10",
+  "candidate_tree": "99af43947439b0eb2d00d1bb5130f38d072ee8e2",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 主§9.10.1/9.10.2",
+    "F05 SEC-F11"
+  ],
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "base_ci": 47007092350,
+  "patch_bytes": 10464,
+  "patch_sha256": "bfae3af2edcc6947c40113d01c276cc4a7b51dc02d623d47865e415596b6878d",
+  "files": [
+    "crates/kernel-core/src/security/file_mount_v1.rs",
+    "crates/kernel-core/src/security/snapshot_mount_v1.rs",
+    "crates/kernel-core/src/security/snapshot_protection_tx_v1.rs",
+    "crates/kernel-core/src/security/snapshot_restore_native_v1.rs"
+  ],
+  "new_lines": 10,
+  "cumulative_diff": "+105/-9",
+  "red_exit": 134,
+  "green_exit": 0,
+  "core_pass": 768,
+  "adjacent_pass": 24,
+  "adjacent_ignored": 1,
+  "prior_probes": {
+    "reconciliation": 6,
+    "negative": 2,
+    "freeze_custody": 9,
+    "invalid_controls": 27
+  },
+  "host_io": {
+    "green_4k_writes": 310,
+    "green_sync_data": 176
+  },
+  "native_candidate": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "private_files": [
+    {
+      "path": "patch.xz.b64",
+      "bytes": 4016,
+      "blob_sha": "7a08ca5de3a819169ba1a62ae7396006de0d21a2",
+      "decoded_sha256": "bfae3af2edcc6947c40113d01c276cc4a7b51dc02d623d47865e415596b6878d"
+    },
+    {
+      "path": "red.log.xz.b64",
+      "bytes": 2716,
+      "blob_sha": "db5a3946b2976823c286695c384eaecc0e2dbcd0",
+      "decoded_sha256": "63a6b0f7c985f531742d336c5f7adedf05f4717069ebb8ce5755dd2033d85fe4"
+    },
+    {
+      "path": "green.log",
+      "bytes": 974,
+      "blob_sha": "640d9b3da5c201a07d234a452927623ddac7f769",
+      "sha256": "f78249b489195369210a9edb00e3f70af86f001ac194822508750099eb4ef96a"
+    },
+    {
+      "path": "probe.rs.xz.b64",
+      "bytes": 7048,
+      "blob_sha": "6c4c5403537ce68e599e242d65f82e278851812e",
+      "decoded_sha256": "e64ef8e7ea904d3cacda9af155cb94853ee924629969adf5d3a5fc556ef3ffa4"
+    }
+  ],
+  "full_archive": {
+    "name": "R102-FS-D7-cross-operation-guard-complete.tar.xz",
+    "bytes": 39900,
+    "sha256": "08f3300a2fee3fc7936de615e4fe848a5658858bb3d23433be63d8d1ade8d3aa",
+    "private_transfer": "PARTIAL: full archive in run attachment only, not uploaded here"
+  },
+  "remaining": [
+    "early Writer unavailable",
+    "actual FILE_AUTH linearization, deferred OPEN",
+    "all cross-op request identity retirement and maintenance handoff",
+    "native fault and reboot evidence",
+    "G1 decision"
+  ],
+  "failures": [
+    "first core test attempt timed out; retry 0",
+    "negative probe initially missing expected fixture names; corrected retry 0"
+  ],
+  "note": "Decode .xz.b64 by base64 then xz; patch cumulative from base includes R98. Not authority/approval. No public writes or Actions."
+}
