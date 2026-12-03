@@ -1,0 +1,118 @@
+{
+  "schema": "cyxia-network-diagnostic-evidence/v1",
+  "package_id": "R99-NET-UNIFIED-TX-CUSTODY-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "cb2b83b250b97c6263426e0ea128f8acb1d63998",
+  "base_tree": "0e31c714530670549f7b310bba8fd442fd7fea77",
+  "candidate_tree": "eeb03b2606bb480a02fc9df10e7a76c24ec61446",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 main 2.4.1,8.12 SEC-N10/N11",
+    "F08",
+    "F13",
+    "F15"
+  ],
+  "integrable": false,
+  "files": [
+    "crates/net-transport/src/tcp.rs",
+    "crates/net-transport/tests/tcp_contract.rs"
+  ],
+  "patch": {
+    "path": "r99-unified-custody.patch",
+    "bytes": 11418,
+    "sha256": "eafd53f16dc7ddef907dcd2a5d49763dd42ec527eb9a1c1281688626aa7be341"
+  },
+  "archive": {
+    "name": "R99-NET-UNIFIED-TX-CUSTODY-core.tar.xz",
+    "bytes": 15512,
+    "sha256": "88d271c8069fecc6bd6f2de6ae622ca86fb446e0ee05e04b0b0dacece10a0c2f",
+    "parts": [
+      {
+        "path": "part-00.bin",
+        "bytes": 2500,
+        "sha256": "e5e72c6c15d61e88fb4362fc7a3146a7bbd149cbe8dfc30cd7c077e0198d2943",
+        "blob": "474b898cb82d129b0d737124678505a53b6e5a45"
+      },
+      {
+        "path": "part-01.bin",
+        "bytes": 2500,
+        "sha256": "e2e69283aa9563584422c53f07969d1d24437de14949725e4fdb122d46da3482",
+        "blob": "cfadce2612627c7e468032b40565170a73fd09eb"
+      },
+      {
+        "path": "part-02.bin",
+        "bytes": 2500,
+        "sha256": "0ed088475ebd5b3e69843355d0abf7de86bd9edc742afa56d1d07e871ab71dc3",
+        "blob": "dedb26dff68b3cba806fc29a1e0f39b93104d8c6"
+      },
+      {
+        "path": "part-03.bin",
+        "bytes": 2500,
+        "sha256": "4e7dd789ff537b620f03e6f94f1e119fb451d687f767b04ac05ab835bb220cb1",
+        "blob": "6fdf847265f520f17f1b6dccf2790406e177bdda"
+      },
+      {
+        "path": "part-04.bin",
+        "bytes": 2500,
+        "sha256": "4ff78621cf5dad8d15f0de4387f18a540f731bd82747a166d07fd33744618974",
+        "blob": "124fd96be15bc23aa1031c378c82bb1cee38930d"
+      },
+      {
+        "path": "part-05.bin",
+        "bytes": 2500,
+        "sha256": "665cb9645b2227af69862338f3629bf2489f8409b704c095c23962c35e7b0e2f",
+        "blob": "2fdf6c748b35af20b013798a14d7754afc69e178"
+      },
+      {
+        "path": "part-06.bin",
+        "bytes": 512,
+        "sha256": "8daf363836985a656eb1eec81f702a70a4244f9ac66c5230e6f3d428257da863",
+        "blob": "0edd5c863aad6ec449285b3f28f86b45b2e11d0e"
+      }
+    ]
+  },
+  "red": {
+    "exit": 101,
+    "passed": 13,
+    "failed": 3
+  },
+  "green": {
+    "exit": 0,
+    "passed": 16,
+    "failed": 0
+  },
+  "regression": {
+    "passed": 457,
+    "failed": 0,
+    "ignored": 0,
+    "additional_source_guards": 58
+  },
+  "native": {
+    "runs": 8,
+    "expected_outcomes": 8,
+    "normal_tls_echo": 2,
+    "abrupt_tls_echo": 2,
+    "entropy_refusal": 2,
+    "plain_diagnostic": 2,
+    "full_authority": false
+  },
+  "supersedes_for_review": [
+    "R93",
+    "R96",
+    "R98"
+  ],
+  "not_superseded": [
+    "R73 TIME_WAIT HOLD",
+    "R94 main dependency",
+    "R55 parked"
+  ],
+  "limits": [
+    "No signed Resident authority",
+    "No directed native staged/pending reset fault",
+    "No physical DMA or MODEL_CHECK",
+    "No production branch write"
+  ],
+  "notes": "Core includes exact patch, RED/GREEN logs, six native summary JSONs, reproduction script and hashes. Full raw logs retained in local review archive; key-bearing memory dumps excluded."
+}
