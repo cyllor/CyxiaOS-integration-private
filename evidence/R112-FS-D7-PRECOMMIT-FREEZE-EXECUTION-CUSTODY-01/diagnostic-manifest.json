@@ -1,0 +1,127 @@
+{
+  "package_id": "R112-FS-D7-PRECOMMIT-FREEZE-EXECUTION-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "8cb96325-8490-832d-8766-4fab55d77607",
+  "dispatch": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "base_tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+  "prior_tree": "3dc2642813a984b56c98db01fbbcd5c59e7e25ef",
+  "candidate_tree": "6acfa62c7782822cd7cd6ac33d862c400a12adc8",
+  "base_ci": {
+    "run": 47111555644,
+    "success": 7,
+    "scope": "base only"
+  },
+  "source": {
+    "artifact": 15722123177,
+    "sha256": "add061b5814f075bcfaf2186c08ffc14430edd5ed95815bfc250a097797b854b"
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 §9.10.1/9.10.2",
+    "F05 §9.6.1 SEC-F06/F10/F11 ADMIT v3 COMPLETE v1",
+    "F13 §2.5.1 custody"
+  ],
+  "design_index_sha256": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+  "design_mapping_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+  "files_changed_this_increment": [
+    "crates/kernel-core/src/security/file_fsync_v1.rs",
+    "crates/kernel-core/src/security/file_mount_v1.rs",
+    "crates/kernel-core/src/security/file_service_v4/namespace.rs",
+    "kernel/src/arch/aarch64/production/signed_business/file_owner/durable.rs"
+  ],
+  "preimages_matched": 11,
+  "prior": {
+    "commit": "0d3438ea2d9d04e2942bb067398bf5163caaa44b",
+    "manifest": "evidence/R110-FS-D7-EXACT-ACK-RETIREMENT-VIEW-01/diagnostic-manifest.json",
+    "patch_member": "combined.patch",
+    "patch_sha256": "09a04de219f1c8ab4a7423b6883ecb782d787a3869a48d7f290aa71bb2cb9dc6"
+  },
+  "increment_patch": {
+    "member": "increment.patch",
+    "size": 16204,
+    "sha256": "34f54238696e12962596671f119426d825fb6d12fbed88c0586c68bec18ab406"
+  },
+  "cumulative_patch": {
+    "size": 48220,
+    "sha256": "f11752cc0be7b7ee96ca9fda7f0b2994afc87c1c3a75e51c488e7742571555df",
+    "reconstruct": "Apply exact R110 combined.patch to exact R112 base, verify prior tree; then apply increment.patch and verify candidate tree; git diff --binary original index to final worktree. Full cumulative standalone patch in conversation attachment, not duplicated privately."
+  },
+  "archive": {
+    "size": 6532,
+    "sha256": "78785125c3f77b8ce3262b7d22688d088b4de0383559360fff0c0bdfe844a592",
+    "encoding": "Concatenate in order, base64 decode, tar -xJf. All three stored ASCII Git blob identities and lengths independently read back.",
+    "parts": [
+      {
+        "path": "evidence/R112-FS-D7-PRECOMMIT-FREEZE-EXECUTION-CUSTODY-01/increment.b64.part-00",
+        "size": 3601,
+        "git_blob": "42222e59ddd00016fa9df78ced34661e0472fed4"
+      },
+      {
+        "path": "evidence/R112-FS-D7-PRECOMMIT-FREEZE-EXECUTION-CUSTODY-01/increment.b64.part-01",
+        "size": 3601,
+        "git_blob": "914f4cded39e97353d122ff73957856a99ffcace"
+      },
+      {
+        "path": "evidence/R112-FS-D7-PRECOMMIT-FREEZE-EXECUTION-CUSTODY-01/increment.b64.part-02",
+        "size": 1512,
+        "git_blob": "b9bc01bb8fcda0267383cd2484622fb72f6e0009"
+      }
+    ]
+  },
+  "results": {
+    "namespace_red": {
+      "exit": 1,
+      "pass": 9,
+      "fail": 9
+    },
+    "namespace_green": {
+      "exit": 0,
+      "pass": 18,
+      "fail": 0,
+      "host_4k_writes": 1284,
+      "sync_data": 858,
+      "reopens": 36,
+      "checkpoints": 18
+    },
+    "fsync_green": {
+      "exit": 0,
+      "tests": 1,
+      "subcases": 28,
+      "closed_subcases": 20,
+      "backend": "PowerDisk injected cuts, not physical"
+    },
+    "regression": {
+      "exit": 0,
+      "core_pass": 769,
+      "core_fail": 0,
+      "core_ignore": 0,
+      "adjacent_pass": 8,
+      "adjacent_fail": 0,
+      "adjacent_ignore": 1
+    },
+    "signed_arm": {
+      "exit": 0,
+      "elf_sha256": "d78712c9e86dc0d5c1fe352b5d7e48499f1dbd3de2e1847546cb2c04506874cf",
+      "test_root_only": true
+    },
+    "wire": {
+      "file_auth": 53,
+      "snapshot": 61
+    },
+    "python": {
+      "pass": 100
+    },
+    "native_QEMU": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "x86": "NOT_RUN"
+  },
+  "limitations": [
+    "Limited to already-authorized execution in volatile pending FREEZE before durable protection closes. No generic reopening or new admission. Native whole-chain exact export binding, copy/replay/UNKNOWN, successful FREEZE, BORROWED/MAINTENANCE/REBIND/CAS and deferred OPEN linearization remain unverified.",
+    "Private archive contains entire increment and key original logs and generator; expanded probe and template, full regression, signed ARM logs and cumulative standalone patch in complete conversation attachment only. Cross-task evidence completeness not established. No public writes."
+  ]
+}
