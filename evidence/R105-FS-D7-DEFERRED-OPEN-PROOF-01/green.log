@@ -1,0 +1,11 @@
+witness older independently verified mount: client_generation=1 seq=2
+witness newer independently verified mount: client_generation=1 seq=7
+current exact receipt: actual=Ok(()) expected=Ok(()) match=true
+cold mount same epoch and view: actual=Err(Stale) expected=Err(Stale) match=true
+different result digest: actual=Err(Stale) expected=Err(Stale) match=true
+altered transaction same digest: actual=Err(Conflict) expected=Err(Conflict) match=true
+different file generation: actual=Err(Stale) expected=Err(Stale) match=true
+different boot: actual=Err(Stale) expected=Err(Stale) match=true
+different filesystem: actual=Err(Stale) expected=Err(Stale) match=true
+accepted close with unchanged durable OPEN proof: actual=Err(Stale) expected=Err(Stale) match=true
+writes=0 sync_data=0 failures=0/8
