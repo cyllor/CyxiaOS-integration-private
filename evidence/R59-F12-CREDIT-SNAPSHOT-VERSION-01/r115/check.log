@@ -1,0 +1,5 @@
+source anchors 10/10; ordinary slots=64; transfer records=64
+conditional root credit-retirement budget: transfer <= 192, credit <= 64, combined <= 256
+at exact headroom: one retirement fits; unrelated root increment does not
+all 7 nonempty masks x 3 changed shards: omitted shard does not invalidate; full mask does
+scope: conditional arithmetic and source anchors only; no native proof, no ABI/schema or budget change

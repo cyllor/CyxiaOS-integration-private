@@ -1,0 +1,48 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R115-F12-CREDIT-RETIREMENT-ROOT-HEADROOM-BOUND",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "state": "READ_ONLY_DIAGNOSTIC_NOT_NEW_CANDIDATE",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "c4320a86043a503d72635c38bb6515c4a07ed68f",
+  "base_tree": "9a96cd7fd35f1ff0df7a7cac1445f0e42edfdfbd",
+  "candidate_tree": "52add5f8ec3a394502d65372e342db8fd395ba64",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.1",
+    "F12 7.5.1.1",
+    "F12 7.5.3",
+    "F12 7.5.3.1",
+    "F12 7.5.6",
+    "F11 2.3"
+  ],
+  "source_artifact": 15731707011,
+  "source_artifact_sha256": "f137bdf82722e346bf2c0521056ce2d5f99bca677526164d89ce544529d1aad4",
+  "prior_patch": {
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "reference": "9cefce7a0e59197719c781460fe9bc7069119ebb:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json"
+  },
+  "command": "python -B check.py <exact source + R71 patch>",
+  "exit_code": 0,
+  "coverage_check": {
+    "command": "python -B tools/acceptance_coverage.py --strict",
+    "exit_code": 0,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "files": [
+    {
+      "path": "check.py",
+      "bytes": 2743,
+      "sha256": "dcb2d9ca2ff51ea80abdb77a3f4a1d22dc55195d607cffc6b3e5223a40a29140",
+      "blob": "d7cfd3c633c109f5f3339af6714ad2de6781d0e2"
+    },
+    {
+      "path": "check.log",
+      "bytes": 419,
+      "sha256": "4f1d233d99361127966acc1aa963d9a01ba530855ab1f612912f16d121f97c05",
+      "blob": "62a485e97c53f5b1f5ca9d70f6811c311eaa8f07"
+    }
+  ],
+  "limits": "Conditional credit-only root headroom bound: at most 64 lifetime-unique ordinary slots each retire once; at most 192 transfer-record transitions. Existing root budget does not implement this extra obligation. If root version semantics include credit retirement, preserve existing lock order and preflight credit terminal root update. Other root obligations, native ownership and physical page retirement are excluded. All 7 nonempty masks x 3 changed shards illustrate dependency completeness, not Rust tests or MODEL_CHECK. No new production changes; no Rust rerun or native/physical proof. HOLD."
+}
