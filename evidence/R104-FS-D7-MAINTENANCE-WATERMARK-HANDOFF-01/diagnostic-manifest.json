@@ -1,0 +1,125 @@
+{
+  "package_id": "R104-FS-D7-MAINTENANCE-WATERMARK-HANDOFF-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "fa3881ca-7720-8331-8c70-d51c8b14176e",
+  "assignment": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+  "base_tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "candidate_tree": "d3527b68606ca8c86182274288f201bb6791d522",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 main 9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13 custody cross-reference"
+  ],
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "predecessor": {
+    "commit": "7958bc4fe054956a002b2f69f8c5c6b736e0a994",
+    "patch_sha256": "524ee91e632bb87f669cbb8c00842d0a996c094a23afe524ec9079e4017c481c"
+  },
+  "modified_this_round": [
+    "crates/kernel-core/src/security/file_mount_v1.rs"
+  ],
+  "authority": "MountEvidence same-boot checkpoint handoff, existing recovery request watermark; no new authority or media schema",
+  "patch": {
+    "path": "evidence/R104-FS-D7-MAINTENANCE-WATERMARK-HANDOFF-01/patch.xz.b64",
+    "encoding": "base64 then xz decompress",
+    "bytes": 18014,
+    "sha256": "1e0dd291f2be2cc8c9a5efb0ba9f23ab2445430c307c0e83c03b6b941fac0417",
+    "compressed_bytes": 4852,
+    "compressed_sha256": "76cfc481774c30d097bb6abdf0d1e5cd60f2c2ef9051b7651c13dfc3b5396cb1",
+    "encoded_blob": "66d151d2ab1b35cc6f0f607d04a38d3bae64ef91"
+  },
+  "new_diagnostics": {
+    "encoding": "concatenate ordered base64 parts, decode and tar -xJf",
+    "bytes": 8356,
+    "sha256": "4d6d42b4dd85e6efd33ce31e95fe962e7c610e16a090be2ab87b214006082c71",
+    "parts": [
+      {
+        "path": "evidence/R104-FS-D7-MAINTENANCE-WATERMARK-HANDOFF-01/new-core.b64.part-00",
+        "bytes": 4000,
+        "blob": "5cbd12409584861c2f71dd55972c2afe654820c3"
+      },
+      {
+        "path": "evidence/R104-FS-D7-MAINTENANCE-WATERMARK-HANDOFF-01/new-core.b64.part-01",
+        "bytes": 4000,
+        "blob": "9d11b7a1c7a003694da9d5ad6384cd5f93dcca2b"
+      },
+      {
+        "path": "evidence/R104-FS-D7-MAINTENANCE-WATERMARK-HANDOFF-01/new-core.b64.part-02",
+        "bytes": 3144,
+        "blob": "3ae86930ff970caca446c7f5bdaf2764e776f03e"
+      }
+    ],
+    "readback": "all 4 encoded blob IDs and lengths match local"
+  },
+  "complete_local_archive": {
+    "bytes": 41640,
+    "sha256": "c2e6deccf60a83436fdf3b2f788178d373e551d14a0414718ce3f2ef7558b3b0",
+    "status": "FULL_LOCAL_ARCHIVE_NOT_ALL_PRIVATE_TRANSFERRED"
+  },
+  "source_artifact": {
+    "id": 15675859408,
+    "sha256": "29441c936be9e78f88f5c0373726e834f529f34a7ddd7a385499399fad022062"
+  },
+  "baseline_ci": 47016118320,
+  "toolchain": "Rust/Cargo/Rustfmt 1.95.0 verified artifacts 15278195601,15277982468,15277573558,15278056906,15277043440",
+  "results": {
+    "handoff_red": {
+      "pass": 4,
+      "fail": 6,
+      "exit": 1
+    },
+    "handoff_green": {
+      "pass": 10,
+      "fail": 0,
+      "exit": 0
+    },
+    "maintenance_red": {
+      "pass": 0,
+      "fail": 1,
+      "exit": 101
+    },
+    "maintenance_green": {
+      "pass": 1,
+      "fail": 0,
+      "exit": 0
+    },
+    "core": {
+      "pass": 769,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "adjacent": {
+      "pass": 24,
+      "fail": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "python": {
+      "pass": 100,
+      "fail": 0
+    },
+    "wire": 61,
+    "host_persistence": {
+      "pass": 8,
+      "writes": 498,
+      "sync_data": 308,
+      "exit": 0
+    },
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limitations": [
+    "Negative handoff uses synthetic verified older mount or substituted scanned header projection; not native rollback exploit.",
+    "Maintenance production DELETE/GC replay uses PowerDisk and simulated prior OPEN qualification.",
+    "Host file persistence uses synthetic media and mock authorization.",
+    "Initial maintenance compilation timed out; retry reached intended RED. Probe unused import warnings.",
+    "Native FILE_AUTH gate, Writer-unavailable prevalidation and deferred OPEN not fixed.",
+    "reproduce.sh in new-core requires R103 patch, combined patch, R103 persistence probes and complete archive SHA256SUMS; full regression evidence not privately transferred.",
+    "No public writes or CI triggers; no formal closures."
+  ]
+}
