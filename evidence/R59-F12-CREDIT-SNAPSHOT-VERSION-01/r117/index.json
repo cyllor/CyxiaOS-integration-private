@@ -1,0 +1,47 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R117-F12-SUBJECT-SHRINK-AUTHORITY-REVIEW",
+  "state": "READ_ONLY_DIAGNOSTIC_NOT_NEW_CANDIDATE",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "cadb674f-4440-8330-9c4c-430eddd901f1",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+  "base_tree": "3aacaeec2b85fb9e493d14893fcb998d1c98f023",
+  "dispatch_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.1",
+    "F12 7.5.1.1",
+    "F12 7.5.3",
+    "F13 2.5.1"
+  ],
+  "source_artifact": 15745583678,
+  "source_artifact_sha256": "a404aae6de1aa586a36c4c0deeb0425ed4bf2d84870e666cfc301582bfa8e7df",
+  "source_tar_sha256": "bd7065de4dce8394c25f1a6fc06209abbffa8c06de0d9a9638d190febcc0c3e9",
+  "command": "python -B check.py <exact unpatched source>",
+  "exit_code": 0,
+  "files": [
+    {
+      "path": "check.py",
+      "bytes": 2715,
+      "sha256": "dd920456b2a7b273148d573294d74ab8a429f8d273d55c7c16ba3d577f418879",
+      "blob": "ad4955a41b100553820b2958fd744070633fd794"
+    },
+    {
+      "path": "check.log",
+      "bytes": 884,
+      "sha256": "5e355bec71baf0db179888e0bdf3158f31543e0bf7688fde8331fb8129425454",
+      "blob": "1aec6a291e7baac444c015c4b6f52402b53905b9"
+    }
+  ],
+  "coverage": {
+    "command": "python -B tools/acceptance_coverage.py --strict",
+    "exit_code": 0,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "prior_candidate": {
+    "reference": "9cefce7a0e59197719c781460fe9bc7069119ebb:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "state": "HOLD; index reread only, complete patch not replayed this run"
+  },
+  "limits": "Exact baseline source projections and abstract arithmetic only. GroupQuota residual not full hard cap. AdmissionScope does not carry group generation; actual protected resolution must bind it. No new implementation, no schema freeze, no native proof, no formal model proof, no Rust test, no claim of production vulnerability."
+}

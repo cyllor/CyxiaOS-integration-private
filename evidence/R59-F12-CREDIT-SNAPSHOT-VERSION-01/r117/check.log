@@ -1,0 +1,16 @@
+quota.rs:246: anchor matched
+quota.rs:247: anchor matched
+quota.rs:191: anchor matched
+quota.rs:329: anchor matched
+quota.rs:323: anchor matched
+quota.rs:634: anchor matched
+quota.rs:79: anchor matched
+quota.rs:346: anchor matched
+capability.rs:157: anchor matched
+page_transfer.rs:360: anchor matched
+12 source assertions matched; exact unpatched baseline only
+root_U=2, delegated=4, hard=6, held=2, target=5, shrink_possible=True
+root_U=2, delegated=8, hard=10, held=7, target=5, shrink_possible=False
+40960 conditional shrink arithmetic checks; UNKNOWN and unresolved X excluded from reclaimable U
+group generation: separate request field checked against LocalQuota; AdmissionScope has group index, not group generation; protected caller must resolve current subject/group identity
+No source mutation, no R71 patch replay, no Rust/native/model proof, no production defect claimed.
