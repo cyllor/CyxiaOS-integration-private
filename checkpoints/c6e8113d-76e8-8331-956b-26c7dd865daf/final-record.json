@@ -1,0 +1,101 @@
+{
+  "round": "R105",
+  "date": "2026-12-03",
+  "run_id": "c6e8113d-76e8-8331-956b-26c7dd865daf",
+  "started_utc": "2026-12-03T04:56:01Z",
+  "observed_end_utc": "2026-12-03T05:13:14Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "original_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design_verified": {
+    "files": 19,
+    "ooxml_members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "dev_start": "d129b47d134441db272502027f21d5585220a6e6",
+  "dev_end": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+  "target_start": "e87beb933d7db90af459e713bd3228e1c4834776",
+  "target_end": "7caaa797550005b1ef6eec6035a6e6f02f84638a",
+  "L1": [
+    {
+      "pr": 189,
+      "head": "bee51391904bf6a4ba89f01c1a93e429bc10da93",
+      "merge": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+      "tree": "e65aecbc7398fdee88ac6a8f12b6cf92bab90714",
+      "ci": [
+        47039106915,
+        47039101174,
+        47040121463
+      ],
+      "jobs": "7/7 each",
+      "scope": "dispatch only; four preimages match; 84 packages,18 active,71 paths,65 edges; local regression 228; R11 parked; R59 assigned D15 only"
+    }
+  ],
+  "L2": [
+    {
+      "pr": 191,
+      "source_pr": 188,
+      "head": "fa23a5f222a6fe93915f01082e4978cdd2e45923",
+      "merge": "7caaa797550005b1ef6eec6035a6e6f02f84638a",
+      "tree": "685b679557a44f7639e57abca01de0af046756b5",
+      "ci": 47040367189,
+      "jobs": "3/3",
+      "artifacts": [
+        15688311991,
+        15687213065,
+        15688297167
+      ],
+      "scope": "joint I/O evidence verifier only, same code/test blobs as L1 #188; target-specific workflow adds test; exact target PR test tree matches merge; no postmerge push run found",
+      "red": "14 negative subcases fail on matched old verifier with dev import context; exit 1",
+      "green": "5/5 on corrected blob and actual target CI"
+    }
+  ],
+  "pending": [
+    {
+      "pr": 190,
+      "package": "R105-CPU0-ROLE-PAGE-CUSTODY",
+      "head": "9c4b1652f79c9bfbdce28c418e36602470c51c4d",
+      "base": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+      "tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+      "patch_sha256": "67fc26580f81b83ca32f440ad83567e16cb8c8a2537972a78c1d30a30a79876d",
+      "ci": [
+        47040725795,
+        47040719788
+      ],
+      "state": "DRAFT; exact latest CI pending; 3/7 each",
+      "red": "64 cross-category alias assertions failed exit1",
+      "green": "64 aliases rejected; 56 same-category rejections preserved; 3 methods, 140 adjacent tests passed; strict coverage unchanged",
+      "rust": "8 passed/0 failed/0 ignored/760 filtered exit0; full suite TIMEOUT",
+      "arm": "actual role fixture build exit0; ELF SHA256 26a9d471a648d447275c6351f2718749b546837b2ebe2e33e0662a7308e140b7",
+      "scope": "evidence tooling, no production kernel change"
+    }
+  ],
+  "F14": {
+    "source_ci": 47033265587,
+    "artifact": 15685665667,
+    "offline": "CONSISTENT_FIXTURE_ONLY",
+    "uart_frames": 69,
+    "boot_lock_us": 28.672,
+    "budget_us": 5,
+    "policy_overruns": "4/4",
+    "max_bridge_ms": 8.21712,
+    "new_local_qemu": 0
+  },
+  "blockers": [
+    "G0 historical normative digest mismatch exit1; 289 proof obligations remain",
+    "G1 NOT_READY; G4/G5 NOT_RUN",
+    "cluster audit 89 files in six legacy paths, no removals",
+    "QEMU host missing libfdt.so.1 and libslirp.so.0; direct DNS unavailable; local QEMU and physical NOT_RUN",
+    "full Rust library test timeout, targeted success only",
+    "target L2 test preimage replay uses dev imports; exact target CI success separate",
+    "#190 combined full CI pending"
+  ],
+  "specialist_state": "15 enabled; network, filesystem and model latest runs in progress at first read; incomplete/truncated results not counted; D15 Owner 37224 bytes reported by specialist, avoid 16KiB stack placement",
+  "rules": "28390350 and 28390443 active, approvals 0, no bypass; nonforce expected-head PR merges",
+  "formal_closures": 0,
+  "new_kernel_production_lines": 0,
+  "stop": false,
+  "next": "Complete #190 exact CI and identity recheck; HAL D15 production wiring under active dispatch; D7 authority, F12/F13 and IPC, local redo/ABI retirement; keep all formal gates."
+}
