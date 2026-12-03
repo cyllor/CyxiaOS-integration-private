@@ -1,0 +1,65 @@
+{
+  "package_id": "R104-NET-CLOSE-REASON-RECONCILIATION-REVIEW-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "disposition": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "base_sha": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+  "base_tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "ledger_blob": "5fcc5156360ed97248141137e947e23f65adf30b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "experiment_tree": "13b167d2e06a550d0c448fcbf08386bafa4370a7",
+  "experiment_patch_sha256": "a25992d90a08fc4cae83f077125d0c5e4b45c5162b521b0817c41231987e4a5a",
+  "archive": {
+    "name": "R104-NET-CLOSE-REASON-core.tar.xz",
+    "bytes": 13424,
+    "sha256": "cf775c9fc6f9e3f4c174b9ce95ea1710b73b98a4aebc1566a128b842642214c4",
+    "reconstruction": "Fetch each binary part at this commit encoding=base64; decode individually and concatenate in numeric order.",
+    "parts": [
+      {
+        "path": "core.part.00",
+        "bytes": 3360,
+        "blob": "9f8067f69fa2e7bf89fb1fce73e675c12656c737",
+        "sha256": "020c06ae304c0016b32af48c1a725c18513b1f76cffb1ae2a19a55c4a1753bbc"
+      },
+      {
+        "path": "core.part.01",
+        "bytes": 3360,
+        "blob": "e5ae0e7ef7689f7446ab16f76a2451bca3d1d9fe",
+        "sha256": "e928333f319a577385d93217c5a22d52a5cd539a84cc4280537e4abd13c6890c"
+      },
+      {
+        "path": "core.part.02",
+        "bytes": 3360,
+        "blob": "e2dbc13f7a7b9f60ac49913f02574ed2266343d0",
+        "sha256": "75985e7e082f7017546c2e97ea96424e5ba30429a8040035a876fef4ce5b062c"
+      },
+      {
+        "path": "core.part.03",
+        "bytes": 3344,
+        "blob": "25c4147b3fe3f086d5c491f4beac765de5551408",
+        "sha256": "3c658faf4901b7bec390f8836c05acf7fad7b837617bca33ac05a1c58021bd2c"
+      }
+    ]
+  },
+  "full_review_local": {
+    "bytes": 31564,
+    "sha256": "2863b7ca2cfe3f88f23888ebe19b401155d6729ff26b3f899d54c7f8ef62413e",
+    "note": "Not all adjacent regression logs are in this private core archive."
+  },
+  "results": {
+    "base_close_reason": "5 pass / 7 fail / exit 101",
+    "r101_close_reason": "5/7/101",
+    "r73_close_reason": "12/0/0",
+    "r73_original_r101_phase": "4/6/101",
+    "experiment_close_reason": "12/0/0",
+    "experiment_original_r101_phase": "8/2/101",
+    "experiment_original_r101_contract": "26/2/101",
+    "experiment_explicit_rejection_hypothesis": "10/0/0",
+    "experiment_adjacent_rust": "246 pass / 0 fail / 0 ignored",
+    "experiment_compile": "3/3",
+    "native_qemu": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "blocked": "Two original direct reopen assertions remain RED; main must settle explicit rejection vs generic reset contract. No approved integration. R73 late FIN and ACK/RST limitations remain."
+}
