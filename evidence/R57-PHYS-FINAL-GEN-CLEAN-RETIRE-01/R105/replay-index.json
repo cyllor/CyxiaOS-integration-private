@@ -1,0 +1,72 @@
+{
+  "schema": "replay-index-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R105-PHYS-DENSE-BOOT-STATIC-CUSTODY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "f60a2713-0768-832d-8a82-d12288932639",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+  "base_tree": "e65aecbc7398fdee88ac6a8f12b6cf92bab90714",
+  "candidate_tree": "5492f5d15bc0c7c873ad1b1faa6d2c843e3db4b7",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "new_production_patch": false,
+  "existing_r84_patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+  "existing_r84_index_commit": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate parts exactly in ascending index order then base64 decode",
+    "length": 9196,
+    "base64_length": 12264,
+    "sha256": "5e541204b72c3ff07cb71cc040f72d7441a554187b5dfcc0ff436c4ef4d4f101",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R105/chunk-00.b64",
+        "length": 3000,
+        "sha256": "cd883478b682e56eaea1ad981ec8f4a89b04f8d1cb26c554033a98b1062a1e25",
+        "git_blob": "f0b9476b416a6148901ea68b89e0f5c1b0cd7a5e"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R105/chunk-01.b64",
+        "length": 3000,
+        "sha256": "8123725b88e514d21d6ebe4ddcb0126022be6afbf9b8a2e2927b105674f4c75e",
+        "git_blob": "633bf6fb74a36d2570c15ffb1fe81f7d2914be3a"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R105/chunk-02.b64",
+        "length": 3000,
+        "sha256": "1e73ebc6e92bba924f13e5f0a5049222e7f58aed342d0e9868b4e38c9ea9a909",
+        "git_blob": "0153d672786c246fda8aa5ce794f48fe9105821c"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R105/chunk-03.b64",
+        "length": 3000,
+        "sha256": "da27594857661d261b6c94ed629d8f7bbb6e04889ab31a121804a4a57bd44557",
+        "git_blob": "4785009f709e2503b2075002a3659e8b2bd5cc5b"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R105/chunk-04.b64",
+        "length": 264,
+        "sha256": "efe5a9918b2f90d92a9c39defc5fca8b3b01512bcec80e6a91211626d6667619",
+        "git_blob": "925706ac3b69fc946ef96c0ace7f6363323ccc33"
+      }
+    ]
+  },
+  "tests": {
+    "base": 55,
+    "candidate": 63,
+    "external_each": 15,
+    "new": 2,
+    "failed": 0,
+    "ignored": 0,
+    "base_exit": 0,
+    "candidate_exit": 0,
+    "coverage_exit": 0,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": "Dense table initialization interruption and arena/static DMA registration tests use host memory, no actual boot failure, DMA, TLBI or hardware zero proof; no production patch.",
+  "full_local_archive_sha256": "b9f6f619752ce4f76ebe646fb24f8de9486e4e077e25f90a75e9c2c576f61eb2",
+  "note": "Private archive includes complete probe, replay scripts and original component logs. Full attachment adds existing R84 patch and coverage JSON; R84 index remains authoritative for existing patch. Prior main report truncation and DAG record-count discrepancy retained in commands.txt."
+}
