@@ -1,0 +1,76 @@
+{
+  "schema": "cyxia-network-diagnostic-evidence/v1",
+  "package_id": "R100-NET-DIRECT-REUSE-REVIEW-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "197793d02d4a38e59206546a6f984e8cde9cedda",
+  "base_tree": "795cef525478b9f55222e2777b61b6eae5579acb",
+  "candidate_tree": "4eddbb549f6dcbcd458331c156c1c0c8f1732dee",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 main 2.4.1/8.12, SEC-N10/N11",
+    "F08",
+    "F13",
+    "F15"
+  ],
+  "prior_patch": {
+    "commit": "0b0c3b51b028cf7621f15833004f62fbb4d02be3",
+    "sha256": "eafd53f16dc7ddef907dcd2a5d49763dd42ec527eb9a1c1281688626aa7be341"
+  },
+  "archive": {
+    "name": "R100-NET-DIRECT-REUSE-core.tar.xz",
+    "bytes": 3964,
+    "sha256": "f471e724fbd9aee09d0c5938d15954b82d2ccc8d98c7ce86a3242c667d9a7fb4",
+    "parts": [
+      {
+        "path": "part-00.bin",
+        "bytes": 1982,
+        "sha256": "37a59a7b3d778b834542d2496340f155abad1dbaf2e73889d994f022479dc9a9",
+        "blob": "14091816037ceec3161f35cf2d32d504d1d5ec45"
+      },
+      {
+        "path": "part-01.bin",
+        "bytes": 1982,
+        "sha256": "349f8a5f54dc09d69d0985b36f01b8217241865be42878dca9545b3be7924531",
+        "blob": "9499c19d83a2963d4a78805f85b7ced7f34e3fcc"
+      }
+    ]
+  },
+  "r99_recheck": {
+    "red": {
+      "passed": 13,
+      "failed": 3,
+      "exit": 101
+    },
+    "regression": {
+      "passed": 457,
+      "failed": 0,
+      "ignored": 0
+    },
+    "guards": 58,
+    "arm_x86_resident_fmt": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "new_diagnostic": {
+    "base": {
+      "passed": 2,
+      "failed": 2,
+      "exit": 101
+    },
+    "r99": {
+      "passed": 2,
+      "failed": 2,
+      "exit": 101
+    },
+    "observed": "direct listen/connect erase queued 32 bytes after terminal=false; no-debt controls pass",
+    "reachability": "Current resident and standalone direct listen callers initialize newly constructed sockets; no live production bypass demonstrated. Shared public method contract requires main review."
+  },
+  "integrable": false,
+  "native": "NOT_RUN",
+  "new_production_patch": false,
+  "formal_closed": 0
+}
