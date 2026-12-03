@@ -1,0 +1,128 @@
+{
+  "package_id": "R108-FS-D7-NAMESPACE-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "09b90294-30a8-8331-aa22-5090aa8ebe22",
+  "parent_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "tested_tree": "ca99bbd560a8d6cc1881c9d8ea48f9fa56bbbf04",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 main 9.10.1/9.10.2",
+    "F05 main 9.6.1 SEC-F06/SEC-F11, ADMIT v3/COMPLETE v1"
+  ],
+  "status": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "production_changes": 0,
+  "new_patch": null,
+  "prior_patch": {
+    "commit": "fc82f14872709ddbeb719cae1c294b2e8783157f",
+    "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/diagnostic-manifest.json",
+    "bytes": 26826,
+    "sha256": "0d72e2b1df17f2c7c66c7ef9f4e51e80ec62f82ff030533c3255b808bb8643c9"
+  },
+  "authority": "Read-only existing unique D7 FILE_AUTH/Writer and namespace custody. No new authority, ledger, ABI, schema, media changes. Eight preimages matched; expansion not active.",
+  "archive": {
+    "encoding": "concatenate parts 00 01 02 without newline, base64 decode to tar.xz",
+    "bytes": 7660,
+    "sha256": "bb0637b137e4a9ea12260289254e8c9bc4b79b7e4b0ab3f79ab88e41b2ea6707",
+    "members": [
+      "namespace_probe_append.rs",
+      "generate_namespace_probes.py",
+      "namespace-run.log",
+      "namespace-run.exit",
+      "namespace-host-run.log",
+      "namespace-host-run.exit",
+      "reproduce.sh",
+      "source-audit.txt",
+      "namespace-build-initial.log",
+      "namespace-build-initial.exit",
+      "namespace-build-panic.log",
+      "namespace-build-panic.exit",
+      "namespace-build.log",
+      "namespace-build.exit",
+      "namespace-host-build.log",
+      "namespace-host-build.exit",
+      "namespace-host-run-initial6.log",
+      "namespace-host-run-initial6.exit"
+    ],
+    "parts": [
+      {
+        "path": "evidence/R108-FS-D7-NAMESPACE-CUSTODY-01/diagnostic.b64.part-00",
+        "bytes": 4000,
+        "sha256": "941f43026eeda8ea67126f92969cb0a6b57253b3c2593fbdc7d1a1370c4a9d92",
+        "blob": "150abf25a6d7de3d95000e263a84d5c0490eef24"
+      },
+      {
+        "path": "evidence/R108-FS-D7-NAMESPACE-CUSTODY-01/diagnostic.b64.part-01",
+        "bytes": 4000,
+        "sha256": "4559332a5f89f60c11dec173de496604fdd189b36f995dd54110d0b1e9d51117",
+        "blob": "4148d7bb257f2c0e38381a9022d7ff3d04285353"
+      },
+      {
+        "path": "evidence/R108-FS-D7-NAMESPACE-CUSTODY-01/diagnostic.b64.part-02",
+        "bytes": 2216,
+        "sha256": "c5039e3a5bf6d16161c8ce57e49e52f739425b88e306acfe141c493fc228c809",
+        "blob": "e255905d4d3a532c4d1f2dbf4340620cafa7ffe6"
+      }
+    ]
+  },
+  "evidence": {
+    "base_ci": {
+      "run": 47046839939,
+      "success": 7,
+      "source_artifact": 15690568554
+    },
+    "PowerDisk": {
+      "cases": 18,
+      "assertions_matched": 18,
+      "exit": 0
+    },
+    "host_file": {
+      "cases": 12,
+      "assertions_matched": 12,
+      "exit": 0,
+      "writes_4KiB": 888,
+      "sync_data": 588,
+      "reopens": 24,
+      "verified_receipts": 12,
+      "cold_gate_closed": 12
+    },
+    "core": {
+      "passed": 769,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "integration": {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "python": {
+      "passed": 100,
+      "failed": 0,
+      "exit": 0
+    },
+    "wire": {
+      "passed": 61,
+      "exit": 0
+    },
+    "product_red_green": "NOT_RUN; diagnostic only",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "final_cross_isa": "NOT_RUN"
+  },
+  "remaining": [
+    "Formal dispatch extension for file_fsync_v1.rs, file_owner/durable.rs, file_service_v4/namespace.rs; exact close/continuation/terminal receipt retirement contract and native gate CAS/release/rebind proof",
+    "No L1/L2/L3 closure; keep prior R106 HOLD"
+  ],
+  "complete_attachment": {
+    "bytes": 45616,
+    "sha256": "4d1d6921410c0d057e2f62c0b0e996c895a997732870d391b894c7a944f1c4f0",
+    "filename": "R108-FS-D7-namespace-custody-complete.tar.xz",
+    "private_transfer": "All new diagnostic sources as exact source generator and append, raw diagnostic build/run logs and exit codes saved; full auxiliary regression and expanded generated sources not transferred to this private branch. Rebuild requires exact source tree and R106 patch. No production patch added."
+  }
+}
