@@ -1,0 +1,105 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R113-PHYS-DESKTOP-CLEANUP-PROGRESS-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "62e3982e-e584-8329-8604-17aadedc2155",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "base_tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+  "candidate_tree": "761ce6ad702e08d78fabcf2089bf64c51f5f4fd1",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 SEC-M03/M07/M14",
+    "F08 SEC-D14",
+    "F12 7.5.6",
+    "F15 A09/V30-02/V301-01"
+  ],
+  "main_decision": "R114 HOLD, no new native caller or paired authority assignment",
+  "authorized_files": [
+    "crates/kernel-core/src/frames.rs",
+    "crates/kernel-core/src/frame_meta_v0199.rs"
+  ],
+  "new_production_changes": 0,
+  "existing_patch": {
+    "bytes": 39640,
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "ref": "4d91731e4b279185b8ef64b01c714aec9d35556e",
+    "index": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/replay-index.json"
+  },
+  "archive": {
+    "format": "tar.xz, concatenate part01..04 verbatim then base64 decode",
+    "parts_ref": "eef9c7225668d5a337e762493a4fa8d88d40204d",
+    "bytes": 8904,
+    "sha256": "0241c18a2fb8f1d12d0898294105832c53427ecf0b1da3c928fba9e21fce61f4",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R113-desktop-cleanup-62e3982e/archive.b64.part01",
+        "bytes": 3000,
+        "sha256": "bec1da24980e9688d144dfcdfc4a0e88c21191e4a8612b380494cbbc7e6177c4",
+        "blob": "46bda397ab7c41900c75cae40dae4b029b87b49b",
+        "match": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R113-desktop-cleanup-62e3982e/archive.b64.part02",
+        "bytes": 3000,
+        "sha256": "8f2831705ebb355cdba118151e46dda61329f572a89e5e2bf51dd141ebb8fb37",
+        "blob": "dda2003f7845c19915742559c4de3d403621e922",
+        "match": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R113-desktop-cleanup-62e3982e/archive.b64.part03",
+        "bytes": 3000,
+        "sha256": "95cd3c3544519544b4a217697e31bd38da3f667a8ee054bff6c6eadf719dc77e",
+        "blob": "a33d54cfe048bb961f0226963110dfe51f0cd098",
+        "match": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R113-desktop-cleanup-62e3982e/archive.b64.part04",
+        "bytes": 2872,
+        "sha256": "84b059e200a3806c81e0d0a037f5533207d00c745b210feb04f2bd3dfbd5e153",
+        "blob": "b4946a65965aaf0f631e826fc5ed02a1cb29b660",
+        "match": true
+      }
+    ],
+    "internal_hash_manifest": "SHA256SUMS",
+    "files_verified_locally": 18
+  },
+  "test_results": {
+    "base": {
+      "focused": 2,
+      "total": 55,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "candidate": {
+      "focused": 2,
+      "total": 63,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "scope": "host component diagnosis using isolated source copies, simulated completion only",
+    "historic_r112_reconciled": {
+      "tests": 994,
+      "ignored": 1,
+      "logs": 39,
+      "archive_verified_files": 173
+    },
+    "main_r114_independent": "994/0/1 on latest candidate, not new worker execution",
+    "new_production_red_green": "NOT_APPLICABLE",
+    "full_cargo_this_run": "NOT_RUN",
+    "native_this_run": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "findings": [
+    "R84 terminal release is held, allocation retries do not progress retirement",
+    "One clean_one call can clear an unrelated ordinary dirty row; true is not a target-page completion receipt",
+    "No early reuse observed in R84; need bounded desktop cleanup scheduling and separate paired resource contract"
+  ],
+  "complete_current_diagnostic_handoff": true,
+  "integrable": false,
+  "formal_closures": 0,
+  "public_writes": 0,
+  "ci_triggers": 0
+}
