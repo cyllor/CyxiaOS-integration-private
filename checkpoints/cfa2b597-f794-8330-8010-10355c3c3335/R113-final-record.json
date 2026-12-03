@@ -1,0 +1,57 @@
+{
+  "round": "R113",
+  "date": "2026-12-03",
+  "stage": "PR opened; exact CI running; independent candidate replay complete",
+  "base": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "base_tree": "6d6a4753e52ec5d235d2fd0068b4ee39f4c4eadb",
+  "target": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "source": {
+    "artifact": 15710717877,
+    "sha256": "66757f608bbda37cad28459d80a071e0e6160d750e967c6f8239d56f91e2c432"
+  },
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "verified": 19,
+    "mapped": 984,
+    "tables": 129,
+    "headings": 218
+  },
+  "d01": {
+    "pr": 197,
+    "head": "f8d613cf6277726134119738a73df4b2c3d3afed",
+    "tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+    "red_failed_subcases": 40,
+    "green": 19,
+    "regression": 230,
+    "ci": [
+      47103570269,
+      47103604209
+    ],
+    "status": "DRAFT"
+  },
+  "r84": {
+    "tree": "dff441dd24f6466650801b44f4e85e5b49048f4e",
+    "patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "red_exit": 101,
+    "green_exit": 0,
+    "core": 776,
+    "frames": 15,
+    "arm_check": 0,
+    "x86_check": 0,
+    "status": "HOLD",
+    "native": "NOT_RUN main",
+    "physical": "NOT_RUN"
+  },
+  "coverage_exit": 0,
+  "g0_exit": 1,
+  "cluster_paths": 89,
+  "L1": 0,
+  "L2": 0,
+  "L3": 0,
+  "blockers": [
+    "R84 production cleanup and F12 pairing, complete integration, candidate CI, physical proof",
+    "PR197 CI pending; current rulesets not independently read this round",
+    "No new native QEMU or physical run",
+    "R111 raw W14 archive not independently replayed"
+  ]
+}
