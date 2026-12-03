@@ -1,0 +1,52 @@
+{
+  "round": "R108",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "dev": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "target": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "source_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "D07": {
+    "status": "HOLD",
+    "tree": "2040785f06a93c569a94bbe4fbd163443605f2f9",
+    "patch_commit": "4f66d59d23db315a0ab23b6e1260f1d64ec5ebd4",
+    "patch_sha256": "f860621fef1bc8e57a069b607920f9a395ae019d02ad4c1ad65f50231a89985f",
+    "red_exit": 101,
+    "red_fail": 2,
+    "green": 10,
+    "regression": 772,
+    "arm_check_exit": 0,
+    "x86_check_exit": 0,
+    "remaining": "atomic backend acceptance and actual delivery, signed production wiring"
+  },
+  "D7": {
+    "pr": 193,
+    "head": "4c8442b5ee6921e58a1721faea95ffce87b765b8",
+    "tree": "b4474568592749776c78cbdfa16a8681e6038623",
+    "status": "DRAFT_NOT_EFFECTIVE",
+    "python": 221,
+    "pr_ci": 47062810508,
+    "push_ci": 47062801413,
+    "observed_pr_pass": 4,
+    "observed_push_pass": 5
+  },
+  "host_io": {
+    "written_direct_EIO": 7,
+    "written_direct_pass": 3,
+    "sparse_direct_pass": 10,
+    "buffered_pass": 20,
+    "scope": "synthetic host files only"
+  },
+  "g0_exit": 1,
+  "g1": "NOT_READY",
+  "g4": "NOT_RUN",
+  "g5": "NOT_RUN",
+  "L1": 0,
+  "L2": 0,
+  "L3": 0,
+  "local_zip": {
+    "bytes": 107392,
+    "sha256": "6f9111ee2ead11de58d3855b432ae77b998f5bf031ce43619b1e78da4e38b8d8",
+    "members": 39,
+    "private_full_archive_verified": false
+  },
+  "next": "Recheck PR193 exact CI and merge if L1 satisfied; preserve D07 HOLD and resolve backend/delivery; acquire F15 complete original handoff; D7 expand only after actual merge."
+}
