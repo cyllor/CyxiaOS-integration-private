@@ -1,0 +1,87 @@
+{
+  "package_id": "R112-NET-CAPACITY-INDEPENDENT-REPLAY-01",
+  "assigned_package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "9a032f97-6958-832f-8a33-da2d473e8209",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "base_tree": "6d6a4753e52ec5d235d2fd0068b4ee39f4c4eadb",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1/8.12 安§4 SEC-N11/N12",
+    "F08 device completion",
+    "F13 UNKNOWN custody",
+    "F15 proof classification"
+  ],
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "production_patch": null,
+  "main_experiment": {
+    "private_commit": "c3cef67a9c851dcafbb657873703937fab72d8f0",
+    "path": "checkpoints/fe0a1949-af6c-8325-b13c-1a9caac2388f/network-capacity-experiment.patch.gz.b64",
+    "patch_sha256": "059619c508a95b3909ac619488917e6497ef4bcaec6b59a2c29c0579f39856b3",
+    "patch_bytes": 6492,
+    "tree": "8c7daa64fd72378d7eec9cdc04c107f08cf7bb85"
+  },
+  "r111": {
+    "private_commit": "a22820715d22a6a531e481f51eadeb7ea396ad60",
+    "patch_sha256": "a38e34d5ed53cbc9e84721921124956b4deeb864698099ad03ee8afb21f5e7f7",
+    "combination": "both application orders fail, tcp_contract.rs:535, no combined candidate"
+  },
+  "tests": {
+    "base_rx": "1 pass 5 fail exit101",
+    "main_rx": "6 pass 0 fail exit0",
+    "base_tls": "0 pass 1 fail exit101",
+    "main_tls": "0 pass 1 fail exit101",
+    "main_network": "90 pass exit0",
+    "arm": 0,
+    "x86": 0,
+    "resident": 0,
+    "script_exit": 0,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "observations": {
+    "rx_main": "first=16384 queued=1 suffix=1 queued_after=0; data exact",
+    "tls": "32768 initial capacity, 17540 valid ciphertext accepted before pump, 17408 plaintext recovered; largest generated wire record 4113, not single 16645-byte record proof"
+  },
+  "core": {
+    "bytes": 8676,
+    "sha256": "49ebc150f1532697b5c07ac6d5468034f992f5ba5996005e542a4735a671e872",
+    "reconstruct": "cat core.00 core.01 core.02 core.03 > R112-NET-CAPACITY-INDEPENDENT-core.tar.xz",
+    "contents": "23 hashed internal files: full new diagnostic source, exact direct test-binary raw logs/exits and executable SHA256, replay script, handoff and conflict logs. Cargo build JSON/stderr and remaining regressions in local full archive."
+  },
+  "parts": [
+    {
+      "path": "core.00",
+      "bytes": 2400,
+      "sha256": "62938ba0f7b529e929f23fbad307076b37e985c9390a972835e350ba39d10fc3",
+      "blob": "da9977d773e7bc1776dd4af326ae01410fb7a3b9"
+    },
+    {
+      "path": "core.01",
+      "bytes": 2400,
+      "sha256": "3170d989c891661aadd94519f75982246b4e0588de849ebcb445b61e1d0c9230",
+      "blob": "1e3659092e6effcc40880829a1ebbf1f2eb14cdf"
+    },
+    {
+      "path": "core.02",
+      "bytes": 2400,
+      "sha256": "ccba981dba9bbf2c6d160d740fdfb5b45a19ded57554717be5ede9f3c280c545",
+      "blob": "4d32247d7e769c2d8a336c045351412dd516fc54"
+    },
+    {
+      "path": "core.03",
+      "bytes": 1476,
+      "sha256": "cf76d64012f613edd2ae20a4d8e2e57a334379e9ecab2490cb4b210d0b0b0399",
+      "blob": "bec2b51e6d16f50f286380502cd2eddbfdafc7c6"
+    }
+  ],
+  "formal_closure": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  }
+}
