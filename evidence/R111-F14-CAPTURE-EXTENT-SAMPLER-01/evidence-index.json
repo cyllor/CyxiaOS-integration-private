@@ -1,0 +1,41 @@
+{
+  "schema": "diagnostic-evidence-index-v1",
+  "package_id": "R111-F14-CAPTURE-EXTENT-SAMPLER-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "source_head": "7c02813b832b0da98a145603e05d5aca43b7b38c",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "COMPLETE_SYNTHETIC_CAPTURE_DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "production_patch": null,
+  "integrable": false,
+  "raw_archive_bytes": 12228,
+  "raw_archive_sha256": "534d616ba58940c1eb67737b4698676c987062100ba794fdeee394ad742d5364",
+  "members": 54,
+  "parts": [
+    {
+      "name": "part-00.b64",
+      "bytes": 3600,
+      "sha256": "57ce3e9a675303c8107242d2d7792c2558852b5c8dc8d962f5cbd469dd0ed9c5"
+    },
+    {
+      "name": "part-01.b64",
+      "bytes": 3600,
+      "sha256": "c6a9a46c7f4e47abe0df02d77cd0324e5a5cf9c88f35b5a0b8e6f6de80bac4c8"
+    },
+    {
+      "name": "part-02.b64",
+      "bytes": 3600,
+      "sha256": "1d6299683847dca946079888d1293539aa405c9262281c559045140d91859940"
+    },
+    {
+      "name": "part-03.b64",
+      "bytes": 3600,
+      "sha256": "a34e7e1ced412cba4bbbce4c90f433bffe3fe4d72db71e8336991bcaec679a03"
+    },
+    {
+      "name": "part-04.b64",
+      "bytes": 1904,
+      "sha256": "76acb594718310fa0f0707bb695575814433f774282e4ae77d98ba972b062faf"
+    }
+  ],
+  "scope": "All 12 synthetic AF_UNIX capture extent cases, their raw deterministic payloads and QMP transcripts. Six native guest logs in separate full local evidence archive, not in this private subpackage."
+}
