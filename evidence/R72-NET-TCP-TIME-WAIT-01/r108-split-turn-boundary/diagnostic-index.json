@@ -1,0 +1,82 @@
+{
+  "package_id": "R108-NET-SPLIT-TURN-BOUNDARY-REVIEW-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "source_repository": "cyllor/CyxiaOS",
+  "source_head": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "source_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "dispatch_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": {
+    "format": "tar.xz",
+    "size": 8240,
+    "sha256": "a26a71281619732164db3a333406ec64ba72fb86cf2399d75dad02007aaf8921",
+    "parts": [
+      {
+        "path": "core.part00",
+        "size": 2060,
+        "blob_sha": "269aa66e8ca596c2f7d0d58f9a99b1974f4ea538",
+        "sha256": "cd81a46ae79e67ee2988dd38a52fd8c3d9ba43d1fe88aadba76de638ff538295"
+      },
+      {
+        "path": "core.part01",
+        "size": 2060,
+        "blob_sha": "6b55a02bd743aea1359d0ed8aa015c0c95ac50ea",
+        "sha256": "d94b63454fb13f5c921fe51a6a98ff82cac097cc9464410a122ccd78d02cbc57"
+      },
+      {
+        "path": "core.part02",
+        "size": 2060,
+        "blob_sha": "99169ebd713d8684ecf14edf797edbe0ffba0ac8",
+        "sha256": "c7a7d3054f34ed906f7e7cc58b3ef1236c043906c614f6a40c16a523e47a083a"
+      },
+      {
+        "path": "core.part03",
+        "size": 2060,
+        "blob_sha": "72918281bf566282c1c2256f537a247221ef5862",
+        "sha256": "e1fb7c7a6a9e53c2839d639e5c1702240e8276380ce2f58ad613eb6466431c7e"
+      }
+    ],
+    "assembly": "concatenate ordered raw parts then verify SHA256 and core/SHA256SUMS"
+  },
+  "tests": {
+    "baseline_network": {
+      "pass": 88,
+      "fail": 0,
+      "exit": 0
+    },
+    "phase_base": {
+      "pass": 1,
+      "fail": 4,
+      "exit": 101
+    },
+    "phase_r101": {
+      "pass": 1,
+      "fail": 4,
+      "exit": 101
+    },
+    "phase_r104": {
+      "pass": 3,
+      "fail": 2,
+      "exit": 101
+    },
+    "data_base": {
+      "pass": 1,
+      "fail": 1,
+      "exit": 101
+    },
+    "data_r104": {
+      "pass": 1,
+      "fail": 1,
+      "exit": 101
+    },
+    "sec_n13": "TIMEOUT_NO_EXIT",
+    "cross_isa": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "production_patch": null,
+  "limitations": "Diagnostic of documented split-phase caller precondition, not frozen new contract. Current production caller pairs phases. No actual D01 credit bypass proven. Core archive includes full new probe source/logs, handoff and reproduction instructions. Historical patches retained under original private commits. Full baseline network regression log and historical patches in local review archive only."
+}
