@@ -1,0 +1,43 @@
+{
+  "archive_format": "base64-concatenated tar.xz",
+  "archive_length": 12780,
+  "archive_sha256": "6031af4c2a923b3cd9fa5d213024a86d5c26e43a7fcfc7a78c7c5f5782d1be35",
+  "base_sha": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+  "classification": "COMPLETE_SYNTHETIC_TRANSPORT_DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "package_id": "R117-F14-JOINT-UART-EXTENT-01",
+  "parts": [
+    {
+      "length": 3000,
+      "path": "part-00.b64",
+      "sha256": "8dfdc21a8b9e7d5fd5d62b1a4c72bb464b72d247cb5fe4e43fb3670effcfbf9e"
+    },
+    {
+      "length": 3000,
+      "path": "part-01.b64",
+      "sha256": "8af87a5b6959cd08916e4573ccd2646d193b3c7a1736f79f7792eaa275f56616"
+    },
+    {
+      "length": 3000,
+      "path": "part-02.b64",
+      "sha256": "24d7509de085c90eb3ce589fa9b5f912a19bd3f2813735bd482b9f62ca1f10ba"
+    },
+    {
+      "length": 3000,
+      "path": "part-03.b64",
+      "sha256": "9933aed15bc3a93aacb74dc76c7039bae6f06e4986543ad5882dbeff6c375232"
+    },
+    {
+      "length": 3000,
+      "path": "part-04.b64",
+      "sha256": "cb23cfc016b3b289eb713c4ab06de49de5517d53075a8f306bf4c521e28b59ca"
+    },
+    {
+      "length": 2040,
+      "path": "part-05.b64",
+      "sha256": "83d610b72788f6c2eb2963ea9ee5d7b381ee6f3fd0f32dece75f2c2ad7a64924"
+    }
+  ],
+  "payload_count": 15,
+  "scope": "Both joint transport probes, exact original CI UART prefix, all synthetic variants reconstructible, test logs. Not full CI archive or historical margin index. No production patch."
+}
