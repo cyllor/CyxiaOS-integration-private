@@ -1,0 +1,155 @@
+{
+  "round": "R119",
+  "run_id": "4bfa941a-f39c-8322-a9ea-e2ee27a01690",
+  "recorded_utc": "2026-12-03T18:13:07Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_dev": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+  "initial_tree": "9fac2bec4e8593878cae9599a3d14ed4b5c85bc4",
+  "final_dev": "78af643ff45624c24ff984471fbea38f41cfed7f",
+  "final_tree": "cf8b1f55ba5a89defa89ff08b91323ce41b221f2",
+  "target_before": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "target_after": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "target_external_pr": 205,
+  "target_change": "V0.30.2 design docs only; not this run's merge; not authority for current V0.30.1 work",
+  "design_checks": {
+    "docx_sha256": 16,
+    "fixed_metadata_sha256": 3,
+    "zip_members": 400,
+    "mapped_blocks": 984,
+    "tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "source_artifact": {
+    "id": 15752482373,
+    "sha256": "4633c715c9907686532483b05106bed8396743d6ca4788003d50172102bf1154",
+    "tracked_files": 3402
+  },
+  "L1_merged": 1,
+  "L2_merged": 0,
+  "L3_closed": 0,
+  "pr204": {
+    "original_head": "e8f901886b9ff20e3126af09155f4002a6c7694d",
+    "rebased_head": "cb9b0d3e69e809687e454883cf8168696a6ec56e",
+    "merge": "78af643ff45624c24ff984471fbea38f41cfed7f",
+    "tree": "cf8b1f55ba5a89defa89ff08b91323ce41b221f2",
+    "merge_method": "merge, exact expected head",
+    "ci_runs": [
+      47168082915,
+      47168094682,
+      47169603695
+    ],
+    "ci_jobs_success": 21,
+    "source_artifacts": [
+      15756058923,
+      15757297507
+    ],
+    "host_artifact": 15758315537,
+    "net_tls": 89,
+    "legacy_tls": 29,
+    "failures": 0,
+    "ignored": 0,
+    "python_ci": 236,
+    "scope": "legacy membership signer API relocation; no cluster execution deletion, L1 only; native authenticated Echo and old optional x86 TLS compile failure remain separate debt",
+    "patch_sha256": "f0840495297c98fd410972941f5e6219ba34f60bcfc94bd2fadcc2fc673b7bdc"
+  },
+  "wx": {
+    "package_id": "R119-MAIN-X86-AP-WX-01",
+    "state": "HOLD_PRIVATE_CANDIDATE",
+    "design_refs": "F01 main 13.2/13.13; F03 W^X physical aliases",
+    "initial_candidate_tree": "429ce2a679212592f7868265b6dcd388bf971a47",
+    "rebase_base": "78af643ff45624c24ff984471fbea38f41cfed7f",
+    "rebased_tree": "e22883cfc890dc23df43d9bb6764ae5a036765c4",
+    "files": [
+      "crates/arch-x86_64/src/ap_boot.rs",
+      "crates/arch-x86_64/src/ap_entry.S",
+      "crates/arch-x86_64/src/kernel_space.rs",
+      "crates/arch-x86_64/src/lib.rs",
+      "crates/arch-x86_64/src/space.rs"
+    ],
+    "additions": 117,
+    "deletions": 33,
+    "patch_bytes": 10141,
+    "patch_sha256": "4a6c3f1f9a86f4f44d4bcbb02e47b0bad5b1dfa9c1927030c2a5381adf2d9f41",
+    "patch_gz_sha256": "24ce4cf8a4c2ec83e19e2c2c38c5fd2277e19ea32412dfccd29551dc39bf7531",
+    "patch_path": "checkpoints/4bfa941a-f39c-8322-a9ea-e2ee27a01690/wx-candidate.patch.gz.b64",
+    "patch_commit": "b498784392234303109cb57dbb6fd22c0b20eae3",
+    "red": {
+      "failed": 3,
+      "passed": 0,
+      "exit": 101
+    },
+    "green": {
+      "passed": 41,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "rebased_green": {
+      "passed": 41,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "x86_target_check": 0,
+    "initial_full_build": 0,
+    "rebased_full_build": 0,
+    "elf_sha256": "04481681906372e12e45db5f41775025f381d660cf7d798e665ff8045f24933a",
+    "boot_sha256": "633692360434e08231077c9d1eb954f6028d88b53e64b0d1367fad5f5b60f6de",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "logs_archive": {
+      "ref": "3c9be90053da7f410e9b035547bc4d2f0fc71b2f",
+      "bytes": 6876,
+      "sha256": "898aceb9196e67720c06bd4e5b678fdcb9a6ed78af384aae3263b78e2567a364",
+      "parts": [
+        {
+          "name": "wx-raw-logs-part-00.b64",
+          "bytes": 3800,
+          "sha256": "30dc604a7e433273b10b6df4704007e890a635668d452a177d8727ccf07294c0"
+        },
+        {
+          "name": "wx-raw-logs-part-01.b64",
+          "bytes": 3800,
+          "sha256": "05c2d1afcb2a35a37d2b283f7846c1c29a7f3435c8981e00ef0743dc71163f2c"
+        },
+        {
+          "name": "wx-raw-logs-part-02.b64",
+          "bytes": 1568,
+          "sha256": "964d87be60e604e61498010e0c50962f74af1898b463aa51d3f1e5435719b08d"
+        }
+      ],
+      "encoding": "concatenate base64 parts in order, decode to tar.xz",
+      "verified": true
+    },
+    "next": "Get exact x86 QEMU + firmware; compare complete active page roots pre/post, AP/SMP and negative paths; check allocator/mapping and recovery lifecycle, coordinate shared runtime with PR201; no promotion until safe."
+  },
+  "formal": {
+    "G0": "FAIL normative source digest mismatch",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "stable_mapping": {
+      "HOST": 82,
+      "FIXTURE": 45,
+      "GAP": 0
+    },
+    "proof_inventory": {
+      "ids": 127,
+      "g4": 262,
+      "g5_additional": 27,
+      "total": 289
+    },
+    "cluster_path_files": 89,
+    "cluster_execution_deleted": 0
+  },
+  "limits": [
+    "No new x86 QEMU native execution: pinned x86 emulator/firmware not recovered in this run. Native and physical evidence still required.",
+    "PR201 old CI green but stale; no merge because AP/EBDA and framed failure/active W^X safety verification outstanding.",
+    "Toolchain archive metadata lookup direct ID returned HTTP400; recovered via workflow artifact list, verified 5 exact offline components.",
+    "No new dispatch ledger activation; 15 tasks unchanged; specialist summaries not counted as main tests. 12 latest specialist records completed, 2 in progress at initial peek; one older static model record.",
+    "No target writes by this run. Reconcile PR205 docs and exact latest target before L2 PR202; no change of design authority.",
+    "No new F12/F13/D07/D7 code; candidate x86 exact isolated patch and raw logs privately persisted, build manifests/user archive not fully transferred."
+  ]
+}
