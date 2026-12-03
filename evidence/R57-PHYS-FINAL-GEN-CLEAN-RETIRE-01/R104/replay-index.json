@@ -1,0 +1,62 @@
+{
+  "schema": "replay-index-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R104-PHYS-REF-COMPLETION-IDENTITY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "d129b47d134441db272502027f21d5585220a6e6",
+  "base_tree": "5af623c400bc33cb1fc049df18d656a8dedda30c",
+  "candidate_tree": "5908a5809db82994b8f71fbfd8206f9cc7832cdf",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "new_production_patch": false,
+  "existing_r84_patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+  "existing_r84_index_commit": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate parts then base64 decode",
+    "length": 8488,
+    "base64_length": 11320,
+    "sha256": "d93ba8c6488b59b01ded62d2809bc500a1d837e8d094f8867eac20238f76ab65",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R104/chunk-00.b64",
+        "length": 3000,
+        "sha256": "ce3f2ce9f382c996e8d1576cf471920c2b39b615096ca69c431caf1085038f82",
+        "git_blob": "eb8b5a44e83b495b5ffde142a3d8fa1d4dd2c370"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R104/chunk-01.b64",
+        "length": 3000,
+        "sha256": "c0440b158f62202ba57248eea0382cc96fa883c73dda5381fc0b5e8c36077ea6",
+        "git_blob": "4529213b80cd631294b663e145b5f98b538c52c4"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R104/chunk-02.b64",
+        "length": 3000,
+        "sha256": "1704334863b74a770ddc82353bf8abff387b24f5d5ea06391bec7388755b42f5",
+        "git_blob": "9200f06307efd5e38a155adb26dbef89e2af9ceb"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R104/chunk-03.b64",
+        "length": 2320,
+        "sha256": "39225e33b4a9a415e7b6cec5371bb439ced5603ffe7e217514edb29d04d6200b",
+        "git_blob": "71894dcb2bfd54c379a533855d8de4dfcf44c042"
+      }
+    ]
+  },
+  "tests": {
+    "base": 55,
+    "candidate": 63,
+    "external_each": 15,
+    "final_fail": 0,
+    "final_ignored": 0,
+    "first_compile_exit": 1,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": "Mock reference identity and intentionally faulty owner callback; no demonstrated reachable production defect. Static DMA aperture tested using host records. No hardware or new production patch.",
+  "full_local_archive_sha256": "46c7eeb244d6d2436139e2ce406ec8fd1587cdf3b59652a31f6e9b77c46e9fe8",
+  "note": "Full attachment additionally contains existing R84 patch and coverage JSON."
+}
