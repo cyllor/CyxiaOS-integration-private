@@ -1,0 +1,72 @@
+{
+  "round": "R112",
+  "status": "DRAFT",
+  "base": "7c02813b832b0da98a145603e05d5aca43b7b38c",
+  "dev": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "target": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "pr196": {
+    "merged": true,
+    "head": "17c656c793ae9153b4b94bcbf950eb84ce1ee5b3",
+    "tree": "6d6a4753e52ec5d235d2fd0068b4ee39f4c4eadb",
+    "ci_runs": [
+      47083942208,
+      47083932860,
+      47091489587
+    ],
+    "jobs_each": 7,
+    "red_failed_subcases": 72,
+    "green_tests": 18,
+    "regression": 229,
+    "source_artifact": 15707546959,
+    "host_artifact": 15708726465
+  },
+  "d07": {
+    "status": "HOLD",
+    "tree": "344666b462b81357dcd01b3b03664b9f43b299f3",
+    "patch_commit": "6f9d9e3395ae1a2de060ec699f374ffa03b5c3a6",
+    "patch_path": "d07-r112-combined.patch.gz.b64",
+    "patch_bytes": 28644,
+    "patch_sha256": "88459aff01364ff8f604390d4fdf68ed6388f9afe8b443fd2a6376ef35344ffb",
+    "gzip_sha256": "1f702933735cf77270a86a30d15ab2e48307c9fecb2030d319869650661b4166",
+    "red": "13 pass 2 fail exit101 contract stub",
+    "green": "777 pass exit0",
+    "arm_x86": "cargo check exit0 both",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "network": {
+    "status": "EXPERIMENT_ONLY_HOLD",
+    "tree": "8c7daa64fd72378d7eec9cdc04c107f08cf7bb85",
+    "patch_commit": "c3cef67a9c851dcafbb657873703937fab72d8f0",
+    "patch_path": "network-capacity-experiment.patch.gz.b64",
+    "patch_sha256": "059619c508a95b3909ac619488917e6497ef4bcaec6b59a2c29c0579f39856b3",
+    "red": "1 pass 1 fail exit101, 16385 accepted both",
+    "green": "90 pass exit0, 16384 accepted both; real TLS plaintext16384 ciphertext pending16494",
+    "native": "NOT_RUN",
+    "debt": "coordinate R72, independent RX negative and native Echo, retirement, physical"
+  },
+  "r84": {
+    "archive_verified": "6/6 parts, 11812 decoded bytes, SHA256 b2fb772c5e8dbc001fd0f127761521e2267bf13b58457f3b5b1d0ee2c11bbb43",
+    "decompressed": false,
+    "applied": false
+  },
+  "design": "19/19 fixed files, 16 DOCX, 400 members, 984 migrated block positions/types, 129 tables, 218 index, 127 stable IDs",
+  "cluster": "89 historical files, zero deleted",
+  "G0": "FAIL normative source digest mismatch",
+  "G1": "NOT_READY",
+  "G4_QEMU": "NOT_RUN",
+  "G5_ARCH": "NOT_RUN",
+  "evidence_zip": {
+    "bytes": 98386,
+    "files": 36,
+    "sha256": "460067a3c6e45491e74a67e8a35af09d64223feb8686811d5a47d3a2d5bfc6af",
+    "local_record_sha256": "072bba39066452dc444cb4eb186402e2cedeb9b3279c362de38cb2f471f4e38f",
+    "complete_zip_private_persisted": false
+  },
+  "limitations": "initial D01 RED invocation and standalone D07 harness errors retained; full cargo succeeded. historical Rust external metadata not refreshed. No new native or physical candidate executions. No changes to task schedule or target branch."
+}
