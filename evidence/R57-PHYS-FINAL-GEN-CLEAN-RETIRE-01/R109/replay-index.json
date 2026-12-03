@@ -1,0 +1,74 @@
+{
+  "schema": "read-only-diagnostic-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R109-PHYS-COPY-WINDOW-PIN-CUSTODY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "04985cdc-0910-832d-a6e7-837eb2af1fc2",
+  "base_sha": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+  "base_tree": "d2ddc9b5ced9fb1780750b88a089381fa107b40b",
+  "candidate_tree": "6de4970448c8d640b6ca9e4493dd6b80c4a05908",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 9.1 SEC-M04/M05/M11/M14",
+    "F08 SEC-D14",
+    "F12 7.5.1/7.5.2/7.5.6"
+  ],
+  "integrable": false,
+  "new_production_patch": false,
+  "archive": {
+    "ref": "caa7ec078f4d3674a3ca47d25d5f7438b7bdd329",
+    "encoding": "Concatenate parts in order without delimiters, base64 decode tar.xz",
+    "decoded_bytes": 8864,
+    "sha256": "9e76272132aa0fc6543633aab43e66e1e419b8e033242ca4bc7c1ebeb82fd6a5",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R109/primary.b64.part00",
+        "bytes": 3000,
+        "git_blob": "d3980b16ae8f5dff1d8d9fc0c9a89eec101f08f8",
+        "sha256": "a7aedd7deda9d6bddb26d45b444099ed2ed74887f7b8828dd120188a9d9c04d6"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R109/primary.b64.part01",
+        "bytes": 3000,
+        "git_blob": "0a521d1b2fcf00e54191323f07045430417c5769",
+        "sha256": "a07d92c5fe7e96327c3a7a58ae58f8d2c532a3b31b9e4b326ce173b6973a5a3f"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R109/primary.b64.part02",
+        "bytes": 3000,
+        "git_blob": "60fb1375275939aaac0c6c02026421ba53c8ead6",
+        "sha256": "a68e559dd8be0339beb34363c2908716f358035a1c452163900289402914b97b"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R109/primary.b64.part03",
+        "bytes": 2820,
+        "git_blob": "27d61973a59dc9599c557291bef683f585dc1e5d",
+        "sha256": "51db7f367540007092a7505b40e62ee9ce1621229599f582d5cd7b712f2d2c18"
+      }
+    ],
+    "internal_verified_files": 29
+  },
+  "full_attachment": {
+    "bytes": 39168,
+    "sha256": "b127d5cda0c117fa687fb3f38d7af4857474bd1fcf7df00bf557367fe1bf3dd1",
+    "internal_verified_files": 31
+  },
+  "existing_r84": {
+    "index_ref": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "patch_bytes": 39640,
+    "patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519"
+  },
+  "results": {
+    "base": 70,
+    "candidate": 78,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0,
+    "diagnostic_each": 2,
+    "RED_GREEN": "NOT_APPLICABLE",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": "Simulated local copy windows and physical pins; no actual PTE publication, real concurrent CPUs, hardware TLBI or DMA. Deliberate copied value misuse is not demonstrated production reachability. No shared authority edits. Raw logs show only the existing candidate unused_mut warning, correcting the commands.txt reference to additional dead-code warnings."
+}
