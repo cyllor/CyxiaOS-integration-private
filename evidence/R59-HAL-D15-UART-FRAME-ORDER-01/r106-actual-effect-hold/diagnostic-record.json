@@ -1,0 +1,91 @@
+{
+  "package_id": "R106-HAL-D15-ACTUAL-EFFECT-HOLD-READONLY-01",
+  "assigned_package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "c984348a-99ec-832f-ac81-11e9a1537686",
+  "source": {
+    "repository": "cyllor/CyxiaOS",
+    "ref": "work/v0301-refactor-r01",
+    "head": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+    "tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+    "artifact_id": 15690568554,
+    "artifact_sha256": "515552ef761ddf9640601343e178f301a2bfb07f932fef74bffd603fef31e159",
+    "ci_run": 47046839939,
+    "ci_jobs_success": 7
+  },
+  "design": {
+    "commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+    "refs": [
+      "F01 main section 8.15 D15",
+      "F11 causal-trial spacing: OOXML output block 95, A05/A08/H05/A16",
+      "F11 section 6.1 lease/safe point"
+    ],
+    "fixed_index_sha256": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+    "fixed_mapping_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+    "fixed_sums_sha256": "b00a3f60efb194257327f94c31d9356acbcb569e0855b5e057df9c5b919879cc",
+    "verified_docx": 16
+  },
+  "ledger": {
+    "blob": "c5885085b0dc55afef54009900656c33a0943283",
+    "assigned_preimages_match": 4,
+    "service_package_parked": true,
+    "package_state": "ASSIGNED_CANDIDATE_ONLY",
+    "owner_blob": "68bdb4470eb52075d7799d90814a0c3dfe8e8ec6",
+    "main_native_blob": "1c9db6f801dcc58af495a9903edacbbe1c66ee36",
+    "main_apply_blob": "6f6390070190fce24912246287b6fd67955ea1b2"
+  },
+  "reproduction": {
+    "compiler": "Rust 1.95.0 (59807616e)",
+    "artifacts": [
+      15278195601,
+      15277573558,
+      15277982468,
+      15278056906
+    ],
+    "build": "CARGO_PROFILE_DEV_PANIC=unwind cargo build --locked --offline -p cyxia-kernel-core --lib",
+    "probe_build": "rustc --edition=2024 --test hold_probe.rs -L dependency=<fresh target/debug/deps> --extern cyxia_kernel_core=<fresh rlib> --extern cyxia_contracts=<fresh rlib> -o hold_probe",
+    "observed": "./hold_probe --skip trial_spacing_contract_red --nocapture --test-threads=1",
+    "red": "RUST_BACKTRACE=0 ./hold_probe --exact trial_spacing_contract_red --nocapture",
+    "build_exit": 0,
+    "observed_exit": 0,
+    "red_exit": 101,
+    "probe_sha256": "d054f825e237b777d15d9aea9197dbd2ab0c5645a7dae5dbb11751171e32a060",
+    "observed_log_sha256": "372e530b51e761e0a17aa51fae529ce0b611c7b805ba5af80e8056b4659dfaab",
+    "red_log_sha256": "4e103306e0386495933e3ed5bbf3f7180aebdba171c20c3604d151aa231910a5"
+  },
+  "result": {
+    "scope": "Actual production D15 Owner library; scripted ConsoleOps, logical clock and diagnostic authentication callbacks. Not a full signed trial gate or native hardware measurement.",
+    "immediate_first_effect_27_cases": {
+      "early_second_applied": 0,
+      "boundary_applied": 9
+    },
+    "delayed_first_effect_27_cases": {
+      "early_second_applied": 18,
+      "boundary_applied": 9
+    },
+    "observed_methods_passed": 2,
+    "red_failed": 1,
+    "red_repeat_failed": 1,
+    "x86_python_passed": 39,
+    "python_evidence_passed": 43,
+    "full_core_regression": "NOT_RUN compilation timeout",
+    "green": "NOT_RUN",
+    "arm_build": "NOT_RUN",
+    "x86_build": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "production_patch": null,
+    "formal_closed": 0
+  },
+  "dependency": "Owner records last_change at accept, not verified actual pump. Continuous same-object trial gate must establish actual-effect spacing independently, or main must authorize existing-owner change. Signed D15 registration and apply route remain main-owned and D01-only; no alternative authority, no production patch. Do not treat local diagnostic as proof of a signed-gate bypass.",
+  "core_archive": {
+    "commit": "714eb0d2df617b6a5d690f539b2c5c59cfefd96d",
+    "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r106-actual-effect-hold/hold-core-replay.tar.xz.b64",
+    "blob": "ef29517859240c65a4761749dbe5f969d93525b5",
+    "raw_bytes": 2324,
+    "raw_sha256": "2cf97c162a9bf471b02ac4233976b987d557687f54028eda226bf1eb53739154",
+    "encoded_bytes": 3100,
+    "encoded_sha256": "9c896c57c4698d6f62d56bfc68e5593610871c6d1735a1ffcb4b1f5284fb6137",
+    "scope": "Full probe source, full observed raw logs, full repeated RED raw log with backtrace disabled, exit files. Initial RED backtrace and other regressions remain in local evidence."
+  }
+}
