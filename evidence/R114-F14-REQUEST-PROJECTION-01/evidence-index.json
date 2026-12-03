@@ -1,0 +1,34 @@
+{
+  "classification": "COMPLETE_LOCAL_NUMERIC_SIDE_SUBPACKAGE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "package_id": "R114-F14-REQUEST-PROJECTION-01",
+  "source_head": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F11 6.2/6.3",
+    "F15 11.6/11.6.1"
+  ],
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "299d2918-13f8-8326-b025-ee4f61f7a033",
+  "repository": "cyllor/CyxiaOS",
+  "archive_bytes": 5460,
+  "archive_sha256": "3afd5490fac52914fdfcd7eb59271cf89b1c9871d433d2638004bd03bf0149fd",
+  "payload_files": 11,
+  "parts": [
+    {
+      "path": "numeric-00.b64",
+      "bytes": 3200,
+      "sha256": "b078888dbfbd6197eeef85d4ca9399c051448127c2fd027ffb373a487908c7d8"
+    },
+    {
+      "path": "numeric-01.b64",
+      "bytes": 3200,
+      "sha256": "7e0b0c27ce6cbccb1d5fd0bb24daf56ab39622b2e67c1d7bed518db724e36196"
+    },
+    {
+      "path": "numeric-02.b64",
+      "bytes": 880,
+      "sha256": "867e707ea7e2d0c59e10027dc4496a1f2216cacd1c5f1869bbd86268ed72fc38"
+    }
+  ],
+  "notes": "Six complete synthetic numeric baseline inputs and local replay/test logs only. No full pair, custody, native or formal proof. Other structural inputs and CI original evidence are in the separate conversation archive. No production patch."
+}
