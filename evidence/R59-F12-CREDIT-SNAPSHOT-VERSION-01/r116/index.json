@@ -1,0 +1,48 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R116-F12-ROOT-INVENTORY-OBSERVATION-REVIEW",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "state": "READ_ONLY_DIAGNOSTIC_NOT_NEW_CANDIDATE",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "ffecca19524f8133587585325c747298a4b6715f",
+  "base_tree": "5af80b43230d93ed1b6cb0913cf56183f2dbd6da",
+  "candidate_tree": "a5f18bce01e5c752465e98cea9047e995232375f",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.1",
+    "F12 7.5.1.1",
+    "F12 7.5.2",
+    "F12 7.5.3",
+    "F12 7.5.3.1",
+    "F12 7.5.6"
+  ],
+  "source_artifact": 15738670735,
+  "source_artifact_sha256": "b48f7e0ff576b2e3f33dc0cd097571b1e498bc9b9d274323b21bcea50c91ab78",
+  "prior_patch": {
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "reference": "9cefce7a0e59197719c781460fe9bc7069119ebb:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json"
+  },
+  "command": "python -B check.py <exact source + R71 patch>",
+  "exit_code": 0,
+  "coverage_check": {
+    "command": "python -B tools/acceptance_coverage.py --strict",
+    "exit_code": 0,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "files": [
+    {
+      "path": "check.py",
+      "bytes": 3225,
+      "sha256": "2a90be08b0f1bbf90b4246e5fa37289c832876807f0f501c5de20e2b01497da5",
+      "blob": "cd066ab4c31e3e399978a0cbe1c140b028bef525"
+    },
+    {
+      "path": "check.log",
+      "bytes": 644,
+      "sha256": "c23d2749aa46a4df373b3b4c751c8186a8ad3452cf5b7cadb63ae772ae10fa56",
+      "blob": "1695ae41d6a7fc7e2ec0d6263c1cd8c0992f2ef4"
+    }
+  ],
+  "limits": "Conditional source projection only: direct root inventory mutations advance FreePool sequence, not Custody generation. If snapshot root callback supplies only Custody generation, root-dependent facts require another exact protected dependency. No production violation established. Credit retirement preflight must cover unused rollback, proved completion and paired reclaim if root version contract requires it. No native or physical proof, no Rust rerun, no new production changes. HOLD."
+}

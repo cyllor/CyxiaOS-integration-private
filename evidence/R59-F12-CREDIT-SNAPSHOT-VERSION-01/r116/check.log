@@ -1,0 +1,8 @@
+source anchors 16/16
+reserve: scalar root equal; exact inventory seq differs; owned/free=(2, 1)
+ordinary reclaim: scalar root equal; exact inventory seq differs; owned/free=(2, 2)
+last-generation reclaim: scalar root equal; exact inventory seq differs; owned/free=(1, 1)
+unused rollback: one pre-reserved root step fits; optional increment does not
+proved completion: one pre-reserved root step fits; optional increment does not
+paired reclaim: one pre-reserved root step fits; optional increment does not
+scope: candidate-only source projections; root callback may carry another protected authority; no native defect or physical proof claimed
