@@ -1,0 +1,129 @@
+{
+  "package_id": "R114-FS-D7-EARLY-NATIVE-GATE-CLOSE-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "dispatch": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "ffecca19524f8133587585325c747298a4b6715f",
+  "base_tree": "5af80b43230d93ed1b6cb0913cf56183f2dbd6da",
+  "prior_tree": "cc4cbb054d5927076eb1b8738eabb3bf85a81b3a",
+  "candidate_tree": "1c407eb0641f3f48532c3cda94f9c56f131176b4",
+  "base_ci": {
+    "run": 47133333503,
+    "success": 7,
+    "scope": "base only"
+  },
+  "source": {
+    "artifact": 15738670735,
+    "sha256": "b48f7e0ff576b2e3f33dc0cd097571b1e498bc9b9d274323b21bcea50c91ab78"
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 §9.10.1/9.10.2",
+    "F05 §9.6.1 SEC-F06/F11 ADMIT v3 COMPLETE v1",
+    "F13 custody"
+  ],
+  "preimages_matched": 11,
+  "files_changed_this_increment": [
+    "crates/kernel-core/src/security/snapshot_protection_tx_v1.rs",
+    "kernel/src/arch/aarch64/production/signed_resident/snapshots.rs",
+    "kernel/src/arch/aarch64/production/signed_business/file_owner/client_read.rs"
+  ],
+  "prior": {
+    "commit": "63f90e89f549d95c6acef033f1774483a7c03e93",
+    "manifest": "evidence/R112-FS-D7-PRECOMMIT-FREEZE-EXECUTION-CUSTODY-01/diagnostic-manifest.json",
+    "patch_sha256": "f11752cc0be7b7ee96ca9fda7f0b2994afc87c1c3a75e51c488e7742571555df"
+  },
+  "increment_patch": {
+    "member": "increment.patch",
+    "size": 9542,
+    "sha256": "1048cbded4a7ffac0ecb1acba36f8d3acdd997acc68d50dea4b1a6cded3c4f56"
+  },
+  "cumulative_patch": {
+    "size": 55214,
+    "sha256": "94f941c81bf5bb0250ebe86d072452d33bde490c7ba204e5961a85778f2824f3",
+    "reconstruct": "Apply verified R112 cumulative patch to R114 exact base, verify prior tree, then apply increment.patch and verify candidate tree; standalone cumulative patch in complete conversation archive."
+  },
+  "archive": {
+    "size": 12604,
+    "sha256": "c23738ba3216917814bda9f44b215ba92f7a15d359740d6dd3a488f4358fb39a",
+    "encoding": "Concatenate parts in order, base64 decode, tar -xJf; all five Git Blob identities and lengths matched actual readback.",
+    "parts": [
+      {
+        "path": "evidence/R114-FS-D7-EARLY-NATIVE-GATE-CLOSE-01/core.b64.part-00",
+        "size": 4000,
+        "git_blob": "42ecff38e6d24cbfc6342513b6a0e9e57dbfaebe"
+      },
+      {
+        "path": "evidence/R114-FS-D7-EARLY-NATIVE-GATE-CLOSE-01/core.b64.part-01",
+        "size": 4000,
+        "git_blob": "a23e98f2d3214f0421711545273e4313d2d973a0"
+      },
+      {
+        "path": "evidence/R114-FS-D7-EARLY-NATIVE-GATE-CLOSE-01/core.b64.part-02",
+        "size": 4000,
+        "git_blob": "4a82dbcbbcaad7bbf9e085f772ca88f752553017"
+      },
+      {
+        "path": "evidence/R114-FS-D7-EARLY-NATIVE-GATE-CLOSE-01/core.b64.part-03",
+        "size": 4000,
+        "git_blob": "fdd2c7362737b57246ae26cb4ea9903b8e3666ca"
+      },
+      {
+        "path": "evidence/R114-FS-D7-EARLY-NATIVE-GATE-CLOSE-01/core.b64.part-04",
+        "size": 808,
+        "git_blob": "9e525a5e93c156a7bc1b47885b18cb7b0796bcdb"
+      }
+    ]
+  },
+  "results": {
+    "red": {
+      "exit": 1,
+      "pass": 6,
+      "fail": 7,
+      "gate_mismatches": 4
+    },
+    "green": {
+      "exit": 0,
+      "pass": 13,
+      "fail": 0,
+      "gate_mismatches": 0,
+      "exact_retries_done": 5,
+      "host_4k_writes": 84,
+      "sync_data": 28,
+      "reopens": 13
+    },
+    "core": {
+      "exit": 0,
+      "pass": 769,
+      "fail": 0,
+      "ignored": 0
+    },
+    "adjacent": {
+      "exit": 0,
+      "pass": 8,
+      "fail": 0,
+      "ignored": 1
+    },
+    "signed_arm": {
+      "exit": 0,
+      "test_root_only": true,
+      "elf_sha256": "ce863c47467e9514fe548e8044fe0baea1ae9ce334c200dd5da77758fd67d5ce"
+    },
+    "native_qemu": "NOT_RUN",
+    "x86": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limitations": [
+    "Actual core and extracted native atomics/phase predicates, simulated CPU and mailbox phase; not actual concurrent CPUs or real mailbox payload.",
+    "CPU3 gate read vs admission publication, volatile WRITE COMPLETE, maintenance release, rebind/deferred OPEN CAS and writer-unavailable closure still require native proof.",
+    "Archive includes complete incremental patch, probe generator/template, main raw RED/GREEN logs and signed build record. Full cumulative standalone patch, expanded probe and full auxiliary regression/build logs remain in complete conversation attachment; cross-task complete evidence handoff not established.",
+    "No public writes, no new ABI/schema/medium/budget."
+  ],
+  "complete_attachment": {
+    "size": 43084,
+    "sha256": "a49e75120e6ee0a2d0cca205faf0049e2436ed31fd4b798a03b66c0e21ca9f14"
+  }
+}
