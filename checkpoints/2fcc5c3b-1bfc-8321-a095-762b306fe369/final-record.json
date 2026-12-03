@@ -1,0 +1,141 @@
+{
+  "run_id": "2fcc5c3b-1bfc-8321-a095-762b306fe369",
+  "round": 109,
+  "date": "2026-12-03",
+  "previous_run": "2e77cb09-86e4-832a-99f6-99f8f8a672fd",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "immutable_code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_dev": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "dev": "68c252f6871c0e3ba37bdf4fb64a7c8df2b37c3c",
+  "target": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "dispatch": {
+    "pr": 193,
+    "head": "4c8442b5ee6921e58a1721faea95ffce87b765b8",
+    "tree": "b4474568592749776c78cbdfa16a8681e6038623",
+    "ci": [
+      47062810508,
+      47062801413,
+      47070844071
+    ],
+    "all_7_jobs_success_each": true,
+    "python": 221,
+    "preimages": 11,
+    "active_files": 74,
+    "active_packages": 18,
+    "combined_edges": 67,
+    "cycle": 0,
+    "duplicates": 0,
+    "R91": "11-file scope activated; R44 stays parked; D7 not feature-complete"
+  },
+  "d07": {
+    "package": "R109-D07-CUSTODY",
+    "status": "HOLD",
+    "base": "68c252f6871c0e3ba37bdf4fb64a7c8df2b37c3c",
+    "tree": "8bb5aa00eac75d9e21048b900be3586a52a5bbda",
+    "preimage": "26afa7dca80c3182d3d2f3d07e0b4853e19ee118",
+    "postimage": "5a2769af013a02f8beb542bd729f6c5f59025463",
+    "patch": {
+      "ref": "84dce435f68dfe58ff58241d20f5adb4b0b194d3",
+      "path": "checkpoints/2fcc5c3b-1bfc-8321-a095-762b306fe369/d07-combined.patch.xz.b64",
+      "encoding": "base64+xz",
+      "b64_git_blob": "58ab4412f2cc752daa82e54108578190ab5a321c",
+      "xz_bytes": 3424,
+      "xz_sha256": "d8408bf715829acdf502410684fb7ca3fa26247008dd451ea68b25ba270fcfb7",
+      "raw_bytes": 16664,
+      "raw_sha256": "183e4f1fc2f612f2b2967233197376c63647bf98be04f445cde54946faac22b2"
+    },
+    "red": {
+      "pass": 10,
+      "fail": 2,
+      "exit": 101,
+      "sha256": "a096d4bcf15ceb91a30a2219836e62d8bb9beee0a30dccab302d4b3a9c11a5aa"
+    },
+    "green": {
+      "pass": 12,
+      "fail": 0,
+      "exit": 0,
+      "sha256": "c9cddb02286229d1969671e57230ec270f47cac9c6fd7450e767f0a9d429efe6"
+    },
+    "regression": {
+      "pass": 774,
+      "fail": 0,
+      "ignore": 0,
+      "exit": 0,
+      "sha256": "5adef721f1ef04a6d135e2b05706f68ae71cc8d828130bfede0dc0cc1774d08f"
+    },
+    "cross_isa": "ARM/x86 kernel-core check exit 0",
+    "arm_fixture_build": {
+      "exit": 0,
+      "elf_sha256": "c324e76de1e88bab3bd9afc48ac0084ffac1dceefd47970e8c016effec9e618f"
+    },
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "remaining": "Actual backend atomic acceptance and signed execution, independent delivery proof; new already delivered and other recovery orderings; no ABI or G1 freeze."
+  },
+  "startup": {
+    "pr": 194,
+    "commit": "6c1fbeb2827cbdbb40069f67d713cfa823d2b542",
+    "tree": "d2ddc9b5ced9fb1780750b88a089381fa107b40b",
+    "patch_sha256": "2014e4fe83cdd43fca92ce9f943b1b860084a93ab4d365c2ea68059950bb2226",
+    "red_subcases": 24,
+    "red_exit": 1,
+    "green": 17,
+    "regression": 222,
+    "green_exit": 0,
+    "ci": [
+      47071893171,
+      47071882247
+    ],
+    "status": "DRAFT CI incomplete"
+  },
+  "design": {
+    "verified_originals": 19,
+    "docx": 16,
+    "crc_members": 400,
+    "body_paragraphs": 855,
+    "tables": 129,
+    "unique_mapped_blocks": 984,
+    "mapping_errors": 0,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "host_io": {
+    "overlay": {
+      "reads": 40,
+      "EIO": 7
+    },
+    "tmpfs": {
+      "reads": 40,
+      "EIO": 0
+    },
+    "scope": "synthetic host-only; not guest cold recovery or persistence certification"
+  },
+  "cluster": {
+    "tracked_legacy_paths": 89,
+    "deleted": 0
+  },
+  "formal": {
+    "G0": "FAIL normative source digest mismatch",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "version": "DRAFT"
+  },
+  "limitations": [
+    "Toolchain metadata endpoint denied; seven inner archives verified, outer digests observed only.",
+    "Local QEMU not run; physical proof absent.",
+    "Initial compile timeout; RED retry actual exit 101.",
+    "Specialist reports not all raw evidence acquired; no duplicate counting.",
+    "Complete raw logs in local evidence archive; patch and record persisted privately, full archive not uploaded."
+  ],
+  "next": [
+    "Check #194 exact CI and tree before merge",
+    "D07 backend/compound completion",
+    "D7 R91 scope activated; exact preimages",
+    "F15 cold recovery budget evidence",
+    "F12/F13 and de-cluster"
+  ]
+}
