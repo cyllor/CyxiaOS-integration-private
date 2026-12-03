@@ -1,0 +1,72 @@
+{
+  "package_id": "R113-HAL-X86-PAGE-PERMISSION-READONLY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 13.2,13.13",
+    "F03 SEC-M15"
+  ],
+  "scope": "read-only diagnostic; no production patch or authority assignment; not for integration",
+  "ci_run": 47111555644,
+  "results": {
+    "synthetic_elf_cases": 15,
+    "accepted_conflicting_page_cases": 12,
+    "aligned_controls": 3,
+    "python_red_exit": 1,
+    "alias_source_expression_host_red_exit": 101,
+    "existing_host_test_executions": 153,
+    "host_alias_observation_pass": 1,
+    "actual_ci_bsp_elf_page_conflicts": 0,
+    "actual_x86_runtime_guest": "NOT_RUN",
+    "production_green": "NOT_RUN",
+    "new_target_build": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closures": 0
+  },
+  "dependency": "D15 registration remains D01-only; x86 producer and page-table authorities not assigned to HAL for writes; main must coordinate before edits.",
+  "core": {
+    "ref": "candidate/Automation_6a41cedaa3ac819182d01eff740f8d9b/R59-HAL-D15-UART-FRAME-ORDER-01",
+    "commit": "30bc7c30cfeccaaa7ba2580bdea9e6b647de8611",
+    "parts": [
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r113-x86-page-permission/core.part00.b64",
+        "blob": "9a2490f43ef797fa0af9544238abf43c5502679f",
+        "bytes": 4000,
+        "sha256": "c9bd27fd1a237969aaf2fdf2f4a95c7f9a9d956656969b5a7fb2fd6e9e313c19"
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r113-x86-page-permission/core.part01.b64",
+        "blob": "b2845095f14fa7061cec861878bb9d527afe38fa",
+        "bytes": 4000,
+        "sha256": "03e8f5b2b7c0ad907e885fb1cd4315d8fbb2aa0bd4494da465d2c8f5463d6826"
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r113-x86-page-permission/core.part02.b64",
+        "blob": "ca5f164d14e71e01fbe48dc448109efd8058b87e",
+        "bytes": 4000,
+        "sha256": "0125fa45d496ba31688488c1b61ec769e5968f100454c9942336037685b8675a"
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r113-x86-page-permission/core.part03.b64",
+        "blob": "48f216b54715213bed0448c3ef1053cd3e30561b",
+        "bytes": 224,
+        "sha256": "d924a9d1e6f976e759c635115e5b7a7edcd327fe5df44f0817031af267349c37"
+      }
+    ],
+    "decode": "concatenate ordered ASCII parts, then base64 decode",
+    "encoded_bytes": 12224,
+    "encoded_sha256": "32125efe44d5f40fb9333692485c37bc64d71b7f77ff43a037b8ad6be6f98d56",
+    "bytes": 9168,
+    "sha256": "6c97c01ab64904d241f33b068ac457b5ae3f1b6bd75bbe5801553840bab9c42f",
+    "verified_remote_readback": true
+  },
+  "full_local_archive": {
+    "name": "CyxiaOS-R113-HAL-x86-page-permission-readonly.tar.xz",
+    "bytes": 42196,
+    "sha256": "da004cf0abba0602b811e19d5d342623ed362f68b70445ad22317a3feb792fe8",
+    "remote_persisted": false
+  }
+}
