@@ -1,0 +1,102 @@
+{
+  "package_id": "R114-HAL-X86-PR199-RECHECK-READONLY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "status": "READ_ONLY_NO_PATCH",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "c4320a86043a503d72635c38bb6515c4a07ed68f",
+  "base_tree": "9a96cd7fd35f1ff0df7a7cac1445f0e42edfdfbd",
+  "pr": 199,
+  "reviewed_head": "4f21db85665128257516e6a8569847473f8453a6",
+  "reviewed_tree": "5af80b43230d93ed1b6cb0913cf56183f2dbd6da",
+  "pr_status": "open draft unmerged at final read",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 13.2, 13.13 and boot stages",
+    "F03 SEC-M02"
+  ],
+  "dispatch_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "ci_runs": [
+    47121856404,
+    47126150271,
+    47126131252
+  ],
+  "ci_jobs_success": [
+    7,
+    7,
+    7
+  ],
+  "source_artifacts": {
+    "base": 15731707011,
+    "pr": 15734460292
+  },
+  "x86_artifacts": {
+    "base": 15731891470,
+    "pr": 15732705781
+  },
+  "observations": {
+    "pr_199": {
+      "cases": 60,
+      "conflicts": 48,
+      "base_accepts": 48,
+      "pr_accepts": 0,
+      "valid_accepts_each": 12,
+      "base_red_exit": 1,
+      "green_exit": 0,
+      "base_tests": 39,
+      "pr_tests": 42,
+      "elf_and_flat_identical": true
+    },
+    "boot_range": {
+      "parsed_header_overlap_accepted": 87,
+      "controls": 9,
+      "observation_exit": 0,
+      "contract_red_exit": 101,
+      "existing_multiboot_pass": 20,
+      "production_reachable": "NOT_PROVED",
+      "production_green": "NOT_RUN"
+    }
+  },
+  "raw_archives": [
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r114-x86-pr199-recheck/boot-range-core.tar.xz.b64",
+      "commit": "49e1a40022d809052347cb82efa373b8dd38a2a3",
+      "blob": "131776760679f5c89d89f74aae706578e1734bc9",
+      "encoded_bytes": 3344,
+      "encoded_sha256": "d31770a80a9d6add4e3cf2741b4e2aec906c1d953bdc3d68255614456cc5ae36",
+      "raw_bytes": 2508,
+      "raw_sha256": "44098fa8e18944c25f0a7b0b8c72bda09dc039ac03df6c8eaf8a04a52f3832dd"
+    },
+    {
+      "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r114-x86-pr199-recheck/pr199-core.tar.xz.b64",
+      "commit": "e938272880897284ea6e80b939ffa712975c1287",
+      "blob": "ffd15a18695a7364cd9c5e7d65ed33b42731d099",
+      "encoded_bytes": 7644,
+      "encoded_sha256": "e16af7e6f42d7155e6ba9f5b503172f72e7bfccf7c3c22a62895e91c86484b71",
+      "raw_bytes": 5732,
+      "raw_sha256": "915a7167ddf91b79129a4a4bb9c05b8f2ee7b99de82974b7dd1bc71dd5b8cce4"
+    }
+  ],
+  "replay": {
+    "pr": "PYTHONPATH=tools python -B replay_x86.py --expected base|fixed --image <matching CI x86 image directory> --output <json>; base with --expected fixed exits 1",
+    "boot": "rustc --edition=2024 --crate-name cyxia_contracts --crate-type rlib crates/contracts/src/lib.rs -o libcyxia_contracts.rlib; rustc --edition=2024 --crate-name cyxia_platform_pc --crate-type rlib crates/platform-pc/src/lib.rs --extern cyxia_contracts=libcyxia_contracts.rlib -L dependency=. -o libcyxia_platform_pc.rlib; rustc --edition=2024 --test boot_range_probe.rs --extern cyxia_platform_pc=libcyxia_platform_pc.rlib -L dependency=. -o boot-range-probe; ./boot-range-probe --nocapture --exact observation; RUST_BACKTRACE=0 ./boot-range-probe --nocapture --exact full_loader_range_contract_red"
+  },
+  "source_blobs": {
+    "kernel/src/arch/x86_64/runtime.rs": "e3d61aff8608372b6fa661107c1cd291d95101f6",
+    "kernel/src/arch/x86_64/smp.rs": "8ff31ce6ffa408c54a41c1112c745f64760696fd",
+    "crates/platform-pc/src/boot.rs": "947e9ced7948ebf1c09e40ce98258d50ad930ac1",
+    "crates/arch-x86_64/src/ap_boot.rs": "cbbbd7fe6f00ff21da9af6732d383a8958d11777",
+    "crates/arch-x86_64/src/kernel_space.rs": "55104bc5bd514e80d00041c2feb79f6369fdf9c1"
+  },
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0,
+  "blockers": [
+    "No x86 production file assignment. Main must decide explicit loader reservation release or complete range rejection; no actual overwrite proved.",
+    "D15 signed native/apply remains D01-only; prior authority/timing/PMU dependencies.",
+    "Core private evidence only; full local archive includes ancillary logs not copied."
+  ],
+  "full_local_archive": {
+    "bytes": 41040,
+    "sha256": "ce1b3af59309b65cf1981ccc1067469fa2685e5a3028fe43765ac284760db929"
+  }
+}
