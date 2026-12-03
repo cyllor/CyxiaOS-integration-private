@@ -1,0 +1,97 @@
+{
+  "round": "R106",
+  "date": "2026-12-03",
+  "run_id": "ea4eef22-8e9c-8328-8cda-7c78ed2b703c",
+  "observed_end_utc": "2026-12-03T06:18:12Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "original_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design_verified": {
+    "files": 19,
+    "docx": 16,
+    "ooxml_members": 400,
+    "source_blocks": 984,
+    "technical_tables": 129,
+    "raw_tables": 131,
+    "heading_indexes": 218,
+    "stable_ids": 127,
+    "method": "All DOCX raw bytes from exact CI source match fixed manifest; fixed index/report/map base64 independently SHA256 verified; actual OOXML parsed."
+  },
+  "dev_start": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+  "dev_end": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "target_start": "7caaa797550005b1ef6eec6035a6e6f02f84638a",
+  "target_end": "7caaa797550005b1ef6eec6035a6e6f02f84638a",
+  "L1": [
+    {
+      "pr": 190,
+      "head": "9c4b1652f79c9bfbdce28c418e36602470c51c4d",
+      "merge": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+      "tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+      "source_artifact": 15688342514,
+      "source_archive_sha256": "283cf4dc77547e6b02ec45bf891ede30e53bec6e4a3e7f03abc6749e8603c91f",
+      "patch_sha256": "67fc26580f81b83ca32f440ad83567e16cb8c8a2537972a78c1d30a30a79876d",
+      "red": "exit 1, 64 cross-category aliases",
+      "green": "221/221, exit 0",
+      "ci": [
+        47040725795,
+        47040719788,
+        47046839939
+      ],
+      "jobs": "7/7 each",
+      "scope": "CPU0 evidence checker only. Remaining 8 ELF/RAM helper layout boundaries preexisting; no native isolation acceptance."
+    }
+  ],
+  "L2": [],
+  "formal_closures": 0,
+  "network": {
+    "package": "R106-MAIN-NET-ACK-HIGHWATER-EXPERIMENT",
+    "related": "R72-NET-TCP-TIME-WAIT-01",
+    "status": "HOLD_DIAGNOSTIC_ONLY",
+    "private_specialist_commit": "0a0b5a9e92225eb4d15a66b2daa70bb29f6bb9a4",
+    "specialist_archive_sha256": "30408da2e1eba77ec03758d60707aedd98b6ef84d65841a999e7544af76227dd",
+    "original_tcp_sha256": "da2f1bec16505310b7f9a3ae83a4e804d98897665006f7d7c76da4109e96748d",
+    "candidate_tcp_sha256": "667f801f484a6abee32141448303d08bd0d346b35c735d919ab3378016b05e5b",
+    "patch_sha256": "aa591fd95a7f894a7f3b53702ca5d354cbc3fe014a263c58bc3ebc6dffe4626d",
+    "test_delta_sha256": "caeef780a62a80a6b0247ab513729aaa7c6c85471399d9b8936319e35d5551c3",
+    "combined_probe_sha256": "f21f31d5fbf5b36c53c147c292acb5894c6d19a8871e64fef46fcfa964d4a9ee",
+    "local_override_sha256": "fbcb7b695897a7fb6c399b1ffabb7457def802f3416dc2d376c5550b41747056",
+    "red": "initial 6 pass/4 fail; extended 7 pass/4 fail; exit101",
+    "green": "10/10 first; final 99/99 total incl 11 probes, exit0",
+    "naive": "late legitimate ACK rejected with rewind cursor upper bound, exit101; sent1474/retried1460/remaining4096",
+    "candidate": "late ACK accepted, remaining2622; 99/99",
+    "arm": "cargo check --offline -p cyxia-net-transport --features smoltcp --target aarch64-unknown-none-softfloat exit0",
+    "archive": {
+      "ref": "b018103042992746660fd767b695c2be2e06617a",
+      "parts": [
+        "net-main-part0.b64",
+        "net-main-part1.b64"
+      ],
+      "bytes": 8680,
+      "sha256": "96197ee2b452d30064cc0ffe949356156c53e13eef64afdd595395faa862e3a1",
+      "remote_readback_verified": true
+    },
+    "limits": "Isolated path override only; emit frontier is not device completion. No production vendor/Cargo/lock changes. Handshake/probe/wrap/challenge budget, upstream suite, DMA/retirement, x86/native/physical proof pending; no merge. Two diagnostic fixture precondition failures preserved locally."
+  },
+  "coverage": {
+    "strict_exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "all 127 NOT_RUN"
+  },
+  "G0": {
+    "exit": 1,
+    "message": "normative source digest mismatch"
+  },
+  "G1": "NOT_READY",
+  "G4_QEMU": "NOT_RUN",
+  "G5_ARCH": "NOT_RUN",
+  "cluster_paths_files": 89,
+  "removed": 0,
+  "toolchain": "Rust/Cargo 1.95.0 recovered; six archive digests match R105 actual records, inner manifests checked; current metadata endpoint unavailable",
+  "specialist_state": "15 enabled; model/file latest in progress at read; no new dispatch changes",
+  "F14": "Specialist R106 reports max IRQ-off 86.032us vs 50us; not independently remeasured this run",
+  "rules": "both protected, approvals 0/no bypass; expected-head standard PR",
+  "new_main_kernel_production_lines": 0,
+  "stop": false,
+  "next": "Network dependency authority review with R72, complete physical device custody and remaining protocol cases; D15 registered native owner binding, F12 ledger physical reserve atomically, D7/IPC exact obligations, R86 local dependency migration. Do not treat experimental result as integrated."
+}
