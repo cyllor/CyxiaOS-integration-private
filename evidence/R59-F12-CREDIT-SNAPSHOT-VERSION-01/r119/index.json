@@ -1,0 +1,50 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R119-F12-VM-COMMITMENT-REFERENCE-REVIEW",
+  "state": "READ_ONLY_DIAGNOSTIC_NOT_NEW_CANDIDATE",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "4c340744-ee38-8330-8794-4750629db8ee",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+  "base_tree": "9fac2bec4e8593878cae9599a3d14ed4b5c85bc4",
+  "observed_later_head": "78af643ff45624c24ff984471fbea38f41cfed7f",
+  "later_head_note": "All 5 authorized preimages and 3 extra read-only VM/test blobs unchanged; later full tree not replayed.",
+  "dispatch_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.1",
+    "F12 7.5.1.1",
+    "F12 7.5.2",
+    "F03 vm_reserve / COMMIT_RESERVE, anonymous demand fault",
+    "F13 security 0.8"
+  ],
+  "source_artifact": 15752482373,
+  "source_artifact_sha256": "4633c715c9907686532483b05106bed8396743d6ca4788003d50172102bf1154",
+  "source_tar_sha256": "e2d03513047c8310f14ae1ce0f18b1313954900d296a686bca1572bcf2b62cfd",
+  "command": "python -B check.py <exact unpatched source>",
+  "exit_code": 0,
+  "files": [
+    {
+      "path": "check.py",
+      "bytes": 2948,
+      "sha256": "d0b902c9a50c96cec63bddd8fbf5d0d384b6782afec712810a3d42054333deca"
+    },
+    {
+      "path": "check.log",
+      "bytes": 479,
+      "sha256": "5a84ed39a249072ded92b323a559e6cdc1187b608ae97ef3189951c04e7ec923"
+    }
+  ],
+  "coverage": {
+    "command": "python -B tools/acceptance_coverage.py --strict",
+    "exit_code": 0,
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "prior_identical_log": "51f6a23363ae161c5d4f28643691e2488900aafe:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log"
+  },
+  "prior_candidate": {
+    "reference": "9cefce7a0e59197719c781460fe9bc7069119ebb:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "state": "HOLD; index reread only; complete patch not replayed"
+  },
+  "limits": "Read-only source review and conditional P-to-A arithmetic. Existing VM VA occupancy and physical commitment are distinct. No frozen quota accounting convention, no production defect established, no Rust, native or physical test, no new authorization."
+}

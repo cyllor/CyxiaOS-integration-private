@@ -1,0 +1,5 @@
+source anchors 19/19; no candidate quota call in the two VM owner files
+P-to-A precommitted conversion cases: 500 ; no new free debit
+shared mapping of already-owned frame: delta physical free=0; new authorized reference allowance debit=1 if not prepaid
+default VA reservation is not proof of a physical commitment; preserve distinct VA and mapping allowance semantics
+scope: source projection and arithmetic only; no Rust, physical proof, native fault run, or new authorization
