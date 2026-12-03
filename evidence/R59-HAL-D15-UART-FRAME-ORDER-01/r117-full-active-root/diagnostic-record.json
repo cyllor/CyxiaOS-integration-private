@@ -1,0 +1,96 @@
+{
+  "package_id": "R117-HAL-X86-FULL-ACTIVE-ROOT-READONLY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "status": "READ_ONLY_DIAGNOSTIC_NOT_PATCH",
+  "base_sha": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+  "base_tree": "9fac2bec4e8593878cae9599a3d14ed4b5c85bc4",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 §2.1.2, §13.2, §13.13",
+    "F03 SEC-M15",
+    "F15 A01, G4/G5"
+  ],
+  "dispatch_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "ci_run": 47159772918,
+  "artifact": 15752482373,
+  "elf_sha256": "70bba62e5f42b16665fc6045b0a5142937d6a1d9e1bce7e351ca5c997ecc0e2b",
+  "boot_sha256": "b377e4ad029af5d43fa32dcf0fc2ddf5921535d5ad9e45932b3f67019620ec56",
+  "qemu_sha256": "3b0371c6ea3cc7d3c573e192d9a4759dbc373dc251e560957f456c5e688a2ab5",
+  "result": {
+    "four_cpus_one_active_root": "0x69d000",
+    "unique_table_pages": 519,
+    "physical_table_bytes": 2125824,
+    "leaves_4k": 262133,
+    "leaves_2m": 512,
+    "physical_wx_conflicts": [
+      "0x7000"
+    ],
+    "active_root_red_exit": 1,
+    "independent_replay_exit": 0,
+    "build_exit": 0,
+    "runtime_topology_negative": {
+      "cpu_counts": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "guest_exit_codes": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "raw_report_bytes_each": 77
+    },
+    "host_pass_executions": 157,
+    "host_fail": 0,
+    "host_ignored": 0,
+    "production_patch": null,
+    "green": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "remote_primary_archive": {
+    "commit": "eae5805dc1ba5b71622c4ec5290499aa0b672cea",
+    "bytes": 4868,
+    "sha256": "b74f020effe6b693e8b578b2c8947b7f3fe3918d1bc5ebcc596504dbcd2c1ee0",
+    "base64_bytes": 6492,
+    "base64_sha256": "d186a29ed4aebf166648b1b553ef0fa1eb98b302a0292598927389f75914707b",
+    "parts": [
+      {
+        "name": "pages-00.b64",
+        "bytes": 3000,
+        "sha256": "44386e96f39209ddeae69750e4dac1fb0c15bcfee5386e417a1a90cd09479f8f",
+        "blob": "bb71b6b2ae936dbe638e8fc5817385e2510aa178"
+      },
+      {
+        "name": "pages-01.b64",
+        "bytes": 3000,
+        "sha256": "3db756d4d304a6308235543b4e9d4029b692a13f5d7999c4bfc2ef54c2084691",
+        "blob": "217db7c59aedd0022e354f5f1ffc523aa96900c1"
+      },
+      {
+        "name": "pages-02.b64",
+        "bytes": 492,
+        "sha256": "135f003020c84c37d42d1961ef481c586e12fd7367d9044d42c873c371c2667f",
+        "blob": "048d688d00f376ea40155196f5de7ac340608154"
+      }
+    ],
+    "readback": "All three remote Git blob identities and lengths matched locally computed Git blobs at pinned commit; concatenate in order with no separator, then base64 decode. Archive includes original CPU register files, raw serial/stderr, snapshot/request/process records and seven losslessly delta-coded physical table spans. codec.json has original and packed lengths and SHA256. Decode each .delta.xz using LZMA; iterate little-endian uint64 delta words, accumulate modulo 2^64 from zero separately for each span, emit little-endian uint64, verify raw SHA256 and length."
+  },
+  "local_full_archive": {
+    "name": "CyxiaOS-R117-HAL-full-active-root-readonly.tar.xz",
+    "bytes": 1778892,
+    "sha256": "2501ff68d8688626581775bd2fc871a50435781050b50ce2788f5bc8f62c8c4e",
+    "verified_members": 88,
+    "remote_uploaded": false
+  },
+  "local_core": {
+    "name": "CyxiaOS-R117-HAL-native-core.tar.xz",
+    "bytes": 17052,
+    "sha256": "6e5ad37b4adef84896a6444ce48a08e7d1e7c296538618933eeef7e5703c1716",
+    "verified_members": 49,
+    "remote_uploaded": false
+  },
+  "limitations": "Remote handoff contains primary page bytes only; complete scripts, QMP and all topology negative raw logs remain in conversation artifact. Do not integrate as candidate. Main has not activated x86 write scope; R59 native signed registration/apply still D01 only. No new ARM run, no inactive roots/TLB or physical proof."
+}
