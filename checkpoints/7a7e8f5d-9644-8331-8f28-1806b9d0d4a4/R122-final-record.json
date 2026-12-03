@@ -1,0 +1,112 @@
+{
+  "run": "R122",
+  "observed_at_utc": "2026-12-03T21:15:24Z",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "initial_dev": "d055990cbca2549fa0e1fc0243a3465a3d5d331a",
+  "dev": "2010d4658d6150ed9172623d9b29a9877d7d5fd9",
+  "target": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "dev_tree": "99b3c0d24221ce96a8108bca22316df010c2d57c",
+  "stage": "END_REMOTE_READBACK_PRIVATE_EVIDENCE",
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "pr156": {
+    "package_id": "R73-G1-REDO-EPOCH-CUSTODY-01",
+    "head": "0c8d0d73607d33105161b9516c3210984e5fa0a0",
+    "merge": "2010d4658d6150ed9172623d9b29a9877d7d5fd9",
+    "premerge_ci": 47202044598,
+    "premerge_jobs_success": 7,
+    "source_artifact": 15773062047,
+    "red_methods": 2,
+    "failed_subcases": 7,
+    "green_pass": 40,
+    "postmerge_ci": 47203352013,
+    "postmerge_jobs_success": 5,
+    "postmerge_complete": false,
+    "patch_bytes": 7896,
+    "patch_sha256": "e61e45c3e90f900df9757d145af209c0eaf7267b7b8e7166df3dae6fa44f2adc"
+  },
+  "eligibility": {
+    "package_id": "R122-MAIN-V302-ELIGIBILITY",
+    "base": "2010d4658d6150ed9172623d9b29a9877d7d5fd9",
+    "tree": "b0916bd5be51ee7950d66d9a2f501d56b52708ad",
+    "status": "PRIVATE_DRAFT_NOT_LINKED",
+    "red_exit": 101,
+    "red_pass": 1,
+    "red_fail": 5,
+    "green_pass": 6,
+    "cargo_pass": 6,
+    "arm_no_std_exit": 0,
+    "x86_no_std_exit": 0,
+    "runtime": "NOT_RUN",
+    "patch_bytes": 11793,
+    "patch_sha256": "b447ea406ea0f30ff4da19c0739f9ebd95b1f6887c6cf9df6dec6353eb38a2f9",
+    "archive": {
+      "commit": "8c821eba6c52c8ae1de2d4680368db1ffd02a241",
+      "path": "checkpoints/7a7e8f5d-9644-8331-8f28-1806b9d0d4a4/R122-eligibility-evidence.tar.xz.b64",
+      "encoded_blob": "ca3bb03e29800801429f1b6f825902b91c1386f1",
+      "encoded_bytes": 8908,
+      "bytes": 6680,
+      "sha256": "68659d8b3380766e2b7dde5c4672bb523c4eed7e5b9fbce943105438e7155667"
+    }
+  },
+  "dispatch": {
+    "state": "PROPOSAL_ONLY_NO_WRITE_GRANTS",
+    "conditional_packages": 6,
+    "existing_packages": 84,
+    "dag_edges": 65,
+    "parked_v302": 18,
+    "other_parked": 4,
+    "superseded": 8,
+    "historical_integrated": 54,
+    "archive": {
+      "commit": "904f44f40873fcb26ea85a53089f3c292c54e756",
+      "path": "checkpoints/7a7e8f5d-9644-8331-8f28-1806b9d0d4a4/R122-dispatch-proposal.patch.gz.b64",
+      "encoded_blob": "dddc6ab3054d02d2d57b9ba0c263c586499e248a",
+      "encoded_bytes": 3024,
+      "patch_sha256": "e620304e052406c39cb34c0bda5d980f7ed5e2a1896f676a45cb0f273de45b07",
+      "gzip_sha256": "ffdd20260c81cf3422e9dc0e0c3bb17b6c96fa67358427c5c0a4c4be6f31874c"
+    }
+  },
+  "design": {
+    "file_hashes": 37,
+    "docx": 16,
+    "tables": 131,
+    "stable_ids": 127,
+    "revised": 39,
+    "new_ids": 32
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4": "NOT_RUN",
+    "G5": "NOT_RUN",
+    "historical_g0_exit": 1
+  },
+  "cluster_legacy_path_count": 89,
+  "local_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "blockers": [
+    "14 specialist configurations still V301, not modified",
+    "HAL fresh W^X archive not independently accessible; S4/TLB evidence unfinished",
+    "direct git DNS failed, exact source artifact recovered",
+    "initial scratch diff check failed due to missing HEAD, exact tree diff check passed",
+    "eligibility assumes protected immutable snapshot; no authority publication, code generation binding, budget, owner or native proof"
+  ],
+  "local_zip": {
+    "name": "CyxDev-R122-evidence.zip",
+    "bytes": 25828,
+    "sha256": "a7ccd71ff04c504680de9179ff31e23742690a404eb3e65ae700a9fa880a8b05",
+    "verified_members": 41,
+    "remote_full_zip": false
+  },
+  "next": [
+    "read postmerge CI",
+    "review exact G1 candidate and freeze required semantics before production linkage",
+    "obtain full HAL raw evidence with exact source, resolve S4 retirement",
+    "activate only reviewed compatible specialist assignments; continue legacy cluster deletion"
+  ]
+}
