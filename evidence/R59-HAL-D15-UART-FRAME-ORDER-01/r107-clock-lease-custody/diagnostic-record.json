@@ -1,0 +1,120 @@
+{
+  "schema": "cyxia-hal-readonly-diagnostic-v1",
+  "package_id": "R107-HAL-D15-CLOCK-LEASE-CUSTODY-READONLY-01",
+  "assigned_package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "537bf8fb-23c4-832f-af1e-577c5020e49f",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 8.15/D15",
+    "F11 lease/safe-point and trial constraints",
+    "F14 SAFE_EXEC"
+  ],
+  "design_verification": {
+    "fixed_index_sha256": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+    "fixed_mapping_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+    "docx_verified": 16,
+    "mapped_blocks": 984,
+    "tables": 129
+  },
+  "ledger_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "preimages": {
+    "crates/kernel-core/src/console.rs": "0d7fe4a75cb0654da522668e72b2feed6b4c42f9",
+    "kernel/src/arch/aarch64/console.rs": "19f5b5d0fdab1f686bbfdd991c79a5f3446faa3f",
+    "kernel/src/arch/aarch64/production/resident.rs": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+    "kernel/src/arch/aarch64/production/signed_resident.rs": "5b487f56be46d78049ca349d40ea15061da2b8e3"
+  },
+  "source_artifact": {
+    "id": 15690568554,
+    "sha256": "515552ef761ddf9640601343e178f301a2bfb07f932fef74bffd603fef31e159",
+    "ci_run": 47046839939,
+    "ci_jobs_success": 7
+  },
+  "diagnostic": {
+    "methods": 5,
+    "cases": 553,
+    "pre_write_clock_fault": 8,
+    "post_write_clock_fault": 218,
+    "retry_deadline_overflow": 105,
+    "unknown_retirement_rejected": 331,
+    "expiry_initial_pending": 12,
+    "expiry_during_fifo_backoff": 210,
+    "prior_applied_verified": 202,
+    "prior_cancelled_verified": 8,
+    "early_device_calls": 0,
+    "complete_ordered_streams": 222,
+    "exit": 0,
+    "scope": "Real compiled Owner; scripted ConsoleOps and logical clock, no physical MMIO. Unknown retains suffix count; internal byte content is not observed or released."
+  },
+  "commands": [
+    {
+      "cmd": "CARGO_PROFILE_DEV_PANIC=unwind cargo build --locked --offline -p cyxia-kernel-core --lib",
+      "exit": 0
+    },
+    {
+      "cmd": "rustc --edition=2024 --test clock_fault_probe.rs -L dependency=$D --extern cyxia_kernel_core=$CORE_RLIB --extern cyxia_contracts=$CONTRACTS_RLIB -o clock_fault_probe",
+      "exit": 0
+    },
+    {
+      "cmd": "clock_fault_probe --nocapture --test-threads=1",
+      "exit": 0
+    },
+    {
+      "cmd": "cargo test --locked --offline -p cyxia-kernel-core --lib",
+      "exit": null,
+      "status": "TIMEOUT_IN_COMPILE_180S"
+    },
+    {
+      "cmd": "Existing exact-source module test harness filtered to d15_owner_v0199::tests",
+      "passed": 5,
+      "filtered": 24,
+      "exit": 0
+    },
+    {
+      "cmd": "PYTHONPATH=tools python -B -m unittest discover -s tools -p 'test_*x86*.py' -v",
+      "passed": 39,
+      "exit": 0
+    },
+    {
+      "cmd": "python -B tools/acceptance_coverage.py --strict --json",
+      "exit": 0
+    },
+    {
+      "cmd": "git diff --exit-code; git write-tree",
+      "exit": 0
+    }
+  ],
+  "replay": {
+    "commit": "bc3ab36b21de63097d94bc6da55ef2feb19981aa",
+    "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r107-clock-lease-custody/clock-lease-replay.tar.xz.b64",
+    "blob": "80b2eda740cd03ed0d6361937b0caac6b3923169",
+    "raw_bytes": 4144,
+    "raw_sha256": "e660aaa63e946f110253ae2c8dec8316989359d321c756ba28bceb0b8eaf8280",
+    "encoded_bytes": 5528,
+    "encoded_sha256": "5a397c530570798724049e41f23e7c4294e9232400777c3c6f3f9c1f3b8b6073",
+    "readback_exact": true
+  },
+  "full_local_archive": {
+    "bytes": 38124,
+    "sha256": "b1400b9bbcbfd4bb44e5ba09beee80d261216ab56eeaf75066168ef05aa0c7f4",
+    "manifest_members": 21,
+    "private_transfer": false
+  },
+  "pending": [
+    "Main-owned native.rs and native/apply.rs still D01-only. No authority expansion.",
+    "R106 actual-effect hold boundary remains unresolved; separate true effect from accepted time.",
+    "Signed resident storage and sole ordinary writer/fence integration, directed signed normal/retirement/negative QEMU, actual timing and physical proofs."
+  ],
+  "patch": null,
+  "production_remote_writes": 0,
+  "new_ci": 0,
+  "new_target_builds": "NOT_RUN",
+  "new_native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "formal_closed": 0
+}
