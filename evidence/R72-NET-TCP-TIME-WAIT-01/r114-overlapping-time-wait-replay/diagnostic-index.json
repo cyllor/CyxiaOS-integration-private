@@ -1,0 +1,100 @@
+{
+  "package_id": "R114-NET-OVERLAPPING-TIME-WAIT-REPLAY-01",
+  "assigned_package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "base_tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+  "candidate_tree": "a36ad819a24f5abc3ef1e7ea4e23bab7e5834686",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1/8.12",
+    "F07 安§4 SEC-N10/N11"
+  ],
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "production_patch_new": false,
+  "prior_patch": {
+    "private_commit": "a22820715d22a6a531e481f51eadeb7ea396ad60",
+    "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r111-rejection-generation-reconciliation/diagnostic-index.json",
+    "sha256": "a38e34d5ed53cbc9e84721921124956b4deeb864698099ad03ee8afb21f5e7f7"
+  },
+  "core": {
+    "bytes": 7156,
+    "sha256": "93f6eb5f2945a8355157a6ac7bbba2acc949a34247de16e35664b80dce505b40",
+    "reconstruct": "cat core.00 core.01 core.02 > core.tar.xz",
+    "parts": [
+      {
+        "path": "core.00",
+        "bytes": 2400,
+        "sha256": "98d8d3a812809f12f8fd5c25a2615f467604b1ef7bb80018329aa09d21d42077",
+        "blob": "51f47e8d570c4503d6778fa610f5d11a1ce57fc4"
+      },
+      {
+        "path": "core.01",
+        "bytes": 2400,
+        "sha256": "09a434983fcedb4fe041c135205dc07cbe2be42f3835625f692c6ed50984643f",
+        "blob": "59ca8f1e9f60a61dd9cd7708a9632b98da1feb29"
+      },
+      {
+        "path": "core.02",
+        "bytes": 2356,
+        "sha256": "4df96da0ee3a7670f7a5c80fc8ed1d1f7a93b7a50e4e21ddd1d56840be1a40a5",
+        "blob": "cc9eb9f53c832a854100d2d0e17a094982676aeb"
+      }
+    ]
+  },
+  "results": {
+    "baseline_probe": [
+      1,
+      1,
+      0,
+      101
+    ],
+    "r111_probe": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "baseline_regression": [
+      88,
+      0,
+      0,
+      0
+    ],
+    "r111_regression": [
+      97,
+      0,
+      0,
+      0
+    ],
+    "native_qemu": "NOT_RUN",
+    "physical_DMA": "NOT_RUN",
+    "cross_arch_new": "NOT_RUN",
+    "model_check": "NOT_RUN"
+  },
+  "observations": {
+    "first_enter_ms": 42,
+    "second_enter_ms": 10085,
+    "first_expiry_ms": 30042,
+    "second_expiry_ms": 40085,
+    "baseline_second_at_first_expiry": "Established",
+    "r111_second_at_first_expiry": "Listen",
+    "r111_second_after_own_expiry": "Established"
+  },
+  "limitations": [
+    "Host isolated Ethernet fixture, actual socket; active close through low-level smoltcp fixture access, no signed production path claim",
+    "New client incarnations and cleared fixture queues do not prove late packet or DMA completion",
+    "Existing R111 and capacity patch conflict, no combined candidate",
+    "Historical patch local bytes checked against private index, old remote fragments not redownloaded",
+    "Core contains complete final directed logs, fixture, handoff and reproducer; full regression logs in local review archive, not all privately uploaded"
+  ],
+  "formal_closure": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  }
+}
