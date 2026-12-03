@@ -1,0 +1,74 @@
+{
+  "schema": "replay-index-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R103-PHYS-DESKTOP-UNMAP-SLOT-CUSTODY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+  "base_tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "candidate_tree": "79549886933a243fb2f1544760135a7f1e0f0f2d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "new_production_patch": false,
+  "existing_r84_patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+  "existing_r84_index_commit": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate parts then base64 decode",
+    "length": 13236,
+    "base64_length": 17648,
+    "sha256": "75de88526ecfe16f16b6f7f0b763afc5f2773ebed70fb428b4091d2db0260443",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R103/chunk-00.b64",
+        "length": 3000,
+        "sha256": "e977edcc474def41b21fe863b25a2c1b3887bd6fc55845990cbff14addcd3399",
+        "git_blob": "9bb13f0984807472e06ee680bcc7da444411fd04"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R103/chunk-01.b64",
+        "length": 3000,
+        "sha256": "03926b8319de5d7164b76dc1ffc26507d748eac94dca7d289dfebbfc397be58b",
+        "git_blob": "1c198c77097488578b27edca4a9ee64c0be1aa79"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R103/chunk-02.b64",
+        "length": 3000,
+        "sha256": "15b53222dfc0c661efc8665685a516c37312bf26f802b770b9dab57c085bc37f",
+        "git_blob": "6a290ef44fda2f374c332ed2fec0597be4f0f30e"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R103/chunk-03.b64",
+        "length": 3000,
+        "sha256": "c608f6da7c82cf5464c4ce67eda5839b4967675bbb9b147994727d4e127d3caf",
+        "git_blob": "21842250b4808d145c08316e598652a456429104"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R103/chunk-04.b64",
+        "length": 3000,
+        "sha256": "956aa32b8a5f9a2059570432b23963ecf08050d3008397c8e092b0c285157dec",
+        "git_blob": "49c1c3c1cc5c3fff7284a0237661e587425a4908"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R103/chunk-05.b64",
+        "length": 2648,
+        "sha256": "f822b8ed135b73a99a9402eb06e287640323610290ab0eb8096f570bf06d48a9",
+        "git_blob": "bd6dc82b57d8dcb94c9323a280ec796c1c0ef125"
+      }
+    ]
+  },
+  "tests": {
+    "base": 90,
+    "candidate": 98,
+    "external_each": 15,
+    "final_fail": 0,
+    "final_ignored": 0,
+    "first_fixture_exit": 101,
+    "physical": "NOT_RUN",
+    "native": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": "Component diagnostic, manual reproduction of caller order; intentionally violates documented VM serialization after simulated failure. No real Heap execution, PTE or DMA, no demonstrated reachable production failure. No new product patch or claim of F12 authority.",
+  "full_local_archive_sha256": "b7d6cd9d9ad020770c82c989c74dd828454d1dc4c4fa53ddbf9bfa18bc83dbcf",
+  "note": "Coverage JSON omitted from private compact archive; its hash in ev/handoff.json; complete attachment includes JSON and previous R84 patch."
+}
