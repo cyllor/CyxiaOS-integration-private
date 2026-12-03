@@ -1,0 +1,65 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R103-F12-GROUP-LIFECYCLE-SHARED-REFERENCE",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "c3759856-6748-8320-8df8-cb12e9bdcae1",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+  "base_tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "candidate_tree": "ebdf3a6277350e24e39ad1382d31315761d6d815",
+  "diagnostic_tree": "7e624b9fbbefca4462502fbd76ff265c4522ceac",
+  "restored_base_tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "dispatch_blob": "5fcc5156360ed97248141137e947e23f65adf30b",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 6284,
+  "archive_sha256": "0645db34db4c1001e25d258728579436bd5b370bb75f51044dd64fe56b81b666",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "405c3c3c6d7bf67a46f42ffbf03f9ad5e2295877128f68f0bf6e2d2c51eea200",
+      "blob": "886ea50fe7ec87cc9ca578b8bd9da29e336ffc51"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "96922aa9ea39226886cd0fb79ef56de0e5cd66abeb7b90a70ebe91232203c5b5",
+      "blob": "e083b09f84f6316296d57c1b9a3352b55a15feb3"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 1684,
+      "sha256": "ab6fe4eb9050a2fca68ab721705795e11efbbe1cecd601d24db54e6b1c82db6e",
+      "blob": "aecb63ebc9c3262023576bc5f8f81a9fca4409cf"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 8152,
+    "sha256": "41c6da6c24f9e5470126c7cf27f3508891ca1280bbbc813d6c60b943df2867da",
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "passed": 69,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "exit": 0
+  },
+  "note": "Append-only host diagnostics. Concatenate parts in numeric order. Original candidate unchanged HOLD. No native or formal proof."
+}
