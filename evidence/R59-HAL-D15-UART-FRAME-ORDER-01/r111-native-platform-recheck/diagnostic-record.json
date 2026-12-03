@@ -1,0 +1,166 @@
+{
+  "package_id": "R111-HAL-NATIVE-PLATFORM-RECHECK-READONLY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "dd1cbbcf-8fc4-832b-b0ef-012afe693256",
+  "base_sha": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "tree": "6d6a4753e52ec5d235d2fd0068b4ee39f4c4eadb",
+  "design": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 2.1/2.1.2, 8.15/D15, 13.2/13.13/13.13.1",
+    "F14 10/10.1",
+    "F15 A01/A03 and gates"
+  ],
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "assigned_package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "preimages": {
+    "crates/kernel-core/src/console.rs": "0d7fe4a75cb0654da522668e72b2feed6b4c42f9",
+    "kernel/src/arch/aarch64/console.rs": "19f5b5d0fdab1f686bbfdd991c79a5f3446faa3f",
+    "kernel/src/arch/aarch64/production/resident.rs": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+    "kernel/src/arch/aarch64/production/signed_resident.rs": "5b487f56be46d78049ca349d40ea15061da2b8e3"
+  },
+  "authority": "existing CPU0 ordinary UART frame stream and retained suffix; emergency owner unchanged",
+  "patch": null,
+  "changed_files": [],
+  "ci": {
+    "run_id": 47091489587,
+    "jobs_success": 7,
+    "artifacts": {
+      "source": 15710717877,
+      "arm": 15711680292,
+      "x86": 15711765207,
+      "stock": 15712475535,
+      "patched": 15711301262,
+      "runtime_libraries": 15278310146
+    }
+  },
+  "core_ref": "3a57d9d1a61689b8b45d3ff8c1d6f9af033fcaca",
+  "uart": {
+    "path": "uart-core.tar.xz.b64",
+    "raw_length": 4276,
+    "raw_sha256": "61604b596496dc102927d5b69a2eb189f576d191ea669233eb81f83418ddccdf",
+    "encoded_length": 5704,
+    "encoded_sha256": "7e2a9d26f548e30af2d3cfaf71126fa77b90522af310889c18fa3272ce7e41a4"
+  },
+  "qmp": {
+    "parts": [
+      [
+        "qmp-pages.part-00.b64",
+        4500,
+        "a4f4077adcd99dd696911f51dbbb9dd18aaef1248e09f2c6b30bc26684f339bb"
+      ],
+      [
+        "qmp-pages.part-01.b64",
+        4500,
+        "ea9a4fcf1d3fd0859d17089a87f3f83637b8e3e370bbf8c0796148f621fe7785"
+      ],
+      [
+        "qmp-pages.part-02.b64",
+        4336,
+        "69e03ce0e1c1b59519d29d7b796789eca669b18524fff43608ec0193427faa5a"
+      ]
+    ],
+    "encoded_length": 13336,
+    "encoded_sha256": "afc9b782ccf98d07d5eaa482b13e043dc4a927699c36273154e700d932e3d0d8",
+    "raw_length": 10000,
+    "raw_sha256": "2f332f62400ed0f08069528d370c3de43d0a42ba33f2ce56530aefbeafe6a1af"
+  },
+  "replay": "Read all four files at core_ref, verify each encoded digest, concatenate QMP parts in numeric order, base64-decode both archives and verify raw digests. Extract into distinct evidence directory; no overwrite old evidence. Original six UARTs, stderr, QMP, stopped pages, summaries, native exit codes. Source manifests/host regression logs/coverage are in full local archive and are not yet mirrored. CI source and ELF inputs are fixed artifact IDs; no physical or formal verdict.",
+  "native": {
+    "runs": [
+      [
+        "smp-four",
+        0,
+        15
+      ],
+      [
+        "smp-one-negative",
+        1,
+        6
+      ],
+      [
+        "resident",
+        0,
+        13
+      ],
+      [
+        "diagnostic",
+        0,
+        69
+      ],
+      [
+        "resident-repeat",
+        0,
+        13
+      ],
+      [
+        "diagnostic-repeat",
+        0,
+        69
+      ]
+    ],
+    "frames": 185,
+    "loss": 0,
+    "corrupt": 0,
+    "declared_hashes_verified": 31,
+    "resident_reason": "missing_startup_authority",
+    "resident_budget_ns": 1000000,
+    "resident_elapsed_ns": [
+      3196064,
+      1947872
+    ],
+    "diagnostic_lock_overruns": [
+      4,
+      4
+    ],
+    "diagnostic_max_elapsed_ns": [
+      14988400,
+      13243664
+    ],
+    "scope": "fixture and secure-degraded only; initial concurrent guests, later sequential, not physical timing"
+  },
+  "commands": [
+    "python -B tools/verify_smp.py --elf <exact smp.elf> --output <smp-four> --timeout 60 (exit 0)",
+    "python -B tools/verify_smp.py --elf <exact smp.elf> --output <smp-one-negative> --timeout 15 --cpus 1 (exit 1, guest rejection)",
+    "python -B tools/verify_v020_resident.py --elf <exact resident.elf> --output <resident or repeat> --timeout 120 (two exit 0)",
+    "python -B tools/verify_v020_production.py --elf <exact diagnostic.elf> --output <diagnostic or repeat> --timeout 120 (two exit 0)",
+    "python -B tools/v0301_runtime_coverage.py {smp,diagnostic} --evidence <output> --source <exact source> --elf <matching ELF> --qemu <matching QEMU> (3 exit 0; diagnostic used --require-fixed-peer-declaration)",
+    "PYTHONPATH=tools python -B -m unittest discover -s tools -p 'test_*x86*.py' -v (39 pass exit 0)",
+    "PYTHONPATH=tools python -B -m unittest -v tools.test_verify_v0301_d01_startup tools.test_v0301_runtime_coverage (58 pass exit 0)"
+  ],
+  "host": {
+    "passed": 97,
+    "failed": 0,
+    "ignored": 0
+  },
+  "x86": {
+    "status": "BUILT_NOT_RUN",
+    "source_hashes": 1718,
+    "tool_hashes": 7,
+    "artifact_hashes": 2,
+    "flat_bytes": 73728
+  },
+  "full_local_archive": {
+    "bytes": 195644,
+    "sha256": "82073d09cd57f0b1584bcb7307a8273799baf7a7fbf8f952c1d49ef9aea06f38",
+    "manifest_members": 82,
+    "mirrored": false
+  },
+  "not_run": [
+    "production RED/GREEN",
+    "fresh local Rust target build",
+    "x86 boot",
+    "signed production D15",
+    "physical"
+  ],
+  "dependencies": [
+    "main-owned signed_control/native and native/apply genuine D15 registration",
+    "D15 Owner actual effect hold and PMU continuity with unique owner",
+    "protected arena and report/log custody routing"
+  ],
+  "closure": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "no_public_write": true
+}
