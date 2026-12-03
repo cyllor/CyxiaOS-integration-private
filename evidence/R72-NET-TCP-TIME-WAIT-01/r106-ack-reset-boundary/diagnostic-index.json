@@ -1,0 +1,91 @@
+{
+  "package_id": "R106-NET-ACK-RESET-BOUNDARY-REPLAY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "base_sha": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+  "base_tree": "e65aecbc7398fdee88ac6a8f12b6cf92bab90714",
+  "dispatch_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 2.4.1/8.10/8.12 SEC-N08/N10/N11; F08/F13/F15 custody and proof; RFC5961 diagnostic",
+  "prior_patch_sha256": {
+    "r101": "1f870c0400c582aae326470a16908792b9f68fa68456bac156aa6dbe2b598173",
+    "r104": "a25992d90a08fc4cae83f077125d0c5e4b45c5162b521b0817c41231987e4a5a"
+  },
+  "archive": {
+    "name": "R106-NET-ACK-RESET-core.tar.xz",
+    "bytes": 6860,
+    "sha256": "30408da2e1eba77ec03758d60707aedd98b6ef84d65841a999e7544af76227dd",
+    "parts": [
+      {
+        "path": "core.part.00",
+        "blob": "956e4dd87fabf25926248e4f388428d8b344b588",
+        "sha256": "b143949ddad265135ef47700abf4b62e73ca9b54f99312bde79bde2a5aadeafe",
+        "bytes": 1800
+      },
+      {
+        "path": "core.part.01",
+        "blob": "45025fe912d2949ea9fac9cc790ac5d3adb56e84",
+        "sha256": "0f9b616f00d02eedf48522e91c6e3b89802a36fbead977f4e8efed5d87bfe0d6",
+        "bytes": 1800
+      },
+      {
+        "path": "core.part.02",
+        "blob": "1e4067f477b52b2f8f2eaf5d6d230847d59b62b6",
+        "sha256": "2d22775acb41b87a42df28d7054e78c704bc3762ba29d91a7d3b61d765b3c5cf",
+        "bytes": 1800
+      },
+      {
+        "path": "core.part.03",
+        "blob": "ad07aec1b86cf97f755fccadc4f8e5fc9d11ad68",
+        "sha256": "9061752ac29e69b01833b1c463cfdbd3573f60986a3a85b71aa0d3f2b570d7c0",
+        "bytes": 1460
+      }
+    ]
+  },
+  "probe_sha256": "349521f5789f9e9b3665838aaf18a5a687ec58cedf9f62c76ab3d64f18133faa",
+  "results": {
+    "base": [
+      6,
+      4,
+      101
+    ],
+    "r101": [
+      6,
+      4,
+      101
+    ],
+    "r104": [
+      6,
+      4,
+      101
+    ],
+    "base_network": [
+      88,
+      0,
+      0
+    ],
+    "r104_network": [
+      95,
+      0,
+      0
+    ],
+    "r104_adjacent": [
+      151,
+      0,
+      0
+    ],
+    "compile": [
+      0,
+      0,
+      0
+    ],
+    "fmt": 0,
+    "diff": 0,
+    "native": "NOT_RUN",
+    "model": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limits": "Diagnostic only, no new production patch. Four failing scenarios across all three snapshots. Normal FIN witness still rejects early FIN. No actual DMA or D12 release demonstrated. Full review archive SHA256 6c5a4a51ba195324067d1b7ca52368ad0ff50060f0dd53b1870644c5c39386a1. Core contains complete 3 expanded raw logs, probe, handoff and reproduction script."
+}
