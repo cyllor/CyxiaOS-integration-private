@@ -1,0 +1,89 @@
+{
+  "schema": "replay-index-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R107-PHYS-RUNTIME-COMMITTED-TERMINAL-CUSTODY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "332c9eb2-c124-832d-b50a-0af1137cfff0",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "candidate_tree": "7f1ac862ca829d19b94a223efedc18e8ea697825",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "clauses": [
+    "F03 9.1 SEC-M03/M04/M06/M14",
+    "F08 SEC-D14",
+    "F12 7.5.1/7.5.1.1/7.5.2/7.5.6"
+  ],
+  "integrable": false,
+  "new_production_patch": false,
+  "existing_patch": {
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "length": 39640,
+    "index_ref": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "index_path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json"
+  },
+  "tests": {
+    "base": 55,
+    "candidate": 63,
+    "external_each": 15,
+    "new": 2,
+    "failed": 0,
+    "ignored": 0,
+    "base_exit": 0,
+    "candidate_exit": 0,
+    "coverage_exit": 0,
+    "red_green": "NOT_APPLICABLE",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate ASCII chunks in order, no separators, then base64 decode",
+    "ref": "c9fd0e31ec3e505580e772237a57a1f1574f60bb",
+    "length": 11784,
+    "base64_length": 15712,
+    "sha256": "7d00eea08cfb9b0ec149da0338d1723588db2d5bdd5c16b3a6dd8061f95d4f18",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R107/chunk-00.b64",
+        "length": 3000,
+        "sha256": "aa2444e4c5aedb57ed1811af49ca47d719ae4998317b6a13ba944f230666dc78",
+        "git_blob": "5776176aa37a3dd67c6cd92c746df03cca8422f7"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R107/chunk-01.b64",
+        "length": 3000,
+        "sha256": "3f5ebfb00998333374c3acdd7207eef7f293c8a2b32cf84489b7d3e97019dc5d",
+        "git_blob": "026225a90b25c68218732fe19f5a05ddb24a351e"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R107/chunk-02.b64",
+        "length": 3000,
+        "sha256": "3275921ce504d1df9da15246c8d62ca247bc49ac3bcc022dc457cd79031c9809",
+        "git_blob": "50adf3d5bfda56a003c2afc3cc0504fc89b23f23"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R107/chunk-03.b64",
+        "length": 3000,
+        "sha256": "f0908863b77e864352638dab1b6d2a1264124e3e41fd57d901967e578982b2d7",
+        "git_blob": "6efec49517b442bb8bd1a23df349bc68854ada8f"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R107/chunk-04.b64",
+        "length": 3000,
+        "sha256": "410ec6528b7e88073a6ca8b533c86d054d7a18d61949f56029c302110679e427",
+        "git_blob": "c8bdc9a66aee4e63bbbd9116a37b12c85708f471"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R107/chunk-05.b64",
+        "length": 712,
+        "sha256": "147cf1fe954530a8019876582085c7d25622cef258223a3ea263383780f7d596",
+        "git_blob": "f4d61d06cc9e4693a86ff5c2ca4befbf7be1851e"
+      }
+    ]
+  },
+  "full_attachment": {
+    "length": 41944,
+    "sha256": "754401fa69e160e5b9dc893dd4ad57ab47b3c9d11cbb0563aa94b3089729a9c0"
+  },
+  "limitations": "Read-only component diagnostics using real historical Memory and RuntimePool with test-only generation injection and simulated mapping, revoke and zero callbacks. Both base and candidate reproduce committed terminal page obstruction, lazy capacity inconsistency, and successful ordinary page retry after zero failure. No production reachability or physical completion proof; new caller ownership must be assigned by main task."
+}
