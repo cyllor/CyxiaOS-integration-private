@@ -1,0 +1,118 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "supplement_id": "R110-PHYS-R84-INTEGRATION-READINESS-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "60e17578-7b68-8329-95a6-d8b6f1abcebf",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "7c02813b832b0da98a145603e05d5aca43b7b38c",
+  "base_tree": "fc55d6f392d3f00f57dbdddf53b42f2fbcfe61ff",
+  "candidate_tree": "b4e2750a326c16e94496a1a184b50d229fc0d727",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F03 SEC-M03/M04/M06/M13/M14; F08 SEC-D03/D04/D14; F12 7.5.2/7.5.6",
+  "scope": "Existing unchanged R84 candidate, direct full patch consolidation and current HEAD regression, not a new candidate or merge approval",
+  "integrable": false,
+  "integrability_note": "R57 still candidate-only; main decides L1; full Cargo timed out, candidate CI and W14 native not run; desktop retirement scheduling and physical proofs remain open",
+  "archive": {
+    "encoding": "Concatenate exact ASCII chunks in order part00..05, no delimiters, base64 decode tar.xz, verify inner SHA256SUMS",
+    "ref": "84eba088486ce2c7599f956155352de11ac23bf2",
+    "encoded_bytes": 15752,
+    "decoded_bytes": 11812,
+    "sha256": "b2fb772c5e8dbc001fd0f127761521e2267bf13b58457f3b5b1d0ee2c11bbb43",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/primary.b64.part00",
+        "bytes": 3000,
+        "sha256": "bd61549e4d9cac27b737388b09283452dacbc1f9df83130d3cb15544d502e3f6",
+        "git_blob": "5894cb47cd9356c42a570fb6a4ebbf59e003b7a4",
+        "match": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/primary.b64.part01",
+        "bytes": 3000,
+        "sha256": "a63808f3b2f0fe3571d4a8e1e0d4c121c76670c3fac92ebae3b1b7bb1241f08a",
+        "git_blob": "98bb40ce5c444df7933d83addff9cbdc29f92ee2",
+        "match": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/primary.b64.part02",
+        "bytes": 3000,
+        "sha256": "7f6ae0dfbde562c441b9c38501ee3b47906e41ff643eb94d34049c48eb3b6f43",
+        "git_blob": "1203b3eb8570f20df656a85b6802ad20d627de1b",
+        "match": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/primary.b64.part03",
+        "bytes": 3000,
+        "sha256": "e789725e89de7072ac3a9b1ef82c86d764a7bff39cd5b134e4b0c6f7753cbf15",
+        "git_blob": "9c203a22a3e0f15116e8dcc882a33498a1f3522a",
+        "match": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/primary.b64.part04",
+        "bytes": 3000,
+        "sha256": "1a5f4700267379f86d0bf877a2a38a7f28dd91a0f98f9f9583f2014590a1c2e6",
+        "git_blob": "b24c8d5ccfe5b7691fc27c6bc300b59c2cf1329f",
+        "match": true
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/primary.b64.part05",
+        "bytes": 752,
+        "sha256": "4750545ed86dd53d159f8a2427dbd9a8ceab33b568524453638844b179b8c6fc",
+        "git_blob": "49487917e7029bdc7ac0457eb16d708a6ed8cc60",
+        "match": true
+      }
+    ]
+  },
+  "complete_patch": {
+    "archive_path": "./R84-combined.patch",
+    "bytes": 39640,
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "files": [
+      "crates/kernel-core/src/frames.rs",
+      "crates/kernel-core/src/frame_meta_v0199.rs"
+    ]
+  },
+  "base_regression": {
+    "pass": 68,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "candidate_regression": {
+    "pass": 76,
+    "fail": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "new_red_green": "NOT_APPLICABLE; existing R84 original RED/GREEN indexed at c3dea07a6e733be4317f393ad7861058eaea7ef2",
+  "candidate_full_core": "TIMEOUT; no process exit recorded",
+  "ci": {
+    "run": 47083788394,
+    "jobs_success": 7,
+    "artifact_ids": {
+      "source": 15706884926,
+      "arm": 15706568931,
+      "stock": 15708077217,
+      "patched": 15707483018
+    },
+    "note": "Current mainline CI only; all three summary ELF and QEMU binary hashes match; diagnostic frame_pool_mode=false; W14 words192:195 zero, no W14 serial record. NOT_RUN not FAIL. W14 fixture is not physical proof."
+  },
+  "trace": "exit0 coverage only, all 127 stable ID formal verdicts NOT_RUN",
+  "new_candidate_native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "production_delta": 0,
+  "public_writes": 0,
+  "ci_triggers": 0,
+  "local_complete_archive": {
+    "bytes": 45436,
+    "sha256": "e91daee4e3fa7c255c15fb11dfee3988b6a7aa86ca6cfe459ee705258a33d749"
+  },
+  "remaining": [
+    "main R57 L1 decision",
+    "full candidate Cargo regression",
+    "candidate ARM/x86 and actual W14",
+    "desktop terminal cleanup scheduling and exact completion identity",
+    "F12 paired contract",
+    "physical DMA/TLBI/zero proof"
+  ]
+}
