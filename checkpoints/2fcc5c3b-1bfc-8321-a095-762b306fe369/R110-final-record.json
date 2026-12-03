@@ -1,0 +1,150 @@
+{
+  "round": "R110",
+  "recorded_utc": "2026-12-03T09:29Z",
+  "previous_checkpoint_note": "Existing final-record.json is R109; preserved unchanged. This is a separate append-only R110 record.",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "dev_start": "68c252f6871c0e3ba37bdf4fb64a7c8df2b37c3c",
+  "dev_head": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+  "dev_tree": "d2ddc9b5ced9fb1780750b88a089381fa107b40b",
+  "target_head": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "design_check": {
+    "originals": 19,
+    "docx": 16,
+    "members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "heading_locations": 218,
+    "stable_ids": 127
+  },
+  "packages": [
+    {
+      "id": "R109-MAIN-D01-NEGATIVE-PUBLICATION-01",
+      "pr": 194,
+      "state": "L1_MERGED",
+      "head": "6c1fbeb2827cbdbb40069f67d713cfa823d2b542",
+      "merge": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+      "tested_tree": "d2ddc9b5ced9fb1780750b88a089381fa107b40b",
+      "ci": [
+        47071893171,
+        47071882247,
+        47074629423
+      ],
+      "ci_jobs": "7/7 each",
+      "red": {
+        "failed_subcases": 24,
+        "exit": 1
+      },
+      "green": {
+        "passed": 17,
+        "exit": 0
+      },
+      "regression": {
+        "passed": 222,
+        "exit": 0
+      },
+      "l2": "HOLD: two verifier files absent on target; independent dependency closure needed"
+    },
+    {
+      "id": "R110-MAIN-D07-EXACT-COMPOSITE-RECONCILIATION",
+      "state": "HOLD_DO_NOT_APPLY",
+      "base": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+      "tree": "46ef60967a3b31e860f421b55681c596d96071b5",
+      "file": "crates/kernel-core/src/control_plane/d07_owner_v0199.rs",
+      "patch": {
+        "commit": "bac3f684091cc93a6e746cf993ccc51799ff6438",
+        "path": "checkpoints/2fcc5c3b-1bfc-8321-a095-762b306fe369/d07-r110-combined.patch.gz.b64",
+        "encoding": "base64 gzip",
+        "compressed_bytes": 3557,
+        "compressed_sha256": "b847b00bbe4fa9db392d80cfdebe047beb06f8fe9cc01561984c19471e9af943",
+        "bytes": 18531,
+        "sha256": "8a09aad4be57010f57553d3348beb13bbda794e35862135c5f3d44fa5daa9156"
+      },
+      "green_log": {
+        "commit": "8cbe65e34e69ba27873cb771d419780b19eee72a",
+        "path": "checkpoints/2fcc5c3b-1bfc-8321-a095-762b306fe369/d07-green.log",
+        "bytes": 1661,
+        "sha256": "9ffabce53cd28696a72f58ffd64794698a7dbb8120ffb9ea177ec96b5a342948"
+      },
+      "red": {
+        "passed": 10,
+        "failed": 2,
+        "exit": 101,
+        "sha256": "c4cd171d03b914f781dc121f8d2ba0933741c3e81aa795050cba4af92bbc91b7"
+      },
+      "green": {
+        "passed": 12,
+        "exit": 0
+      },
+      "full": {
+        "passed": 774,
+        "failed": 0,
+        "ignored": 0,
+        "exit": 0,
+        "sha256": "d789e8f23891855acccb8a9f26a6ba3076519404c91b837a62bf42ef27980ae5"
+      },
+      "arm_check_exit": 0,
+      "x86_check_exit": 0,
+      "blockers": [
+        "actual comparator atomic admission",
+        "native independent delivery/no-effect proof and registration",
+        "local QEMU and physical NOT_RUN"
+      ]
+    },
+    {
+      "id": "R110-F15-FAILED-LIFECYCLE-CAPTURE",
+      "state": "DRAFT_CI_PENDING",
+      "pr": 195,
+      "head": "f1839fea621998cff6ea58a73bbc3c1fd5ae9361",
+      "tree": "4ba16f82df9503bb785716b9734a4d81dde5e117",
+      "ci": 47076213412,
+      "red": {
+        "failed_cases": 4,
+        "exit": 1
+      },
+      "green": {
+        "methods": 3,
+        "exit": 0
+      },
+      "regression": {
+        "passed": 148,
+        "exit": 0
+      },
+      "patch_sha256": "74964b6f29d002b3e6de8a4abc6e223badc6e004f2b7fddf2a4bee3ed029a47d",
+      "limit": "actual UART decoder, simulated process and capture backend; new native runs NOT_RUN"
+    }
+  ],
+  "prior_merge193": "already merged before this run; do not count again; R91 11-file dispatch active",
+  "gates": {
+    "strict_coverage_exit": 0,
+    "G0": "FAIL normative source digest mismatch",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "formal_closures": 0,
+    "legacy_paths": 89,
+    "legacy_deleted": 0
+  },
+  "local_archive": {
+    "name": "CyxDev-R110-evidence.zip",
+    "bytes": 87597,
+    "sha256": "efb94ec2df68fec1b86b594d700d0e4d7b4ed9919779fc2056c6701a5e8c3a03",
+    "manifest_entries": 47,
+    "private_full_archive": "NOT_PERSISTED"
+  },
+  "limitations": [
+    "direct git DNS failed",
+    "toolchain inner checks passed, outer metadata endpoint rejected",
+    "two initial Rust compile attempts timed out before successful RED/GREEN",
+    "first F15 remote tree mismatched by one newline; no ref update until exact tree",
+    "no local guest or physical execution",
+    "first final-record create refused 422 because R109 record existed; preserved previous record"
+  ],
+  "next": [
+    "review exact CI PR195 and recheck dev base",
+    "verify actual D07 native delivery/rearm and proof owner before integration",
+    "R91 admitted custody and F12/F13 IPC combined actual owner work",
+    "target PR194 dependency closure",
+    "actual cluster deletion with preservation of local mechanisms"
+  ]
+}
