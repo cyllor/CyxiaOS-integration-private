@@ -1,0 +1,107 @@
+{
+  "round": "R114",
+  "date": "2026-12-03",
+  "status": "DRAFT",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "original_code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "dev_before": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "dev_after": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "target": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "design": {
+    "fixed_files_verified": 19,
+    "docx": 16,
+    "zip_members": 400,
+    "mapped_blocks": 984,
+    "original_tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127
+  },
+  "pr197": {
+    "status": "MERGED",
+    "head": "f8d613cf6277726134119738a73df4b2c3d3afed",
+    "test_merge": "80a03ef00a0c7457acf15fa1a5f1b065cb4c08a3",
+    "tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+    "ci": [
+      47103604209,
+      47103570269,
+      47111555644
+    ],
+    "jobs_each": 7,
+    "local_red_failed_subcases": 40,
+    "local_green": 19,
+    "local_and_ci_python": 230,
+    "source_artifact": 15716621944,
+    "host_artifact": 15717182212,
+    "scope": "D01 evidence verifier only"
+  },
+  "r84": {
+    "status": "HOLD",
+    "tree": "761ce6ad702e08d78fabcf2089bf64c51f5f4fd1",
+    "patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "patch_bytes": 39640,
+    "cargo_replay": {
+      "exit": 0,
+      "pass": 994,
+      "fail": 0,
+      "ignored": 1,
+      "lib_pass": 776,
+      "integration_pass": 218
+    },
+    "arm_core_check": 0,
+    "x86_core_check": 0,
+    "native": "NOT_RUN; W14 guest build exit101, aarch64-unknown-none core missing",
+    "physical": "NOT_RUN",
+    "debt": "normal signed production uses dense Ledger; desktop FramePool finish_revoke has no clean_one caller; W14 clean_one diagnostic only; no approved production adapter proof or candidate CI"
+  },
+  "pr198": {
+    "status": "DRAFT_CI_PENDING",
+    "head": "192e93585caee83382a6031bdffbeff635a0017f",
+    "tree": "9a96cd7fd35f1ff0df7a7cac1445f0e42edfdfbd",
+    "base": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+    "patch_sha256": "c65657d09cd6db898b5e39c83d2e767c93051e007e94118ff7459c12b7dbb2cf",
+    "local_volume_blob": "b91e7a2e69b5b4729c5fbff00a1780109e27b141",
+    "red": "1 failed exit1",
+    "green": "37 Python exit0; 3 Rust before and after exit0",
+    "ci": [
+      47113535415,
+      47113524267
+    ],
+    "scope": "byte-identical local test relocation, W5 still invokes same regressions; no historical seal modifications; no cluster executable removed"
+  },
+  "rulesets": {
+    "target": 28390350,
+    "development": 28390443,
+    "both_active": true,
+    "required_pr": true,
+    "bypass": false,
+    "force_push": false,
+    "delete": false,
+    "target_required_ci": 3,
+    "dev_required_ci": 5,
+    "all_seven_dev_jobs_checked": true
+  },
+  "trace": {
+    "exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0
+  },
+  "cluster": {
+    "six_legacy_paths": 89,
+    "deleted": 0
+  },
+  "G0": "FAIL normative source digest mismatch",
+  "G1": "NOT_READY",
+  "G4_QEMU": "NOT_RUN",
+  "G5_ARCH": "NOT_RUN",
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "limits": [
+    "no full candidate CI for R84 or new W14 run; historical runtime dependencies restored and binary verified but missing hardfloat guest core target",
+    "historical rust archive checks use earlier recorded digest and internal manifests; latest server metadata unavailable",
+    "one previous full cargo tool timeout, verified replay exit0; warnings retained",
+    "R86 private HOLD unchanged; PR198 narrows relocation only, no W5 lane retirement",
+    "no target branch change or schedule change; full evidence ZIP local only"
+  ]
+}
