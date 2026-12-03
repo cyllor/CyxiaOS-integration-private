@@ -1,0 +1,147 @@
+{
+  "package_id": "R109-FS-D7-ACK-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "64d6998d-7a90-8331-ad94-d2a44049d54b",
+  "parent_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "tested_tree": "ca99bbd560a8d6cc1881c9d8ea48f9fa56bbbf04",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F05 main 9.6.1 SEC-F06/SEC-F11; FILE_ACK_RESULT and COMPLETE v1",
+    "F06 main 9.10.1/9.10.2; independent OPEN_WRITES, ACK not reopen",
+    "F13/F14 cross references"
+  ],
+  "status": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "production_changes": 0,
+  "new_patch": null,
+  "prior_patch": {
+    "commit": "fc82f14872709ddbeb719cae1c294b2e8783157f",
+    "manifest_path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/diagnostic-manifest.json",
+    "bytes": 26826,
+    "sha256": "0d72e2b1df17f2c7c66c7ef9f4e51e80ec62f82ff030533c3255b808bb8643c9"
+  },
+  "dispatch": {
+    "active_files": 8,
+    "pending_files": 11,
+    "pr": 193,
+    "pr_head": "4c8442b5ee6921e58a1721faea95ffce87b765b8",
+    "merged": false,
+    "draft": true,
+    "preimages_matched": 11,
+    "pr_ci": {
+      "run": 47062810508,
+      "success": 7
+    },
+    "push_ci": {
+      "run": 47062801413,
+      "success": 7
+    }
+  },
+  "authority": "Existing receipt retirement and single FILE_AUTH/Writer only. Direct component diagnostics, no new authority, ABI, schema or media changes. No production patch.",
+  "archive": {
+    "encoding": "concatenate core.b64.part-00 and -01 without newline, base64 decode tar.xz",
+    "bytes": 5900,
+    "sha256": "fd40dc9f6e5efd46db5c85681b1c8e46799b02f1370b53df42a6a9e37733b590",
+    "members": [
+      "ack_probe_append.rs",
+      "generate_ack_probe.py",
+      "ack-run.log",
+      "ack-run.exit",
+      "ack-build.log",
+      "ack-build.exit",
+      "reproduce.sh",
+      "ack-source-locations.log"
+    ],
+    "parts": [
+      {
+        "path": "evidence/R109-FS-D7-ACK-CUSTODY-01/core.b64.part-00",
+        "bytes": 4000,
+        "blob": "8905b8da5ac92518c7be09095c31bbc2fa777a75",
+        "sha256": "06f3b491b18dd6aab2403b3298851b51e37013d56c0083098cfb33b3f1eef5d5"
+      },
+      {
+        "path": "evidence/R109-FS-D7-ACK-CUSTODY-01/core.b64.part-01",
+        "bytes": 3868,
+        "blob": "8836cb2c0aead511a89519b899628560afc3d8fc",
+        "sha256": "4a0f5948df9c6672af3662ae28f8484a0ed2851db12cda1ad781fc9af897ff60"
+      }
+    ]
+  },
+  "source_fixture": {
+    "path": "crates/kernel-core/tests/file_transactions_v1.rs",
+    "sha256": "58efd20acb1b292c1c9bd4af23613b53839130a9f483380d5af496a94a328fd5"
+  },
+  "evidence": {
+    "base_ci": {
+      "run": 47046839939,
+      "success": 7,
+      "source_artifact": 15690568554,
+      "source_artifact_sha256": "515552ef761ddf9640601343e178f301a2bfb07f932fef74bffd603fef31e159"
+    },
+    "host_file": {
+      "cases": 12,
+      "closed": 6,
+      "open_controls": 6,
+      "passed": 12,
+      "exit": 0,
+      "BOUND_retained": 6,
+      "DONE_retired": 6,
+      "wrong_digest_rejected": 12,
+      "stale_caller_rejected": 12,
+      "terminal_reserve_refusal_then_retry": 6,
+      "retired_replay_rejected": 6,
+      "reopens": 24,
+      "checkpoint_valid": 12,
+      "writes_4KiB": 864,
+      "sync_data": 588,
+      "txn_writes": 312,
+      "txn_syncs": 96,
+      "checkpoint_writes": 552,
+      "checkpoint_syncs": 492,
+      "raw_log_sha256": "8c0f6f596b2af0247e2d4304194e664ec21fa067e143ee2cce4c4e71eec0806f",
+      "note": "Synthetic genesis and mock authorization, actual host I/O; not native ACK, reboot or physical power cut."
+    },
+    "core": {
+      "passed": 769,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "integration": {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "python": {
+      "passed": 100,
+      "failed": 0,
+      "exit": 0
+    },
+    "wire": {
+      "passed": 61,
+      "exit": 0
+    },
+    "trace": {
+      "exit": 0
+    },
+    "product_red_green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "final_cross_isa": "NOT_RUN"
+  },
+  "remaining": [
+    "PR193 merge and current exact preimages; preserve R69/R78; distinguish admission, original in-flight completion, query, exact retirement, independently authorized OPEN",
+    "Native client_read and durable ACK gate restrictions verified statically, not executed as native",
+    "Keep R106 HOLD, no L1/L2/L3 closure"
+  ],
+  "complete_attachment": {
+    "filename": "R109-FS-D7-ack-custody-complete.tar.xz",
+    "bytes": 44120,
+    "sha256": "32cf67aba03e9d0cfb9a2bf103562667683d9487bb3a0590775622dd9b8fa847",
+    "private_transfer": "All new diagnostic generator, append, original diagnostic build/run logs and exit codes saved. Expanded diagnostic source, auxiliary full regression and build logs remain in complete attachment; full auxiliary logs not all transferred. Reproduce via exact source and R106 patch. No production patch."
+  }
+}
