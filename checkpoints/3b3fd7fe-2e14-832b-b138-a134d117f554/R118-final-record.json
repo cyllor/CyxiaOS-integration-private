@@ -1,0 +1,170 @@
+{
+  "round": "R118",
+  "record_kind": "observation, not authorization or acceptance",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "original_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "run_id": "3b3fd7fe-2e14-832b-b138-a134d117f554",
+  "started_at": "2026-12-03T16:54:50.358159Z",
+  "recorded_at": "2026-12-03T17:13:17Z",
+  "base": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+  "final_dev": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+  "final_tree": "9fac2bec4e8593878cae9599a3d14ed4b5c85bc4",
+  "target": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "design": {
+    "docx_verified": 16,
+    "metadata_verified": 3,
+    "zip_members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "section_indices": 218,
+    "stable_ids": 127
+  },
+  "integrations": [
+    {
+      "pr": 202,
+      "level": "L1",
+      "head": "b0df0ec1d515a6fa81017ec6a71bded5c396de13",
+      "base": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+      "tree": "60a9d7c32125b8f41460ec6f6f6c7f01d0794af9",
+      "merge": "dfbc104eb6c3ce57d74e188e8f7009fd0c6ef7b0",
+      "ci": [
+        47147866890,
+        47147850278,
+        47156936237
+      ],
+      "ci_success": 21,
+      "red": {
+        "exit": 1
+      },
+      "green": {
+        "exit": 0,
+        "tests": 38
+      },
+      "regression": {
+        "exit": 0,
+        "tests": 231
+      },
+      "source_artifact": 15747337331,
+      "host_artifact": 15747782518,
+      "l2": "target preimages and config match; exact target build and CI not yet performed"
+    },
+    {
+      "pr": 203,
+      "level": "L1",
+      "head": "342ee7d23107f616c09965ad7c6f28e015ebd439",
+      "base": "dfbc104eb6c3ce57d74e188e8f7009fd0c6ef7b0",
+      "tree": "9fac2bec4e8593878cae9599a3d14ed4b5c85bc4",
+      "merge": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+      "ci": [
+        47157768794,
+        47157781803
+      ],
+      "ci_success": 14,
+      "postmerge_ci": "not yet returned by API at last read",
+      "source_artifact": 15751997392,
+      "host_artifact": 15751963884,
+      "patch_sha256": "3c178b074eaf20f7aa3ebc14f26fcb6b188bf0edc8a6a31e102afcd344b79709",
+      "red": {
+        "exit": 1,
+        "failed_subcases": 159,
+        "errors": 2
+      },
+      "green": {
+        "exit": 0,
+        "tests": 5
+      },
+      "regression": {
+        "exit": 0,
+        "tests": 246
+      },
+      "ci_python_tests": 236,
+      "debt": "actual signed joint workload and complete physical UART delivery not proven"
+    }
+  ],
+  "candidate": {
+    "pr": 204,
+    "head": "e8f901886b9ff20e3126af09155f4002a6c7694d",
+    "base": "dfbc104eb6c3ce57d74e188e8f7009fd0c6ef7b0",
+    "tree": "c13aa814fa977539613548db199929afd6f6d44c",
+    "patch_sha256": "f0840495297c98fd410972941f5e6219ba34f60bcfc94bd2fadcc2fc673b7bdc",
+    "ci": [
+      47159320243,
+      47159332365
+    ],
+    "status": "DRAFT_HOLD_REBASE_REQUIRED",
+    "red": {
+      "exit": 101,
+      "failed": 1
+    },
+    "green": {
+      "net": 89,
+      "legacy": 29,
+      "failed": 0,
+      "ignored": 0
+    },
+    "arm_user_check": 0,
+    "x86_tls_baseline": 101,
+    "x86_tls_candidate": 101,
+    "debt": "existing ring SSE/SSE2 assertions; no full native service run; historical Pairing ALPN and cluster sources remain"
+  },
+  "hal": {
+    "pr201": "HOLD: latest base changed; specialist observed missing four terminal frames. No fresh negative guest run in main.",
+    "private_record": "https://github.com/cyllor/CyxiaOS-integration-private/blob/5bf461564b0b74d3eed9ef0cd692734643464c63/evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r116-x86-native-guard-pagewalk/diagnostic-record.json",
+    "alias_raw_sha256": "1e73e41a4f9386cd1fadde015656e1379506dceccfd79fdfa005857e654a48ab",
+    "main_offline_replay_exit": 0,
+    "shared_cr3": "0x69d000",
+    "wx_conflict": true,
+    "physical": "NOT_RUN"
+  },
+  "dispatch": {
+    "state": "PROPOSED_ONLY_NOT_ACTIVATED",
+    "base": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+    "packages": [
+      {
+        "id": "R118-HAL-X86-AP-WX-01",
+        "owner": "HAL",
+        "proposed_files": {
+          "crates/arch-x86_64/src/kernel_space.rs": "55104bc5bd514e80d00041c2feb79f6369fdf9c1"
+        },
+        "scope": "Seal trampoline aliases before AP dispatch; prevent writable regrant; preserve mailbox and recovery; verify all live roots and actual TLB lifecycle. Runtime/smp read-only pending #201 coordination."
+      },
+      {
+        "id": "R118-HAL-X86-TERMINAL-FRAME-01",
+        "owner": "HAL",
+        "proposed_files": {
+          "kernel/src/arch/x86_64/console.rs": "8434554bf7d6e52af9b96920e7d8bf804a95e60b"
+        },
+        "scope": "Bounded terminal error frame within existing ABI; preserve failure reason and bounded diagnostic detail; re-run EBDA negative native tests before #201 can be integrated."
+      },
+      {
+        "id": "R118-SINGLE-LEGACY-TLS-RETIRE-01",
+        "owner": "Single-machine",
+        "depends": [
+          "PR204 L1 merge",
+          "R55/R72 ownership reconciliation"
+        ],
+        "scope": "Remove remaining historical TLS public constructor and legacy ALPN together with callers; keep local Echo and isolated TLS signer, vendor/ring and all present security tests; shared manifests and CI main only."
+      }
+    ]
+  },
+  "formal": {
+    "L1": 2,
+    "L2": 0,
+    "L3_new": 0,
+    "trace_mapping_exit": 0,
+    "host": 82,
+    "fixture": 45,
+    "g0": "FAIL normative source digest mismatch",
+    "g1": "NOT_READY",
+    "g4": "NOT_RUN",
+    "g5": "NOT_RUN",
+    "cluster_path_files": 89,
+    "deleted_cluster_files": 0
+  },
+  "limitations": [
+    "Direct Git unavailable; used CI source artifacts",
+    "No new local full native joint workload or physical test",
+    "Full raw logs delivered as local evidence ZIP; cross-task persistent upload of full archive not confirmed",
+    "Dispatch proposal is not active ledger change"
+  ]
+}
