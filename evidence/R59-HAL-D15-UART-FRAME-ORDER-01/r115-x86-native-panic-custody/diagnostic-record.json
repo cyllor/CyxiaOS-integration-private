@@ -1,0 +1,93 @@
+{
+  "package_id": "R115-HAL-X86-NATIVE-PANIC-CUSTODY-READONLY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "ffecca19524f8133587585325c747298a4b6715f",
+  "source_tree": "5af80b43230d93ed1b6cb0913cf56183f2dbd6da",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 13.2,13.13,S0-S4",
+    "F03 SEC-M02/M15"
+  ],
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "state": "READONLY_DIAGNOSTIC_NOT_INTEGRABLE",
+  "production_patch": null,
+  "ci_run": 47133333503,
+  "source_artifact": 15738670735,
+  "source_archive_sha256": "b48f7e0ff576b2e3f33dc0cd097571b1e498bc9b9d274323b21bcea50c91ab78",
+  "x86_artifact": 15739160720,
+  "qemu_artifact": 15232497037,
+  "qemu_archive_sha256": "ff60e016aafaf1845999217e3977f44ed08fe2ba2687b38da0da86fffaa5da81",
+  "qemu_binary_sha256": "3b0371c6ea3cc7d3c573e192d9a4759dbc373dc251e560957f456c5e688a2ab5",
+  "runtime_lib_artifact": 15278310146,
+  "toolchain_artifacts": [
+    15278195601,
+    15277573558,
+    15278061788,
+    15277982468,
+    15278056906
+  ],
+  "smp_elf_sha256": "630b42105f1ec2e09ccf42156d82c52e0c95ca66c3b98df30cf73ec22099447d",
+  "smp_boot_sha256": "4d0362108cee885ab94e1e9123eeb6989cd1987b8f329a12a80b435164dc2f40",
+  "smp_build_manifest_sha256": "4e23a1fcde0ca2db4781e44626c0b8fb52ca0ed29242276117b3a34cf5ea2383",
+  "ci_bsp_elf_sha256": "a13410ff44d6ea11e057d7a6ce3fa0e7967f869239b91c978b3e6adea503791b",
+  "observations": {
+    "pr199_48_rejected_12_valid": true,
+    "host_python_pass": 42,
+    "host_rust_pass": 76,
+    "positive_guest_runs": 3,
+    "negative_guest_runs": 7,
+    "debugger_guest_runs": 4,
+    "actual_raw_frames": 306,
+    "negative_exit_35": 7,
+    "negative_terminal_missing_cpu": [
+      1,
+      2,
+      3
+    ],
+    "negative_harness_exit": 1,
+    "debugger_probe_exit": 0,
+    "actual_panic_payload_bytes": [
+      138,
+      138,
+      138,
+      82
+    ],
+    "frame_limit_host_probe_exit": 0,
+    "runtime_build_exit": 1,
+    "runtime_failure": "rustc SIGILL in curve25519-dalek SIMD backend; tools/os_x86.py encoded RUSTFLAGS omit configured serial backend. No fixed runtime build performed."
+  },
+  "core": {
+    "ref_commit": "9db61beed4b9463b68acb035d07e9e8bb664d839",
+    "bytes": 5540,
+    "sha256": "cef7f1d3b10dc74dad6779549e4e36781a8f9aa220cb796678dea9dfe379067a",
+    "encoding": "concatenate part00 then part01, base64 decode",
+    "encoded_sha256": "67b262f70987dfd8757bf8e906982d2c4e1617108fd034c0850f61ac42d3b59b",
+    "parts": [
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r115-x86-native-panic-custody/core.tar.xz.b64.part00",
+        "length": 4000,
+        "sha256": "936d5e6096f6c1f29474bd72dbc44f48e23133257a5331d8722ff5bee096db28"
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r115-x86-native-panic-custody/core.tar.xz.b64.part01",
+        "length": 3388,
+        "sha256": "f4416390096cb34eb51687cc9ecdb92c817aabdeb834454f1fb358a928b22992"
+      }
+    ],
+    "scope": "Complete negative and debugger guest UART bytes, process states, captured panic payloads/encode registers, diagnostic sources and host frame-limit output; not complete full archive."
+  },
+  "full_local_archive": {
+    "bytes": 506928,
+    "sha256": "2f53b36551d618b0c53cb9fe1fd777ed4e1e7ae004fb2421eea45486eed70238",
+    "private_upload": false
+  },
+  "replay": "Restore verified artifacts, PATH to offline Rust 1.95.0, CARGO_HOME offline cache, LD_LIBRARY_PATH for libfdt/libslirp, CYXIA_PINNED_QEMU_FIRMWARE to artifact pc-bios, PYTHONPATH=tools; python -B tools/x86_64.py build --output <build> --mechanism smp --target-dir <isolated-target> --native-lock <lock>; python -B smp_topology_negative.py --build <build> --out <new> --qemu <qemu-system-x86_64> --lock <lock>; same args to smp_panic_payload_probe.py. Host frame-limit probe links exact contracts and console modules. Negative harness RED remains; no production GREEN.",
+  "dependencies": [
+    "main assign x86 console and runtime build tooling before candidate edits",
+    "D15 native/apply still D01 only",
+    "R113 AP physical alias and R114 boot range remain open"
+  ],
+  "native_acceptance": "NOT_RUN",
+  "formal_closed": 0
+}
