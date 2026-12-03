@@ -1,0 +1,78 @@
+{
+  "package_id": "R105-HAL-D15-REGISTRY-ARENA-PREFLIGHT-01",
+  "assigned_package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "base_sha": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+  "tree": "e65aecbc7398fdee88ac6a8f12b6cf92bab90714",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§8.15/D15、§13.13–13.13.1",
+    "F14 主§8.14/10"
+  ],
+  "ledger_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "source_artifact": 15687702831,
+  "ci_run": 47040121463,
+  "patch": null,
+  "production_files_modified": [],
+  "status": "READ_ONLY_DEPENDENCY_BLOCKED",
+  "test": {
+    "pass": 3,
+    "fail": 0,
+    "ignored": 0,
+    "registry_negative": 16,
+    "d01_positive": 4,
+    "work_negative": 24,
+    "owner_size_arm": 37224,
+    "owner_size_x86": 37224,
+    "align": 8,
+    "native_fixture_boots": 2,
+    "raw_frame_count": 50,
+    "loss": 0,
+    "corrupt": 0,
+    "raw_hashes_verified": 32,
+    "production_D15_el0_control_verified": false,
+    "elf_sha256": "7777ecad381d2f9bd280cf55c2be23e124f7a1b1c6463bbffcf269b0573c0ddc"
+  },
+  "dependency": {
+    "owner": "main",
+    "native": {
+      "path": "kernel/src/arch/aarch64/production/signed_control/native.rs",
+      "blob": "1c9db6f801dcc58af495a9903edacbbe1c66ee36",
+      "lines": [
+        58,
+        294,
+        321,
+        353
+      ]
+    },
+    "apply": {
+      "path": "kernel/src/arch/aarch64/production/signed_control/native/apply.rs",
+      "blob": "6f6390070190fce24912246287b6fd67955ea1b2",
+      "line": 69
+    },
+    "required": "Register actual D15 boot/device/executor identity in existing signed registry; existing live apply/observe/report verification; checked storage charge and sole ordinary UART custody. Never use fixture identity or add authority. R11 remains parked."
+  },
+  "private_core_logs": {
+    "commit": "315e7a2cfca9a65b343d1b822b6e67ec7c8f36bc",
+    "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r105-authority-preflight/core-logs.tar.xz.b64",
+    "sha256": "7850542f34b4384450fd78ac4022d3454bfc3feb262e1df3dcfc1e96bc5f5fe6",
+    "bytes": 1716,
+    "encoded_blob": "1d2ff03d79ec376894e5293c3b4c2222e1e4d77b"
+  },
+  "complete_local_archive": {
+    "filename": "CyxiaOS-R105-HAL-D15-registry-arena-evidence.tar.xz",
+    "sha256": "20fe5c3b61441ffd25894628771042ac711fbd92a2911f88f487674685d9cb8b",
+    "bytes": 2241668,
+    "manifest_files": 85,
+    "private_transferred": false
+  },
+  "not_run": [
+    "production RED/GREEN",
+    "signed production normal/retirement/fence",
+    "local stock QEMU",
+    "full kernel-core regression (compile timeout)",
+    "x86 native startup",
+    "physical proof",
+    "formal closure"
+  ]
+}
