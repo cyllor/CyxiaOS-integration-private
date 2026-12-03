@@ -1,0 +1,119 @@
+{
+  "package_id": "R115-NET-FULL-POOL-ADMISSION-REPLAY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "e762a599-2974-832f-8fcb-581684574e49",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "c4320a86043a503d72635c38bb6515c4a07ed68f",
+  "base_tree": "9a96cd7fd35f1ff0df7a7cac1445f0e42edfdfbd",
+  "candidate_tree": "df2d6a0f2230a4ea0a24ae8043eed3a4369116a3",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 main 2.4.1,8.12; SEC-N10/N11",
+    "F08 device completion; F13 UNKNOWN custody; F15 proof classification"
+  ],
+  "prior_patch": {
+    "commit": "a22820715d22a6a531e481f51eadeb7ea396ad60",
+    "index": "evidence/R72-NET-TCP-TIME-WAIT-01/r111-rejection-generation-reconciliation/diagnostic-index.json",
+    "sha256": "a38e34d5ed53cbc9e84721921124956b4deeb864698099ad03ee8afb21f5e7f7",
+    "bytes": 29338
+  },
+  "new_production_patch": false,
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "results": {
+    "seeded_pool_final_runs": [
+      {
+        "pass": 4,
+        "fail": 0,
+        "exit": 0
+      },
+      {
+        "pass": 4,
+        "fail": 0,
+        "exit": 0
+      }
+    ],
+    "natural_two_tuple_replay": {
+      "base": {
+        "pass": 1,
+        "fail": 1,
+        "exit": 101
+      },
+      "candidate": {
+        "pass": 2,
+        "fail": 0,
+        "exit": 0
+      }
+    },
+    "network_regression": {
+      "base": 88,
+      "candidate": 97,
+      "fail": 0,
+      "ignored": 0
+    },
+    "python_verifier": 3,
+    "python_exit": 0,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "cross_arch_new": "NOT_RUN",
+    "model_check": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": [
+    "16 seeded settled rows in test-only fixture, not 16 naturally retired connections",
+    "real isolated host TCP/Ethernet; device quiescence stub",
+    "static admission budget ordering observation not a reproduced native failure",
+    "no new production or acceptance changes; reproduction script not executed as a whole"
+  ],
+  "archive": {
+    "name": "R115-NET-FULL-POOL-ADMISSION-core.tar.xz",
+    "bytes": 15168,
+    "sha256": "97633320c42ddf40f61bfdaccd9a331b4cf93a4c94c37cdfbad45938534eeb7e",
+    "reconstruct": "cat core.00 core.01 core.02 core.03 core.04 core.05 core.06 > core.tar.xz",
+    "parts": [
+      {
+        "name": "core.00",
+        "bytes": 2400,
+        "sha256": "d50553441d428807e3d76ad245a54896eeb7027db48f2f9b3326214f6d25ea89",
+        "blob": "8c5e9c3c8662fa9b68d84e71ce8c8f138d9d91f9"
+      },
+      {
+        "name": "core.01",
+        "bytes": 2400,
+        "sha256": "1fd5380d1007d67b27ffe398f5216cce15a199bf96a8f711f19a76e87804f4c6",
+        "blob": "21cd6fa9e1214a4be3865db98074e1fcb83cc353"
+      },
+      {
+        "name": "core.02",
+        "bytes": 2400,
+        "sha256": "9a1230121d276eeb066a621794c7068b399d50dd23fa95c7d00c120f2cd28e9d",
+        "blob": "de171a4779dbcfe03107b92db5c02b1ca7801f57"
+      },
+      {
+        "name": "core.03",
+        "bytes": 2400,
+        "sha256": "d4b7a112fd9627de7d219568a43a78700bed6e003f9c0f07b793ee5c11522043",
+        "blob": "7d90322dfe4094b3eb97e5818010e143217dc1bd"
+      },
+      {
+        "name": "core.04",
+        "bytes": 2400,
+        "sha256": "2ce814688bc48593d5feb1fff7182c770bab75016cf9ae497a6b8945d549186a",
+        "blob": "1c628c854a2bc4883bead44b35b321e54419b1f9"
+      },
+      {
+        "name": "core.05",
+        "bytes": 2400,
+        "sha256": "b01c920209c39ae5cb3364747bc90df62aaadd75101a823fd93693db2f1fea1c",
+        "blob": "d2d68f59b73c556b75b83284b2265b8023c636f4"
+      },
+      {
+        "name": "core.06",
+        "bytes": 768,
+        "sha256": "0035b553ec946b5f69072c9078c53693c4cad357c0b4455c968f3c180c8c0477",
+        "blob": "2f6622f76501cd8bd725536693efb18dc7547e55"
+      }
+    ]
+  }
+}
