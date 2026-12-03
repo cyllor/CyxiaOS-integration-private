@@ -1,0 +1,76 @@
+{
+  "package_id": "R117-NET-RECONNECT-DATA-REPLAY-01",
+  "assigned_package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+  "base_tree": "3aacaeec2b85fb9e493d14893fcb998d1c98f023",
+  "candidate_tree_without_fixture": "f05143dfac25e9e54e498bf851069d736fbeedb5",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "prior_patch_sha256": "a38e34d5ed53cbc9e84721921124956b4deeb864698099ad03ee8afb21f5e7f7",
+  "prior_patch_commit": "a22820715d22a6a531e481f51eadeb7ea396ad60",
+  "archive": {
+    "name": "R117-NET-RECONNECT-DATA-review.tar.xz",
+    "bytes": 10628,
+    "sha256": "f8307997276ebb4dd5067b1209fcfa49c32cc36bd46e48ec978d8d9e93005695",
+    "parts": [
+      {
+        "path": "evidence.00",
+        "bytes": 2200,
+        "sha256": "da9100adaab87dfc6d8befb9d83fe39e5f3052f3f21e8d0d42b76bcfbd14250d",
+        "blob": "1e6804db95d6f2e440d4b0c873a07a2c07f8a9dd"
+      },
+      {
+        "path": "evidence.01",
+        "bytes": 2200,
+        "sha256": "f635ee7ae3398686f73b69fc34169f79597da06d509989e1854414ebf4aa7ac3",
+        "blob": "bcec230eba6d14c768278a6f2bbb91489456dcee"
+      },
+      {
+        "path": "evidence.02",
+        "bytes": 2200,
+        "sha256": "908939981712e5de2d8376f4a11ce5a4332147f8aaac09c58a690acb22264f74",
+        "blob": "e6c59d305918412b648d9b840edd966a30ebd250"
+      },
+      {
+        "path": "evidence.03",
+        "bytes": 2200,
+        "sha256": "d10bb07048cc7c77ab40a656db07a42f7c5c14fbbbccaace33ad09b11ac3d183",
+        "blob": "29df57b2d375183ac47bcfcee0ed9d7bd70fd5bd"
+      },
+      {
+        "path": "evidence.04",
+        "bytes": 1828,
+        "sha256": "b0416f0cca6c8d08eb012a259917075715d655b85f03938372693ab430ffdf19",
+        "blob": "6b78375c4726eea4e7e0ac7a28e54e8669205756"
+      }
+    ],
+    "restore": "Concatenate evidence.00 through evidence.04 in numeric order, verify SHA256, extract xz tar, verify internal SHA256SUMS.txt."
+  },
+  "results": {
+    "baseline": {
+      "passed": 0,
+      "failed": 4,
+      "exit": 101
+    },
+    "candidate": {
+      "passed": 4,
+      "failed": 0,
+      "exit": 0
+    },
+    "regression": {
+      "baseline": 88,
+      "candidate": 97,
+      "failed": 0,
+      "ignored": 0
+    },
+    "repeat": "identical structured candidate observations",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "model_check": "NOT_RUN"
+  },
+  "limitations": "Candidate tests exercise complete second TCP handshake, bidirectional data, and one duplicate of old real data per active/passive scenario. Baseline fails earlier unknown completion guard; replay assertion not compared independently. Fixed fixture seed, controlled completion, no native signed Echo or physical DMA. No new production patch. Known other safety failures remain.",
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false
+}
