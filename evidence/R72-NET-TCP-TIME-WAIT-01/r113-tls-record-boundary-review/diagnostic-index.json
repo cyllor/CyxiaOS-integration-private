@@ -1,0 +1,73 @@
+{
+  "package_id": "R113-NET-TLS-RECORD-BOUNDARY-REVIEW-01",
+  "assigned_package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "4f255409f8cf2cb0d22ca381f81fb2ed7d6915cd",
+  "base_tree": "da5385ea067303c229dbcac544c04bd99fc84637",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 主§2.4.1/8.12",
+    "安§4 SEC-N11/N12"
+  ],
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "production_patch": null,
+  "main_experiment": {
+    "private_commit": "c3cef67a9c851dcafbb657873703937fab72d8f0",
+    "patch_sha256": "059619c508a95b3909ac619488917e6497ef4bcaec6b59a2c29c0579f39856b3",
+    "tree": "38eefcc4d18f9d7d04fe1ebe0102aab2134bdf36"
+  },
+  "r111": {
+    "patch_sha256": "a38e34d5ed53cbc9e84721921124956b4deeb864698099ad03ee8afb21f5e7f7",
+    "combination": "both orders exit1 tcp_contract.rs:535"
+  },
+  "tests": {
+    "baseline": "5 protocol pass,1 custody fail exit101; 88 regression pass",
+    "capacity": "5 protocol pass,1 custody fail exit101; 90 regression pass",
+    "direct_binary_replay": "same results in both variants",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "cross_arch": "NOT_RUN",
+    "model_check": "NOT_RUN"
+  },
+  "observation": "AES128-GCM 16406-byte valid single records with and without padding cross 16KiB TCP; 16407/16645/16646 rejected, but TLS receives 16646 before rejection. General outer bound 16645 is not a valid AES-GCM single-record plaintext length. R55 parked; no TLS production edit.",
+  "core": {
+    "bytes": 6500,
+    "sha256": "e8bf9f02abee5880ada62bd478c369dc465170797ba2da2af0250877489b5b14",
+    "parts": [
+      {
+        "path": "core.00",
+        "sha": "39346ccd5e0a2e29af607c09d639c039f56071b6",
+        "bytes": 1800,
+        "sha256": "c2ce09b82edbaf18e9d5e8a9fb3c2209630c67ee372da9b1f13da08e73a8dd25"
+      },
+      {
+        "path": "core.01",
+        "sha": "5dc1fa18b37d973d6214002e0d9aea615c139b60",
+        "bytes": 1800,
+        "sha256": "5a551bccd3811f76e056c8acdd741759e90e0b9409fbc7bd5425ef47ccbee0df"
+      },
+      {
+        "path": "core.02",
+        "sha": "35038dd42e1284dbfdfa7f3f8c0d144763dc510c",
+        "bytes": 1800,
+        "sha256": "cb1180dd8f7c77f3b30af20cea9d56c491c7361531528ed52bf9d2f48faf79ed"
+      },
+      {
+        "path": "core.03",
+        "sha": "3b216082275a211f6e7cb22db3c52005aae51927",
+        "bytes": 1100,
+        "sha256": "7422b1742962a8426b7916bc08edd46016e49e14aa4236339a6137e98b12c376"
+      }
+    ],
+    "reconstruct": "cat core.00 core.01 core.02 core.03 > R113-NET-TLS-RECORD-BOUNDARY-core.tar.xz",
+    "contents": "complete final diagnostic fixture, full direct test-runner logs/exits for both trees, executable digests, mapping identity, conflict log, handoff, reproduction script (not run as whole) and internal SHA256 manifest"
+  },
+  "full_archive": {
+    "bytes": 13920,
+    "sha256": "147241b90d299995e3f8eef44f2b1d7bc69e8f3bbcc6a04d90fb78a087be0bcc",
+    "storage": "local only; includes initial fixture failure and full cargo logs"
+  }
+}
