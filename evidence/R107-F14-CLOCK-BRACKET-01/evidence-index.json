@@ -1,0 +1,99 @@
+{
+  "package_id": "R107-F14-CLOCK-BRACKET-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "classification": "COMPLETE_OFFLINE_CLOCK_DIAGNOSTIC_SUBPACKAGE_NOT_INTEGRATION_CANDIDATE",
+  "formal_closures": 0,
+  "patch": null,
+  "historical_inputs": "R97 and R98 archives referenced by exact SHA256 in replay; not included; separate QEMU logs only in local evidence archive",
+  "archive": {
+    "encoding": "ordered base64 chunks of tar.xz, concatenate without separators",
+    "length": 7972,
+    "sha256": "6f97809c5daf1d07d0784f94f0d17d6f0858a5ff8b8bf522b32cd781cac39851",
+    "parts": [
+      {
+        "path": "part-00.b64",
+        "length": 3200,
+        "sha256": "19dfec7d063da43dfa587b77b21fd214a76b6f54b5094c05a5324f62d9e73911",
+        "git_blob": "bebc0810fd5f309bc9794dd8cf69c975e1020ad4"
+      },
+      {
+        "path": "part-01.b64",
+        "length": 3200,
+        "sha256": "12bf5542c0eec2b00db7e62357c13d7ea0f9f177d523e70a4540640c5eb03190",
+        "git_blob": "5772d906f0944620f96c372a37b03d9cb62c9a76"
+      },
+      {
+        "path": "part-02.b64",
+        "length": 3200,
+        "sha256": "0744eb9627a8a35b69609b4900368f507d5791c30647d2a5f50137a300dd047f",
+        "git_blob": "eba300c74ddf681695be7135a546c8f3c9df2ae9"
+      },
+      {
+        "path": "part-03.b64",
+        "length": 1032,
+        "sha256": "708bf58210d6632f67c9a46cd457e8257cfe96362f81e58ead4594ae772e09eb",
+        "git_blob": "701f1508b72d8ce2cc7d5f1004e6f63bccc7bfb7"
+      }
+    ]
+  },
+  "members": [
+    {
+      "path": "clock_bracket_probe.py",
+      "length": 5069,
+      "sha256": "361c7990f2496250eaefa1ddc08c8e7695fb5e5f284da321152e9bf83e067cac"
+    },
+    {
+      "path": "test_clock_bracket_probe.py",
+      "length": 1337,
+      "sha256": "ccbf900aedc280444ad46021027d412e5d0d8cada83f57aa138528b9332f89af"
+    },
+    {
+      "path": "clock-tests.log",
+      "length": 658,
+      "sha256": "16bff35b0e669efbe4782a41d3ed81a883394e8c9c2eb05cf9d2e2520e0d7a89"
+    },
+    {
+      "path": "clock-replay.json",
+      "length": 6003,
+      "sha256": "2794b35ca34dac93ec82b0be20c9079e938aa3fe3f5ddd50f11ca2dd654b0e52"
+    },
+    {
+      "path": "identity.json",
+      "length": 3136,
+      "sha256": "db131d16b8a6320788c74c3ae1008f6a1dfcd2765b58689e6042179170ca4c74"
+    },
+    {
+      "path": "commands-and-status.txt",
+      "length": 3123,
+      "sha256": "657ab4e19517a1f4cc72c62bb415308ed114c646d2cab08db7a04a7ec5e50062"
+    },
+    {
+      "path": "clock-raw/excess_overlap_one_quantum.bin",
+      "length": 266240,
+      "sha256": "4a8bd31302a5a1a6751d220fc6202720202eb544effe15eec88e248e13238a0f"
+    },
+    {
+      "path": "clock-raw/excess_overlap_three_quanta.bin",
+      "length": 266240,
+      "sha256": "a67e8b3880322e0031fa425479b9964037965a2f789e70266fd68a757cf63d37"
+    },
+    {
+      "path": "clock-raw/normal_grid.bin",
+      "length": 266240,
+      "sha256": "9c0fc5490df0f0b17a33f521c4f28783a9188da805ab5b71a92f88080cedb8f0"
+    },
+    {
+      "path": "clock-raw/off_grid_lower.bin",
+      "length": 266240,
+      "sha256": "034a650485ddd1a1c79d9ab776a2560e2fb53707021c3d0ef45c07db973f120d"
+    },
+    {
+      "path": "clock-raw/touching_unpadded_boundary.bin",
+      "length": 266240,
+      "sha256": "56c4d2c02290154d0c73bc474978442febdedb5b1c96162a8c50b3477b2e9fd5"
+    }
+  ]
+}
