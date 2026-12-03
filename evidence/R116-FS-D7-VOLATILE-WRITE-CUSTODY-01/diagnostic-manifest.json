@@ -1,0 +1,114 @@
+{
+  "package_id": "R116-FS-D7-VOLATILE-WRITE-CUSTODY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "dispatch": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "repository": "cyllor/CyxiaOS",
+  "branch": "work/v0301-refactor-r01",
+  "base_sha": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+  "base_tree": "9fac2bec4e8593878cae9599a3d14ed4b5c85bc4",
+  "prior_tree": "3277d6574d392d0b011b6f9af4db4ba017f35383",
+  "candidate_tree": "674b8b4cf9a8fae6fe29591aee977bde11ea066c",
+  "base_ci": {
+    "run": 47159772918,
+    "success": 7,
+    "scope": "base only"
+  },
+  "source": {
+    "artifact": 15752482373,
+    "sha256": "4633c715c9907686532483b05106bed8396743d6ca4788003d50172102bf1154"
+  },
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 9.10.1/9.10.2",
+    "F05 9.6.1 SEC-F11",
+    "F13 2.5.1",
+    "F14 10.3"
+  ],
+  "preimages_matched": 11,
+  "changed_files": [
+    "kernel/src/arch/aarch64/production/signed_business/file_owner/client_read.rs"
+  ],
+  "authority": "Existing LIVE_VIEW and protected admission ledger; exact volatile WRITE completion. No new ledger, ABI/schema/media/budget.",
+  "prior": {
+    "commit": "f91f9fbfafc1b8ffb27c521dee4f1007c5cb61c1",
+    "manifest": "evidence/R114-FS-D7-EARLY-NATIVE-GATE-CLOSE-01/diagnostic-manifest.json",
+    "patch_sha256": "94f941c81bf5bb0250ebe86d072452d33bde490c7ba204e5961a85778f2824f3",
+    "diagnostic_commit": "3c5f3ad8b9aae9e7676bdd9ce3f3d32586eff1d6"
+  },
+  "increment_patch": {
+    "member": "increment.patch",
+    "size": 5925,
+    "sha256": "9a0dbbdf2214f7a837fea705a02d2898a361d3a93aaac065571c628bd269d76f"
+  },
+  "cumulative_patch": {
+    "size": 60235,
+    "sha256": "af094ae232708cd3838c585969d2a0c80642e52e5d6d033d4d640e6f5d22341c",
+    "reconstruct": "Apply verified R114 cumulative to exact R116 base, then increment; verify both trees."
+  },
+  "archive": {
+    "path": "evidence/R116-FS-D7-VOLATILE-WRITE-CUSTODY-01/increment-and-raw-logs.tar.xz",
+    "size": 3564,
+    "sha256": "c81565bb4f658fc3016a5cba4f5531a939677e481786b15a917bd5656e7cfd3c",
+    "git_blob": "aa060d273a80332b407d48ca165dab4982cfafa0",
+    "members": [
+      "increment.patch",
+      "probe-red.log",
+      "probe-green.log",
+      "bridge-regression.log",
+      "signed-final-build.log"
+    ]
+  },
+  "results": {
+    "red": {
+      "exit": 1,
+      "pass": 2,
+      "fail": 12
+    },
+    "green": {
+      "exit": 0,
+      "pass": 14,
+      "fail": 0,
+      "host_4k_writes": 144,
+      "sync_data": 48,
+      "reopens": 14,
+      "retained_unknown_or_orphan": 2
+    },
+    "bridge": {
+      "exit": 0,
+      "pass": 13,
+      "gate_mismatches": 0
+    },
+    "core": {
+      "exit": 0,
+      "pass": 769,
+      "fail": 0,
+      "ignored": 0
+    },
+    "adjacent": {
+      "exit": 0,
+      "pass": 8,
+      "fail": 0,
+      "ignored": 1
+    },
+    "signed_arm": {
+      "exit": 0,
+      "test_root_only": true,
+      "elf_sha256": "b4d7d947b9c5246f0df21d2dc574c74185e16391cfb64f98430b5d3350869818"
+    },
+    "native_qemu": "NOT_RUN",
+    "x86": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limitations": [
+    "Extracted actual native predicates/complete/cache with real core ledger and FREEZE, CPU/IPC/scheduling and protected job fixture substitutions. Not actual native multicore execution.",
+    "Conservative all-lane QUIESCENT and bounded existing ledger scan may delay FREEZE; liveness/performance not proven. Retained UNKNOWN or orphan not resolved.",
+    "Full raw regression logs, expanded diagnostic source, generator and standalone cumulative patch remain in complete conversation attachment; not complete cross-task evidence delivery. HOLD.",
+    "Initial regression and signed build tool timeouts; final isolated execution success. No public writes or new CI."
+  ],
+  "complete_attachment": {
+    "size": 53260,
+    "sha256": "da9d7e2a5226bcbeb9d1485e72372cebc76eeaa6c9cd6842701e4754304da776"
+  }
+}
