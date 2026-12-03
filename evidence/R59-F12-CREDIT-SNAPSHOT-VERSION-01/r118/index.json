@@ -1,0 +1,46 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R118-F12-REFILL-OWNERSHIP-REVIEW",
+  "state": "READ_ONLY_DIAGNOSTIC_NOT_NEW_CANDIDATE",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "ac01bbbc-0d64-8330-93b1-30eaa5c613a6",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "dfbc104eb6c3ce57d74e188e8f7009fd0c6ef7b0",
+  "base_tree": "60a9d7c32125b8f41460ec6f6f6c7f01d0794af9",
+  "dispatch_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 7.5.1",
+    "F12 7.5.1.1",
+    "F12 7.5.2",
+    "F12 7.5.6",
+    "F11 2.3"
+  ],
+  "source_artifact": 15751638622,
+  "source_artifact_sha256": "7ac17cb83ab48a2a0a1253d8f79198e426c566cbfafd6346061f926128b0a3be",
+  "source_tar_sha256": "43b7c7fb66b527100f9936d0205ac99597f58dd0092b1419c742023088d69451",
+  "command": "python -B check.py <exact unpatched source>",
+  "exit_code": 0,
+  "files": [
+    {
+      "path": "check.py",
+      "bytes": 2120,
+      "sha256": "7214a923311e402c6285041d2071cf45e945e60c351a0b6a429436f8dd78fe1e"
+    },
+    {
+      "path": "check.log",
+      "bytes": 616,
+      "sha256": "4fe13b52d1970141eb65fd06338d89ac2968b5d184b0e727a7756a3172fa4e67"
+    }
+  ],
+  "coverage": {
+    "command": "python -B tools/acceptance_coverage.py --strict",
+    "exit_code": 0,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "prior_candidate": {
+    "reference": "9cefce7a0e59197719c781460fe9bc7069119ebb:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "state": "HOLD; index reread only, complete patch not replayed"
+  },
+  "limits": "Source projections and arithmetic direct-root refill bound, not a proposed frozen threshold, not cross-shard transfer model, no actual slot or subject quota refill, no production vulnerability demonstrated, no native or Rust test."
+}

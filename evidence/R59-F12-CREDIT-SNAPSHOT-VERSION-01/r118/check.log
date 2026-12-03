@@ -1,0 +1,8 @@
+source anchors 12/12; root credit-mask mutation only OR registration; local credit mask assignment only at registration
+bounded replenishment arithmetic cases: 323683
+credit free/demand/subject/root= (0, 4, 0, 4) bound= 0
+credit free/demand/subject/root= (0, 4, 4, 0) bound= 0
+credit free/demand/subject/root= (0, 4, 4, 4) bound= 4
+credit free/demand/subject/root= (1, 4, 4, 4) bound= 3
+static registration cannot reassign ordinary slot ownership; page transfer alone does not move subject allowance
+scope: exact unpatched source anchors and arithmetic only; no actual refill, proof, Rust test, or new authorization
