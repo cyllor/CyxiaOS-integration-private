@@ -1,0 +1,18 @@
+   Compiling cyxia-kernel-core v0.1.0 (/tmp/r108/src/CyxiaOS/crates/kernel-core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 5.56s
+     Running unittests src/lib.rs (/tmp/r108/target/debug/deps/cyxia_kernel_core-5f9fb1759c354bdc)
+
+running 10 tests
+test control_plane::d07_owner_v0199::tests::applied_requires_actual_soft_arm_and_exact_delivery ... ok
+test control_plane::d07_owner_v0199::tests::due_prior_arm_remains_in_custody_before_rearm ... ok
+test control_plane::d07_owner_v0199::tests::exact_grid_slack_and_hard_deadlines ... ok
+test control_plane::d07_owner_v0199::tests::full_timer_registry_preserves_tombstones_and_minimum_slack ... ok
+test control_plane::d07_owner_v0199::tests::prior_arm_can_be_replaced_before_due_and_new_due_arm_is_not_coalesced ... ok
+test control_plane::d07_owner_v0199::tests::rearm_crossing_prior_due_time_preserves_both_obligations ... ok
+test control_plane::d07_owner_v0199::tests::soft_coalescing_matches_wide_reference_at_overflow_boundaries ... ok
+test control_plane::d07_owner_v0199::tests::uncertain_rearm_reconciliation_cannot_discard_due_prior ... ok
+test control_plane::d07_owner_v0199::tests::unknown_arm_retains_old_and_new_and_expiry_cannot_reopen ... ok
+test control_plane::d07_owner_v0199::tests::unknown_programmed_arm_requires_exact_independent_proof_before_applied ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.00s
+

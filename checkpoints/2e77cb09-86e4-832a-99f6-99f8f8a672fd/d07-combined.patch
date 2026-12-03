@@ -1,0 +1,184 @@
+diff --git a/crates/kernel-core/src/control_plane/d07_owner_v0199.rs b/crates/kernel-core/src/control_plane/d07_owner_v0199.rs
+index 26afa7d..a3418d0 100644
+--- a/crates/kernel-core/src/control_plane/d07_owner_v0199.rs
++++ b/crates/kernel-core/src/control_plane/d07_owner_v0199.rs
+@@ -369,6 +369,13 @@ impl Owner {
+         if e.pending.is_some() {
+             return Err(Error::Busy);
+         }
++        // An already due prior arm is an outstanding delivery obligation.
++        // Do not replace its serial or ask the backend to reprogram it before
++        // independent completion. A backend crossing the deadline during a
++        // pre-due rearm still needs its own atomic acceptance proof.
++        if e.active.is_some_and(|prior| prior.programmed_ns <= now) {
++            return Err(Error::Busy);
++        }
+         let eligible = e.class == TimerClass::Soft && deadline > now && now < self.until;
+         let version = if eligible { self.version } else { 0 };
+         let chosen = programmed_ns(
+@@ -403,6 +410,14 @@ impl Owner {
+             }
+         };
+         self.last_clock = done;
++        // The completion timestamp no longer proves supersession before the
++        // previous deadline. Preserve both exact arms and require independent
++        // reconciliation; a successful programming callback is not evidence
++        // that the previous due delivery obligation was discharged.
++        if e.active.is_some_and(|prior| prior.programmed_ns <= done) {
++            self.poison(done);
++            return Err(Error::NotReady);
++        }
+         let entry = self.entries[i].as_mut().unwrap();
+         entry.active = Some(arm);
+         entry.pending = None;
+@@ -446,6 +461,15 @@ impl Owner {
+         {
+             return Err(Error::Clock);
+         }
++        // This resolution type contains only a programming timestamp, not
++        // a separately reconciled delivery of an older due arm. Do not use
++        // it to retire a prior obligation at or after its programmed deadline.
++        if let ArmResolution::Programmed { completed_ns } = resolution
++            && e.active
++                .is_some_and(|prior| prior.programmed_ns <= completed_ns)
++        {
++            return Err(Error::NotReady);
++        }
+         verify_independent(
+             UncertainArm {
+                 prior: e.active,
+@@ -730,6 +754,134 @@ mod tests {
+             }
+         }
+     }
++    #[test]
++    fn due_prior_arm_remains_in_custody_before_rearm() {
++        for now in [1_000, 1_001] {
++            let mut o = owner();
++            let prior = o.arm(SOFT, 1_000, 100, |_| Ok(101)).unwrap();
++            let mut called = false;
++            assert_eq!(
++                o.arm(SOFT, 2_000, now, |_| {
++                    called = true;
++                    Ok(now)
++                }),
++                Err(Error::Busy)
++            );
++            assert!(!called);
++            assert_eq!(o.serial, prior.serial);
++            assert_eq!(o.unregister(SOFT, || panic!()), Err(Error::Busy));
++            o.complete(prior, now, || Ok(())).unwrap();
++            let next = o.arm(SOFT, 2_000, now, |_| Ok(now)).unwrap();
++            assert_eq!(next.serial, prior.serial + 1);
++        }
++    }
++
++    #[test]
++    fn prior_arm_can_be_replaced_before_due_and_new_due_arm_is_not_coalesced() {
++        let mut o = owner();
++        let prior = o.arm(SOFT, 1_000, 100, |_| Ok(101)).unwrap();
++        let next = o.arm(SOFT, 2_000, 999, |_| Ok(999)).unwrap();
++        assert_eq!(o.complete(prior, 1_000, || panic!()), Err(Error::Stale));
++        o.complete(next, 2_000, || Ok(())).unwrap();
++        o.accept(&work(), 0, 10_000_000, 2_001, || Ok(())).unwrap();
++        let due = o.arm(SOFT, 2_001, 2_002, |_| Ok(2_002)).unwrap();
++        assert_eq!(due.programmed_ns, 2_001);
++        assert_eq!(due.policy_version, 0);
++        assert!(o.applied_evidence().is_none());
++        o.complete(due, 2_002, || Ok(())).unwrap();
++    }
++
++    #[test]
++    fn rearm_crossing_prior_due_time_preserves_both_obligations() {
++        for done in [1000, 1001] {
++            let mut o = owner();
++            let prior = o.arm(SOFT, 1000, 100, |_| Ok(101)).unwrap();
++            o.accept(&work(), 0, 10_000_000, 200, || Ok(())).unwrap();
++            let mut proposed = None;
++            assert_eq!(
++                o.arm(SOFT, 2000, 999, |a| {
++                    proposed = Some(a);
++                    Ok(done)
++                }),
++                Err(Error::NotReady)
++            );
++            let proposed = proposed.unwrap();
++            let entry = o.entries[o.index(SOFT).unwrap()].unwrap();
++            assert_eq!(entry.active, Some(prior));
++            assert_eq!(entry.pending.unwrap().arm, proposed);
++            assert!(o.poisoned);
++            assert_eq!(o.last_clock, done);
++            assert!(o.applied_evidence().is_none());
++            let mut out = [0; MAX_APPLY_REPORT_BYTES];
++            let n = o.report(done, &mut out).unwrap();
++            let report = ApplyReportV1::decode(&out[..n]).unwrap();
++            assert_eq!(report.state, ActionStatus::Unknown);
++            assert_eq!(o.retire(&report, || panic!()), Err(Error::NotReady));
++            assert_eq!(
++                o.reconcile_arm(
++                    SOFT,
++                    done,
++                    ArmResolution::Programmed { completed_ns: done },
++                    |_, _| panic!("late proof cannot discharge prior delivery")
++                ),
++                Err(Error::NotReady)
++            );
++            let entry = o.entries[o.index(SOFT).unwrap()].unwrap();
++            assert_eq!(entry.active, Some(prior));
++            assert_eq!(entry.pending.unwrap().arm, proposed);
++            o.reconcile_arm(SOFT, done, ArmResolution::PriorUnchanged, |e, _| {
++                assert_eq!(e.prior, Some(prior));
++                assert_eq!(e.proposed, proposed);
++                Ok(())
++            })
++            .unwrap();
++            o.complete(prior, done, || Ok(())).unwrap();
++            o.unregister(SOFT, || Ok(())).unwrap();
++        }
++    }
++
++    #[test]
++    fn uncertain_rearm_reconciliation_cannot_discard_due_prior() {
++        let mut o = owner();
++        let prior = o.arm(SOFT, 1000, 100, |_| Ok(101)).unwrap();
++        assert_eq!(
++            o.arm(SOFT, 2000, 900, |_| Err(Error::NotReady)),
++            Err(Error::NotReady)
++        );
++        let pending = o.entries[o.index(SOFT).unwrap()].unwrap().pending.unwrap();
++        assert_eq!(
++            o.reconcile_arm(
++                SOFT,
++                1100,
++                ArmResolution::Programmed { completed_ns: 1000 },
++                |_, _| panic!("late proof cannot discharge prior delivery")
++            ),
++            Err(Error::NotReady)
++        );
++        assert_eq!(
++            o.entries[o.index(SOFT).unwrap()].unwrap().active,
++            Some(prior)
++        );
++        assert_eq!(
++            o.entries[o.index(SOFT).unwrap()].unwrap().pending,
++            Some(pending)
++        );
++        // A separately verified pre-deadline acceptance can supersede the prior.
++        o.reconcile_arm(
++            SOFT,
++            1100,
++            ArmResolution::Programmed { completed_ns: 999 },
++            |e, _| {
++                assert_eq!(e.prior, Some(prior));
++                assert_eq!(e.proposed, pending.arm);
++                Ok(())
++            },
++        )
++        .unwrap();
++        o.complete(pending.arm, pending.arm.programmed_ns, || Ok(()))
++            .unwrap();
++    }
++
+     #[test]
+     fn applied_requires_actual_soft_arm_and_exact_delivery() {
+         let mut o = owner();
