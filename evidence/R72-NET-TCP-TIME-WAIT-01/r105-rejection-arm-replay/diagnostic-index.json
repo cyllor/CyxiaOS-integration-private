@@ -1,0 +1,89 @@
+{
+  "package_id": "R105-NET-REJECTION-ARM-REPLAY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "base_sha": "d129b47d134441db272502027f21d5585220a6e6",
+  "base_tree": "5af623c400bc33cb1fc049df18d656a8dedda30c",
+  "experiment_tree": "23e124f2c0d5c3b19041fbf9c382d005f89bab80",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 2.4.1/8.12 and SEC-N10/N11; F08/F13/F15 proof boundary",
+  "prior_patch": {
+    "commit": "f7fe1a51bd1c31623e619872d19c6bd9410e19e5",
+    "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r104-close-reason-reconciliation/diagnostic-index.json",
+    "sha256": "a25992d90a08fc4cae83f077125d0c5e4b45c5162b521b0817c41231987e4a5a"
+  },
+  "archive": {
+    "name": "R105-NET-REJECTION-ARM-core.tar.xz",
+    "bytes": 8584,
+    "sha256": "f235fb3ee2322774636157caeceff9431a120d20395d5c896539a8dde2b0736a",
+    "parts": [
+      {
+        "path": "core.part.00",
+        "bytes": 2146,
+        "blob": "af1b4a4e5bfd416e986f20ddc3a2e5949bfbe2ef",
+        "sha256": "ae03ba13a507375b1687b0e008d7c2d14c415165ab9c0f4bfad8d47f8f79e81f"
+      },
+      {
+        "path": "core.part.01",
+        "bytes": 2146,
+        "blob": "050e2814fa924f38d1915c293830f7eff395c9c2",
+        "sha256": "9c981e1f1d5f51c789187f1c8ea0c705fef7c2dfd982ac9d949fc0352b15f5f4"
+      },
+      {
+        "path": "core.part.02",
+        "bytes": 2146,
+        "blob": "3aea05bc0eaf711b0581a144bbe5925619c5d764",
+        "sha256": "edab5b461c1b0bfc891e472b625fcaa2568e410f2e7419164f4b7869507d3687"
+      },
+      {
+        "path": "core.part.03",
+        "bytes": 2146,
+        "blob": "8e38d30ade66271adf96c25c5bdc88d09e323bde",
+        "sha256": "c41dccb6fda9deb124833d3d5b32033dec804e970aac234b540481dac401d97c"
+      }
+    ]
+  },
+  "results": {
+    "base": [
+      1,
+      5,
+      101
+    ],
+    "r101": [
+      1,
+      5,
+      101
+    ],
+    "experiment": [
+      6,
+      0,
+      0
+    ],
+    "original_r101_contract": [
+      26,
+      2,
+      101
+    ],
+    "fin_refresh_assessment": [
+      6,
+      2,
+      1
+    ],
+    "network": [
+      95,
+      0,
+      0
+    ],
+    "adjacent": [
+      151,
+      0,
+      0
+    ],
+    "native": "NOT_RUN",
+    "model": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limits": "Proposed component diagnostics; no new production patch. Not a frozen contract. No formal closure. Full local review archive SHA256 4aaff312dd3c6cf4682ed7bcd2685fe1f1f14de7dc1a4341c9bf584c793047a8."
+}
