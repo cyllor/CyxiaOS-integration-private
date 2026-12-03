@@ -1,0 +1,93 @@
+{
+  "run_id": "bc675eee-43f8-8320-b7c0-2979719b7bd8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design_verified": {
+    "docx": 16,
+    "metadata": 3,
+    "blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127,
+    "zip_members": 400
+  },
+  "initial_dev": "ffecca19524f8133587585325c747298a4b6715f",
+  "final_dev": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+  "final_dev_tree": "3aacaeec2b85fb9e493d14893fcb998d1c98f023",
+  "target": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "packages": [
+    {
+      "pr": 200,
+      "head": "a2a16083b6aad281dc0818a5ae59ebd4ba86d047",
+      "status": "merged",
+      "ci": [
+        47137660322,
+        47137646222,
+        47145344084
+      ],
+      "jobs_success": 21,
+      "red_failures": 68,
+      "green_methods": 3,
+      "python": 231,
+      "patch_sha256": "fd146230df747c63a21d9f1a38643e1d23584b6a9234f16584bc74d3bff583f5"
+    },
+    {
+      "pr": 201,
+      "head": "4adf5e0bb00ef5d656e69cbb03cf1d4ea87c03aa",
+      "tree": "5f8e68a726685fabae2c944b71f90ca920ecb92d",
+      "status": "draft; updated base; CI pending",
+      "ci": [
+        47148025890,
+        47148045080
+      ],
+      "red_mismatches": 9,
+      "platform_pc_green": 40,
+      "smp_check": 0,
+      "smp_guest_exit": 33,
+      "runtime_boot_probe": 0,
+      "patch_sha256": "c80e0da0b54bbaf2fc1e5122aea917d3fd8c090472589bd3d78aacb11c828fa8",
+      "remaining": "native negative injection and physical not run"
+    },
+    {
+      "pr": 202,
+      "head": "b0df0ec1d515a6fa81017ec6a71bded5c396de13",
+      "tree": "60a9d7c32125b8f41460ec6f6f6c7f01d0794af9",
+      "status": "draft; CI pending",
+      "ci": [
+        47147850278,
+        47147866890
+      ],
+      "red": 1,
+      "green": 38,
+      "standard_build_exit": 0,
+      "runtime_boot_probe": 0,
+      "patch_sha256": "e9db6b7e4a6294425669e1f7b8b615111d6a4c0b9452d0a65d362a3c95e9341a"
+    }
+  ],
+  "gates": {
+    "G0": "FAIL normative source digest mismatch",
+    "G1": "NOT_READY",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "cluster_paths": 89,
+    "cluster_deleted": 0
+  },
+  "archive": {
+    "name": "CyxDev-R117-evidence.zip",
+    "sha256": "3e716666b0b765c669724f86b9bfa5a1d770f03cd860bcce06a3cf1d1440df4d",
+    "bytes": 412446,
+    "members": 88,
+    "verified_members": 87,
+    "private_upload": "NOT_DONE"
+  },
+  "limitations": [
+    "Conservative EBDA tail reservation is candidate implementation choice, not frozen contract.",
+    "Raw normal runtime boot is bounded observation, host terminated, not signed production or complete acceptance.",
+    "Initial BIOS path failure and incorrect framed decoding retained.",
+    "No new independent R84/D07/F12/D7 production replay, no physical or formal closure."
+  ],
+  "next": "Verify latest exact CI on PR201/202, resolve dependencies serially, assign HAL panic diagnostic preservation and accelerate resource/retirement and de-clustering actual mechanisms."
+}
