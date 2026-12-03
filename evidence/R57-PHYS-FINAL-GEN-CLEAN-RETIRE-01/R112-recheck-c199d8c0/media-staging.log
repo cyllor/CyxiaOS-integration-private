@@ -1,0 +1,20 @@
+
+running 15 tests
+test allocated_unified_staging_checks_allocations_before_replay ... ok
+test lifecycle_reopen_uses_the_signed_volume_and_generations ... ok
+test resident_file_redo::signed_file_redo_recovers_cuts_and_keeps_exact_receipt_closure ... ok
+test resident_startup_reclaims_genesis_preparations_in_durable_tail_first_order ... ok
+test running_role_redo_preserves_peers_and_cold_mount_reconciles_exactly_once ... ok
+test signed_boot_recovery_resumes_at_durable_boundaries ... ok
+test signed_file_staging_checks_immutable_homes_before_replay ... ok
+test signed_resident_reopens_a_baseline_volume_with_ordinary_file_homes ... ok
+test signed_scratch_checks_envelope_and_mounted_state_before_mutation ... ok
+test signed_startup_requires_authority_before_io_and_binds_exact_committed_state ... ok
+test signed_tls_boot_pair_rotates_replays_and_revokes_without_changing_file_homes ... ok
+test signed_unified_genesis_matches_the_independent_full_image_vector ... ok
+test signed_writable_scratch_requires_exact_owner_acl_before_replay ... ok
+test staging_rejects_a_dirty_journal_tail_before_granting_a_boot_epoch ... ok
+test staging_snapshot_envelopes_are_checked_before_replay ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 67.28s
+
