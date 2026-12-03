@@ -1,0 +1,103 @@
+{
+  "package_id": "R116-NET-LATE-COMPLETION-REPLAY-01",
+  "assigned_package_id": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "base_sha": "ffecca19524f8133587585325c747298a4b6715f",
+  "base_tree": "5af80b43230d93ed1b6cb0913cf56183f2dbd6da",
+  "candidate_tree": "b60c51df8368cf443a53ca78fbf982d423b38dda",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 TIME_WAIT capacity and retention; SEC-N10/N11",
+    "F08 completion custody",
+    "F13/F15"
+  ],
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "new_production_patch": false,
+  "original_patch": {
+    "commit": "a22820715d22a6a531e481f51eadeb7ea396ad60",
+    "index": "evidence/R72-NET-TCP-TIME-WAIT-01/r111-rejection-generation-reconciliation/diagnostic-index.json",
+    "bytes": 29338,
+    "sha256": "a38e34d5ed53cbc9e84721921124956b4deeb864698099ad03ee8afb21f5e7f7"
+  },
+  "results": {
+    "baseline_targeted": {
+      "passed": 0,
+      "failed": 3,
+      "exit": 101
+    },
+    "candidate_targeted": {
+      "passed": 3,
+      "failed": 0,
+      "exit": 0
+    },
+    "baseline_regression": {
+      "passed": 88,
+      "failed": 0,
+      "ignored": 0
+    },
+    "candidate_regression": {
+      "passed": 97,
+      "failed": 0,
+      "ignored": 0
+    },
+    "reproduction_exit": 0,
+    "cross_arch": "NOT_RUN",
+    "native_qemu": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "model_check": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "limitations": [
+    "Host fixture controls tx_quiescent witness; not physical DMA.",
+    "Active close via private smoltcp socket in test fixture; not signed Resident path.",
+    "Readmission state only, no full new handshake after late completion.",
+    "Historical R111 patch replay, not a new production patch.",
+    "Other outstanding R72 and R55 requirements remain open."
+  ],
+  "archive": {
+    "name": "R116-NET-LATE-COMPLETION-review.tar.xz",
+    "bytes": 12488,
+    "sha256": "34be90cd96a443e140f275136ef5faf7831bf5a6a14369ef9adf92114bccc0be",
+    "parts": [
+      {
+        "name": "review.00",
+        "bytes": 2400,
+        "sha256": "99223787a755bc7e99bcf43ec6abcf56c42ead6d06f0e0a531320a909fd0a904",
+        "blob": "bc1c6c20112d7138827ac62c53c4699b2bc640bc"
+      },
+      {
+        "name": "review.01",
+        "bytes": 2400,
+        "sha256": "cca5d65a15a693fd7f91e5742572527bb6ea2d873c1c83d15762baa079d0c5b7",
+        "blob": "51b0858ed07820b3b9e0d219c1e3081a4d9ed0fa"
+      },
+      {
+        "name": "review.02",
+        "bytes": 2400,
+        "sha256": "084c689ebde07d9df0b08a4bbde5f56904187455807b6258d9feecc13a16690c",
+        "blob": "567bd08435d0913b383e68040bdfa5122ef3ea29"
+      },
+      {
+        "name": "review.03",
+        "bytes": 2400,
+        "sha256": "ca6131c3a181e8a55c134d1764db7879d4bffec2ddb104c62084a6b9f9eadce0",
+        "blob": "5994b40ea78a92bac3003beba4408141b14b612f"
+      },
+      {
+        "name": "review.04",
+        "bytes": 2400,
+        "sha256": "3e47b33f0fa86fa5211d4cd16833388ee1a526730545f70b468dbca076f43bbc",
+        "blob": "93a51b28110f9e58d2444d1e0d52d9f05954c381"
+      },
+      {
+        "name": "review.05",
+        "bytes": 488,
+        "sha256": "1ec70e32c5ff1411974e69fd79316533737d6213117ce5dc2b6a3d8e1f0773b6",
+        "blob": "fed46164fdfed735d914bbd6cd071fe96b0f681d"
+      }
+    ],
+    "reconstruct": "Concatenate review.00 through review.05 in order. Verify every digest and whole archive before extraction."
+  }
+}
