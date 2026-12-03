@@ -1,0 +1,132 @@
+{
+  "package_id": "R116-HAL-X86-NATIVE-GUARD-PAGEWALK-READONLY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+  "base_tree": "3aacaeec2b85fb9e493d14893fcb998d1c98f023",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 2.1.2 S3/S4, 13.2, 13.13",
+    "F03 SEC-M15",
+    "F15 proof matrix"
+  ],
+  "dispatch_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "production_patch": null,
+  "classification": "READ_ONLY_DIAGNOSTIC; NOT acceptance; no production edits or remote public writes",
+  "tested": [
+    {
+      "pr": 201,
+      "head": "4adf5e0bb00ef5d656e69cbb03cf1d4ea87c03aa",
+      "tree": "5f8e68a726685fabae2c944b71f90ca920ecb92d",
+      "elf_sha256": "055b3a2b181c781b2a99552f5dfe36ec6e6cf6666aa7624110a89fd5b7e2ddf2",
+      "host": 40,
+      "build_exit": 0,
+      "positive_guest_exit": 33,
+      "positive_checker_exit": 0,
+      "ebda_guard_exit": 0,
+      "negative_guest_exit": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "raw_panic_lengths": [
+        123,
+        123,
+        128,
+        128
+      ],
+      "terminal_panic_frames_missing": 4
+    },
+    {
+      "pr": 202,
+      "head": "b0df0ec1d515a6fa81017ec6a71bded5c396de13",
+      "tree": "60a9d7c32125b8f41460ec6f6f6c7f01d0794af9",
+      "elf_sha256": "8ad13b3da3d4b3bef1fbf2bc75226821ff8a7367b065231f8e455af4be68cea3",
+      "host": 43,
+      "build_exit": 0,
+      "shell_reached": true,
+      "pagewalk_red_exit": 1,
+      "qmp_quit_exit": 0,
+      "cr3": "0x69d000",
+      "all_four_cpus_share_root": true,
+      "trampoline_physical": "0x7000",
+      "mapping_low": "RX supervisor",
+      "mapping_high": "RW NX supervisor",
+      "mailbox": "RW NX both aliases"
+    }
+  ],
+  "baseline": {
+    "elf_sha256": "f5a4780f60971a412f8884226ac6d438488e086a839616cc7be93d3788802dd0",
+    "build_exit": 0,
+    "ebda_red_exit": 1,
+    "copy_entry_reached": 3,
+    "guest_reject": 1,
+    "host_terminated_before_copy": 3
+  },
+  "qemu": {
+    "version": "10.2.2",
+    "sha256": "3b0371c6ea3cc7d3c573e192d9a4759dbc373dc251e560957f456c5e688a2ab5"
+  },
+  "rust": "1.95.0",
+  "offline_replay_exit": 0,
+  "trace_coverage_exit": 0,
+  "ci": {
+    "base": 47145344084,
+    "pr201": [
+      47148045080,
+      47148025890
+    ],
+    "pr202": [
+      47147866890,
+      47147850278
+    ],
+    "all_jobs_success": 35
+  },
+  "private_raw_evidence": [
+    {
+      "path": "ebda-raw-min.tar.xz.b64",
+      "commit": "2664d47a5e5826e75e1a57aab4a75acd9cd87312",
+      "blob": "a889b1c4ae8ae6da5c6020a74dc81deeaae5ab00",
+      "encoded_bytes": 2988,
+      "encoded_sha256": "cde426cecaf11a781d3bfa77aeecece84cec3fa8f7f89e7ca2032e448e9bb3ca",
+      "raw_bytes": 2240,
+      "raw_sha256": "17069bbb1e2c30b05fc565b4f7d1a60b5b90202acfc1e253d817f3b0d4cbbb25"
+    },
+    {
+      "path": "alias-raw-min.tar.xz.b64",
+      "commit": "3471d6734f9d05cec54d4dabe886219a181451c5",
+      "blob": "792dd4800e9845f294e1ce4890fd74a46b0043d5",
+      "encoded_bytes": 4352,
+      "encoded_sha256": "b26944cdc9eb2836555c7c171d44a46766f82474f90590ba302c57721a6abe0a",
+      "raw_bytes": 3264,
+      "raw_sha256": "1e73e41a4f9386cd1fadde015656e1379506dceccfd79fdfa005857e654a48ab"
+    }
+  ],
+  "full_local_core": [
+    {
+      "name": "CyxiaOS-R116-HAL-runtime-pagewalk-core.tar.xz",
+      "bytes": 9288,
+      "sha256": "6097d63188f9b2465f60fbbbfa38b4fd4da826deabaa910694c9e14f2c889153"
+    },
+    {
+      "name": "CyxiaOS-R116-HAL-ebda-core.tar.xz",
+      "bytes": 7584,
+      "sha256": "8c2460a19372a73ccb61361714c86aca61614c608dc27befbc53e82612307e81"
+    }
+  ],
+  "handoff_limit": "Private raw subsets verified by independent readback and base64 decode; complete scripts and full RSP/QMP transcripts in local core attachments only. No patch to integrate. Do not treat subset as complete candidate delivery.",
+  "dependencies": [
+    "Main must assign AP trampoline publication/withdrawal/TLB ownership; preserve mailbox and recovery",
+    "Main must assign bounded panic terminal-frame correction; do not change ABI or 96-byte limit",
+    "D15 signed registration authority still pending"
+  ],
+  "not_run": [
+    "physical hardware",
+    "new ARM build/run",
+    "signed D15 end-to-end",
+    "G0/G1/G4/G5 formal closure",
+    "TLB invalidation acknowledgement"
+  ],
+  "formal_closed": 0
+}
