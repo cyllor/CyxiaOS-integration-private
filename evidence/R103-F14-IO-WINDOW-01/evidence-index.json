@@ -1,0 +1,71 @@
+{
+  "package_id": "R103-F14-IO-WINDOW-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "classification": "COMPLETE_SYNTHETIC_DIAGNOSTIC_SUBPACKAGE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+  "tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.2/3.5",
+    "F14 main 8.14/10",
+    "F15 main 11.6/11.6.1"
+  ],
+  "scope": "Synthetic diagnostic only. Existing verify_joint_io accepts impossible masks; shared_load_overlap returns all nonempty for combined mutation. Full verify_captured NOT_RUN. No production modifications, no formal closure. Three local QEMU diagnostic runs are outside this private subpackage.",
+  "archive": {
+    "path": "evidence/R103-F14-IO-WINDOW-01/synthetic-io.tar.xz.b64",
+    "encoding": "base64 no newline",
+    "size_text": 6552,
+    "sha256_text": "1eb6e1207ff4b0fcd6e59f2d70673c5f7d4c4402969f20cb345105825c7b00b9",
+    "blob": "0c26c42f9aeabf5649fe5907b4fc49c1da085419",
+    "decoded_bytes": 4912,
+    "decoded_sha256": "faa26f20a13d172aa561ada034b2e0c2627f747868df124f81025ef8cfbdaeb7"
+  },
+  "members": [
+    {
+      "file": "io_window_probe.py",
+      "size": 4751,
+      "sha256": "cdb2c555789795dbc7a271ec284d5cb5f422562a0674b0ba36e40f49db410bb7"
+    },
+    {
+      "file": "test_io_window_probe.py",
+      "size": 2255,
+      "sha256": "a76cbff5199dc105b5f49af7666d9c973a32c5bb982b3af83ad72caf4f066f12"
+    },
+    {
+      "file": "io-window-replay.json",
+      "size": 13182,
+      "sha256": "16ded5b95ea7bf83fb919cdb0a88ffd710f0706d7ad4364a11151bd1cde1c0ca"
+    },
+    {
+      "file": "independent-tests.log",
+      "size": 872,
+      "sha256": "e7efb2ca338ade2952d5514af1c316cb2fdd72876b7a609c1149c3c362e63a7b"
+    },
+    {
+      "file": "identity.json",
+      "size": 1687,
+      "sha256": "c3e8fe77f04eaa79ba65ead0cca30dd91e3b536c570bbffdd1774934991c278a"
+    },
+    {
+      "file": "historical-io-check.json",
+      "size": 1770,
+      "sha256": "2998d7aa549c8fc38362bc4e73e44ce7a346e89114376aa33685d183a6caf7ca"
+    }
+  ],
+  "replay": {
+    "layout": "Place six archive members in ev/ next to src/CyxiaOS/ recovered at exact base",
+    "commands": [
+      "python -B ev/io_window_probe.py",
+      "PYTHONPATH=ev python -B -m unittest -v test_io_window_probe"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "tests_passed": 8,
+    "tests_failed": 0,
+    "tests_ignored": 0
+  },
+  "patch": null
+}
