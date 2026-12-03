@@ -1,0 +1,225 @@
+{
+  "package_id": "R119-F14-ELF-IDENTITY-PAIRED-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": "67bf40e2-1f1c-8326-82d4-de952f6d7e6e",
+  "classification": "COMPLETE_STATIC_ELF_IDENTITY_DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "base_sha": "78af643ff45624c24ff984471fbea38f41cfed7f",
+  "tree": "cf8b1f55ba5a89defa89ff08b91323ce41b221f2",
+  "previous_sha": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 3.5",
+    "F14 main 8.14/10/10.1",
+    "F15 main 11.4/11.6/11.6.1; V301-11/12",
+    "SAD main 4"
+  ],
+  "current_ci": 47169603695,
+  "prior_ci": 47159772918,
+  "static_archive": {
+    "encoding": "concatenate ASCII base64 parts then decode tar.xz",
+    "bytes": 6772,
+    "sha256": "1773c0afa02e5ff6a08f0276daacf3cd716da8e73ec04b52c120ac8599b0ffe5",
+    "parts": [
+      {
+        "name": "static-part-00.b64",
+        "bytes": 2800,
+        "sha256": "0cb28ea50367ee95316afa44e44e18b00efd7dc7d998fe79434f389f50cfd910"
+      },
+      {
+        "name": "static-part-01.b64",
+        "bytes": 2800,
+        "sha256": "320bd4d994d83b1f75a43207c13bbd12537ff9efbd459ae0fa1c017ee77a929f"
+      },
+      {
+        "name": "static-part-02.b64",
+        "bytes": 2800,
+        "sha256": "3983f7ca89096828ce08d00a34aa1e64cc5528688054be37eef0168f884b0050"
+      },
+      {
+        "name": "static-part-03.b64",
+        "bytes": 632,
+        "sha256": "ce32beabaa34923cc81429bafeba9322206e1967425c88ca74152d7990b6ccb9"
+      }
+    ]
+  },
+  "results": {
+    "outer_readonly_changed_bytes": 27,
+    "changed_nested_section": ".strtab nonalloc flags=0",
+    "discovered_embedded_elfs": 9,
+    "embedded_PT_LOAD_payloads_equal": 27,
+    "outer_executable_segments_equal": true,
+    "paired_runs": 10,
+    "pilot_runs": 1,
+    "new_CI_capture": 1,
+    "boot_overhead_over": 12,
+    "boot_irq_over": 2,
+    "bridge_counts": [
+      2,
+      46,
+      0
+    ],
+    "target_faults": 0,
+    "regression_pass": 270,
+    "formal_closures": 0,
+    "physical_runs": 0
+  },
+  "runtime_summary_columns": [
+    "run",
+    "boot_work_ns",
+    "boot_overhead_ns",
+    "boot_irq_ns",
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "bridge_overrun_count",
+    "bridge_max_elapsed_ns"
+  ],
+  "runtime_summary": [
+    [
+      "CI",
+      13104,
+      29952,
+      43056,
+      6829554,
+      6829616,
+      6829674,
+      6829769,
+      4,
+      8970096
+    ],
+    [
+      "pilot-new",
+      10256,
+      21984,
+      32240,
+      6097880,
+      6097944,
+      6098003,
+      6098073,
+      4,
+      9624704
+    ],
+    [
+      "01-old",
+      8736,
+      20160,
+      28896,
+      5488417,
+      5488476,
+      5488543,
+      5488614,
+      4,
+      10064064
+    ],
+    [
+      "02-new",
+      10080,
+      20048,
+      30128,
+      5028167,
+      5028219,
+      5028285,
+      5028337,
+      3,
+      6939568
+    ],
+    [
+      "03-new",
+      8768,
+      25904,
+      34672,
+      5680539,
+      5680595,
+      5680646,
+      5680720,
+      4,
+      9941792
+    ],
+    [
+      "04-old",
+      12336,
+      29488,
+      41824,
+      6328507,
+      6328572,
+      6328636,
+      6328723,
+      4,
+      9611312
+    ],
+    [
+      "05-old",
+      14160,
+      29920,
+      44080,
+      5665288,
+      5665352,
+      5665430,
+      5665500,
+      4,
+      9226368
+    ],
+    [
+      "06-new",
+      20096,
+      20288,
+      40384,
+      5382101,
+      5382149,
+      5382184,
+      5382234,
+      3,
+      7576880
+    ],
+    [
+      "07-new",
+      12880,
+      28784,
+      41664,
+      6569585,
+      6569651,
+      6569702,
+      6569782,
+      4,
+      10634528
+    ],
+    [
+      "08-old",
+      14080,
+      66832,
+      80912,
+      6089625,
+      6089685,
+      6089738,
+      6089809,
+      4,
+      10318208
+    ],
+    [
+      "09-old",
+      10384,
+      41584,
+      51968,
+      5313671,
+      5313719,
+      5313754,
+      5313811,
+      4,
+      6709600
+    ],
+    [
+      "10-new",
+      10176,
+      20624,
+      30800,
+      4949369,
+      4949434,
+      4949488,
+      4949579,
+      4,
+      7425744
+    ]
+  ],
+  "limitations": "Full runtime raw captures and regression logs are not in this private ref. Runtime rows are derived counter excerpts, not complete UART/QMP custody. Static subpackage is complete and its original immutable CI ELF artifacts are referenced in identity.json. No patch, no production or formal performance claim. R11 historical candidate and R82 authorization remain blocked."
+}
