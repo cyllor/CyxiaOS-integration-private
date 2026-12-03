@@ -1,0 +1,147 @@
+{
+  "package_id": "R106-F14-ROLE-RETURN-CONSERVATION-01",
+  "classification": "COMPLETE_SYNTHETIC_DIAGNOSTIC_SUBPACKAGE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "base_head": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+  "archive_bytes": 11344,
+  "archive_sha256": "40947e183622887885dad1e5d798823938dfa2dbf9e2df63665249e7908b6c3d",
+  "encoding": "concatenate part-*.b64 in order; base64 decode; xz tar",
+  "parts": [
+    {
+      "name": "part-00.b64",
+      "bytes": 3600,
+      "sha256": "4386bae9293d44361e4dda8a62be852e4fca72cd437630d1944ac36b50b7d47b"
+    },
+    {
+      "name": "part-01.b64",
+      "bytes": 3600,
+      "sha256": "f37a8d68d50b89768688ba961cc60ab3f3f449be0e2a96597a4019764fec5711"
+    },
+    {
+      "name": "part-02.b64",
+      "bytes": 3600,
+      "sha256": "8c913ce6a0cd0d4c5f2d449ac6a45ac34786e5f7d1006b63a445526487d9279b"
+    },
+    {
+      "name": "part-03.b64",
+      "bytes": 3600,
+      "sha256": "cb3412a92ad60921af2a31765d1b90dee02cdd9b4efffcfd6dbf73ab8de9f33b"
+    },
+    {
+      "name": "part-04.b64",
+      "bytes": 728,
+      "sha256": "bfe16a8d2a370df6525a70e2b9d21b4a6a34fd5900a37de18b38600959b03b7b"
+    }
+  ],
+  "files": [
+    {
+      "path": "ev/role_return_probe.py",
+      "bytes": 4949,
+      "sha256": "e1913b5619cea474c920946387998f8a4b4ee319a56c6a011c655055ec640729"
+    },
+    {
+      "path": "ev/test_role_return_probe.py",
+      "bytes": 1854,
+      "sha256": "e2f399fffb8b9647fdb6c06b5f35cb68b5d30ae08c8e8d08ddd53d24d83b38f1"
+    },
+    {
+      "path": "ev/role_envelope.py",
+      "bytes": 3756,
+      "sha256": "41439587b960d3bd604558a255c3ca0dda98f967dd24520adfd988ba47ef700a"
+    },
+    {
+      "path": "ev/endpoint_probe.py",
+      "bytes": 4025,
+      "sha256": "1bdc5c85c918463de424b053606fe3d4021488e383a058ff0ee8bec4b6347381"
+    },
+    {
+      "path": "ev/io_window_probe.py",
+      "bytes": 4751,
+      "sha256": "cdb2c555789795dbc7a271ec284d5cb5f422562a0674b0ba36e40f49db410bb7"
+    },
+    {
+      "path": "ev/r105-role-envelope.json",
+      "bytes": 4035,
+      "sha256": "947c6aed8ad36f2a4899142ed72dc5d10c00448bebab9c0b30e4393c19faf501"
+    },
+    {
+      "path": "ev/synthetic-replay.json",
+      "bytes": 5585,
+      "sha256": "19213b300f3f3f7b73af8576e6dc781f9969d89caad649f4f9b6fb64c2e7ecf0"
+    },
+    {
+      "path": "ev/count-tests.log",
+      "bytes": 745,
+      "sha256": "5a8094054fc57c50ac7354449563107a87e039a8847a60c55e5676e870cfe3a9"
+    },
+    {
+      "path": "ev/synthetic-readme.txt",
+      "bytes": 1176,
+      "sha256": "3dbd4fc645cb257bf9ccebc77a198a05212e09ea6720eee9629b7da4cbdf78dc"
+    },
+    {
+      "path": "ev/identity.json",
+      "bytes": 2614,
+      "sha256": "63b4230eec02d60432bd9819c4a11b79f0928152090b444d193a3fc645becfa8"
+    },
+    {
+      "path": "ev/synthetic-raw/original-trace.bin",
+      "bytes": 266240,
+      "sha256": "092abe5eab4b62584a9291211e766c50974f2505c832528d942abce421c19bf3"
+    },
+    {
+      "path": "ev/synthetic-raw/role-6-boundary_control.bin",
+      "bytes": 4096,
+      "sha256": "96629068c638663cf36be7034c9da39540079bc0a3d76b4c51327065d3a46feb"
+    },
+    {
+      "path": "ev/synthetic-raw/role-6-r105_time_control_rechecked.bin",
+      "bytes": 4096,
+      "sha256": "c06f9349bf7665f936dfaab5d446be61f72e478b557874224b1d7a46fae2d4b4"
+    },
+    {
+      "path": "ev/synthetic-raw/role-6-read_count_excess.bin",
+      "bytes": 4096,
+      "sha256": "5f198fa3c17c163f5fed0de6b643def5e4b4f56865f1c320b14005c8be2e96cc"
+    },
+    {
+      "path": "ev/synthetic-raw/role-6-retry_count_excess.bin",
+      "bytes": 4096,
+      "sha256": "f9cfaee2a00a3feed5c609b744f455feed40daa169523b62abc36db69d7e78e1"
+    },
+    {
+      "path": "ev/synthetic-raw/role-6-u64_max_retry.bin",
+      "bytes": 4096,
+      "sha256": "1ca674cb19b13351211d68be1eefe08d9733631fc29a2f9b8fb8160fde3df456"
+    },
+    {
+      "path": "ev/synthetic-raw/role-7-boundary_control.bin",
+      "bytes": 4096,
+      "sha256": "c741de34ecb8f940ddbd3ee320210197960936b3c8a4b43f9a138adc169ee316"
+    },
+    {
+      "path": "ev/synthetic-raw/role-7-r105_time_control_rechecked.bin",
+      "bytes": 4096,
+      "sha256": "21b2f144bd828c16bd8fda8a5b5e339c59e0837067634fc66ed455fb28ae77ec"
+    },
+    {
+      "path": "ev/synthetic-raw/role-7-read_count_excess.bin",
+      "bytes": 4096,
+      "sha256": "9edfba7206cd3e27bc2f862b6d30c6cd298ac608e4caf23eafa3e411becba37d"
+    },
+    {
+      "path": "ev/synthetic-raw/role-7-retry_count_excess.bin",
+      "bytes": 4096,
+      "sha256": "6642da0479d8d0ea534d2edf51c3b571307c93a2f38c234da062c4c2064d8727"
+    },
+    {
+      "path": "ev/synthetic-raw/role-7-u64_max_retry.bin",
+      "bytes": 4096,
+      "sha256": "93842b5d6d8d4447044554c174adeb905fdd750d9445d4e50bb9d03815b962c9"
+    },
+    {
+      "path": "ev/synthetic-raw/two-returns-trace.bin",
+      "bytes": 266240,
+      "sha256": "215a1814b27c293bdb5531738a72a0cfdb7b7a878fe601582d23cf812b20e642"
+    }
+  ]
+}
