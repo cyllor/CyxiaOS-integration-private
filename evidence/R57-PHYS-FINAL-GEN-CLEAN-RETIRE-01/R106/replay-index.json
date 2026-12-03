@@ -1,0 +1,83 @@
+{
+  "schema": "replay-index-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R106-PHYS-ROOT-BATCH-COMPLETION-CUSTODY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "f7f6abfe-ecec-832d-affd-4f6bda47f414",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "candidate_tree": "7f1ac862ca829d19b94a223efedc18e8ea697825",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 9.1 SEC-M03/M06/M14",
+    "F08 SEC-D04/D14 DEC-03",
+    "F12 7.5.1/7.5.1.1/7.5.2/7.5.6"
+  ],
+  "integrable": false,
+  "new_production_patch": false,
+  "existing_r84_patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+  "existing_r84_index_commit": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+  "existing_r84_index_path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json",
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate ASCII chunks in order, no separators, then base64 decode",
+    "length": 10248,
+    "base64_length": 13664,
+    "sha256": "6a0b8d3dcd412fccdd28e2206184bcaa1f2cf37e8180ce4f5048baa75d8f81e4",
+    "ref": "d90f071a0951674572a6cea90d855220a7d85fd5",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R106/chunk-00.b64",
+        "sha256": "06bebf02f620e53c7c177de3090f0879e7f6389698376db80042e0f2211e79c2",
+        "git_blob": "b82e9eb750a7d018c06a41d6e308a6991368d766",
+        "length": 3000
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R106/chunk-01.b64",
+        "sha256": "f40ed97944429a34933ab32d442ddbfd5bf311b29f04bc262884e7540cea16ab",
+        "git_blob": "e10126169e375665080e4b02efea08d92320880b",
+        "length": 3000
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R106/chunk-02.b64",
+        "sha256": "b66259dde9e615785aa81b785c5e8ca99e7ee2c3730ac40d64600bb217ba808f",
+        "git_blob": "c3bb24d42ecbff245e2d1558885a6fe6770b93ca",
+        "length": 3000
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R106/chunk-03.b64",
+        "sha256": "0255c48f876e038fa88a7438c828844d5a142509e7f3e59554cb785e801d7b72",
+        "git_blob": "c435e3de630bfd73ca6c7651d73c218fb799c811",
+        "length": 3000
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R106/chunk-04.b64",
+        "sha256": "45f6d3be92e34553d4a185ab73b1edf86945466e494d78297f993801d8800e10",
+        "git_blob": "0c166c85c0e8725072337bf768b534ae20529507",
+        "length": 1664
+      }
+    ]
+  },
+  "tests": {
+    "base": 55,
+    "candidate": 63,
+    "external_each": 15,
+    "new": 2,
+    "failed": 0,
+    "ignored": 0,
+    "base_exit": 0,
+    "candidate_exit": 0,
+    "coverage_exit": 0,
+    "RED_GREEN": "NOT_APPLICABLE",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "coverage_sha256": "dcc9ea768cc106abfc3322a2da3e7a98c72ec6e7d8adf85775bf6011ed0a9a64",
+  "full_attachment": {
+    "bytes": 40408,
+    "sha256": "6a251fd1b249f11abb0e91ac7f6d0f4dedac2331bb529048f2abcd7f9e751104"
+  },
+  "limitations": "Artificial restricted 32-page and 2-page host inventory; injected generations; simulated callbacks only; synthetic external counter is not real F12 quota; no new production code, no hardware. Source review only. Full attachment includes existing patch and full coverage JSON, not duplicated here. Preserve prior candidate and await main integration and paired authority assignment."
+}
