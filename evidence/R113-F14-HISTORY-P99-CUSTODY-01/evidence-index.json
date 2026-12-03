@@ -1,0 +1,28 @@
+{
+  "package_id": "R113-F14-HISTORY-P99-CUSTODY-01",
+  "classification": "COMPLETE_SYNTHETIC_SEED_MASK_SUBPACKAGE_AND_HISTORICAL_INDEX_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "base_sha": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "source_artifact": 15710717877,
+  "archive": {
+    "format": "concatenate base64 parts in order, decode, tar.xz",
+    "length": 3060,
+    "sha256": "217a28a65a0ac931bc035d40e37af199e229fabad4131cd859bbf9b768536e59",
+    "members": 5
+  },
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "length": 2800,
+      "sha256": "aaf33c00703b7183db79a6ce5e117ca26263911760ae5273a430f642aab0ade9",
+      "blob": "d4fffe8182e65907d24a9fbd70834e2e19c49d0f"
+    },
+    {
+      "path": "part-01.b64",
+      "length": 1280,
+      "sha256": "283b52497b8679bf8cb05751bc48744e10696c12c8a5162d29a942ec3cc466b0",
+      "blob": "b3f6ff8c40c1bb1f8b0719de07694e0d26ccc28b"
+    }
+  ],
+  "limits": "Five-seed synthetic control complete; historical aggregate index only. Full historical archives and regression log not included remotely. No production patch or formal closure."
+}
