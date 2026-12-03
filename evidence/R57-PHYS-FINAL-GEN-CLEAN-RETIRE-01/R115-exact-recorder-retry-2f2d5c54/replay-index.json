@@ -1,0 +1,79 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "evidence_id": "R115-PHYS-EXACT-RECORDER-RETRY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "ffecca19524f8133587585325c747298a4b6715f",
+  "base_tree": "5af80b43230d93ed1b6cb0913cf56183f2dbd6da",
+  "candidate_tree": "2f2d5c54c1f357ca8f83106b7cec4e065fb3610e",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "diagnostic_only": true,
+  "integrable": false,
+  "status": "HOLD",
+  "new_production_patch": false,
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate parts then base64 decode",
+    "bytes": 8616,
+    "sha256": "f25e2bf76c2945b940d343fd325a23c15def189c13222263596727c3cacfcddc",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R115-exact-recorder-retry-2f2d5c54/part-01.b64",
+        "bytes": 2872,
+        "sha256": "8c649068023061186b5545c73487d8c3f61e57c727780f443a948da86e18b3a7",
+        "blob": "507973c76f8e42bce166e1907e9e0104e959811a"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R115-exact-recorder-retry-2f2d5c54/part-02.b64",
+        "bytes": 2872,
+        "sha256": "d0c94ea44c701ae97a5354c0e6d17e55ca7bdeb96ea1126c28e1d6955a01309a",
+        "blob": "d8e8e95eba580e83e30bec7004676d01390dd997"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R115-exact-recorder-retry-2f2d5c54/part-03.b64",
+        "bytes": 2872,
+        "sha256": "a084b3bcc828e125bcfdfb6ab5088d0b0cf53156841c8e22415343112d761f40",
+        "blob": "5a6af35f86bda233508c34fee8aed075fe5e7c63"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R115-exact-recorder-retry-2f2d5c54/part-04.b64",
+        "bytes": 2872,
+        "sha256": "83d95cbee65269525ce80780a47a88a587b37ececac85e78a3e26ad6c2dda7b0",
+        "blob": "fea380b6c3c743adb83eeebcef51cc263a32d514"
+      }
+    ],
+    "verified_commit": "bd6fad6fb686be16f0ea035e8eb1f38580110019"
+  },
+  "patches": [
+    {
+      "bytes": 39640,
+      "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+      "ref": "4d91731e4b279185b8ef64b01c714aec9d35556e",
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/replay-index.json"
+    },
+    {
+      "bytes": 7249,
+      "sha256": "0851f40f282b46f273978f31e0cd88d67cf8bb75e80601ad7bf6e1840d8a41f9",
+      "ref": "1dd78133677df0e1717f0cca87e1dbdb2e4fbf72",
+      "path": "checkpoints/29b710ad-7870-8332-af3c-2eeb9adcea32/r84-exact-increment.patch.gz.b64"
+    }
+  ],
+  "tests": {
+    "focused": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "components": {
+      "passed": 64,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "scope": "host test-only actual FramePool/PoolBridge with pre-mutation gate fault and simulated RevokeComplete; no actual VM or quota"
+  },
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "main_remaining": "Desktop partial-release continuation ownership and F12 paired contract; no automatic merge."
+}
