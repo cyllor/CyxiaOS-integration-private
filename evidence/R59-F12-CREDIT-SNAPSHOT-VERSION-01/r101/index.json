@@ -1,0 +1,71 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R101-F12-ENDPOINT-CREDIT-BINDING-BOUNDARY",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "322f88af-1eb8-8320-937b-437f819f5a9f",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "cb2b83b250b97c6263426e0ea128f8acb1d63998",
+  "base_tree": "0e31c714530670549f7b310bba8fd442fd7fea77",
+  "candidate_tree": "b07f0349703da0ae161a29da0d8243ff2a2bc106",
+  "diagnostic_tree": "ab46a54e675ebb76bfbe7931baadfd4f33a11549",
+  "latest_observed_head": "197793d02d4a38e59206546a6f984e8cde9cedda",
+  "head_delta": "3 commits, only platform-virt fdt.rs and tests/fdt.rs; dispatch blob unchanged; no tests on new head",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 5656,
+  "archive_sha256": "ae6348f81ea075618d3ba1c43b0f96780ac7e55009312e5d9f1cf60f4158bef9",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "9cd44ad824f4cab74b224ba2c05ae8056410d7c0290d035d3decad347bbbfbc7",
+      "blob": "a9f307f1aa65e8d3b331068e92b45d04ee0b4c5a"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "a4ed93f2daf3e0eb82cdc1686487faed2f2e04efb130239ddfd71463a61e71ec",
+      "blob": "7f814d626cf7932b96e23fda297a5da21d0ead68"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 1056,
+      "sha256": "e90331bbfc0869dfa666bc7b358b7dcd3f98ecc52b9357b3ef571371c254a0b9",
+      "blob": "d6f7124c9c8036305b20ea774019028c46f6dbe9"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 7773,
+    "sha256": "6ed566420490745e35e7367352bcc5f89f5b06f80b2e5ff1326e3113b5888fec",
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "passed": 69,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "headroom": {
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "exit": 0
+  },
+  "note": "Append-only host diagnostics, intentionally invalid callback binding counterexample, not demonstrated native bypass; exact callback positive control. No new production patch, native or physical proof or formal closure. Concatenate parts by numeric suffix."
+}
