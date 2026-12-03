@@ -1,0 +1,141 @@
+{
+  "round": "R101",
+  "run_id": "946d3295-a970-832d-a960-e7aef9350a33",
+  "started_at": "2026-12-03T00:51:17.426378Z",
+  "recorded_at": "2026-12-03T01:01:01.887478Z",
+  "prior_checkpoint": "ce54ed39-9e2c-8324-95d7-29d1304ad1b7",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "historical_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "initial_head": "197793d02d4a38e59206546a6f984e8cde9cedda",
+  "development_head": "6efe1b5db43ca7a246b7a601345338c641642cd4",
+  "development_tree": "36feed7dce1382e0191f1bc8b836a5e7ba4c4b10",
+  "target_head": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "l1_merged": [
+    186
+  ],
+  "l2_merged": 0,
+  "l3_closed": 0,
+  "new_production_patch": false,
+  "new_native_runs": 0,
+  "dispatch": {
+    "pr": 186,
+    "ci": 47000949211,
+    "success": 7,
+    "preimages": 8,
+    "local_tests": 143,
+    "initial_import_error": 1,
+    "active_packages": 19,
+    "exclusive_paths": 72,
+    "combined_dag_edges": 64,
+    "scope": "dispatch only; R91 extended, R44 parked; partial D7 candidate HOLD"
+  },
+  "guard": {
+    "pr": 185,
+    "head": "f6cddf60333194cc6fc819bfcbe5a3f41a08c0b7",
+    "tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+    "state": "DRAFT_PENDING_FRESH_CI",
+    "red_failed_subtests": 7,
+    "green_tests": 144,
+    "actual_graph_packages": [
+      32,
+      29
+    ],
+    "proof_limit": "Two synthetic truncated transcripts containing three required packages pass; no independent completeness claim."
+  },
+  "ci": {
+    "47000874491": "first 5 success/2 failure; retry completed 7 success",
+    "47007092350": "5 success, patched QEMU running, summary not returned",
+    "47007231834": "3 success, 3 running, summary not returned",
+    "47007225290": "4 success, 2 running, summary not returned"
+  },
+  "design": {
+    "original_sha256_verified": 19,
+    "docx_members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "artifacts": [
+    {
+      "id": 15670695457,
+      "sha256": "a31d9fd870ca46414bfbf664a7272f8f428f4a9a17ed29d220d4a18ff870f8af"
+    },
+    {
+      "id": 15671005493,
+      "sha256": "2e33fea4c168a576f0f26dbfd30b2312b9bdc0590952a8fd144e863f0eef6b74"
+    },
+    {
+      "id": 15669741672,
+      "sha256": "b0fa9f0ffee23f5363479c645334cf15b135bf3323aac6a5d7b95af8b96c0b05"
+    },
+    {
+      "id": 15669008339,
+      "sha256": "3482c06d6efb082fd7a3488df26cd7c270a36228d5d53b2f984215eafe871ddc"
+    }
+  ],
+  "private_handoffs": [
+    {
+      "package": "R86-SINGLE-REDO-PRIMITIVES-01",
+      "ref": "8e7d3b4c6b3529406c025045d384c87343bcebaa",
+      "files": 5,
+      "bytes": 249929,
+      "patch_sha256": "120dce02495ac591d8f59ddd410e7b8f2aa123feee2152e6150ad56b6b58ddca",
+      "preimages": 14,
+      "new_absences": 2,
+      "state": "HOLD_DO_NOT_APPLY",
+      "replay": "NOT_RUN"
+    },
+    {
+      "package": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+      "ref": "1c5b7935d84d03e74ffb9822d42b3d073983df33",
+      "parts": 3,
+      "bytes": 5656,
+      "sha256": "ae6348f81ea075618d3ba1c43b0f96780ac7e55009312e5d9f1cf60f4158bef9",
+      "state": "HOLD",
+      "replay": "NOT_RUN"
+    }
+  ],
+  "f14": {
+    "offline_review_exit": 0,
+    "uart_frames": 69,
+    "boot_lock_ns": 46256,
+    "boot_irq_off_ns": 65872,
+    "target_lock_ns": 7744,
+    "policy_lock_overruns": 4,
+    "policy_lock_max_ns": 14012032,
+    "budget_verified": false,
+    "full_authority": false,
+    "physical": "NOT_RUN"
+  },
+  "trace": {
+    "strict_exit": 0,
+    "unchanged": true,
+    "cluster_paths": 89,
+    "cluster_deleted": 0
+  },
+  "limitations": [
+    "direct Git DNS exit 128",
+    "local Rust/Cargo/QEMU runtime not restored; no new local Rust/native run",
+    "Python import error corrected",
+    "one broad search timed out, narrow scan succeeded",
+    "remote new-file lookup returned 404, local absence verified",
+    "private handoffs hashed but not independently replayed",
+    "F12/IPC static audit only, no native bypass established"
+  ],
+  "local_evidence": {
+    "name": "CyxDev-R101-evidence.zip",
+    "bytes": 85188,
+    "sha256": "31487f3e88d53cf94067ab9dd89a5967a219bbe26bb28d7687906586081c3cee",
+    "verified_members": 25,
+    "full_record_sha256": "35fa61a4f618e2d5af58265a5fdbd3a5fa6918113af0996a56e189ce92f60f97",
+    "cross_task_access": "not independently confirmed"
+  },
+  "next": [
+    "consume #185 fresh CI",
+    "D7 eight-file dispatch effective",
+    "R86 preserve HOLD and address source provenance/archive errors",
+    "coordinate exact F12/IPC credit identity and existing native authority",
+    "continue cluster removal and physical performance proof"
+  ]
+}
