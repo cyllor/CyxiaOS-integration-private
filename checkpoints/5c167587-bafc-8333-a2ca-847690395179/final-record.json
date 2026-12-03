@@ -1,0 +1,131 @@
+{
+  "round": "R107",
+  "date": "2026-12-03",
+  "run_id": "5c167587-bafc-8333-a2ca-847690395179",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "immutable_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "dev": {
+    "head": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+    "tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+    "ci": 47046839939,
+    "ci_success": 7,
+    "source_artifact": 15690568554,
+    "source_zip_sha256": "515552ef761ddf9640601343e178f301a2bfb07f932fef74bffd603fef31e159"
+  },
+  "target": {
+    "old": "7caaa797550005b1ef6eec6035a6e6f02f84638a",
+    "head": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+    "pr": 192,
+    "source_pr": 190,
+    "candidate": "0d2eaccbb681cf62040c17e65cbe76adc16bcaa8",
+    "tested_merge": "c782fefdc236c9cc70f2229c39e2579daa7e4bca",
+    "tree": "3b2da24044bd9a61154b7eca18fff209cc18e07e",
+    "ci": 47055167003,
+    "ci_success": 3,
+    "artifacts": [
+      15694588281,
+      15693927626,
+      15693508710
+    ],
+    "postmerge_push_ci": "not found",
+    "scope": "evidence tool only",
+    "local_subset_red": 1,
+    "local_subset_green": 0
+  },
+  "design": {
+    "fixed_file_sha256_matches": 19,
+    "docx": 16,
+    "docx_members": 400,
+    "verified_block_positions": 984,
+    "tables": 129,
+    "heading_index": 218,
+    "stable_ids": 127,
+    "original_index_sha256": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+    "original_review_sha256": "c46b9170539b1b75f2890f91847c0334b254fc69a1d406fd4364db17e3f78140",
+    "original_map_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5"
+  },
+  "d07": {
+    "package": "R107-MAIN-D07-DUE-REARM-GUARD-01",
+    "status": "HOLD_NOT_INTEGRATED",
+    "path": "crates/kernel-core/src/control_plane/d07_owner_v0199.rs",
+    "preimage": "26afa7dca80c3182d3d2f3d07e0b4853e19ee118",
+    "candidate_blob": "a7693b0bf408225b8eb463dbab38f63d71745cc5",
+    "candidate_tree": "790ef9a10449c41752559cc1658e02527fd06335",
+    "patch_commit": "2b3ad9d9baad7fc4ece4a3ff79a32cdc4f6c3b45",
+    "patch_path": "checkpoints/5c167587-bafc-8333-a2ca-847690395179/d07-candidate.patch",
+    "patch_sha256": "9d112227a37cf17c1256ed16786800f02f008f64204c9dcd91716eec259208f0",
+    "patch_bytes": 2742,
+    "green_log_commit": "d90a5da766e397511b0084e647267980ed99ed8b",
+    "green_log_sha256": "5dc44d317674d0d07e1394f7bb2c5044254d65196b8f6d12d83d698e921d9b19",
+    "red": {
+      "passed": 7,
+      "failed": 1,
+      "exit": 101,
+      "sha256": "6ff7b8351243a016e1bb41c27410b0a651edb8b45748195fc279887e13cf7e8c"
+    },
+    "green": {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "full": {
+      "passed": 770,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0,
+      "sha256": "30aa38cc67d2d18342d895b8abd5018b0d78beb08ad59317d414af3bd0853746"
+    },
+    "arm_check": 0,
+    "x86_check": 0,
+    "arm_fixture_build": 0,
+    "elf_sha256": "dfb90a323734142d9557da6242ad5b59d44d810db51ade3c181c34914eadbbc4",
+    "qemu": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "commands": [
+      "cargo test --locked --offline -p cyxia-kernel-core --lib d07_owner_v0199",
+      "cargo test --locked --offline -p cyxia-kernel-core --lib",
+      "cargo check --locked --offline -p cyxia-kernel-core --target aarch64-unknown-none-softfloat",
+      "cargo check --locked --offline -p cyxia-kernel-core --target x86_64-unknown-none",
+      "cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --no-default-features --features v0199-epoch-disk-selftest"
+    ],
+    "remaining": "programming callback may cross due time; prove atomic backend acceptance and retain old obligation; signed production registration not wired. No ABI/schema/budget change.",
+    "core_archive_sha256": "54c8fb3a0f5f170b0d50bec3bbeffc33ef96f402cdc5fa05f170386b9fd8de28",
+    "core_archive_private_persistence": "not verified; patch and GREEN log separately persisted"
+  },
+  "d7_followup": {
+    "status": "READ_ONLY_SCOPE_REVIEW_NOT_ACTIVATED",
+    "package": "R91-FS-D7-FREEZE-CUSTODY-01",
+    "additional_files": {
+      "crates/kernel-core/src/security/file_fsync_v1.rs": "15b2bc06300b530ab194b454d768cce3d2614bc1",
+      "kernel/src/arch/aarch64/production/signed_business/file_owner/durable.rs": "e8dec51b41f2ef47f448c25a9c25752aeedb7d8e",
+      "crates/kernel-core/src/security/file_service_v4/namespace.rs": "c2a225bf5478c5833282e9a261232da6b4fc6818"
+    },
+    "historical_overlap": "R69 integrated candidate only; R44 parked",
+    "required": "same FILE_AUTH and durable writer, discriminate new admission vs exact admitted in-flight completion, retain UNKNOWN, no blanket bypass of writes_open; coordinate ACK/retire paths, independent negative tests. No expanded whitelist in effect."
+  },
+  "formal": {
+    "L1_merged": 0,
+    "L2_merged": 1,
+    "L3_closed": 0,
+    "strict_coverage_exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "G0": "FAIL digest mismatch; awaiting review",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "legacy_cluster_files": 89,
+    "deleted_this_run": 0
+  },
+  "limitations": [
+    "Direct Git DNS failure; actual source artifact restored",
+    "initial D07 RED compilation timeout; retry exit 101",
+    "L2 local imports initially missing; corrected exact target subset; full target CI separately",
+    "No new local QEMU or hardware run",
+    "No new signed production path or dev merge",
+    "private full log bundle cross-task access not verified"
+  ],
+  "next": "Complete D07 backend crossing proof, D7 sole authority scope coordination, F12/F13 paired reservation, TCP integration, D15 native wiring and actual cluster removal; retain all gates."
+}
