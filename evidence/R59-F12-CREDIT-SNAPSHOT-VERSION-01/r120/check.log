@@ -1,0 +1,15 @@
+versions:82: stable &= shard_version(i)? == *seq;
+versions:43: if *seq != shards[index] {
+snapshot:65: struct CaptureStamp {
+snapshot:40: struct Row {
+snapshot:397: pub fn frozen_for_owner(
+scope:69: pub struct TrustedRegistrationScope {
+native:86: struct Sample {
+native:114: struct Plan {
+native:1081: stage: Stage::Prepared,
+native:1039: action_count: 1,
+native:1260: || !sample.matches(setup.observe(now).map_err(rpc_error)?)
+desired:333: verify_all(&stage[..count])?;
+anchors=12; four inspected records lack a named F12 shard-version binding
+conditional cases=16; naive refresh would accept 14 cases with foreign related-shard progress
+No new quota grant; no kernel execution; exact-chain check is necessary only, not a sufficient publication proof.

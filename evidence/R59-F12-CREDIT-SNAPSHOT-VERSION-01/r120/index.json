@@ -1,0 +1,25 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R120-F12-PREPARE-VERSION-EVIDENCE-REVIEW",
+  "state": "READ_ONLY_DIAGNOSTIC_NOT_NEW_CANDIDATE",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "bac58aea-76b0-8330-8544-7675c55e93ad",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "78af643ff45624c24ff984471fbea38f41cfed7f",
+  "base_tree": "cf8b1f55ba5a89defa89ff08b91323ce41b221f2",
+  "dispatch_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": ["F12 7.3", "F12 7.5.1.1", "F12 7.5.3", "F12 7.5.3.1"],
+  "source_artifact": 15759050111,
+  "source_artifact_sha256": "77a82ecdcae463e28625d82dc32dc09d6b65efd1fa50f9c928eb0f34752f00c2",
+  "source_tar_sha256": "034a20c79e99c59f74396dc19ea794e26324c77850f13af1f211ed7bf6d99888",
+  "command": "python -B check.py <exact unpatched source>",
+  "exit_code": 0,
+  "files": [
+    {"path": "check.py", "bytes": 2965, "sha256": "1c027dae58e01042c5890c2b9e0468c177f12545dfd05832bd8bf0bdb58c8647"},
+    {"path": "check.log", "bytes": 755, "sha256": "e0aa83589a959d9d5d5a745a5d5529e17bae2ff0b3bd47bcbda05b0f74b119dd"}
+  ],
+  "coverage": {"command": "python -B tools/acceptance_coverage.py --strict", "exit_code": 0, "bytes": 84544, "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a", "prior_identical_log": "51f6a23363ae161c5d4f28643691e2488900aafe:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log"},
+  "prior_candidate": {"reference": "9cefce7a0e59197719c781460fe9bc7069119ebb:evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json", "state": "HOLD; index reread only; complete patch not replayed"},
+  "limits": "Source anchors and conditional version arithmetic only. D01 single-action native path is not evidence of complete F12 PREPARE/PUBLISH. No actual foreign-write acceptance established. No Rust, native or physical test, no new authorization or code change."
+}
