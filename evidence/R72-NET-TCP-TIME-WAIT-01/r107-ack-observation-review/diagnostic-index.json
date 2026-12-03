@@ -1,0 +1,78 @@
+{
+  "package_id": "R107-NET-ACK-OBSERVATION-REVIEW-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "dispatch_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": "F07 2.4.1/8.10/8.12, SEC-N08/N10/N11, fixed network subset and challenge ACK; F08/F13/F15 custody and proof",
+  "archive": {
+    "name": "R107-NET-ACK-OBSERVATION-core.tar.xz",
+    "bytes": 8800,
+    "sha256": "eea38f4fdc9ab5f02861d3bba1670260ca362a21b153b97c689c65a11a832ff9",
+    "parts": [
+      {
+        "path": "core.part.00",
+        "blob": "effea3c2c679465499c43fe7870bf36e0933f279",
+        "sha256": "1bef2c579f77206d96c9df079e7c31dea1af1215be4fb87a19c0eb29d039e98a",
+        "bytes": 2200
+      },
+      {
+        "path": "core.part.01",
+        "blob": "52a8adcad92974873e4c4be1dd8137c0831647f7",
+        "sha256": "d15f67bc57ad229513ba1ce7ddda72b4b63439af79d197df0aea5e198ca45955",
+        "bytes": 2200
+      },
+      {
+        "path": "core.part.02",
+        "blob": "494b7a5e4c82665c928e7178e6e9e217058363c5",
+        "sha256": "c83b29377dc9483c7de86958030a35cb3ee05debd170dc7fed154eb932d4739e",
+        "bytes": 2200
+      },
+      {
+        "path": "core.part.03",
+        "blob": "2b7032e15633c04005c353a50142a6810969be72",
+        "sha256": "a9684d6e66e5799c01d122140261bcfa8c97bade6e12791ffc592ffc054e6b40",
+        "bytes": 2200
+      }
+    ]
+  },
+  "probe_sha256": "43d46b2b7494e95d7255ef721b5d0994b09445586abf8044e2a457aa59aaf924",
+  "results": {
+    "local_probe": [
+      2,
+      1,
+      101
+    ],
+    "repeat": [
+      2,
+      1,
+      101
+    ],
+    "baseline_network": [
+      88,
+      0,
+      0
+    ],
+    "python": [
+      287,
+      0,
+      0
+    ],
+    "local_core": "TIMEOUT_NO_EXIT",
+    "existing_ci_sec_n13": [
+      13,
+      0
+    ],
+    "ci_scope": "exact baseline only",
+    "green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "cross_isa": "NOT_RUN",
+    "model": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limits": "No production files modified. Existing RTT observer publishes fresh valid sample for invalid ACK; no current local AI application proven. Existing core verdict and budget lack observed production callsite. Per-socket spacing control passes; no global native proof. Core archive includes complete repeat raw log, probe, authority audit, arithmetic, CI excerpt, handoff and script; full review archive SHA256 2085e64977c5f61737c8e1fb63739e1d794ba0c7ac47458d7abe4d06eb81a0e0. No authorization or formal closure."
+}
