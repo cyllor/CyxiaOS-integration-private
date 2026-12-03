@@ -1,0 +1,77 @@
+{
+  "schema": "cyxia-network-diagnostic-evidence/v1",
+  "package_id": "R101-NET-RESETTING-ENTRY-CUSTODY-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "a2c97386-2248-8333-9f6b-f758b80dec45",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6efe1b5db43ca7a246b7a601345338c641642cd4",
+  "base_tree": "36feed7dce1382e0191f1bc8b836a5e7ba4c4b10",
+  "candidate_tree": "0c380983523e084410a6ba478ff57cd13edeff9f",
+  "ledger_blob": "5fcc5156360ed97248141137e947e23f65adf30b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 main 2.4.1/8.12 SEC-N10/N11",
+    "F08 SEC-D04",
+    "F13 UNKNOWN custody",
+    "F15 Judge-N"
+  ],
+  "integrable": false,
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 10384,
+    "sha256": "c68070dd12e47019eafd76c1aff281579b8aee24898308606622b7abbc33d3a0",
+    "members": [
+      "r101-full-candidate.patch",
+      "r99-direct-red.log",
+      "direct-green.log",
+      "r99-base-red.log",
+      "handoff.json"
+    ],
+    "parts": [
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r101-resetting-entry-custody/part-00",
+        "bytes": 2000,
+        "blob": "d04c80493266d73e5cf9e58abe0d49340993df06",
+        "sha256": "98c13cbd398512745cd61d718cc3cf0e0b80b9f11e4d729a002d2dfac836c890"
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r101-resetting-entry-custody/part-01",
+        "bytes": 2000,
+        "blob": "73168df7f2fa5d0a0132c57b00aecc0f0ec70b53",
+        "sha256": "a9108fef7c34fe0fd67970960d6fbf75d7bf8666e743e423f3e50287218abbfe"
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r101-resetting-entry-custody/part-02",
+        "bytes": 2000,
+        "blob": "e61f98953e3e0265b64daea0beeb8a4db7244311",
+        "sha256": "6284b890fe9293fc64a6def1d85e6da74714834eecab10d20b8309247ee282e9"
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r101-resetting-entry-custody/part-03",
+        "bytes": 2000,
+        "blob": "c2eded12be51257655f5da319eb5663551404329",
+        "sha256": "6356952163138f94f173d8581933133a3b5b89ba545f647f95c029c80ba30087"
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r101-resetting-entry-custody/part-04",
+        "bytes": 2000,
+        "blob": "f2f7de2abd8bb4a4091252c0dc1ecc99abe970d9",
+        "sha256": "76ff598f9db78b4f72dbd242f6e9203cab3a769ad2644bc7e869670306c178ca"
+      },
+      {
+        "path": "evidence/R72-NET-TCP-TIME-WAIT-01/r101-resetting-entry-custody/part-05",
+        "bytes": 384,
+        "blob": "10f878c14aed4ac38b62893f9f0408b6f1a91b31",
+        "sha256": "160beceae848f81e2166322930deff3c5e14117e9c2ec505c656d048c7e65d73"
+      }
+    ]
+  },
+  "patch": {
+    "file": "r101-full-candidate.patch",
+    "bytes": 22732,
+    "sha256": "1f870c0400c582aae326470a16908792b9f68fa68456bac156aa6dbe2b598173"
+  },
+  "reconstruction": "fetch each binary file as base64, decode separately, concatenate in order, verify sha256 then extract; full patch replaces R99 only for review, do not apply both",
+  "limits": "Minimal private archive contains complete patch and raw directed RED/GREEN logs only. Full regression and QEMU raw logs are in local review archive, not private. Full signed Resident/native directed fault/physical/model proof NOT_RUN; R73 full TIME_WAIT and ACK/RST unresolved. Not an authorization."
+}
