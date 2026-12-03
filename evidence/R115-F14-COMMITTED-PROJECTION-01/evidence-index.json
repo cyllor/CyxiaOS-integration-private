@@ -1,0 +1,43 @@
+{
+  "package_id": "R115-F14-COMMITTED-PROJECTION-01",
+  "classification": "SYNTHETIC_COMMITTED_PAIR_DIAGNOSTIC_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "c4320a86043a503d72635c38bb6515c4a07ed68f",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "production_patch": null,
+  "formal_closures": 0,
+  "archive": {
+    "encoding": "base64 concatenated tar.xz",
+    "bytes": 9752,
+    "sha256": "07a5cc7ee887532ff07b105948d01134068197e079326b84e0bdbb4bbc895b2f",
+    "members_with_manifest": 15
+  },
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "bytes": 3200,
+      "sha256": "cc9f1d5f5eef53db01ef24e8a0ec3ce1570bcc06db47aea3904cf2b5c6a237af"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 3200,
+      "sha256": "2ef56524edbbc4579084b044303d1f287473aba3e29377d8d7ddce6303c01b79"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 3200,
+      "sha256": "db48da72c764b00133ba970677046cf0e01d71bfc433fa2baa6ffd34856feeac"
+    },
+    {
+      "path": "part-03.b64",
+      "bytes": 3200,
+      "sha256": "999b40bd3878c4dbe7d972cc3d389e4c379abbc5724cef291600ba3222d5d91f"
+    },
+    {
+      "path": "part-04.b64",
+      "bytes": 204,
+      "sha256": "ead3e40203bc9404f4f6cfb02817c32e71882be1760695c788b2c1a4bfeaa4b5"
+    }
+  ],
+  "limitations": "No full trusted capture/reward chain, no production edit, no native run, no physical proof. CI raw logs and historical tests not included in this subpackage."
+}
