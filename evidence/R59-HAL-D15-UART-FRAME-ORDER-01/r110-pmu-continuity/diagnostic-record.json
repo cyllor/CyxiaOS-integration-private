@@ -1,0 +1,61 @@
+{
+  "package_id": "R110-HAL-D15-PMU-CONTINUITY-READONLY-01",
+  "parent_package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "7c02813b832b0da98a145603e05d5aca43b7b38c",
+  "tree": "fc55d6f392d3f00f57dbdddf53b42f2fbcfe61ff",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "owner_blob": "68bdb4470eb52075d7799d90814a0c3dfe8e8ec6",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 D15 §8.15",
+    "F11 raw D15 fields and real CPU accounting",
+    "F15 A08"
+  ],
+  "source_artifact": 15706884926,
+  "source_zip_sha256": "38f15dc8bc8051c72e3cc0bcb91055a417cf60598a12b50d3ab44cc5fc732c06",
+  "ci_run": 47083788394,
+  "ci_jobs_passed": 7,
+  "diagnostic": {
+    "commit": "3f1db599591fa10de3b020210ed93f95e7958f2e",
+    "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r110-pmu-continuity/pmu-probe-only.tar.xz.b64",
+    "blob": "a3d29dbe30f89360aa676e20a488918832c6ade4",
+    "encoded_bytes": 3160,
+    "encoded_sha256": "c6d53f7ab3a38a61b8c4bc00c84f74dc33364087a75d118fb224642c0a5ef4f1",
+    "decoded_bytes": 2368,
+    "decoded_sha256": "50beb146198dc14d2bbad1b85fd032f4f07a34f6d34eb76147792bc4df4592f9",
+    "probe_source_sha256": "be03e7bded5e694750bb3546845a05aef8a76918796bd631080ea373010ff810"
+  },
+  "replay": [
+    "Recover Rust/Cargo 1.95.0 and offline registry artifacts 15278195601,15277573558,15277982468,15278056906; verify inner checksums, install into isolated prefix, set CARGO_HOME and CARGO_TARGET_DIR.",
+    "CARGO_PROFILE_DEV_PANIC=unwind cargo build --locked --offline -p cyxia-kernel-core --lib (exit 0)",
+    "rustc --edition=2024 --test pmu_probe.rs -L dependency=$D --extern cyxia_kernel_core=$CORE_RLIB --extern cyxia_contracts=$CONTRACTS_RLIB -o pmu_probe (D=target/debug/deps; exit 0)",
+    "./pmu_probe --nocapture --test-threads=1 --skip cross_turn_counter_continuity_contract_red (exit 0, 3 pass)",
+    "RUST_BACKTRACE=0 ./pmu_probe --nocapture --exact cross_turn_counter_continuity_contract_red (exit 101, 1 failure)"
+  ],
+  "observed": {
+    "cross_turn_regressions_accepted_as_cpu_observation": 36,
+    "monotonic_controls_pass": 12,
+    "within_turn_regression_rejected": 4,
+    "platform_regression": [
+      71,
+      72,
+      71
+    ],
+    "x86_python": 39,
+    "full_core": "TIMEOUT_BEFORE_RESULT",
+    "production_green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "production_changes": 0,
+    "formal_closures": 0
+  },
+  "interpretation": "Injected same-core counter reset between pumps is accepted by actual Owner even though it rejects regression inside a single pump. Proposed continuity assertion only. No actual physical or QEMU PMU reset observed; no production authorization bypass shown. Native wrapper and main-owned accounting contract must prove continuity or mark invalid measurements, preserve existing custody; no new authority.",
+  "local_full_archive": {
+    "bytes": 49300,
+    "sha256": "c978831a12007352d1a79fb9dc227cb83f42dab1bdf9642808ae8b60797d512c",
+    "private_transfer": "not transferred in full"
+  },
+  "integration": "HOLD_READONLY_DIAGNOSTIC_NO_PATCH"
+}
