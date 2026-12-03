@@ -1,0 +1,78 @@
+{
+  "run_id": "94a0d667-38cc-832d-b589-276ac61b8f92",
+  "previous_run_id": "4bfa941a-f39c-8322-a9ea-e2ee27a01690",
+  "started_at": "2026-12-03T18:52:54.257362Z",
+  "observed_at": "2026-12-03T19:04:28Z",
+  "phase": "PR_CI_PENDING",
+  "scope": "V0.30.2 DRAFT",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verified_payloads": 37,
+  "docx_parsed": 13,
+  "docx_remaining": [
+    "F04",
+    "F05",
+    "F06"
+  ],
+  "original_stable_ids": 127,
+  "v302_ids": 32,
+  "development_head": "78af643ff45624c24ff984471fbea38f41cfed7f",
+  "development_tree": "cf8b1f55ba5a89defa89ff08b91323ce41b221f2",
+  "target_head": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "common_ancestor": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "verified_source_artifact": 15759050111,
+  "verified_source_sha256": "77a82ecdcae463e28625d82dc32dc09d6b65efd1fa50f9c928eb0f34752f00c2",
+  "candidate": {
+    "package_id": "R120-V302-TRANSITION",
+    "commit": "30edefa261755da17634d10e39a68fb23918f645",
+    "tree": "60ccd7bde29b8c03fb2f0cd729e8636edd334fd8",
+    "pr": 206,
+    "ci": 47180815524,
+    "ci_status": "IN_PROGRESS at readback",
+    "state": "DRAFT",
+    "design_files_added": 38,
+    "other_files_modified": 2,
+    "ledger_sha256": "218a37098a667fe5b19a7516d757fc3ae1aa104ba91bc20c24f65c3fc930385a",
+    "ledger_patch_sha256": "932d286704b6d101866856b7ae0fc2b9e08d882b1f373cdca873e330a458bf86",
+    "validation": "local assertion script exit 0; exact local and remote trees equal; 84 packages and 65 DAG edges preserved, 18 old grants parked in candidate only, zero new grants; scoped diff --check exit 0"
+  },
+  "workers": {
+    "enabled": 15,
+    "old_design_prompts": 14,
+    "config_changes": 0
+  },
+  "legacy_checks": {
+    "g0_exit": 1,
+    "g0_error": "normative source digest mismatch; one of eight source hashes differs: tools/v0199-required-proof-inventory.json",
+    "coverage_exit": 0,
+    "acceptance_credit": "none under V302"
+  },
+  "wx": {
+    "source_tree": "e22883cfc890dc23df43d9bb6764ae5a036765c4",
+    "patch_bytes": 10141,
+    "patch_sha256": "4a6c3f1f9a86f4f44d4bcbb02e47b0bad5b1dfa9c1927030c2a5381adf2d9f41",
+    "apply_check_exit": 0,
+    "tree_match": true,
+    "hal_report_run": "4110c1c7-460c-832b-a6bc-8662142e5524",
+    "hal_raw_archive": "unavailable through current cross-task search",
+    "new_runtime": "NOT_RUN",
+    "state": "HOLD"
+  },
+  "new_l1_merges": 0,
+  "new_l2_merges": 0,
+  "new_l3_closures": 0,
+  "blockers": [
+    "old specialist configurations and grants incompatible with V302 until migration",
+    "G0 formal review and G1 freeze incomplete",
+    "HAL cross-task raw native evidence not accessible",
+    "new build/runtime tests not run; local toolchain not restored",
+    "PR206 mandatory CI pending"
+  ],
+  "next": [
+    "read back PR206 exact tree and CI; do not merge if missing or failed",
+    "review F04-F06 original OOXML and remaining contract clauses",
+    "reconcile current authority/capability/profile and CPU eligibility contracts before new assignments",
+    "retrieve full HAL native evidence and revalidate W^X against V302",
+    "continue independent single-device cluster retirement after dependency and grant review"
+  ]
+}
