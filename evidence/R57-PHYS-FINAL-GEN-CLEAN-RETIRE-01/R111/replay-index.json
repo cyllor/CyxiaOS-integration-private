@@ -1,0 +1,139 @@
+{
+  "package_id": "R111-PHYS-R84-CORE-W14-REVALIDATION-01",
+  "parent_package": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "date": "2026-12-03",
+  "repository": "cyllor/CyxiaOS",
+  "base_head": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "base_tree": "6d6a4753e52ec5d235d2fd0068b4ee39f4c4eadb",
+  "candidate_tree": "dff441dd24f6466650801b44f4e85e5b49048f4e",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 SEC-M03/M07/M14",
+    "F08 SEC-D14",
+    "F12 7.5.1/7.5.1.1/7.5.2/7.5.6"
+  ],
+  "source_artifact": {
+    "id": 15710717877,
+    "sha256": "66757f608bbda37cad28459d80a071e0e6160d750e967c6f8239d56f91e2c432"
+  },
+  "patch": {
+    "bytes": 39640,
+    "sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+    "private_ref": "4d91731e4b279185b8ef64b01c714aec9d35556e",
+    "index": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/replay-index.json",
+    "new_production_changes": 0
+  },
+  "preimages": {
+    "crates/kernel-core/src/frames.rs": "801a9d71c14c5ec17fc32ff3745aa2634e6bc132",
+    "crates/kernel-core/src/frame_meta_v0199.rs": "77f4eb93e8bfe025f9c45ca0bdc4658553152375"
+  },
+  "tests": {
+    "core_library": {
+      "passed": 776,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "exit": 0,
+      "seconds": 30.42,
+      "rust": "1.95.0",
+      "profile": "host opt-level=0 debug=0",
+      "stack": 16777216,
+      "threads": 4,
+      "executable_sha256": "6a1e445eb2a2835a008ed9a358e3c5970d8253307f6a2d4935a24d733975b82e",
+      "log_sha256": "d4d5faa1fef53d35edfeee91e8935b356972784688537647ea85a29130e19ac5"
+    },
+    "integration": {
+      "completed_suites": 37,
+      "passed": 203,
+      "failed": 0,
+      "ignored": 1,
+      "media_staging": "TIMEOUT; 5/15 individually observed OK, not included in completed count"
+    },
+    "isolated": {
+      "passed": 76,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0,
+      "baseline": "NOT_RUN this round"
+    },
+    "full_crate": "TIMEOUT",
+    "full_workspace": "NOT_RUN",
+    "red_green": "historical patch unchanged; no new RED/GREEN",
+    "strict_coverage_exit": 0,
+    "candidate_ci": "NOT_RUN",
+    "main_ci": {
+      "run": 47091489587,
+      "success": 7,
+      "total": 7
+    }
+  },
+  "native": {
+    "arm_build_exit": 0,
+    "elf_sha256": "940ac73b3cf4f6a85ae314c85b5432fe10775e62203eac0aac9f52ed169b5685",
+    "qemu_version": "10.2.2",
+    "qemu_sha256": "29588cd76cb39417036b07045015559cea3feec4cb250bf75c2e3155ce3ce4ee",
+    "command": "python -B tools/verify_v020_production.py --elf target/aarch64-unknown-none-softfloat/debug/cyxia-kernel --output ../../new/w14 --timeout 90 --frame-pool --qmp-stdio",
+    "exit": 0,
+    "scope": "native-v020-production-skeleton",
+    "frame_pool_mode": true,
+    "words_192_194": [
+      1,
+      4,
+      4
+    ],
+    "transport_frames": 70,
+    "lost": 0,
+    "corrupt": 0,
+    "full_authority": false,
+    "policy_lock_budget_verified": false,
+    "summary_sha256": "ac3da71e8a76078a06b3e5a8ca7e893efd4c23102f95f93c7f640d9c81868540",
+    "native_page_sha256": "7e4aa11b32e47f00c6f44579704a141d4e95db68a77b9eea89a9b4d37472d190",
+    "serial_sha256": "ce6f48047fbe1a2ada50ef9d03a5623f969e8102c7048942386f37e35581d009",
+    "x86_build_exit": 0,
+    "x86_elf_sha256": "be895f0a382bc2c9b455ad8f2870251e60562fd4c8e8243dd0e20e7b46e2eeaa",
+    "x86_boot": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "final_generation_native_fault_injection": "NOT_RUN"
+  },
+  "archive": {
+    "scope": "decisive W14 raw records only",
+    "encoding": "concatenate base64 ASCII in part order then decode tar.xz",
+    "bytes": 4332,
+    "sha256": "045116f5608b5063c070b1d47f770e3fbb5d6d9a7b20184ccb8369b633d0cdc4",
+    "parts_ref": "44dac17cc38199ccecbe27ef9fa0af3f3e95169e",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R111/w14-decisive.b64.part00",
+        "bytes": 3000,
+        "sha256": "442f3b5dd8c356ac72a0cee2e607334d0de3049269dd6aa20e5666be9779c588",
+        "blob": "a4530618ac096dd69422110c983d8eab96cd90d6"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R111/w14-decisive.b64.part01",
+        "bytes": 2776,
+        "sha256": "38c109be91a1aaa1c7bcb151ae2d86aa48f52883caf26d7741fbd8c18dd3469f",
+        "blob": "984cd9acde90bdc375103605ca4b5a2853e7192c"
+      }
+    ],
+    "remote_readback_sha256_verified": true
+  },
+  "full_attachment": {
+    "name": "CyxiaOS-R111-PHYS-R84-CORE-W14-REVALIDATION-01.tar.xz",
+    "bytes": 149288,
+    "sha256": "72d46881a75e5f8fbabc31a13488988efb913e67c3308a2c5adb3ac2f65c6c53",
+    "cross_task_retrievability": "NOT_VERIFIED",
+    "raw_logs_in_attachment": true
+  },
+  "limitations": [
+    "initial host opt1 build timed out; opt0 initial run stack overflow exit 101; rerun with 16MiB host stack, 2-thread timeout, direct full unit executable succeeded with 4 threads",
+    "integration media_staging remains incomplete",
+    "first x86 output path rejected by ancestor guard; corrected absolute path succeeded",
+    "guest build wrapper returned 1 although inner build log showed successful guest build and ELF; directed W14 itself exited 0",
+    "W14 bounded emulator skeleton, not real DMA, cross-core TLBI or physical proof",
+    "full log private handoff incomplete; main must retrieve and verify full attachment or independently rerun; summaries cannot replace logs"
+  ],
+  "complete_private_log_handoff": false,
+  "integrable": false,
+  "formal_closures": 0
+}
