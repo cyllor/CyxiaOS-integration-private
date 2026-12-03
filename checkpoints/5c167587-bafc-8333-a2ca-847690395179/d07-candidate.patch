@@ -1,0 +1,62 @@
+diff --git a/crates/kernel-core/src/control_plane/d07_owner_v0199.rs b/crates/kernel-core/src/control_plane/d07_owner_v0199.rs
+index 26afa7d..a7693b0 100644
+--- a/crates/kernel-core/src/control_plane/d07_owner_v0199.rs
++++ b/crates/kernel-core/src/control_plane/d07_owner_v0199.rs
+@@ -369,6 +369,13 @@ impl Owner {
+         if e.pending.is_some() {
+             return Err(Error::Busy);
+         }
++        // An already due prior arm is an outstanding delivery obligation.
++        // Do not replace its serial or ask the backend to reprogram it before
++        // independent completion. A backend crossing the deadline during a
++        // pre-due rearm still needs its own atomic acceptance proof.
++        if e.active.is_some_and(|prior| prior.programmed_ns <= now) {
++            return Err(Error::Busy);
++        }
+         let eligible = e.class == TimerClass::Soft && deadline > now && now < self.until;
+         let version = if eligible { self.version } else { 0 };
+         let chosen = programmed_ns(
+@@ -730,6 +737,43 @@ mod tests {
+             }
+         }
+     }
++    #[test]
++    fn due_prior_arm_remains_in_custody_before_rearm() {
++        for now in [1_000, 1_001] {
++            let mut o = owner();
++            let prior = o.arm(SOFT, 1_000, 100, |_| Ok(101)).unwrap();
++            let mut called = false;
++            assert_eq!(
++                o.arm(SOFT, 2_000, now, |_| {
++                    called = true;
++                    Ok(now)
++                }),
++                Err(Error::Busy)
++            );
++            assert!(!called);
++            assert_eq!(o.serial, prior.serial);
++            assert_eq!(o.unregister(SOFT, || panic!()), Err(Error::Busy));
++            o.complete(prior, now, || Ok(())).unwrap();
++            let next = o.arm(SOFT, 2_000, now, |_| Ok(now)).unwrap();
++            assert_eq!(next.serial, prior.serial + 1);
++        }
++    }
++
++    #[test]
++    fn prior_arm_can_be_replaced_before_due_and_new_due_arm_is_not_coalesced() {
++        let mut o = owner();
++        let prior = o.arm(SOFT, 1_000, 100, |_| Ok(101)).unwrap();
++        let next = o.arm(SOFT, 2_000, 999, |_| Ok(999)).unwrap();
++        assert_eq!(o.complete(prior, 1_000, || panic!()), Err(Error::Stale));
++        o.complete(next, 2_000, || Ok(())).unwrap();
++        o.accept(&work(), 0, 10_000_000, 2_001, || Ok(())).unwrap();
++        let due = o.arm(SOFT, 2_001, 2_002, |_| Ok(2_002)).unwrap();
++        assert_eq!(due.programmed_ns, 2_001);
++        assert_eq!(due.policy_version, 0);
++        assert!(o.applied_evidence().is_none());
++        o.complete(due, 2_002, || Ok(())).unwrap();
++    }
++
+     #[test]
+     fn applied_requires_actual_soft_arm_and_exact_delivery() {
+         let mut o = owner();
