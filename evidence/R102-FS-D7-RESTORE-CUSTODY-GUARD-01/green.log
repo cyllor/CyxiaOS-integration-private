@@ -1,0 +1,10 @@
+control RESTORE same key as test FREEZE: result=Ok(Some((Done, 4, 118, 3))) fences=1 writer_lsn=Some(118) gate=false
+control new OPEN result=Ok((Done, 5, 126)) gate=true writer_lsn=Some(126)
+control file-backed I/O reads=4976 writes=124 sync_data=31
+control reopened typed restore_lsn=118 final_lsn=126 checkpoint_epoch=5 retained_watermark=5 cold_open=false same_boot_open=true readback_writes=116 readback_sync_data=99
+conflicting_freeze prior accepted FREEZE candidate result=Err(Busy) reserves=1 writer_lsn=Some(76) gate=false
+conflicting_freeze RESTORE same key as test FREEZE: result=Err(Conflict) fences=0 writer_lsn=Some(76) gate=false
+conflict rejected, other RESTORE Busy, unauthorized rejected, watermark=3 before retry; exact FREEZE retry Done lsn=84
+conflicting_freeze I/O reads=4707 writes=46 sync_data=25
+conflicting_freeze reopened checkpoint_lsn=84 watermark=4 gate=false readback_writes=24 readback_sync_data=21
+2/2 comparison assertions matched for green
