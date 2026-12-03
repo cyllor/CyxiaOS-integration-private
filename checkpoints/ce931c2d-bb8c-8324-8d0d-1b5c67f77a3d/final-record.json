@@ -1,0 +1,139 @@
+{
+  "round": "R102",
+  "run_id": "ce931c2d-bb8c-8324-8d0d-1b5c67f77a3d",
+  "prior_run_id": "946d3295-a970-832d-a960-e7aef9350a33",
+  "started_at": "2026-12-03T01:56:33.216289Z",
+  "last_checked": "2026-12-03T02:10:07Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "original_code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "design": {
+    "hashes_matched": 19,
+    "docx_parsed": 16,
+    "ooxml_members": 400,
+    "mapped_blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "development": {
+    "base": "6efe1b5db43ca7a246b7a601345338c641642cd4",
+    "head": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+    "tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+    "pr": 185,
+    "candidate_head": "f6cddf60333194cc6fc819bfcbe5a3f41a08c0b7",
+    "ci": [
+      47007231834,
+      47007225290,
+      47016118320
+    ],
+    "jobs": "21/21 success",
+    "state": "L1_MERGED"
+  },
+  "target": {
+    "base": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+    "head": "e87beb933d7db90af459e713bd3228e1c4834776",
+    "tree": "4a7b3a38aebe4cb086e71441152a973cf0d1462b",
+    "candidate_head": "937e1bbdf53db63ce112fcbb6f05b8ff6d8bae38",
+    "tested_merge": "cd33a1578644c13b38e47ce06e255634d24883d4",
+    "pr": 187,
+    "ci": 47016385811,
+    "jobs": "3/3 success",
+    "state": "L2_TOOL_ONLY_MERGED",
+    "artifacts": [
+      15677890378,
+      15677286112,
+      15676476327
+    ],
+    "common_ancestor": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+    "sync": "two target changed blobs identical to dev; no additional content to apply; histories diverged (target +2, dev +257); no forced or duplicate history operation"
+  },
+  "package": {
+    "id": "R102-link-graph-malformed-row-guard",
+    "files": [
+      "tools/test_v0199_local_link_graph.py",
+      "tools/verify_v0199_local_link_graph.py"
+    ],
+    "additions": 42,
+    "deletions": 12,
+    "red": {
+      "methods": 8,
+      "failed_subtests": 7,
+      "exit": 1
+    },
+    "green": {
+      "methods": 8,
+      "exit": 0
+    },
+    "adjacent": {
+      "passed": 213,
+      "exit": 0
+    },
+    "limitation": "arbitrary transcript truncation/all-profile closure not proven; not kernel or declustering completion"
+  },
+  "d7": {
+    "manifest_commit": "d7f492d89c0c11654b987d6bb5bb60ab9856c0d5",
+    "patch_sha256": "bfae3af2edcc6947c40113d01c276cc4a7b51dc02d623d47865e415596b6878d",
+    "bytes": 10464,
+    "whitelist": 4,
+    "preimages": 8,
+    "apply_check_exit": 0,
+    "applied": false,
+    "state": "HOLD_PARTIAL"
+  },
+  "redo": {
+    "tests_run": 2,
+    "errors": 2,
+    "exit": 1,
+    "error": "unsupported source schema",
+    "actual": "5d122e4a88a5c9ee5e8629907529fc877ec06f9d8ba01700d6e9c3df9b5c0869",
+    "expected": "e68f5095f9cce96c0036e8765b6f303f5d7ff2a112bb5bd13b963551e5812f5b",
+    "historical_and_current_blob": "bf629a44745cb2c31b97644a78c6e0d3a0599907",
+    "state": "HOLD"
+  },
+  "f14": {
+    "artifact": 15672642873,
+    "offline_exit": 0,
+    "scope": "CONSISTENT_FIXTURE_ONLY",
+    "boot_work_ns": 11552,
+    "boot_overhead_ns": 26640,
+    "boot_irqoff_ns": 38192,
+    "target_overhead_ns": 4160,
+    "policy_overruns": 3,
+    "policy_in_budget": 1,
+    "max_elapsed_ns": 7516576,
+    "inner_validator_mutants_accepted": 4,
+    "outer_integrity_bypassed": false,
+    "new_native_run": false,
+    "physical": "NOT_RUN"
+  },
+  "coverage": {
+    "strict_exit": 0,
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "NOT_RUN",
+    "cluster_path_files": 89,
+    "deleted": 0
+  },
+  "counts": {
+    "L1_merged": 1,
+    "L2_merged": 1,
+    "L3_closed": 0,
+    "main_new_product_code": 0
+  },
+  "blockers": [
+    "direct git DNS exit128; no local rust toolchain or new QEMU run",
+    "D7 incomplete cross-operation production proof",
+    "R86 historical schema mismatch and redo continuity",
+    "F12 and F13 production custody; pending worker evidence",
+    "F14 overbudget and boot-probe binding; physical proof NOT_RUN",
+    "G0/G1/G4/G5 and declustering unresolved"
+  ],
+  "next": [
+    "review any new worker complete candidates against latest HEAD",
+    "synchronize target history without duplicate patch where appropriate",
+    "assign boot probe evidence binding and actual lock work",
+    "continue D7, F12/IPC, R86, TCP retirement and declustering"
+  ],
+  "automation_changed": false
+}
