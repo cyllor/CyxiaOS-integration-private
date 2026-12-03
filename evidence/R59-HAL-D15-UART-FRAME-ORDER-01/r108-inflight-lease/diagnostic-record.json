@@ -1,0 +1,82 @@
+{
+  "package_id": "R108-HAL-D15-INFLIGHT-LEASE-CUSTODY-READONLY-01",
+  "assigned_package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": "8e9aea17-ccbc-832f-ba5a-dd67a00f62dc",
+  "main_completed_run": "2e77cb09-86e4-832a-99f6-99f8f8a672fd",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "ledger_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§8.15 D15",
+    "F11 主§6.1 lease/safe-point; A05/A08/H05/A16 actual effect spacing",
+    "F15 A06/A07 custody"
+  ],
+  "source_artifact": 15690568554,
+  "source_sha256": "515552ef761ddf9640601343e178f301a2bfb07f932fef74bffd603fef31e159",
+  "source_owner_blob": "68bdb4470eb52075d7799d90814a0c3dfe8e8ec6",
+  "fixed_index_sha256": "15f913844803d45b32a4571c193d0b2ba3e4ddb41e5470e22375c246c7fb4157",
+  "fixed_map_sha256": "5195c411e7858743803737de1ac0b4e479aacd9cd0bafebf69cc81cd56ccd7c5",
+  "ci_run": 47046839939,
+  "ci_jobs_success": 7,
+  "preimages": {
+    "crates/kernel-core/src/console.rs": "0d7fe4a75cb0654da522668e72b2feed6b4c42f9",
+    "kernel/src/arch/aarch64/console.rs": "19f5b5d0fdab1f686bbfdd991c79a5f3446faa3f",
+    "kernel/src/arch/aarch64/production/resident.rs": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+    "kernel/src/arch/aarch64/production/signed_resident.rs": "5b487f56be46d78049ca349d40ea15061da2b8e3"
+  },
+  "diagnosis": {
+    "scope": "actual compiled kernel-core, scripted ConsoleOps and logical clock; no signed native or physical evidence",
+    "inflight_cases": 327,
+    "verified_applied_at_or_after_expiry": 210,
+    "cancelled_at_or_after_expiry": 8,
+    "pending_before_expiry": 4,
+    "byte_stream_exact": 327,
+    "later_fault_cases": 105,
+    "prior_applied_retired_with_callback_but_suffix_retained_and_owner_blocked": 105,
+    "metering_cases": 12,
+    "exact_boundary_next_window_valid": 4,
+    "nonaligned_next_window_tainted": 8,
+    "diagnostic_methods": 3,
+    "probe_exit": 0,
+    "core_build_exit": 0,
+    "core_test_repeat": {
+      "passed": 768,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0,
+      "log_sha256": "1340f6be1ef93395f0b666cc8b57cdb9c460c0933afd9bfb18a64bf530f6e0a5"
+    },
+    "initial_probe": {
+      "exit": 101,
+      "reason": "synthetic sink reached its capacity after 2x64 and fresh data; incorrect expectation corrected in diagnostic only"
+    },
+    "first_core_test": "tool timeout, later complete output without shell exit; explicit rerun exit 0, counted once"
+  },
+  "replay": {
+    "commit": "940ae60c190fb9bd59090a7e75f66ec37aefd01c",
+    "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r108-inflight-lease/probe-only.tar.xz.b64",
+    "blob": "9ae804175f07c1c2462136a4f86bf8d183dbc296",
+    "raw_bytes": 3412,
+    "raw_sha256": "29db211b426022f1ca7f71b81c51c7e6d603ae4ffadd54e0eea1dabdb789a40d",
+    "encoded_bytes": 4552,
+    "encoded_sha256": "f189ba24d130585b906ccd1c56940e19ea001633df1900efd9e8a467d20d89d4",
+    "raw_probe_log_sha256": "ec05791bbce80d14b3286071286db443e99c9590f6372e35aab18b1262eb0e23",
+    "probe_source_sha256": "ebd20854db3c85dcef3022e6677e5217de0c5b351033bdc50c0c08cc573f451f",
+    "command": "CARGO_PROFILE_DEV_PANIC=unwind cargo build --locked --offline -p cyxia-kernel-core --lib; rustc --edition=2024 --test lease_inflight_probe.rs -L dependency=$D --extern cyxia_kernel_core=$CORE_RLIB --extern cyxia_contracts=$CONTRACTS_RLIB -o lease_inflight_probe; ./lease_inflight_probe --nocapture --test-threads=1; RUST_MIN_STACK=16777216 cargo test --locked --offline -p cyxia-kernel-core --lib",
+    "toolchain": "Rust/Cargo 1.95.0, verified artifacts 15278195601,15277573558,15277982468,15278056906",
+    "scope": "complete final new probe source and raw output; full core regression and initial failure only in full local archive"
+  },
+  "full_local_archive": {
+    "bytes": 50448,
+    "sha256": "707a9354c75eff2249dc86780242c057424b87e1f80b32282b8cd83d7ddf59c5",
+    "manifest_members": 20,
+    "handoff_sha256": "b2d810175b72b2448316aef3af685c400a95ac530a03758f6ac43113a11a9124",
+    "persisted_remotely": false
+  },
+  "remaining": "Signed registry/apply remain D01-only. Do not infer safety failure solely from bounded admitted work completing after expiry; coordinate safe point and actual effect proof, preserve queue custody and existing R106 counterexample. No production patch; no public write; no ABI/budget changes. ARM/x86 target builds, native and physical NOT_RUN.",
+  "formal_closed": 0,
+  "patch": null
+}
