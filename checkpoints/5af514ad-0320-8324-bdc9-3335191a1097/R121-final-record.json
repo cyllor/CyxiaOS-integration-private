@@ -1,0 +1,142 @@
+{
+  "round": "R121",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest": "docs/design/v0.30.2/02_复核附件/SHA256SUMS.txt",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "verified_payloads": 37,
+    "parsed_docx": 16,
+    "checked_old_paragraphs": 5198,
+    "new_paragraphs": 5380,
+    "changed": 857,
+    "appended": 182,
+    "tables": 131,
+    "stable_ids": 127,
+    "revised_rows": 39,
+    "retained_rows": 88,
+    "new_ids": 32
+  },
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "start": {
+    "development": "78af643ff45624c24ff984471fbea38f41cfed7f",
+    "target": "9fa707058cbd93fa0489e48c983e081271c80da1"
+  },
+  "end": {
+    "development": "d055990cbca2549fa0e1fc0243a3465a3d5d331a",
+    "tree": "120f18030181ab95b6006e01c84c88913f6d0d60",
+    "target": "9fa707058cbd93fa0489e48c983e081271c80da1"
+  },
+  "L1_merged": 2,
+  "L2_merged": 0,
+  "L3_closed": 0,
+  "merges": [
+    {
+      "pr": 206,
+      "head": "30edefa261755da17634d10e39a68fb23918f645",
+      "ci_run": 47180815524,
+      "ci_test_commit": "9ad7747fda2187af274a0334b18cdfbb5ddc0e00",
+      "source_artifact": 15761979308,
+      "host_artifact": 15763715394,
+      "ci_success_jobs": 7,
+      "merged": "975fd75a54f84ca0b2648ca611e0626cc029d9fa",
+      "tree": "60ccd7bde29b8c03fb2f0cd729e8636edd334fd8",
+      "post_merge_ci": 47191320077,
+      "post_merge_success_jobs": 7,
+      "scope": "design sync and parked dispatch, no product acceptance"
+    },
+    {
+      "pr": 207,
+      "head": "bf20cddc914875681122b3119ad8f93e3ca0814a",
+      "ci_run": 47192073064,
+      "ci_test_commit": "dcfe42df46ed584ce98c90685eb6ad0fe70113c8",
+      "ci_success_jobs": 7,
+      "source_artifact": 15767782390,
+      "source_artifact_sha256": "d60d487e1482add5fa679aec904d30f5bad266b37d9a4c246df1c777cab5cc91",
+      "host_artifact": 15768633557,
+      "host_artifact_sha256": "a06aca09166ad9040b90f48158ce902dfa5dbe01b223f8f3050724a8968096ab",
+      "merged": "d055990cbca2549fa0e1fc0243a3465a3d5d331a",
+      "tree": "120f18030181ab95b6006e01c84c88913f6d0d60",
+      "post_merge_ci": 47193282072,
+      "post_merge_status": "in_progress; 3 completed successes, others incomplete",
+      "scope": "review-only custody guard; no runtime or contract freeze"
+    }
+  ],
+  "verification": {
+    "python_existing": "236/236 exit 0",
+    "preflight_red": "3 pass, 2 fail, 1 error exit 1",
+    "preflight_green": "7/7 exit 0 locally and CI",
+    "legacy_g0": "exit 1 normative source digest mismatch; untouched",
+    "source_ci_and_local_trees_match": true
+  },
+  "candidate": {
+    "package": "R119-WX replay",
+    "base": "d055990cbca2549fa0e1fc0243a3465a3d5d331a",
+    "tree": "5033eccab0133388f90e193fb6fcdd80bec267ee",
+    "patch_sha256": "4a6c3f1f9a86f4f44d4bcbb02e47b0bad5b1dfa9c1927030c2a5381adf2d9f41",
+    "status": "HOLD",
+    "historical_anchor": {
+      "commit": "eae5805dc1ba5b71622c4ec5290499aa0b672cea",
+      "archive_sha256": "b74f020effe6b693e8b578b2c8947b7f3fe3918d1bc5ebcc596504dbcd2c1ee0",
+      "spans": 7,
+      "bytes": 2125824,
+      "table_pages": 519,
+      "register_sets": 4,
+      "original_wx_conflicts": [
+        "0x7000"
+      ],
+      "reconstructed_wx_conflicts": [],
+      "note": "reconstruction against specialist declared resulting hash; not an independent captured GREEN run"
+    },
+    "patch_apply_reverse_verified": true,
+    "missing": [
+      "current-tree Rust/ELF/native/physical evidence",
+      "S4 retirement and recovery mapping, cross-CPU TLB acknowledgements"
+    ]
+  },
+  "dispatch": {
+    "ledger_packages": 84,
+    "dependencies": 65,
+    "parked_v302": 18,
+    "integrated_candidate_only": 54,
+    "other_parked": 4,
+    "superseded": 8,
+    "target_history_entries": 27,
+    "old_specialist_prompts": 14,
+    "new_grants": 0,
+    "task_configs_changed": 0,
+    "cluster_path_files": 89,
+    "cluster_files_removed": 0
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "Initial manifest path 404 corrected to 02_复核附件; encoded branch GET invalid path recovered by fetch_commit; HAL R118 archive invisible to file materialize, used pinned private anchor and delta.",
+    "First cached diff without base in newly initialized reconstructed repo checked historical files and exited 2; corrected explicit base-tree diff exited 0; no historical changes.",
+    "No new production kernel changes or local Rust/QEMU/physical execution; no machine TestRegistry freeze; no formal approval; CI fixture evidence only."
+  ],
+  "next": [
+    "Review postmerge CI 47193282072; preserve old G0 fail and obtain independent G0 review",
+    "Reconcile 14 specialist V0.30.1 configs before new grants, no unauthorized prompt changes",
+    "Conditional queue: capabilities/profile + CpuSetRef; scoped authorization ControlBinding; budget/shard/owner contracts; native IPC/file/physical slice; independent F15 proof and no-cluster audit",
+    "Obtain complete R118 raw current-compatible evidence and validate W^X patch on exact latest tree before L1; do not blindly merge stale #201/#143/#72"
+  ],
+  "evidence": {
+    "local_zip": "CyxDev-R121-evidence.zip",
+    "zip_bytes": 24226,
+    "zip_sha256": "36437954fb62b7114020fe26e399a4576f35c403b032f375e180dbeee670be46",
+    "files_verified": 24,
+    "private_log_archive": {
+      "commit": "aa77cd2ce911cbb4183d55db402c686a93a59f89",
+      "path": "checkpoints/5af514ad-0320-8324-bdc9-3335191a1097/R121-raw-logs.tar.gz.b64",
+      "decoded_bytes": 2362,
+      "sha256": "8eeb2c48c9e4fd44ee165816cbbc53d284ca8e716d6cf51cde5171ba3cede502",
+      "remote_decoded_hash_verified": true
+    }
+  }
+}
