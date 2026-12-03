@@ -1,0 +1,98 @@
+{
+  "package_id": "R103-HAL-D15-SIGNED-HANDOFF-BOUNDARY-READONLY-01",
+  "assignment": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "base_sha": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+  "tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main §8.15/D15",
+    "F01 main §13.13–13.13.1",
+    "F14 main §8.14/10"
+  ],
+  "ledger_blob": "5fcc5156360ed97248141137e947e23f65adf30b",
+  "ci_run": 47016118320,
+  "artifacts": [
+    15675859408,
+    15677736623,
+    15676951782,
+    15675514704,
+    15676682094,
+    15677386416
+  ],
+  "local_archive": {
+    "bytes": 37696,
+    "sha256": "bcf52060bee0642e389efb73677853bb5486d30edca79275640194b51ead5ff8",
+    "members_verified": 18,
+    "handoff_sha256": "ef6bc0571436ffc75972c30b2e2ed49c912a50cd233cb7a07102269def54c2b6",
+    "private_archive_uploaded": false
+  },
+  "raw_result_index": {
+    "x86_python": {
+      "passed": 39,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "x86_image": {
+      "sources": 1718,
+      "producer_sources": 7,
+      "bytes": 73728,
+      "wx_shared_pages": 0,
+      "status": "BUILT_NOT_RUN"
+    },
+    "smp_offline": {
+      "exit": 0,
+      "uart_frames": 15,
+      "stopped_pages": 1
+    },
+    "diagnostic_offline": {
+      "exit": 0,
+      "uart_frames": 69,
+      "stopped_pages": 5
+    },
+    "resident_redecode": {
+      "exit": 0,
+      "uart_frames": 13,
+      "serial_bytes": 849,
+      "loss": 0,
+      "corrupt": 0,
+      "residual": 0,
+      "startup_reason": "missing_startup_authority",
+      "timer_irqs": [
+        185,
+        289,
+        393
+      ],
+      "budget_overrun": [
+        1147232,
+        1000000,
+        89
+      ]
+    },
+    "trace_exit": 0,
+    "source_diff_exit": 0
+  },
+  "boundary": {
+    "signed_resident_blob": "5b487f56be46d78049ca349d40ea15061da2b8e3",
+    "signed_resident_owner": "R11-SVC-01",
+    "call_sites": [
+      "signed_resident.rs:1049–1068 seal_retirement direct report",
+      "signed_resident.rs:1821 call before terminal fault return",
+      "signed_resident.rs:3278–3291 pending passed from run_tasks to fence",
+      "signed_resident.rs:2841–2896 fence preserves pending",
+      "signed_resident.rs:2630–2675 CPU0 coordination turn and 1ms wake request",
+      "smp.rs:447 report calls machine log",
+      "console.rs:183 fixture-only enqueue_v0199"
+    ],
+    "recommendation": "Main must coordinate a single existing D15 Owner across normal output, retirement, retained suffix and fence; admission consumes sequence and producer state only after acceptance; keep independent emergency and protected audit, no budget changes. 1ms wake request is not proof of 100us no-retry gate. Static risk only, no new dynamic interleave observation."
+  },
+  "status": {
+    "production_patch": null,
+    "RED": "NOT_RUN",
+    "GREEN": "NOT_RUN",
+    "new_native_runs": 0,
+    "new_target_builds": 0,
+    "new_formal_proofs": 0,
+    "reason": "No effective cross-owner assignment. Local QEMU missing libfdt.so.1 and libslirp.so.0. Main R103 complete but report truncated; no D15 dispatch change."
+  }
+}
