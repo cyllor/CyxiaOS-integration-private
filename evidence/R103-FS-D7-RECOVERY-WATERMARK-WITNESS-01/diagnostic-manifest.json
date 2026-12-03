@@ -1,0 +1,129 @@
+{
+  "package_id": "R103-FS-D7-RECOVERY-WATERMARK-WITNESS-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": "35bdf402-99a0-8331-9d56-1aaac1bb45d7",
+  "assignment": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+  "base_tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "candidate_tree": "63127625ed4100fe6995c673eb7393b91f27b210",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 main 9.10.1 and 9.10.2",
+    "F05 SEC-F11",
+    "F13 custody cross-reference"
+  ],
+  "integrable": false,
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "predecessor": {
+    "commit": "d7f492d89c0c11654b987d6bb5bb60ab9856c0d5",
+    "path": "evidence/R102-FS-D7-RESTORE-CUSTODY-GUARD-01/patch.xz.b64",
+    "patch_sha256": "bfae3af2edcc6947c40113d01c276cc4a7b51dc02d623d47865e415596b6878d"
+  },
+  "files_changed": [
+    "crates/kernel-core/src/security/file_mount_v1.rs",
+    "crates/kernel-core/src/security/snapshot_mount_v1.rs",
+    "crates/kernel-core/src/security/snapshot_protection_tx_v1.rs",
+    "crates/kernel-core/src/security/snapshot_request_store_v1.rs",
+    "crates/kernel-core/src/security/snapshot_restore_native_v1.rs"
+  ],
+  "patch": {
+    "path": "evidence/R103-FS-D7-RECOVERY-WATERMARK-WITNESS-01/patch.xz.b64",
+    "encoding": "base64 then xz decompress",
+    "bytes": 13495,
+    "sha256": "524ee91e632bb87f669cbb8c00842d0a996c094a23afe524ec9079e4017c481c",
+    "compressed_bytes": 3680,
+    "compressed_sha256": "dee760ab2a77fb4d008f0bd879e9543573e7dcdac7598ee3327d72c05eaabbd5",
+    "encoded_blob": "e6cda8129f8b52c3c616f77e547833a152ccf1f6"
+  },
+  "diagnostics": {
+    "encoding": "concatenate ordered parts then base64 decode then tar -xJ",
+    "bytes": 13824,
+    "sha256": "26a6c20fd61729a6e7a4bf5effb9d4aced4e0187156ef3cda2e0c198e54f6f22",
+    "parts": [
+      {
+        "path": "evidence/R103-FS-D7-RECOVERY-WATERMARK-WITNESS-01/diagnostics.b64.part-00",
+        "blob": "6370dbe0a3b8d3cfd4e22c5bf98d55ab6ae0e316",
+        "length": 4000
+      },
+      {
+        "path": "evidence/R103-FS-D7-RECOVERY-WATERMARK-WITNESS-01/diagnostics.b64.part-01",
+        "blob": "4f213e384990259239d2dc992e390a396c037fe1",
+        "length": 4000
+      },
+      {
+        "path": "evidence/R103-FS-D7-RECOVERY-WATERMARK-WITNESS-01/diagnostics.b64.part-02",
+        "blob": "0ce604dcf53d37059fd76fb331749ae4f0ca84ee",
+        "length": 4000
+      },
+      {
+        "path": "evidence/R103-FS-D7-RECOVERY-WATERMARK-WITNESS-01/diagnostics.b64.part-03",
+        "blob": "d7d771ce207819df06f28ac490c8320995936960",
+        "length": 4000
+      },
+      {
+        "path": "evidence/R103-FS-D7-RECOVERY-WATERMARK-WITNESS-01/diagnostics.b64.part-04",
+        "blob": "924f688e6f147e8c5e8d11817dbb8c9def27fd57",
+        "length": 2432
+      }
+    ],
+    "record_sha256": "afcdae85a62e398a29552d45541dc89e05e748508a7aff224d187176625cb865",
+    "readback_verified": true
+  },
+  "regression_logs": {
+    "status": "FULL_LOCAL_ARCHIVE_NOT_ALL_PRIVATE_TRANSFERRED",
+    "complete_archive_sha256": "05ea11591006f536dcee974b8adb24d20db684b645f4c25add9a795918c38fec",
+    "complete_archive_bytes": 37300,
+    "regressions_archive_sha256": "0e36b9ddadf944e5bca27da51be9fa04bd8e16e1053b079368349c7552818e88",
+    "regressions_archive_bytes": 20832
+  },
+  "results": {
+    "red_scan": {
+      "pass": 2,
+      "fail": 3,
+      "exit": 1
+    },
+    "green_scan": {
+      "pass": 5,
+      "fail": 0,
+      "exit": 0
+    },
+    "cross_operation_host": {
+      "pass": 2,
+      "exit": 0,
+      "writes": 310,
+      "sync_data": 176
+    },
+    "fault_reconciliation_host": {
+      "pass": 6,
+      "exit": 0,
+      "writes": 188,
+      "sync_data": 132
+    },
+    "core": {
+      "pass": 768,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "adjacent": {
+      "pass": 24,
+      "fail": 0,
+      "ignored": 1,
+      "exit": 0
+    },
+    "python": {
+      "pass": 100,
+      "fail": 0
+    },
+    "wire": 61,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "limitations": [
+    "Witness is a projection from the existing verified header; invalid writer proof is not authorization",
+    "Native FILE_AUTH gate, writer-unavailable prevalidation, deferred OPEN, online maintenance and native reboot remain open",
+    "Synthetic host media and mock authorization; no G1 ABI/disk format or budget change",
+    "No public writes or CI triggers; candidate not for integration"
+  ]
+}
