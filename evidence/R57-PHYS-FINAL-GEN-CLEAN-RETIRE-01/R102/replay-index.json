@@ -1,0 +1,63 @@
+{
+  "schema": "replay-index-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R102-PHYS-DESKTOP-TRANSACTION-CUSTODY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "019ab879-92d0-832d-9c21-ebd2a8792487",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "cbdc5aabe4f0e29c56024d0734fa0ce5ebe33a86",
+  "base_tree": "5f8e50f7d38d6c9f762b1316cb650b39d35dc0b0",
+  "candidate_tree": "79549886933a243fb2f1544760135a7f1e0f0f2d",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "new_production_patch": false,
+  "existing_r84_patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519",
+  "existing_r84_index_commit": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "concatenate parts then base64 decode",
+    "length": 11232,
+    "base64_length": 14976,
+    "sha256": "a4bb494f6173da58b06d082793e720e2f664b9a93525ed7bb35aebebf8e0d225",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R102/chunk-00.b64",
+        "length": 3000,
+        "sha256": "3e06d270808039101e93bef69ed2aa07e4dd95d2eb0e4f563af739f4c599f552",
+        "git_blob": "03ede0b2fd154eb78092e732c65d108bb59daaec"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R102/chunk-01.b64",
+        "length": 3000,
+        "sha256": "3c17e829f807a8a42f4e63a6167d5a8433d46edf0ce3cb2e536394a6a83ba1ab",
+        "git_blob": "09764729aabc6a5328a66c1db4f7051bbbd8795d"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R102/chunk-02.b64",
+        "length": 3000,
+        "sha256": "23a11ad136e3fd8dc9ecc6ad0d0f20e44c05dc50b7e1a3f95043c587ecd81852",
+        "git_blob": "ab48c515fb84142d10d06e93fd5a5a2042f0e71c"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R102/chunk-03.b64",
+        "length": 3000,
+        "sha256": "9f1bf155b81ed0946f2822ed402b297ec3e6d8daa6618e8429cedf1bdf2a9ad0",
+        "git_blob": "4636a9756f483fb82bc153bbd732e261bc811359"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R102/chunk-04.b64",
+        "length": 2976,
+        "sha256": "a3f80fac7bff56b5f23ccb398a492ecd73b52cc4a8a546bbcfedb259452b9d9d",
+        "git_blob": "23f60db6794a6017c94f383b2fcf34b97ce8a7b3"
+      }
+    ]
+  },
+  "verification": {
+    "host_baseline": "90 passed + 15 external frames; 0 failed; 0 ignored",
+    "host_candidate": "98 passed + 15 external frames; 0 failed; 0 ignored",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "new_red_green": "NOT_APPLICABLE"
+  },
+  "note": "Read-only diagnostic evidence, not a new production patch. Existing R84 complete patch separately referenced. Original full coverage JSON excluded from compact archive; replay with exact source. Test backing injected rollback interruption; historical desktop grant is not F12 authority."
+}
