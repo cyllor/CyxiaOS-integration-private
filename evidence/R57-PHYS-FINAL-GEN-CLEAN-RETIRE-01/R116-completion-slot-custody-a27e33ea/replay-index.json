@@ -1,0 +1,87 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R116-PHYS-EXACT-COMPLETION-VM-SLOT-CUSTODY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "base_sha": "bf462ef5d0c5a12080fe5063249d39b9fd172e68",
+  "base_tree": "3aacaeec2b85fb9e493d14893fcb998d1c98f023",
+  "candidate_tree": "a27e33eab87d55fd1b8c8e1652337f6bce0e6168",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "diagnostic_only": true,
+  "integrable": false,
+  "production_state": "HOLD",
+  "archive_encoding": "concatenate ASCII part files in listed order, base64 decode then tar -xJf; verify SHA256SUMS",
+  "archive_commit": "1e162c940990a5bdb5efeba2488d7f3ba0e88a5a",
+  "archive_bytes": 12536,
+  "archive_sha256": "d33b9bf1ce92df2dac5410d9bf4c9e6f0f89b5f031a4b6235360d12984f85ff6",
+  "base64_bytes": 16716,
+  "parts": [
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R116-completion-slot-custody-a27e33ea/part-00.b64",
+      "bytes": 2800,
+      "sha256": "316b0d513dadab3ccf50ba4b25e058cf29fe805c8436e4dda3ee94fbdb8983a4",
+      "git_blob": "bd8095f4835e5829c0e129875d7337f060378ddf"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R116-completion-slot-custody-a27e33ea/part-01.b64",
+      "bytes": 2800,
+      "sha256": "7b705cb459c29f2b3498ff9879dbcf741f4904c0b8983ae348ffe312664cdd09",
+      "git_blob": "e7949bcf416307b55f2cd09672640a2c4964054d"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R116-completion-slot-custody-a27e33ea/part-02.b64",
+      "bytes": 2800,
+      "sha256": "9367e360165693b2e893f8163d4468e967840d8fdbc4a5889c33a5e6eabba058",
+      "git_blob": "17639754a415ef27d70bf1d77b20b92588309444"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R116-completion-slot-custody-a27e33ea/part-03.b64",
+      "bytes": 2800,
+      "sha256": "1ed856a4e99559fe68fa3976e764614d03038bcd9c1f1d62f280d413bceb4627",
+      "git_blob": "299d5b5713fe19e00d906dc52b679800855eb516"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R116-completion-slot-custody-a27e33ea/part-04.b64",
+      "bytes": 2800,
+      "sha256": "6ceefce6f911041a22a43c599de69b9ec7708a8fa6973a28030397d318f4bcc7",
+      "git_blob": "8e6cbf4b025245c01e7d33f928c94a8717b9718e"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R116-completion-slot-custody-a27e33ea/part-05.b64",
+      "bytes": 2716,
+      "sha256": "e3abb58eaf33c31fb1d8b7f4e6c3a7b4b1a49e5b875cfb27f867488133342c67",
+      "git_blob": "fe5864d892b8fc461af4a4108bcfd41336b8aeca"
+    }
+  ],
+  "internal_sha256_entries": 27,
+  "tests": {
+    "exact_candidate": {
+      "passed": 63,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "vm_base": {
+      "passed": 90,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "vm_candidate": {
+      "passed": 99,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "new_diagnostics": 2,
+    "overlap": true
+  },
+  "complete_private_diagnostic_log_handoff": true,
+  "prior_patch_refs": [
+    "https://github.com/cyllor/CyxiaOS-integration-private/blob/4d91731e4b279185b8ef64b01c714aec9d35556e/evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R110/replay-index.json",
+    "https://github.com/cyllor/CyxiaOS-integration-private/blob/1dd78133677df0e1717f0cca87e1dbdb2e4fbf72/checkpoints/29b710ad-7870-8332-af3c-2eeb9adcea32/r84-exact-increment.patch.gz.b64"
+  ],
+  "physical": "NOT_RUN",
+  "native": "NOT_RUN",
+  "full_crate": "NOT_RUN",
+  "notes": "Real FramePool/PoolBridge/Vm/historical grants/transaction::allocate; test-only backing simulates current desktop stage/release and recorder pre-mutation rejection, not actual Heap or hardware. No F12 pairing or new production code. Exact receipt ambiguity after generic completion; VM slot overwrite of pending old handle after partial revoke; source-confirmed ordering, production reachability unproven."
+}
