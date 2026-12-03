@@ -1,0 +1,68 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R106-F12-REGISTERED-PAGE-PREPARE-CORRESPONDENCE",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "da2aa238-fce8-8320-b337-8582b702cb29",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "d129b47d134441db272502027f21d5585220a6e6",
+  "base_tree": "5af623c400bc33cb1fc049df18d656a8dedda30c",
+  "candidate_tree": "167dc8c244f12ef3fea73a1557308b5a619b9684",
+  "diagnostic_tree": "c641676c1abf9ddccfa411e137798388cd2d78a8",
+  "restored_base_tree": "5af623c400bc33cb1fc049df18d656a8dedda30c",
+  "dispatch_blob": "5fcc5156360ed97248141137e947e23f65adf30b",
+  "later_dispatch_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "observed_later_head": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+  "archive": "primary.tar.xz",
+  "archive_bytes": 5484,
+  "archive_sha256": "cbacabc54af735cc21b354efd6aff7a3adfde5e4e5e707251a20db7ea87d5b1d",
+  "parts": [
+    {
+      "path": "primary.tar.xz.part-00",
+      "bytes": 2300,
+      "sha256": "7d63503829809ff75a5854bd11230a33eeec6f3c2fcc60b5e5fddd75ca45256a",
+      "blob": "a19b957bc1a71af69c949e81824bf771a605aef4"
+    },
+    {
+      "path": "primary.tar.xz.part-01",
+      "bytes": 2300,
+      "sha256": "9f8b5a4be463d8f210fcaf270da5c2e543d0b412be484f4cb05ebf6e435ff2fa",
+      "blob": "277cac08bf62294ceb392b6722484b76bd3e5500"
+    },
+    {
+      "path": "primary.tar.xz.part-02",
+      "bytes": 884,
+      "sha256": "4a9ebe4c95ef1a9ddad65a9a11e8d7f17c29799844a3f559cbf61e3637ec17e8",
+      "blob": "f3452c6a19d4de0423d0d9f1440464d7a7efbe99"
+    }
+  ],
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic": {
+    "patch_bytes": 3317,
+    "sha256": "a8246678a46ce05c0916ccb738809eae7e50300a13c62bb70c6db98aad9f4555",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "regression": {
+    "passed": 69,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "headroom": "TIMEOUT; partial compile log retained",
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a",
+    "exit": 0
+  },
+  "note": "Append-only diagnostic evidence, not a replacement candidate; no native/formal proof. Concatenate parts in numeric order."
+}
