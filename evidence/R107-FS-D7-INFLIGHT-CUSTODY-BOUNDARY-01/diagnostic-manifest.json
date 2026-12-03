@@ -1,0 +1,113 @@
+{
+  "package_id": "R107-FS-D7-INFLIGHT-CUSTODY-BOUNDARY-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "parent_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "candidate_tree": "ca99bbd560a8d6cc1881c9d8ea48f9fa56bbbf04",
+  "diagnostic_tree": "8b3db48ad5ac376bd92479b69c49b462e4dfa72b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 main 9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13 main 2.5.1,13",
+    "F14 custody and recovery"
+  ],
+  "status": "DIAGNOSTIC_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "production_changes": 0,
+  "formal_closures": 0,
+  "prior_patch": {
+    "commit": "fc82f14872709ddbeb719cae1c294b2e8783157f",
+    "directory": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01",
+    "bytes": 26826,
+    "sha256": "0d72e2b1df17f2c7c66c7ef9f4e51e80ec62f82ff030533c3255b808bb8643c9"
+  },
+  "core_archive": {
+    "bytes": 8972,
+    "sha256": "8a1d49e5a73c7ebc8f7f57708ad6965e623c1f94e81cf669a0ca65ada57cb37f",
+    "internal_hashes_verified": 18,
+    "encoding": "concatenate 00,01,02 without newline; base64 decode; tar.xz",
+    "files": [
+      {
+        "path": "evidence/R107-FS-D7-INFLIGHT-CUSTODY-BOUNDARY-01/core.b64.part-00",
+        "bytes": 4000,
+        "sha256": "5373ab7064838cfe44e24ef55a3a530a30263ff14ebd3539dcb904f94e1f1a5b",
+        "git_blob_sha": "cc27e54c1624ab3db61d0fc3a24e7051235fa8d1"
+      },
+      {
+        "path": "evidence/R107-FS-D7-INFLIGHT-CUSTODY-BOUNDARY-01/core.b64.part-01",
+        "bytes": 4000,
+        "sha256": "5bd61a0fe0315a854c845f2f2c7f7973d7bf8eb46f1562837984790b8aa69553",
+        "git_blob_sha": "da1396a6a60bbd2bdc6b5057e7c351c57c844bea"
+      },
+      {
+        "path": "evidence/R107-FS-D7-INFLIGHT-CUSTODY-BOUNDARY-01/core.b64.part-02",
+        "bytes": 3964,
+        "sha256": "fc7cbb9adf194df016ba3ddd146ec3a1410faf74603616ca2a50fd667db869fb",
+        "git_blob_sha": "646ac3e796c9cc4492d39525ef70406bc588f009"
+      }
+    ]
+  },
+  "diagnostic_patch": {
+    "path": "fsync-diagnostic.patch",
+    "bytes": 3122,
+    "sha256": "168496890a76574f7f4528897d9b9e0065ba527b868b82966e7e6159e75e5b5c",
+    "test_only": true
+  },
+  "diagnostics": {
+    "fsync": {
+      "cases": 5,
+      "exit": 0,
+      "first_compile": "TIMEOUT_NO_EXIT",
+      "backend": "PowerDisk, same-mount qualification close simulated",
+      "observation": "all Busy; receipt unchanged; final BOUND durable prefix 491520, receipt LSN149"
+    },
+    "gate": {
+      "cases": 9,
+      "exit": 0,
+      "backend": "exact source extracted native gate functions, host atomics, stub CPU identity",
+      "observation": "borrowed open and rebind borrowed open return Busy with writes open, remain open after drop"
+    },
+    "core": {
+      "pass": 769,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "python": {
+      "pass": 100,
+      "exit": 0
+    },
+    "wire": {
+      "pass": 61,
+      "exit": 0
+    },
+    "publication": {
+      "pass": 15,
+      "exit": 0
+    },
+    "host_persistence": {
+      "pass": 2,
+      "writes_4KiB": 310,
+      "sync_data": 176,
+      "exit": 0
+    },
+    "qemu": "loader exit127; libfdt.so.1 and libslirp.so.0 missing; guest NOT_RUN",
+    "arm_x86_candidate": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "requires_main_contract_review": [
+    "kernel/src/arch/aarch64/production/signed_business/file_owner/durable.rs",
+    "crates/kernel-core/src/security/file_fsync_v1.rs",
+    "crates/kernel-core/src/security/file_service_v4/namespace.rs"
+  ],
+  "full_archive": {
+    "bytes": 43356,
+    "sha256": "eb93b35af4749eeda96419fc17e3f1655c8bae21cfa0fa572d98fee3fec86f08",
+    "internal_hashes_verified": 50,
+    "private_transfer": "Core diagnostic archive transferred. Full auxiliary regression archive remains in conversation attachment; no full private evidence closure."
+  },
+  "limitations": "No production edits. Diagnostic assertions reproduce existing behavior, not product GREEN. No native multicore interleaving, maintenance release, actual restart or physical proof. Existing R106 HOLD maintained."
+}
