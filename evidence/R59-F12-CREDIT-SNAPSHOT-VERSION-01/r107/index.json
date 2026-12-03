@@ -1,0 +1,112 @@
+{
+  "package_id": "R59-F12-CREDIT-SNAPSHOT-VERSION-01",
+  "revision_id": "R71-F12-RECOVERY-HEADROOM-01",
+  "check_id": "R107-F12-EXACT-HEAD-FULL-CORE-RECHECK",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": "a5c6b00c-ba88-8320-aae1-a6ecc9a608af",
+  "state": "HOLD_EXISTING_CANDIDATE_DO_NOT_INTEGRATE_WITHOUT_MAIN_REVIEW",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "candidate_tree": "ee1ebf6c5503a6ebc477e1c18fdbc86b7c56da49",
+  "diagnostic_tree": "4da40a21ff2d3c9b2749f7c0223dd25454c5c9e9",
+  "restored_base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "dispatch_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F12 main 7.5.1–7.5.6",
+    "F11 main 2.3/13.7.1",
+    "F13 main 2.5.1"
+  ],
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 20020,
+    "sha256": "9fc5847b94541038aef94909b2c04ac7db9f1248c98e88aad378abaa4d9b1431",
+    "parts": [
+      {
+        "path": "primary.tar.xz.part-00",
+        "bytes": 2300,
+        "sha256": "172991f6dd448dab462041c4ee8040f7200754743541f7fe3461638e953ed5a5",
+        "blob": "ee7993d1a769ed78b8117979bf4052593aa1f18f"
+      },
+      {
+        "path": "primary.tar.xz.part-01",
+        "bytes": 2300,
+        "sha256": "b2cf9b8abe1a7db94e4170c3417f1f0993bd0338f8368e55c88ff3963b89ea74",
+        "blob": "a72555f40fe1210ab0c92503dc31df1d033189cd"
+      },
+      {
+        "path": "primary.tar.xz.part-02",
+        "bytes": 2300,
+        "sha256": "01f48f699cc3c2d20d593cfe8c20eb203bfa1ca909e0695245ee2c1accb241a3",
+        "blob": "059257495743ae900dc769ad40a0a8c49f5cc493"
+      },
+      {
+        "path": "primary.tar.xz.part-03",
+        "bytes": 2300,
+        "sha256": "87eb64cf49238ca0920621cc3aaebac3358547ddb0bd36fb81c5c6875fedcf0d",
+        "blob": "ab84b96c5343cb6fc36a2492dff245e07d785f5f"
+      },
+      {
+        "path": "primary.tar.xz.part-04",
+        "bytes": 2300,
+        "sha256": "93038736a0a3faf61c03a93cd7e6cd07ae330d1736b5358845e359e931ce5c65",
+        "blob": "66d48df67066f6432944ef6f362b4b9c020b08ef"
+      },
+      {
+        "path": "primary.tar.xz.part-05",
+        "bytes": 2300,
+        "sha256": "2b1db3103ba0473cfacf499b35a083c5abd6552a86e63257181442225cedfcf5",
+        "blob": "5c21c4df3e32ac385d04394c8d2ebb28bc28d3ea"
+      },
+      {
+        "path": "primary.tar.xz.part-06",
+        "bytes": 2300,
+        "sha256": "4a3c85a4813089adfc170fc3d7cf3613c0d318d3cac9154546adfbf0e427dea2",
+        "blob": "a05c1467a6818a54d369778e14a21241b298e898"
+      },
+      {
+        "path": "primary.tar.xz.part-07",
+        "bytes": 2300,
+        "sha256": "0b7d98969e3d8d3ad60f0c7a6b83365770408fd04a214faeb75b70b273ddafad",
+        "blob": "921d2a63949e3ae3084e3453d51af46c318bef31"
+      },
+      {
+        "path": "primary.tar.xz.part-08",
+        "bytes": 1620,
+        "sha256": "dc476744f050d0c401520904faf4f3e652490477103d147853082f142d9ca813",
+        "blob": "4e895e4f664bf9488d39f543e942780da02f58f9"
+      }
+    ]
+  },
+  "candidate_reference": {
+    "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71/recheck-index.json",
+    "bytes": 81048,
+    "sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a"
+  },
+  "diagnostic_reference": {
+    "commit": "683196ac2ecca8772f8f7dc59e18ac44e780e984",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r106/index.json",
+    "bytes": 3317,
+    "sha256": "a8246678a46ce05c0916ccb738809eae7e50300a13c62bb70c6db98aad9f4555"
+  },
+  "coverage_reference": {
+    "commit": "51f6a23363ae161c5d4f28643691e2488900aafe",
+    "path": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r65/candidate-coverage.log",
+    "bytes": 84544,
+    "sha256": "91209abe8520872489f84172e11a3b92f1bd5ad87c9ec7c5ff764ed56348010a"
+  },
+  "tests": {
+    "lib": 795,
+    "integration": 70,
+    "headroom_subset": 6,
+    "unique_passed": 865,
+    "failed": 0,
+    "ignored": 0,
+    "new_test_definitions": 0,
+    "new_production_lines": 0,
+    "formal_closed": 0,
+    "native": "NOT_RUN"
+  },
+  "notes": "Existing candidate and diagnostic unchanged; full host regression on exact base. Commands, exit codes, logs and limitations inside record.json. Coverage log reproduced byte-identically. No integration authorization."
+}
