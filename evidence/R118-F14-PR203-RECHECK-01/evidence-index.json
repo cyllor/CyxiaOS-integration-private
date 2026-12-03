@@ -1,0 +1,42 @@
+{
+  "package_id": "R118-F14-PR203-RECHECK-01",
+  "classification": "READ_ONLY_DIAGNOSTIC_NOT_INTEGRATION_CANDIDATE",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "5cbafe973eeb7ef9902dc1224410b33eba50c9f3",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": {
+    "format": "tar.xz",
+    "encoding": "base64_concatenate_in_order",
+    "bytes": 10448,
+    "sha256": "60a955a143fb1863952d6953459b0beeb1c9c48369331b66413916f264d1ea27",
+    "parts": [
+      {
+        "path": "part-00.b64",
+        "bytes": 3200,
+        "sha256": "9f41c53ae05be082e9133e8f459207d991a56631cbe66e5c5166031f8c510fec"
+      },
+      {
+        "path": "part-01.b64",
+        "bytes": 3200,
+        "sha256": "831600061e5de36049e64b014d468e7f2e25419a3daf3d043fc23b9c2c699141"
+      },
+      {
+        "path": "part-02.b64",
+        "bytes": 3200,
+        "sha256": "bd9939873405e14f39aa667a0808e74b10602c8110218fe8d1a7938924524cf9"
+      },
+      {
+        "path": "part-03.b64",
+        "bytes": 3200,
+        "sha256": "b8d4c5a2059b1a49df2817074919595544a34074f1489be048f42ae16872c112"
+      },
+      {
+        "path": "part-04.b64",
+        "bytes": 1132,
+        "sha256": "4b7409ebe01d761f117f7fefe467aad067c7a4fbdbe2c23fb750acb3e59844cb"
+      }
+    ]
+  },
+  "scope": "Complete independent host-side PR203 replay inputs, code and raw replay result; summary includes CI original identity and measured replay. No production patch or formal acceptance.",
+  "excluded": "Full CI original capture and 270-test log remain in downloadable evidence; source artifact can be fetched by exact identity."
+}
