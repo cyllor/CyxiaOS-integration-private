@@ -1,0 +1,144 @@
+{
+  "package_id": "R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "parent_package": "R91-FS-D7-FREEZE-CUSTODY-01",
+  "status": "PARTIAL_COMPONENT_ONLY_NOT_FOR_INTEGRATION",
+  "integrable": false,
+  "repository": "cyllor/CyxiaOS",
+  "source_branch": "work/v0301-refactor-r01",
+  "base_sha": "3c8d6007a8e366ac77dc6bc6130f214f63e4d644",
+  "base_tree": "e65aecbc7398fdee88ac6a8f12b6cf92bab90714",
+  "candidate_tree": "3d4e484e62caefc3985e84149fd44f98117227d5",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F06 main 9.10.1/9.10.2",
+    "F05 SEC-F11",
+    "F13 custody cross-reference"
+  ],
+  "authority": "Existing same exclusive RedoWriter, mounted request-store witness and exact current durable OPEN record; no new gate, ledger or on-disk format.",
+  "patch": {
+    "bytes": 26826,
+    "sha256": "0d72e2b1df17f2c7c66c7ef9f4e51e80ec62f82ff030533c3255b808bb8643c9",
+    "compression": "xz",
+    "compressed_bytes": 6388,
+    "compressed_sha256": "c3400c49968180c93150f0aed965d4a40f6ff53d009953f4372187dfb8fabb19",
+    "reassemble": "Concatenate part-00,01,02 in order, base64 decode, xz decompress."
+  },
+  "core_archive": {
+    "bytes": 12508,
+    "sha256": "a2f53d25922d3c36085fae16921fa39adb0e4fbd119ed303a49da5ad44c3ff85",
+    "reassemble": "Concatenate core.tar.xz.b64.part-00 through 04, base64 decode, xz decompress TAR."
+  },
+  "files": [
+    {
+      "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/patch.xz.b64.part-00",
+      "bytes": 4000,
+      "git_blob_sha": "130e411d55f0bf80873a4bfc3b6239ae1431b589",
+      "sha256": "1b55c78f1ef9ec137dbde52a7d560d842e530a6ef6ba2fc0ee0c58329a2bf8fd"
+    },
+    {
+      "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/patch.xz.b64.part-01",
+      "bytes": 4000,
+      "git_blob_sha": "16b599347219541c77cb8f60ad2ccd18bbf88b88",
+      "sha256": "bd96874e53d3b955dcd6f1a147a5b7fc650375377714034550df05721867a938"
+    },
+    {
+      "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/patch.xz.b64.part-02",
+      "bytes": 520,
+      "git_blob_sha": "ea0455830184d98c7646ed1ce491d04b95a86774",
+      "sha256": "7e11c1ddacd9b55cb8a31f58cb9bf26242a587c5029557790450969d30606bc7"
+    },
+    {
+      "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/core.tar.xz.b64.part-00",
+      "bytes": 4000,
+      "git_blob_sha": "f087d16ad19b418a5f76ee8ac49cee78c653cefa",
+      "sha256": "0e7bbae408b0918151cc9fc66a39a4ee796eb42c91356f9a72d9e90b9147a116"
+    },
+    {
+      "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/core.tar.xz.b64.part-01",
+      "bytes": 4000,
+      "git_blob_sha": "679ad240f6a8671c8b923fe4c084e46b31b685ba",
+      "sha256": "187d5bbe3ca16f3695aafb836d1243dd487b8cc8c1e16944ab03b16439e38f7e"
+    },
+    {
+      "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/core.tar.xz.b64.part-02",
+      "bytes": 4000,
+      "git_blob_sha": "dc424f0bfe8ffdc5e02f71c2f39cf93c3f5f6b66",
+      "sha256": "66ff4db849ba32132e5d06c0d5aec0d240e3730cecbc54d53c1da57876d1e1e6"
+    },
+    {
+      "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/core.tar.xz.b64.part-03",
+      "bytes": 4000,
+      "git_blob_sha": "e8fa067c9a923361fc275339fdbecfecfc27e0d5",
+      "sha256": "df9d3674cbe84439d7bc3b3fcb3478782423e749ee0474a54c7853366f8dde96"
+    },
+    {
+      "path": "evidence/R106-FS-D7-CURRENT-OPEN-RECEIPT-BINDING-01/core.tar.xz.b64.part-04",
+      "bytes": 680,
+      "git_blob_sha": "509db9310ac088a9b421ca3e59230670cec23ae3",
+      "sha256": "a8293e6a9c97f6a0aec35f06c19f6b250cb02d51b33ebd74751d3996fb47cb0e"
+    }
+  ],
+  "evidence": {
+    "red": {
+      "exit": 1,
+      "pass": 10,
+      "fail": 5
+    },
+    "green": {
+      "exit": 0,
+      "pass": 15,
+      "fail": 0
+    },
+    "host_persistence": {
+      "exit": 0,
+      "pass": 2,
+      "writes_4KiB": 310,
+      "sync_data": 176
+    },
+    "host_core": {
+      "exit": 0,
+      "pass": 769,
+      "fail": 0,
+      "ignored": 0
+    },
+    "adjacent": {
+      "exit": 0,
+      "pass": 24,
+      "fail": 0,
+      "ignored": 1
+    },
+    "python": {
+      "pass": 100,
+      "fail": 0
+    },
+    "g1_wire": {
+      "exit": 0,
+      "pass": 61
+    },
+    "signed_arm_public_fixture": {
+      "exit": 0,
+      "elf_sha256": "fb76a18c2222da179a2ef76e7ebb71521adf5ae049fe048b07b8d6373087f414"
+    },
+    "native_qemu": "NOT_RUN: loader exit127, libfdt.so.1 and libslirp.so.0 missing",
+    "physical": "NOT_RUN",
+    "x86_final": "NOT_RUN"
+  },
+  "prior_patch": {
+    "sha256": "44ac6522b245181e5d57c939ea39d2bb4ec223339fbe8ab6cd77420e08d0ecfd",
+    "private_commit": "f6cded33cb771e69a702318774b8afdda8550575",
+    "directory": "evidence/R105-FS-D7-DEFERRED-OPEN-PROOF-01"
+  },
+  "full_local_archive": {
+    "bytes": 52740,
+    "sha256": "3f2762eaaddbf87a8381ed3074db50e123bf42bc484c329da437ac40572d7d55",
+    "private_upload": "INCOMPLETE: full auxiliary regression and build logs only in conversation attachment. Core diagnostics and cumulative patch persisted. Not eligible for integration."
+  },
+  "remaining": [
+    "close/admit linearization and in-flight custody",
+    "pre-Writer current-request proof",
+    "native signed runtime and budgets",
+    "physical recovery"
+  ],
+  "formal_closures": 0
+}
