@@ -1,0 +1,133 @@
+{
+  "round": "R100",
+  "date": "2026-12-03",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "start_dev": "cb2b83b250b97c6263426e0ea128f8acb1d63998",
+  "end_dev": "197793d02d4a38e59206546a6f984e8cde9cedda",
+  "end_dev_tree": "795cef525478b9f55222e2777b61b6eae5579acb",
+  "target": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "prior_ci": {
+    "pr184_old": 46991045441,
+    "pr183_merge": 46991394503,
+    "success": "7/7 each"
+  },
+  "packages": [
+    {
+      "id": "R99-HAL-device-class",
+      "pr": 184,
+      "state": "L1_MERGED",
+      "updated_head": "1793591ccc531636082690ff9e38af35356005bf",
+      "ci": 46999593896,
+      "ci_success": 7,
+      "ci_source_artifact": 15667803592,
+      "ci_source_sha256": "97b1013f6b5629f4f93065ad1241d935b75d5ecdcaef1aac65f3a1c7501c48ce",
+      "tree": "795cef525478b9f55222e2777b61b6eae5579acb",
+      "merge": "197793d02d4a38e59206546a6f984e8cde9cedda",
+      "hal_host": 214,
+      "python": 160,
+      "patch_sha256": "353ffb0e1eb38d8fb4504dc30a22827b9af9530fb0c1b1e6a205714c3f1710db",
+      "postmerge_ci": 47000874491,
+      "postmerge_status": "3 success; stock failed during dependency fetch DNS exit 128; remainder pending; do not promote to L2",
+      "postmerge_failed_job": 143893570774
+    },
+    {
+      "id": "R100-link-evidence-strict",
+      "pr": 185,
+      "state": "DRAFT",
+      "head": "9aecf308ca935ce8ab30f50a93f7be9600588d79",
+      "base": "cb2b83b250b97c6263426e0ea128f8acb1d63998",
+      "tree": "eb721287ed37dd923aab6ccef8f6387a1c4fdbd5",
+      "ci": 47000597436,
+      "ci_status": "3 success, pending others; base advanced, recheck/retest",
+      "red": {
+        "methods": 8,
+        "failed_subtests": 7,
+        "exit": 1
+      },
+      "green": {
+        "methods": 8,
+        "exit": 0
+      },
+      "actual_graphs": {
+        "arm": 32,
+        "x86": 29,
+        "both_pass": true
+      },
+      "patch_sha256": "3610a85cd63859a38aee3b0440c85e6b864a8f9e304c678e97f0db4c625ed21e"
+    },
+    {
+      "id": "R100-D7-dispatch",
+      "pr": 186,
+      "state": "DRAFT_NOT_ACTIVE",
+      "base": "197793d02d4a38e59206546a6f984e8cde9cedda",
+      "head": "26e0ab9f0a06bcaad3bc1a290665a5180b3b6e34",
+      "tree": "36feed7dce1382e0191f1bc8b836a5e7ba4c4b10",
+      "ci": 47000949211,
+      "ci_status": "2 success, other checks pending",
+      "files_verified": 8,
+      "active_packages": 19,
+      "total_packages": 84,
+      "exclusive_paths": 72,
+      "explicit_edges": 62,
+      "combined_edges": 64,
+      "acyclic": true,
+      "patch_sha256": "5f0d96c050cd1c810a55a8468ad71dbd9e4f85bc89c206ae9bee21f4d28311e3"
+    }
+  ],
+  "F12_private_archive": {
+    "commit": "8570e82310c7358dd94046240de76f68db1d252c",
+    "index": "evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r100/index.json",
+    "bytes": 6500,
+    "parts_verified": 3,
+    "sha256": "49638b9560f38950ff4dea1e155c55e5eaa51aceb9724a6b1f886e4fde7ac88f",
+    "state": "HOLD; byte integrity checked, independent execution NOT_RUN"
+  },
+  "coverage": {
+    "HOST": 82,
+    "FIXTURE": 45,
+    "GAP": 0,
+    "formal": "NOT_RUN all 127",
+    "strict_exit": 0,
+    "unchanged_after_guard_and_dispatch": true
+  },
+  "F14": {
+    "ci": 46999593896,
+    "artifact": 15668996986,
+    "sha256": "cad3a10011579e5d7a908c9de46f54cebf74f1eba227add46f1c7db108152274",
+    "inner_verified": 10,
+    "qemu_digest_verified": true,
+    "boot_lock_ns": 50640,
+    "target_lock_ns": 5920,
+    "boot_irq_off_ns": 65856,
+    "bridge_overruns": 4,
+    "bridge_max_ns": 11108416,
+    "full_authority": false,
+    "tls_verified": false,
+    "budget_verified": false
+  },
+  "design_verified": {
+    "sha256_files": 19,
+    "docx": 16,
+    "crc_members": 400,
+    "blocks": 984,
+    "tables": 129,
+    "headings": 218,
+    "stable_ids": 127
+  },
+  "cluster_files": 89,
+  "cluster_removed": 0,
+  "L1_merges": 1,
+  "L2_merges": 0,
+  "L3_closure": 0,
+  "G0": "PENDING_REVIEW",
+  "G1": "NOT_READY",
+  "G4-QEMU": "NOT_RUN",
+  "G5-ARCH": "NOT_RUN",
+  "status": "DRAFT",
+  "limitations": [
+    "Local git DNS blocked; used exact CI source archives. Rust host toolchain restored with inner digests and historical outer hashes; no fresh local ARM/x86 full builds or local QEMU or physical run.",
+    "New CI postmerge stock QEMU failed during git dependency fetch; no native run in failed job. Do not rerun while existing workflow remains active.",
+    "Local evidence archive not cross-task verified. F12 private archive verified bytes only. No new production mechanism beyond already existing HAL candidate integration; guard and dispatch are engineering candidates."
+  ]
+}
