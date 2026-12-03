@@ -1,0 +1,35 @@
+{
+  "package_id": "R112-F14-CAPTURE-CONTINUITY-STAGES-01",
+  "classification": "COMPLETE_SYNTHETIC_CAPTURE_STATE_SUBPACKAGE_ONLY_NOT_INTEGRATION_CANDIDATE",
+  "base_sha": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "archive": "capture-state.xz",
+  "encoding": "concatenate parts in order then base64 decode to tar.xz",
+  "archive_bytes": 8388,
+  "archive_sha256": "2f944799e206489abef94aeeb2557516535df77513b8a4862df8aeb9ac3c1ba5",
+  "member_manifest": "capture-subpackage-manifest.json",
+  "payload_members": 42,
+  "parts": [
+    {
+      "path": "part-00.b64",
+      "bytes": 3200,
+      "sha256": "6fa8a030669183291632abdbb4747fa7aea827a1e78f64172637eee6de3667aa"
+    },
+    {
+      "path": "part-01.b64",
+      "bytes": 3200,
+      "sha256": "8e6214972735a171d24165c74bf851b073e8eed101c38fd33508b4a49473e098"
+    },
+    {
+      "path": "part-02.b64",
+      "bytes": 3200,
+      "sha256": "2c00d9c2b97e7ee6f6fbdfcd388c84b51c340fa06cbb17080452a0015c02fb01"
+    },
+    {
+      "path": "part-03.b64",
+      "bytes": 1584,
+      "sha256": "420880040825a940f4e05485a734b0ea9e8b6cc8b3c31b64c187c7166e518779"
+    }
+  ],
+  "limits": "synthetic AF_UNIX QMP only; no guest or formal proof. Exact source required to rerun probe. Stage and loopback raw evidence not included."
+}
