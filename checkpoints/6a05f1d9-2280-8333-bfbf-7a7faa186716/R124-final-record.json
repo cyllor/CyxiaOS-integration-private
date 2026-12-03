@@ -1,0 +1,115 @@
+{
+  "round": "R124",
+  "run_id": "6a05f1d9-2280-8333-bfbf-7a7faa186716",
+  "start_utc": "2026-12-03T22:55:53.231940Z",
+  "checkpoint_utc": "2026-12-03T23:14:21.013653+00:00",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "base": "84ada7ecd7485e86dcde059a5734c0c6f6fb2454",
+  "dev_head": "ff8bddd8b29ce81e7db47484e613cc4a940a8e66",
+  "dev_tree": "762b2a0c2409eab7850d7b9a3c9fb6916e3f83c7",
+  "target_head": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "L1": 2,
+  "L2": 0,
+  "L3": 0,
+  "pr209": {
+    "merge": "3f6355534fe0c1d343bf5fd28d31b8addffc490e",
+    "tree": "ae5852188a7beb6481b28aefdd86b0717e1536b8",
+    "pre_ci": 47213922935,
+    "post_ci": [
+      47222752409,
+      47223636003
+    ],
+    "success": true,
+    "red_accepted_mutations": 508,
+    "green_tests": 8,
+    "source_artifact": 15777733745,
+    "host_artifact": 15780210104
+  },
+  "pr210": {
+    "merge": "ff8bddd8b29ce81e7db47484e613cc4a940a8e66",
+    "head": "39e52bc80caa3008c2b8233b04cde4b46949c0e0",
+    "tree": "762b2a0c2409eab7850d7b9a3c9fb6916e3f83c7",
+    "pre_ci": [
+      47223672897,
+      47223640945
+    ],
+    "pre_ci_success": true,
+    "post_ci": 47225270567,
+    "post_ci_last": "in_progress",
+    "source_artifact": 15783008956,
+    "host_artifact": 15782653221,
+    "red_subcases": 6,
+    "green_tests": 24,
+    "adjacent_green_tests": 22,
+    "first_adjacent_environment_errors": 4,
+    "patch_sha256": "4330e6b2348282dd5cb38e206c767466788cb6eb0f56c4f383290e606a9144ae",
+    "scope": "strict offline new export only; historical diagnostic replay unchanged; prior signed archive raw redo evidence and actual old media compatibility not closed"
+  },
+  "eligibility": {
+    "base": "ff8bddd8b29ce81e7db47484e613cc4a940a8e66",
+    "tree": "ac6ff770deb32fad51e906826e825bbdfcf52f4b",
+    "patch_sha256": "d09f4de5d75266c93256dadbcb46ce8f019f1640d98493dc2739e1a81f2c6569",
+    "red": {
+      "pass": 7,
+      "fail": 1,
+      "exit": 101
+    },
+    "green": {
+      "pass": 8,
+      "fail": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "arm_no_std_exit": 0,
+    "x86_no_std_exit": 0,
+    "archive_commit": "5b37ead4342ea811c9b1526f15454fcd1f0b630a",
+    "archive_path": "checkpoints/6a05f1d9-2280-8333-bfbf-7a7faa186716/eligibility-r124.tar.xz.b64",
+    "archive_sha256": "8ffde955e17a0c92a6d356dfb453dd72cb2d8683c125157c5a2c1c2c2c864385",
+    "archive_original_base": "3f6355534fe0c1d343bf5fd28d31b8addffc490e",
+    "archive_original_tree": "8fe47918e0dac26da4f28c0035248187de0fa6ba",
+    "archive_readback_verified": true,
+    "status": "PRIVATE_ISOLATED_DRAFT; normalized effective scope/digest labels only; no producer/APPLY authentication or production runtime or frozen encoding"
+  },
+  "dispatch": {
+    "packages": 84,
+    "edges": 65,
+    "integrated_historical": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "new_grants": 0,
+    "enabled_tasks": 15,
+    "specialist_old_prompts": 14
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "historical_g0_exit": 1,
+  "legacy_path_files": 89,
+  "local_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "local_bundle": {
+    "name": "CyxDev-R124-evidence.zip",
+    "bytes": 25982,
+    "members": 45,
+    "sha256": "095ed1080161b929ab9067c228df74c83837311d19e1fbfbd39e66890ce16f1a",
+    "internal_hashes": 44,
+    "private_full_mirror": false
+  },
+  "limitations": [
+    "Direct Git DNS failed; recovered exact verified CI archives",
+    "Initial manifest 404 corrected",
+    "Initial matrix RED missing helper AttributeError retained; direct old helper RED 508 accepted",
+    "Initial adjacent environment errors resolved using verified Rust 1.95.0 offline artifacts",
+    "CI existing 236 Python plus 8 design tests; new 24 filesystem tests independently local",
+    "PR210 archive root correction verified exact tree",
+    "No new specialist writes authorized; scope draft not linked",
+    "Full local bundle not mirrored privately"
+  ]
+}
