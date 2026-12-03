@@ -1,0 +1,106 @@
+{
+  "package_id": "R112-HAL-EARLY-BOOT-REJECTION-READONLY-01",
+  "assigned_package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "dcd73ca704fbee5cda2c0bce2df6135d210c2d38",
+  "git_tree": "6d6a4753e52ec5d235d2fd0068b4ee39f4c4eadb",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 main 2.1-2.1.2,13.2,13.13",
+    "F14 fault custody",
+    "F15 A01/A03/A04"
+  ],
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "ci_run": 47091489587,
+  "ci_jobs_success": 7,
+  "source_artifact_id": 15710717877,
+  "arm_artifact_id": 15711680292,
+  "stock_artifact_id": 15712475535,
+  "patched_artifact_id": 15711301262,
+  "dependency_artifact_id": 15278310146,
+  "patch": null,
+  "modified_production_files": [],
+  "authority": "read-only diagnostics; no production authority change",
+  "production_red_green": "NOT_RUN",
+  "new_target_build": "NOT_RUN",
+  "x86_boot": "NOT_RUN",
+  "physical_proof": "NOT_RUN",
+  "formal_closures": 0,
+  "results": {
+    "smp_topology_rejection": 6,
+    "resident_topology_rejection": 6,
+    "resident_ram_mismatch_rejection": 2,
+    "positive_controls": 2,
+    "frames": 93,
+    "raw_uart_bytes": 5742,
+    "corrupt": 0,
+    "lost": 0,
+    "admission_closed_and_unsealed": 8,
+    "scope": "CPU0 park and closed admission only; no all-CPU or DMA-stop proof",
+    "initial_observer_timeouts": 2,
+    "interrupted_attempt": 1,
+    "initial_replay_exit": 1,
+    "final_replay_exit": 0
+  },
+  "dependency": "D15 signed native/apply registration and Owner/timing contracts remain main-owned; no shared edits",
+  "core": {
+    "ref": "8d4f5fca604606fb9bf60b5dd5201be5b8cfc2bf",
+    "parts": [
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r112-early-boot-rejection/native-core.b64.part00",
+        "bytes": 4000,
+        "sha256": "90228b728bccf36a9d857f5350ed683485527abe23e84ca7b92e4f4f43fb1d13",
+        "blob": "aeb895e721d5b0b88b864f23b7ea3e82d37428e2",
+        "match": true
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r112-early-boot-rejection/native-core.b64.part01",
+        "bytes": 4000,
+        "sha256": "28c6aed201b54f02f7f3b26e95753fd62665fb6d6ca3e3d9da87eb97747929f2",
+        "blob": "65bf0fe866f3e2829129d3730fef75345697f56b",
+        "match": true
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r112-early-boot-rejection/native-core.b64.part02",
+        "bytes": 4000,
+        "sha256": "2a8ae3ac3f9a42419ce3d292f080d0739062becc96c956d1dd2998a6e24fa932",
+        "blob": "c231e61dff0fe898779c2c6d69f971aca0187ae3",
+        "match": true
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r112-early-boot-rejection/native-core.b64.part03",
+        "bytes": 4000,
+        "sha256": "9cb605dde99e78cfd44f37be3b4e6a81e4b6de05943c68f68c04878e35913e30",
+        "blob": "2a90c18cf7669d803750afce646064bbb0a72e9d",
+        "match": true
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r112-early-boot-rejection/native-core.b64.part04",
+        "bytes": 4000,
+        "sha256": "d81f4f76740ba2aa884768ef277f854362fabdb52c374c008a08fba731a2ca7f",
+        "blob": "8c47172ca66b35e4c2395712dc6b3e6aa52b5e4b",
+        "match": true
+      },
+      {
+        "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r112-early-boot-rejection/native-core.b64.part05",
+        "bytes": 3376,
+        "sha256": "4ffe7a0a371e016f702cacc3661e5aef806bf37e11f2ef68b74341a0100f1f24",
+        "blob": "b38d02d248dc68d325fe7d8ad252e6a76372664c",
+        "match": true
+      }
+    ],
+    "encoded_bytes": 23376,
+    "encoded_sha256": "981bdd5eaaf1171bc8991762c7f2d7a211412b39fc338b25d8c1ede33e5d17ae",
+    "archive_bytes": 17532,
+    "archive_sha256": "03ee5d19fc1ca9b6c9abaad716793e4ef24b36de9f3a7c61bb4ea63cc9e527f2",
+    "verified": true,
+    "decode": "Read parts in order 00..05 exactly, concatenate without extra newline, base64 decode, verify archive_sha256, extract tar.xz. Replay with exact ARM CI ELF and source tools."
+  },
+  "full_local_archive": {
+    "bytes": 190752,
+    "sha256": "916bdc343b185cb310a2b1803cf31ba5a6fa1771e81a68cb3b3127b4589c899d",
+    "files_verified": 163,
+    "scope": "full local diagnostic record; initial timeout/interrupted logs, source manifest and auxiliary design/coverage data are not in remote core"
+  }
+}
