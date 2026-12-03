@@ -1,0 +1,155 @@
+{
+  "round": "R123",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "base": "2010d4658d6150ed9172623d9b29a9877d7d5fd9",
+  "base_tree": "99b3c0d24221ce96a8108bca22316df010c2d57c",
+  "target": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "dev": "84ada7ecd7485e86dcde059a5734c0c6f6fb2454",
+  "dev_tree": "1e0047b8906589d157b39999f34e8dbd24ac4ced",
+  "source_artifact": 15774115989,
+  "source_archive_sha256": "1e00d35d637fb6a29ff57d5e43bf2acc0086582a7106647413434b6bfd9afe58",
+  "design_files_verified": 37,
+  "docx_parsed": 16,
+  "tracked_files": 3442,
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "packages": [
+    {
+      "id": "R123-MAIN-LEGACY-EXPORT-LINEAGE",
+      "scope": "F05 9.4/9.5, F06 9.10; offline export superblock lineage",
+      "pr": 208,
+      "commit": "5691a4f9b857c2aa2d5f199d0983dfdf8a988788",
+      "merge": "84ada7ecd7485e86dcde059a5734c0c6f6fb2454",
+      "patch_sha256": "ea3531840c61945e02858a09155ee9370a433abd64666c7079404955c57b1d28",
+      "red": {
+        "failures": 2,
+        "exit": 1
+      },
+      "green": {
+        "passed": 21,
+        "adjacent": 25,
+        "exit": 0
+      },
+      "ci": 47211883622,
+      "ci_success": 7,
+      "postmerge_ci": 47213437838,
+      "postmerge_ci_status": "in_progress",
+      "state": "L1_MERGED",
+      "debt": "malformed high-epoch redo record with damaged identity separate unresolved obligation; L2 not claimed"
+    },
+    {
+      "id": "R123-MAIN-STABLE-MATRIX-CUSTODY",
+      "scope": "F15 11.9, exact stable row review helper",
+      "pr": 209,
+      "initial_commit": "d23b46b5564fa9e266ef5b38d22878f59827aad4",
+      "initial_tree": "c2b61ae801220e72b54977bca01c0560e41bc9b7",
+      "head": "126ae38e0f42a36522dcf223d1e25baf9f7941e2",
+      "base": "84ada7ecd7485e86dcde059a5734c0c6f6fb2454",
+      "tree": "ae5852188a7beb6481b28aefdd86b0717e1536b8",
+      "patch_sha256": "88d03d53f4947933401d534cf9bec1c1bd7d882ce04bc0befd7a161ec10eb79b",
+      "red": {
+        "subcases_failed": 508,
+        "exit": 1
+      },
+      "green": {
+        "methods": 8,
+        "subcases_rejected": 508,
+        "exit": 0
+      },
+      "latest_base_retest": 8,
+      "prior_ci": 47212267721,
+      "prior_ci_success": 7,
+      "ci": 47213922935,
+      "state": "DRAFT_CI_PENDING"
+    },
+    {
+      "id": "R123-MAIN-V302-ELIGIBILITY-CONFIG-EPOCH",
+      "scope": "SAD 4 and 14.3, F01/F02 capability and scheduling; draft only",
+      "base": "2010d4658d6150ed9172623d9b29a9877d7d5fd9",
+      "tree": "aa96748e78ea91f1d9b26145c0e28fb805163819",
+      "replayed_base": "84ada7ecd7485e86dcde059a5734c0c6f6fb2454",
+      "replayed_tree": "34fe2c53d4743b496f876464d7e424f446bb8d6b",
+      "patch_sha256": "01b21a36a4b44fb41372c4b7e413dd83238ac7a19932795e2b8b8d0d375e0c2d",
+      "patch_bytes": 14000,
+      "red": {
+        "pass": 6,
+        "fail": 1,
+        "exit": 101
+      },
+      "green": {
+        "pass": 7,
+        "fail": 0,
+        "ignored": 0,
+        "exit": 0
+      },
+      "latest_base_retest": 7,
+      "cross_no_std": {
+        "arm": 0,
+        "x86": 0
+      },
+      "state": "PRIVATE_ISOLATED_DRAFT",
+      "debt": "protected producer, scope and generation binding, actual APPLY, owner and budget, production native and physical evidence NOT_RUN"
+    }
+  ],
+  "private_evidence": [
+    {
+      "path": "eligibility-r123.patch.xz.b64",
+      "commit": "7f9e39f5ac42d5cff14f838812604dbdf2f373ef",
+      "blob": "679266f6bd4c3b802b2d5392989d3b5a1db3ee57",
+      "decoded_bytes": 3292,
+      "decoded_sha256": "f96f50d36f1db7bbe5b91e577b3922d87d90477e0d4d5cf9a7e08219623c1703"
+    },
+    {
+      "path": "eligibility-logs.tar.xz.b64",
+      "commit": "d9d9dcd01e1673395a5cfae5256018bf20581abe",
+      "blob": "052a38d19c7297143c2d16c3ef0a81f1fcccf8a6",
+      "decoded_bytes": 2780,
+      "decoded_sha256": "7ee9235a045cfec4e09f2f7508defe678e4a2ae50536add8bee51354a51b27c6"
+    },
+    {
+      "path": "pr-logs.tar.xz.b64",
+      "commit": "13beae6c654633e58cbbe528203e3236eff77fdd",
+      "blob": "5d97fbebd75fcd86de84bc999be6661862160de4",
+      "decoded_bytes": 2528,
+      "decoded_sha256": "e931bc897c360b9ebab7549686832a5cc1e7c0c38c9f2a2b86515c1bfc25fac1"
+    }
+  ],
+  "queue": {
+    "packages": 84,
+    "dependencies": 65,
+    "integrated_candidate_only": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "new_write_grants": 0,
+    "workers_old_prompt": 14,
+    "enabled": 15
+  },
+  "legacy_path_file_count": 89,
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "historical_G0": "FAIL normative source digest mismatch",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "direct Git DNS failed; verified CI artifact fallback",
+    "initial manifest path 404 corrected",
+    "initial archive root reconstruction corrected",
+    "no new local QEMU or physical test",
+    "HAL fresh raw evidence not recovered",
+    "no new effective dispatch; 14 old prompts unchanged"
+  ],
+  "next": [
+    "verify PR209 latest CI and exact tree; merge only if L1 satisfied",
+    "read postmerge PR208 CI",
+    "resolve separate malformed redo header obligation",
+    "freeze minimal G1 capability and authority interfaces with owners",
+    "activate lawful V302 dispatch only when compatible"
+  ]
+}
