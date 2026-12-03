@@ -1,0 +1,144 @@
+{
+  "round": "R116",
+  "date": "2026-12-03",
+  "run_id": "48098292-2560-8329-9522-d1ec3a5417a7",
+  "phase": "END: candidate PRs submitted and re-read; no protected-branch merge",
+  "scheduled_utc": "2026-12-03T14:56:00Z",
+  "started_utc": "2026-12-03T15:10:36Z",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_checked": {
+    "sha256_matched": 19,
+    "docx": 16,
+    "body_blocks": 984,
+    "tables": 129,
+    "sections": 218,
+    "zip_members": 400
+  },
+  "source_artifact": {
+    "id": 15738670735,
+    "sha256": "b48f7e0ff576b2e3f33dc0cd097571b1e498bc9b9d274323b21bcea50c91ab78",
+    "tree": "5af80b43230d93ed1b6cb0913cf56183f2dbd6da"
+  },
+  "protected_refs": [
+    {
+      "ref": "work/v0301-refactor-r01",
+      "sha": "ffecca19524f8133587585325c747298a4b6715f"
+    },
+    {
+      "ref": "CyxiaOS-V0.30",
+      "sha": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04"
+    }
+  ],
+  "previous_merge_confirmed": {
+    "pr": 199,
+    "commit": "ffecca19524f8133587585325c747298a4b6715f",
+    "ci": [
+      47126150271,
+      47126131252,
+      47133333503
+    ],
+    "jobs_success": [
+      7,
+      7,
+      7
+    ]
+  },
+  "automation_peek": {
+    "enabled": 15,
+    "specialist_completed": 10,
+    "specialist_in_progress": 4
+  },
+  "candidates": [
+    {
+      "id": "R116-MAIN-D01-UART-FINAL-CUSTODY",
+      "base": "ffecca19524f8133587585325c747298a4b6715f",
+      "pr": 200,
+      "head": "a2a16083b6aad281dc0818a5ae59ebd4ba86d047",
+      "tree": "3aacaeec2b85fb9e493d14893fcb998d1c98f023",
+      "patch_sha256": "fd146230df747c63a21d9f1a38643e1d23584b6a9234f16584bc74d3bff583f5",
+      "red": {
+        "extracted_prior_final_condition_failures": 66,
+        "exit": 1
+      },
+      "green": {
+        "targeted": 20,
+        "python_group": 231,
+        "exit": 0
+      },
+      "ci_runs": [
+        47137660322,
+        47137646222
+      ],
+      "state": "DRAFT; CI in progress"
+    },
+    {
+      "id": "R116-MAIN-X86-AP-LOADER-RANGE",
+      "base": "ffecca19524f8133587585325c747298a4b6715f",
+      "pr": 201,
+      "head": "f4d3293e8a877b660579b711543c5a59e5b4d73b",
+      "tree": "88879f4d9aae1d5acd7702648967d0bcee1060d5",
+      "patch_sha256": "c8feb32a9cb0ba50438b2ff60878ff6568e11e664c9fcc9dc2dfa6e78c894c89",
+      "red": {
+        "extracted_old_range_condition_missed": 87,
+        "exit": 101
+      },
+      "green": {
+        "platform_pc_tests": 39,
+        "exit": 0,
+        "x86_os_runtime_check_exit": 0,
+        "initial_build_exit": 101,
+        "serial_backend_build_exit": 0,
+        "elf_sha256": "1c0059b63d442e419a8c38acf1e00d80f79bcb5da86f4d253fe61b53b4a1cfdb"
+      },
+      "ci_runs": [
+        47138341761,
+        47138320699
+      ],
+      "native": "NOT_RUN; EBDA and actual runtime boot tests remain",
+      "state": "DRAFT; CI in progress"
+    },
+    {
+      "id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R115-exact-replay",
+      "base": "ffecca19524f8133587585325c747298a4b6715f",
+      "tree": "2f2d5c54c1f357ca8f83106b7cec4e065fb3610e",
+      "patch_sha256": "1f6b1c6d8d0a36a994f8f29de893e87b8c50c29b78e3256899431bee9630d83b",
+      "tests": {
+        "passed": 995,
+        "failed": 0,
+        "ignored": 1,
+        "exit": 0,
+        "previous_attempts": "2 tool timeouts",
+        "arm_check_exit": 0,
+        "x86_check_exit": 0
+      },
+      "state": "HOLD; exact caller cleanup and resource pairing, native and physical proof pending"
+    }
+  ],
+  "gates": {
+    "strict_coverage_exit": 0,
+    "G0": "FAIL; 7/8 historical normative source hashes match; proof inventory changed M14 adding ARCH_A53, no removed IDs; old 288 to current 289 required proof combinations",
+    "G1": "NOT_READY",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "historical_cluster_paths": 89,
+    "cluster_deleted_this_run": 0
+  },
+  "counts": {
+    "l1_merged": 0,
+    "l2_merged": 0,
+    "l3_closed": 0,
+    "draft_prs": 2
+  },
+  "next": [
+    "Review exact CI results for #200 and #201; do not merge without all applicable gates.",
+    "Complete native x86 positive/negative boot and EBDA reservation evidence.",
+    "R84 desktop cleanup retry custody and F12 pairing, exact native candidate replay.",
+    "Prepare G0 additive M14 review without changing historical lock; actual single-node deletion still open."
+  ],
+  "limitations": [
+    "RED conditions extracted into helpers, not entirely unmodified-tree test binaries.",
+    "Initial x86 full build SIMD rustc SIGILL; successful retry with existing repository documented serial backend.",
+    "No new QEMU or physical test in this run.",
+    "Full raw logs not uploaded to private repository."
+  ]
+}
