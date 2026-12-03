@@ -1,0 +1,104 @@
+{
+  "package_id": "R109-HAL-D15-ZERO-TIME-RATE-PREFLIGHT-01",
+  "parent_package": "R59-HAL-D15-UART-FRAME-ORDER-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+  "base_tree": "d2ddc9b5ced9fb1780750b88a089381fa107b40b",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F01 主§8.15/D15",
+    "F11 A05/A08/H05/A16"
+  ],
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "owner_blob": "68bdb4470eb52075d7799d90814a0c3dfe8e8ec6",
+  "main_run_id": "2fcc5c3b-1bfc-8321-a095-762b306fe369",
+  "main_result": "R110 completed; D15 actual native registration remains pending",
+  "source_artifact": {
+    "id": 15702772708,
+    "sha256": "a8b6c71cd036395bb7bceb9c8e6b3eaa19d1ccf3a4d3769394dacf5ae2a8b9cb"
+  },
+  "ci_runs": [
+    {
+      "id": 47074629423,
+      "result": "7/7 success"
+    },
+    {
+      "id": 47076179260,
+      "result": "7/7 success"
+    }
+  ],
+  "whitelist_preimages": {
+    "crates/kernel-core/src/console.rs": "0d7fe4a75cb0654da522668e72b2feed6b4c42f9",
+    "kernel/src/arch/aarch64/console.rs": "19f5b5d0fdab1f686bbfdd991c79a5f3446faa3f",
+    "kernel/src/arch/aarch64/production/resident.rs": "78f6544baa7257d48a5c50de0321d0cafde11d1f",
+    "kernel/src/arch/aarch64/production/signed_resident.rs": "5b487f56be46d78049ca349d40ea15061da2b8e3"
+  },
+  "production_patch": null,
+  "production_changed_files": [],
+  "diagnostic": {
+    "scope": "actual compiled current Owner, scripted device and logical clock",
+    "observation_exit": 0,
+    "observed_test_methods": 3,
+    "zero_time_cases": 9,
+    "zero_time_early_applied": 9,
+    "positive_time_cases": 9,
+    "positive_time_early_applied": 0,
+    "rolling_control_sequences": 3,
+    "expiry_control_sequences": 3,
+    "red_exit": 101,
+    "red_repeat_exit": 101,
+    "green": "NOT_RUN",
+    "condition": "zero-time acceptance has not been shown reachable on signed native boot; this is an Owner-local sentinel boundary, not a proved full authorization bypass"
+  },
+  "regression": {
+    "core_build_exit": 0,
+    "x86_tests_passed": 39,
+    "x86_tests_failed": 0,
+    "x86_tests_ignored": 0,
+    "x86_audit_exit": 0,
+    "x86_artifact": 15704385944,
+    "x86_elf_status": "BUILT_NOT_RUN",
+    "full_core_tests": "NOT_RUN",
+    "new_target_build": "NOT_RUN",
+    "new_native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "trace_mapping": "HOST82 FIXTURE45 GAP0, all 127 formal NOT_RUN"
+  },
+  "replay": {
+    "ref": "candidate/Automation_6a41cedaa3ac819182d01eff740f8d9b/R59-HAL-D15-UART-FRAME-ORDER-01",
+    "commit": "aaa9cb45fdc4821ffe3030f490472f720b058c0f",
+    "path": "evidence/R59-HAL-D15-UART-FRAME-ORDER-01/r109-zero-time-rate/rate-replay.tar.xz.b64",
+    "blob": "9dbcf136f94ffa94c918fe2af4a1ca33ca6899f5",
+    "raw_bytes": 2440,
+    "raw_sha256": "b723a1834921209fddf6809cf0acc06c9e3c8acca44ff751ed13e658908e856e",
+    "encoded_bytes": 3256,
+    "encoded_sha256": "f08d4f7b3362d6bd7c61710a1a27088025558c2b82aba0b3685b7a00429f06f9",
+    "contains": [
+      "rate_probe.rs",
+      "rate-observed.log",
+      "rate-observed.exit",
+      "rate-red-repeat.log",
+      "rate-red-repeat.exit"
+    ],
+    "remote_readback_equal": true
+  },
+  "replay_commands": [
+    "cargo build --locked --offline -p cyxia-kernel-core --lib (Rust/Cargo 1.95.0, CARGO_PROFILE_DEV_PANIC=unwind, isolated target)",
+    "rustc --edition=2024 --test rate_probe.rs -L dependency=$CARGO_TARGET_DIR/debug/deps --extern cyxia_kernel_core=<exact rlib> --extern cyxia_contracts=<exact rlib> -o rate_probe",
+    "./rate_probe --nocapture --test-threads=1 --skip zero_timestamp_hold_contract_red",
+    "RUST_BACKTRACE=0 ./rate_probe --nocapture --exact zero_timestamp_hold_contract_red"
+  ],
+  "full_local_archive": {
+    "bytes": 36044,
+    "sha256": "194ded905e11aa405b5bae4da1feb7e6316145fe9ecd25a11b057eb41e7d3900",
+    "manifest_members": 21,
+    "private_transfer": "primary replay only; full auxiliary logs, initial RED backtrace and coverage mapping not transferred"
+  },
+  "blockers": [
+    "D15 native registration/ApplyWork still D01-only in main-owned files",
+    "Owner implementation is outside current R59 four-file whitelist",
+    "No signed boot reachability proof or hardware timing"
+  ],
+  "formal_closures": 0
+}
