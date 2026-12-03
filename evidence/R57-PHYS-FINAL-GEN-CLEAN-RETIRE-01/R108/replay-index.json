@@ -1,0 +1,100 @@
+{
+  "schema": "read-only-diagnostic-v1",
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R108-PHYS-CONTIG-RELEASE-IDENTITY-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "2874877a-a528-832d-aab1-4e379e3feaf8",
+  "source_repository": "cyllor/CyxiaOS",
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "candidate_tree": "7f1ac862ca829d19b94a223efedc18e8ea697825",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F03 9.1 SEC-M03/M04/M06/M13/M14",
+    "F08 SEC-D14",
+    "F12 7.5.1/7.5.2/7.5.6"
+  ],
+  "integrable": false,
+  "new_production_patch": false,
+  "archive": {
+    "ref": "c8b06b83e44350b45ce3a1dfe1ba49a8e5f84267",
+    "encoding": "Concatenate part00 through part05 exactly, without delimiters; base64 decode; tar.xz",
+    "base64_bytes": 13448,
+    "decoded_bytes": 10084,
+    "sha256": "ed669c99c346122de955e16219f358e69f0e7851c1a1ba36aadede5bf8262b05",
+    "parts": [
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R108/primary.b64.part00",
+        "bytes": 2400,
+        "sha256": "5e7cfe7bffeb9cbb9b3b7d009320c9335f6fcebe3b4e95ec715ca6b88ede5269",
+        "git_blob": "4ea8c777eeceaf1ebbd5c577cd475dda4888a865"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R108/primary.b64.part01",
+        "bytes": 2400,
+        "sha256": "c75f9652bc36b81409a717f46c134a4307b449ddac4990fcc153c6f4f16ab52d",
+        "git_blob": "ac1f620e72b9401a498a4b10374e8252c30c76a7"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R108/primary.b64.part02",
+        "bytes": 2400,
+        "sha256": "d53db406d1909351f2fee2955981d58e1822bf89855877f6a8b531ff5fcce1fe",
+        "git_blob": "22cbbb8d2af25997e9bc8f6f19a4691147e136ee"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R108/primary.b64.part03",
+        "bytes": 2400,
+        "sha256": "534fabc9d294d392202e286aa2277b072442a9261ff51d7aaae6f156651ff8ef",
+        "git_blob": "172fcf598b3ae522a6170e755451525f1c872e31"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R108/primary.b64.part04",
+        "bytes": 2400,
+        "sha256": "1b5e977dc9c07861d8f3a0bb3640ddbd23aa66007384aea4ecace0c3a7febfdc",
+        "git_blob": "4928f5504d03e67a3914543bfbcb32b3911bbd76"
+      },
+      {
+        "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R108/primary.b64.part05",
+        "bytes": 1448,
+        "sha256": "0ccd61190d7e4654719870cf2ef440a7beddd66257943d2aa5250188dbd2e6e3",
+        "git_blob": "6268b6529458c3e291013f6c48022718e5f6ce12"
+      }
+    ],
+    "internal_manifest": "SHA256SUMS (35 files)"
+  },
+  "handoff_sha256": "f4d1d7f958ab32d40a0277fed3f6e70432d15763cdfebc0b0fa737042f7e06e9",
+  "existing_r84": {
+    "index_commit": "c3dea07a6e733be4317f393ad7861058eaea7ef2",
+    "index_path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R84/replay-index.json",
+    "combined_patch_bytes": 39640,
+    "combined_patch_sha256": "82e0ceaf514b027a3a08dfdb9e587be0d24ae7905b06c8ccf178d4f46d47d519"
+  },
+  "tests": {
+    "base_core": 74,
+    "candidate_core": 82,
+    "external_each": 15,
+    "diagnostics_each": 2,
+    "failed": 0,
+    "ignored": 0,
+    "exit_base": 0,
+    "exit_candidate": 0,
+    "coverage_exit": 0,
+    "red_green": "NOT_APPLICABLE",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "formal_closed": 0
+  },
+  "full_attachment": {
+    "bytes": 40416,
+    "sha256": "a7a26aeac0614b29c69a00a46acf366f24f02d443db024ec90004c2e5894421d",
+    "note": "Includes existing R84 combined diff and coverage JSON not repeated in private compact archive"
+  },
+  "findings": [
+    "ContigFramePool accepts stale same-TaskId release tuple after reuse in both sparse and ordered implementations when trusted caller deliberately violates revoke-before-release contract.",
+    "Actual cosmic-session arena discards Owner generation. Historical GrantLedger rejects stale receipt; direct replay at arena layer accepts old owner tuple and releases new run if caller bypasses normal lease/revoke path. Not a demonstrated production reachable defect or R84 regression."
+  ],
+  "remaining": [
+    "Main decides R84 L1 and desktop dispatch; contiguous-run identity and proof owner scope not assigned.",
+    "No full ExecMemory execution, actual PTE publication, real F12, DMA, TLBI, zero or hardware proof."
+  ]
+}
