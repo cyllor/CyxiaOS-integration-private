@@ -1,0 +1,48 @@
+{
+  "package_id": "R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01",
+  "diagnostic_id": "R101-PHYS-ALLOC-FAILED-LOW-PROGRESS-READONLY-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": "9ce502e0-8a74-832d-a8d6-da992928b015",
+  "base_sha": "6efe1b5db43ca7a246b7a601345338c641642cd4",
+  "base_tree": "36feed7dce1382e0191f1bc8b836a5e7ba4c4b10",
+  "candidate_tree": "afb30496502b6e154f1d059b4b1d616bafad606f",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "integrable": false,
+  "archive_format": "ordered base64 concatenation then xz tar",
+  "archive_bytes": 8740,
+  "archive_sha256": "4ea381aa76a7d7c3ff50fe6814722bf8a7318e8eeb6bcb6d6deea87b9422a1d0",
+  "base64_bytes": 11656,
+  "parts": [
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R101/chunk-00.b64",
+      "bytes": 2500,
+      "sha256": "4dd300f5abfaa1d409259ebdbba0f99ac37d30b6113c4f74b583c31c0c9725e2",
+      "git_blob": "0c1a39ed4dc0ffd92bd1d30ec038add810b28774"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R101/chunk-01.b64",
+      "bytes": 2500,
+      "sha256": "aa0fe1c196a19880271f4910d03c709a7d24dae258526f9fdcf7f68050dd153b",
+      "git_blob": "b4807da1f9f6bc23437d52653a5a5925d4f9a753"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R101/chunk-02.b64",
+      "bytes": 2500,
+      "sha256": "53fd3f465f3f4ecdc03aa3fe59aa73a8cad912ff58c7ce143996575ca2ac88d5",
+      "git_blob": "880a67245b09982897e2775d50b390f7d2803811"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R101/chunk-03.b64",
+      "bytes": 2500,
+      "sha256": "6b7ab92660d1e4897c6f6cd8f2b185a3554eb4ef3dbe4ce8445924fe62909237",
+      "git_blob": "dd6f99cf54a584ae607b67018a32bc7bba2ee9b3"
+    },
+    {
+      "path": "evidence/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/R101/chunk-04.b64",
+      "bytes": 1656,
+      "sha256": "be9828324265053d0f78c8d83f269e6fecca016f25ee9ea7a9b780f625d0504a",
+      "git_blob": "ab2c428da6da2aff0115a27677203396267e8abd"
+    }
+  ],
+  "notes": "Complete new diagnostic source, replay scripts and raw regression/compile/probe logs. Full coverage JSON not included; its hash and length recorded; replay with exact source. R84 existing patch referenced separately in handoff.json. No new production patch; no formal closure."
+}
