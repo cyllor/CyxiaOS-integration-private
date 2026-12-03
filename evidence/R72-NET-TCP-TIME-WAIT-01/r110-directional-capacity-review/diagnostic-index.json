@@ -1,0 +1,49 @@
+{
+  "package_id": "R110-NET-TCP-DIRECTIONAL-CAPACITY-REVIEW-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "fe5f4666-3e7c-8333-8304-c847912f1786",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+  "base_tree": "d2ddc9b5ced9fb1780750b88a089381fa107b40b",
+  "ledger_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "design_refs": [
+    "F07 primary 2.4.1/8.10/8.12",
+    "F07 security section 4: directional TCP capacity distinct from TLS record assembly"
+  ],
+  "ci_run": 47074629423,
+  "source_artifact": 15702772708,
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "production_patch": null,
+  "authority": "Read-only residual review. R11 superseded; separate capacity scope must be granted; R72 retirement/custody only; R55 parked.",
+  "historical_experiment": {
+    "commit": "f7fe1a51bd1c31623e619872d19c6bd9410e19e5",
+    "patch_sha256": "a25992d90a08fc4cae83f077125d0c5e4b45c5162b521b0817c41231987e4a5a"
+  },
+  "diagnostic": {
+    "file": "diagnostic.tar.xz",
+    "bytes": 3480,
+    "sha256": "4b6878783fbcc0d1845e9754e22ecdd056b9f95ede220f9d6195169d7cf5b6ac",
+    "git_blob": "64f0981afa9883179862c34544408eba35ee3218",
+    "members": [
+      "r110_tcp_capacity_probe.rs",
+      "base-repeat.log",
+      "base-repeat.exit",
+      "r104-repeat.log",
+      "r104-repeat.exit"
+    ]
+  },
+  "tests": {
+    "base": "two runs each 1 pass 4 fail 0 ignore exit 101",
+    "R104": "two runs each 1 pass 4 fail 0 ignore exit 101",
+    "network": "88 pass 0 fail exit 0",
+    "python": "288 pass 0 fail exit 0",
+    "new_green": "NOT_RUN",
+    "native": "NOT_RUN",
+    "cross_isa": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "model_check": "NOT_RUN"
+  },
+  "notes": "Diagnostic-only; fixed TCP RX/TX bound exceeded; not proof of D12 resource release or physical DMA. Partial stream return at cap is diagnostic assumption; over-limit acceptance directly measured. No new patch. Complete local archive 18640 bytes SHA256 a460af2b76ff6fe20005e25bd09449f9884e62ed25a70c2ccbe2f76f1be3e184 not uploaded in full."
+}
