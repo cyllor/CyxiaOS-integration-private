@@ -1,0 +1,95 @@
+{
+  "round": "R111",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "code_baseline": "e4f85f053354b06838bd9c147e468b0ca30d17b3",
+  "development_before": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+  "development_after": "7c02813b832b0da98a145603e05d5aca43b7b38c",
+  "target": "ddb37bc69b2401e43a63dd67b8af830e11d5eb04",
+  "design": {
+    "fixed_files_verified": 19,
+    "docx": 16,
+    "zip_members": 400,
+    "mapped_blocks": 984,
+    "tables": 129,
+    "stable_ids": 127
+  },
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "pr195": {
+    "status": "MERGED",
+    "head": "a6a9ae9ddd9494c8b435f89db17a2aad7478cae9",
+    "tree": "fc55d6f392d3f00f57dbdddf53b42f2fbcfe61ff",
+    "test_merge": "556b0e8c1ac15904393213f3495ff191610c63f6",
+    "ci": [
+      47082421005,
+      47082429219
+    ],
+    "ci_jobs_each": 7,
+    "ci_python": 228,
+    "local_focused": 19,
+    "red_fail": 2,
+    "source_artifact": 15707815681,
+    "host_artifact": 15707986619,
+    "post_merge_ci": 47083788394,
+    "post_merge_status": "IN_PROGRESS",
+    "debt": "actual signed cold-recovery failed guest trace NOT_RUN"
+  },
+  "pr196": {
+    "status": "DRAFT",
+    "head": "17c656c793ae9153b4b94bcbf950eb84ce1ee5b3",
+    "base": "7c02813b832b0da98a145603e05d5aca43b7b38c",
+    "tree": "6d6a4753e52ec5d235d2fd0068b4ee39f4c4eadb",
+    "red_fail_subcases": 72,
+    "local_combined": 229,
+    "old_ci": 47082636999,
+    "new_ci": [
+      47083932860,
+      47083942208
+    ],
+    "new_ci_status": "IN_PROGRESS"
+  },
+  "d07": {
+    "status": "HOLD",
+    "base": "2acc7b6f3f68997be2f85e3113cc49933f24554a",
+    "tree": "a2d66550982c590893dd3e1dd7fd10bfbb6389c1",
+    "patch_bytes": 21459,
+    "patch_sha256": "95b397d3ce8d1f9a095ebcc3abb46c79720850e279f0dabac700470932addba7",
+    "private_commit": "dfe491ef023c0d5871c73d7c2674086174a11200",
+    "private_path": "checkpoints/9c7f839b-dedc-832c-bce8-36afe9dd6549/d07-r111-combined.patch.gz.b64",
+    "compressed_sha256": "48c02b20e589fb3e3606be5c6a8313c70c330dd023779ca1c7f154d5abaf5811",
+    "red": {
+      "passed": 35,
+      "failed": 1,
+      "exit": 101
+    },
+    "green": {
+      "passed": 36,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0
+    },
+    "scope": "rustc harness with seven actual source modules and original Error/Identity, not full kernel suite",
+    "full_cargo_test": "TIMEOUT three attempts",
+    "arm_check": 0,
+    "x86_check": 0,
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "logs_sha256": {
+      "red": "6bd73e5aa87db472ecc81aba2c3d6a3e12c747986095500277147626e487d3be",
+      "green": "a94c80e1012b1eaca1cc499aed02a15373a4169f9cf54abeec9ecbd5809f7148"
+    },
+    "debt": "real independently verified timer delivery, production signed path and full kernel regression"
+  },
+  "cluster": {
+    "six_historical_paths_files": 89,
+    "deleted": 0
+  },
+  "coverage": "strict exit 0 (partial coverage only)",
+  "G0": "FAIL normative source digest mismatch",
+  "G1": "NOT_READY",
+  "G4_QEMU": "NOT_RUN",
+  "G5_ARCH": "NOT_RUN",
+  "release": "DRAFT",
+  "constraints": "No native QEMU or physical execution locally; no formal closure. Full logs in local evidence ZIP; private complete patch and checkpoint, not entire ZIP."
+}
