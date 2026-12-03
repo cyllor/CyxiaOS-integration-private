@@ -1,0 +1,61 @@
+{
+  "package_id": "R109-NET-POISONED-EGRESS-REVIEW-01",
+  "parent_package": "R72-NET-TCP-TIME-WAIT-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": "bea44e23-27ec-8333-a116-22ce4bad7d21",
+  "status": "HOLD_DIAGNOSTIC_ONLY",
+  "integrable": false,
+  "base_sha": "548f3783253964ab44d8ecdcb87753a0162d1be1",
+  "base_tree": "c3f7adf4e7f92c393a9eb35e8ee942924a10e2b8",
+  "dispatch_blob": "c5885085b0dc55afef54009900656c33a0943283",
+  "design_commit": "37599d65c8f9a9deb98c39bc001d4713a56d094d",
+  "latest_head_at_handoff": "68c252f6871c0e3ba37bdf4fb64a7c8df2b37c3c",
+  "latest_dispatch_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+  "head_reconciliation": "Compared exact base to latest: only docs/implementation/v0301-parallel-work.json changed (PR193 D7 dispatch), all four R72 preimages and R72/R55 status reverified; latest CI 47070844071 in progress at check. Tests attributed only to original base, NOT rerun on latest tree. Persist original historical evidence only.",
+  "archive": {
+    "format": "tar.xz",
+    "assemble": "concatenate core.part00, core.part01, core.part02 in order, then verify SHA256 and extract",
+    "size": 6056,
+    "sha256": "ce30674baca6bc383b3934688bc84c3929038c3541eccdfa6ac2da924b67f295",
+    "parts": [
+      {
+        "path": "core.part00",
+        "size": 2019,
+        "sha256": "2bb98d304a4dd28eaead14289d9276cc1434db37e2387081f90f61e5e3f721b1",
+        "blob": "64239843d2000f8cfd8f65ac69859cc8be27fdee"
+      },
+      {
+        "path": "core.part01",
+        "size": 2019,
+        "sha256": "9e68011782753c77b28fa1542dafecb21f16e19f3ea76aabdc9816264753fbb0",
+        "blob": "b1e8930ad41139e894bfff63287ea5fff13bbf27"
+      },
+      {
+        "path": "core.part02",
+        "size": 2018,
+        "sha256": "988f06a4f5851e22b840678d8511a4afefecb671a201870ac6164f624817f7cf",
+        "blob": "9ce5e470d06af2d62910572671edbb83bfd765fc"
+      }
+    ]
+  },
+  "new_production_patch": null,
+  "probe": {
+    "repetitions": 2,
+    "base": {
+      "pass": 1,
+      "fail": 4,
+      "exit": 101
+    },
+    "r101": {
+      "pass": 1,
+      "fail": 4,
+      "exit": 101
+    },
+    "r104": {
+      "pass": 5,
+      "fail": 0,
+      "exit": 0
+    }
+  },
+  "limitations": "Controlled port invocation counts only, no wire or physical evidence. Existing R104 candidate not cleared for integration. Full regression logs in local review archive. No new production modification. Reproduction script not executed as a whole."
+}
