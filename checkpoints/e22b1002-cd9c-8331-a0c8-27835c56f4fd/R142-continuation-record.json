@@ -1,0 +1,84 @@
+{
+  "kind": "REVIEW_ONLY_CHECKPOINT",
+  "run_id_observed": "e22b1002-cd9c-8331-a0c8-27835c56f4fd",
+  "round": "R142-continuation",
+  "prior_checkpoint_blob": "592f5ef8c823e2c2a3276af506831ddd4c7d1f86",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "start_dev": "de2827fcaf399feba4e28d9738ac9e5d43d58cec",
+  "end_dev": "de2827fcaf399feba4e28d9738ac9e5d43d58cec",
+  "target": "872a1d978987f7d3585ce30673721b46260907ed",
+  "dev_tree": "8cafc09b0b54a9a4cdf0f576337781a85d9869ea",
+  "recovered_prior_pr": 234,
+  "pr": 235,
+  "pr_head": "01abd32b0b881978177630c844a7380d32cd6fb6",
+  "pr_base": "de2827fcaf399feba4e28d9738ac9e5d43d58cec",
+  "combined_tree": "5a4f7285dd3333ad17a45a02ddc13b6456be167b",
+  "ci": 47391681427,
+  "jobs": [
+    {
+      "name": "arm-build",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "x86-build",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "host-tests",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "exact-source",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-qemu (stock)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "native-qemu (cyxia-patched)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "design_files_verified": 37,
+  "docx_parsed": 16,
+  "review_tests": 15,
+  "negative_dispatch_review": 6,
+  "h03_source_tests": 19,
+  "h03_verdict": "NOT_RUN",
+  "historical_g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch"
+  },
+  "old_packages": 84,
+  "old_edges": 65,
+  "graph_vertices": 88,
+  "graph_edges": 66,
+  "preimages": 10,
+  "absent_paths": 2,
+  "grants_activated": 0,
+  "L1_new": 0,
+  "L2_new": 0,
+  "L3_new": 0,
+  "private_patch_commit": "7b0d924cbcdff431d89dec0688c616277fb03f94",
+  "remaining": [
+    "PR235 exact current CI and merge/activation checks",
+    "ARP repair",
+    "H03 local evidence equivalence; existing fixture remains",
+    "G0/G1 formal review",
+    "native and physical evidence"
+  ],
+  "limitations": [
+    "Direct Git DNS failure exit128",
+    "No Rust/Cargo/QEMU in current container",
+    "No new native/physical experiment",
+    "Specialist summaries partially truncated; no inherited verdict"
+  ]
+}
