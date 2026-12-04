@@ -1,0 +1,458 @@
+diff --git a/crates/platform-pc/src/pci.rs b/crates/platform-pc/src/pci.rs
+index 7cb7e3ea..594dcf30 100644
+--- a/crates/platform-pc/src/pci.rs
++++ b/crates/platform-pc/src/pci.rs
+@@ -172,6 +172,7 @@ pub fn parse_virtio(
+     let mut regions = [None; 4];
+     let mut multiplier = 0;
+     let mut msix = None;
++    let mut msix_regions = None;
+     let mut msi = None;
+     while pointer != 0 {
+         let at = pointer as usize;
+@@ -269,6 +270,7 @@ pub fn parse_virtio(
+                 if overlaps(a, b) {
+                     return Err(Error::Address);
+                 }
++                msix_regions = Some([a, b]);
+                 msix = Some(pointer);
+             }
+             5 => {
+@@ -299,6 +301,19 @@ pub fn parse_virtio(
+             }
+         }
+     }
++    // Capabilities may occur in either order. Validate the physical resources
++    // together, not only within each group of capabilities.
++    if let Some(interrupt_regions) = msix_regions {
++        for interrupt in interrupt_regions {
++            if regions
++                .iter()
++                .flatten()
++                .any(|region| overlaps(interrupt, *region))
++            {
++                return Err(Error::Address);
++            }
++        }
++    }
+     let minimum = match device_id {
+         1 => 6,
+         2 => 8,
+@@ -326,7 +341,11 @@ pub fn parse_virtio(
+     })
+ }
+ 
+-fn probe_disabled(config: &mut impl ConfigAccess, bdf: Bdf) -> Result<[Option<Bar>; 6], Error> {
++fn probe_disabled(
++    config: &mut impl ConfigAccess,
++    bdf: Bdf,
++    restored: &mut bool,
++) -> Result<[Option<Bar>; 6], Error> {
+     let mut bars = [None; 6];
+     let mut slot = 0;
+     while slot < 6 {
+@@ -342,6 +361,9 @@ fn probe_disabled(config: &mut impl ConfigAccess, bdf: Bdf) -> Result<[Option<Ba
+         } else {
+             0
+         };
++        // Until both halves have been read back, a failed probe may leave an
++        // unknown address installed. Never reopen decode on that path.
++        *restored = false;
+         let measured = (|| {
+             config.write_u32(bdf, offset, u32::MAX)?;
+             if wide {
+@@ -364,8 +386,22 @@ fn probe_disabled(config: &mut impl ConfigAccess, bdf: Bdf) -> Result<[Option<Ba
+         let restore_low = config.write_u32(bdf, offset, original);
+         restore_high?;
+         restore_low?;
++        if config.read_u32(bdf, offset)? != original
++            || (wide && config.read_u32(bdf, offset + 4)? != high)
++        {
++            return Err(Error::Access);
++        }
++        *restored = true;
+         let (mask, upper_mask) = measured?;
+-        let mask_low = mask & if io { !3 } else { !15 };
++        let flag_mask = if io { 3 } else { 15 };
++        let mask_low = mask & !flag_mask;
++        // A sizing observation must preserve the BAR's read-only type bits.
++        // An assigned or typed resource cannot silently become absent.
++        if mask & flag_mask != original & flag_mask
++            || (mask_low == 0 && upper_mask == 0 && (original != 0 || high != 0))
++        {
++            return Err(Error::Address);
++        }
+         if mask_low != 0 || upper_mask != 0 {
+             let (base, len, kind) = if wide {
+                 let bits = u64::from(mask_low) | u64::from(upper_mask) << 32;
+@@ -392,17 +428,27 @@ fn probe_disabled(config: &mut impl ConfigAccess, bdf: Bdf) -> Result<[Option<Ba
+ }
+ 
+ /// Destructive BAR sizing is permitted only during cold discovery before any
+-/// driver owns the function. All BARs and command decode bits are restored,
+-/// including failure paths. W1C PCI status bits are never written back as ones.
++/// driver owns the function. Command decode is restored only when all touched
++/// BARs have been verified restored. Unknown restoration leaves decode closed
++/// and returns an error; the caller must not admit the function on error.
++/// W1C PCI status bits are never written back as ones. This is not a DMA drain
++/// or isolation proof.
+ pub fn probe_bars(config: &mut impl ConfigAccess, bdf: Bdf) -> Result<[Option<Bar>; 6], Error> {
+     bdf.config_address(0)?;
+     let command = config.read_u32(bdf, 4)? & 0xffff;
+-    if let Err(error) = config.write_u32(bdf, 4, command & !7) {
+-        let _ = config.write_u32(bdf, 4, command);
+-        return Err(error);
++    config.write_u32(bdf, 4, command & !7)?;
++    if config.read_u32(bdf, 4)? & 7 != 0 {
++        return Err(Error::Access);
++    }
++    let mut restored = true;
++    let result = probe_disabled(config, bdf, &mut restored);
++    if !restored {
++        return Err(Error::Access);
+     }
+-    let result = probe_disabled(config, bdf);
+     config.write_u32(bdf, 4, command)?;
++    if config.read_u32(bdf, 4)? & 7 != command & 7 {
++        return Err(Error::Access);
++    }
+     result
+ }
+ 
+@@ -485,25 +531,70 @@ pub fn discover_bus(config: &mut impl ConfigAccess, bus: u8) -> Result<PciDevice
+     Ok(devices)
+ }
+ 
+-/// Enable actual memory/BM DMA for a mapped driver operating in polling mode.
+-/// MSI/MSI-X and INTx remain disabled; this establishes no IRQ routing proof.
++fn close_polling_command(
++    config: &mut impl ConfigAccess,
++    bdf: Bdf,
++    command: u32,
++) -> Result<(), Error> {
++    // Preserve unrelated command bits, keep W1C status bits zero, and mask INTx.
++    let closed = ((command & 0xffff) | (1 << 10)) & !7;
++    config.write_u32(bdf, 4, closed)?;
++    if config.read_u32(bdf, 4)? & 0x407 != closed & 0x407 {
++        return Err(Error::Access);
++    }
++    Ok(())
++}
++
++/// Enable actual memory/BM DMA for a mapped, exclusively claimed cold driver
++/// operating in polling mode. MSI/MSI-X and INTx remain disabled; this
++/// establishes no IRQ routing or DMA-drain proof.
+ pub fn enable_polling(
+     config: &mut impl ConfigAccess,
+     device: &VirtioPciDevice,
+ ) -> Result<(), Error> {
++    // BAR discovery restores the original command register. Do not assume the
++    // function entered this transaction with address decode and BM disabled.
++    let command = match config.read_u32(device.bdf, 4) {
++        Ok(command) => command & 0xffff,
++        Err(error) => {
++            // One bounded recovery read may supply the bits needed for a
++            // closing write. Never guess the command or proceed to enable.
++            if let Ok(command) = config.read_u32(device.bdf, 4) {
++                close_polling_command(config, device.bdf, command)?;
++            }
++            return Err(error);
++        }
++    };
++    if command & 7 != 0 {
++        close_polling_command(config, device.bdf, command)?;
++    }
+     if let Some(at) = device.msix_capability {
+         let value = config.read_u32(device.bdf, u16::from(at))?;
+         config.write_u32(device.bdf, u16::from(at), (value & !(1 << 31)) | (1 << 30))?;
++        if config.read_u32(device.bdf, u16::from(at))? & (3 << 30) != 1 << 30 {
++            return Err(Error::Access);
++        }
+     }
+     if let Some(at) = device.msi_capability {
+         let value = config.read_u32(device.bdf, u16::from(at))?;
+         config.write_u32(device.bdf, u16::from(at), value & !(1 << 16))?;
++        if config.read_u32(device.bdf, u16::from(at))? & (1 << 16) != 0 {
++            return Err(Error::Access);
++        }
+     }
+-    let command = config.read_u32(device.bdf, 4)? & 0xffff;
+     let command = (command | 6 | (1 << 10)) & !1;
+-    config.write_u32(device.bdf, 4, command)?;
+-    if config.read_u32(device.bdf, 4)? & 0x407 != command & 0x407 {
+-        return Err(Error::Access);
++    let enabled = (|| {
++        config.write_u32(device.bdf, 4, command)?;
++        if config.read_u32(device.bdf, 4)? & 0x407 != command & 0x407 {
++            return Err(Error::Access);
++        }
++        Ok(())
++    })();
++    if let Err(error) = enabled {
++        // A failed write/readback is not a stopped device. Close the gate if
++        // observable, and leave all cleanup/custody to the exclusive owner.
++        close_polling_command(config, device.bdf, command)?;
++        return Err(error);
+     }
+     Ok(())
+ }
+diff --git a/crates/platform-pc/tests/pci.rs b/crates/platform-pc/tests/pci.rs
+index c8a228d9..125032e5 100644
+--- a/crates/platform-pc/tests/pci.rs
++++ b/crates/platform-pc/tests/pci.rs
+@@ -93,7 +93,13 @@ struct FakeConfig {
+     masks: [u32; 6],
+     probing: [bool; 6],
+     fail_probe_read: Option<u16>,
++    fail_read_once: Option<u16>,
+     writes: Vec<(u16, u32)>,
++    ignore_write: Option<(u16, u32)>,
++    fail_write: Option<(u16, u32)>,
++    partial_enable: bool,
++    fail_enable_readback: bool,
++    command_read_fault: bool,
+ }
+ impl FakeConfig {
+     fn new() -> Self {
+@@ -112,12 +118,26 @@ impl FakeConfig {
+             masks,
+             probing: [false; 6],
+             fail_probe_read: None,
++            fail_read_once: None,
+             writes: Vec::new(),
++            ignore_write: None,
++            fail_write: None,
++            partial_enable: false,
++            fail_enable_readback: false,
++            command_read_fault: false,
+         }
+     }
+ }
+ impl pci::ConfigAccess for FakeConfig {
+     fn read_u32(&mut self, _: Bdf, at: u16) -> Result<u32, Error> {
++        if self.fail_read_once == Some(at) {
++            self.fail_read_once = None;
++            return Err(Error::Access);
++        }
++        if at == 4 && self.command_read_fault {
++            self.command_read_fault = false;
++            return Err(Error::Access);
++        }
+         if (0x10..0x28).contains(&at) {
+             let slot = usize::from((at - 0x10) / 4);
+             if self.probing[slot] {
+@@ -132,9 +152,23 @@ impl pci::ConfigAccess for FakeConfig {
+     }
+     fn write_u32(&mut self, _: Bdf, at: u16, value: u32) -> Result<(), Error> {
+         self.writes.push((at, value));
++        if self.fail_write == Some((at, value)) {
++            return Err(Error::Access);
++        }
++        if self.ignore_write == Some((at, value)) {
++            return Ok(());
++        }
+         if at == 4 {
+             assert_eq!(value >> 16, 0, "PCI status W1C bits must never be echoed");
+-            self.words[1] = (self.words[1] & 0xffff0000) | (value & 0xffff);
++            let applied = if self.partial_enable && value & 6 == 6 {
++                value & !(1 << 10)
++            } else {
++                value
++            };
++            self.words[1] = (self.words[1] & 0xffff0000) | (applied & 0xffff);
++            if self.fail_enable_readback && value & 6 == 6 {
++                self.command_read_fault = true;
++            }
+         } else if (0x10..0x28).contains(&at) {
+             let slot = usize::from((at - 0x10) / 4);
+             self.probing[slot] = value == u32::MAX;
+@@ -183,3 +217,189 @@ fn polling_enables_actual_memory_and_dma_but_no_interrupt_delivery() {
+     assert_eq!(fake.words[0x90 / 4] & 0xc0000000, 0x40000000);
+     assert_eq!(fake.words[0xa0 / 4] & 0x10000, 0);
+ }
++
++#[test]
++fn probe_never_sizes_until_decode_and_busmaster_are_observed_disabled() {
++    let mut fake = FakeConfig::new();
++    fake.ignore_write = Some((4, 0));
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    assert_eq!(pci::probe_bars(&mut fake, bdf), Err(Error::Access));
++    assert!(fake.writes.iter().all(|(at, _)| *at == 4));
++}
++
++#[test]
++fn failed_or_ignored_bar_restore_must_not_reenable_decode() {
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    for (at, value) in [(0x20, 0xfe00000c), (0x24, 0)] {
++        for ignored in [false, true] {
++            let mut fake = FakeConfig::new();
++            if ignored {
++                fake.ignore_write = Some((at, value));
++            } else {
++                fake.fail_write = Some((at, value));
++            }
++            assert_eq!(pci::probe_bars(&mut fake, bdf), Err(Error::Access));
++            assert_eq!(fake.words[1] & 7, 0);
++            assert!(!fake.writes.contains(&(4, 7)));
++        }
++    }
++}
++
++#[test]
++fn polling_does_not_enable_dma_if_msi_disable_was_ignored() {
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    for (at, initial, disabled) in [(0x90, 0x80000011, 0x40000011), (0xa0, 0x10005, 5)] {
++        let mut fake = FakeConfig::new();
++        // Model a cold, disabled command register before driver enable.
++        fake.words[1] &= !7;
++        let mut device = pci::parse_virtio(bdf, &config(), &bars()).unwrap();
++        if at == 0x90 {
++            device.msix_capability = Some(at as u8);
++        } else {
++            device.msi_capability = Some(at as u8);
++        }
++        fake.words[at as usize / 4] = initial;
++        fake.ignore_write = Some((at, disabled));
++        assert_eq!(pci::enable_polling(&mut fake, &device), Err(Error::Access));
++        assert_eq!(fake.words[1] & 7, 0);
++        assert!(
++            !fake
++                .writes
++                .iter()
++                .any(|(offset, v)| *offset == 4 && v & 7 != 0)
++        );
++    }
++}
++
++#[test]
++fn polling_late_enable_failure_attempts_to_close_decode_and_busmaster() {
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    let device = pci::parse_virtio(bdf, &config(), &bars()).unwrap();
++    for (partial, failed_read) in [(true, false), (false, true)] {
++        let mut fake = FakeConfig::new();
++        // Preserve unrelated command bits, never echo W1C status bits.
++        fake.words[1] = 0xffff0040;
++        fake.partial_enable = partial;
++        fake.fail_enable_readback = failed_read;
++        assert_eq!(pci::enable_polling(&mut fake, &device), Err(Error::Access));
++        assert_eq!(fake.words[1] & 7, 0);
++        assert_eq!(fake.words[1] & 0x440, 0x440);
++        assert!(fake.writes.contains(&(4, 0x440)));
++    }
++}
++
++#[test]
++fn polling_failed_cleanup_never_reports_success_or_reenables() {
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    let device = pci::parse_virtio(bdf, &config(), &bars()).unwrap();
++    for ignore in [false, true] {
++        let mut fake = FakeConfig::new();
++        fake.words[1] = 0xffff0040;
++        fake.fail_enable_readback = true;
++        if ignore {
++            fake.ignore_write = Some((4, 0x440));
++        } else {
++            fake.fail_write = Some((4, 0x440));
++        }
++        assert_eq!(pci::enable_polling(&mut fake, &device), Err(Error::Access));
++        assert_eq!(fake.writes.last(), Some(&(4, 0x440)));
++        // The fault backend deliberately preserves the enabled state. Error
++        // must NOT imply a stopped device or permit reclaim of its DMA pages.
++        assert_eq!(fake.words[1] & 7, 6);
++    }
++}
++
++#[test]
++fn msix_resources_must_not_alias_virtio_register_regions() {
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    let mut resources = bars();
++    resources[4].as_mut().unwrap().len = 0x8000;
++    for first in [false, true] {
++        let mut c = config();
++        c[0x84] = 0x11;
++        if first {
++            c[0x34] = 0x84;
++            c[0x85] = 0x40;
++        } else {
++            c[0x75] = 0x84;
++        }
++        c[0x88..0x8c].copy_from_slice(&0x4004u32.to_le_bytes());
++        c[0x8c..0x90].copy_from_slice(&0x4104u32.to_le_bytes());
++        assert!(pci::parse_virtio(bdf, &c, &resources).is_ok());
++        for region in [0u32, 0x1000, 0x2000, 0x3000] {
++            for (table, pba) in [(region, 0x4100), (0x4000, region)] {
++                c[0x88..0x8c].copy_from_slice(&(table | 4).to_le_bytes());
++                c[0x8c..0x90].copy_from_slice(&(pba | 4).to_le_bytes());
++                assert_eq!(
++                    pci::parse_virtio(bdf, &c, &resources),
++                    Err(Error::Address),
++                    "first={first} table={table:#x} pba={pba:#x}"
++                );
++            }
++        }
++    }
++}
++
++#[test]
++fn polling_early_failure_retains_closed_command_gate() {
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    let mut device = pci::parse_virtio(bdf, &config(), &bars()).unwrap();
++    device.msix_capability = Some(0x90);
++    device.msi_capability = Some(0xa0);
++    for (read_failure, write_failure) in [
++        (Some(0x90), None),
++        (None, Some((0x90, 0x40000011))),
++        (Some(0xa0), None),
++        (None, Some((0xa0, 5))),
++        (Some(4), None),
++    ] {
++        let mut fake = FakeConfig::new();
++        fake.words[1] = 0xffff0046;
++        fake.words[0x90 / 4] = 0x80000011;
++        fake.words[0xa0 / 4] = 0x00010005;
++        fake.fail_read_once = read_failure;
++        fake.fail_write = write_failure;
++        assert_eq!(pci::enable_polling(&mut fake, &device), Err(Error::Access));
++        assert_eq!(fake.words[1] & 7, 0, "{read_failure:?} {write_failure:?}");
++        assert_eq!(fake.words[1] & 0x40, 0x40);
++        assert!(
++            !fake
++                .writes
++                .iter()
++                .any(|(at, value)| *at == 4 && value & 7 != 0)
++        );
++    }
++}
++
++#[test]
++fn polling_rejects_unconfirmed_initial_closure_before_msi_writes() {
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    let mut device = pci::parse_virtio(bdf, &config(), &bars()).unwrap();
++    device.msix_capability = Some(0x90);
++    let mut fake = FakeConfig::new();
++    fake.words[1] = 0xffff0046;
++    fake.ignore_write = Some((4, 0x440));
++    assert_eq!(pci::enable_polling(&mut fake, &device), Err(Error::Access));
++    assert_eq!(fake.writes, [(4, 0x440)]);
++    // No reliable closure was observed, so no DMA-reclaim proof is implied.
++    assert_eq!(fake.words[1] & 7, 6);
++}
++
++#[test]
++fn assigned_bar_cannot_disappear_or_change_type_in_size_observation() {
++    let bdf = Bdf::new(0, 5, 0).unwrap();
++    for (low, high) in [
++        (0, 0),                 // assigned 64-bit resource cannot become an unimplemented BAR
++        (0xffffc004, u32::MAX), // prefetch identity changed
++        (0xffffc000, u32::MAX), // memory type changed
++        (0xffffc00d, u32::MAX), // I/O vs memory type changed
++    ] {
++        let mut fake = FakeConfig::new();
++        fake.masks[4] = low;
++        fake.masks[5] = high;
++        let before = fake.words;
++        assert!(pci::probe_bars(&mut fake, bdf).is_err());
++        assert_eq!(fake.words, before);
++        assert!(!fake.probing.iter().any(|p| *p));
++    }
++}
