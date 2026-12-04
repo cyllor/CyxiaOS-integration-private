@@ -1,0 +1,93 @@
+{
+  "run_id": "28344b14-f80c-832e-8522-c8eefbe6dc2d",
+  "stage": "END",
+  "observed_at": "2026-12-04T06:18:00Z",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "base": "aab1dc936d7b1ce09b96fff2b57e0372e678e469",
+  "dev": "246452aa2265edc7f91bc4afdfee331624368d29",
+  "dev_tree": "61999b9b7b025566229bb0e1eb01e1972a0916d9",
+  "target": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "packages": [
+    {
+      "id": "R131-MAIN-NET-TERMINAL-CUSTODY",
+      "pr": 219,
+      "head": "1d31d077381b64033dd01e6f05bf6da76b175b02",
+      "ci": 47278617927,
+      "ci_source_artifact": 15813254762,
+      "ci_host_artifact": 15815260535,
+      "postmerge_ci": 47279767939,
+      "patch_bytes": 5681,
+      "patch_sha256": "72cb84d91362cfdc6b48f0101409b2d70a418b12e438487403e6b4b29c4dfa91",
+      "red_exit": 1,
+      "red_subcases": 16,
+      "green_methods": 110,
+      "related_methods": 144,
+      "ci_python_methods": 239,
+      "ci_jobs": 7,
+      "native_replay_artifact": 15811982152,
+      "native_replay_frames": 69,
+      "chains": 9,
+      "status": "MERGED_L1"
+    },
+    {
+      "id": "R130-MAIN-LEGACY-WIRE-RELOCATION",
+      "pr": 220,
+      "head": "64fea65ff821f2798049aef52066993cf4faf36d",
+      "tree": "13598c50072afb18422a38bc38ce49746f144fa7",
+      "ci": 47279903255,
+      "status": "DRAFT_HOLD",
+      "patch_bytes": 1258,
+      "patch_sha256": "d087cc8644b012fcd188d864030a91c9df2d3fb0d982a2e88368a64b5b740f86",
+      "raw_archive_ref": "a5164b1cfe0c77eb6d5e36f1e391af4e1224ebe1",
+      "raw_archive_path": "checkpoints/28344b14-f80c-832e-8522-c8eefbe6dc2d/wire-min.tar.xz.b64",
+      "raw_archive_bytes": 1628,
+      "raw_archive_sha256": "a67af7552efc89da1b17067304c4a7d0b5d7b19ef1e076c2bcc09907a3c45491",
+      "targeted": 15,
+      "legacy_exit": 101,
+      "error": "locked cc 1.10.0 missing; DNS failure",
+      "full_prototype": "UNKNOWN timeout"
+    },
+    {
+      "id": "R131-F15-PROOF-REVIEW-DRAFT",
+      "status": "REVIEW_ONLY_NOT_FROZEN",
+      "test_methods": 4,
+      "stable": 127,
+      "new_ids": 32,
+      "design_ARCH_A53": 26,
+      "legacy_ARCH_A53": 27,
+      "discrepancy": "M14 additive ARCH_A53 preserved; formal review pending"
+    }
+  ],
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "old_G0_guard": "exit 1 normative source digest mismatch",
+  "local_evidence": {
+    "name": "CyxDev-R131-evidence.zip",
+    "bytes": 92208,
+    "sha256": "5adff863aceb8bdc6badb5564751a9c6a2987f25d6cadf3e20482d9838241fc1",
+    "record_sha256": "da0f25d886cd52b2d5eb19cce6023485312c4c1568597ee9b7478d95ea37a18e",
+    "full_archive_private_mirror": false
+  },
+  "dispatch": {
+    "historical": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "edges": 65,
+    "new_grants": 0,
+    "configs_not_pinned": 14
+  },
+  "cluster_paths_remaining": 89,
+  "automation_changes": 0,
+  "continuation": "Recheck postmerge CI and PR220; recover locked historical dependency; formal G0 M14 decision, G1 contracts, actual de-clustering."
+}
