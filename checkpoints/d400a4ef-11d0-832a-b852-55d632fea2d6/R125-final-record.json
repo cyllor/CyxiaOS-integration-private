@@ -1,0 +1,365 @@
+{
+  "round": "R125",
+  "run_id": "d400a4ef-11d0-832a-b852-55d632fea2d6",
+  "previous_run_id": "6a05f1d9-2280-8333-bfbf-7a7faa186716",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "initial_head": "ff8bddd8b29ce81e7db47484e613cc4a940a8e66",
+  "dev": "d2bc8fdc8f887b7306e36b54ffcb35279595bec1",
+  "target": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "dev_tree": "407ba8ca962a7e34dd5dc81fa297b02332c3c83e",
+  "prs": [
+    {
+      "number": 211,
+      "head": "f17aad09b20cee5732ba03b8f1176553e9b66679",
+      "base": "d2bc8fdc8f887b7306e36b54ffcb35279595bec1",
+      "merged": false,
+      "draft": true,
+      "merge_sha": "1333fd946b7ab6e91321510884d3afd42641b8bb",
+      "url": "https://github.com/cyllor/CyxiaOS/pull/211"
+    },
+    {
+      "number": 212,
+      "head": "477c9b6bf721cbe0354b440312df0c296f432caf",
+      "base": "ff8bddd8b29ce81e7db47484e613cc4a940a8e66",
+      "merged": true,
+      "draft": false,
+      "merge_sha": "d2bc8fdc8f887b7306e36b54ffcb35279595bec1",
+      "url": "https://github.com/cyllor/CyxiaOS/pull/212"
+    },
+    {
+      "number": 213,
+      "head": "1c2f67105d1c466d6568adc15167e902b256bced",
+      "base": "ff8bddd8b29ce81e7db47484e613cc4a940a8e66",
+      "merged": false,
+      "draft": true,
+      "merge_sha": "48aff44468feacffb91630b0a0b518e3e0faaab7",
+      "url": "https://github.com/cyllor/CyxiaOS/pull/213"
+    }
+  ],
+  "ci": [
+    {
+      "run_id": 47225270567,
+      "jobs": [
+        {
+          "name": "host-tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "arm-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "x86-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "exact-source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (stock)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (cyxia-patched)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "evidence-summary",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47233065341,
+      "jobs": [
+        {
+          "name": "host-tests",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "exact-source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "x86-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "arm-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (cyxia-patched)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (stock)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "evidence-summary",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "run_id": 47233424488,
+      "jobs": [
+        {
+          "name": "host-tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "x86-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "arm-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "exact-source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (cyxia-patched)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (stock)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "evidence-summary",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47233663594,
+      "jobs": [
+        {
+          "name": "x86-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "exact-source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "host-tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "arm-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (cyxia-patched)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (stock)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run_id": 47234539011,
+      "jobs": [
+        {
+          "name": "arm-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "host-tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "exact-source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "x86-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (cyxia-patched)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "native-qemu (stock)",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "run_id": 47234449017,
+      "jobs": [
+        {
+          "name": "x86-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "host-tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "exact-source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "arm-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-qemu (stock)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "native-qemu (cyxia-patched)",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "source_artifact": 15783862235,
+  "design_verified": {
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "stable": 127,
+    "new": 32,
+    "revised": 39
+  },
+  "packages": [
+    {
+      "id": "R125-MAIN-PCI-CUSTODY",
+      "pr": 211,
+      "old_tree": "43acff25a50ccbf5b60b57ad88e7eb450f3e1e48",
+      "current_tree": "c801b226e4b25492120eb45d1500bf59c8275e2a",
+      "red": {
+        "pass": 6,
+        "fail": 3,
+        "exit": 101
+      },
+      "green": {
+        "pass": 9,
+        "exit": 0
+      },
+      "platform_regression": {
+        "pass": 41,
+        "exit": 0
+      },
+      "formatted_replay_exit": 0,
+      "arm_check": 0,
+      "x86_check": 0,
+      "x86_runtime_check": 0,
+      "x86_build": 0,
+      "elf_sha256": "6cabd7b25a6e8e85c076a6c585a08eff2d5f22601650d03192a88df2406f2854",
+      "old_ci_failure": "rustfmt; summary failed",
+      "native_x86": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "patch_sha256": "44b492a9033726da0bae84abf4c15d278bb0c3c21c16e3167b9456b60c17a38d",
+      "formatted_patch_sha256": "b47a19cf875aa0516f88c51f5bccf8c6b72a8053c3fbad9ca8d3b57a490d1455"
+    },
+    {
+      "id": "R125-MAIN-V302-NEW-MATRIX-CLOSURE",
+      "pr": 212,
+      "tree": "407ba8ca962a7e34dd5dc81fa297b02332c3c83e",
+      "source_artifact": 15786939545,
+      "host_artifact": 15788455731,
+      "red_subtests": 36,
+      "red_exit": 1,
+      "green_pass": 9,
+      "green_exit": 0,
+      "patch_sha256": "434b5d23f3f4bdca91553266a19498abc7d88a7f20fb64af893f9cd2e01dd2fe"
+    },
+    {
+      "id": "R125-MAIN-LEGACY-V2-REGRESSION-CI",
+      "pr": 213,
+      "tree": "3d8f937af1da9bc74c6eb677ab5de0766c501fce",
+      "host_pass": 24,
+      "host_exit": 0,
+      "patch_sha256": "088a7acf015aae243d2370250fe69cb102adb90dd16121e44cffb48cbef037f8",
+      "next": "Revalidate against latest base after existing CI; no duplicate trigger."
+    }
+  ],
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "historical_G0_exit": 1,
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "coordination": {
+    "enabled": 15,
+    "old_specialist_prompts": 14,
+    "ledger_packages": 84,
+    "edges": 65,
+    "new_grants": 0,
+    "legacy_paths": 89,
+    "removed": 0
+  },
+  "local_evidence": {
+    "name": "CyxDev-R125-evidence.zip",
+    "bytes": 111602,
+    "members": 42,
+    "manifest_verified": 41,
+    "sha256": "be05d3e547f3743260257bdbe0ef70bf4bc9a8710e77463664916bdc0cc1fe80",
+    "private_mirror": "NOT_UPLOADED; local archive delivered to user; exact PR and CI references retained"
+  },
+  "blockers": [
+    "Direct git DNS failed; verified source recovered.",
+    "x86 local QEMU environment not recovered.",
+    "PCI formatting CI failure corrected; new CI and native proof outstanding.",
+    "Old specialist grants parked; no worker config changes.",
+    "No formal contract freeze or approval."
+  ]
+}
