@@ -1,0 +1,81 @@
+diff --git a/crates/net-transport/src/device.rs b/crates/net-transport/src/device.rs
+index 27dc0d2..aa2bcf0 100644
+--- a/crates/net-transport/src/device.rs
++++ b/crates/net-transport/src/device.rs
+@@ -279,8 +279,16 @@ impl<P: Port> Ethernet<P> {
+             && self
+                 .arp
+                 .as_ref()
+-                .is_none_or(|guard| guard.can_send(&self.tx.bytes[..self.tx.len]))
++                .is_some_and(|guard| !guard.can_send(&self.tx.bytes[..self.tx.len]))
+         {
++            // A new ARP discovery probe has not reached Port::send and has
++            // no accepted device obligation. Reject only that unregistered
++            // probe, rather than occupying the sole TX slot and preventing
++            // already registered replies from freeing pending entries. The
++            // stack may retry discovery; do not synthesize a TX completion.
++            self.tx.len = 0;
++        }
++        if self.tx.len != 0 {
+             match self.port.send(&self.tx.bytes[..self.tx.len]) {
+                 Ok(()) => {
+                     if let Some(guard) = &mut self.arp {
+@@ -507,4 +515,43 @@ mod tests {
+         assert!(device.tx_staging_empty());
+         assert_eq!(device.port().sent, 1);
+     }
++
++    #[test]
++    fn diagnostic_full_arp_pool_must_not_block_matching_reply() {
++        use arp::tests::{LOCAL, MAC, reply, request};
++        let mut device = Ethernet::with_arp_custody(
++            BackpressuredArpPort {
++                blocked: false,
++                received: None,
++                sent: 0,
++            },
++            MAC,
++            LOCAL,
++            24,
++            0,
++        );
++        for peer in 2..10 {
++            device
++                .transmit(Instant::from_millis(0))
++                .unwrap()
++                .consume(42, |bytes| {
++                    bytes.copy_from_slice(&request(peer));
++                });
++            device.service().unwrap();
++        }
++        assert_eq!(device.port().sent, 8);
++        device
++            .transmit(Instant::from_millis(0))
++            .unwrap()
++            .consume(42, |bytes| {
++                bytes.copy_from_slice(&request(10));
++            });
++        device.port_mut().received = Some(reply(2));
++        device.service().unwrap();
++        assert_eq!(device.port().sent, 8);
++        assert!(
++            device.receive(Instant::from_millis(0)).is_some(),
++            "full pending pool must allow already admitted matching reply to make progress"
++        );
++    }
+ }
+diff --git a/crates/net-transport/src/device/arp.rs b/crates/net-transport/src/device/arp.rs
+index 0c7c8a2..69c014c 100644
+--- a/crates/net-transport/src/device/arp.rs
++++ b/crates/net-transport/src/device/arp.rs
+@@ -119,8 +119,8 @@ impl Guard {
+         .then_some(target_protocol_addr)
+     }
+ 
+-    /// Do not send an unregistrable request. A full incomplete pool retains
+-    /// the existing TX staging; it never overwrites a live request record.
++    /// Do not send an unregistrable request. A full incomplete pool rejects
++    /// only the unsubmitted discovery probe; it never overwrites a live record.
+     pub(super) fn can_send(&self, bytes: &[u8]) -> bool {
+         self.outgoing_request(bytes).is_none_or(|peer| {
+             self.pending
