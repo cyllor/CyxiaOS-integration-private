@@ -1,0 +1,132 @@
+{
+  "kind": "OBSERVATION_ONLY_NOT_AUTHORIZATION",
+  "round": "R140-continuation",
+  "recorded_task_run_id": "bea4423c-898c-832f-89d8-8e1608f61f38",
+  "previous_completed_run_id": "6a6bef79-c9b8-8324-a0e3-227d7e5a1611",
+  "observed_utc": "2026-12-04T16:01:51Z",
+  "last_successful_stage": "remote exact tree readback after PR233 merge; independent F07 RED; private archive readback",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "stable_ids": 127,
+    "new_ids": 32,
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "historical_g0_exit": 1
+  },
+  "development": {
+    "start": "cb81efff07d12ccec00f26dde3454203abf89aeb",
+    "end": "edcb2d7658b28616b45d77fd3a9bd186ae7e8bc1",
+    "tree": "4fa67e1584deea951692d8d537e919fabf4002ca",
+    "post_merge_run": 47370966675,
+    "post_merge_status": "in_progress at read"
+  },
+  "target": {
+    "head": "872a1d978987f7d3585ce30673721b46260907ed",
+    "tree": "8c0c992778ed6d47a33256826c8879b983804fec",
+    "common_ancestor": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+    "dev_only": 344,
+    "target_only": 10
+  },
+  "candidate_branch": {
+    "ref": "work/v0302-unified-cpu-refactor",
+    "head": "72b3b927fe1f40691be8edde0da4651e967e59f1",
+    "common_ancestor": "78af643ff45624c24ff984471fbea38f41cfed7f",
+    "candidate_only": 6,
+    "dev_only": 53,
+    "bulk_merge": false
+  },
+  "integrated": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0,
+    "recovered_already_merged_prs": [
+      232
+    ]
+  },
+  "packages": [
+    {
+      "id": "R140-MAIN-HAL-OPAQUE-CPU-INVENTORY",
+      "pr": 233,
+      "base": "cb81efff07d12ccec00f26dde3454203abf89aeb",
+      "head": "d2c624cba4d8fd19b7c70b3aeacc8d4df2d784c0",
+      "tree": "4fa67e1584deea951692d8d537e919fabf4002ca",
+      "merge": "edcb2d7658b28616b45d77fd3a9bd186ae7e8bc1",
+      "patch_bytes": 10980,
+      "patch_sha256": "f1f4c0768812e00b4a51e3bb23155b416752b445ed3ea18a7d5b7ebf4027be1f",
+      "ci": 47362209987,
+      "jobs_pass": 7,
+      "host_pass": 129,
+      "arm_check_exit": 0,
+      "x86_check_exit": 0,
+      "offline_native_review_exit": [
+        0,
+        0
+      ],
+      "native_fixture_uart_frames": [
+        15,
+        69
+      ],
+      "formal_verdicts": 0,
+      "artifacts": [
+        15855092000,
+        15855882051,
+        15854167916,
+        15855957125,
+        15855614938
+      ],
+      "scope": "bounded firmware identity discovery only; no new ABI, authority or unified production admission"
+    },
+    {
+      "id": "R140-MAIN-F07-ARP-BINDING-RED-REVIEW",
+      "base": "edcb2d7658b28616b45d77fd3a9bd186ae7e8bc1",
+      "base_tree": "4fa67e1584deea951692d8d537e919fabf4002ca",
+      "state": "RED_ONLY_NOT_MERGEABLE",
+      "design_refs": "F07 main 2.4.1, security 4, OOXML blocks 15/69/71/77",
+      "patch_bytes": 3037,
+      "patch_sha256": "e34fe4a578cdd15c8583fdfc8271fb49ac77aa088e03d26e264a8e385656a55b",
+      "baseline_pass": 11,
+      "negative_failed": 2,
+      "repeat_exit": 101,
+      "archive": {
+        "commit": "5ab0dae404de7815a261e657e9276782bab33bd1",
+        "path": "checkpoints/bea4423c-898c-832f-89d8-8e1608f61f38/arp-review.tar.xz.b64",
+        "decoded_bytes": 2340,
+        "sha256": "c956757fd65814ca54aa6c789714fda564232eef7ec495edeb7d8dd7cb6cf866",
+        "verified_readback": true
+      },
+      "production_fix": false
+    }
+  ],
+  "tasks": {
+    "enabled": 15,
+    "specialist_configs_bound_to_v302": 14,
+    "completed_specialist_records": 11,
+    "in_progress_records": 3,
+    "new_active_write_grants": 0,
+    "ledger_packages": 84,
+    "ledger_edges": 65,
+    "oldest_candidate_age": "UNKNOWN"
+  },
+  "limitations": [
+    "G0 historical normative inventory digest mismatch; M14 ARCH_A53 preserved pending approval",
+    "QEMU recovered binary lacks libfdt.so.1 and libslirp.so.0 locally; apt-download exit 100; no new local QEMU or ARCH_A53 run",
+    "specialist archive not accessible from library search; no inheritance of summary-only results",
+    "separate candidate branch historical ledger is not active authority; no bulk merge",
+    "no fix for independently reproduced ARP component defect yet"
+  ],
+  "next": [
+    "read post-merge CI exact tree; preserve PR233 limited rollback boundary",
+    "recover and reconcile candidate branch increment-by-increment; preserve IPC/legacy media/M14 safety fixes",
+    "resolve F07 ARP request registration/overwrite/expiry and legitimate passive resolution on one authoritative cache, reproduce RED/GREEN and native regression",
+    "prepare exact whitelist and dependencies in existing ledger; activate only through merged record",
+    "advance G0 formal review and G1 contracts, no formal PASS without evidence"
+  ]
+}
