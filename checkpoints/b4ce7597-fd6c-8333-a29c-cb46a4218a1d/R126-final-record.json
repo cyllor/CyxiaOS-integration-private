@@ -1,0 +1,70 @@
+{
+  "round": "R126",
+  "run_id": "b4ce7597-fd6c-8333-a29c-cb46a4218a1d",
+  "started_utc": "2026-12-04T01:00:03.068401Z",
+  "checkpoint_utc": "2026-12-04T01:15:24Z",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "dev": "d2bc8fdc8f887b7306e36b54ffcb35279595bec1",
+  "target": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "dev_tree": "407ba8ca962a7e34dd5dc81fa297b02332c3c83e",
+  "L1": 0,
+  "L2": 0,
+  "L3": 0,
+  "base_ci": {
+    "run": 47234449017,
+    "success": 7
+  },
+  "candidates": [
+    {
+      "pr": 211,
+      "head": "b6c91e35ca3374a4703d183f2302229d93b9d11c",
+      "tree": "98168bdc152dbdf7eb274b3382904f4819158dac",
+      "patch_sha256": "afc0be78521f69c1797e0d737e70c50c25b92e8322a901d4707217ef92774500",
+      "red": "9 passed, 2 failed, exit101",
+      "green": "43 passed, exit0",
+      "cross_isa": "ARM/x86 platform-pc checks exit0",
+      "debt": "BAR sizing ambiguity; actual stop/DMA proof NOT_RUN; new CI not returned"
+    },
+    {
+      "pr": 213,
+      "head": "5270aeec5abc4be6402cdf1c3a3c6fa34ad4983f",
+      "tree": "1ef5205740dc2c8cfdeef97f61652466c27dbc54",
+      "patch_sha256": "088a7acf015aae243d2370250fe69cb102adb90dd16121e44cffb48cbef037f8",
+      "old_ci": 47233663594,
+      "old_tests": 24,
+      "local_retest": "timeout after 19 tests",
+      "debt": "new CI not returned"
+    },
+    {
+      "pr": 214,
+      "head": "845f425039690a1fbc7e595243d9e117db99868f",
+      "tree": "a11137f37a8f733d6400f8c0454f91ed30d09fc1",
+      "patch_sha256": "07875a9b1f29b94a49cb533aa872ff37ac4d95f600957cbd4c9af93ef5661f7e",
+      "red": "2 failing negative subcases exit1 after correcting fixture",
+      "green": "25 v2 + 11 v13 pass in two batches",
+      "debt": "new CI not returned"
+    }
+  ],
+  "design_verification": "37 files verified, 16 DOCX 131 tables; 9 design tests passed",
+  "historical_g0_exit": 1,
+  "ledger": {
+    "packages": 84,
+    "edges": 65,
+    "parked_v302": 18,
+    "new_effective_grants": 0
+  },
+  "specialists": "14 enabled, 14 old prompt identity, 3 in_progress at collection",
+  "cluster_files": 89,
+  "cluster_deleted": 0,
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "evidence_zip": {
+    "name": "CyxDev-R126-evidence.zip",
+    "bytes": 21130,
+    "sha256": "2304efee77af4b2192100358c235f4e26e501f2fdd8aef02c975372c2426ad04",
+    "verified_members": 29,
+    "storage": "local conversation artifact; not mirrored to private repo"
+  },
+  "next": "Verify current exact CI for #213 then merge if eligible; rebase #214; retain #211 until BAR and stop/DMA custody proof addressed. G1 contracts and V302 specialist migration remain."
+}
