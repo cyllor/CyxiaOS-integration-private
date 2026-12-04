@@ -1,0 +1,85 @@
+{
+  "round": "R145",
+  "run_id": "07b4809c-a024-8323-86fb-900afd208e05",
+  "previous_run": "91fc21c4-b200-832a-b4c7-450940e8eeb1",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_files_verified": 37,
+  "docx": 16,
+  "development": "2a4deb8e12617a5a8bbd9405f6bae3060f348402",
+  "target": "872a1d978987f7d3585ce30673721b46260907ed",
+  "base_tree": "58b2f3af44596a58aea58accc2998db475ee6078",
+  "source_artifact": 15881849791,
+  "source_artifact_sha256": "1cd8f53b2dbdbdf3cb83782414a332984fec91c94d3f42fbb2f6242ba139bb2c",
+  "previous_ci": {
+    "run": 47413964284,
+    "success": 7
+  },
+  "candidate": {
+    "package": "R145-MAIN-F09-ATTEMPT-BOUND",
+    "pr": 237,
+    "head": "ba99f914b65c5e6646b8a5f55f2d877ba7455e72",
+    "tree": "a754ff89647c9cf187b4cd13d389865a21f06c82",
+    "local_patch_bytes": 5920,
+    "local_patch_sha256": "f01bc9192034d3857543329f2f74cc418c6a4be93f1ca2ee8fac0fe6047728fa",
+    "remote_per_file_patches_commit": "992a44d991428c3b6881074cf682f98b2e6264c2",
+    "remote_patches_blob": "83b4a94121fe4b0e3e98a7cdcb80a33b6605dd30",
+    "ci_run": 47425225271,
+    "ci_last_observed": "queued",
+    "state": "DRAFT",
+    "baseline": 21,
+    "red_exit": 101,
+    "green": 24,
+    "green_exit": 0,
+    "arm_check_exit": 0,
+    "x86_check_exit": 0
+  },
+  "h03": {
+    "private_commit": "02cb342eefe6a1bc7c880ad34a4bd250a1d9b489",
+    "archive_internal_replay": "NOT_RUN",
+    "owner_gate_blob": "c68993f8643c2e142e6bcf9c10ccd66b716639c0",
+    "actual_diagnostic": {
+      "ordinary": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "paid": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "status": "HOLD"
+  },
+  "toolchain": "Rust/Cargo 1.95.0 restored from six verified archives",
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "integrations": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "remaining": [
+    "PR237 CI and exact tree/call-site review; recovery independent supply and native timing",
+    "H03 archive decode and historical harness failure; no test retirement",
+    "D01 signed startup production evidence",
+    "G0 normative digest mismatch; M14 preserved",
+    "no physical proof"
+  ],
+  "limitations": [
+    "Git DNS failure; source archive used",
+    "legacy protection endpoint inaccessible; rulesets read",
+    "rustfmt not recovered; local native QEMU NOT_RUN",
+    "private full raw logs not mirrored; per-file patches and record only"
+  ],
+  "phase": "END_CHECKPOINT"
+}
