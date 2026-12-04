@@ -1,0 +1,105 @@
+{
+  "round": "R127-continuation",
+  "date": "2026-12-04",
+  "prior_checkpoint_blob": "bc96b47c55c09d955639c5a991ee85d8d6f6fec3",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "base": "9905f608bebf2e85f3fd2aed4128b96486d6074f",
+  "base_tree": "6c445dacd6a7f737e60896499624a79d1fa2cae6",
+  "final_dev": "a649809b0c6eaae59cf05bafb34b27419a32a728",
+  "final_tree": "31a3a0fcb614020b524e46d4e4015f87dae41f11",
+  "target": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "L1_this_continuation": 1,
+  "L1_recovered": 2,
+  "L2": 0,
+  "L3": 0,
+  "recovered": [
+    {
+      "pr": 213,
+      "merge": "4f26750a0298aea128b2edb142d6f4d8964af4d6",
+      "ci": 47242092554,
+      "jobs": "7/7"
+    },
+    {
+      "pr": 214,
+      "merge": "9905f608bebf2e85f3fd2aed4128b96486d6074f",
+      "ci": 47249143392,
+      "jobs": "7/7",
+      "host_v2": "26/26",
+      "local_targeted": "2/2"
+    }
+  ],
+  "signed_resident": {
+    "pr": 216,
+    "head": "17e10b08e50d25b5dc6b8c84a732e4cb7ca331d7",
+    "merge": "a649809b0c6eaae59cf05bafb34b27419a32a728",
+    "tree": "31a3a0fcb614020b524e46d4e4015f87dae41f11",
+    "patch_sha256": "74f4522a96fc79dfdf11b7c651f44d1301a02383e7a9e5f940f47b2c8dafe3dc",
+    "red": "4 failed subcases exit 1",
+    "green": "17/17 exit 0",
+    "adjacent": "42/42 exit 0",
+    "ci": 47252355687,
+    "jobs": "7/7",
+    "ci_merge_test_commit": "40190ff09679a3c4593a25ec050101880b7d8037",
+    "source_artifact": 15803142282,
+    "source_sha256": "558cf669d911ea14eda21c71cd01dc0cf3cc2099efcf73786ac9bab7a797e56b",
+    "host_artifact": 15801977349,
+    "host_sha256": "b9ea65c8eca9e1a5968b4289f679856e1c8648b5c10be92756aacb73e2e18588",
+    "host_python": "237/237",
+    "postmerge_ci": 47254023317,
+    "postmerge_status": "in_progress",
+    "private_commit": "1edcdb699ef9b8cf24ae63932e8537ff482fb1ad",
+    "private_file": "signed-resident.tar.xz.b64",
+    "archive_sha256": "e6fd0b7dd574033f4d64ce09fdb472a25af21f35df36835493ffea93728bb709",
+    "archive_bytes": 3144
+  },
+  "config_model": {
+    "state": "PRIVATE_DRAFT",
+    "tree": "d7f8ad37d942f26ea434cb00829f8374bb14379e",
+    "patch_sha256": "9ec6be8cec4e724212e0d30e7ad7fc76b0d4d65c3b875f6ee53f66a31ff8cd39",
+    "result_sha256": "f27cbb26a7cef8228b5ba9903d13b41d96260526004092734f74857c18b13da3",
+    "states": 8496,
+    "transitions": 27816,
+    "baseline_counterexamples": 0,
+    "mutations_with_counterexamples": 9,
+    "exit": 0,
+    "private_commit": "19f510886584a4ddcc16805fa6f6bfa2fd30bce7",
+    "private_file": "config-model.tar.xz.b64",
+    "archive_bytes": 3212,
+    "archive_sha256": "58392a8f16925ee1ac235e05097fc53cc20968aab1269ed2473640f3ac0836ac",
+    "limits": "single scope, one transaction, abstract stop and apply proofs, finite capacity lattice, no weak memory or real producers; no formal MODEL_CHECK claim"
+  },
+  "design": {
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "stable_ids": 127,
+    "new_ids": 32,
+    "historical_g0_exit": 1
+  },
+  "queue": {
+    "packages": 84,
+    "edges": 65,
+    "parked_v302": 18,
+    "new_grants": 0,
+    "legacy_cluster_paths": 89
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "remaining": [
+    "PR211 BAR ambiguity and actual device stop; PR215 rebase/retest after 216; G1 contract review; specialist design mismatch; full cluster removal; production unified CPU wiring; physical validation"
+  ],
+  "limitations": [
+    "direct Git DNS failed; verified CI archives instead",
+    "no new local Rust/QEMU or physical runs",
+    "historical tooling artifact metadata GET unsupported",
+    "existing checkpoint path returned 422; read original and preserved it, appended separate continuation record",
+    "all scheduled tasks unchanged; no stop"
+  ]
+}
