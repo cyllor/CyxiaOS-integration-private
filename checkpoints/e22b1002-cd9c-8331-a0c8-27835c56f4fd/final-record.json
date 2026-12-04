@@ -1,0 +1,159 @@
+{
+  "round": "R141",
+  "run_id": "e22b1002-cd9c-8331-a0c8-27835c56f4fd",
+  "date": "2026-12-04",
+  "previous_run": "bea4423c-898c-832f-89d8-8e1608f61f38",
+  "last_stage": "END_AFTER_MERGE_READBACK",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "files": 37,
+    "docx": 16,
+    "tests_passed": 18
+  },
+  "start": {
+    "head": "edcb2d7658b28616b45d77fd3a9bd186ae7e8bc1",
+    "tree": "4fa67e1584deea951692d8d537e919fabf4002ca",
+    "source_artifact": 15860225345,
+    "post233_ci": 47370966675
+  },
+  "end": {
+    "development": "de2827fcaf399feba4e28d9738ac9e5d43d58cec",
+    "tree": "8cafc09b0b54a9a4cdf0f576337781a85d9869ea",
+    "target": "872a1d978987f7d3585ce30673721b46260907ed",
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "timer": {
+    "package": "R141-MAIN-F09-CHECKED-SLACK",
+    "pr": 234,
+    "initial_head": "f5569d125349a9ac4b6bef64f45ad69c142f197f",
+    "head": "30dd9f4349ca247a7f693e573489bf7d5741e1ce",
+    "tree": "8cafc09b0b54a9a4cdf0f576337781a85d9869ea",
+    "merge": "de2827fcaf399feba4e28d9738ac9e5d43d58cec",
+    "base_tests": 19,
+    "red": {
+      "pass": 1,
+      "fail": 1,
+      "exit": 101
+    },
+    "green": {
+      "pass": 21,
+      "exit": 0
+    },
+    "arm_check": 0,
+    "x86_check": 0,
+    "local_smp_build": 0,
+    "local_resident_build": 0,
+    "diagnostic_build": 101,
+    "diagnostic_reason": "missing embedded guest ELF",
+    "first_ci": {
+      "id": 47386791267,
+      "success": 5,
+      "failed": 2,
+      "reason": "rustfmt and evidence-summary"
+    },
+    "final_ci": {
+      "id": 47388137460,
+      "success": 7,
+      "source_artifact": 15868027582,
+      "host_artifact": 15868393551,
+      "ci_tree_matches": true
+    },
+    "post_merge_ci": {
+      "id": 47389997417,
+      "status": "in_progress"
+    },
+    "native_specific": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "primary": {
+      "ref": "fc357c8fe28831f4c6ddfa9211ae87feb6b7a366",
+      "path": "timer-primary.tar.xz.b64",
+      "decoded_bytes": 6044,
+      "sha256": "c556b50eb271f7a4f9cb2a29b5a415cdd098a84a0d04e9b566d607757e434ef6"
+    },
+    "patch": {
+      "ref": "6d6c34254d02a895a054c8b590a52afc744f20c7",
+      "path": "pr-234-api-patches.json",
+      "bytes": 3042,
+      "sha256": "a6437843873320b8401c056be2e9e507c00559bf099fa71e0013d1930d41d26c"
+    }
+  },
+  "dispatch": {
+    "package": "R141-SINGLE-H03-LOCAL-CUSTODY-TEST-01",
+    "pr": 235,
+    "head": "3b00a37da8c64cd7509d385ecaf5642c513b9b7f",
+    "tree": "38543fbec9cd76bfec92199f4ca57a5f9db0b9ab",
+    "ci": 47388528627,
+    "old_base_ci_success": 7,
+    "status": "DRAFT_REVALIDATE_NEW_BASE",
+    "active_grants": 0,
+    "packages": 85,
+    "edges": 66,
+    "vertices": 88,
+    "old_packages_preserved": 84,
+    "old_edges_preserved": 65,
+    "patch": {
+      "ref": "0a7bc719399357b6d061cc62b90e0cca6d3f508b",
+      "path": "pr-235-api-patch.json",
+      "bytes": 8719,
+      "sha256": "312f3c0d107060c71b8a703ced927b7eff154aadc2b99e9f9e23c24bf5bbb0ea"
+    }
+  },
+  "h03": {
+    "changed_stable_ids": [
+      "SEC-P04",
+      "SEC-N01",
+      "SEC-N08",
+      "SEC-N11",
+      "SEC-N12",
+      "SEC-N15",
+      "SEC-D11",
+      "H03"
+    ],
+    "baseline_fixture_methods": 19,
+    "baseline_compile_exit": 101,
+    "wrapper_exit": 1,
+    "baseline_tests": "NOT_RUN",
+    "primary": {
+      "ref": "756d6112d8bd5481e0312eea3a3b31af0fc81b5a",
+      "path": "h03-primary.tar.xz.b64",
+      "decoded_bytes": 1944,
+      "sha256": "5682aab3ff019eef5c406d22b17e78324d0e3c36d5fbebd82c3029ec2c29d629"
+    }
+  },
+  "arp": {
+    "baseline_pass": 11,
+    "red_fail": 2,
+    "exit": 101,
+    "production_fix": false
+  },
+  "tasks": {
+    "enabled": 15,
+    "v302_specialist_configs": 14,
+    "observed_completed_specialists": 13,
+    "observed_in_progress_specialists": 1,
+    "new_active_grants": 0
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "next": [
+    "Check PR234 post-merge CI",
+    "Revalidate PR235 exact new combination tree and merge before activation",
+    "Preserve H03 historical failure and local obligation continuity",
+    "F07 unique request/cache authority and paired F03/F12/F13 contracts"
+  ],
+  "limits": [
+    "Local rustfmt missing; initial CI failure fixed from actual log, final CI success",
+    "No new local QEMU or physical proof",
+    "Full raw host artifacts local evidence bundle; core timer and H03 archives private; not all specialist originals acquired",
+    "No automation config changes, no formal version or gate approval"
+  ]
+}
