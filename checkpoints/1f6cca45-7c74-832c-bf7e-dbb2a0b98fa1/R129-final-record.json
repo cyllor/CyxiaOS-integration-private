@@ -1,0 +1,165 @@
+{
+  "round": "R129",
+  "run_id": "1f6cca45-7c74-832c-bf7e-dbb2a0b98fa1",
+  "previous": "c9de91dc-eef4-8321-921a-df2345061af3",
+  "stage": "END: ref readback and evidence custody",
+  "observed_utc": "2026-12-04T04:15:02Z",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_files_verified": 37,
+  "docx_parsed": 16,
+  "tables": 131,
+  "docx_members": 432,
+  "base": "3ac42331951965a56836641538806812cae69b23",
+  "base_tree": "2392c48b605cdbd7711e046a4845f04b35c5c1c4",
+  "base_ci": 47256475875,
+  "dev_head": "79bf5e4273dc60e06d46a8a13eb641d0adfa7caf",
+  "dev_tree": "fd03e8b88142b46d3e63e10b141e564ae6cb1d0b",
+  "target_head": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "L1_new": 1,
+  "L2_new": 0,
+  "L3_new": 0,
+  "packages": [
+    {
+      "id": "R129-MAIN-IPC-REVOKED-WAITER",
+      "pr": 217,
+      "head": "efbde5f2a1d0db639ebeefed3bc7cc44b9c132ec",
+      "tree": "fd03e8b88142b46d3e63e10b141e564ae6cb1d0b",
+      "merge": "79bf5e4273dc60e06d46a8a13eb641d0adfa7caf",
+      "status": "L1_MERGED",
+      "files": [
+        "crates/prototype/src/domains/tasks/ipc.rs",
+        "crates/prototype/tests/domain_ipc_grants.rs"
+      ],
+      "design_refs": [
+        "F04 SEC-S08/S11/S13",
+        "F12 §3.2–3.4",
+        "F13 revocation/necessary completion"
+      ],
+      "red": {
+        "exit": 101,
+        "pass": 12,
+        "fail": 2
+      },
+      "green": {
+        "exit": 0,
+        "pass": 98,
+        "fail": 0,
+        "ignored": 0
+      },
+      "cross_isa_checks": [
+        0,
+        0
+      ],
+      "fmt_exit": 0,
+      "ci": {
+        "id": 47263523668,
+        "success": 7,
+        "source_artifact": 15807003293,
+        "host_artifact": 15808445116,
+        "default_workspace_pass": 2653,
+        "ignored": 1
+      },
+      "post_merge_ci": {
+        "id": 47264532558,
+        "status": "in_progress"
+      },
+      "patch": {
+        "commit": "57bf999bd15a5d43ce7a8e6a99c93ba8a4f9087f",
+        "path": "checkpoints/1f6cca45-7c74-832c-bf7e-dbb2a0b98fa1/pr217-remote.diff",
+        "length": 6490,
+        "sha256": "e98ec92458d9791ec0c6f2f512d27b9dca3b84a82b14d247d59feac632dd760c"
+      },
+      "logs": {
+        "commit": "9a2f9239fe484d836d8bb5b10a85b01aff37a736",
+        "path": "checkpoints/1f6cca45-7c74-832c-bf7e-dbb2a0b98fa1/ipc-raw.tar.xz.b64",
+        "decoded_length": 5336,
+        "sha256": "5763bad4215e6492a76c971e864979f51eb7ed02bb9e35cad3d47297935ade60"
+      },
+      "debt": "Targeted native sustained backpressure/revocation, physical IRQ-off time, independent recovery supply, V302 CPU unification and proof mapping NOT_RUN; inherited service owner remains; no frozen contract change."
+    },
+    {
+      "id": "R129-MAIN-PCI-BAR-CUSTODY",
+      "pr": 211,
+      "head": "10a49a4ae1d44e342d53c944791eaad4835d25f2",
+      "tree": "87b93f004df179ea875135997aa4836432f6a35e",
+      "status": "DRAFT_HOLD",
+      "design_refs": [
+        "F01 platform safety",
+        "F08 device/MMIO custody"
+      ],
+      "red": {
+        "exit": 101,
+        "pass": 14,
+        "fail": 1
+      },
+      "green": {
+        "exit": 0,
+        "pass": 47,
+        "fail": 0,
+        "ignored": 0
+      },
+      "cross_isa_checks": [
+        0,
+        0
+      ],
+      "fmt_red_exit": 1,
+      "fmt_green_exit": 0,
+      "ci": {
+        "previous_failure": 47256396073,
+        "previous_failure_jobs": [
+          "host-tests",
+          "evidence-summary"
+        ],
+        "current": 47264071080,
+        "status": "in_progress"
+      },
+      "patch": {
+        "commit": "6746718c863d7f1c3d173df75c974d918ce2ddd5",
+        "path": "checkpoints/1f6cca45-7c74-832c-bf7e-dbb2a0b98fa1/pr211-remote.diff",
+        "length": 18000,
+        "sha256": "4c9998c430ea5618c8bbcb250921d318f68c547b423b3f6d089a3ed339bc6b6b"
+      },
+      "logs": {
+        "commit": "04b2b9b2e3a0f2e2b115b3df280c8e46196b6af0",
+        "path": "checkpoints/1f6cca45-7c74-832c-bf7e-dbb2a0b98fa1/pci-raw.tar.xz.b64",
+        "decoded_length": 4008,
+        "sha256": "01a533a36b2275ae51227fc1ca28721c81095dd146e5e541353c8984c1cafbd5"
+      },
+      "debt": "A plausible returned size mask can still be an ignored write. Native device-stop/DMA proof NOT_RUN. Rebase/retest on IPC merge before considering L1."
+    }
+  ],
+  "queue": {
+    "historical_integrated": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "dag_edges": 65,
+    "new_worker_write_grants": 0,
+    "worker_configs_matching_fixed_design": 0,
+    "workers_enabled": 14
+  },
+  "gates": {
+    "historical_g0_exit": 1,
+    "historical_g0_error": "normative source digest mismatch",
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "cluster_remaining_path_files": 89,
+    "cluster_deleted_this_round": 0
+  },
+  "limits": [
+    "No local native QEMU or physical run; no formal proof promoted.",
+    "Initial branch URL rejected; corrected ref endpoint. Toolchain install glob failure corrected; initial formatting RED corrected. Source artifact checksum filename initially wrong, corrected.",
+    "No worker config changes; all worker prompts still lack fixed V302 design commit. No grant activation. No new G1 freeze.",
+    "No target branch changes, no force or protection changes."
+  ],
+  "resume": [
+    "Confirm postmerge IPC CI 47264532558; review exact #211 latest CI, combine with 79bf5e4 and close device observation/stop safety gap.",
+    "Targeted native IPC backpressure and timing; independent recovery supply and migration.",
+    "Resolve worker design identity; advance G1 and de-cluster real source deletion."
+  ]
+}
