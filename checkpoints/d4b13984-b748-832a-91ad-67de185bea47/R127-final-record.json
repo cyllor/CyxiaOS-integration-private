@@ -1,0 +1,129 @@
+{
+  "round": "R127",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verification": {
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "stable_ids": 127,
+    "new_ids": 32
+  },
+  "base": "d2bc8fdc8f887b7306e36b54ffcb35279595bec1",
+  "development_head": "9905f608bebf2e85f3fd2aed4128b96486d6074f",
+  "development_tree": "6c445dacd6a7f737e60896499624a79d1fa2cae6",
+  "target_head": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "L1": 2,
+  "L2": 0,
+  "L3": 0,
+  "packages": [
+    {
+      "pr": 213,
+      "merged": "4f26750a0298aea128b2edb142d6f4d8964af4d6",
+      "tree": "1ef5205740dc2c8cfdeef97f61652466c27dbc54",
+      "pre_ci": 47242092554,
+      "post_ci": 47248484142,
+      "jobs": "7/7 each",
+      "ci_v2": 24
+    },
+    {
+      "pr": 214,
+      "merged": "9905f608bebf2e85f3fd2aed4128b96486d6074f",
+      "tree": "6c445dacd6a7f737e60896499624a79d1fa2cae6",
+      "head": "c05abfd5d0b848ae8d3238b6309009689c4c88f3",
+      "pre_ci": 47249143392,
+      "pre_ci_jobs": "7/7",
+      "post_ci": 47251222599,
+      "post_ci_status": "in_progress",
+      "source_artifact": 15797770742,
+      "host_artifact": 15799715028,
+      "red": "3 failing subcases",
+      "green_v2": 26,
+      "green_v13": 11,
+      "ci_v2": 26,
+      "patch_bytes": 7024,
+      "patch_sha256": "2f1e283eb61adb2a954c794382c0da29452562240cb63e60be88828c838b9165",
+      "note": "Initial full test timeout retained; split runs completed."
+    },
+    {
+      "pr": 215,
+      "head": "2f7e365a0871b41dcc92756273839ea862169ebb",
+      "base": "9905f608bebf2e85f3fd2aed4128b96486d6074f",
+      "tree": "d832ac89b36daf700bfeed4f87ba2b8944ba2e70",
+      "old_ci": 47249623517,
+      "old_ci_jobs": "7/7",
+      "old_source_artifact": 15798080791,
+      "old_host_artifact": 15800600361,
+      "new_ci": 47251290150,
+      "new_ci_status": "in_progress",
+      "state": "draft",
+      "red": "6 failing subcases",
+      "green_elf": 15,
+      "adjacent": 30,
+      "combined_elf": 15,
+      "combined_commit": 2,
+      "linked_elf": "shared page rejected, separate pages accepted",
+      "patch_bytes": 3401,
+      "patch_sha256": "bba66eaaefcb22293061e1035c731560756238f4db2f5acfcfcedc3f2e413a80"
+    },
+    {
+      "pr": 211,
+      "state": "HOLD",
+      "ci": 47242353789,
+      "reason": "BAR probing ambiguous cases and missing independent native-path proof"
+    }
+  ],
+  "key_evidence": {
+    "repo": "cyllor/CyxiaOS-integration-private",
+    "ref": "db3386cf6d956d268e3b29a0d6fa7498914f49bf",
+    "prefix": "checkpoints/d4b13984-b748-832a-91ad-67de185bea47/R127-key-evidence-part-",
+    "suffix": ".b64",
+    "order": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04"
+    ],
+    "encoded_lengths": [
+      2400,
+      2400,
+      2400,
+      2400,
+      568
+    ],
+    "encoded_part_sha256": [
+      "d807d7a5ec9185e62963eb3c046eaf3cd2299cb67de186d73f3c31ef0e02a2f9",
+      "7c9c9d5e0c4431dcd3f659b2d60196c7573eb3a1cf4781264031511705c7e80c",
+      "40fda3043c9755bf51c250d6c63a1e514b9f36a070a2f1e27a5df4de46af563a",
+      "ecb9a5823148299af40022b7fc15be3948cbf4e0cef9266a70c97bc7d4d825e3",
+      "13e69a4ea8d53076cd7f03811b8602045c66b6c84f54ebce33d5bd3b79493be3"
+    ],
+    "decoded_bytes": 7624,
+    "decoded_sha256": "59a452cb8dcb5892a53e8c0c7db6cc0d689138735cf6a5cf9f25e9903fb815c5",
+    "readback_verified": true
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "historical_G0": "FAIL normative source digest mismatch",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "No new local native QEMU or physical test",
+    "No new unified CPU production wiring or cluster removal",
+    "89 historical cluster-path files remain",
+    "84 packages / 65 edges, no new dispatch grants",
+    "14 specialist configurations still refer to V0.30.1",
+    "Initial adjacent ELF test import error corrected; initial v2 full regression timeout preserved",
+    "No ABI/media change or acceptance credit for host fixtures"
+  ],
+  "next": [
+    "verify #214 post-merge CI and #215 exact combined CI artifacts before L1",
+    "resolve #211 BAR ambiguity",
+    "activate compatible work boundaries and G1 contracts; preserve all formal gates"
+  ]
+}
