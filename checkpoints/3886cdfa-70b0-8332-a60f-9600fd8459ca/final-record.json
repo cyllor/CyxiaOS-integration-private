@@ -1,0 +1,109 @@
+{
+  "round": "R135",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_custody": {
+    "files": 37,
+    "docx": 16,
+    "exit": 0
+  },
+  "historical_g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch"
+  },
+  "G0": "REVIEW_PENDING",
+  "G1": "NOT_READY",
+  "G2": "NOT_RUN",
+  "G3": "NOT_RUN",
+  "G4": "NOT_RUN",
+  "G5": "NOT_RUN",
+  "L1": 1,
+  "L2": 1,
+  "L3": 0,
+  "dev": {
+    "base": "fd8c7fef29f6f2c6522aefd9de7bdc66ba1389ea",
+    "pr": 226,
+    "head": "f907bb93bbcb7c8f98face136fe5957637e9b281",
+    "merge": "b1f057cf8fd3e4bd10f431438b94e23252801803",
+    "tree": "3317d9c29a00cb7825b19d4646bfc035bd03f88e",
+    "ci": 47312061424,
+    "checks": "7/7 success",
+    "ci_test_commit": "139d3fa67456d475dabe207c346fce5f4d43e89c",
+    "ci_source_artifact": 15829322287,
+    "ci_source_sha256": "e981be648db5fa111cd7826564ff42247ed16514abc3090b779289699b66b4ec",
+    "ci_host_artifact": 15829403959,
+    "ci_host_sha256": "f217024c5fdca5083a3ebb83a5d614d8629471d93032fcf68d986da013577f01",
+    "red_exit": 1,
+    "red_subcases": 2,
+    "green": 31,
+    "green_exit": 0,
+    "local_full_first": "TIMEOUT",
+    "postmerge_ci": 47313632231,
+    "postmerge_status": "in_progress",
+    "patch": {
+      "bytes": 6177,
+      "sha256": "b49bbc8e37f58c2de8eb64312edb0558b24d364d1caa476740d7526c37406b2a",
+      "ref": "cb70ff78c609ac790a35616327043f1f6923bae1",
+      "path": "checkpoints/3886cdfa-70b0-8332-a60f-9600fd8459ca/pr-226.diff"
+    }
+  },
+  "target": {
+    "base": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "pr": 227,
+    "head": "a3058e005079203c3bd4d31f17f591ab32224b48",
+    "merge": "872a1d978987f7d3585ce30673721b46260907ed",
+    "tree": "8c0c992778ed6d47a33256826c8879b983804fec",
+    "ci": 47312610879,
+    "checks": "3/3 success",
+    "ci_test_commit": "18f39d8e292866d627ff36b5087617ef6f7ad382",
+    "artifacts": [
+      15829612801,
+      15828988334,
+      15829104494
+    ],
+    "test_methods": 9,
+    "postmerge_runs": [],
+    "scope": "engineering-only checker and additive CI, not production or formal acceptance",
+    "patch": {
+      "bytes": 19675,
+      "sha256": "c9139234da806afbdc16aa9bd8944a3f719cfec705c2b8ee81eb8ece4b03b4a7",
+      "ref": "2fafb53675f73ee552bc95b0cbd0cf34ed4996c1",
+      "path": "checkpoints/3886cdfa-70b0-8332-a60f-9600fd8459ca/pr-227.diff"
+    }
+  },
+  "model": {
+    "status": "DRAFT_ABSTRACT_ONLY",
+    "eligibility": 262144,
+    "states": 47214,
+    "edges": 232536,
+    "mutation_counterexamples": 7,
+    "source_sha256": "eb1e1cd93d26e06a378359c6140f5a35b4c784de261d8c6e5ec93614b1c9e2d1",
+    "local_exit": 0,
+    "formal_proof": "NOT_RUN"
+  },
+  "queue": {
+    "packages": 84,
+    "edges": 65,
+    "historical_integrated": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "specialists_legacy_design": 14,
+    "new_grants": 0
+  },
+  "limitations": [
+    "direct git DNS failure",
+    "local full test timeout resolved by seven groups and exact CI",
+    "no new physical run or full unified CPU/declustering implementation",
+    "specialist archive not fully read this round",
+    "raw logs in local evidence archive, private repository contains both complete PR diffs and checkpoint",
+    "final compare API URL unsupported; initial branch compare verified; no bulk merge"
+  ],
+  "next": [
+    "verify development postmerge CI",
+    "target/development selective sync and update target integration record",
+    "advance G1 clause owner contract and owner migration",
+    "resolve old PR dependencies and private candidate intake"
+  ],
+  "last_phase": "merged remote exact tree readback and checkpoint"
+}
