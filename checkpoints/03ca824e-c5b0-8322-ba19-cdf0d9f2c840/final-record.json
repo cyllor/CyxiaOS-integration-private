@@ -1,0 +1,129 @@
+{
+  "round": "R137",
+  "run_id": "03ca824e-c5b0-8322-ba19-cdf0d9f2c840",
+  "previous_result_run": "0cb36958-6874-832b-95ac-6e20efd808d5",
+  "status": "BOUNDED_ROUND_COMPLETE_VERSION_DRAFT",
+  "recorded_utc": "2026-12-04T12:12:30.595Z",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "verified_files": 37,
+    "docx_parsed": 16,
+    "custody_exit": 0,
+    "historical_g0_exit": 1,
+    "historical_g0_error": "normative source digest mismatch"
+  },
+  "branches": {
+    "start_dev": "0cb9df03959d783f249e2c7274388ab4602af17d",
+    "start_dev_tree": "6935602c92b022116eca729a001143147c720750",
+    "end_dev": "6aa489ce5e0591f0fc83865305220cc823eede94",
+    "end_dev_tree": "770133dead23f2be851b13fe74eee7a397f462ba",
+    "target": "872a1d978987f7d3585ce30673721b46260907ed",
+    "target_tree": "8c0c992778ed6d47a33256826c8879b983804fec",
+    "common_ancestor_at_start": "b766934aa6c95e6955de7f2f68d037fe9a6c9687"
+  },
+  "counts": {
+    "L1_merged": 1,
+    "L2_merged": 0,
+    "L3_closed": 0
+  },
+  "packages": [
+    {
+      "id": "R136-MAIN-F15-PROOF-REVIEW",
+      "state": "L1_MERGED_REVIEW_ONLY",
+      "base": "0cb9df03959d783f249e2c7274388ab4602af17d",
+      "pr": 229,
+      "head": "0a84d6cae8eb4545c0b5e43d2cb042428d55b7c2",
+      "tree": "770133dead23f2be851b13fe74eee7a397f462ba",
+      "merge": "6aa489ce5e0591f0fc83865305220cc823eede94",
+      "local_tests": 13,
+      "local_exit": 0,
+      "ci": 47329778486,
+      "ci_success": 7,
+      "source_artifact": 15838882046,
+      "source_sha256": "904c207ad204a6f8a2c643728d410a677fc5757d4e97ada3bea16db7dfcc612e",
+      "host_artifact": 15839212798,
+      "host_sha256": "23afdf908f65617bc8c51f9da6b7bf01d3cd106bb7a417f7e4030057ad4c268c",
+      "patch_sha256": "91e52958a3ecb72adf17a7854ffe2b2d445255f4f731e369568a232d2d0a035a",
+      "post_merge_ci": 47331270170,
+      "post_merge_ci_status": "IN_PROGRESS"
+    },
+    {
+      "id": "R137-V302-ADMISSION-REFERENCE-DRAFT",
+      "state": "PRIVATE_DRAFT",
+      "base": "0cb9df03959d783f249e2c7274388ab4602af17d",
+      "unit_tests": 8,
+      "exit": 0,
+      "exhaustive_independent_cases": 14400,
+      "mismatches": 0,
+      "deliberate_mutants_rejected": 5,
+      "mutant_exit": 1,
+      "scope": "homogeneous same-window necessary capacity only; no production admission, ABI freeze, weak-memory or timing proof",
+      "archive_bytes": 4880,
+      "archive_sha256": "39ec7cfcdadaea8ff51457e3bb487e7281664e9d278fcf1e6fcd04c746d01f2b",
+      "private_commit": "92edab8eb7b187c0f95699f33df7f6a0e7356aa8",
+      "private_blob": "4a860ff991702c5f775f0e278f97b3134ef948dc"
+    },
+    {
+      "id": "R137-MAIN-DISPATCH-REVIEW",
+      "state": "DRAFT_PR_PENDING_CI",
+      "pr": 230,
+      "base": "6aa489ce5e0591f0fc83865305220cc823eede94",
+      "head": "8ede34ff7c7bf0c49a0d5b64f1a3eff846d6ad20",
+      "tree": "68d4d03a87365f5398f0ec345f71b3a8b690dfd7",
+      "patch_sha256": "0dd47959f5813c4366aa023b93a6eedd409d9df3628d2d5c18e1ed8ced55112e",
+      "json_sha256": "de537ecd7510248b9e7c3287c209ab169ede43bcd8891da314c49a0f5c2f65c1",
+      "local_validation_exit": 0,
+      "packages_preserved": 84,
+      "edges_preserved": 65,
+      "vertices": 87,
+      "topological_sort": 87,
+      "new_write_grants": 0,
+      "ci": 47331457621,
+      "ci_status": "IN_PROGRESS"
+    }
+  ],
+  "evidence": {
+    "private_pr229_api_patch": "adc97a7621b7e3d56ee87d033e49e7e0aa88bddd",
+    "private_pr230_api_patch": "a276ad5da7f6653b963810cf27e9267cb1c60951",
+    "private_logs": "e4904053cd65d9a8e2837adc3ed919c863582174",
+    "private_logs_sha256": "bd2c30f65ccda834da849a4c2cb1783841820c776c3d3b628798adaa570d1a30",
+    "private_logs_bytes": 1864,
+    "all_private_objects_readback": true
+  },
+  "specialists": {
+    "enabled_project_tasks": 15,
+    "old_design_identity_specialists": 14,
+    "completed_latest_specialists": 12,
+    "in_progress_latest_specialists": 2,
+    "new_grants": 0,
+    "oldest_age": "UNKNOWN",
+    "historical_cluster_paths_files": 89,
+    "deleted_this_round": 0
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN",
+    "stable_ids": 127,
+    "new_V302_ids": 32,
+    "new_formal_verdicts": 0
+  },
+  "blockers": [
+    "direct git DNS failure exit128; authorized CI exact archives used",
+    "initial encoded nested branch query HTTP400 corrected",
+    "local Rust/QEMU unavailable; no newly executed local native or physical experiment",
+    "G0 formal approval and G1 contract remain unfrozen",
+    "PR230 and PR229 postmerge CI incomplete; no premature merge or verdict",
+    "PR211/220/223/224 remaining safety/dependency evidence; old candidate handoff and updated specialist configuration not fully resolved"
+  ],
+  "next": [
+    "Read PR229 postmerge and PR230 exact CI; validate latest tree before standard merge",
+    "Read full physical-page and F12 paired custody candidate; map V302 clauses before authorization",
+    "Advance minimum G1 capability/CPU eligibility/parent-child budget contracts and independent producer wiring",
+    "Retire actual cluster execution closure after local primitives and historical proof preservation"
+  ]
+}
