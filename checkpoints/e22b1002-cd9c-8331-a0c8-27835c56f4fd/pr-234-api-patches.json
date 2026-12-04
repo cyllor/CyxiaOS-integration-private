@@ -1,0 +1,16 @@
+{
+  "pr": 234,
+  "base": "edcb2d7658b28616b45d77fd3a9bd186ae7e8bc1",
+  "head": "30dd9f4349ca247a7f693e573489bf7d5741e1ce",
+  "tree": "8cafc09b0b54a9a4cdf0f576337781a85d9869ea",
+  "patches": [
+    {
+      "filename": "crates/prototype/src/domains/platform/timer.rs",
+      "patch": "@@ -140,8 +140,12 @@ impl Timers {\n             0\n         };\n         let programmed = if deadline > now && quantum != 0 {\n+            // Reject an unrepresentable slack bound before touching the backend or\n+            // replacing an existing arm. Rounding is wide so a representable\n+            // slack bound can still clamp a tick beyond u64::MAX.\n+            let latest = deadline.checked_add(entry.slack).ok_or(Error::Overflow)?;\n             let rounded = u128::from(deadline).div_ceil(u128::from(quantum)) * u128::from(quantum);\n-            rounded.min(u128::from(deadline.saturating_add(entry.slack))) as u64\n+            u64::try_from(rounded.min(u128::from(latest))).map_err(|_| Error::Overflow)?\n         } else {\n             deadline\n         };"
+    },
+    {
+      "filename": "crates/prototype/tests/domain_platform.rs",
+      "patch": "@@ -380,6 +380,42 @@ fn timers_round_only_new_soft_arms_preserve_hard_and_expired_deadlines() {\n     assert_eq!(timers.soft_observation(), (1, 30_000, 1, 1));\n }\n #[test]\n+fn timer_coalescing_rejects_overflow_without_replacing_live_arm() {\n+    let mut timers = Timers::new();\n+    let mut clock = Clock::default();\n+    let timer = key(9000);\n+    timers.register(timer, TimerClass::Soft, 100_000).unwrap();\n+    timers.install(stamp(1, 0), 50, 0).unwrap();\n+    let original = timers.arm(timer, 101_000, 0, &mut clock).unwrap();\n+    assert_eq!(original.programmed_ns, 150_000);\n+    assert_eq!(\n+        timers.arm(timer, u64::MAX - 1, 1, &mut clock),\n+        Err(Error::Overflow)\n+    );\n+    assert_eq!(clock.arms, vec![original]);\n+    assert_eq!(timers.unregister(timer), Err(Error::Busy));\n+    assert_eq!(timers.poll(original.programmed_ns, 1, &mut clock), Ok(1));\n+    assert_eq!(clock.fired, vec![timer]);\n+    assert_eq!(timers.poll(original.programmed_ns, 1, &mut clock), Ok(0));\n+}\n+#[test]\n+fn timer_coalescing_accepts_exact_upper_bound_and_zero_slack() {\n+    let mut timers = Timers::new();\n+    let mut clock = Clock::default();\n+    timers.register(key(9000), TimerClass::Soft, 1).unwrap();\n+    timers.register(key(9001), TimerClass::Soft, 0).unwrap();\n+    timers\n+        .register(key(9002), TimerClass::HardDeadline, 0)\n+        .unwrap();\n+    timers.install(stamp(1, 0), 50, 0).unwrap();\n+    let arm = timers.arm(key(9000), u64::MAX - 1, 0, &mut clock).unwrap();\n+    assert_eq!(arm.programmed_ns, u64::MAX);\n+    for id in [9001, 9002] {\n+        let arm = timers.arm(key(id), u64::MAX, 0, &mut clock).unwrap();\n+        assert_eq!(arm.programmed_ns, u64::MAX);\n+    }\n+}\n+#[test]\n fn timer_registration_is_bounded_and_keys_are_opaque() {\n     let mut timers = Timers::new();\n     for id in 1000..1256 {"
+    }
+  ]
+}
