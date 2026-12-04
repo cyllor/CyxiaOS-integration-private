@@ -1,0 +1,80 @@
+{
+  "round": "R146",
+  "run_id": "80a23697-5a80-832e-b532-97ef0cce60bb",
+  "prior_run": "07b4809c-a024-8323-86fb-900afd208e05",
+  "observed_at": "2026-12-04T21:56:57Z",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "verified_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "development_head": "2a4deb8e12617a5a8bbd9405f6bae3060f348402",
+  "target_head": "872a1d978987f7d3585ce30673721b46260907ed",
+  "package": "R145-MAIN-F09-ATTEMPT-BOUND",
+  "pr": 237,
+  "previous_head": "ba99f914b65c5e6646b8a5f55f2d877ba7455e72",
+  "old_ci": {
+    "run": 47425225271,
+    "passed": 5,
+    "failed": 2,
+    "reason": "cargo fmt --all -- --check, domain_platform.rs:499, exit 1"
+  },
+  "head": "b01830f4ec12a1c6bc48c790f40a52dbc2866d3f",
+  "tree": "4a4bdbd78a3087101c48c5df015cebc75e55ef70",
+  "merge_test_sha": "ccd683bdb910ccaf553a1e116482cb81ffa70cf5",
+  "new_ci": {
+    "run": 47432790222,
+    "observed_success": [
+      "exact-source",
+      "arm-build",
+      "x86-build"
+    ],
+    "others": "not closed"
+  },
+  "source_artifact": {
+    "id": 15890012925,
+    "sha256": "85044a884dc6fc8af32ae2be3811342b6e50b2a71968a634cf7dc67f4b407f8b",
+    "files": 3446
+  },
+  "format_change": {
+    "path": "crates/prototype/tests/domain_platform.rs",
+    "old_blob": "8bb202b7db6823128b3b555d4b8257a101392604",
+    "new_blob": "b2776dab88dc03b4939f935da5009bd0cc53ad62",
+    "old": "    assert_eq!(\n        timers.poll(11, TIMER_CAPACITY, &mut hw),\n        Ok(TIMER_CAPACITY)\n    );",
+    "new": "    assert_eq!(timers.poll(11, TIMER_CAPACITY, &mut hw), Ok(TIMER_CAPACITY));",
+    "patch_bytes": 782,
+    "patch_sha256": "5aace9c69a61ac9130b9e259ac0b6c3598dec0f3a36e4d1c078587c9f07a485b"
+  },
+  "design_tests": {
+    "passed": 15,
+    "exit": 0
+  },
+  "legacy_g0": {
+    "exit": 1,
+    "message": "normative source digest mismatch"
+  },
+  "cluster_deletion_projection": {
+    "baseline_tests": 17,
+    "baseline_exit": 0,
+    "projection_entries": 9,
+    "projection_errors": 4,
+    "exit": 1,
+    "scope": "host import blocking verify_unified_disk, no actual source deletion"
+  },
+  "h03": {
+    "private_commit": "02cb342eefe6a1bc7c880ad34a4bd250a1d9b489",
+    "manifest_blob": "4440494a327a5ab039aa16e54bfc07092d7fafaa",
+    "patch_review": "read actual full patch; missing paid service protection/authorization coverage",
+    "archive_replay": "NOT_RUN"
+  },
+  "ledger_blob": "e2031b732b545b0cc3360d2f2686cf5789ffe554",
+  "packages": 85,
+  "new_grants": 0,
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "local_evidence_zip_sha256": "9dd44ce7a87021e67799612caf34ff2d7f12c8db0b7573e3d451b556c47677b1",
+  "local_evidence_zip_bytes": 6312,
+  "limits": "no new local Rust or QEMU or physical run; raw logs not mirrored; H03 private archive not independently replayed",
+  "next": "verify new PR237 CI and exact tree; keep draft until applicable evidence and caller review closed; H03 logical authority and local verifier dependency migration"
+}
