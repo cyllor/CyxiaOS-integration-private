@@ -1,0 +1,143 @@
+{
+  "checkpoint_id": "R134-20261204T0900Z",
+  "run_id": null,
+  "run_id_status": "UNKNOWN: task found, but run result could not be read",
+  "date": "2026-12-04",
+  "last_phase": "remote merge readback and evidence custody",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "verified_files": 37,
+    "docx_parsed": 16,
+    "tables": 131,
+    "internal_members": 432,
+    "custody_exit": 0,
+    "historical_g0_exit": 1,
+    "historical_g0_error": "normative source digest mismatch"
+  },
+  "source": {
+    "start": "55bdc9a8c442bd7d52ce4a748ad9545fd3271c3a",
+    "start_tree": "14acc971c5e2021d37a1c6de8729e8e4a8ce1607",
+    "end": "fd8c7fef29f6f2c6522aefd9de7bdc66ba1389ea",
+    "end_tree": "0da069a60fc2ed8790a2ab56662b8bc93f3f0849",
+    "target": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "target_tree": "1c057f78d1f7488c5868af79e648f6fbca4642c0",
+    "base_artifact": 15819418320,
+    "base_artifact_sha256": "8f5841ade8a1e2007817499e0db979a9676a1099d1a4a5b399644b7e9a3921d3"
+  },
+  "counts": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "packages": [
+    {
+      "id": "R134-MAIN-LEGACY-RETENTION-FLOOR",
+      "pr": 225,
+      "head": "45bed3493f5b9620ec0077dba5b042c843d0e492",
+      "tree": "0da069a60fc2ed8790a2ab56662b8bc93f3f0849",
+      "clauses": "F06 original 9.8.3,9.10; legacy on-demand contract",
+      "patch_bytes": 4006,
+      "patch_sha256": "4291ec165ff837716fc91f99e0b4797b3e18c00dc51cef20167eaeecc611781a",
+      "red_exit": 1,
+      "red_failed_subcases": 2,
+      "green_exit": 0,
+      "regression": 29,
+      "full_initial": "TIMEOUT/UNKNOWN; six disjoint groups all exit 0",
+      "ci": 47303306567,
+      "ci_jobs_success": 7,
+      "ci_source_artifact": 15824523968,
+      "ci_source_sha256": "52e45886744bef355dd00b7b9d9d01f40ba8cdfcb4c5c38024cb220cf8933650",
+      "ci_host_artifact": 15826310159,
+      "ci_host_sha256": "be98e53a880fa892510c2d12eb935837dfcebf17eef2fb9cc56e8b79e39c2158",
+      "merge_test": "8fbadb5c98fd1e44f95d9858cbffd9dde491b501",
+      "merge": "fd8c7fef29f6f2c6522aefd9de7bdc66ba1389ea",
+      "merge_readback": true,
+      "postmerge_ci": 47304687831,
+      "postmerge_status": "in_progress",
+      "private_evidence": {
+        "ref": "5e082add726eb9518132adb34499968c2f7047da",
+        "path": "checkpoints/R134-20261204T0900Z/retention-primary.tar.xz.b64",
+        "decoded_bytes": 1964,
+        "sha256": "e5d1e23bc7e02d06db89bd779e9bbe62b2d82cb073d23838c66d164193b9ddba",
+        "blob": "ec5fa112e63c7e571893b89492220babbf0c907c",
+        "readback": true
+      }
+    },
+    {
+      "id": "R134-MAIN-ECHO-SYN-PAYLOAD",
+      "pr": 223,
+      "previous_head": "5c425ed25c9d56a212d0648f12636e23e35ae7c3",
+      "head": "fa2700442f503150abd96dc7a3fabcc95438a38a",
+      "tree": "35ba83be0c4ee91cc43907de3f8338ca41f0bc28",
+      "increment_patch_bytes": 1912,
+      "increment_patch_sha256": "e35f49096bec1494ff5f7812e839b17a0cc9833a6af04b92a058a2f2ce4e2ea8",
+      "previous_patch_sha256": "01009c3539d655e4c3e60beb0761af9d45d28ed0cf6cfc53effa9fab22771732",
+      "red_exit": 1,
+      "red_failed_subcases": 2,
+      "green_exit": 0,
+      "focused": 8,
+      "related": 146,
+      "related_exit": 0,
+      "ci": 47303608766,
+      "ci_jobs_success": 7,
+      "ci_test_base": "55bdc9a8c442bd7d52ce4a748ad9545fd3271c3a",
+      "status": "HOLD; new base drift, actual signed Echo capture, capacity/time evidence, other reported edge cases",
+      "private_evidence": {
+        "ref": "998a1b4454d72840f2942dbf92c59180d2bd4ca5",
+        "path": "checkpoints/R134-20261204T0900Z/echo-increment.tar.xz.b64",
+        "decoded_bytes": 1480,
+        "sha256": "21d206f82a8342ee32b7e8fbe84c9da7a1520da2e57b37e77af60a65569fcec7",
+        "blob": "d705c7b8488649369833c3a45216cd9d5be119e5",
+        "readback": true
+      }
+    }
+  ],
+  "cpu224": {
+    "ci": 47294677628,
+    "success": 7,
+    "source_artifact": 15821561566,
+    "host_artifact": 15820489420,
+    "tree": "26b8bb19e83d54af9c6f58cb623050709f0a2008",
+    "test": "recovery_rejects_stale_layout_for_new_work_without_refilling_or_rejecting_other_cpu_receipts",
+    "test_pass": true,
+    "status": "HOLD: actual layout/resource evidence and latest tree revalidation; old scheduler only"
+  },
+  "R84": {
+    "index_ref": "5fe9636ba77f009695a71c575817e59e4bca48c1",
+    "archive_ref": "0a605a7b889ad5b53c44de865b9b508fec5ad83d",
+    "parts": 4,
+    "decoded_bytes": 9964,
+    "sha256": "0a0e445b82666fc397c246e6e02a7758e9d7d28a544471391cf7d48dbc174da5",
+    "reassembled_verified": true,
+    "status": "not consumed; inner patch chain not unpacked; V301 mapping and desktop cleanup obligation unresolved"
+  },
+  "queue": {
+    "packages": 84,
+    "edges": 65,
+    "integrated_historical": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "new_grants": 0,
+    "specialists_still_old_design": 14
+  },
+  "limitations": [
+    "direct git DNS failure",
+    "initial DOCX text endpoint not valid; verified CI archive and fixed remote subtree instead",
+    "initial test selector incorrect then corrected",
+    "initial full retention suite timed out then six complete batches",
+    "local Rust/QEMU/physical not run",
+    "no new unified CPU or complete declustering implementation",
+    "new formal verdicts not issued",
+    "oldest global queue age not fully verified",
+    "full logs retained locally; private archives contain primary patch/RED/GREEN only"
+  ],
+  "next": [
+    "verify 47304687831",
+    "revalidate PR223 on new base with signed Echo capture and semantic cases",
+    "PR224 production caller and actual layout proof",
+    "unpack and map R84 chain; coordinate desktop release cleanup",
+    "G0/G1 owner decisions and unified CPU, decluster critical path"
+  ]
+}
