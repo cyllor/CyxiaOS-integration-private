@@ -1,0 +1,79 @@
+{
+  "round": "R147",
+  "run_id": "6d26b59c-019c-8325-af69-3876bb9a626f",
+  "prior_run": "80a23697-5a80-832e-b532-97ef0cce60bb",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "design_tests": {
+    "passed": 15,
+    "exit": 0
+  },
+  "package": "R145-MAIN-F09-ATTEMPT-BOUND",
+  "base": "2a4deb8e12617a5a8bbd9405f6bae3060f348402",
+  "base_tree": "58b2f3af44596a58aea58accc2998db475ee6078",
+  "head": "b01830f4ec12a1c6bc48c790f40a52dbc2866d3f",
+  "test_commit": "ccd683bdb910ccaf553a1e116482cb81ffa70cf5",
+  "tree": "4a4bdbd78a3087101c48c5df015cebc75e55ef70",
+  "pr": 237,
+  "ci": 47432790222,
+  "ci_jobs": "7/7 completed success; actual host artifact confirms new timer tests and 24/24",
+  "source_artifact": {
+    "id": 15893444915,
+    "sha256": "07ffd47bb60e49d7cf67663fff44d6000ddf49f9aa3c5f13dd6ea3d4ec40cffb",
+    "files": 3446,
+    "reverse_and_forward_trees_verified": true
+  },
+  "host_artifact": {
+    "id": 15893607570,
+    "sha256": "cd6f53e158ed7296e6a3e6a88898ce07204093d5a3d824c974c2f1c01badc3cd"
+  },
+  "patch_sha256": "f01bc9192034d3857543329f2f74cc418c6a4be93f1ca2ee8fac0fe6047728fa",
+  "format_patch_sha256": "5aace9c69a61ac9130b9e259ac0b6c3598dec0f3a36e4d1c078587c9f07a485b",
+  "merge": "f68e7570d417553eaff54961a5078924317396fc",
+  "development_head": "f68e7570d417553eaff54961a5078924317396fc",
+  "target_head": "872a1d978987f7d3585ce30673721b46260907ed",
+  "postmerge_ci": {
+    "id": 47442180930,
+    "success": [
+      "exact-source",
+      "x86-build"
+    ],
+    "remaining": "not yet closed"
+  },
+  "review": "Production timer call uses TIMER_SLOTS=256 identical to TIMER_CAPACITY; full-capacity old and new callback control flow equivalent. No full V302 arm identity, independent recovery supply or timing claim. Lower budgets delay successful callback under persistent backpressure.",
+  "abstract_review": {
+    "full_capacity_equivalent": 44790,
+    "attempt_bound_states": 262020,
+    "old_over_budget": 47408,
+    "reference_budget8_success_round": 32,
+    "exit": 0,
+    "proof_class": "diagnostic only; not formal MODEL_CHECK"
+  },
+  "legacy_g0": {
+    "exit": 1,
+    "matching_sources": 7,
+    "total": 8,
+    "changed": "tools/v0199-required-proof-inventory.json",
+    "locked_blob": "221f365813362b384c0696083198abf8528e553f",
+    "development_blob": "cd4677eb21ad3c46cf774c18acc9c365e777bcee",
+    "target_blob": "221f365813362b384c0696083198abf8528e553f",
+    "differences": "normative_source, section, note, cases/39/g5_additional/0 ARCH_A53; preserve M14 pending review"
+  },
+  "h03": {
+    "private_commit": "02cb342eefe6a1bc7c880ad34a4bd250a1d9b489",
+    "preimages": "10/10",
+    "new_paths_absent": 2,
+    "archive_replay": "NOT_RUN"
+  },
+  "packages": 85,
+  "dag_edges": 66,
+  "new_grants": 0,
+  "new_l1": 1,
+  "new_l2": 0,
+  "new_l3": 0,
+  "limits": "No new local Rust, QEMU or physical run; existing H03 archive not replayed; current specialist reports are not formal evidence; private README contains superseded development infrastructure language; user instruction prevails; no changes to authorization or settings.",
+  "next": "Check postmerge CI; preserve original timer Arm identity and F14 progress evidence; H03 raw archive and local custody migration; G0 review not PASS."
+}
