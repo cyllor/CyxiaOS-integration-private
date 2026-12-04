@@ -1,0 +1,146 @@
+{
+  "round": "R136",
+  "status": "DRAFT",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "docx_members": 432
+  },
+  "previous_private_checkpoint": {
+    "ref": "ccaeb55de12adc2b308e2aa5afb4e2cec31e3a91",
+    "path": "checkpoints/3886cdfa-70b0-8332-a60f-9600fd8459ca/final-record.json"
+  },
+  "development": {
+    "start": "b1f057cf8fd3e4bd10f431438b94e23252801803",
+    "start_tree": "3317d9c29a00cb7825b19d4646bfc035bd03f88e",
+    "end": "0cb9df03959d783f249e2c7274388ab4602af17d",
+    "end_tree": "6935602c92b022116eca729a001143147c720750"
+  },
+  "target": {
+    "head": "872a1d978987f7d3585ce30673721b46260907ed",
+    "tree": "8c0c992778ed6d47a33256826c8879b983804fec"
+  },
+  "packages": [
+    {
+      "id": "R136-MAIN-PUBLISHER-SETTLEMENT-BOUNDARY",
+      "pr": 228,
+      "head": "ae51269509b8bdf1c4ed67ae99405e8c7f59f99f",
+      "tree": "6935602c92b022116eca729a001143147c720750",
+      "merge": "0cb9df03959d783f249e2c7274388ab4602af17d",
+      "L1": "MERGED",
+      "red": {
+        "exit": 1,
+        "subcases": 3
+      },
+      "green": {
+        "exit": 0,
+        "tests": 76
+      },
+      "ci": {
+        "run": 47321302285,
+        "success": 7,
+        "source_artifact": 15834201154,
+        "source_sha256": "063b738c150fdb882c1c0a77241f90a0e8cc4c78d7b7c4f02e682e9e9f97ca80",
+        "host_artifact": 15834535401,
+        "host_sha256": "87e38b825ce6406307a4bf6a21553453304637d25d1d23b4a6e529de1cf89e0e",
+        "python_tests": 239,
+        "postmerge_run": 47322877414,
+        "postmerge": "IN_PROGRESS"
+      },
+      "patch": {
+        "ref": "efd10634447f4cad98bf5eda4978e79d9ccc77f6",
+        "path": "checkpoints/0cb36958-6874-832b-95ac-6e20efd808d5/pr-228.diff",
+        "blob": "21e2121b3970c49879d1c4eec466cf99cde2df06",
+        "bytes": 2123,
+        "sha256": "3423d1c739a7bca288f7a8cb5106859ab2e4657cc52d73e683447575394ae272"
+      },
+      "scope": "reviewer evidence verifier; not production authority changes"
+    },
+    {
+      "id": "R136-MAIN-F15-PROOF-REVIEW",
+      "pr": 229,
+      "head": "2d38a70232a9a598b1fab3b5e82a1527b781b653",
+      "tree": "4adaa668626a920979d44170c8a23c4b1c28b841",
+      "L1": "DRAFT",
+      "green": {
+        "exit": 0,
+        "tests": 13
+      },
+      "ci": {
+        "run": 47321904749,
+        "status": "IN_PROGRESS",
+        "success": 5
+      },
+      "patch": {
+        "ref": "2a72a230d985031832d79ca7d4d978036b8837bb",
+        "path": "checkpoints/0cb36958-6874-832b-95ac-6e20efd808d5/pr-229.diff",
+        "blob": "726b7aeb81be4755bc0a764676409ae9bc4154ee",
+        "bytes": 12162,
+        "sha256": "91e52958a3ecb72adf17a7854ffe2b2d445255f4f731e369568a232d2d0a035a"
+      },
+      "scope": "read-only F15 reconciliation, G0 historical guard unchanged; revalidate after PR228 base changed"
+    },
+    {
+      "id": "R133-MAIN-CPU-RECOVERY-FLOOR",
+      "pr": 224,
+      "head": "e1f937996b48e7f30924d18e42f822014e4e8114",
+      "local_base": "b1f057cf8fd3e4bd10f431438b94e23252801803",
+      "local_combined_tree": "e9496eb12a5fdeab125b41827cb02428b2dbee6b",
+      "patch_sha256": "e858c07c74b15515f1840d16225a1b7a4251d83870abd0bfd5c26f539916aab8",
+      "red_exit": 101,
+      "green_exit": 0,
+      "baseline_tests": 82,
+      "candidate_tests": 83,
+      "cross_isa_check": "arm/x86 exit 0",
+      "scheduler_size_base": 40656,
+      "scheduler_size_candidate": 41168,
+      "scope": "host type size and target object symbol, not native resource budget proof",
+      "L1": "HOLD"
+    }
+  ],
+  "ledger": {
+    "historical_packages": 84,
+    "edges": 65,
+    "implicit_main_vertices": 3,
+    "edges_touching_implicit": 17,
+    "acyclic": true,
+    "proposed_reviews": 4,
+    "conditional_stages": 3,
+    "proposal_tree": "0aa60c25b8560376e5f9c80e55901b8d6fe18999",
+    "proposal_patch_sha256": "0e6d61c62bd74acfc5264ebbd14ff0a4d7876a137379cf146d5e2dca38065b4d",
+    "proposal_status": "LOCAL_ONLY_NOT_ACTIVE",
+    "specialist_configuration_mismatch": 14,
+    "new_write_grants": 0
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "counts": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "limitations": [
+    "Direct git DNS failure; verified source artifact used",
+    "Historical G0 digest mismatch remains, M14 additional ARCH_A53 retained",
+    "No new local QEMU or physical execution",
+    "PR229 old-base CI must not be inherited after PR228 merge",
+    "Private full raw-log mirror not completed; local evidence archive retains logs",
+    "No new specialist configuration or grant changes",
+    "No pure cluster execution deletion"
+  ],
+  "next": [
+    "Check PR228 postmerge CI, PR229 exact current-base tree and applicable CI",
+    "Revalidate PR224 against latest actual dev tree and close native/resource evidence",
+    "Reconcile existing ledger with PR227 and three main milestone nodes before dispatch activation",
+    "Recover R84 originals and G1 contract owner review"
+  ]
+}
