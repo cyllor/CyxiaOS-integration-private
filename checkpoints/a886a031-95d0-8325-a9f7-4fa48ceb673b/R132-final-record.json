@@ -1,0 +1,137 @@
+{
+  "round": "R132-continuation",
+  "recorded_at_utc": "2026-12-04T07:44:06Z",
+  "last_successful_stage": "post-merge remote readback; private original patch and test logs readback verified",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "files_verified": 37,
+    "docx_parsed": 16,
+    "tables": 131,
+    "docx_members": 432
+  },
+  "repo": "cyllor/CyxiaOS",
+  "initial_dev": {
+    "sha": "69463cb72e4067aa5c10903137eff0503d08b2ef",
+    "tree": "cc39db2dbea7b9d82c5de5f9558b511c4e465628",
+    "source_artifact": 15818099480,
+    "source_zip_sha256": "0f1c786bc9f908ebc3b90f3777c9fed7fcc33850f2aa9a2592ae6ce256c47f3b"
+  },
+  "final_dev": {
+    "sha": "55bdc9a8c442bd7d52ce4a748ad9545fd3271c3a",
+    "tree": "14acc971c5e2021d37a1c6de8729e8e4a8ce1607"
+  },
+  "target": {
+    "sha": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "tree": "1c057f78d1f7488c5868af79e648f6fbca4642c0"
+  },
+  "recovered_prior_merge": {
+    "pr": 221,
+    "pre_ci": 47286524007,
+    "post_ci": 47287698779,
+    "jobs_each": "7/7 success; not counted again as direct merge"
+  },
+  "direct_L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "packages": [
+    {
+      "id": "R132-MAIN-LEGACY-SOURCE-CUSTODY",
+      "pr": 222,
+      "base": "69463cb72e4067aa5c10903137eff0503d08b2ef",
+      "head": "0aad912952e8450c5688302a77c5376f67f63299",
+      "tree": "14acc971c5e2021d37a1c6de8729e8e4a8ce1607",
+      "merge_sha": "55bdc9a8c442bd7d52ce4a748ad9545fd3271c3a",
+      "merge_test_sha": "b05809512275d112e74db254ce0b28cb13ee56e4",
+      "status": "L1_MERGED",
+      "trace": "F05 main 9.4/9.5, F06 main 9.10; not a frozen semantic_revision or formal PASS",
+      "paths": [
+        "tests/host/test_v2_filesystem.py",
+        "tools/check_v13_disk.py",
+        "tools/check_v2_filesystem.py",
+        "tools/v020_g1_export_v2.py"
+      ],
+      "patch_bytes": 10628,
+      "patch_sha256": "638ffd8a3a96ee720474fca8bc86fed7b615d6d05a8f653dc25d1aaf7e96e4ca",
+      "local": {
+        "red_exit": 1,
+        "green_targeted_exit": 0,
+        "initial_full": "TIMEOUT/UNKNOWN",
+        "final_v2_batches": [
+          7,
+          7,
+          6,
+          4,
+          4
+        ],
+        "all_batch_exit": 0,
+        "v13": 9,
+        "distinct_pass": 37
+      },
+      "ci": {
+        "run": 47290116486,
+        "jobs": "7/7",
+        "source_artifact": 15818877345,
+        "source_sha256": "69c2a075493c5b597d401c7d9f23f4befaeceb358dc03659de47553fcd8f4633",
+        "host_artifact": 15818903158,
+        "host_sha256": "72b5aa2932d93fae39e017389e90c404dca6db911ee7c2a9006e43345cbbeb42",
+        "legacy_v2": "28/28",
+        "python": "239/239",
+        "workspace": {
+          "pass": 2653,
+          "fail": 0,
+          "ignored": 1
+        },
+        "post_run": 47291555008,
+        "post_status": "queued"
+      },
+      "private_archive": {
+        "commit": "89363e7adac399ba645df65af2afb51cc58d5569",
+        "path": "checkpoints/a886a031-95d0-8325-a9f7-4fa48ceb673b/source-custody.tar.xz.b64",
+        "blob": "16f54a83c7fcdd0a9b01f8e8444b1e2a91c56c55",
+        "decoded_bytes": 4812,
+        "sha256": "b47ae6ab3aed979dc6e16b023f37ce409130704bedc99c0327a68159c752067c",
+        "readback": "exact"
+      },
+      "limits": "offline quiescence needed; no malicious host or atomic snapshot guarantee; native/physical proof NOT_RUN"
+    },
+    {
+      "id": "R130-MAIN-LEGACY-WIRE-RELOCATION",
+      "pr": 220,
+      "base": "69463cb72e4067aa5c10903137eff0503d08b2ef",
+      "head": "25167ce93952ae56d5f78452a38a2b04cdce1448",
+      "tree": "795d19d75cc52a10c1efd316a8e98745e1e15c14",
+      "patch_bytes": 1258,
+      "patch_sha256": "d087cc8644b012fcd188d864030a91c9df2d3fb0d982a2e88368a64b5b740f86",
+      "ci": 47290215143,
+      "jobs": "7/7",
+      "status": "DRAFT_HOLD",
+      "reason": "historical consumer build not proven; specialist reports missing exact cc 1.10.0, heapless 0.9.3, rustls-pki-types 1.15.1, rustls-webpki 0.103.16; base advanced by PR222, exact combination revalidation needed; REMOTE retirement remains"
+    }
+  ],
+  "gates": {
+    "G0": "REVIEW_PENDING; historical verifier exit 1 normative source digest mismatch",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "queue": {
+    "packages": 84,
+    "edges": 65,
+    "parked_previous": 18,
+    "new_grants": 0,
+    "transition": "PROPOSED_UNTIL_MERGED",
+    "specialists_unpinned": 14,
+    "legacy_paths_remaining": 89
+  },
+  "limitations": [
+    "initial encoded branch path rejected; corrected",
+    "direct Git DNS error; used verified CI artifact",
+    "local Rust toolchain not recovered; no new local native/physical runtime",
+    "specialist summaries partly truncated; raw proof not independently obtained",
+    "no new formal approval or machine contract freeze"
+  ],
+  "next": "Check PR222 postmerge CI; close historical consumer dependency evidence and update PR220 once exact base is ready; keep PR211 hold until device-stop and BAR ambiguity resolved; advance G1 and V302 dispatch with verified sole ownership."
+}
