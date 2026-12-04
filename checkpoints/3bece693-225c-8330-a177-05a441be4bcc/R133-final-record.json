@@ -1,0 +1,138 @@
+{
+  "round": "R133",
+  "run_id": "3bece693-225c-8330-a177-05a441be4bcc",
+  "start_utc": "2026-12-04T07:55:49.944599Z",
+  "record_utc": "2026-12-04T08:14:25Z",
+  "previous_run": "a886a031-95d0-8325-a9f7-4fa48ceb673b",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "verified_files": 37,
+    "docx": 16,
+    "tables": 131,
+    "members": 432
+  },
+  "dev": {
+    "head": "55bdc9a8c442bd7d52ce4a748ad9545fd3271c3a",
+    "tree": "14acc971c5e2021d37a1c6de8729e8e4a8ce1607",
+    "source_artifact": 15819418320,
+    "source_zip_sha256": "8f5841ade8a1e2007817499e0db979a9676a1099d1a4a5b399644b7e9a3921d3",
+    "source_files": 3442
+  },
+  "target": {
+    "head": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "tree": "1c057f78d1f7488c5868af79e648f6fbca4642c0"
+  },
+  "L1": 0,
+  "L2": 0,
+  "L3": 0,
+  "previous_postmerge": {
+    "pr": 222,
+    "ci": 47291555008,
+    "success": 7
+  },
+  "packages": [
+    {
+      "id": "R133-MAIN-ECHO-WIRE-CUSTODY",
+      "pr": 223,
+      "head": "5c425ed25c9d56a212d0648f12636e23e35ae7c3",
+      "tree": "c2dc4995574a0b814b5975a8e2e9d32213f1702f",
+      "merge_test": "4e33cf98f14f3ef8904e60c1a865145e10771f97",
+      "patch_bytes": 9423,
+      "patch_sha256": "01009c3539d655e4c3e60beb0761af9d45d28ed0cf6cfc53effa9fab22771732",
+      "red_exit": 1,
+      "red_failures": 25,
+      "red_errors": 1,
+      "green_exit": 0,
+      "targeted": 7,
+      "related_inclusive": 145,
+      "ci": 47293853364,
+      "ci_success": 7,
+      "private_commit": "4941756d2a802fd4cc4fea89e3ec1664006b766d",
+      "archive": "echo-min.tar.xz.b64",
+      "decoded_bytes": 3996,
+      "sha256": "80b20c6154ba6e8bd6cf446a7062a1249cc0b48606f66a579235ec13b54e34cd",
+      "blob": "40632dc6cf0a96fc85fb5c43fb46a824fac24bc3",
+      "state": "DRAFT_HOLD",
+      "missing": "real full-capture signed Echo, capture budget and checksum offload evidence"
+    },
+    {
+      "id": "R133-MAIN-CPU-RECOVERY-FLOOR",
+      "pr": 224,
+      "head": "e1f937996b48e7f30924d18e42f822014e4e8114",
+      "tree": "26b8bb19e83d54af9c6f58cb623050709f0a2008",
+      "merge_test": "ac834040d0a204c857263b833d658ce3d642849d",
+      "patch_bytes": 7037,
+      "patch_sha256": "e858c07c74b15515f1840d16225a1b7a4251d83870abd0bfd5c26f539916aab8",
+      "red_exit": 101,
+      "green_exit": 0,
+      "related_inclusive": 105,
+      "arm_check_exit": 0,
+      "x86_check_exit": 0,
+      "fmt_exit": 0,
+      "ci": 47294677628,
+      "ci_success_at_read": 5,
+      "ci_status": "IN_PROGRESS",
+      "private_commit": "c601f0bcdbc723ddafde97f63e855dae2f5ef508",
+      "archive": "cpu-min.tar.xz.b64",
+      "decoded_bytes": 4132,
+      "sha256": "517eea1c3472b819f4fbf38bb01bc35a46184316cc4450c3cb80900f04634e58",
+      "blob": "11ac3b48e3cd1cb37055db9fbcf9a2a5ffe0f934",
+      "state": "DRAFT_HOLD",
+      "missing": "native caller/resource layout review, actual recovery and topology authority; not unified scheduler"
+    }
+  ],
+  "wire": {
+    "pr": 220,
+    "head": "25167ce93952ae56d5f78452a38a2b04cdce1448",
+    "local_replay_tree": "17d00032b85d3a0c9b2fdbbbe20d39b161c3397f",
+    "legacy_exit": 101,
+    "missing": [
+      "cc 1.10.0",
+      "heapless 0.9.3",
+      "rustls-pki-types 1.15.1",
+      "rustls-webpki 0.103.16"
+    ],
+    "state": "HOLD"
+  },
+  "pci": {
+    "pr": 211,
+    "state": "HOLD"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "historical_G0_exit": 1,
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "queue": {
+    "packages": 84,
+    "edges": 65,
+    "historical_integrated": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "new_grants": 0,
+    "legacy_path_files": 89,
+    "age": "UNKNOWN",
+    "specialist_configs_not_bound": 14,
+    "enabled": 15
+  },
+  "limitations": [
+    "Direct git DNS exit128; verified CI source archive used",
+    "Historical artifact metadata endpoint rejected; recovered validated offline Rust 1.95.0",
+    "Initial specialist ID lookup omitted Automation_ prefix; corrected with list",
+    "Specialist reports not full raw evidence",
+    "No newly executed local native QEMU or physical tests; CI fixture not formal proof",
+    "No task configuration or authority ledger edits"
+  ],
+  "next": [
+    "review full capture signed Echo and CI identity",
+    "finish scheduler CI, exact tree, native recovery and layout bounds",
+    "recover locked legacy dependencies without modifying Cargo.lock",
+    "G0/G1 review and scoped dispatch authorization; remove cluster paths after local primitives migration"
+  ]
+}
