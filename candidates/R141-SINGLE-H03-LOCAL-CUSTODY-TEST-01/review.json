@@ -1,0 +1,20 @@
+{
+  "status": "PARTIAL_TEST_ONLY_REVIEW_REQUIRED_DO_NOT_RETIRE_OLD_TESTS",
+  "base_tree": "5a4f7285dd3333ad17a45a02ddc13b6456be167b",
+  "candidate_tree": "444a05e6d488a2a0d59f9b08683bba173c66ec81",
+  "ledger_blob": "e2031b732b545b0cc3360d2f2686cf5789ffe554",
+  "design_merge_sha": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "patch_bytes": 12804,
+  "evidence_bytes": 16092,
+  "evidence_path": "evidence/R141-SINGLE-H03-LOCAL-CUSTODY-TEST-01/evidence.tar.xz",
+  "history_review_count": 19,
+  "host_new_tests_pass": 6,
+  "adjacent_regression_pass": 98,
+  "design_review_pass": 15,
+  "mutation_expected_fail": 3,
+  "old_baseline": "FAIL at compilation; 19 inner tests NOT_RUN",
+  "native": "NOT_RUN",
+  "formal_verdicts": 0,
+  "base_ci": "47403618874 7/7 only",
+  "note": "No production or shared-file edits. Complete logs, exact preimages, reproduction and historical continuity mapping are in evidence.tar.xz. No full equivalence or deletion authorization."
+}

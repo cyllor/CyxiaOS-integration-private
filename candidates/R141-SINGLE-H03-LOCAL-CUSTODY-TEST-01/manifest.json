@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "package_id": "R141-SINGLE-H03-LOCAL-CUSTODY-TEST-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8307648fa4aa34a3108e39bad9522118107ff9d0",
+  "design_sha": "c6c50c6ef227f4a54a08c4cc1ed51a524ca38b07",
+  "target_branch": "work/v0301-refactor-r01",
+  "files": [
+    "tests/host/v0302_h03_local_custody_harness.rs",
+    "tests/host/test_v0302_h03_local_custody.py"
+  ],
+  "patch_sha256": "684346af39728989efa166e6a6f75009246e36aebf5f7f370a1a78aa69ce4e9f",
+  "evidence_sha256": "80dd426a8386c28ed21b5b8211a076c9f54cffaf75e3f395468eddd8661dca72",
+  "tests": [
+    {
+      "command": "python -B -m unittest -v tests.host.test_v0302_h03_local_custody",
+      "exit_code": 0,
+      "source_tree_sha": "444a05e6d488a2a0d59f9b08683bba173c66ec81",
+      "result": "PASS"
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-prototype --test domain_tasks --test native_task_lifecycle --test native_task_owner_gate --test task_receipt_expiry --test native_task_publication",
+      "exit_code": 0,
+      "source_tree_sha": "444a05e6d488a2a0d59f9b08683bba173c66ec81",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B -m unittest -v tools.test_verify_v0302_design_custody tools.test_reconcile_v0302_proof_review",
+      "exit_code": 0,
+      "source_tree_sha": "444a05e6d488a2a0d59f9b08683bba173c66ec81",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools:tests/host:. python -B -m unittest -v tests.host.test_baseline_progress",
+      "exit_code": 1,
+      "source_tree_sha": "444a05e6d488a2a0d59f9b08683bba173c66ec81",
+      "result": "FAIL"
+    }
+  ]
+}

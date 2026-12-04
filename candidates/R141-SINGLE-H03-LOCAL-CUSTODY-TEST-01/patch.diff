@@ -1,0 +1,251 @@
+diff --git a/tests/host/test_v0302_h03_local_custody.py b/tests/host/test_v0302_h03_local_custody.py
+new file mode 100644
+index 0000000..185f046
+--- /dev/null
++++ b/tests/host/test_v0302_h03_local_custody.py
+@@ -0,0 +1,95 @@
++"""Partial H03 host tests; no production replacement or formal Verdict."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[2]
++HARNESS = Path(__file__).with_name('v0302_h03_local_custody_harness.rs')
++MODULES = ROOT / 'kernel/src/runtime/tasks/domain_tasks'
++
++
++class LocalCustody(unittest.TestCase):
++    def test_real_local_primitives_and_mutation_sensitivity(self):
++        rustc = shutil.which('rustc')
++        cargo = shutil.which('cargo')
++        self.assertTrue(rustc and cargo, 'locked Rust/Cargo required')
++
++        def run(args, expected=0, marker=None):
++            print('COMMAND', json.dumps(list(map(str, args))), flush=True)
++            result = subprocess.run(args, cwd=ROOT, text=True, capture_output=True, timeout=180,
++                                    env={**os.environ, "RUST_BACKTRACE": "0"})
++            print(result.stdout + result.stderr, end='', flush=True)
++            print('EXIT', result.returncode, flush=True)
++            self.assertEqual(result.returncode, expected)
++            if marker:
++                self.assertIn(marker, result.stdout + result.stderr)
++            return result.stdout
++
++        self.assertTrue(run([rustc, '--version']).startswith('rustc 1.95.0 '))
++        self.assertTrue(run([cargo, '--version']).startswith('cargo 1.95.0 '))
++        run([rustc, '-vV'])
++        print('HARNESS_SHA256', hashlib.sha256(HARNESS.read_bytes()).hexdigest(), flush=True)
++        with tempfile.TemporaryDirectory() as tmp:
++            scratch = Path(tmp)
++            target = scratch / 'target'
++            output = run([cargo, 'test', '--locked', '--offline', '--no-run',
++                          '-p', 'cyxia-prototype', '--test', 'native_task_lifecycle',
++                          '--message-format=json', '--target-dir', str(target)])
++            artifacts = [row for line in output.splitlines() if line.startswith('{')
++                         for row in [json.loads(line)]
++                         if row.get('reason') == 'compiler-artifact'
++                         and row['target']['name'] == 'cyxia_prototype']
++            self.assertEqual(len(artifacts), 1)
++            self.assertEqual(artifacts[0]['features'], [], 'unexpected prototype feature')
++            libs = [Path(f) for f in artifacts[0]['filenames'] if f.endswith('.rlib')]
++            self.assertEqual(len(libs), 1)
++            lib = libs[0]
++            self.assertTrue(lib.is_file())
++            print('LIB_SHA256', hashlib.sha256(lib.read_bytes()).hexdigest(), flush=True)
++            binary = scratch / 'h03'
++
++            def compile_run(source, test=None, marker=None):
++                run([rustc, '--edition=2024', '--test', str(source), '--extern',
++                     'cyxia_prototype=' + str(lib), '-L', 'dependency=' + str(target / 'debug/deps'),
++                     '-o', str(binary)])
++                print('BINARY_SHA256', hashlib.sha256(binary.read_bytes()).hexdigest(), flush=True)
++                if test is None:
++                    run([str(binary), '--test-threads=1'], marker='6 passed; 0 failed')
++                else:
++                    run([str(binary), '--exact', test, '--nocapture'], 101, marker)
++
++            compile_run(HARNESS)
++            # Each fault is injected in an isolated copy of one real module;
++            # the real source tree and the other modules are unchanged.
++            for module, old, new, test, marker in [
++                ('deadline', 'deadline > now', 'deadline >= now',
++                 'recursive_gate_excluded_and_original_deadline_not_renewed', 'expired original deadline accepted'),
++                ('receipts', 'else if in_flight {', 'else if false && in_flight {',
++                 'expired_receipt_preserves_unknown_until_definitive_evidence', 'unresolved receipt released'),
++                ('lifecycle', 'task.occupied && !task.file_busy', 'task.occupied',
++                 'selector_preserves_busy_io_and_services_only_one_ready_slot_per_turn', 'busy I/O selected for timeout'),
++            ]:
++                text = HARNESS.read_text()
++                for name in ('deadline', 'owner_gate', 'lifecycle', 'receipts'):
++                    original = MODULES / (name + '.rs')
++                    dest = scratch / (name + '.rs')
++                    body = original.read_text()
++                    if name == module:
++                        self.assertEqual(body.count(old), 1)
++                        body = body.replace(old, new)
++                    dest.write_text(body)
++                    relative = '../../kernel/src/runtime/tasks/domain_tasks/' + name + '.rs'
++                    self.assertEqual(text.count(relative), 1)
++                    text = text.replace(relative, dest.as_posix())
++                source = scratch / 'harness.rs'
++                source.write_text(text)
++                compile_run(source, test, marker)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/host/v0302_h03_local_custody_harness.rs b/tests/host/v0302_h03_local_custody_harness.rs
+new file mode 100644
+index 0000000..9742d6f
+--- /dev/null
++++ b/tests/host/v0302_h03_local_custody_harness.rs
+@@ -0,0 +1,144 @@
++//! Partial H03 host continuity: real local primitives, no cluster driver or AI.
++//! Backend and clock inputs are controlled; native authority and I/O are NOT_RUN.
++#[path = "../../kernel/src/runtime/tasks/domain_tasks/deadline.rs"]
++mod deadline;
++#[path = "../../kernel/src/runtime/tasks/domain_tasks/owner_gate.rs"]
++mod owner_gate;
++#[path = "../../kernel/src/runtime/tasks/domain_tasks/lifecycle.rs"]
++mod lifecycle;
++#[path = "../../kernel/src/runtime/tasks/domain_tasks/receipts.rs"]
++mod receipts;
++use cyxia_prototype::domains::{Error, ObjectKey, PolicyStamp, WINDOW_NS, tasks::*};
++use cyxia_prototype::policy::ExecutionState;
++
++fn key(id: u64) -> ObjectKey { ObjectKey { id, generation: 1 } }
++const LAYOUT: CpuLayout = CpuLayout { business_mask: 15, healthy_mask: 15, generation: 1 };
++
++#[test]
++fn separate_paid_pieces_and_retained_credit_on_each_cpu() {
++    for cpu in 0..4 {
++        let mut s = Scheduler::new();
++        s.register_group(key(1)).unwrap();
++        let caller = key(10);
++        s.admit(ThreadSpec { key: caller, group: key(1), cpu: cpu as u16,
++            allowed_mask: 15, minimum_ns: 0, budget_ns: 250_000 }, LAYOUT, 0).unwrap();
++        s.set_runnable(caller, false, 0).unwrap();
++        let mut now = 0;
++        let mut total = 0;
++        let mut prior = 0;
++        for actual in [20_000, 100_000, 30_000] {
++            let d = s.dispatch_service_exact(caller, cpu, LAYOUT, now, 100_000).unwrap().unwrap();
++            assert!(d.sequence > prior);
++            prior = d.sequence;
++            let forged = Dispatch { sequence: d.sequence + 1, ..d };
++            assert_eq!(s.complete(forged, actual, RunState::Blocked, now + actual), Err(Error::Stale));
++            assert_eq!(s.active(cpu), Some(d));
++            assert_eq!(s.dispatch_service(caller, (cpu + 1) % 4, LAYOUT, now, 1), Err(Error::Busy));
++            assert_eq!(s.remove(caller), Err(Error::Busy));
++            now += actual;
++            s.complete(d, actual, RunState::Blocked, now).unwrap();
++            total += actual;
++            assert_eq!(s.complete(d, actual, RunState::Blocked, now), Err(Error::Stale));
++            assert_eq!(s.thread_cpu_ns(caller), Ok(total));
++            assert_eq!(s.cpu_window_usage(cpu, now), Ok((total, 0)));
++        }
++        assert_eq!(s.dispatch_service_exact(caller, cpu, LAYOUT, now, 100_001).unwrap(), None);
++        assert_eq!(s.active(cpu), None);
++        assert_eq!(s.thread_cpu_ns(caller), Ok(150_000));
++        assert_eq!(s.stats().actual_ns, 150_000);
++    }
++}
++
++#[test]
++fn recursive_gate_excluded_and_original_deadline_not_renewed() {
++    for cpu in 0..4 {
++        let gate = owner_gate::Gate::new();
++        let permit = gate.try_acquire(cpu, 100, 10).unwrap();
++        for other in 0..4 { assert!(gate.try_acquire(other, 101, 10).is_none()); }
++        assert!(deadline::valid(109, 110, 0, 10));
++        assert!(!deadline::valid(110, 110, 0, 10), "expired original deadline accepted");
++        assert!(!deadline::valid(111, 110, 0, 10));
++        permit.release(110);
++        gate.try_acquire((cpu + 1) % 4, 110, 10).unwrap().release(110);
++    }
++}
++
++struct Backend { allow: bool, outcome: CreateOutcome, calls: Vec<SpawnRequest> }
++impl TaskBackend for Backend {
++    fn authorize(&mut self, _: &SpawnRequest) -> Result<(), Error> {
++        if self.allow { Ok(()) } else { Err(Error::Auth) }
++    }
++    fn create(&mut self, r: &SpawnRequest) -> CreateOutcome {
++        self.calls.push(*r); self.outcome
++    }
++}
++fn request(id: u64) -> SpawnRequest {
++    SpawnRequest { caller: key(1), request_id: id, package: key(2), group: key(1),
++        payload_hash: [id as u8; 32], recovery: false }
++}
++
++#[test]
++fn full_queue_advances_one_original_request_without_model_or_retry_identity() {
++    let mut a = SpawnAdmission::new();
++    a.register_group(key(1)).unwrap();
++    let mut b = Backend { allow: true, outcome: CreateOutcome::Created(key(100)), calls: vec![] };
++    for id in 1..=64 { assert_eq!(a.submit(request(id), 0, &mut b), Ok(SpawnState::Queued)); }
++    assert_eq!(a.submit(request(65), 0, &mut b), Err(Error::Again));
++    assert_eq!(a.query(key(1), 65), Err(Error::NotFound));
++    assert!(b.calls.is_empty());
++    assert_eq!(a.service_one(1, &mut b), Ok(Some((request(1), SpawnState::Created(key(100))))));
++    assert_eq!(b.calls, vec![request(1)]);
++    assert_eq!(a.request(key(1), 1), Ok(request(1)));
++    assert_eq!(a.query(key(1), 2), Ok(SpawnState::Queued));
++    assert_eq!(a.submit(request(65), 1, &mut b), Ok(SpawnState::Queued));
++    assert_eq!(a.submit(request(1), 1, &mut b), Ok(SpawnState::Created(key(100))));
++    b.allow = false;
++    assert_eq!(a.service_one(2, &mut b), Ok(Some((request(2), SpawnState::Failed(Error::Auth)))));
++    assert_eq!(b.calls, vec![request(1)]);
++}
++
++#[test]
++fn unknown_blocks_terminal_purge_and_never_reconstructs() {
++    let mut a = SpawnAdmission::new();
++    a.register_group(key(1)).unwrap();
++    let mut b = Backend { allow: true, outcome: CreateOutcome::Uncertain, calls: vec![] };
++    for id in 1..=2 { a.submit(request(id), 0, &mut b).unwrap(); }
++    a.cancel(key(1), 2).unwrap();
++    assert_eq!(a.service_one(1, &mut b), Ok(Some((request(1), SpawnState::Unknown))));
++    assert_eq!(a.retire_closed_caller(key(1)), Err(Error::Busy));
++    assert_eq!(a.query(key(1), 2), Ok(SpawnState::Cancelled));
++    assert_eq!(a.cancel(key(1), 1), Err(Error::Busy));
++    assert_eq!(a.reconcile(key(1), 1, CreateOutcome::Deferred), Err(Error::Conflict));
++    assert_eq!(a.service_one(WINDOW_NS, &mut b), Ok(None));
++    assert_eq!(a.submit(request(1), WINDOW_NS, &mut b), Ok(SpawnState::Unknown));
++    assert_eq!(a.stats().live, 1);
++    assert_eq!(b.calls, vec![request(1)]);
++    // Deliberately supplied proof outcome; the host does not prove physical stop.
++    a.reconcile(key(1), 1, CreateOutcome::Rejected(Error::Io)).unwrap();
++    assert_eq!(a.retire_closed_caller(key(1)), Ok(2));
++}
++
++#[test]
++fn expired_receipt_preserves_unknown_until_definitive_evidence() {
++    let stamp = PolicyStamp::new(1, 1, 1).unwrap();
++    let end = stamp.installed_until_ns;
++    assert_eq!(receipts::reconcile(0, stamp, end - 1, false), ExecutionState::Pending);
++    assert_eq!(receipts::reconcile(0, stamp, end, true), ExecutionState::Unknown,
++        "unresolved receipt released");
++    assert_eq!(receipts::reconcile(0, stamp, end, false), ExecutionState::Failed(Error::Expired));
++    assert_eq!(receipts::reconcile(1, stamp, end, false), ExecutionState::Applied);
++}
++
++#[test]
++fn selector_preserves_busy_io_and_services_only_one_ready_slot_per_turn() {
++    let idle = lifecycle::View { occupied: false, exiting: false, deadline_ns: 0,
++        return_pending: false, file_done: false, file_busy: false };
++    let mut views = [idle; 4];
++    views[0] = lifecycle::View { occupied: true, deadline_ns: 10, file_busy: true, ..idle };
++    views[1].return_pending = true;
++    views[3] = lifecycle::View { occupied: true, deadline_ns: 10, ..idle };
++    assert_eq!(lifecycle::select::<4>(0, 10, |i| views[i]), 1, "busy I/O selected for timeout");
++    assert_eq!(lifecycle::select::<4>(2, 10, |i| views[i]), 3);
++    views[0].file_done = true;
++    assert_eq!(lifecycle::select::<4>(0, 10, |i| views[i]), 0);
++}
