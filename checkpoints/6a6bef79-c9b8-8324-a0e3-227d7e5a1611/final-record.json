@@ -1,0 +1,154 @@
+{
+  "round": "R139",
+  "run_id": "6a6bef79-c9b8-8324-a0e3-227d7e5a1611",
+  "previous_result_run": "77c9a943-3fcc-832d-88e8-31c1bc203cfe",
+  "observed_start_utc": "2026-12-04T13:56:47.895579Z",
+  "last_observation_utc": "2026-12-04T14:14:56Z",
+  "last_successful_stage": "candidate PR creation, exact CI tree check for 231, private raw evidence round-trip",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "stable_ids": 127,
+    "new_ids": 32
+  },
+  "development": {
+    "head": "e515d6cfb4c7b2662ba0186491e9f4ecd6c398bd",
+    "tree": "68d4d03a87365f5398f0ec345f71b3a8b690dfd7",
+    "post_merge_run": 47338692603,
+    "successful_jobs": 7
+  },
+  "target": {
+    "head": "872a1d978987f7d3585ce30673721b46260907ed",
+    "tree": "8c0c992778ed6d47a33256826c8879b983804fec"
+  },
+  "common_ancestor": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "divergence": {
+    "development_only": 340,
+    "target_only": 10
+  },
+  "integrated": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "packages": [
+    {
+      "id": "R139-MAIN-D01-SEAL-CUSTODY",
+      "pr": 231,
+      "head": "22ffa65a2372e028a0b1b28e9145faf570d9bd6d",
+      "tree": "5c859e5d22f92e751db4045dbd64d1caf5aa379e",
+      "files": [
+        "tools/verify_v0301_d01_startup.py",
+        "tools/test_verify_v0301_d01_startup.py"
+      ],
+      "patch_bytes": 5989,
+      "patch_sha256": "6e32da86d75073294783c34299c59711211c1fadf5ac23fcee4028b49061e478",
+      "red": {
+        "exit": 1,
+        "failed_subtests": 10
+      },
+      "green": {
+        "exit": 0,
+        "passed": 97
+      },
+      "ci": {
+        "run": 47349487943,
+        "success": 7,
+        "source_artifact": 15850661023,
+        "source_sha256": "a7391dfc597b125431cc4866ecf89921777fb28115aee79db86f92c4724e1c33",
+        "host_artifact": 15849946725,
+        "host_sha256": "5fc9ead4cdd4012fa826e503482c1d797cfdf4186c254b1d423cadb60822606a",
+        "ci_tree_reconstructed": true,
+        "python_tests": 241
+      },
+      "private": {
+        "commit": "b76833fc1b1be2466c5b596748e0c16ee624acf1",
+        "path": "checkpoints/6a6bef79-c9b8-8324-a0e3-227d7e5a1611/startup-seal.tar.xz.b64",
+        "decoded_bytes": 4796,
+        "sha256": "63ff64878dd1752c721b80cb88d0e5794766d5a53fbaa6e1b8ea08e74978c8f4",
+        "blob_sha": "4a06280ef72fa72c06bc0dbc3552b68ecfd4c969",
+        "readback": true
+      },
+      "state": "DRAFT_HOLD",
+      "remaining": "Relevant signed D01 producer trace and seal replay not yet obtained; fixture tests are not full production seal evidence."
+    },
+    {
+      "id": "R139-MAIN-M14-PRESERVATION-REVIEW",
+      "pr": 232,
+      "head": "a523bf9a23ce517a53765bc7bb5a1d9dd2bfe26c",
+      "tree": "a90d0e4bcb6b278d7c3cdfb93440d2877a7a9fd2",
+      "files": [
+        "tools/reconcile_v0302_proof_review.py",
+        "tools/test_reconcile_v0302_proof_review.py"
+      ],
+      "patch_bytes": 4607,
+      "patch_sha256": "518701dd3bec5188f6989915c366cb5a91b6b0b4549b701c4d1c2f3fc34f9a9e",
+      "red": {
+        "exit": 1,
+        "errors": 2
+      },
+      "green": {
+        "exit": 0,
+        "passed": 18
+      },
+      "ci": {
+        "run": 47350713945,
+        "success": 5,
+        "host": "in_progress",
+        "summary": "not_yet_observed"
+      },
+      "private": {
+        "commit": "b8e621008585dc7c8dbdd37ebd20ee4a1788aeed",
+        "path": "checkpoints/6a6bef79-c9b8-8324-a0e3-227d7e5a1611/m14-review.tar.xz.b64",
+        "decoded_bytes": 3056,
+        "sha256": "d9725a3bd02ac8b3be8e0fb3570716e2ba7638f7391ec9581727f1ac1ef490ec",
+        "blob_sha": "367d5b5d8d3147eccfd95a72441e4969d7e59d23",
+        "readback": true
+      },
+      "state": "DRAFT_CI_PENDING",
+      "remaining": "Exact CI tree and completed checks; review-only, preserve historical M14 obligation pending formal attribution decision."
+    }
+  ],
+  "historical_m14": {
+    "source_commit": "55c28a93df085dc74eea465e11a748a06adeb569",
+    "inventory_sha256": "78d79b0933f23433c105a03f6fcbdb121059ad8459834ab6ce6832edc507ac53",
+    "design_table_14_arch_contains_M14": false,
+    "old_docx_sha256": "1205f2a0fc1302347bbe3679a7f7430a768260d18996e2498fe685f4e1cb7b38",
+    "new_docx_sha256": "b3c9bcbf63d19e5d00efd4fd56968fc4adba8c0c8c533417bcc58afef07dfc7a",
+    "target_inventory_has_extra": false,
+    "decision": "keep development extra obligation; do not silently remove or freeze; investigate target integration and formal review"
+  },
+  "dispatch": {
+    "packages": 84,
+    "integrated_candidate_only": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "dependencies": 65,
+    "new_write_grants": 0,
+    "specialist_configs_not_bound_to_v302": 14,
+    "all_project_tasks_enabled": 15
+  },
+  "limits": [
+    "direct git remote DNS failure exit 128; verified CI source archives used",
+    "initial branch encoded URL HTTP400 corrected",
+    "one connector call batch exceeded tool-call cap, reduced batch size",
+    "local rustc/cargo/QEMU absent; no new local native or physical experiments",
+    "specialist results partly truncated; full original diagnostic artifacts not consumed as accepted candidates",
+    "R138 missing private final checkpoint not retroactively claimed completed"
+  ],
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "old_g0_exit": 1,
+    "old_g0_error": "normative source digest mismatch",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "next": "Re-read 232 CI and exact tree; integrate if conditions met; obtain D01 signed native evidence for 231; continue physical/credit paired admission review and real cluster removal. No task state changes."
+}
