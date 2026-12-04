@@ -1,0 +1,156 @@
+{
+  "round": "R130",
+  "run_id": "d1856821-08d8-8323-a608-dd5cccc65dfc",
+  "prior_completed_run": "1f6cca45-7c74-832c-bf7e-dbb2a0b98fa1",
+  "stage": "END: merge readback and evidence custody",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "docx_members": 432,
+  "base": "79bf5e4273dc60e06d46a8a13eb641d0adfa7caf",
+  "base_tree": "fd03e8b88142b46d3e63e10b141e564ae6cb1d0b",
+  "base_artifact": 15807433959,
+  "dev": "aab1dc936d7b1ce09b96fff2b57e0372e678e469",
+  "dev_tree": "34f1f66d1091e431e7dffcd372bab6e8defb54bf",
+  "target": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "target_tree": "1c057f78d1f7488c5868af79e648f6fbca4642c0",
+  "merge_base": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "divergence": {
+    "ahead": 323,
+    "behind": 8
+  },
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "packages": [
+    {
+      "id": "R130-MAIN-NET-RESET-WITNESS",
+      "pr": 218,
+      "head": "658c3843b27179ce1596e16289df2ad759fb15e5",
+      "merge": "aab1dc936d7b1ce09b96fff2b57e0372e678e469",
+      "tree": "34f1f66d1091e431e7dffcd372bab6e8defb54bf",
+      "patch_sha256": "5e9c51da2140a411fb8a71bdb2d1835a7a5ee0844913009a6d9dc29cd33b9b40",
+      "patch_bytes": 4901,
+      "red": {
+        "exit": 1,
+        "negative_subcases": 6
+      },
+      "green": {
+        "exit": 0,
+        "tests": 166
+      },
+      "base_qemu_replay": {
+        "artifact": 15809151737,
+        "frames": 69,
+        "loss": 0,
+        "corrupt": 0,
+        "chains": 9,
+        "exit": 0,
+        "classification": "offline prior-native evidence replay"
+      },
+      "ci": {
+        "run": 47270341868,
+        "success": 7,
+        "source": 15811610624,
+        "host": 15811632497,
+        "python_tests": 238,
+        "workspace_pass": 2653,
+        "workspace_fail": 0,
+        "workspace_ignore": 1
+      },
+      "postmerge": {
+        "run": 47272115796,
+        "status": "in_progress"
+      },
+      "private": {
+        "commit": "28ee68fe333a0ac4b968a0ef678b85007c778c09",
+        "path": "checkpoints/d1856821-08d8-8323-a608-dd5cccc65dfc/net-primary.tar.xz.b64",
+        "blob": "0282d279b4df7feb9e6191f0ec2aaf12c52eb28f",
+        "bytes": 6068,
+        "sha256": "37cb2c1c5a7b1d6b3017b3ff5ebd871fbe2035ffdb15c727468ffd9c4c1912bf"
+      }
+    },
+    {
+      "id": "R130-MAIN-LEGACY-WIRE-RELOCATION",
+      "state": "HOLD_PRIVATE",
+      "tree": "ab3005435e80feedaadddd424c54a3d03e39cdf3",
+      "base": "79bf5e4273dc60e06d46a8a13eb641d0adfa7caf",
+      "patch_bytes": 1258,
+      "patch_sha256": "d087cc8644b012fcd188d864030a91c9df2d3fb0d982a2e88368a64b5b740f86",
+      "moved": "user/prototype-cluster/src/application.rs -> user/shared/legacy_application_wire.rs",
+      "wire_sha256": "234f5531f3ef11ece39726ba9795b9b2fcbbc204c87bdb4cfc90c5c5ae996bf7",
+      "base_tests": 6,
+      "red_compile_exit": 101,
+      "green_tests": 15,
+      "source_guards": 66,
+      "prototype_cross_target_checks": [
+        0,
+        0
+      ],
+      "legacy_crate_exit": 101,
+      "legacy_crate_error": "offline cc v1.10.0 missing",
+      "full_prototype": "TIMEOUT_UNKNOWN",
+      "remaining": "rebase current dev, full relevant consumer build, historical pin compatibility audit, full CI; no code deletion of cluster semantics",
+      "private": {
+        "commit": "43d2f89b8d918967679ae9da9b6ff9a3f7be7e8f",
+        "path": "checkpoints/d1856821-08d8-8323-a608-dd5cccc65dfc/wire-primary.tar.xz.b64",
+        "blob": "0671b4684b7cb5b82fc135c84185fe4c6e09c416",
+        "bytes": 2284,
+        "sha256": "9a31e9d4492d9d5793c3b4ae7390326a708058f0ca91d9cbcd8a87f54f0249a5"
+      }
+    }
+  ],
+  "prior_ci": {
+    "217_postmerge": 47264532558,
+    "211_candidate": 47264071080,
+    "each_success": 7
+  },
+  "pci211": "DRAFT_HOLD: unresolved BAR ignored-write and physical stop evidence; stale base",
+  "ledger": {
+    "packages": 84,
+    "integrated": 54,
+    "parked_v302": 18,
+    "superseded": 8,
+    "other_parked": 4,
+    "edges": 65,
+    "new_grants": 0
+  },
+  "automation_config": {
+    "enabled": 15,
+    "main_v302": 1,
+    "specialists_old": 14,
+    "changes": 0
+  },
+  "g0": {
+    "status": "REVIEW_PENDING",
+    "historical_exit": 1,
+    "mismatch": "tools/v0199-required-proof-inventory.json",
+    "expected": "2fec97c1575c5d3ea4098c32642c605a5151920522ed03d11803a51fd27264df",
+    "actual": "78d79b0933f23433c105a03f6fcbdb121059ad8459834ab6ce6832edc507ac53",
+    "source_commit": "3260c3de0d6e7bad87f144a65b789f1d2324a2f8",
+    "old_inventory_blob": "221f365813362b384c0696083198abf8528e553f",
+    "current_inventory_blob": "cd4677eb21ad3c46cf774c18acc9c365e777bcee",
+    "case_delta": "M14 additive ARCH_A53 in g5_additional; source/section/note revised; unchanged required_ids and 127 case count",
+    "guard_unchanged": true
+  },
+  "g1": "NOT_READY",
+  "g2": "NOT_RUN",
+  "g3": "NOT_RUN",
+  "g4_qemu": "NOT_RUN",
+  "g5_arch": "NOT_RUN",
+  "cluster_paths": 89,
+  "cluster_paths_removed_from_dev": 0,
+  "release": "DRAFT",
+  "new_local_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "limitations": [
+    "Direct git DNS failure; source artifact exact reconstruction",
+    "14 task IDs initially queried without prefix then corrected; results partly truncated",
+    "historical toolchain artifact metadata endpoint rejected; archives downloaded and matched historical outer and inner SHA256",
+    "wire candidate legacy dependency unavailable and full regression timeout",
+    "primary archives persisted; extended raw logs in user evidence ZIP only",
+    "No V302 machine schema freeze, CPU production unification or activation of new specialist grants"
+  ]
+}
