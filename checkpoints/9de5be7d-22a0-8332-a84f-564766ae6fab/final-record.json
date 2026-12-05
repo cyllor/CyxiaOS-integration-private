@@ -1,0 +1,119 @@
+{
+  "run": "9de5be7d-22a0-8332-a84f-564766ae6fab",
+  "previous_run": "5713470f-ed70-8327-8fe8-90c61e260983",
+  "stage": "END_REMOTE_READBACK",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verified_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "docx_members": 432,
+  "design_tests": {
+    "exit": 0,
+    "passed": 15
+  },
+  "legacy_g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch"
+  },
+  "dev": {
+    "head": "77a7c6903065be00f49b252e5000fd8daffc3400",
+    "tree": "af16912b5d8de668dd98386b7ee902d50ac8925d"
+  },
+  "target": {
+    "head": "872a1d978987f7d3585ce30673721b46260907ed",
+    "tree": "8c0c992778ed6d47a33256826c8879b983804fec"
+  },
+  "l1_merged": 0,
+  "l2_merged": 0,
+  "l3_new_closed": 0,
+  "packages": [
+    {
+      "id": "R149-MAIN-A06-REGISTER-TURN-CUSTODY",
+      "pr": 239,
+      "previous_head": "2cfc90f62e08e145251da56f63f54a44c15f0d93",
+      "previous_ci": 47470512115,
+      "previous_ci_jobs": "7/7 success",
+      "head": "4a960ebb1b6f384197b4a11490cb9ff63ab09784",
+      "tree": "62abccbb43aab48b4c1f663574962f83c83b9e88",
+      "merge_test": "9191cae7d6b5d2b91f3673714a981ff501a6907e",
+      "ci": 47475826552,
+      "ci_observation": "exact-source success, host/arm/x86 in progress, native and summary not yet returned",
+      "files": [
+        ".github/workflows/v0301-development.yml"
+      ],
+      "patch_bytes": 3097,
+      "patch_sha256": "0bc8cf4f92e1f5341c03affdcfa8848cd3c993c842a069ebdb374bd422dfa9d0",
+      "patch_record_commit": "24a4d98b435b4412cd002e4d50d0dc06cdf20d6d",
+      "patch_blob": "81af89f27d49eeebaac7687cb9cb124d28cd6d9f",
+      "workflow_blob": "cdd04ddd24e0f82cf994eab0af892966244eec66",
+      "host_verifier": {
+        "exit": 0,
+        "passed": 9
+      },
+      "recorder_combined": {
+        "exit": 1,
+        "tests": 10,
+        "errors": 1,
+        "error": "missing /home/oai/.cargo/bin/rustc"
+      },
+      "workflow_static": {
+        "yaml": true,
+        "bash_n": 2,
+        "all_old_steps_preserved": true
+      },
+      "state": "DRAFT_HOLD",
+      "native": "NOT_RUN in this main run",
+      "blocker": "HAL original archive unresolved (404); added reference build/capture/replay to existing stock CI, not formal A06",
+      "hal_report_run": "41a2f25b-9ba0-8333-80cf-733b3dc01979",
+      "hal_report_truncated": true
+    },
+    {
+      "id": "R151-MAIN-L2-F09-CHECKED-SLACK",
+      "pr": 240,
+      "head": "6e41daa4474769fee1513de044210e267379f1de",
+      "tree": "866b992a3901911210c202784ffd782851961361",
+      "ci": 47470830753,
+      "ci_jobs": "4/4 success re-read",
+      "state": "DRAFT_HOLD",
+      "blocker": "target native directed/negative evidence; no new target patch"
+    }
+  ],
+  "source": {
+    "artifact": 15911526154,
+    "sha256": "1474bc856fb4f09a70feb9d9758a0c3ccffc41a5423d0116212661be5bf4dd4b",
+    "files": 3446,
+    "old_tree": "f315db3afb74c5ca2116570ed9feced02299b103"
+  },
+  "qemu": {
+    "artifact": 15911491882,
+    "sha256": "0970bce8a2e4dc020a6ce56be066a1056513a7d2c3759ed85a376f60db613962",
+    "binary_sha256": "b0a27bd21034d0237bd80268ac12d5074bb153da32bca38cdf91833428afb807",
+    "version_exit": 127,
+    "missing": [
+      "libfdt.so.1",
+      "libslirp.so.0"
+    ]
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "dispatch": {
+    "total": 85,
+    "edges": 66,
+    "new_effective": 0,
+    "age": "UNKNOWN",
+    "blob": "e2031b732b545b0cc3360d2f2686cf5789ffe554"
+  },
+  "automation_settings_changed": false,
+  "next": [
+    "Read exact new #239 CI original ARM build and QEMU register artifacts; replay before merge",
+    "Target #240 native directed regression; preserve separate #237",
+    "Review F12/F13 single-consumption authority with F03, old candidates and dispatch"
+  ]
+}
