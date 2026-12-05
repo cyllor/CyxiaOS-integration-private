@@ -1,0 +1,102 @@
+{
+  "run": "5713470f-ed70-8327-8fe8-90c61e260983",
+  "previous_run": "003ef7c2-2738-8330-a850-44f5536ca253",
+  "stage": "END_REMOTE_READBACK",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verified_files": 37,
+  "docx": 16,
+  "design_tests": {
+    "exit": 0,
+    "passed": 15
+  },
+  "legacy_g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch"
+  },
+  "dev": {
+    "head": "77a7c6903065be00f49b252e5000fd8daffc3400",
+    "tree": "af16912b5d8de668dd98386b7ee902d50ac8925d"
+  },
+  "target": {
+    "head": "872a1d978987f7d3585ce30673721b46260907ed",
+    "tree": "8c0c992778ed6d47a33256826c8879b983804fec"
+  },
+  "l1_merged": 0,
+  "l2_merged": 0,
+  "l3_new_closed": 0,
+  "packages": [
+    {
+      "id": "R149-MAIN-A06-REGISTER-TURN-CUSTODY",
+      "pr": 239,
+      "head": "2cfc90f62e08e145251da56f63f54a44c15f0d93",
+      "tree": "f315db3afb74c5ca2116570ed9feced02299b103",
+      "merge_test": "5d5ff9970dd61dce6c0c3532ff76173331386140",
+      "ci": 47470512115,
+      "ci_jobs": "7/7 success",
+      "host_artifact": 15912175397,
+      "red": {
+        "exit": 1,
+        "failed_subassertions": 4
+      },
+      "green": {
+        "exit": 0,
+        "passed": 25
+      },
+      "ci_directed": 9,
+      "patch_bytes": 2744,
+      "patch_sha256": "2f255809d1160da05b01678be6b1075be6c6f495c51436f73ed66a8da15e4379",
+      "patch_record_commit": "61a895f9da669bc469b1db845af3f64917940a11",
+      "raw_archive_commit": "4369027af5459bdf20bdcea0f2527fc32b497545",
+      "raw_archive_bytes": 2484,
+      "raw_archive_sha256": "64e7e74aa95d3edb589fa1a5a6ec6c97d641d2d0fdf38d2fbdcafbbf385228cf",
+      "state": "DRAFT_HOLD",
+      "blocker": "original HAL A06 captures not independently recovered/replayed; no new native A06 verdict"
+    },
+    {
+      "id": "R151-MAIN-L2-F09-CHECKED-SLACK",
+      "pr": 240,
+      "head": "6e41daa4474769fee1513de044210e267379f1de",
+      "tree": "866b992a3901911210c202784ffd782851961361",
+      "merge_test": "2c8d4b72e1423587cfe218a3d60744f097fd60a3",
+      "ci": 47470830753,
+      "ci_jobs": "4/4 success",
+      "target_artifact": 15911088979,
+      "artifact_sha256": "33a780a1a6a38c05f9eb81974e091708fa6791c75b59032118f291e9ee646e9f",
+      "source_files": 3388,
+      "host_tests": 21,
+      "arm_check": "success",
+      "x86_check": "success",
+      "patch_record_commit": "1d8b17d249e8f38fd1357f99b07789785eda9faf",
+      "state": "DRAFT_HOLD",
+      "blocker": "target native directed/negative evidence and applicability review; no formal F09 verdict; #237 not included"
+    }
+  ],
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "dispatch": {
+    "total": 85,
+    "edges": 66,
+    "new_effective": 0,
+    "age": "UNKNOWN"
+  },
+  "automation_settings_changed": false,
+  "limits": [
+    "local Rust/Cargo/QEMU unavailable",
+    "direct git DNS failure",
+    "HAL capture archive not located",
+    "no physical tests",
+    "no complete L2 runtime evidence"
+  ],
+  "next": [
+    "A06 native original replay and final L1 check",
+    "F09 target-specific native regression and final L2 review; #237 independent after #234",
+    "F12 Runner retained lease / slot / PID recovery route with F03 pairing; candidate dispatch only after ledger and interface review"
+  ]
+}
