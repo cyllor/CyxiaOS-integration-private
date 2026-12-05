@@ -1,0 +1,123 @@
+{
+  "round": "R163",
+  "date": "2026-12-05",
+  "run_id": "4e68832b-f604-8321-a869-069fdeb8d70a",
+  "stage": "END",
+  "design": {
+    "fixed": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "fresh_payloads_checked": 7,
+    "reused_original_oo_xml": "R160 fixed F06/F14",
+    "observed_r2": "c25f97c4b210433da404eb2415a05ecbf8168518",
+    "r2_manifest": "a18c0151fa63c93e9b0418df5714d9e56f1bafe4aeb6fad8310985b16bb4b42e",
+    "r2_fresh_payloads_checked": 7,
+    "r2_total": 44,
+    "r2_ooxml": "NOT_RUN this round",
+    "r2_formal_approval": "not established"
+  },
+  "branches": {
+    "L1": "c25f97c4b210433da404eb2415a05ecbf8168518",
+    "L1_tree": "26debf31325538f4936072126e52b2ede7da1a0b",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "package": {
+    "id": "R163-MAIN-AR04-PREWRITER-BUSY-01",
+    "pr": 256,
+    "branch": "work/v0302-ar04-prewriter-busy-20261205",
+    "head": "bd2ca8c22bb5b564fab27f81a42ccaf448fd3033",
+    "tree": "ab87e605cb892682de75665e0f2b040545caa8c2",
+    "combined_commit": "db5f542e58a57a04dc0285809554c377b4aeb04b",
+    "files": 2,
+    "insertions": 14,
+    "deletions": 1,
+    "preimages": [
+      "210800b1ad30dce628ab26cd5b458a985e60dbe8",
+      "4d134c6fcc184b00fd86509ad01daf20fa6ec794"
+    ],
+    "postimages": [
+      "6cde1e5bcdc6cdbb2fe5c4d3db0b78ec05f1523f",
+      "0f43637c84d51227f76d9f1f05176a16eb4fc677"
+    ],
+    "patch_bytes": 2008,
+    "patch_sha256": "42a5f23124c22e579f73369113fe571b59cabf4fbc86f32fc1c31dc06193703b",
+    "patch_private_commit": "153cbafa5bec0c1fbcf939df8293f122d10c1d8c",
+    "patch_private_path": "checkpoints/4e68832b-f604-8321-a869-069fdeb8d70a/ar04-prewriter-busy.diff",
+    "state": "DRAFT",
+    "scope": "Retain original restore intent only when authorized and role-restart writer gate is known busy before acquiring writer. No blanket Busy/UNKNOWN retry. No media/ABI change.",
+    "diagnostics": {
+      "source_anchors": 3,
+      "reversible_files": 2,
+      "abstract_tuples": 40,
+      "changed_preentry_tuples": 5,
+      "other_unchanged": 35,
+      "old_witness": "Busy clears pending; later idle, no call",
+      "new_witness": "Busy retains pending; after clear complete once; then idle",
+      "proof": "source-derived finite abstraction only, not executed Rust or formal MODEL_CHECK",
+      "git_apply_stat_exit": 0,
+      "git_apply_numstat_exit": 0
+    },
+    "ci": {
+      "pr_run": 47534187816,
+      "native_builds": "success",
+      "host": "in_progress at observation",
+      "reference_registers": "in_progress at observation",
+      "push_run": 47534180880
+    },
+    "native_signed_restore": "NOT_RUN"
+  },
+  "pr250": {
+    "head": "a5562c982e2e19f401128ef7525fb0ea76f40b31",
+    "combined": "4b7b7b943f3b2f23dcbae3674b61b548221441de",
+    "ci": 47527730296,
+    "status": "3/3 success, still Draft",
+    "blockers": [
+      "AR02 actual synchronous weighted rank and quantum model calls in both base and candidate",
+      "HPET_WALL cpu_billing=false",
+      "AR01 and applicable native safety/custody evidence"
+    ]
+  },
+  "ledger": {
+    "blob": "3eae8486cb38c1ec75f7f03726ce116694720338",
+    "packages": 88,
+    "edges": 68,
+    "new_effective_grants": 0,
+    "oldest": "UNKNOWN",
+    "R91": "PARKED_PENDING_V302_REVIEW"
+  },
+  "specialists": {
+    "enabled": 14,
+    "last_observed_completed": 11,
+    "last_observed_in_progress": 3,
+    "completed_result_read": 14,
+    "configuration_r2_literal": 0,
+    "report_scope": "Reported evidence not consumed as formal verdict; F12 and IPC report full r2 byte verification; F15 reports 16 Word/44 IDs; main independently verified only 7 payloads per manifest"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "new_closures": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "limitations": [
+    "git ls-remote DNS failure exit 128; no local Rust/Cargo/QEMU",
+    "r2 full payload and OOXML independent review incomplete",
+    "private historical FS manifest paths returned 404",
+    "no original specialist patch consumed this round",
+    "V302 server-side ruleset coverage missing; no access control changes",
+    "no task changes; no stop condition met"
+  ],
+  "next": [
+    "read #256 exact CI and signed restore fault-injection evidence; preserve original intent, UNKNOWN and gate; review before L1",
+    "coordinate AR01/AR02 and actual CPU billing; split #250 safe increments where evidence closes",
+    "rebind L2 drafts to actual target HEAD, verify raw candidates and dispatch ledger",
+    "continue G0/G1 and full r2 independent custody"
+  ]
+}
