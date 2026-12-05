@@ -1,0 +1,190 @@
+{
+  "run_id": "f3d8fa4b-606c-8331-970a-3341e5b7bbe1",
+  "pr": 250,
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "base": "de43abd53124072d9982f07933e881fc79f03398",
+  "head": "907d569969f248b9c6e3537fa069bd0929b5098b",
+  "prior_head": "c15315dfa3b9a94a296b5acb8b92e2b3c40e7602",
+  "base_tree": "258694ee2b5c90524a968a8c7b93597c0f45ef13",
+  "head_tree": "73466c578d6c80b2d9a08a2886e32c52e02fc0af",
+  "pr_merge": "f5c5b86eed1abe4b292b70fbecf25c885925a7c5",
+  "pr_merge_tree": "73466c578d6c80b2d9a08a2886e32c52e02fc0af",
+  "files": [
+    {
+      "path": ".github/workflows/v0302-development.yml",
+      "base": "ef6b358fd9153193d00c707dd511f81fd119fdcb",
+      "head": "fe7861042a8b159818d2cffced2cb310dcebb7e1",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/src/control_plane/snapshot_store_v3.rs",
+      "base": "641932a072f5cc77f2f42f3cefbb304ef43a27a2",
+      "head": "3026b3cc36216e2d5171a6bd4634cb0e23feb8ac",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/src/v0301_candidate/page_transfer.rs",
+      "base": "1382e0a7e8949f745de60af2fa382986a7b8b4e9",
+      "head": "e8e0b37b857409d3db89e4a6b68288ba8c105c8d",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/src/v0301_candidate/quota.rs",
+      "base": "0a01f1a52d3ce18f2b5b8de47f2a1a2e5bd2f21f",
+      "head": "2d5b8f095ec933055d9ae33380c8d8d668e5322d",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/src/v0302/budget.rs",
+      "base": "ec3f3cb7c20636f022f38f3a4cf1a065e52a7442",
+      "head": "b92392b52f5e4703af787a4fe5dc162c047e7f92",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/src/v0302/mod.rs",
+      "base": "2eb23f6b986126fb5e42539cbb462cad11a8ee20",
+      "head": "eb4b4d8eb754cacc9a783685f50fb6566f74b05d",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/src/v0302/scheduling.rs",
+      "base": "8034cbec7d74d522b7456cb9658c08a0e9f93133",
+      "head": "0d7e3d47b63ed1849f36656d8febd9924ab769b6",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/tests/v0301_atomic_admission.rs",
+      "base": "9fd067ea5af838020acfcc6093b26ec212d825c5",
+      "head": "fd505481b79390eeb1e957e6d212a95f0d1683f2",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/tests/v0302_cpu.rs",
+      "base": "13b3ee2011b91b31fa3ec2d7842b54f710cfef9d",
+      "head": "3079bc24b5f3ba9151572ee7ebf042c5ba3e5e02",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/tests/v0302_resources.rs",
+      "base": "c2f0253fc8780f698f9ccaeda9e8426288cbe95f",
+      "head": "3e9af6c4b1712e640c4ebdc724d2e87bdb64a3e4",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel/src/arch/aarch64/production/signed_control/native.rs",
+      "base": "1c9db6f801dcc58af495a9903edacbbe1c66ee36",
+      "head": "8290070dababb52c84157f14fd96f1ba7f87be30",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel/src/arch/aarch64/smp.rs",
+      "base": "1aa9dc6becfb90fc2f1a380bf900b21adcc7fdb7",
+      "head": "dd449697dedd173d316290a7aa1c5012cffaa774",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel/src/arch/x86_64/dispatch.rs",
+      "base": "566e201c6379ea8cecabef317919692cbef40268",
+      "head": "a01e9eda23e56fd474dd4741daa675ce77b9fe6f",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel/src/arch/x86_64/runtime.rs",
+      "base": "69148c202a2ab1e5177282d0fc4eccfad19074da",
+      "head": "b41ce473a0e6f563a4bc9a435fb24bd27f7e0bae",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel/src/desktop/process_arch.rs",
+      "base": "74eba7c8b4cf21972978b85ac212f76cbe6b1633",
+      "head": "b87e514ba4531fc2eca5e154c0559ba94072438e",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel/src/desktop/user/parallel.rs",
+      "base": "8ec64ab02635e783cbe61eb74ea093aaf46276f2",
+      "head": "1b45c89d31e75a40da3613823f1f5f00ad0913fd",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel/src/desktop/user/threads.rs",
+      "base": "6715f7420c2c258b67a32b85ae5bfc036b65f5f4",
+      "head": "77d8138847f816d0c6882317f69af0a140e9ff7f",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/host/single_cpu_age_harness.rs",
+      "base": "34831882af831ce62a410c662d768e291fa74b04",
+      "head": "aead1bde9dee6631c30da83e31ad46290242decc",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/test_discovery_capture.py",
+      "base": "bcd6faafd129b4a7a1b8a7da4ade7328ddfdb6e2",
+      "head": "0941437d05d4c89f22e558f35e441337df2fbc62",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/verify_v0302_x86.py",
+      "base": "15a478fd6a03c21c7858fc98391d0f5d02ca93ad",
+      "head": "be42cfd11e4c4dabd3f3af895d869ef97a907838",
+      "mode": "100644"
+    },
+    {
+      "path": "user/build_runtime.py",
+      "base": "73215967d4e2af039be5f91e8d90ed251032412d",
+      "head": "70cd825ad5782b3b388df49595a931626c9693cd",
+      "mode": "100644"
+    },
+    {
+      "path": "user/prototype-governance/linker.ld",
+      "base": "f43fd3bf8b314812c592fb9ea7b6aaa71080a4e1",
+      "head": "8475b1a67b2c4da809fdacb665e529aec1e9a636",
+      "mode": "100644"
+    },
+    {
+      "path": "user/prototype-learning/linker.ld",
+      "base": "a2af225622f64943c4e8570425b56fcb351ae4d7",
+      "head": "f6cb92b3661cb20af6e9893e92434a984f657c18",
+      "mode": "100644"
+    },
+    {
+      "path": "user/shared/README.md",
+      "base": "8c2b74177df28e313e3e495ba5be5a8358fa0bb9",
+      "head": "3fc933968f642f1743b2d6aa8ff84fa87cb89ff6",
+      "mode": "100644"
+    },
+    {
+      "path": "user/test_build_runtime.py",
+      "base": "b4052ee5b94bfbc29708e2d0837f8138061bb6df",
+      "head": "f2d08184a622f43618d25022515d8f001180d245",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/src/v0302/container.rs",
+      "base": null,
+      "head": "bb718f44c1f64d41e9dbdc027f355ed2b4e58226",
+      "mode": "100644"
+    },
+    {
+      "path": "crates/kernel-core/tests/v0302_containers.rs",
+      "base": null,
+      "head": "4caf06b45fe5a9655d716cdf35f25810ea9926c8",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel/src/arch/x86_64/runtime/user_cpus.rs",
+      "base": null,
+      "head": "7daf06182f1b4ccaae4ab3adcf5af929796f9f59",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/test_verify_v0302_x86.py",
+      "base": null,
+      "head": "e9c6b4f8ada3c360c402901f9d81ca816a84bfa8",
+      "mode": "100644"
+    }
+  ],
+  "scope": "Exact Git object reconstruction manifest for existing draft; not an independent full patch/archive or product acceptance.",
+  "ci_run": 47513184612
+}
