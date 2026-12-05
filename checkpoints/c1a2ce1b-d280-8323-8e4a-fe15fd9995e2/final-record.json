@@ -1,0 +1,134 @@
+{
+  "round": "R165",
+  "run_id": "c1a2ce1b-d280-8323-8e4a-fe15fd9995e2",
+  "previous_run": "74d05e97-37ac-832c-9c5b-c567bfb37a3f",
+  "stage": "END",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "archive_id": 15920876553,
+    "archive_sha256": "0b05a7108b9c8e255c5dd645f65df0f609106137e811d97850e16f32523c203c",
+    "verified_files": 37,
+    "docx": 16,
+    "tables": 131,
+    "members": 432,
+    "r2": "not independently fully reverified"
+  },
+  "branches": {
+    "start_l1": "441ac23ccd3d967bd16b7bab7e8a392e0bff97e1",
+    "end_l1": "adac91ffe23a9c2ad29f1f61cdf98f2d7fbf65b5",
+    "end_tree": "ea023d1624b948dda523f695ad56e4ed84defc93",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "l1_protected": false
+  },
+  "pr257": {
+    "postmerge_ci": 47540635316,
+    "jobs": "3/3 success",
+    "artifact_ids": [
+      15941955257,
+      15941745663,
+      15941193384
+    ],
+    "native_scope": "A06 register subcase only"
+  },
+  "pr258": {
+    "head": "7b29c4f03cf30d770aa745c0ac33e868963c11ec",
+    "tested_merge": "3a03fd40720d102b66edf615a0ccc7063daf5424",
+    "tree": "ea023d1624b948dda523f695ad56e4ed84defc93",
+    "merge": "adac91ffe23a9c2ad29f1f61cdf98f2d7fbf65b5",
+    "ci": 47544972153,
+    "jobs": "3/3 success",
+    "artifact_ids": [
+      15943347618,
+      15943038124,
+      15942539697
+    ],
+    "rust": [
+      2802,
+      0,
+      1
+    ],
+    "python": [
+      159,
+      253
+    ],
+    "postmerge_ci": 47545553905,
+    "postmerge_status": "in_progress",
+    "ledger_blob": "9c25e4a222ba32550405e7ad3a85804b829cd2e3",
+    "old_packages_preserved": 88,
+    "packages": 90,
+    "edges": 68,
+    "preimages_and_absence_checks": "17/17; one duplicated read-only/edited source path across checks",
+    "new_packages": [
+      "R164-PHYS-V302-ANON-REVOKE-CUSTODY-01",
+      "R164-AI-V302-PROCESS-HOTPATH-01"
+    ],
+    "activation": "merged exact ledger, premerge exact CI and preimage check complete; postmerge CI pending; specialists must recheck current compatible HEAD and their own prerequisites, not claim already started",
+    "patch_commit": "a194b9fea431b553746ec9bab169332f19ccc4fd"
+  },
+  "pr259": {
+    "package": "R165-MAIN-IPC-PAIR-PAYLOAD-01",
+    "head": "3a1de3d5a2bd6a34354bb58f8fff6e109fe65180",
+    "base": "441ac23ccd3d967bd16b7bab7e8a392e0bff97e1",
+    "tree": "8ba73eaeedcea51c15928b9c5d21f4cd546f24f2",
+    "tested_merge": "9e95b1d2fb3c51fa2f99d6a69eac4bdc8e0dd5bd",
+    "ci": 47545448761,
+    "jobs": "native-builds success; host/reference-registers in_progress at last read",
+    "draft": true,
+    "mergeable_last": false,
+    "local_patch_sha256": "4e4d23d2d7e25e282739ba48442d9fed41fc53927eb1d8e6ab89df8d8b0378a1",
+    "local_patch_bytes": 3115,
+    "patch_commit": "45b66c813f727577861b53702199c2301ef66839",
+    "old_source_blob": "aa622f1fa71684e381330ea40ce2e3228c434fef",
+    "new_source_blob": "39e35929f10bd1d031a2b2647c1e00b5d868f024",
+    "test_blob": "41d9baf4f4f62f81bf454efa0e095ca7ac7122a6",
+    "local": {
+      "red_exit": 1,
+      "green_exit": 0,
+      "tests": 2,
+      "git_apply_check": 0,
+      "old_repeat_swap_accepted": 96,
+      "new_repeat_swap_accepted": 0,
+      "legal_rounds": 32,
+      "unique_blocks": 64
+    },
+    "native_pair": "NOT_RUN; echo semantics unchanged; no proof of D05 or actual fault"
+  },
+  "counts": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "specialists": {
+    "enabled_total": 15,
+    "completed_latest": 13,
+    "in_progress_latest": 1,
+    "oldest_age": "UNKNOWN",
+    "partial_reports": true
+  },
+  "limitations": [
+    "direct fixed manifest wrong path 404; recovered correct archived file and all original hashes",
+    "initial encoded branch paths HTTP 400 corrected",
+    "initial specialist IDs without prefix inaccessible corrected",
+    "local rust/cargo/qemu not found",
+    "no fresh native pair or signed restore fault injection, no physical proof",
+    "PR259 base stale after 258, must rebind exact new tree after existing CI; no forced restart",
+    "r2 full independent verification pending",
+    "private raw ZIP not fully mirrored"
+  ],
+  "next": [
+    "check #258 postmerge CI and actual specialist activation and complete private handoff",
+    "rebind #259 after existing CI; preserve 258 ledger",
+    "AR01/AR02, cross-CPU accounting, F03/F12/F13 pairing",
+    "AR04 native signed restore, G0/G1"
+  ]
+}
