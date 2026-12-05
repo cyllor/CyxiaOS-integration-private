@@ -1,0 +1,16 @@
+[
+  {
+    "repo": "cyllor/CyxiaOS-integration-private",
+    "pr": 1,
+    "path": "schema/candidate-v1.json",
+    "sha": "a8bcf0ac3fe374a437d0940af46772b840ecf583",
+    "patch": "@@ -37,7 +37,8 @@\n     \"target_branch\": {\n       \"enum\": [\n         \"work/v0301-refactor-r01\",\n-        \"CyxiaOS-V0.30\"\n+        \"CyxiaOS-V0.30\",\n+        \"work/v0302-unified-cpu-refactor\"\n       ]\n     },\n     \"files\": {\n@@ -92,5 +93,26 @@\n         }\n       }\n     }\n-  }\n+  },\n+  \"allOf\": [\n+    {\n+      \"if\": {\n+        \"properties\": {\n+          \"target_branch\": {\n+            \"const\": \"work/v0302-unified-cpu-refactor\"\n+          }\n+        },\n+        \"required\": [\n+          \"target_branch\"\n+        ]\n+      },\n+      \"then\": {\n+        \"properties\": {\n+          \"design_sha\": {\n+            \"const\": \"9fa707058cbd93fa0489e48c983e081271c80da1\"\n+          }\n+        }\n+      }\n+    }\n+  ]\n }"
+  },
+  {
+    "repo": "cyllor/CyxiaOS",
+    "pr": 252,
+    "path": ".github/workflows/v0302-development.yml",
+    "sha": "0e3cf2ea5be2ea00f25587ad616b536d900895bc",
+    "patch": "@@ -3,6 +3,8 @@ name: V0.30.2 development checks\n on:\n   push:\n     branches: ['work/v0302-*']\n+  pull_request:\n+    branches: ['work/v0302-unified-cpu-refactor']\n   workflow_dispatch:\n \n permissions:\n@@ -103,6 +105,29 @@ jobs:\n           sha256sum target/aarch64-unknown-none-softfloat/debug/cyxia-kernel \\\n             > artifacts/v0302-native/aarch64-elf.sha256\n           python3 -B tools/os_x86.py build --feature v0302-candidate --output artifacts/v0302-x86\n+      - name: Verify dependency graph of the actual x86 build profile\n+        run: |\n+          set -euo pipefail\n+          python3 -B - <<'PY'\n+          import json\n+          from pathlib import Path\n+          m = json.loads(Path('artifacts/v0302-x86/build-manifest.json').read_text())\n+          expected = ['os-runtime', 'v0302-candidate']\n+          argv = m['build_argv']\n+          if (m['target'] != 'x86_64-unknown-none' or m['features'] != expected\n+              or '--no-default-features' not in argv\n+              or argv[argv.index('--features') + 1] != ','.join(expected)\n+              or argv[argv.index('--target') + 1] != m['target']\n+              or argv[argv.index('-p') + 1] != 'cyxia-kernel'):\n+              raise SystemExit('x86 build profile mismatch')\n+          PY\n+          cargo tree --locked --offline -p cyxia-kernel --no-default-features \\\n+            --features os-runtime,v0302-candidate --target x86_64-unknown-none \\\n+            --edges normal,build --prefix none --format '{p} [{f}]' \\\n+            > artifacts/v0302-native/x86-os-runtime.tree\n+          python3 -B tools/verify_v0199_local_link_graph.py \\\n+            artifacts/v0302-native/x86-os-runtime.tree \\\n+            --output artifacts/v0302-native/x86-os-runtime.json\n       - name: Link the local Echo roles with public fixture identity\n         run: |\n           set -euo pipefail"
+  }
+]

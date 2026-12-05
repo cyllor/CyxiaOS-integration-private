@@ -1,0 +1,100 @@
+{
+  "run_id": "6f4b4b5f-c0a4-8324-aa01-a890d989bca7",
+  "round": "R158",
+  "prior_run": "9d84948f-6410-832d-b7d3-f0ae0e242d67",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "subtree": "b0597f00bab7895db68380d684c5421d2db3a400",
+    "status": "same immutable subtree as fixed design and R157; prior archive verified; not new DOCX parse"
+  },
+  "start": {
+    "v302": "157f70064ed44dad7050d90a097865189af1b393",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "end": {
+    "v302": "ef8557739f8b6f2175cbd10bf3c3b3bb701f9d90",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "L1": [
+    {
+      "pr": 252,
+      "head": "5e47bb7cbcc15d791ffc5559d31150d01682f89a",
+      "merge": "ef8557739f8b6f2175cbd10bf3c3b3bb701f9d90",
+      "tree": "94018e832f0441857b6b6ad16e0008d2ac2968ba",
+      "ci": 47506720411,
+      "ci_result": "2/2 success",
+      "native": {
+        "artifact": 15926663922,
+        "sha256": "72492f6bafb60f19ef2d36e9541a0b41f3957eb474ea9f916b8ae6b26f79d0f5"
+      },
+      "host": {
+        "artifact": 15926684057,
+        "sha256": "d5f526c10aac3b982905beeca8d78fd9c19fbd9a26b4304bcbe64e20355bd64c",
+        "rust_pass": 2786,
+        "failed": 0,
+        "ignored": 1,
+        "python_pass": 113
+      },
+      "post_ci": 47507012930,
+      "post_status": "queued when observed",
+      "scope": "CI-only, no guest runtime or formal verdict"
+    }
+  ],
+  "L2": [],
+  "L3_new": 0,
+  "private_schema": {
+    "pr": 1,
+    "merge": "e9b0edaf3d9416ba0a23270f603bb666312753ac",
+    "blob": "a8bcf0ac3fe374a437d0940af46772b840ecf583",
+    "sha256": "51deda8baf48c16bf8668abb068ecb03904ebe2215d94f3062db9d46f16bc7b6",
+    "red": {
+      "tests": 15,
+      "failures": 1,
+      "exit": 1
+    },
+    "green": {
+      "tests": 15,
+      "failures": 0,
+      "exit": 0
+    },
+    "scope": "storage validation only, no authorization/transactions or ACL changes"
+  },
+  "profile_guard": {
+    "historical_positive": 2,
+    "mutations_rejected": 12,
+    "actual_new_manifest_replay_exit": 0
+  },
+  "dispatch": {
+    "ledger": "3eae8486cb38c1ec75f7f03726ce116694720338",
+    "packages": 88,
+    "edges": 68,
+    "preimages_matched": 6,
+    "new_paths_absent": 2,
+    "new_grants": 0,
+    "new_named_candidates_found": 0,
+    "ipc_original": "missing manifest/raw logs",
+    "network_dependency": "not closed",
+    "cpu": "assigned specialist only, no competing main patch"
+  },
+  "pr250": {
+    "head": "c15315dfa3b9a94a296b5acb8b92e2b3c40e7602",
+    "old_base": "72b3b927fe1f40691be8edde0da4651e967e59f1",
+    "old_ci": "not applicable to new combination",
+    "overlap": [
+      "kernel/src/arch/x86_64/runtime.rs",
+      ".github/workflows/v0302-development.yml"
+    ],
+    "state": "HOLD rebase and verify"
+  },
+  "limitations": [
+    "No new product Rust code or guest/physical execution; local Rust/Cargo/QEMU unavailable",
+    "V302 server ruleset absent; no access control changes",
+    "Private rulesets 403; actions workflow collection 400",
+    "Some task results truncated; incomplete source/queue age",
+    "Design subtree identity reuse only; no new raw DOCX parse",
+    "No complete local source tree reconstruction in R158"
+  ],
+  "next": "Check postmerge CI, CPU specialist delivery, independent migration of #249 G0/G1 review, #250 exact combination with HAL and CI changes, IPC R82 provenance and network dependency."
+}
