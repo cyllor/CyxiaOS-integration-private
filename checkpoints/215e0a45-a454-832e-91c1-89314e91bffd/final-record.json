@@ -1,0 +1,171 @@
+{
+  "round": "R166",
+  "run_id": "215e0a45-a454-832e-91c1-89314e91bffd",
+  "previous_run": "c1a2ce1b-d280-8323-8e4a-fe15fd9995e2",
+  "stage": "END",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "archive_id": 15920876553,
+    "archive_sha256": "0b05a7108b9c8e255c5dd645f65df0f609106137e811d97850e16f32523c203c",
+    "verified_files": 37,
+    "docx": 16,
+    "tables": 131,
+    "members": 432,
+    "r2": "full independent byte/OOXML verification not completed"
+  },
+  "heads": {
+    "work/v0302-unified-cpu-refactor": {
+      "sha": "adac91ffe23a9c2ad29f1f61cdf98f2d7fbf65b5",
+      "protected": false
+    },
+    "work/v0301-refactor-r01": {
+      "sha": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+      "protected": true
+    },
+    "CyxiaOS-V0.30": {
+      "sha": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+      "protected": true
+    }
+  },
+  "pr258": {
+    "postmerge_ci": 47545553905,
+    "completed": "3/3 success",
+    "artifacts": [
+      15943661577,
+      15943621863,
+      15942908587
+    ],
+    "ledger": "9c25e4a222ba32550405e7ad3a85804b829cd2e3",
+    "packages": 90,
+    "edges": 68,
+    "physical": "blocked by exit custody and partial PTE revoke producer interface",
+    "ai": "blocked by process dispatch provenance and caller accounting"
+  },
+  "pr259": {
+    "old_head": "3a1de3d5a2bd6a34354bb58f8fff6e109fe65180",
+    "old_ci": 47545448761,
+    "old_ci_status": "3/3 success, omitted explicit test module",
+    "old_artifacts": [
+      15943965160,
+      15943403659,
+      15942898764
+    ],
+    "head": "dbe1075e6e8f39269a23d1433dcebf86438117c1",
+    "base": "adac91ffe23a9c2ad29f1f61cdf98f2d7fbf65b5",
+    "merge": "84ee565d489bccb4dabe4af0c20b368f0e56c6db",
+    "tree": "669bdf14805d5c6cca670d166010eb5a15741fac",
+    "mergeable": true,
+    "draft": true,
+    "ci": 47550705540,
+    "jobs": [
+      {
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 145769498590
+      },
+      {
+        "name": "host",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 145769498797
+      },
+      {
+        "name": "reference-registers",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 145769918931
+      }
+    ],
+    "new_verified_artifact": 15945402674,
+    "patch": {
+      "commit": "af585f6c78990fa21b0a6ec30d79bfebb8ffb6cb",
+      "path": "checkpoints/215e0a45-a454-832e-91c1-89314e91bffd/pr259-patches.json",
+      "bytes": 5743,
+      "sha256": "9fc583e879fac81aae33481b449e8a46daf23665218e8847a416bf62422dc354",
+      "blob": "d2bb456dd4858a3a447af04b67e8dd702b0b4153"
+    },
+    "local": {
+      "red_exit": 1,
+      "green_exit": 0,
+      "tests": 4,
+      "apply_check": 0,
+      "fragment_sizes": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      "aligned_pair_records": 8192,
+      "unique_before": 256,
+      "unique_after": 8192,
+      "aligned_128_adjacent_alias_ops_before": 96,
+      "after": 0
+    },
+    "native_pair": "NOT_RUN; no arbitrary unaligned, one-byte or directional identity claim"
+  },
+  "counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "specialists": {
+    "enabled": 15,
+    "completed_latest": 13,
+    "in_progress_latest": 1,
+    "full_private_new_candidates": 0,
+    "oldest_age": "UNKNOWN",
+    "partial_reports": true
+  },
+  "shared_contract_review": {
+    "physical": {
+      "files": [
+        "kernel/src/desktop/user.rs",
+        "kernel/src/desktop/address_space.rs",
+        "crates/arch-x86_64/src/space.rs",
+        "kernel/src/desktop/memory/user_heap.rs"
+      ],
+      "required": "separate pre-effect rejection, partial revoke/unknown, proven completion; preserve full redemption and owner/slot until proof; prohibit new mapping/access in retained range; no panics as successful recovery"
+    },
+    "ai": {
+      "files": [
+        "kernel/src/desktop/user.rs",
+        "kernel/src/desktop/user/parallel.rs",
+        "crates/ai-runtime/src/lib.rs",
+        "crates/ai-runtime/src/accounting.rs"
+      ],
+      "required": "truthful deterministic provenance, no proposal/approved counters without actual proposal; handle mechanism at both ISA callers before selector; no fabricated model ID; reconcile #250 parallel.rs then rebind physical user.rs dependency"
+    },
+    "status": "review only, not new authorization or frozen interface"
+  },
+  "limitations": [
+    "first specialist IDs missing Automation_ prefix returned inaccessible, corrected using actual task list",
+    "local Rust/Cargo/QEMU unavailable",
+    "no new native pair fault injection or physical validation",
+    "no independent complete r2 verification",
+    "oldest candidate age unknown",
+    "new CI pending if unfinished at final read",
+    "full ZIP not mirrored to private repository"
+  ],
+  "next": [
+    "validate latest #259 CI and native pair scope before L1",
+    "resolve shared producer/provenance interface ownership and serial order on existing ledger; no new authority or invented ABI",
+    "retrieve complete CPU timer private candidate (specialist reports rustfmt and RED/GREEN, not integrable)",
+    "AR04 separate fault-injection verifier without weakening old no-fault checks",
+    "G0/G1, actual CPU charging, complete single-device closure"
+  ]
+}
