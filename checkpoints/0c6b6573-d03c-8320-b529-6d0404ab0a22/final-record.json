@@ -1,0 +1,138 @@
+{
+  "run": "0c6b6573-d03c-8320-b529-6d0404ab0a22",
+  "previous_run": "8f968721-3f40-8329-9b1b-11887fb823e7",
+  "stage": "END_REMOTE_READBACK",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verified_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "docx_members": 432,
+  "design_tests": {
+    "passed": 15,
+    "exit": 0
+  },
+  "legacy_g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch"
+  },
+  "dev": {
+    "head": "77a7c6903065be00f49b252e5000fd8daffc3400",
+    "tree": "af16912b5d8de668dd98386b7ee902d50ac8925d"
+  },
+  "target": {
+    "head": "2bdffcefd91e91c775c87b9fb04b454a352c02a1",
+    "tree": "84a2b51803d6c127e207705a41502153ec9cf5d6"
+  },
+  "divergence": {
+    "dev_only": 357,
+    "target_only": 21,
+    "ancestor": "b766934aa6c95e6955de7f2f68d037fe9a6c9687"
+  },
+  "package": "R149-MAIN-A06-REGISTER-TURN-CUSTODY",
+  "pr": 239,
+  "prior": {
+    "head": "52c162e173f69237aad8bf6837048e7741b8b241",
+    "test_commit": "3627008dbdd20b90785c34b0650c9fec9e5dd074",
+    "tree": "c599b9045d5e48c2447e43fa359735e2870e2013",
+    "ci": 47481865774,
+    "success": 7,
+    "source_artifact": 15916337326,
+    "arm_artifact": 15915889952,
+    "stock_qemu_artifact": 15916587258,
+    "host_artifact": 15916419832,
+    "source_files": 3446,
+    "independent_replay_exit": 0,
+    "events": 48,
+    "replay_sha256": "c17a8d61e93e859640e1b96e3e8dc3bb86d4f81d9bb19a8b276066ef688fe228",
+    "full_a06_verified": false
+  },
+  "increment": {
+    "files": [
+      "tools/verify_v15_registers.py",
+      "tools/test_verify_v15_registers.py"
+    ],
+    "local_patch_bytes": 4807,
+    "local_patch_sha256": "4e318ef5dd0fdaeef966157a6b83381c7e3ea736ef1f5a8835d2389c06103b84",
+    "red": {
+      "exit": 1,
+      "failed_subassertions": 25
+    },
+    "green": {
+      "exit": 0,
+      "passed": 16
+    },
+    "comparative_old_capture_replay": {
+      "exit": 0,
+      "original_accepted_both": true,
+      "mutations": 24,
+      "old_false_accept": 24,
+      "new_false_accept": 0,
+      "log_sha256": "4578a25975a874057cb6997a1670c601d9e9af9214f437df2225ad59caa491cf"
+    },
+    "head": "97c424b3d8199783516bb9a3aac50429c8165ecc",
+    "tree": "6addc3a6a1c9bdec594ffca2e7d3e67e6f7e607f",
+    "test_commit": "037f4c7a72d860981280cb05405984d1340594e8",
+    "remote_diff_commit": "395797e69937268256c8273b4f8da6fc1a870cbd",
+    "remote_diff_blob": "b69eb51fa1e2ca6b9ebd3114589ed1c1b96e7900",
+    "ci": 47486831776,
+    "draft": true,
+    "new_native": "NOT_RUN_PENDING_CI"
+  },
+  "other_prs": [
+    {
+      "pr": 245,
+      "head": "0170dcd3ad5ca0f4996bc506e7fe81a4e827eee9",
+      "run": 47480679997,
+      "state": "DRAFT_HOLD"
+    },
+    {
+      "pr": 246,
+      "head": "65c66db1c5e55274b13792426620c5feabade224",
+      "base": "work/v0302-unified-cpu-refactor",
+      "state": "DRAFT_READ_ONLY_UNVERIFIED_BRANCH_AUTHORITY"
+    },
+    {
+      "pr": 247,
+      "head": "8742e737a3a9f3cbb04cb6d81d90016ce5137855",
+      "run": 47480945981,
+      "state": "DRAFT_HOLD"
+    },
+    {
+      "pr": 248,
+      "head": "9bf1dd65300aba8a0906654ab69f0cf25dfdd66c",
+      "run": 47481651170,
+      "state": "DRAFT_HOLD"
+    }
+  ],
+  "team": {
+    "enabled": 15,
+    "design_prompt_matches": 14,
+    "specialist_last_completed": 13,
+    "in_progress": 1,
+    "packages": 85,
+    "dag_edges": 66,
+    "new_grants": 0,
+    "h03_preimages": "10/10; new files absent; full Rust replay NOT_RUN"
+  },
+  "counts": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "blockers": [
+    "new candidate native and required CI pending",
+    "G0 historical inventory mismatch; formal review pending",
+    "G1 not frozen",
+    "H03 Rust replay not done",
+    "new private tree/artifact query rejected HTTP 400; no retries",
+    "no physical ARCH_A53 evidence",
+    "no full local Rust/QEMU run"
+  ],
+  "next": [
+    "Review exact #239 new CI and native capture, merge only on L1 conditions",
+    "Review #245 complementary target fixes, #247/#248 scope and original native receipts; avoid duplicate PRs",
+    "Review #246 alternate base before any transfer; do not adopt branch automatically",
+    "Recover H03 full original package and toolchain; G1 and production authority work remain"
+  ]
+}
