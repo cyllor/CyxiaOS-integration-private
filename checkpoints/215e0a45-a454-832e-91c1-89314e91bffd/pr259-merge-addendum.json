@@ -1,0 +1,45 @@
+{
+  "round": "R166",
+  "supersedes_fields_in_final_record": "PR259 CI and L1 count only; prior checkpoint retained",
+  "pr259": {
+    "head": "dbe1075e6e8f39269a23d1433dcebf86438117c1",
+    "base": "adac91ffe23a9c2ad29f1f61cdf98f2d7fbf65b5",
+    "tested_merge": "84ee565d489bccb4dabe4af0c20b368f0e56c6db",
+    "ci": 47550705540,
+    "ci_status": "3/3 success",
+    "artifacts": [
+      15945402674,
+      15945996356,
+      15945872381
+    ],
+    "host_python": 163,
+    "inherited": 253,
+    "rust": [
+      2802,
+      0,
+      1
+    ],
+    "explicit_test_module": true,
+    "x86_fixture_sha256": "647c6436aecc963685428a75ab99f9d70080a40ed620a4a65b3fcccb660eb049",
+    "merge": "64c4ceae2f9fefcff69b4f022d393edd44ed06e0",
+    "tree": "669bdf14805d5c6cca670d166010eb5a15741fac",
+    "parents": [
+      "adac91ffe23a9c2ad29f1f61cdf98f2d7fbf65b5",
+      "dbe1075e6e8f39269a23d1433dcebf86438117c1"
+    ],
+    "postmerge_runs": [
+      {
+        "id": 47551522186,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "scope": "L1 fixture-only test-vector and CI coverage; native IPC pair/fault injection, legacy AArch64 user-service profile, formal D05 and full A06 remain NOT_RUN. No one-byte, arbitrary unaligned or direction identity claim."
+  },
+  "counts": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "note": "Initial update attempt RemoteProtocolError; reread confirmed no change, then separate update/Ready/expected head merge succeeded; main and exact tree verified. No changes to access controls."
+}
