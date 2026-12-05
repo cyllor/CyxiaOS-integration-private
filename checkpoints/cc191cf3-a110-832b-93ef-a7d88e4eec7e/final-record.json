@@ -1,0 +1,178 @@
+{
+  "run": "cc191cf3-a110-832b-93ef-a7d88e4eec7e",
+  "previous_run": "0c6b6573-d03c-8320-b529-6d0404ab0a22",
+  "stage": "END_REMOTE_READBACK",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_path": "docs/design/v0.30.2/02_复核附件/SHA256SUMS.txt",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verified_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "docx_members": 432,
+  "design_tests": {
+    "passed": 15,
+    "exit": 0
+  },
+  "legacy_g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch"
+  },
+  "dev": {
+    "start": "77a7c6903065be00f49b252e5000fd8daffc3400",
+    "head": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "tree": "6addc3a6a1c9bdec594ffca2e7d3e67e6f7e607f"
+  },
+  "target": {
+    "head": "2bdffcefd91e91c775c87b9fb04b454a352c02a1",
+    "tree": "84a2b51803d6c127e207705a41502153ec9cf5d6",
+    "tree_status": "prior verified; unchanged HEAD"
+  },
+  "divergence": {
+    "dev_only": 363,
+    "target_only": 21,
+    "ancestor": "b766934aa6c95e6955de7f2f68d037fe9a6c9687"
+  },
+  "rules": {
+    "active": [
+      28390350,
+      28390443
+    ],
+    "disabled": [
+      28407401
+    ],
+    "protection_endpoint_errors": [
+      400,
+      403
+    ],
+    "unresolved_review_threads": 0
+  },
+  "package": "R149-MAIN-A06-REGISTER-TURN-CUSTODY",
+  "pr": 239,
+  "head": "97c424b3d8199783516bb9a3aac50429c8165ecc",
+  "test_commit": "037f4c7a72d860981280cb05405984d1340594e8",
+  "tree": "6addc3a6a1c9bdec594ffca2e7d3e67e6f7e607f",
+  "ci": {
+    "run": 47486831776,
+    "success": 7,
+    "total": 7
+  },
+  "verified_artifacts": [
+    {
+      "id": 15918163388,
+      "sha256": "7521811d7846ae16fd74145e5fc4972a2d4e4547f051b7605c474aaec18aca97"
+    },
+    {
+      "id": 15919036662,
+      "sha256": "470f75c0410e88803b17c73eddd9ff034d32f9f7085be37c1da3596ec1fe82e1"
+    },
+    {
+      "id": 15918623834,
+      "sha256": "2fab003298b482d1a6a0eeee334281b0c2ca8fb2f5b6da3ff412a9d47f7801a5"
+    },
+    {
+      "id": 15917914915,
+      "sha256": "a69ba2426d4fe8d385bc92b7600ae7f78562c5b32a3eba3c9e537dcbe4fd8306"
+    }
+  ],
+  "source_files": 3446,
+  "arm_manifest_verified": 6,
+  "stock_qemu_binary_sha256": "b2f32437022c8cdb276815935797ac26db5b3a869f024937793b972857ff2387",
+  "independent_replay": {
+    "exit": 0,
+    "cmp_exit": 0,
+    "events": 48,
+    "sha256": "85680df678bdb29c720ccba6cb19c8ba3e090caa8e1518476e6b53b5e4c26ce3",
+    "full_a06_verified": false,
+    "native_acceptance_status": "NOT_RUN",
+    "runtime_truth_attested": false
+  },
+  "host": {
+    "initial_test_import_error": "ModuleNotFoundError: No module named 'verify_v15_registers'",
+    "corrected_pythonpath_passed": 16,
+    "exit": 0
+  },
+  "merge": {
+    "sha": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "parents": [
+      "77a7c6903065be00f49b252e5000fd8daffc3400",
+      "97c424b3d8199783516bb9a3aac50429c8165ecc"
+    ],
+    "readback_tree_matches": true
+  },
+  "postmerge_ci": {
+    "run": 47492091666,
+    "last_success": 3,
+    "remaining": "host-tests and both native-qemu in_progress; summary not yet listed"
+  },
+  "private_patch": {
+    "commit": "8a5d359341429907c73c61af44e54a6022626c6a",
+    "blob": "654c96c8f336d7ed9c6eb868dc205b7655ed9577",
+    "bytes": 22644,
+    "readback_equal": true
+  },
+  "other_prs": [
+    {
+      "pr": 245,
+      "head": "0170dcd3ad5ca0f4996bc506e7fe81a4e827eee9",
+      "state": "DRAFT_HOLD"
+    },
+    {
+      "pr": 247,
+      "head": "8742e737a3a9f3cbb04cb6d81d90016ce5137855",
+      "state": "DRAFT_HOLD"
+    },
+    {
+      "pr": 248,
+      "head": "9bf1dd65300aba8a0906654ab69f0cf25dfdd66c",
+      "state": "DRAFT_HOLD"
+    },
+    {
+      "pr": 246,
+      "head": "65c66db1c5e55274b13792426620c5feabade224",
+      "base": "72b3b927fe1f40691be8edde0da4651e967e59f1",
+      "state": "DRAFT_READ_ONLY",
+      "base_compare": {
+        "ahead": 6,
+        "behind": 72,
+        "ancestor": "78af643ff45624c24ff984471fbea38f41cfed7f"
+      },
+      "scope_review": {
+        "paired_admission_preimages_equal": 3,
+        "absent_cpu_paths_in_dev": 2,
+        "candidate_feature": "v0302-candidate",
+        "production_wiring": "not verified; legacy paired admission references are candidate tests only"
+      }
+    }
+  ],
+  "team": {
+    "enabled": 15,
+    "matching_design_prompts": 15,
+    "specialist_records_read": 14,
+    "last_completed": 11,
+    "in_progress": 3,
+    "packages": 85,
+    "dag_edges": 66,
+    "ledger_blob": "e2031b732b545b0cc3360d2f2686cf5789ffe554",
+    "new_grants": 0
+  },
+  "counts": {
+    "l1": 1,
+    "l2": 0,
+    "l3": 0
+  },
+  "blockers": [
+    "Post-merge CI still pending",
+    "L2 original native witnesses and dependency closures for #245/#247/#248",
+    "Alternate #246 CPU scheduling module absent in designated branch; shared contract and exact migration required",
+    "G0 review pending; G1 not frozen",
+    "No local Rust/QEMU execution; QEMU missing libfdt.so.1 and libslirp.so.0; old artifact detail endpoint HTTP 400",
+    "H03 original Rust replay not run; no new physical ARCH_A53 evidence"
+  ],
+  "next": [
+    "Read post-merge CI #47492091666; do not re-create #239",
+    "Review #245 target A06 QMP completeness, frame safety failures and audit/network dependency evidence before separate integration",
+    "Review #247 actual refusal receipt and #248 signed file execution; avoid duplicate PRs",
+    "Split #246 paired-admission candidate review from unavailable scheduling dependencies; no whole branch merge; bind actual authority and resource budget before new contract",
+    "Prepare exact independent specialist assignment proposals using merged ledger and validated preimages; no new grants yet"
+  ]
+}
