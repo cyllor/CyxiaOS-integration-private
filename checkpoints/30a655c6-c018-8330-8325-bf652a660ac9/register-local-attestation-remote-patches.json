@@ -1,0 +1,16 @@
+{
+  "pr": 238,
+  "base": "f68e7570d417553eaff54961a5078924317396fc",
+  "head": "7fc24df867477fa1978ccd187eb22320ec06e1d5",
+  "tree": "af16912b5d8de668dd98386b7ee902d50ac8925d",
+  "patches": [
+    {
+      "filename": "tools/run_v15_registers.py",
+      "patch": "@@ -18,7 +18,7 @@\n from check_prototype_evidence import require\n from run_qemu import Qmp\n from transport import FrameDecoder\n-from verify_unified import attest_qemu\n+from verify_qemu_attestation import attest_qemu\n from verify_v15_registers import WORDS, make_config\n \n "
+    },
+    {
+      "filename": "tools/test_v0301_local_qemu_attestation.py",
+      "patch": "@@ -29,6 +29,25 @@ def find_spec(self, fullname, path=None, target=None):\n                               capture_output=True, text=True, timeout=10)\n         self.assertEqual(proc.returncode, 0, proc.stderr)\n \n+    def test_register_runner_import_without_historical_cluster_verifier(self):\n+        code = \"\"\"\n+import sys\n+from importlib.abc import MetaPathFinder\n+class DenyCluster(MetaPathFinder):\n+    def find_spec(self, fullname, path=None, target=None):\n+        if fullname in (\"verify_unified\", \"verify_unified_disk\", \"verify_unified_capture\", \"cluster_native_journal\"):\n+            raise ImportError(\"historical cluster verifier forbidden: \" + fullname)\n+sys.meta_path.insert(0, DenyCluster())\n+import run_v15_registers\n+from verify_qemu_attestation import attest_qemu\n+assert run_v15_registers.attest_qemu is attest_qemu\n+\"\"\"\n+        tools = Path(__file__).resolve().parent\n+        proc = subprocess.run([sys.executable, '-B', '-c', code], cwd=tools,\n+                              env=dict(os.environ, PYTHONPATH=str(tools)),\n+                              capture_output=True, text=True, timeout=10)\n+        self.assertEqual(proc.returncode, 0, proc.stderr)\n+\n     def test_legacy_and_local_attestation_are_one_function(self):\n         import verify_unified\n         import verify_qemu_attestation"
+    }
+  ]
+}
