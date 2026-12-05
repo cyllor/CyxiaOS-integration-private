@@ -1,0 +1,102 @@
+{
+  "round": "R162",
+  "stage": "END",
+  "design": {
+    "fixed": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "initial_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "initial_verification": "reuse R160 immutable verification",
+    "observed_revision": "attachment-r2",
+    "observed_pr": 255,
+    "observed_commit": "c25f97c4b210433da404eb2415a05ecbf8168518",
+    "declared_manifest_sha256": "a18c0151fa63c93e9b0418df5714d9e56f1bafe4aeb6fad8310985b16bb4b42e",
+    "declared_payloads": 44,
+    "full_r2_verification": "INCOMPLETE: Code Mode exceeded the maximum number of tool calls",
+    "formal_approval": false
+  },
+  "branches": {
+    "v302": "c25f97c4b210433da404eb2415a05ecbf8168518",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "candidate": {
+    "pr": 250,
+    "old_head": "f4d310fe26624d4478cf243bc58d11b49dc3ad99",
+    "new_head": "a5562c982e2e19f401128ef7525fb0ea76f40b31",
+    "test_commit": "4b7b7b943f3b2f23dcbae3674b61b548221441de",
+    "tree": "5abbbfd4cc19d32d2e3b4265210a239de3efa570",
+    "path": "kernel/src/arch/x86_64/runtime.rs",
+    "old_blob": "b41ce473a0e6f563a4bc9a435fb24bd27f7e0bae",
+    "new_blob": "01d29ec528777b004473218e883af2cb7ec17239",
+    "patch_commit": "1d0ed1d9384e4319b4a5c8386c2cbac24bb6490f",
+    "patch_sha256": "a5feb2c96de98812dadd016edb6135946f64364476575b94b5464f5b87e27fbf",
+    "patch_bytes": 482,
+    "checked_tree_entries": 3370,
+    "old_ci": {
+      "id": 47522704114,
+      "host": "FAIL: implicit child path user_cpus",
+      "exit": 1,
+      "artifacts": [
+        15932949545,
+        15934125237,
+        15934240344
+      ]
+    },
+    "new_ci": {
+      "id": 47527730296,
+      "result": "3/3 success",
+      "rust": [
+        2813,
+        0,
+        1
+      ],
+      "python": [
+        174,
+        251
+      ],
+      "layout": "PASS",
+      "artifacts": [
+        15935679177,
+        15935483979,
+        15935384924
+      ],
+      "reference_inventory": "35/35",
+      "reference_events": 48,
+      "formal_a06": "NOT_RUN"
+    },
+    "local_layout_probe": "4/4 expected decisions",
+    "decision": "retain Draft; synchronous model calls and actual CPU billing/production native evidence remain unresolved in changed production path"
+  },
+  "queue": {
+    "blob": "3eae8486cb38c1ec75f7f03726ce116694720338",
+    "packages": 88,
+    "dependencies": 68,
+    "new_authorizations": 0,
+    "oldest_age": "UNKNOWN"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "limitations": [
+    "local Git DNS failure exit 128",
+    "no local Rust/QEMU runtime",
+    "r2 full original verification incomplete",
+    "candidate reference capture checked, not independently re-executed",
+    "no new effective dispatch",
+    "no change to tasks or rulesets"
+  ],
+  "next": [
+    "resolve/split changed production dispatch model path; verify deterministic OFF and actual CPU accounting",
+    "obtain candidate original handoffs",
+    "complete r2 independent verification and formal authority review"
+  ]
+}
