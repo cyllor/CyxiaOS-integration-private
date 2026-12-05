@@ -1,0 +1,26 @@
+test_same_cpu_turn_intervals_cannot_overlap_or_reverse (tools.test_verify_v15_registers.Contract.test_same_cpu_turn_intervals_cannot_overlap_or_reverse) ... 
+  test_same_cpu_turn_intervals_cannot_overlap_or_reverse (tools.test_verify_v15_registers.Contract.test_same_cpu_turn_intervals_cannot_overlap_or_reverse) (start=112, end=122) ... FAIL
+  test_same_cpu_turn_intervals_cannot_overlap_or_reverse (tools.test_verify_v15_registers.Contract.test_same_cpu_turn_intervals_cannot_overlap_or_reverse) (start=90, end=95) ... FAIL
+
+======================================================================
+FAIL: test_same_cpu_turn_intervals_cannot_overlap_or_reverse (tools.test_verify_v15_registers.Contract.test_same_cpu_turn_intervals_cannot_overlap_or_reverse) (start=112, end=122)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/r149/CyxiaOS/tools/test_verify_v15_registers.py", line 75, in test_same_cpu_turn_intervals_cannot_overlap_or_reverse
+    with self.subTest(start=start, end=end), self.assertRaises(ValueError):
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_cpu_turn_intervals_cannot_overlap_or_reverse (tools.test_verify_v15_registers.Contract.test_same_cpu_turn_intervals_cannot_overlap_or_reverse) (start=90, end=95)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/r149/CyxiaOS/tools/test_verify_v15_registers.py", line 75, in test_same_cpu_turn_intervals_cannot_overlap_or_reverse
+    with self.subTest(start=start, end=end), self.assertRaises(ValueError):
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=2)
