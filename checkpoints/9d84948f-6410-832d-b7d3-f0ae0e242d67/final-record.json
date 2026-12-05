@@ -1,0 +1,129 @@
+{
+  "run_id": "9d84948f-6410-832d-b7d3-f0ae0e242d67",
+  "date": "2026-12-05",
+  "prior_run": "c202f04c-1490-8322-a8d3-1908be3616cb",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "subtree": "b0597f00bab7895db68380d684c5421d2db3a400",
+    "verified_payloads": 37,
+    "docx_parsed": 16,
+    "local_custody_tests": 9,
+    "exit": 0
+  },
+  "start": {
+    "v302": "eb2ca3cd9d1fe20bcb16e0b3e1f03361211b4264",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "2bdffcefd91e91c775c87b9fb04b454a352c02a1"
+  },
+  "end": {
+    "v302": "157f70064ed44dad7050d90a097865189af1b393",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "merges": [
+    {
+      "pr": 251,
+      "level": "L1 engineering only",
+      "head": "76455edc361ce4c278609465486ede3d16c9915b",
+      "tree": "a3f70afb29e05a8eb2f7b8f3d9d3fedf82ffb068",
+      "merge": "157f70064ed44dad7050d90a097865189af1b393",
+      "ci": 47501981080,
+      "success": "2/2",
+      "postmerge_ci": 47502646295,
+      "postmerge_status": "in_progress",
+      "host": {
+        "artifact": 15924259889,
+        "sha256": "42c17cf18841342c39723fee09b002b5e88bc04c684458f4566928b75aad8404",
+        "rust_pass": 2786,
+        "rust_ignored": 1,
+        "python_pass": 113
+      },
+      "native": {
+        "artifact": 15924418825,
+        "sha256": "d30732e9e7198a3ce312333ed464644848644d7c12e96bf4d438b7fdb1b8e5ed",
+        "scope": "build and closure only"
+      }
+    },
+    {
+      "pr": 249,
+      "level": "L2 review-artifact engineering only",
+      "head": "79cc1e96b5636f94f17706e254d227df44a50e62",
+      "tree": "86769addd2f70e127e7b5bb736dd4716942fa19d",
+      "merge": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+      "ci": 47497944873,
+      "success": "4/4",
+      "postmerge_ci": "not observed",
+      "source_artifact": 15923098367,
+      "source_sha256": "910012b2d8f5e469e70e7b36a89f6cb76dee3a0cead1ffe387decdd98c36eb6e",
+      "independent_python_pass": 21
+    }
+  ],
+  "ledger": {
+    "old_v302_blob": "4ebb03b6c14e5560b45886faaaa6f2c54caee7e8",
+    "historical_blob": "e2031b732b545b0cc3360d2f2686cf5789ffe554",
+    "merged_blob": "3eae8486cb38c1ec75f7f03726ce116694720338",
+    "packages": 88,
+    "edges": 68,
+    "prior_records_preserved": 85,
+    "proposed_conditional": [
+      "R157-IPC-V302-D05-EFFECT-PORT-01",
+      "R157-CPU-V302-TIMER-ARM-BOUNDS-01",
+      "R157-NET-V302-TCP-RETIREMENT-PORT-01"
+    ],
+    "merged_preimages_match": 6,
+    "new_paths_absent": 2,
+    "activation": "conditional; current dependencies and worker pickup not established"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "new_formal_verdicts": 0
+  },
+  "review": {
+    "stable": 127,
+    "added": 32,
+    "changed_stable_assertions": 39,
+    "explicitly_revised": 16,
+    "pending_revision": 23,
+    "M14": "retained pending"
+  },
+  "other_candidates": {
+    "248": {
+      "ci": 47497030778,
+      "success": "5/5",
+      "receipt_pass": 21,
+      "recovery_pass": 11,
+      "hold": "new target base and signed native evidence"
+    },
+    "250": {
+      "ci": 47498393647,
+      "success": "2/2",
+      "hold": "stale base, actual merged tree and native original evidence required",
+      "includes_246": true
+    }
+  },
+  "limitations": [
+    "V302 protected:false; no ruleset changes; voluntary standard PR and 2-job CI, not equivalent to native runtime evidence",
+    "local rust/cargo/qemu unavailable",
+    "initial encoded branch path HTTP400 corrected",
+    "initial DAG checker omitted main milestones; corrected before write",
+    "V302 old design path absent HTTP404; restored exact immutable subtree",
+    "no complete private archive mirror; actual full source objects remain in Git and CI"
+  ],
+  "next": [
+    "verify postmerge CI and activate disjoint assignments after dependency recheck",
+    "reconcile #250 with newest V302, do not duplicate #246",
+    "revalidate #248/#245/#247 on new target",
+    "freeze semantic revisions and obtain G0/G1 decisions, preserve M14"
+  ],
+  "automations": {
+    "enabled": 15,
+    "modified": 0,
+    "disabled": 0
+  }
+}
