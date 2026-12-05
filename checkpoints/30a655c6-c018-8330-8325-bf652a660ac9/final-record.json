@@ -1,0 +1,128 @@
+{
+  "round": "R148",
+  "run_id": "30a655c6-c018-8330-8325-bf652a660ac9",
+  "prior_run": "6d26b59c-019c-8325-af69-3876bb9a626f",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "design_review_exit": 0,
+  "design_tests": {
+    "passed": 15,
+    "exit": 0
+  },
+  "development_head": "f68e7570d417553eaff54961a5078924317396fc",
+  "development_tree": "4a4bdbd78a3087101c48c5df015cebc75e55ef70",
+  "target_head": "872a1d978987f7d3585ce30673721b46260907ed",
+  "target_tree": "8c0c992778ed6d47a33256826c8879b983804fec",
+  "source_artifact": {
+    "id": 15898877977,
+    "bytes": 14401898,
+    "sha256": "e6dacd4d5d2e3667b8c62f6f833ddabd5babe65fbfb37f3aac6bf07263f3997c",
+    "inner_verified": true,
+    "tree_verified": true,
+    "files": 3446
+  },
+  "prior_pr_237_postmerge": {
+    "run": 47442180930,
+    "success": "7/7",
+    "count_as_new_merge": false
+  },
+  "package": "R148-MAIN-LOCAL-REGISTER-ATTESTATION",
+  "candidate": {
+    "pr": 238,
+    "head": "7fc24df867477fa1978ccd187eb22320ec06e1d5",
+    "tree": "af16912b5d8de668dd98386b7ee902d50ac8925d",
+    "test_merge": "8ef01578c87e7a308851306709d5f5ec95b0eef9",
+    "files": [
+      "tools/run_v15_registers.py",
+      "tools/test_v0301_local_qemu_attestation.py"
+    ],
+    "patch_bytes": 2010,
+    "patch_sha256": "868b820ae443c833d2144bc29bcd52a102aceb52c94c7acd9911fe92d31785d9",
+    "state": "DRAFT",
+    "ci": 47451611232,
+    "last_ci_success": [
+      "exact-source",
+      "x86-build",
+      "arm-build"
+    ],
+    "remaining": "host-tests, both native-qemu jobs in progress; summary not yet present"
+  },
+  "tests": {
+    "baseline": {
+      "passed": 21,
+      "exit": 0
+    },
+    "red": {
+      "failed": 1,
+      "exit": 1,
+      "reason": "ImportError verify_unified"
+    },
+    "green": {
+      "passed": 22,
+      "exit": 0
+    },
+    "expanded": {
+      "passed": 39,
+      "exit": 0,
+      "includes_green": true
+    },
+    "diff_check": 0,
+    "diagnostic": "direct runner import succeeds with cluster verifier denied; validate_platform_dtb still imports verify_unified transitively",
+    "native_register": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "private_core": {
+    "commit": "6d84d73af6e17cc0962e0c55bf33101ade394378",
+    "path": "checkpoints/30a655c6-c018-8330-8325-bf652a660ac9/register-local-attestation-core.tar.xz.b64",
+    "bytes": 2668,
+    "sha256": "754e38609b6ac151bdf89eff47453996f662d21a72d1469640119f2a57d61fb5",
+    "decoded_readback_verified": true
+  },
+  "remote_patches": {
+    "commit": "1f9953dad74b128ce27f40be7856ae4134ef8213",
+    "bytes": 2004,
+    "readback_equal": true
+  },
+  "g0": {
+    "exit": 1,
+    "reason": "normative source digest mismatch",
+    "unchanged_scope_checker": "SIM overlay inventory source changed",
+    "overlay_physical": 26,
+    "current_physical": 27,
+    "missing": "M14 / 196622 ARCH_A53",
+    "inventory_digest": "78d79b0933f23433c105a03f6fcbdb121059ad8459834ab6ce6832edc507ac53",
+    "action": "No lock, overlay or G0 status changes"
+  },
+  "target_port": {
+    "pr": 236,
+    "preimages_match": 2,
+    "import_dependencies_differ": [
+      "tools/check_elf.py",
+      "tools/elf64.py",
+      "tools/check_v0199_el1_fp.py"
+    ],
+    "source_artifact_not_listed_in": 47312610879,
+    "state": "HOLD"
+  },
+  "specialists": {
+    "enabled": 14,
+    "design_bound": 14,
+    "latest_recorded_completed": 12,
+    "in_progress": 2,
+    "new_grants": 0,
+    "summary_only": true
+  },
+  "ledger": {
+    "packages": 85,
+    "edges": 66,
+    "h03_archive_replay": "NOT_RUN"
+  },
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "limits": "Git ls-remote exit128 DNS; no local Rust/Cargo/QEMU; first JS used reserved identifier and failed before write, corrected; initial index-wide diff check on repository without HEAD included unchanged historic whitespace, exact base-tree diff check passed; no formal freeze, no physical proof, no product-kernel change. Direct import decoupling only; preserve historical aliases and manifests. Prior R147 checkpoint read. No task configuration or protection changes.",
+  "next": "Check #238 exact CI and review legacy source compatibility; migrate remaining lazy validator/build dependencies under explicit boundaries; exact target WSP revalidation; H03 raw archive and CPU/physical/credit contracts. Retain G0 three blockers and all obligations."
+}
