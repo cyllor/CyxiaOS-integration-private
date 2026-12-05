@@ -1,0 +1,16 @@
+{
+  "pr": 257,
+  "base": "c25f97c4b210433da404eb2415a05ecbf8168518",
+  "head": "4efe952c6ea978ecba3139674685270b2ee562fa",
+  "combined": "0f126c9cf779c99eec863dee85a8749851441030",
+  "patches": [
+    {
+      "filename": "tests/host/test_elf.py",
+      "patch": "@@ -9,6 +9,23 @@ def fixture(flags=5,pa=0x40200000,mem=4096):\n  return bytes(b)\n class ElfTests(unittest.TestCase):\n  def test_valid(self):self.assertEqual(inspect_elf(fixture())['entry'],0x40200000)\n+ def test_entry_instruction_requires_four_file_backed_bytes(self):\n+  for size in (0,1,2,3,4,5,16):\n+   with self.subTest(size=size):\n+    b=bytearray(fixture());struct.pack_into('<Q',b,64+32,size)\n+    if size<4:\n+     with self.assertRaises(ValueError):inspect_elf(b)\n+    else:\n+     self.assertEqual(inspect_elf(b)['entry'],0x40200000)\n+ def test_reference_entry_requires_correct_physical_mapping(self):\n+  for shift in (4,4096,8192):\n+   with self.subTest(shift=shift):\n+    b=bytearray(fixture());struct.pack_into('<Q',b,64+24,0x40200000+shift)\n+    with self.assertRaises(ValueError):inspect_elf(b)\n+  # Non-entry segments may still have distinct physical/virtual mappings.\n+  b=bytearray(fixture());struct.pack_into('<H',b,56,2)\n+  struct.pack_into('<IIQQQQQQ',b,120,1,4,288,0x40202000,0x40201000,16,4096,1)\n+  self.assertEqual(len(inspect_elf(b)['loads']),2)\n  def test_truncated(self):\n   with self.assertRaises(ValueError):inspect_elf(fixture()[:80])\n  def test_wx(self):"
+    },
+    {
+      "filename": "tools/check_elf.py",
+      "patch": "@@ -35,8 +35,15 @@ def need(ok,msg):\n                               and other // 4096 <= (start + ms - 1) // 4096),\n                          'page-level W^X conflict')\n         loads.append(dict(pa=pa,va=va,mem=ms,size=fs,offset=off,flags=fl))\n-    need(any(s['flags']&1 and s['va']<=entry<s['va']+s['size'] for s in loads),'entry not executable')\n+    # A64 instructions are four bytes. The reference bare-metal entry must\n+    # be entirely file-backed by an executable LOAD, not a partial instruction\n+    # followed by zero-filled memory. This is a profile rule, not an ELF64 ABI.\n+    entry_loads=[s for s in loads if s['flags']&1 and s['va']<=entry\n+                 and entry+4<=s['va']+s['size']]\n+    need(len(entry_loads)==1,'entry not executable')\n     need(entry==0x40200000,'incorrect bare-metal entry')\n+    s=entry_loads[0]\n+    need(s['pa']+entry-s['va']==0x40200000,'incorrect physical boot entry')\n     return dict(entry=entry,loads=loads)\n \n def symbol(b,name):"
+    }
+  ]
+}
