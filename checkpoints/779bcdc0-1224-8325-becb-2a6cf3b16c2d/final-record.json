@@ -1,0 +1,117 @@
+{
+  "round": "R149",
+  "run_id": "779bcdc0-1224-8325-becb-2a6cf3b16c2d",
+  "prior_run": "30a655c6-c018-8330-8325-bf652a660ac9",
+  "date": "2026-12-05",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_tree": "b0597f00bab7895db68380d684c5421d2db3a400",
+  "design_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "design_tests": {
+    "passed": 15,
+    "exit": 0
+  },
+  "g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch",
+    "m14": "PRESENT_PENDING_REVIEW"
+  },
+  "before_dev": "f68e7570d417553eaff54961a5078924317396fc",
+  "development_head": "77a7c6903065be00f49b252e5000fd8daffc3400",
+  "development_tree": "af16912b5d8de668dd98386b7ee902d50ac8925d",
+  "target_head": "872a1d978987f7d3585ce30673721b46260907ed",
+  "target_tree": "8c0c992778ed6d47a33256826c8879b983804fec",
+  "common_ancestor": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+  "ahead": 357,
+  "behind": 10,
+  "pr238": {
+    "head": "7fc24df867477fa1978ccd187eb22320ec06e1d5",
+    "test_merge": "8ef01578c87e7a308851306709d5f5ec95b0eef9",
+    "merge": "77a7c6903065be00f49b252e5000fd8daffc3400",
+    "ci": 47451611232,
+    "premerge_jobs_success": 7,
+    "postmerge_ci": 47457716072,
+    "postmerge_observed_success": [
+      "exact-source",
+      "arm-build",
+      "x86-build"
+    ],
+    "source_artifact": 15902965536,
+    "source_zip_sha256": "6070d1d125adce51c7795ea6cd5cdf962b013b6d8f73e016cf2fba19e6bbc859",
+    "host_artifact": 15903016317,
+    "host_zip_sha256": "a4a95f3c1406d5f1795591ce2f40a2f6669d722cb59edb3754d7c61653d0a0ad",
+    "files": 3446,
+    "reverse_forward_tree_match": true,
+    "red_exit": 1,
+    "green_exit": 0,
+    "local_regression_pass": 31
+  },
+  "new_candidate": {
+    "package_id": "R149-MAIN-A06-REGISTER-TURN-CUSTODY",
+    "design_refs": "F01 2.2.1 and 13.13; F15 A06, evidence scope; historical fixed reference capture only",
+    "base": "77a7c6903065be00f49b252e5000fd8daffc3400",
+    "base_tree": "af16912b5d8de668dd98386b7ee902d50ac8925d",
+    "candidate_tree": "19d409063d6d060be10b1286bdf99234ce5a2243",
+    "files": [
+      "tools/test_verify_v15_registers.py",
+      "tools/verify_v15_registers.py"
+    ],
+    "patch": {
+      "commit": "8ae25fab6070bba4b47db845d609998dc9b34071",
+      "bytes": 3769,
+      "sha256": "6e51e7f367d8211bb5b68ed2957cd3418ea1532b9b2af311e26c4e9ff423a776",
+      "blob": "ddd0d88367f16c1e3721144621dd8d9903c6a0f1"
+    },
+    "red": {
+      "exit": 1,
+      "failed_subtests": 2,
+      "raw_bytes": 1992,
+      "raw_sha256": "bf502576ca7b5124181c332c848555aea0ddc789d3d2009c69e1c3085a046ad7",
+      "compressed_base64_commit": "e9565439a50714240963f438e37bcd8f28016949",
+      "compressed_sha256": "01195877238595fc9106fa4fcd6b4d9372fd1d877760abc082826005b837d212",
+      "transcribed_log_commit_not_authoritative": "3e3271d46a3d49cf844811bba676ff4a63eaec38"
+    },
+    "green": {
+      "exit": 0,
+      "passed": 32,
+      "bytes": 5347,
+      "sha256": "fbacdb4fbd38083407d8478e97ab01ba2cc28f8e4a377199a8d68bf73ff11483",
+      "commit": "57a1aa3b28707b9e36ee76b70be07c4aa2eb2227"
+    },
+    "status": "HOLD_LOCAL_CANDIDATE",
+    "native_replay": "NOT_RUN",
+    "ci": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "remaining": "Obtain HAL raw 48-event capture, independent native replay, source/tool inventory and CI test wiring; preserve historical reference capture identity; no cross-CPU ordering assumption."
+  },
+  "ledger": {
+    "packages": 85,
+    "edges": 66,
+    "h03_preimages": 10,
+    "new_paths_absent": 2,
+    "h03_replay": "NOT_RUN",
+    "new_grants": 0
+  },
+  "specialists": {
+    "enabled": 14,
+    "design_bound": 14,
+    "recorded_completed": 13,
+    "in_progress": 1,
+    "physical_latest_result": "unavailable",
+    "partial_results_not_consumed": true
+  },
+  "target_port": {
+    "pr238": "HOLD",
+    "missing": [
+      "tools/verify_qemu_attestation.py",
+      "tools/test_v0301_local_qemu_attestation.py"
+    ],
+    "error": "HTTP 404 at exact target SHA; dependency closure not established"
+  },
+  "new_l1": 1,
+  "new_l2": 0,
+  "new_l3": 0,
+  "limits": "Initial Python invocations failed due to package/PYTHONPATH, corrected and replayed. Red log manual transcription Blob mismatch; retained and marked non-authoritative; compressed original verified by matching local and remote Git blob. No local Rust/Cargo/QEMU, physical or new product-kernel change. No task configuration or ruleset changes. No new public PR for chronology until native evidence and CI wiring reviewed."
+}
