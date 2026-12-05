@@ -1,0 +1,80 @@
+{
+  "run_id": "c202f04c-1490-8322-a8d3-1908be3616cb",
+  "prior_run": "cc191cf3-a110-832b-93ef-a7d88e4eec7e",
+  "stage": "END_REMOTE_READBACK",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_files_verified": 37,
+  "docx_parsed": 16,
+  "design_tests": {
+    "passed": 15,
+    "exit": 0
+  },
+  "g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch"
+  },
+  "development": {
+    "head": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "tree": "6addc3a6a1c9bdec594ffca2e7d3e67e6f7e607f",
+    "postmerge_ci": 47492091666,
+    "success": 7
+  },
+  "target": {
+    "head": "2bdffcefd91e91c775c87b9fb04b454a352c02a1",
+    "tree": "84a2b51803d6c127e207705a41502153ec9cf5d6"
+  },
+  "package": "R78-FS-CURRENT-RECEIPT-HISTORY-PROOF-01",
+  "pr": 248,
+  "old_head": "9bf1dd65300aba8a0906654ab69f0cf25dfdd66c",
+  "head": "696d1ef76850a68b2a0c03a4f37a34f03b7924a5",
+  "tree": "7e2f2f1150a1f60aa9c52dd53266f7b40adc80e5",
+  "merge_test_commit": "bb85f3f7d4ab8ce2f75a88b74eebcd18137c0bb5",
+  "patch_bytes": 29982,
+  "patch_sha256": "7e55c8d8e301239aac9ab21daea64155f6bae43a8bc078aa5c3c5dfed4718a9c",
+  "patch_commit_private": "4677c92707b414527142594ff4c81187d922f6c5",
+  "patch_readback": true,
+  "ci": {
+    "run": 47497030778,
+    "jobs": [
+      {
+        "name": "native-graph (x86_64-unknown-none)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 145602330669
+      },
+      {
+        "name": "native-graph (aarch64-unknown-none-softfloat)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 145602330896
+      },
+      {
+        "name": "f13-receipt-history-regression",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 145602330907
+      },
+      {
+        "name": "f09-timer-regression",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 145602330943
+      },
+      {
+        "name": "local-network",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 145602330989
+      }
+    ]
+  },
+  "targeted_diff_check_exit": 0,
+  "local_rust_native": "NOT_RUN",
+  "formal": "DRAFT",
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "new_grants": 0,
+  "remaining": "exact-tree receipt/recovery CI; signed native workload and authority receipts; dependency review; G0/G1; F03/F12/F13 and topology migration; no formal closure"
+}
