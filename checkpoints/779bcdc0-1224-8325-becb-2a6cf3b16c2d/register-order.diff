@@ -1,0 +1,64 @@
+diff --git a/tools/test_verify_v15_registers.py b/tools/test_verify_v15_registers.py
+index 6f1284c..d4a5025 100644
+--- a/tools/test_verify_v15_registers.py
++++ b/tools/test_verify_v15_registers.py
+@@ -63,6 +63,24 @@ class Contract(unittest.TestCase):
+             with self.subTest(offset=offset), self.assertRaises(ValueError):
+                 check(struct.pack('<%dQ'%WORDS,*x),c)
+ 
++    def test_same_cpu_turn_intervals_cannot_overlap_or_reverse(self):
++        w, c = fixture()
++        def verify(words):
++            return check(struct.pack('<%dQ' % WORDS, *words), c)
++        # Turn 1 and turn 2 are stored in different task rows on CPU1.
++        first, second = 64 + 32, 64 + ROW + 32
++        for start, end in [(112, 122), (90, 95)]:
++            x = w.copy()
++            x[second+1:second+3] = [start, end]
++            with self.subTest(start=start, end=end), self.assertRaises(ValueError):
++                verify(x)
++        # Equal adjacent samples are legal; no positive inter-turn gap is required.
++        x = w.copy()
++        x[second+1] = x[first+2]
++        self.assertEqual(verify(x)['status'], 'STRUCTURE_VALID')
++        # Independent CPUs may overlap: never enforce global serialization.
++        self.assertEqual(verify(w)['native_acceptance_status'], 'NOT_RUN')
++
+     def test_no_zero_fresh_claim_or_fault_as_svc(self):
+         w,c = fixture()
+         for at,value in [(64+6,0),(64+4,0),(64+32+8+36,8),
+diff --git a/tools/verify_v15_registers.py b/tools/verify_v15_registers.py
+index 5d5c0cc..1725af3 100644
+--- a/tools/verify_v15_registers.py
++++ b/tools/verify_v15_registers.py
+@@ -204,7 +204,7 @@ def check(data, config):
+     require(identity[:2]==(CONFIG_MAGIC,1) and any(identity[2:4]),'register config identity')
+     require(w[:6]==(MAGIC,1,2,15,6,0) and w[6]>0 and w[7]>0,'unsealed or failed register evidence')
+     require(w[8:24]==identity and not any(w[24:64]),'register run identity/reserved')
+-    roots=set(); counts=[]
++    roots=set(); counts=[]; cpu_intervals={}
+     for j in range(6):
+         b=64+j*ROW; r=w[b:b+ROW]; cpu=j//2+1; local=j%2
+         seed=expected_seed(identity,j)
+@@ -222,6 +222,7 @@ def check(data, config):
+             # Events are grouped by boundary type; their turn numbers retain real order.
+             require(e[1]>0 and e[2]>e[1] and e[3:6]==(1 if k<4 else 2,j,1)
+                     and e[6]==e[0]-1 and e[7]==(1 if k<4 else 0),'entry/return/other-task boundary')
++            cpu_intervals.setdefault(cpu, []).append((e[0], e[1], e[2]))
+             require(c[19:30]==tuple(seed+x for x in range(19,30)), 'x19-x29 preservation')
+             require(c[37]==seed, 'TPIDR preservation')
+             require(c[38:102]==tuple(v for q in range(32) for v in (seed+128+q,seed+256+q)),
+@@ -235,6 +236,13 @@ def check(data, config):
+                 require(c[36]==8 and c[34]>>26==0x15 and c[34]&0xffff==0x606,
+                         'fault/unknown SVC counted as successful syscall boundary')
+         counts.append({'cpu':cpu,'context':local,'timer':r[4],'svc':r[5],'turns':r[8]})
++    # Producer serializes both local contexts on each reference CPU. The
++    # stored rows group by context/boundary, not by actual execution order.
++    for intervals in cpu_intervals.values():
++        ordered = sorted(intervals)
++        for previous, current in zip(ordered, ordered[1:]):
++            require(previous[0] < current[0] and previous[2] <= current[1],
++                    'overlapping or reversed same-CPU register turns')
+     return dict(status='STRUCTURE_VALID',native_acceptance_status='NOT_RUN',
+                 scope='A06 register context subcase only',contexts=counts,
+                 full_a06_verified=False,syscall_scope='architectural SVC, not POSIX syscall dispatch')
