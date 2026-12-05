@@ -1,0 +1,42 @@
+diff --git a/kernel/src/arch/aarch64/production/media_staging.rs b/kernel/src/arch/aarch64/production/media_staging.rs
+--- a/kernel/src/arch/aarch64/production/media_staging.rs
++++ b/kernel/src/arch/aarch64/production/media_staging.rs
+@@ -327,6 +327,12 @@ impl SignedResidentBoot {
+         self.audit_inode
+     }
+ 
++    // Status only: this does not authorize acquiring the runtime writer.
++    #[cfg(cyxia_startup_catalog)]
++    pub(super) fn runtime_writer_restart_pending(&self) -> bool {
++        self.restarts.pending()
++    }
++
+     #[cfg(cyxia_startup_catalog)]
+     pub(super) fn with_runtime_writer<T>(
+         &mut self,
+@@ -340,7 +346,7 @@ impl SignedResidentBoot {
+         if cyxia_arch_aarch64::cpu::slot() != 0 {
+             return Err(SecurityError::Unauthorized);
+         }
+-        if self.restarts.pending() {
++        if self.runtime_writer_restart_pending() {
+             return Err(SecurityError::Busy);
+         }
+         let epoch = self.policy()?.boot_epoch();
+diff --git a/kernel/src/arch/aarch64/production/signed_resident/snapshots.rs b/kernel/src/arch/aarch64/production/signed_resident/snapshots.rs
+--- a/kernel/src/arch/aarch64/production/signed_resident/snapshots.rs
++++ b/kernel/src/arch/aarch64/production/signed_resident/snapshots.rs
+@@ -400,6 +400,13 @@ impl SnapshotEndpoint {
+         let (binding, grant) =
+             self.grant
+                 .authorize_restore(&policy, boot.current_runtime_mount()?, &request)?;
++        // The role restart blocks acquisition before the writer or restore
++        // closure can run. Preserve the original boot intent for a later turn.
++        // Do not re-arm on an arbitrary Busy/Unknown from inside the writer.
++        if boot.runtime_writer_restart_pending() {
++            self.restore_pending = true;
++            return Err(Error::Busy);
++        }
+         let audit_inode = boot.audit_inode();
+         let receipt = boot.with_runtime_writer(checkpoint, |writer, mount, _| {
+             let mounted = *mount;
