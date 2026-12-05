@@ -1,0 +1,87 @@
+{
+  "package": "R168-MAIN-PTE-REVOKE-RETRY-REGRESSION-01",
+  "run_id": "b68f2475-b3f0-8330-a874-490544203c49",
+  "prior_run_id": "42f626a7-230c-8325-96c4-bebd3040dd2f",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_manifest_blob": "ae9b4b7d45387c96db328b8ff6c2355ce28fe402",
+  "design_scope": "Immutable prior parsed originals reused, manifest reconstructed and both hashes checked; no new DOCX retrieval; r2 review still open",
+  "base": "64c4ceae2f9fefcff69b4f022d393edd44ed06e0",
+  "base_tree": "669bdf14805d5c6cca670d166010eb5a15741fac",
+  "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "head": "9a7fa8a6ae2c4e88d261326a46c7607c936431ab",
+  "tree": "d006248cc733fd7b341de3e28d9a873d8decd039",
+  "test_commit": "5a9dc2a2ca4b70b5c681ad7103b54fc1cb699226",
+  "blob": "4a35f3aedc98914718dd5616be79f2f4a184e959",
+  "pr": 260,
+  "draft": true,
+  "patch": {
+    "commit": "55fc9eba07d46bc07d48bc73160fc159ba3d5513",
+    "path": "checkpoints/b68f2475-b3f0-8330-a874-490544203c49/test-increment.diff",
+    "bytes": 5642,
+    "sha256": "186439bd5550338c4618bed995c29712350f25b48f45a6736d0c4b8bd9a06350"
+  },
+  "old_ci": [
+    47557756018,
+    47557719814
+  ],
+  "old_ci_jobs": "6/6 success; metadata only in this run",
+  "new_ci": {
+    "run": 47563323393,
+    "jobs": [
+      {
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "reference-registers",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "local": {
+    "archive": "CyxDev-R168-evidence.zip",
+    "bytes": 34618,
+    "sha256": "e5d43af87292eefbe033fc34c5089b3eea0826eadd0c4e74f981ebdaca2555a9",
+    "whole_archive_mirrored": false,
+    "toolchain_restore_exit": 0,
+    "verified_toolchain_archives": 9,
+    "rust": "1.95.0",
+    "host_command": "cargo test --locked --offline --workspace",
+    "host_exit": 0,
+    "passed": 62,
+    "failed": 0,
+    "ignored": 0,
+    "scope": "two-crate slice, 51 original blobs + synthetic manifest/lock; 144 scenarios, 578 revoke calls incl two refusal calls; injected host aliases",
+    "mutation_exit": 101,
+    "mutation": "deliberately count requested run rather than actual cleared count; test fails 1 vs 0; never published",
+    "target_command": "cargo check --locked --offline --target x86_64-unknown-none -p cyxia-arch-x86_64 --features runtime",
+    "target_exit": 0
+  },
+  "ledger": {
+    "packages": 90,
+    "edges": 68,
+    "new_grants": 0
+  },
+  "L1_L2_L3_new": [
+    0,
+    0,
+    0
+  ],
+  "limits": [
+    "No new production behavior, only test coverage",
+    "No full product workspace, native QEMU or physical replay",
+    "Upper revoke_range still discards progress; never use count for physical release",
+    "No formal G1 freeze/acceptance",
+    "No schedule/access changes"
+  ],
+  "next": "Finish current exact CI, resolve address-space aggregation/UNKNOWN and original allocation/grant + exit settlement contract before merge; continue AR01/02 and other independent work."
+}
