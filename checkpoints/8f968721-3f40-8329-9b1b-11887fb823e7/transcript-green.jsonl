@@ -1,0 +1,12 @@
+{"case": "original", "status": "PASS", "formal": "NOT_RUN"}
+{"case": "missing-stop", "status": "REJECT", "error": "missing QMP transition before dependent reply"}
+{"case": "unexpected-resume", "status": "REJECT", "error": "unexpected or duplicate QMP event"}
+{"case": "unexpected-reset", "status": "REJECT", "error": "unexpected or duplicate QMP event"}
+{"case": "greeting-version", "status": "REJECT", "error": "QMP greeting version mismatch"}
+{"case": "guest-shutdown", "status": "REJECT", "error": "unexpected QMP shutdown origin"}
+{"case": "duplicate-stop", "status": "REJECT", "error": "unexpected or duplicate QMP event"}
+{"case": "running-status", "status": "REJECT", "error": "invalid stopped VM status"}
+{"case": "wrong-address", "status": "REJECT", "error": "wrong capture address/path/count"}
+{"case": "duplicate-response", "status": "REJECT", "error": "unmatched, failed or duplicate QMP response"}
+{"case": "late-stop-before-read", "status": "PASS", "formal": "NOT_RUN"}
+{"case": "late-stop-after-status", "status": "REJECT", "error": "missing QMP transition before dependent reply"}
