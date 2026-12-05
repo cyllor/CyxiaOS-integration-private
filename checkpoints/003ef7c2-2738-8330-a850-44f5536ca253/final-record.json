@@ -1,0 +1,70 @@
+{
+  "round": "R150",
+  "package_id": "R149-MAIN-A06-REGISTER-TURN-CUSTODY",
+  "run_id": "003ef7c2-2738-8330-a850-44f5536ca253",
+  "previous_run": "779bcdc0-1224-8325-becb-2a6cf3b16c2d",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_tree": "b0597f00bab7895db68380d684c5421d2db3a400",
+  "design_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "verified_design_members": 37,
+  "parsed_docx": 16,
+  "docx_tables": 131,
+  "base": "77a7c6903065be00f49b252e5000fd8daffc3400",
+  "base_tree": "af16912b5d8de668dd98386b7ee902d50ac8925d",
+  "target": "872a1d978987f7d3585ce30673721b46260907ed",
+  "candidate": "3b0f0ef56d0ec489ba288a78b5971d4d668f317d",
+  "candidate_tree": "c1035aac885a6c5c0900daa0222ed16ec4a38615",
+  "merge_test_commit": "93dff66ac1e4b5ea3bd9624314f75d86b5c06ffa",
+  "pr": 239,
+  "ci": 47464683746,
+  "ci_status": "in_progress, last job read 3 success/3 in progress, summary not listed",
+  "status": "HOLD_DRAFT",
+  "l1": 0,
+  "l2": 0,
+  "l3": 0,
+  "source_artifact": 15905009181,
+  "source_zip_sha256": "606d9537892a87fb1f487b54681582cd7a11f570641f6c8ed7161977169861bf",
+  "patch_bytes": 7892,
+  "patch_sha256": "2109a09db7a7142ee70bbb79846fce2afecf000ded292765a4bbd63b4e4958f3",
+  "remote_patch_commit": "376bb12485084b91ee40533cf95dc60c1908c235",
+  "remote_patch_blob": "85289b5fa5c9f8ce232bdc3acb01775da44bfebb",
+  "tests": {
+    "prior_candidate_red": {
+      "exit": 1,
+      "subassertions_failed": 12,
+      "log_sha256": "5ef3914dd9feac2b78225de344261b320d2a4918e4e38eef647477e19148eab4"
+    },
+    "base_red": {
+      "exit": 1,
+      "subassertions_failed": 14,
+      "log_sha256": "e00e18c53a07dd6490daaba6c8c627d711ed798c64a1f1f17b70fdff132d2c50"
+    },
+    "green": {
+      "exit": 0,
+      "tests": 8,
+      "log_sha256": "b20fe4a81d3dd8b9a173fd68896c214b0135c8fd4e94ae88a0cb3b3cfffa178b"
+    },
+    "related": {
+      "exit": 0,
+      "tests": 24,
+      "log_sha256": "32ab4549148927743d707e15e93466109d9c85b90e2269188a5f1440c81482a1"
+    },
+    "new_native": "NOT_RUN",
+    "arch": "NOT_RUN",
+    "g0": {
+      "exit": 1,
+      "error": "normative source digest mismatch"
+    }
+  },
+  "limitations": [
+    "HAL report independently replayed old candidate but raw archive not available to this run: private checkpoint directory HTTP404, exact library name search returned no match",
+    "No Rust/Cargo/QEMU locally; no production code changed",
+    "One broad source search timed out; targeted validation subsequently completed",
+    "No historical evidence hash changes or formal acceptance"
+  ],
+  "next": [
+    "check PR239 CI and obtain original capture bytes, validate against candidate without rewriting historical capture tool digests",
+    "L2 review F09 #234 and #237 target differences: target timer still saturating slack and fired-count budget; target caller and prototype Cargo manifest match current dev",
+    "advance unified CPU logical service custody and F03/F12 production contracts"
+  ]
+}
