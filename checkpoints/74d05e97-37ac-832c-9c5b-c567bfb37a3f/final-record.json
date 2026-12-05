@@ -1,0 +1,149 @@
+{
+  "round": "R164",
+  "run_id": "74d05e97-37ac-832c-9c5b-c567bfb37a3f",
+  "previous_run": "4e68832b-f604-8321-a869-069fdeb8d70a",
+  "observed_at": "2026-12-05T16:12:21Z or later",
+  "stage": "END",
+  "design": {
+    "fixed_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "fresh_text_hashes": "11/11",
+    "ooxml": "reused previously verified immutable R160 originals/parse records; not new full parse",
+    "r2": "specialist reported 44/44; main independent full reparse pending"
+  },
+  "branches": {
+    "start_l1": "c25f97c4b210433da404eb2415a05ecbf8168518",
+    "end_l1": "441ac23ccd3d967bd16b7bab7e8a392e0bff97e1",
+    "end_tree": "4f32d07ebefd1bfabcce5d0d86663147e22aa758",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "l1_protected": false
+  },
+  "pr257": {
+    "package": "R164-MAIN-REF-A64-ENTRY-01",
+    "head": "4efe952c6ea978ecba3139674685270b2ee562fa",
+    "tested_merge": "0f126c9cf779c99eec863dee85a8749851441030",
+    "tree": "4f32d07ebefd1bfabcce5d0d86663147e22aa758",
+    "ci": 47539785902,
+    "jobs": "3/3 success",
+    "artifacts": [
+      {
+        "id": 15941510174,
+        "sha256": "4563e98dca80a6e3ec3506f3824f21a5aa2b2a698d05da189a694d30d6e3fb65"
+      },
+      {
+        "id": 15941132035,
+        "sha256": "3a402f524fe351beeccd9dcc95a4886b30276a77366a4094289021362029677f"
+      },
+      {
+        "id": 15941113096,
+        "sha256": "471be903cb797342b44a4ab41a35acbdb497eb3170740b31c5777eea7e59cf22"
+      }
+    ],
+    "merge": "441ac23ccd3d967bd16b7bab7e8a392e0bff97e1",
+    "merged_readback": true,
+    "post_merge_ci": 47540635316,
+    "post_merge_status": "in_progress",
+    "local_test": {
+      "command": "PYTHONPATH=tools:tests/host:. python3 -B -m unittest test_elf -v",
+      "baseline_exit": 0,
+      "baseline_tests": 18,
+      "red_exit": 1,
+      "red_subtest_failures": 6,
+      "green_exit": 0,
+      "green_tests": 20,
+      "diff_check_exit": 0,
+      "actual_elf_cases": 6,
+      "actual_elf_negative_rejected": 4
+    },
+    "raw_ci_counts": {
+      "rust_passed": 2802,
+      "rust_failed": 0,
+      "rust_ignored": 1,
+      "python_main": 159,
+      "python_inherited": 253
+    },
+    "native_scope": "A06 reference register subcase only, formal NOT_RUN",
+    "patch": {
+      "commit": "ae9b34a47f7f5e69c7ecb0ad3ec93e8626accb2d",
+      "path": "checkpoints/74d05e97-37ac-832c-9c5b-c567bfb37a3f/pr257-patches.json",
+      "bytes": 2550,
+      "sha256": "bba3edac78ec7844b42c27218e4b78d83e6db4c31bdc496dd6989e79a078efa0"
+    }
+  },
+  "pr258": {
+    "head": "ef43dbd61172cee573b1c5ac1330f66aa2b48b12",
+    "old_tree": "37618b0b7cd50d80fffea8f18414105ef0eb41b9",
+    "ci": 47540142835,
+    "observed": "native-builds success; host and registers in progress before L1 advanced; draft; refresh exact new base",
+    "effective_new_grants": 0,
+    "patch": {
+      "commit": "e49b8a980e0a6ee9247d90689b1020667d994ecd",
+      "path": "checkpoints/74d05e97-37ac-832c-9c5b-c567bfb37a3f/pr258-patches.json",
+      "bytes": 11123,
+      "sha256": "08f0b9ea6249c6c1fe0e65840e1a31e135e501fb876620c975582ba4d3e6cf0e"
+    }
+  },
+  "pr256": {
+    "ci": 47534187816,
+    "jobs": "3/3 success",
+    "signed_restore": "NOT_RUN",
+    "draft": true
+  },
+  "pr250": {
+    "ci": 47527730296,
+    "draft": true,
+    "blockers": [
+      "AR01/AR02",
+      "actual CPU accounting",
+      "custody evidence"
+    ]
+  },
+  "ledger": {
+    "active_packages": 88,
+    "edges": 68,
+    "proposed_packages": 90,
+    "new_effective": 0,
+    "oldest_age": "UNKNOWN"
+  },
+  "specialists": {
+    "enabled": 15,
+    "completed_specialist_latest": 14,
+    "truncated_reports": 10
+  },
+  "counts": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "local_evidence": {
+    "filename": "CyxDev-R164-evidence.zip",
+    "bytes": 1372946,
+    "sha256": "b2d704c01791032abfee6ccb06ba9598cd86b88d32a8d34fb763100e2e02b568",
+    "verified_payload_members": 18,
+    "fully_mirrored_private": false
+  },
+  "limitations": [
+    "local Rust/Cargo/QEMU unavailable",
+    "no new production Rust or native/physical launch locally",
+    "initial task query corrected using exact ID",
+    "manual source transcription corrected and Git blobs matched before tests",
+    "no independent full r2 OOXML verification",
+    "no formal verdict"
+  ],
+  "next": [
+    "check PR257 postmerge CI",
+    "refresh PR258 exact combination before merge and activation",
+    "signed AR04 recovery fault injection",
+    "AR01/02, F03/F12/F13 custody, G0/G1",
+    "preserve all 15 tasks"
+  ]
+}
