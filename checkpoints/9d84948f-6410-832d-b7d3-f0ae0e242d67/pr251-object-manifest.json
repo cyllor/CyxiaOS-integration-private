@@ -1,0 +1,302 @@
+{
+  "base": "eb2ca3cd9d1fe20bcb16e0b3e1f03361211b4264",
+  "head": "76455edc361ce4c278609465486ede3d16c9915b",
+  "tree": "a3f70afb29e05a8eb2f7b8f3d9d3fedf82ffb068",
+  "format": "Git object reconstruction manifest; blob bytes preserved in public source repository at exact immutable commits; not unified diff",
+  "files": [
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F01_原生启动与平台HAL.docx",
+      "status": "added",
+      "sha": "6cf8ff274763ba2775984419c04a0621a29cbc51",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F01_原生启动与平台HAL.md",
+      "status": "added",
+      "sha": "d53554b36ed699071391be3fad8ba1740bf2146f",
+      "additions": 219,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F02_CPU调度与进程管理.docx",
+      "status": "added",
+      "sha": "8a31f31dd284211b4413ef13849d6d473caefd6a",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F02_CPU调度与进程管理.md",
+      "status": "added",
+      "sha": "b807858b2c7286d2bfecf01bea34e3e3da75c1fe",
+      "additions": 165,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F03_内存管理与地址空间.docx",
+      "status": "added",
+      "sha": "9514b52874f4af661d6b0f858d64dd1332bab357",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F03_内存管理与地址空间.md",
+      "status": "added",
+      "sha": "0bfe7919e6e010e335b4a341cb9e8e677e19b138",
+      "additions": 166,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F04_系统调用与IPC.docx",
+      "status": "added",
+      "sha": "bf992a5f5c64a52f2128513f78c4a3348dea1114",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F04_系统调用与IPC.md",
+      "status": "added",
+      "sha": "75dfee32c7ecec0ffef0c6b6ba6c77d8c3223a44",
+      "additions": 253,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F05_文件系统与持久事务.docx",
+      "status": "added",
+      "sha": "1feaeedef51de07124e66f11934796b07f9196e1",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F05_文件系统与持久事务.md",
+      "status": "added",
+      "sha": "be2540f301926e99b9885d6402a1ee259f7f8c01",
+      "additions": 329,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F06_不可变快照与可信恢复.docx",
+      "status": "added",
+      "sha": "c74a7421a15995951c3df4b03a2f7c29cbf13efa",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F06_不可变快照与可信恢复.md",
+      "status": "added",
+      "sha": "96fc0a6fe8b4d02832e155f16a701cb6fa581d3e",
+      "additions": 145,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F07_原生网络与认证隔离.docx",
+      "status": "added",
+      "sha": "74a71eb289d8ff2eecdfa7b03741e0cf5216b875",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F07_原生网络与认证隔离.md",
+      "status": "added",
+      "sha": "e7f80eaf378c9242540285f427ece16dc8beb1af",
+      "additions": 213,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F08_设备驱动中断与IO.docx",
+      "status": "added",
+      "sha": "3e2a3a4dc30f80696914018c7a2762169d3f91f1",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F08_设备驱动中断与IO.md",
+      "status": "added",
+      "sha": "960f5d1f73174428887a1fa88e23c68a8292dc6c",
+      "additions": 181,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F09_时钟与定时器.docx",
+      "status": "added",
+      "sha": "3672fd010982bdf1a3f03e1a67610e88c5e500be",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F09_时钟与定时器.md",
+      "status": "added",
+      "sha": "63100ff9669856e152d3c103163053dd03f80652",
+      "additions": 42,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F10_能耗代理与后台预算.docx",
+      "status": "added",
+      "sha": "040bc19cc94dcb6a2f9f3b3d1096dfd7d7a9d895",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F10_能耗代理与后台预算.md",
+      "status": "added",
+      "sha": "f2f86815672b9545b3cdd89d1f64a0cd63fef0cd",
+      "additions": 36,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F11_AI控制平面与策略闭环.docx",
+      "status": "added",
+      "sha": "6df707bbd38b8839a2ab172570097c4b09d8391f",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F11_AI控制平面与策略闭环.md",
+      "status": "added",
+      "sha": "019c44357054cfddc9bbb4539d5efec91ae55c08",
+      "additions": 439,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F12_并发机制与分片资源账本.docx",
+      "status": "added",
+      "sha": "23012238121e7b4c3dd735c32fd3236ad46e42aa",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F12_并发机制与分片资源账本.md",
+      "status": "added",
+      "sha": "6ea4341b3afe2fb91fe61a7458a3d7b6e0b24be9",
+      "additions": 215,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F13_统一安全底座与审计.docx",
+      "status": "added",
+      "sha": "4ad116e5fd853327f919dc5c93879cb286baf207",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F13_统一安全底座与审计.md",
+      "status": "added",
+      "sha": "f72376fae3777bd831928101a793d43583efad0b",
+      "additions": 567,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F14_诊断故障恢复与安全执行.docx",
+      "status": "added",
+      "sha": "4f65db212741ab956ed0c23183062b97cc4ddb9e",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F14_诊断故障恢复与安全执行.md",
+      "status": "added",
+      "sha": "b16d56a031797cd0fe6b7ace476d7d8541d7fb8c",
+      "additions": 101,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F15_验证验收与工程交付.docx",
+      "status": "added",
+      "sha": "9b8db3683dc6e32b634d3248ba86a12e4b07d1de",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/01_功能设计/F15_验证验收与工程交付.md",
+      "status": "added",
+      "sha": "15a5d0aaefd77f8b4cc45febad4e02cb1504f0a6",
+      "additions": 451,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/02_复核附件/SHA256SUMS.txt",
+      "status": "added",
+      "sha": "ae9b4b7d45387c96db328b8ff6c2355ce28fe402",
+      "additions": 37,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/02_复核附件/复核报告.md",
+      "status": "added",
+      "sha": "e01d36d185ffbe77b7a49157025bf5f4436196d3",
+      "additions": 76,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/02_复核附件/文档映射.json",
+      "status": "added",
+      "sha": "e4e5562b60721fbaf0ffdbbb2181c839cd0ae096",
+      "additions": 5537,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/02_复核附件/版本兼容矩阵.md",
+      "status": "added",
+      "sha": "0f07e2cbffcdf55e3dd4a4bd1f62cff9bc318c96",
+      "additions": 42,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/02_复核附件/验收矩阵.md",
+      "status": "added",
+      "sha": "b7e04db220579b56b96f877e7ece029d6aa6e11e",
+      "additions": 187,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/README_设计文档索引.md",
+      "status": "added",
+      "sha": "793d347493bd3a4def978d6c667504322429e2bd",
+      "additions": 351,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/SAD-00_总体架构设计.docx",
+      "status": "added",
+      "sha": "2d96a1aa56eda30f030310b30d7ac1d98bd37376",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "docs/design/v0.30.2/SAD-00_总体架构设计.md",
+      "status": "added",
+      "sha": "b37d01e70487f867385ff786254af15f267daf82",
+      "additions": 365,
+      "deletions": 0
+    },
+    {
+      "path": "docs/implementation/v0301-parallel-work.json",
+      "status": "modified",
+      "sha": "3eae8486cb38c1ec75f7f03726ce116694720338",
+      "additions": 503,
+      "deletions": 25
+    },
+    {
+      "path": "docs/implementation/v0302-scheduled-instructions.md",
+      "status": "modified",
+      "sha": "6b2542ddfe46c2c574414b557d3a95b0bd14e91e",
+      "additions": 6,
+      "deletions": 2
+    },
+    {
+      "path": "tools/test_verify_v0302_design_custody.py",
+      "status": "added",
+      "sha": "693372a4de2d3ef2ac4fc8101a77b7ed94b845cf",
+      "additions": 126,
+      "deletions": 0
+    },
+    {
+      "path": "tools/verify_v0302_design_custody.py",
+      "status": "added",
+      "sha": "ed4384bfe94942039b08685c8c1622aba7afce5f",
+      "additions": 231,
+      "deletions": 0
+    }
+  ]
+}
