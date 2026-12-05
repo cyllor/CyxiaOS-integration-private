@@ -1,0 +1,2714 @@
+diff --git a/.github/workflows/v0302-development.yml b/.github/workflows/v0302-development.yml
+index 0e3cf2e..ef6b358 100644
+--- a/.github/workflows/v0302-development.yml
++++ b/.github/workflows/v0302-development.yml
+@@ -47,7 +47,11 @@ jobs:
+             tools.test_os_x86 tools.test_verify_v020_resident \
+             tools.test_v0199_local_link_graph tools.test_v19_native_security_source \
+             tools.test_boot_disk_consumers test_prototype_entrypoints test_prototype_validation_lanes \
++            tools.test_verify_v0302_design_custody tools.test_reconcile_v0302_proof_review \
++            tools.test_verify_v0302_test_registry_candidate \
+             2>&1 | tee artifacts/v0302-host/python.log
++          python3 -B -m tools.verify_v0302_test_registry_candidate --check \
++            2>&1 | tee artifacts/v0302-host/registry-review.log
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         if: always()
+         with:
+diff --git a/docs/design/v0.30.2-g0-source-review.md b/docs/design/v0.30.2-g0-source-review.md
+new file mode 100644
+index 0000000..f33d850
+--- /dev/null
++++ b/docs/design/v0.30.2-g0-source-review.md
+@@ -0,0 +1,20 @@
++# V0.30.2 G0 规范来源复审
++
++本次记录状态为 `REVIEW_PENDING`。目标 `2bdffcefd91e91c775c87b9fb04b454a352c02a1`、V0.30.2 直接来源 `c6c50c6ef227f4a54a08c4cc1ed51a524ca38b07` 和合并 `9fa707058cbd93fa0489e48c983e081271c80da1` 的设计包目录树一致。复审重算了清单中 37 项的散列和 16 册 DOCX 的章节映射。从 V0.30.1 原提交 `37599d65c8f9a9deb98c39bc001d4713a56d094d` 的根目录 `CyxiaOS_V0.30.1_模块化设计文档` 读取的 16 个原 Word 文件也逐项匹配迁移后的来源散列。[设计提交](https://github.com/cyllor/CyxiaOS/pull/205) · [既有文档校验](https://github.com/cyllor/CyxiaOS/pull/227)
++
++| 复审对象 | SHA-256 |
++| --- | --- |
++| V0.30.2 文件清单 | `87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88` |
++| V0.20 原冻结共同摘要，目标复算一致 | `895d464908bced980bae31af30c36866d1f3812f94939db15ad9ca8193749302` |
++| 在开发线 `457fe3f2` 重算的 V0.20 共同摘要 | `41543c52214dd7963ef5b940c508bef8f45e1f464ad32bf30985a24f7fc5b51b` |
++
++开发线的旧锁差异只落在八项锁定输入之一 `tools/v0199-required-proof-inventory.json`。其散列从 `2fec97c1575c5d3ea4098c32642c605a5151920522ed03d11803a51fd27264df` 变为 `78d79b0933f23433c105a03f6fcbdb121059ad8459834ab6ce6832edc507ac53`。Git 提交 `55c28a93df085dc74eea465e11a748a06adeb569` 改了来源说明与一个证明键，新增 `SEC-M14 / ARCH_A53`，实体证明数由 26 变为 27。V0.19.9 规范和 V0.30.1、V0.30.2 的 F15 表均在其他类别登记 M14，其实体证明列未登记 M14。复审保留这项开发线历史义务及其待裁定来源，冻结锁仍按原字节验证。[历史冻结锁](v0.20-g0-baseline-lock.json) · [独立历史复核](https://github.com/cyllor/CyxiaOS/pull/232)
++
++目标与 V0.30.2 F15 表的 127 个历史 ID 均映射到 127 项 QEMU、51 项静态 EL1、84 项模型检查和 26 项实体证明。F15 明列了 16 个 `semantic_revision=v0.30.2`，验收矩阵实际修订了 39 行，余下 23 行的逐项语义修订仍待核定。即使断言保留，V0.30.2 仍按当前实例收集自己的证据。正式 G0 仍需独立批准本版冻结源、适用范围及 M14 的处置。[验收矩阵](v0.30.2/02_复核附件/验收矩阵.md)
++
++```sh
++python3 -B -m tools.reconcile_v0302_proof_review
++python3 -B -m tools.reconcile_v0302_proof_review --development-commit 457fe3f2ac32dcaa4c194e4d40426284def83d39
++```
++
++首条命令验证工作树文档和历史锁。第二条另外读取本地 Git 对象，复核原始仓库路径、旧锁来源、R11 引入的证明键和精确开发提交。
+diff --git a/docs/design/v0.30.2-g1-test-registry-candidate.md b/docs/design/v0.30.2-g1-test-registry-candidate.md
+new file mode 100644
+index 0000000..1a0b7eb
+--- /dev/null
++++ b/docs/design/v0.30.2-g1-test-registry-candidate.md
+@@ -0,0 +1,16 @@
++# V0.30.2 TestRegistry 文本候选
++
++[候选登记表](v0.30.2-test-registry-candidate.json)按 F15 及验收矩阵生成，包含 127 个历史 ID 和 32 个新增文本 ID。历史行保留独立列出的 Verdict v4 数字别名。新增行登记文本 ID、分册、断言摘要和证明类别；VM03、VM04 的实体类别继续以实际能力为条件。
++
++历史行记录断言是否相对 V0.30.1 改变。16 个明列的修订绑定到 F15 的 `v0.30.2`，其余 23 个已改断言保持逐项语义修订待定。M14 的开发线实体义务在独立待复审条目中保留，正式裁定仍须核对来源。[G0 来源复审](v0.30.2-g0-source-review.md)
++
++V302 开发线保留 R11 的原始 M14 实体证明记录；登记生成器只识别原冻结库存或准确 R11 库存，核对全部历史锁定来源，并要求后者仅增加该项待复审义务。`PRESENT_PENDING_REVIEW` 不表示批准；历史冻结检查仍按原锁执行，其散列失败保留。L2 原冻结库存对应 `MISSING_PENDING_REVIEW`，两种登记均不得关闭 G0/G1。
++
++候选状态为 `DRAFT`，G1 为 `NOT_READY`，运行状态为 `NOT_RUN`。正式 G1 仍需批准语义修订、部署适用性、能力与配置状态机的机器契约，以及新版 TestRegistry、Verdict、证据模式的冻结编解码和黄金向量。 [F15 验收和工程交付](v0.30.2/01_功能设计/F15_验证验收与工程交付.md)
++
++```sh
++python3 -B -m tools.verify_v0302_test_registry_candidate --check
++python3 -B -m unittest tools.test_verify_v0302_test_registry_candidate
++```
++
++校验器从已核对的 Word 表和验收矩阵重建登记，逐项比较 ID、类型、字段归属、版本、摘要和证明条件。修改候选文件中的运行状态、数字别名、待复审修订或能力条件均会触发拒绝。
+diff --git a/docs/design/v0.30.2-test-registry-candidate.json b/docs/design/v0.30.2-test-registry-candidate.json
+new file mode 100644
+index 0000000..1ba7173
+--- /dev/null
++++ b/docs/design/v0.30.2-test-registry-candidate.json
+@@ -0,0 +1,2002 @@
++{
++  "schema": "cyxia-v0302-test-registry-candidate/v1",
++  "status": "DRAFT",
++  "G0": "REVIEW_PENDING",
++  "G1": "NOT_READY",
++  "runtime_status": "NOT_RUN",
++  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
++  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
++  "f15_sha256": "b3c9bcbf63d19e5d00efd4fd56968fc4adba8c0c8c533417bcc58afef07dfc7a",
++  "explicit_revision_source_sha256": "8b707850cab565e3c7d2f09ea06ec9ac1775461bf7b063ec5156aea8e1ea713f",
++  "legacy_inventory_sha256": "78d79b0933f23433c105a03f6fcbdb121059ad8459834ab6ce6832edc507ac53",
++  "pending_historical_proofs": [
++    {
++      "id": "SEC-M14",
++      "proof_class": "ARCH_A53",
++      "source_commit": "55c28a93df085dc74eea465e11a748a06adeb569",
++      "source_inventory_sha256": "78d79b0933f23433c105a03f6fcbdb121059ad8459834ab6ce6832edc507ac53",
++      "inventory_status": "PRESENT_PENDING_REVIEW",
++      "design_table_lists_proof": false,
++      "v0301_direct_source_table_lists_proof": false,
++      "source_attribution_status": "REVIEW_REQUIRED"
++    }
++  ],
++  "cases": [
++    {
++      "id": "A01",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524289,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "32ab40c6a39dbf768b93ebdcd59cd2aecc2730d5210f4ddd5fb3897d5f84ef14",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "A02",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524290,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "bbcdee02c43dc0a1885a7e455a4645e6b5d6de61c9f3b512e9fcbb805541fdb1",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "A03",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524291,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "b7d43fff29368173a890568c695f71811d4d8d042450b9d470b412437df9d123",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "A04",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524292,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "f2ed4572cbf662de4c153562a4340fbb695b19ca65fc6d6de369fdcee1c5e95c",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "A05",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524293,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "64dff70dbc5e9da329d0590ee5d83b36c6a6edf831a5f3604c4751e1b66ce474",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "A06",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524294,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "2d283f31305ebb14aca68bb50582fa5524affed6c383a055f92aed7cea8d982a",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "A07",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524295,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "e75e131b544c3122b6da6836fbd579fe7ea328aebc0eb3e0e87aa0a5ffd48de4",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "A08",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524296,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "8a87051a80a16b166d38a648112a2b0bde7f4e1538363ccc6971769f4a0947b6",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "A09",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524297,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "5292ee782bd7466314b68969a355b9db90bc2ef231890d19239069e2d62a930e",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "A10",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524298,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "1c28da8fb285da8737e325b541ffed0d0beee729d493f60a9735b1fc645fbd1b",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "A11",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524299,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "c775b69799f38efec9d0deb96a495d61bc5f8a75caaaed86642c83d1abf922d3",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "A15",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524303,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "1f9832d9aa5761d49dbd1ef76015ef8d5164fff0fee6ab5051bb47a113989be7",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "A16",
++      "source_module": "F15",
++      "legacy_v4_test_id": 524304,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "0fea857c7489e6724674128dc084eaf66912953fd00c85ab5126d54564bbbbf6",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "E01",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589825,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "95e9291f2b2a398e243b12d7da7ac966a2363ad54b2fd0b3b0b2e61abb115f69",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "E02",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589826,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "9daa8f011ea883be0f3af308439efead5a4f575940ac7a2206153d5d26845a49",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "E03",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589827,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "bbe893be4fa4cce042b1333d446eb847844198f404d19c0f63e95d0bcb49151c",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "E04",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589828,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "4df118558353e6d4550e3a5c625214ccabe7f9c5b5ad5704c1662dcdfbbb6d7a",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "E05",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589829,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "7c2180a4e26c0e8a18d98946d1f8082f281e792f6b51758ccabcce607600b73e",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "E06",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589830,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "3c27a275cece95c6a623bf58d8d97924d8e27e8250ccc7fa34152f06c39847d2",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "E07",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589831,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "d55a1933344fb3122ed52a258282fb085bb7ab873796362404298ec9139a513c",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "E08",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589832,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "11d06168ab97084cfa8fabbdac52a3b399eefbe9368ccb61b55536af16258aeb",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "E13",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589837,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "06bbf8bc041c0c186a27e68dd1dd947542a8bf1aecacaed9fff0602e143e6e4f",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "E14",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589838,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "74454e34db1abc772487c999722e3005c0d0b0830294230a8bc2ea64f78e5e2e",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "E15",
++      "source_module": "F15",
++      "legacy_v4_test_id": 589839,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "1fedd9c6678339bd724532a7d9e699864d962c6fdbaa365fe5b89517368d986a",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "H01",
++      "source_module": "F15",
++      "legacy_v4_test_id": 655361,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "9897f79094103e844314ba00e27b0092d14d109b77de42f49c313671fc91f41c",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "H02",
++      "source_module": "F15",
++      "legacy_v4_test_id": 655362,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "adbb08c937e14720517030598c5dbc928b53e488e230b785fef78fb929253fec",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "H03",
++      "source_module": "F15",
++      "legacy_v4_test_id": 655363,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "6144fccd1aeaa5ec11e81d84f5438bcabd9c88565c12bc41b88f3762c476a15f",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "H04",
++      "source_module": "F15",
++      "legacy_v4_test_id": 655364,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "82eb798a0db03285e4226df26ea1ca2799e0d2b0ac55a7df0ff61b09d0983ca2",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "H05",
++      "source_module": "F15",
++      "legacy_v4_test_id": 655365,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "c8515db559a4a084209c62408e646c5fcc365b7743bbfd692d408c24578d1e39",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "H06",
++      "source_module": "F15",
++      "legacy_v4_test_id": 655366,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "50604576138e04a4e430a1c59eb20bdd9ec9bf9d69e85addf285f43dec06bb7c",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "J01",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458753,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "33ff0248125ec73192f28096982dda489c516e310140e31c0978c03222ab528d",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "J02",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458754,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "05f97fa4b722560198608692d93e0c04ac87d457a600c4dbada474bed17cd81b",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "J03",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458755,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "a721adcb3934477ae4787b7d34902dced88d5fa2b28e82e55f07daa6aa1e4813",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J04",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458756,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "58d0907485594d00c0c2ef611a99807c714f304c028129111632939f65c447d8",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J05",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458757,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "4a8465965f188e065bf2f71c72aca7f581d594191f8ad24b4ff42d8973bd5ea9",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J06",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458758,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "6185c73b3b39b888fc7cec1c13b0c31f6478f0b623c62c7eb210537228401a89",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J07",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458759,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "49146c3bfd584b0474e47ff1fbdaabdf5adc3915f8b951e21549b355919fe0df",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "J08",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458760,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "05c0e8ee66e0b15eb9121e2e6d7612fc14ddb17acba9ec9881000bcea78a3f18",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J09",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458761,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "4d8b7cd9a5f2c40429ca1189455310f262ccd0ed359e2f5c98cf9fd310995742",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J10",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458762,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "a6e2a874eb61a1f2e8469a07076cfeda13cbf7be7099dd5bd63ed13b1a29bbcb",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J11",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458763,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "8e765e82a24257b1006da7e18b47ec6a7846c0381d70a3c7939edc8a9d3207a1",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J12",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458764,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "c0d9b10654cd92b0817807496d3c8c9858c0f5f2ef8c30c0b7ae8dcfdb559433",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "J13",
++      "source_module": "F15",
++      "legacy_v4_test_id": 458765,
++      "assertion_changed": true,
++      "semantic_revision": "v0.30.2",
++      "assertion_sha256": "97cba6df440bf0a470070a7207ad80dc8d325d9f7ca516646bb60a8b026acd6a",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-D01",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327681,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "e21a866b25df8de5f872d9376ce8db2073c1697f3511f270af23c9c61b80b13b",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-D02",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327682,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "dfc5384de4e6bacfebf90d8523d6f439e77f397cf503e00410135d65579e4610",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-D03",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327683,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "8c76fe26ade75ca7b35790440e2222d76766759c9efb64af8f35e705313cb3e0",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-D04",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327684,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "90164d5024b26226c0003c69078e4e0f97f4871b3a5faf76d78b3df0dc29290d",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-D05",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327685,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "3091977b99b6d509a28c0522cd147960d4b8f923a85be8faacb73f4245b1f94d",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-D06",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327686,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "954c95ec90d9eadde595adbb5206dc0a4a339bb062c803438b9cbcf656427a8b",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-D07",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327687,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "510ee888ae8ee0e155381675ea7d1014c2002ecd47b170e2e2da154ab67cb984",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-D08",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327688,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "3bb81d13daee5b98bd8a80a59c075e317ed0249b2992f9559b0424e3971b81b8",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-D09",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327689,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "6a60013a332975c24344071a9181e16e071024618a04f7e3f56af5b2079fe7ad",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-D10",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327690,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "bdda04b3c9e22b44a46a21b82e5bfcf252ce93dc428b3eaa76639d98310748dc",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-D11",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327691,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "bc193ee969e60c4ec72b14cf31c411e4c3926c1325570c33908e51b1520c1084",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-D12",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327692,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "4d2ed3ec818d8c814d498d173ca767325c75a3cbb52341cbe53e2b993cde2478",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-D13",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327693,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "ad8a9f082c6424284aa55df1c966d7d4870df6a63bc8de758dff30310bc77b4d",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-D14",
++      "source_module": "F08",
++      "legacy_v4_test_id": 327694,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "1b34cf802a5bd48d4ab82bd6ad36a1d8c488111672472a6537a27d5c76224197",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-F01",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131073,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "21402060de328752a9796a9913be0ae8ee6afbd7b422592ba962335ebb2ccf3e",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F02",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131074,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "525f39590ff3c0458148f816ae230ab992099a1e43afcb37d89dc0eac14d1b19",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-F03",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131075,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "84c5957c2dee108655bba5ae826f450dbfca41861030b056db16ce9f4d8e10cb",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F04",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131076,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "e8afce34870bc99392d9a58171cc62be6e49041ae514650c01c9820d5a0abab0",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F05",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131077,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "4517c3f5ba19c4805ac14c8d302f96f8f4226729806c49e36ad4436a70c934b9",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F06",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131078,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "abe1983ca2d19983d3e36e665f2aa62fc14ea11eabf35dcc386f8671e7734f1f",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F07",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131079,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "a4a649b516ef986eb6e501d79ac25822fad8fbefe34a4f098b1ef66452fd87df",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F08",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131080,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "d3550d2f3f2ce4d46fa6908e9596f3b6e1cf5e5406fa72475e2f311688ce9aea",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F09",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131081,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "c3b02baf6fe1cf3bcbcb670ff7e5d50821e27db4bb222bf7fdff9d906090f26f",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-F10",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131082,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "41834a582debe29989d48349ff4093661e7331102292e2f8f7b80c0ac00b5ba6",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F11",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131083,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "df366da47b84c65ff12d6d3247eba59af4ae6272ba54991a0ce34c34b54f5066",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F12",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131084,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "d74fd2159650856273849402c2cd7263e49aed48faab2ecbe90f1344fc6f5ca2",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-F13",
++      "source_module": "F05",
++      "legacy_v4_test_id": 131085,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "cc34cf17b8dcfff7a6f12858e6cd368ba605898282119a11947b92c8225f3132",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-M01",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196609,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "d4e3aa43ffae00e800c5fc2f7a9b2b36829c771664d80d66656e7deebd66cc47",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-M02",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196610,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "36829b340b7f6c608a71322daa5c469451240eaef879ed6f61b7cd896aa216d1",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M03",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196611,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "0cf9c89029fcba9e7773d4899c14004851c8692aa2195cb574693f8821447781",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-M04",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196612,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "51c58898367fb1304d4f819d297e9972549622de6309719edac75b5175c7dcf6",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M05",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196613,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "02eb3ea3d0a5755608b553cfce8b1057b1d28b17baa6481507ae9b5780e55dad",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M06",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196614,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "d387427edb0e16abceee74932d1a5b2ae0a1258b663675bfe5b75fc13a1adf0c",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-M07",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196615,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "14848bd4d6d87583f3eb1f0c47acffe37b85d23dafbc9a849cc3c62b9394554f",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-M08",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196616,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "5f2d5dfab6d66261c4e883aff78a18ec72ce0e674bb793e42aa5a3c8e9d93b13",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M09",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196617,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "52c56d84d0165beb1b609ad3b6762af08ff0f2ec7da1091fc244100a27f9d486",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-M10",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196618,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "0b526ecf53909b5952d3f2e03cab6df7d04b2a4af5b2b4228acc2a03bad4be12",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M11",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196619,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "b0b293f4d0599ad683f40abc69dcfc47541c58ed2218eb4076741372b992bf33",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M12",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196620,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "f7a86bfa4f0b285a6f51fa397934f611c0b3db17fc12f87704d5e9dde6ba1077",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M13",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196621,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "a0f03845c166ede32f684a7ddb01df3ec5286195115ef67844d76c1faebe79bf",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M14",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196622,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "6f9ceabd23bd3113252d85fae3bc1bd4d335dccb16c16f831c4dd3f263823778",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-M15",
++      "source_module": "F03",
++      "legacy_v4_test_id": 196623,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "47ba63946fe17639ff6cbfb7faa6ff8e62e42e2fbea753bf73728ea8982c7d67",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-N01",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262145,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "bb6bfe692392c397af71ee270f7a7bb7e819ae4ff229b5f7581a5e6a828019cc",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-N02",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262146,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "4e732305be7b2f31f128ae8cd04aba38816374e7123a5e2c9ae3e08e275db9b8",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N03",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262147,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "5b08a94eee870ed4d381d5209b704b084ed0f0badeaa291d9045ab872d7e1217",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N04",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262148,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "b9e8a504b61f4fe098f589aac3cb56591ac3f5b4a37a370bdd38277b277f3c01",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N05",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262149,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "bfce160bd954c1d83bec33f784b3969acaa83c9fcc82cb49607bfb0ce9251bee",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N06",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262150,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "728673ae63eda69de1c80e05a75c6af7aa3d99fcb991f3ccadb8ac7a62150ffa",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N07",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262151,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "5472a070bf0c22057260198639c5a2879900bc0145093d899ab910c7ab763eef",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-N08",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262152,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "30a33ff0af3a79687dd7cf038aaf8578b13104e9c736a534a9edc77b7160c727",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N09",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262153,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "2bd365924e95d237be0a2ec48f3fcd1e7f5b0897a595550990f3e1fef69f5120",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N10",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262154,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "9557a79e95d027902acce5673987e6c1c72616a00ca3f9d9fbd9a4a048cc0a1c",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N11",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262155,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "ffc88c961e7f6aaad9fb757c494fda9b9e665bd5060b7eda3d6648a62ba3c239",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N12",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262156,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "7e52aa655d9b85bab158607667777bf961303669ab2de5b86b846eb521790ab7",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-N13",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262157,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "86845e782f3892d25af6abc8881bbc9230cea8e71de697780f46116495748acd",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N14",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262158,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "040a001d0b58ce2df72b3e768cc81e57a88f2fe3b0337f853d1081f29f2912c5",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-N15",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262159,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "e5f6dbd1d70e1dbdc2f1bbd5d3c7056b239526e3562a79ee81c31b206b87f0ff",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-N16",
++      "source_module": "F07",
++      "legacy_v4_test_id": 262160,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "e72a29ca8c0b51b96336645b3a98793a465f32dc4c80c9301c1c6659d2b7c98d",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P01",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65537,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "f3ba0ae3eea7a395dc4501fd5988e969750bf250d9c8f27cb5479a4493b9f126",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P02",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65538,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "21416a3ee1820fa814a663e41d8cc03fb54bb74061f21bdb1b8e748ddb3db32d",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P03",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65539,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "0de8036681c3aac5aef16a830252e90772ff6d815fa234ad2ac7de428a4ed85e",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P04",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65540,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "c4b8d45081885d9cc9abce6301fd767850d7907acf47ae2229e6ea3d6689800c",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P05",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65541,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "a3452a908c4bf04f553f9ac872a9fd1b4aedfc314f79eeb806e2e0c88907ecef",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P06",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65542,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "87c3f23f469f1c20f39c28556f77238aa8d0437a59f299bb23913faa75ce247e",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P07",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65543,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "11aaec1ffab4120c258b6ef96140943da04ba842c0e7f449540bf755894ee827",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P08",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65544,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "70d1969995914273239489984f5a06f18a37c428886c281fe536c1f49f2408cd",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-P09",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65545,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "c806fb1d33b224030753bbc1a1380a20bf3a5246b7d49acb6ba2fbfb3f03e8a8",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-P10",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65546,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "aede822c56c3e5e9be57ae3498d019abc312623d254ef9ec25731a67ed76591d",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-P11",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65547,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "d7369f8d0e439c5661e6d1de3127cc4f25ad74b96a266e856d896285153f90e7",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-P12",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65548,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "7dc18226238f120d67e0ac2b100379c3f17cc464a2068d82f098a040b77440b4",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-P13",
++      "source_module": "F02",
++      "legacy_v4_test_id": 65549,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "4ccc760a517a27511e7c1bfda742889fa4300785f3f7a1afd72264e58574322d",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-S01",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393217,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "8126f51a3630a5397e210ed6c8f242016dca25a6fe506c7ef98417bcc3c15fe6",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-S02",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393218,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "4f3abef764f90c422dba27c9855032680cbf6af99aa0b54d038ec962b4629112",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-S03",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393219,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "a25304fae6b18e1ff85bdf4ded544b4a86b31239ef8663480cae38189ace4cf9",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-S04",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393220,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "409eab105572fae24b1332ffad6e743483537a0c5af3062e03aff96c8d63d242",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-S05",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393221,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "264582366d1c4c93b046090755c86e43442e86bb068444a04d31b7d5da107c75",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-S06",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393222,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "526d05da36660fe66cf6f1f53dad19e3cad3ebed13e242d2717a9aebe28cda16",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-S07",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393223,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "a65372f92ad7bd2e0662a581901a0b9a438b9b459e6a1be084a98645fb9d1975",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-S08",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393224,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "4d33c9145540dafd11fdf3e06b5dd1ab243f797ffd3c1e1d1e5f24e3beccdc6f",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-S09",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393225,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "766df88947cb2762a348289b7079a1f31c7a6f98f850c3fd7b41e5b6e2940626",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-S10",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393226,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "61e712c0470c5c02bcd0d33fe873068817570b7f2f721de6d54f312e3e315aca",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU"
++      ]
++    },
++    {
++      "id": "SEC-S11",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393227,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "14b6ed8f94768ef09371c8b22d56ae18a1a0b7eeaee886e3f6c0113f0c8456a5",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-S12",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393228,
++      "assertion_changed": false,
++      "semantic_revision": null,
++      "assertion_sha256": "75c2e56a09dcffcc642b466a969f2f8de3e3b1b7a7785c3c699caa177167f210",
++      "declared_proof_classes": [
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "SEC-S13",
++      "source_module": "F04",
++      "legacy_v4_test_id": 393229,
++      "assertion_changed": true,
++      "semantic_revision": null,
++      "assertion_sha256": "d32385b5c7f50f7cae10afc511c6ce4c642b96fed60aa541c2911a5495993ce0",
++      "declared_proof_classes": [
++        "ARCH_A53",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ]
++    },
++    {
++      "id": "V302-CT01",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "容器 CPU 与配额",
++      "assertion_sha256": "06af5da7c39953a111c107f4b0d6ee36d33b3989ef90b24077e1528bb1ba773e",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-CT02",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "容器生命周期",
++      "assertion_sha256": "527eff4c99c6bf3bf6e9b47285770fdc921bc6165421bee1b3c25041b8a5b0d7",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-CT03",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "容器与保护恢复",
++      "assertion_sha256": "867ea5a021eb2d591e9db81f7f96d621bb0238883437a7b402675d799eb06037",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-CT04",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "容器可见性",
++      "assertion_sha256": "e52a2cdbd1136a150f34fbb37d95f1550ad93546c92b2746a733bb3af15f42ac",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT01",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "单 CPU 部署",
++      "assertion_sha256": "2a72ef243c9ee4df0369fac074c34c4d68055892cfd1e6977743fa66f1d5c682",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT02",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "CPU0 与稀疏拓扑",
++      "assertion_sha256": "c29a93437819119b3ba7163a716f76d2d969cc592a74f8e368ca27fe5960376f",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT03",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "热插拔",
++      "assertion_sha256": "b8dba092f9b805b253677825c0c554591ff24794c91fa58a0ead9e196dc6b9ce",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "MODEL_CHECK",
++        "ARCH_A53"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT04",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "物理 CPU 故障",
++      "assertion_sha256": "76544c9568aa94980a3563547a43170493e9354b58ed53daa93d8be7b271566a",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "ARCH_A53"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT05",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "独立恢复供给",
++      "assertion_sha256": "1f36767e3ae4c5baa3f140436d9a068a4a0c9eaa4632d27a1fbc1d1d7fa75ed6",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT06",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "作用域发布并发",
++      "assertion_sha256": "05ea4afe14133f8238d1bc0a2a077ec4cc55a714b26a232b02012c7029a8a830",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT07",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "跨作用域原子提交",
++      "assertion_sha256": "6b7adaedec8d1b18897596c2ffd9abba6cb1886bd2742486f717365f994fe735",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT08",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "配置扩缩与回滚",
++      "assertion_sha256": "f410f5fd43159686e4eeacc98b0ba9b754a431b578ef0f305e3771ae1dd3dc74",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT09",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "模型与配置切换",
++      "assertion_sha256": "587239bc7701b2bbf3335cb7f280e2cdfe139f6a2b075f71c06a30b6001026ea",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT10",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "审计扩缩接管",
++      "assertion_sha256": "28eaee2d1e31ab53440961eed821052099a25335ac32b4bd18d501857ca0e2e1",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT11",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "快照与配置并发",
++      "assertion_sha256": "0c9480a63f1969f4e85f071e393954cfd45cdaf18039d8b6a2fb23aa3776e823",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-IT12",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "规模与建议新鲜度",
++      "assertion_sha256": "58cf4efb79dac0a8c7a1a1d0a5f7f0b19d423ed4c071a494075ba3ad6ce04e0d",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-SEC01",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "共享核与侧信道声明",
++      "assertion_sha256": "c9e661bb6a2d337cc40da75dd0eff1e89e43432e8387465b3d15aaf5005e920f",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "RUNTIME_QEMU",
++        "ARCH_A53"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-SEC02",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "恢复与权威 fencing",
++      "assertion_sha256": "5d5f7d55977eb6936f1e5df7737a18e131a396dc487699b89bddf0beec4565de",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU",
++        "ARCH_A53"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-SEC03",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "有效能力公告",
++      "assertion_sha256": "92a97bfb8d111fdfda3ef349906e7e2528e97c56dff59797078cf3b70a2ab6ab",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-SEC04",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "旧格式与授权连续性",
++      "assertion_sha256": "d4bcd2ede869fe064952d2dab9a93245c0a21a9eba07c2e2e2e8481e8fde32f8",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-UT01",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "预算并发",
++      "assertion_sha256": "030330c8d1066b20e1495c285c40011a03b437e4116ad0adfe85b151001bdc64",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-UT02",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "角色与上下文",
++      "assertion_sha256": "0cc98cb6b6f99610f16c4565aafaff11615bd67eb07cd373cac3aba2820b3a2b",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-UT03",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "真实并行隔离",
++      "assertion_sha256": "5249f2f7b29e54cb8cd46773119bdd17825cd9e58ff122998a0791912a808b9d",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-UT04",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "唯一权威与键",
++      "assertion_sha256": "4eab35bce87ad7d6a045855cd6dafe48ebe8a8d9bc6b925d2116accc296bfbe9",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-UT05",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "配置防自授权",
++      "assertion_sha256": "36bf3bc7202cf185e1c3a0d88e1135c4cbf375292aca70e9de7ff1d7a00e1ffe",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-UT06",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "编码能力与容量",
++      "assertion_sha256": "395dbd9fd9648778c15708984f88577e083b686b468c5710af9b4f3081ef9434",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-UT07",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "配置影响集",
++      "assertion_sha256": "e80c98b594a4ed4d30a8380e70767228a7d03b1c6ca3c1e1a85a911c0f63f196",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-UT08",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "审计确认协议",
++      "assertion_sha256": "1b200a0c709edb444dd8a2ec85bec0635f0b669529a38d5def07233e1b7fb194",
++      "declared_proof_classes": [
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "RUNTIME_QEMU"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-VM01",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "QEMU 与 guest 能力",
++      "assertion_sha256": "adf8bef0b1fe05ebb9f97b4a42039af0ad3e803e24fa13a3ad64a3b4ece074bf",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-VM02",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "guest 暂停与时钟",
++      "assertion_sha256": "d5522e40c695fceb50ed2937e2f53f72094d20e563041b0a0f02f1656a8b0b96",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK"
++      ],
++      "conditional_proof_classes": []
++    },
++    {
++      "id": "V302-VM03",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "原生 host 准入",
++      "assertion_sha256": "5716c46c097edeba15b29d7a6b8583aaf872f3461da496eae72b85ee0ae7f147",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "ARCH_A53"
++      ],
++      "conditional_proof_classes": [
++        "ARCH_A53"
++      ]
++    },
++    {
++      "id": "V302-VM04",
++      "source_module": "F15",
++      "introduced_in": "v0.30.2",
++      "title": "host 设备与故障",
++      "assertion_sha256": "0b5048018eef05d4f254f1a37799dc615d9260431d07bfad71eff768699b0c0a",
++      "declared_proof_classes": [
++        "RUNTIME_QEMU",
++        "STATIC_EL1",
++        "MODEL_CHECK",
++        "ARCH_A53"
++      ],
++      "conditional_proof_classes": [
++        "ARCH_A53"
++      ]
++    }
++  ]
++}
+diff --git a/tools/reconcile_v0302_proof_review.py b/tools/reconcile_v0302_proof_review.py
+new file mode 100644
+index 0000000..e0853cd
+--- /dev/null
++++ b/tools/reconcile_v0302_proof_review.py
+@@ -0,0 +1,255 @@
++#!/usr/bin/env python3
++"""Review-only F15 proof reconciliation; never a TestRegistry or gate verdict."""
++import argparse
++from collections import Counter
++from io import BytesIO
++import json
++from pathlib import Path
++import re
++import subprocess
++import sys
++import xml.etree.ElementTree as ET
++from zipfile import ZipFile
++
++from . import verify_v0302_design_custody as custody
++from . import verify_v020_g0_freeze as historical
++from .verify_v0199_verdicts import STABLE_CASES, strict_json
++
++HEADER = ["全部运行ID", "STATIC_EL1", "ARCH_A53（G5专用）", "MODEL_CHECK"]
++CLASSES = ("STATIC_EL1", "ARCH_A53", "MODEL_CHECK")
++DESIGN_SOURCE = "c6c50c6ef227f4a54a08c4cc1ed51a524ca38b07"
++DIRECT_SOURCE = "37599d65c8f9a9deb98c39bc001d4713a56d094d"
++DIRECT_SOURCE_ROOT = Path("CyxiaOS_V0.30.1_模块化设计文档")
++LEGACY_LOCK_SHA256 = "c96d3bfcb006436eb9f10778dee23baf3860905dffeb9ad29624d927fc8afe2b"
++M14_SOURCE = "55c28a93df085dc74eea465e11a748a06adeb569"
++M14_INVENTORY_SHA256 = "78d79b0933f23433c105a03f6fcbdb121059ad8459834ab6ce6832edc507ac53"
++require = custody.require
++
++
++def expand(expr):
++    if expr == "—":
++        return set()
++    result = set()
++    for part in expr.split(","):
++        match = re.fullmatch(r"([PFMNDSJAEH])(\d{2})(?:–([PFMNDSJAEH])(\d{2}))?", part)
++        require(match is not None, "invalid stable ID expression: " + part)
++        family, low, last_family, high = match.groups()
++        lo, hi = int(low), int(high or low)
++        require(0 < lo <= hi and last_family in (None, family), "invalid stable ID range")
++        ids = {f"{family}{n:02d}" for n in range(lo, hi + 1)}
++        require(not result & ids, "duplicate stable ID in range")
++        result.update(ids)
++    return result
++
++
++def stable_proofs(rows, expected):
++    require(rows and rows[0] == HEADER, "unknown F15 proof table header")
++    result = {}
++    for row in rows[1:]:
++        require(len(row) == 4, "invalid F15 proof table width")
++        ids = expand(row[0])
++        subsets = [expand(cell) for cell in row[1:]]
++        require(ids and not ids & result.keys() and all(s <= ids for s in subsets),
++                "duplicate or cross-row proof ID")
++        for test in ids:
++            result[test] = {"RUNTIME_QEMU"} | {c for c, s in zip(CLASSES, subsets) if test in s}
++    require(result.keys() == expected, "F15 stable proof identities differ from mapping")
++    return result
++
++
++def legacy_proofs(raw):
++    obj = strict_json(raw)
++    require(obj["schema"] == "cyxia-v0199-required-proof-inventory/v1", "invalid legacy inventory schema")
++    require(type(obj["required_ids"]) is int and obj["required_ids"] == len(obj["cases"]) == len(STABLE_CASES),
++            "invalid legacy inventory count")
++    result = {}
++    for case in obj["cases"]:
++        test, numeric = case["id"], case["test_id"]
++        require(type(numeric) is int and STABLE_CASES.get(numeric) == test and test not in result,
++                "duplicate or mismatched legacy test identity")
++        g4, g5 = case["g4_required"], case["g5_additional"]
++        require(isinstance(g4, list) and g4.count("RUNTIME_QEMU") == 1
++                and all(c in ("RUNTIME_QEMU", "STATIC_EL1", "MODEL_CHECK") for c in g4)
++                and len(g4) == len(set(g4)) and g5 in ([], ["ARCH_A53"]), "invalid legacy proof classes")
++        result[test] = set(g4 + g5)
++    require(result.keys() == set(STABLE_CASES.values()), "legacy ID set mismatch")
++    return result
++
++
++def differences(design, legacy):
++    require(design.keys() == legacy.keys(), "proof review identity mismatch")
++    return [{"id": test, "design_missing_in_legacy": sorted(design[test] - legacy[test]),
++             "legacy_additional_preserve": sorted(legacy[test] - design[test])}
++            for test in sorted(design) if design[test] != legacy[test]]
++
++
++def historical_preservation_review(design, legacy, direct_source):
++    test, proof = "M14", "ARCH_A53"
++    return [{"id": test, "proof_class": proof,
++             "source_commit": M14_SOURCE,
++             "source_inventory_sha256": M14_INVENTORY_SHA256,
++             "inventory_status": "PRESENT_PENDING_REVIEW" if proof in legacy[test]
++                                 else "MISSING_PENDING_REVIEW",
++             "design_table_lists_proof": proof in design[test],
++             "v0301_direct_source_table_lists_proof": proof in direct_source[test],
++             "source_attribution_status": "REVIEW_REQUIRED"}]
++
++
++def historical_lock(root):
++    raw = (root / historical.LOCK).read_bytes()
++    require(custody.digest(raw) == LEGACY_LOCK_SHA256, "unapproved historical lock identity")
++    lock = strict_json(raw)
++    require(lock["schema"] == "cyxia-v020-g0-baseline-lock/v1", "unknown historical lock")
++    digest = historical.freeze_digest(lock["sources"])
++    require(digest == lock["baseline_sha256"]
++            and lock["security_tracks"] == dict.fromkeys(historical.TRACKS, digest), "inconsistent historical lock")
++    return lock
++
++
++def source_differences(locked, observed):
++    return [{"path": p, "locked": locked.get(p), "observed": observed.get(p)}
++            for p in sorted(observed.keys() | locked.keys()) if observed.get(p) != locked.get(p)]
++
++
++def historical_sources(root):
++    lock = historical_lock(root)
++    observed = historical.source_hashes(lambda path: (root / path).read_bytes())
++    return {"source_commit": lock["source_commit"], "baseline_sha256": lock["baseline_sha256"],
++            "observed_baseline_sha256": historical.freeze_digest(observed),
++            "source_digest_differences": source_differences(lock["sources"], observed)}
++
++
++def node_text(node):
++    return "".join(t.text or "" for t in node.findall(".//w:t", custody.NS))
++
++
++def proof_table(raw, expected):
++    with ZipFile(BytesIO(raw)) as archive:
++        body = ET.fromstring(archive.read("word/document.xml")).find("w:body", custody.NS)
++    require(body is not None, "missing F15 document body")
++    tables = [[[node_text(c) for c in r.findall("w:tc", custody.NS)] for r in t.findall("w:tr", custody.NS)]
++              for t in body.findall(".//w:tbl", custody.NS)]
++    matches = [table for table in tables if table and table[0] == HEADER]
++    require(len(matches) == 1, "ambiguous F15 proof table")
++    return stable_proofs(matches[0], expected), [node_text(p) for p in body.findall(".//w:p", custody.NS)]
++
++
++def explicit_revisions(paragraphs, expected):
++    revision = [p for p in paragraphs if "以上 semantic_revision=v0.30.2" in p]
++    require(len(revision) == 1, "ambiguous F15 semantic revision declaration")
++    revised = set(re.findall(r"\b[AEJ]\d{2}\b", revision[0].split("以上 semantic_revision=")[0]))
++    require(revised and revised <= expected, "invalid explicit semantic revision IDs")
++    return revised, custody.digest(revision[0].encode())
++
++
++def git_object(root, kind, name):
++    checked = subprocess.run(
++        ["git", "-C", str(root), "cat-file", kind, name], capture_output=True, check=False
++    )
++    require(checked.returncode == 0, f"missing or invalid local Git {kind}: {name}")
++    return checked.stdout
++
++
++def review_reference_commits(root, development_commit, mapping):
++    require(re.fullmatch(r"[0-9a-f]{40}", development_commit), "development commit must be a full Git SHA")
++    require(git_object(root, "-t", development_commit).strip() == b"commit",
++            "development SHA does not name a commit")
++    package_manifest = f"{custody.DESIGN}/{custody.MANIFEST}"
++    manifest_at_source = git_object(root, "blob", f"{DESIGN_SOURCE}:{package_manifest}")
++    require(custody.digest(manifest_at_source) == custody.MANIFEST_SHA256
++            and git_object(root, "tree", f"{DESIGN_SOURCE}:{custody.DESIGN}")
++            == git_object(root, "tree", f"{custody.DESIGN_COMMIT}:{custody.DESIGN}"),
++            "design source and merge package differ")
++    payloads = custody.parse_manifest(manifest_at_source)
++    for path, sha256 in payloads.items():
++        raw = git_object(root, "blob", f"{DESIGN_SOURCE}:{custody.DESIGN}/{path}")
++        require(custody.digest(raw) == sha256, f"design source payload differs: {path}")
++    for document in mapping["documents"]:
++        path = DIRECT_SOURCE_ROOT / document["docx_path"]
++        raw = git_object(root, "blob", f"{DIRECT_SOURCE}:{path}")
++        require(custody.digest(raw) == document["source_sha256"],
++                f"{document['module']}: direct source DOCX differs")
++    lock = historical_lock(root)
++    frozen = historical.source_hashes(
++        lambda path: git_object(root, "blob", f"{lock['source_commit']}:{path}")
++    )
++    require(frozen == lock["sources"], "historical source commit disagrees with its frozen lock")
++    r11_raw = git_object(root, "blob", f"{M14_SOURCE}:{historical.INVENTORY}")
++    require(custody.digest(r11_raw) == M14_INVENTORY_SHA256, "R11 proof inventory digest mismatch")
++    original = legacy_proofs(git_object(root, "blob", f"{M14_SOURCE}^:{historical.INVENTORY}"))
++    added = legacy_proofs(r11_raw)
++    r11_delta = differences(added, original)
++    require(r11_delta == [{"id": "M14", "design_missing_in_legacy": ["ARCH_A53"],
++                           "legacy_additional_preserve": []}], "unexpected R11 proof changes")
++    observed = historical.source_hashes(
++        lambda path: git_object(root, "blob", f"{development_commit}:{path}")
++    )
++    development_inventory = legacy_proofs(
++        git_object(root, "blob", f"{development_commit}:{historical.INVENTORY}")
++    )
++    development_changes = [
++        {"id": row["id"], "added": row["design_missing_in_legacy"],
++         "removed": row["legacy_additional_preserve"]}
++        for row in differences(development_inventory, original)
++    ]
++    return {"status": "GIT_OBJECTS_VERIFIED", "development_commit": development_commit,
++            "design_source_payloads": len(payloads),
++            "direct_source_path": DIRECT_SOURCE_ROOT.as_posix(),
++            "direct_source_documents": len(mapping["documents"]),
++            "frozen_source_commit": lock["source_commit"],
++            "development_common_sha256": historical.freeze_digest(observed),
++            "frozen_common_sha256": lock["baseline_sha256"],
++            "development_source_digest_differences": source_differences(frozen, observed),
++            "development_proof_differences_from_r11_parent": development_changes,
++            "r11_introduced_proofs": [{"id": "M14", "proof_class": "ARCH_A53"}]}
++
++
++def report(root, development_commit=None):
++    verified = custody.review(root)
++    package = root / custody.DESIGN
++    mapping = strict_json((package / custody.ATTACH / "文档映射.json").read_bytes())
++    expected = {i.removeprefix("SEC-") for i in mapping["original_stable_test_ids"]}
++    require(expected == set(STABLE_CASES.values()), "historical and mapped stable identities differ")
++    f15 = next(d for d in mapping["documents"] if d["module"] == "F15")
++    raw = (package / f15["docx_path"]).read_bytes()
++    design, paragraphs = proof_table(raw, expected)
++    direct_source, _ = proof_table((root / f15["source_path"]).read_bytes(), expected)
++    revised, revision_digest = explicit_revisions(paragraphs, expected)
++    changed_rows = {i for i, row in custody.stable_matrix_rows(root, package, mapping).items()
++                    if row[1] == "修订断言"}
++    require(revised <= changed_rows, "explicitly revised ID has no revised matrix assertion")
++    legacy_raw = (root / historical.INVENTORY).read_bytes()
++    legacy = legacy_proofs(legacy_raw)
++    return {"kind": "REVIEW_ONLY_NOT_FROZEN", "design_commit": verified["design_commit"],
++            "design_source_commit": DESIGN_SOURCE, "direct_source_commit": DIRECT_SOURCE,
++            "manifest_sha256": verified["manifest_sha256"], "f15_sha256": custody.digest(raw),
++            "historical_inventory_sha256": custody.digest(legacy_raw),
++            "historical_lock_review": historical_sources(root), "stable_ids": len(design),
++            "stable_design_counts": dict(sorted(Counter(c for s in design.values() for c in s).items())),
++            "explicit_revision_v0302_ids": sorted(revised),
++            "revision_source_paragraph_sha256": revision_digest,
++            "stable_matrix_revised_rows": verified["stable_revised_rows"],
++            "revised_rows_without_explicit_revision": sorted(changed_rows - revised),
++            "legacy_discrepancies": differences(design, legacy),
++            "historical_preservation_review": historical_preservation_review(design, legacy, direct_source),
++            "reference_review": (review_reference_commits(root, development_commit, mapping)
++                                 if development_commit else {"status": "NOT_COMPARED"}),
++            "new_id_count": verified["new_test_ids"], "conditional_arch_rows": verified["conditional_arch_rows"],
++            "G0": "REVIEW_PENDING", "G1": "NOT_READY", "verdicts_created": 0}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--development-commit", help="Compare an exact, locally present development Git commit")
++    args = parser.parse_args()
++    try:
++        result = report(Path(__file__).resolve().parents[1], args.development_commit)
++        print(json.dumps(result, ensure_ascii=False, indent=2))
++    except (ValueError, KeyError, TypeError, OSError, ET.ParseError) as exc:
++        print(f"proof review rejected: {exc}", file=sys.stderr)
++        return 1
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tools/test_reconcile_v0302_proof_review.py b/tools/test_reconcile_v0302_proof_review.py
+new file mode 100644
+index 0000000..520c2b0
+--- /dev/null
++++ b/tools/test_reconcile_v0302_proof_review.py
+@@ -0,0 +1,123 @@
++import json
++from pathlib import Path
++import unittest
++from unittest.mock import patch
++
++from tools import reconcile_v0302_proof_review as r
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++class ProofReview(unittest.TestCase):
++    def test_exact_design_and_current_legacy_delta(self):
++        result = r.report(ROOT)
++        self.assertEqual(result["kind"], "REVIEW_ONLY_NOT_FROZEN")
++        self.assertEqual(result["stable_ids"], 127)
++        self.assertEqual(result["new_id_count"], 32)
++        self.assertEqual(result["conditional_arch_rows"], ["V302-VM03", "V302-VM04"])
++        self.assertEqual(result["stable_design_counts"], {"ARCH_A53": 26, "MODEL_CHECK": 84,
++                                                         "RUNTIME_QEMU": 127, "STATIC_EL1": 51})
++        legacy = r.legacy_proofs((ROOT / r.historical.INVENTORY).read_bytes())
++        # The legacy inventory is allowed to evolve through approved review;
++        # its additional physical obligation must never disappear from this report.
++        if "ARCH_A53" in legacy["M14"]:
++            self.assertIn({"id": "M14", "design_missing_in_legacy": sorted(
++                {"RUNTIME_QEMU", "STATIC_EL1", "MODEL_CHECK"} - legacy["M14"]),
++                "legacy_additional_preserve": ["ARCH_A53"]}, result["legacy_discrepancies"])
++        self.assertEqual(result["historical_lock_review"], r.historical_sources(ROOT))
++        self.assertEqual(result["stable_matrix_revised_rows"], 39)
++        self.assertEqual(result["explicit_revision_v0302_ids"], [
++            "A01", "A02", "A03", "A04", "A09", "A11", "A15", "A16",
++            "E03", "E07", "E13", "E14", "J01", "J07", "J10", "J13"])
++        self.assertEqual(len(result["revised_rows_without_explicit_revision"]), 23)
++        self.assertIn("SEC-M14", result["revised_rows_without_explicit_revision"])
++        self.assertEqual((result["G0"], result["G1"], result["verdicts_created"]), ("REVIEW_PENDING", "NOT_READY", 0))
++
++    def test_historical_m14_removal_remains_visible(self):
++        inventory = ROOT / r.historical.INVENTORY
++        obj = json.loads(inventory.read_bytes())
++        next(c for c in obj["cases"] if c["id"] == "M14")["g5_additional"] = []
++        changed = json.dumps(obj).encode()
++        read_bytes = Path.read_bytes
++        def read_with_missing_m14(path):
++            return changed if path == inventory else read_bytes(path)
++        with patch.object(Path, "read_bytes", read_with_missing_m14):
++            result = r.report(ROOT)
++        self.assertEqual(result["historical_inventory_sha256"], r.custody.digest(changed))
++        record = result["historical_preservation_review"][0]
++        self.assertEqual(record["id"], "M14")
++        self.assertEqual(record["proof_class"], "ARCH_A53")
++        self.assertEqual(record["inventory_status"], "MISSING_PENDING_REVIEW")
++        self.assertEqual(record["source_commit"], "55c28a93df085dc74eea465e11a748a06adeb569")
++        self.assertEqual(record["design_table_lists_proof"], False)
++        self.assertEqual((result["G0"], result["G1"], result["verdicts_created"]),
++                         ("REVIEW_PENDING", "NOT_READY", 0))
++
++    def test_historical_m14_present_is_not_approval(self):
++        inventory = ROOT / r.historical.INVENTORY
++        obj = json.loads(inventory.read_bytes())
++        next(c for c in obj["cases"] if c["id"] == "M14")["g5_additional"] = ["ARCH_A53"]
++        changed = json.dumps(obj).encode()
++        read_bytes = Path.read_bytes
++        with patch.object(Path, "read_bytes", lambda p: changed if p == inventory else read_bytes(p)):
++            result = r.report(ROOT)
++        record = result["historical_preservation_review"][0]
++        self.assertEqual(record["inventory_status"], "PRESENT_PENDING_REVIEW")
++        self.assertEqual(record["design_table_lists_proof"], False)
++        self.assertFalse(record["v0301_direct_source_table_lists_proof"])
++        self.assertEqual(record["source_inventory_sha256"],
++                         "78d79b0933f23433c105a03f6fcbdb121059ad8459834ab6ce6832edc507ac53")
++        self.assertEqual(record["source_attribution_status"], "REVIEW_REQUIRED")
++
++    def test_rewritten_historical_lock_cannot_anchor_a_review(self):
++        lock = ROOT / r.historical.LOCK
++        proposed = json.loads(lock.read_bytes())
++        proposed["source_commit"] = "1" * 40
++        # The previous verifier accepted the internal hash while its source
++        # attribution came from a replaced lock file.
++        self.assertEqual(r.historical.freeze_digest(proposed["sources"]), proposed["baseline_sha256"])
++        read_bytes = Path.read_bytes
++        with patch.object(Path, "read_bytes", lambda p: json.dumps(proposed).encode()
++                          if p == lock else read_bytes(p)):
++            with self.assertRaisesRegex(ValueError, "historical lock identity"):
++                r.historical_sources(ROOT)
++
++    def test_reference_requires_an_exact_commit_object(self):
++        with self.assertRaisesRegex(ValueError, "full Git SHA"):
++            r.review_reference_commits(ROOT, "457fe3f2", {})
++        with patch.object(r, "git_object", return_value=b"tag\n"):
++            with self.assertRaisesRegex(ValueError, "does not name a commit"):
++                r.review_reference_commits(ROOT, "1" * 40, {})
++
++    def test_range_and_row_identity(self):
++        self.assertEqual(r.expand("A01–A03,A15"), {"A01", "A02", "A03", "A15"})
++        for expr in ("A00", "A03–A01", "A01–E03", "A01,A01", "A1", "X01", "A01–A02,A02"):
++            with self.subTest(expr=expr), self.assertRaises(ValueError):
++                r.expand(expr)
++        valid = [r.HEADER, ["A01", "A01", "—", "—"]]
++        self.assertEqual(r.stable_proofs(valid, {"A01"}), {"A01": {"STATIC_EL1", "RUNTIME_QEMU"}})
++        for rows, expected in ((valid, {"A02"}), (valid + [valid[1]], {"A01"}),
++                               ([r.HEADER, ["A01", "A02", "—", "—"]], {"A01"})):
++            with self.subTest(rows=rows), self.assertRaises(ValueError):
++                r.stable_proofs(rows, expected)
++
++    def test_legacy_identity_and_class_misbindings(self):
++        raw = (ROOT / r.historical.INVENTORY).read_bytes()
++        for field, value in (("test_id", 65538), ("test_id", True), ("id", "P02"),
++                             ("g4_required", ["ARCH_A53", "RUNTIME_QEMU"]),
++                             ("g5_additional", ["STATIC_EL1"]),
++                             ("g4_required", ["RUNTIME_QEMU", "RUNTIME_QEMU"])):
++            obj = json.loads(raw)
++            obj["cases"][0][field] = value
++            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
++                r.legacy_proofs(json.dumps(obj).encode())
++        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
++            r.legacy_proofs(raw.replace(b'"required_ids": 127,', b'"required_ids": 127, "required_ids": 127,'))
++
++    def test_differences_preserve_both_directions(self):
++        design = {"M14": {"RUNTIME_QEMU", "STATIC_EL1"}}
++        legacy = {"M14": {"RUNTIME_QEMU", "ARCH_A53"}}
++        self.assertEqual(r.differences(design, legacy), [{"id": "M14", "design_missing_in_legacy": ["STATIC_EL1"],
++                                                        "legacy_additional_preserve": ["ARCH_A53"]}])
++        with self.assertRaises(ValueError):
++            r.differences(design, {})
+diff --git a/tools/test_verify_v0302_test_registry_candidate.py b/tools/test_verify_v0302_test_registry_candidate.py
+new file mode 100644
+index 0000000..04432e9
+--- /dev/null
++++ b/tools/test_verify_v0302_test_registry_candidate.py
+@@ -0,0 +1,103 @@
++import copy
++import json
++from pathlib import Path
++import unittest
++from unittest.mock import patch
++
++from tools import verify_v0302_test_registry_candidate as registry
++
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++class TestRegistryCandidate(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.raw = (ROOT / registry.CANDIDATE).read_bytes()
++        cls.document = registry.verify(ROOT, cls.raw)
++        cls.rows = {case["id"]: case for case in cls.document["cases"]}
++
++    def test_exact_declared_cases_and_legacy_aliases(self):
++        self.assertEqual(len(self.rows), 159)
++        legacy = [case for case in self.rows.values() if "legacy_v4_test_id" in case]
++        self.assertEqual(len(legacy), 127)
++        self.assertEqual(len({case["legacy_v4_test_id"] for case in legacy}), 127)
++        added = [case for case in self.rows.values() if case["id"].startswith("V302-")]
++        self.assertEqual(len(added), 32)
++        self.assertTrue(all("legacy_v4_test_id" not in case for case in added))
++        self.assertEqual(self.document["G1"], "NOT_READY")
++        self.assertEqual(self.document["runtime_status"], "NOT_RUN")
++
++    def test_pending_m14_revision_and_conditional_architecture(self):
++        explicit = [case for case in self.rows.values() if case.get("semantic_revision") == "v0.30.2"]
++        pending = [case for case in self.rows.values() if case.get("assertion_changed")
++                   and case["semantic_revision"] is None]
++        self.assertEqual((len(explicit), len(pending)), (16, 23))
++        self.assertIsNone(self.rows["SEC-M14"]["semantic_revision"])
++        self.assertNotIn("ARCH_A53", self.rows["SEC-M14"]["declared_proof_classes"])
++        self.assertIn("ARCH_A53", self.rows["V302-VM03"]["conditional_proof_classes"])
++        self.assertIn("ARCH_A53", self.rows["V302-VM04"]["conditional_proof_classes"])
++        self.assertIn("ARCH_A53", self.rows["V302-SEC02"]["declared_proof_classes"])
++        self.assertEqual(self.rows["V302-SEC02"]["conditional_proof_classes"], [])
++        self.assertEqual(self.document["pending_historical_proofs"][0]["id"], "SEC-M14")
++
++    def test_known_source_keeps_historical_obligation_pending(self):
++        lock = registry.review.historical_lock(ROOT)
++        inventory_path = registry.review.historical.INVENTORY
++        observed = self.document["legacy_inventory_sha256"]
++        record = self.document["pending_historical_proofs"][0]
++        self.assertEqual(record["source_attribution_status"], "REVIEW_REQUIRED")
++        if observed == registry.review.M14_INVENTORY_SHA256:
++            self.assertEqual(record["inventory_status"], "PRESENT_PENDING_REVIEW")
++            self.assertEqual(registry.review.historical_sources(ROOT)["source_digest_differences"], [
++                {"path": inventory_path, "locked": lock["sources"][inventory_path],
++                 "observed": observed}])
++        else:
++            self.assertEqual(observed, lock["sources"][inventory_path])
++            self.assertEqual(record["inventory_status"], "MISSING_PENDING_REVIEW")
++        self.assertEqual((self.document["G0"], self.document["G1"],
++                          self.document["runtime_status"]), ("REVIEW_PENDING", "NOT_READY", "NOT_RUN"))
++
++    def test_unrelated_historical_source_drift_is_rejected(self):
++        path = ROOT / registry.review.historical.BASELINE
++        changed = path.read_bytes() + b"\n"
++        read_bytes = Path.read_bytes
++        with patch.object(Path, "read_bytes", lambda p: changed if p == path else read_bytes(p)):
++            with self.assertRaisesRegex(ValueError, "requires? reconciliation"):
++                registry.build_registry(ROOT)
++
++    def test_mutated_candidate_can_neither_declare_approval_nor_change_case_identity(self):
++        for change in ("runtime", "wire_id", "conditional", "semantic_revision", "delete", "boolean"):
++            document = copy.deepcopy(self.document)
++            rows = {case["id"]: case for case in document["cases"]}
++            if change == "runtime":
++                document["runtime_status"] = "PASS"
++            elif change == "wire_id":
++                rows["V302-UT01"]["legacy_v4_test_id"] = rows["A01"]["legacy_v4_test_id"]
++            elif change == "conditional":
++                rows["V302-VM03"]["conditional_proof_classes"] = []
++            elif change == "semantic_revision":
++                rows["SEC-M14"]["semantic_revision"] = "v0.30.2"
++            elif change == "delete":
++                document["cases"].remove(rows["A01"])
++            else:
++                rows["A01"]["assertion_changed"] = 1
++            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "candidate differs"):
++                registry.verify(ROOT, json.dumps(document).encode())
++
++    def test_duplicate_header_and_replaced_historical_inventory_are_rejected(self):
++        duplicate = self.raw.replace(b'"G1": "NOT_READY",', b'"G1": "NOT_READY", "G1": "READY",', 1)
++        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
++            registry.verify(ROOT, duplicate)
++        path = ROOT / registry.review.historical.INVENTORY
++        obj = json.loads(path.read_bytes())
++        next(c for c in obj["cases"] if c["id"] == "M14")["g5_additional"] = ["ARCH_A53"]
++        changed = json.dumps(obj).encode()
++        read_bytes = Path.read_bytes
++        with patch.object(Path, "read_bytes", lambda p: changed if p == path else read_bytes(p)):
++            with self.assertRaisesRegex(ValueError, "historical inventory differs"):
++                registry.verify(ROOT, self.raw)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/verify_v0302_test_registry_candidate.py b/tools/verify_v0302_test_registry_candidate.py
+new file mode 100644
+index 0000000..7244c39
+--- /dev/null
++++ b/tools/verify_v0302_test_registry_candidate.py
+@@ -0,0 +1,137 @@
++#!/usr/bin/env python3
++"""Project and verify the F15 text test registry candidate."""
++
++import argparse
++import json
++from pathlib import Path
++import re
++import sys
++
++from . import reconcile_v0302_proof_review as review
++from . import verify_v0302_design_custody as custody
++from .verify_v0199_verdicts import STABLE_CASES, strict_json
++
++CANDIDATE = Path("docs/design/v0.30.2-test-registry-candidate.json")
++CLASSES = {"Q": "RUNTIME_QEMU", "S": "STATIC_EL1", "M": "MODEL_CHECK", "A": "ARCH_A53"}
++DECLARATION = re.compile(r"适用证明：([SQMA、]+)(（能力适用时）)?。")
++
++
++def new_cases(paragraphs, expected):
++    cases = {}
++    for index, paragraph in enumerate(paragraphs):
++        test_id, _, title = paragraph.partition(" ")
++        if test_id not in expected:
++            continue
++        custody.require(title and test_id not in cases and index + 1 < len(paragraphs),
++                        f"{test_id}: ambiguous test declaration")
++        assertion = paragraphs[index + 1]
++        declaration = DECLARATION.match(assertion)
++        custody.require(declaration is not None, f"{test_id}: missing proof declaration")
++        cases[test_id] = {
++            "id": test_id,
++            "source_module": "F15",
++            "introduced_in": "v0.30.2",
++            "title": title,
++            "assertion_sha256": custody.digest(assertion.encode("utf-8")),
++            "declared_proof_classes": [CLASSES[label] for label in declaration[1].split("、")],
++            "conditional_proof_classes": ["ARCH_A53"] if declaration[2] else [],
++        }
++    custody.require(cases.keys() == expected, "new case declaration set differs")
++    return cases
++
++
++def build_registry(root):
++    verified = custody.review(root)
++    package = root / custody.DESIGN
++    mapping = strict_json((package / custody.ATTACH / "文档映射.json").read_bytes())
++    f15 = next(document for document in mapping["documents"] if document["module"] == "F15")
++    f15_bytes = (package / f15["docx_path"]).read_bytes()
++    expected_legacy = set(STABLE_CASES.values())
++    declared, paragraphs = review.proof_table(f15_bytes, expected_legacy)
++    explicit, revision_digest = review.explicit_revisions(paragraphs, expected_legacy)
++    direct_source, _ = review.proof_table((root / f15["source_path"]).read_bytes(), expected_legacy)
++    old_inventory = (root / review.historical.INVENTORY).read_bytes()
++    old_inventory_digest = custody.digest(old_inventory)
++    lock = review.historical_lock(root)
++    inventory_path = review.historical.INVENTORY
++    frozen_digest = lock["sources"][inventory_path]
++    custody.require(old_inventory_digest in (frozen_digest, review.M14_INVENTORY_SHA256),
++                    "historical inventory differs from the frozen V0.20 or recorded R11 source")
++    legacy = review.legacy_proofs(old_inventory)
++    observed = review.historical.source_hashes(
++        lambda path: old_inventory if path == inventory_path else (root / path).read_bytes()
++    )
++    delta = review.source_differences(lock["sources"], observed)
++    if old_inventory_digest == frozen_digest:
++        custody.require(not delta and legacy == declared,
++                        "frozen historical sources or proof declarations require reconciliation")
++    else:
++        # R11 added M14 ARCH_A53. Preserve that obligation in the pending
++        # review record without approving it, changing the old lock, or
++        # silently accepting any other drift in historical sources.
++        custody.require(delta == [{"path": inventory_path, "locked": frozen_digest,
++                                  "observed": review.M14_INVENTORY_SHA256}]
++                        and review.differences(declared, legacy) == [
++                            {"id": "M14", "design_missing_in_legacy": [],
++                             "legacy_additional_preserve": ["ARCH_A53"]}],
++                        "recorded R11 source or proof delta requires reconciliation")
++    old_numbers = {name: number for number, name in STABLE_CASES.items()}
++    cases = {}
++    for test_id, row in custody.stable_matrix_rows(root, package, mapping).items():
++        legacy_name = test_id.removeprefix("SEC-")
++        cases[test_id] = {
++            "id": test_id,
++            "source_module": row[0],
++            "legacy_v4_test_id": old_numbers[legacy_name],
++            "assertion_changed": row[1] == "修订断言",
++            "semantic_revision": "v0.30.2" if legacy_name in explicit else None,
++            "assertion_sha256": custody.digest(row[3].encode("utf-8")),
++            "declared_proof_classes": sorted(declared[legacy_name]),
++        }
++    cases.update(new_cases(paragraphs, set(mapping["new_v302_test_ids"])))
++    pending = review.historical_preservation_review(declared, legacy, direct_source)
++    return {
++        "schema": "cyxia-v0302-test-registry-candidate/v1",
++        "status": "DRAFT",
++        "G0": "REVIEW_PENDING",
++        "G1": "NOT_READY",
++        "runtime_status": "NOT_RUN",
++        "design_commit": verified["design_commit"],
++        "design_manifest_sha256": verified["manifest_sha256"],
++        "f15_sha256": custody.digest(f15_bytes),
++        "explicit_revision_source_sha256": revision_digest,
++        "legacy_inventory_sha256": old_inventory_digest,
++        "pending_historical_proofs": [dict(row, id=f"SEC-{row['id']}") for row in pending],
++        "cases": [cases[test_id] for test_id in sorted(cases)],
++    }
++
++
++def verify(root, raw):
++    observed = strict_json(raw)
++    expected = build_registry(root)
++    # JSON separates integers from booleans, which compare equal in Python.
++    custody.require(json.dumps(observed, sort_keys=True) == json.dumps(expected, sort_keys=True),
++                    "test registry candidate differs from the verified F15 declarations")
++    return expected
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--check", action="store_true", help="Verify the checked-in registry candidate")
++    args = parser.parse_args()
++    root = Path(__file__).resolve().parents[1]
++    try:
++        if args.check:
++            verified = verify(root, (root / CANDIDATE).read_bytes())
++            print(json.dumps({"cases": len(verified["cases"]), "G1": verified["G1"],
++                              "runtime_status": verified["runtime_status"]}))
++        else:
++            print(json.dumps(build_registry(root), ensure_ascii=False, indent=2))
++    except (ValueError, OSError, KeyError, TypeError) as error:
++        print(f"test registry candidate rejected: {error}", file=sys.stderr)
++        return 1
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
