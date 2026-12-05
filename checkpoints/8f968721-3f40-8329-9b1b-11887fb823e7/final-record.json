@@ -1,0 +1,146 @@
+{
+  "run": "8f968721-3f40-8329-9b1b-11887fb823e7",
+  "previous_run": "9de5be7d-22a0-8332-a84f-564766ae6fab",
+  "stage": "END_REMOTE_READBACK",
+  "design": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verified_files": 37,
+  "docx": 16,
+  "tables": 131,
+  "docx_members": 432,
+  "design_tests": {
+    "exit": 0,
+    "passed": 15
+  },
+  "legacy_g0": {
+    "exit": 1,
+    "error": "normative source digest mismatch"
+  },
+  "dev": {
+    "head": "77a7c6903065be00f49b252e5000fd8daffc3400",
+    "tree": "af16912b5d8de668dd98386b7ee902d50ac8925d"
+  },
+  "target": {
+    "head": "2bdffcefd91e91c775c87b9fb04b454a352c02a1",
+    "tree": "84a2b51803d6c127e207705a41502153ec9cf5d6",
+    "common_ancestor": "b766934aa6c95e6955de7f2f68d037fe9a6c9687",
+    "observed_merges": [
+      {
+        "pr": 240,
+        "sha": "350c97ce681db3b19ca4a768ba364c187fe36013"
+      },
+      {
+        "pr": 241,
+        "sha": "a1f6904d4fd9d831847090601cf80c4fa5494e9e"
+      },
+      {
+        "pr": 243,
+        "sha": "d7da120a27af1747fb15ebe980160809a2d1db3b"
+      },
+      {
+        "pr": 244,
+        "sha": "2bdffcefd91e91c775c87b9fb04b454a352c02a1"
+      }
+    ],
+    "observed_merges_not_executed_this_run": true,
+    "artifact": 15915071289,
+    "artifact_sha256": "94bbd35d25e9c466723db01f4e180710784a1a30e99ecc7b03c5dabd980155d7",
+    "source_files": 3388,
+    "ci": 47477967422,
+    "ci_jobs": "4/4 success",
+    "timer_host": 24,
+    "arm_component_check": "success",
+    "x86_component_check": "success",
+    "native_target_raw": "NOT_RUN independent replay",
+    "a06_local_candidate_tree": "ded598007eda5b59a8ffe42651221b346796dd2f",
+    "a06_local_candidate_host": 10
+  },
+  "l1_merged": 0,
+  "l2_merged": 0,
+  "l3_new_closed": 0,
+  "observed_target_merges": 4,
+  "packages": [
+    {
+      "id": "R149-MAIN-A06-REGISTER-TURN-CUSTODY",
+      "pr": 239,
+      "previous_head": "4a960ebb1b6f384197b4a11490cb9ff63ab09784",
+      "previous_tree": "62abccbb43aab48b4c1f663574962f83c83b9e88",
+      "previous_ci": 47475826552,
+      "previous_ci_jobs": "7/7 success",
+      "source_artifact": 15914326273,
+      "arm_artifact": 15913812496,
+      "stock_artifact": 15913933795,
+      "host_artifact": 15913703473,
+      "source_files": 3446,
+      "native_capture": {
+        "events": 48,
+        "contexts": 6,
+        "exit": 0,
+        "replay_identical": true,
+        "scope": "register subcase only",
+        "formal": "NOT_RUN",
+        "runtime_truth_attested": false,
+        "sha256": "f701e604edd11565a12e50930bfdecd215c3387b57a94219ed5bf455d2ede949"
+      },
+      "f15_run": "d3867d89-eadc-8331-bb92-c6a8e3c539b8",
+      "transcript_diagnostic": {
+        "cases": 12,
+        "previous_incorrect_accepts": 7,
+        "corrected_rejects": 10,
+        "legal_accepts": 2,
+        "red_exit": 0,
+        "green_exit": 0,
+        "old_capture_cross_version_diagnostic_only": true,
+        "red_sha256": "bb51d3718a299e0fbb4acc6f6ae6d027d8b95c524e8979a5dce65f46c940c632",
+        "green_sha256": "fe56570b2d33b1c03491cb11cf0809cdf071cc5e19df62c6a33a955c40fea7a1",
+        "raw_log_commit": "27261076bf784a2aaf173d78f0b2237935e2cb00"
+      },
+      "head": "52c162e173f69237aad8bf6837048e7741b8b241",
+      "tree": "c599b9045d5e48c2447e43fa359735e2870e2013",
+      "merge_test": "3627008dbdd20b90785c34b0650c9fec9e5dd074",
+      "ci": 47481865774,
+      "ci_last": "exact-source and x86 success; host and ARM in progress; remaining not reported",
+      "patch_bytes": 7303,
+      "patch_sha256": "58556d4e7061bbf9d788e467bd0ed34c5792d621c82b09cd46c2e0819a13d1c5",
+      "full_pr_patch_record": "ef5c8aea8c8378395b4308842c962b7f71990f05",
+      "files": [
+        "tools/verify_v15_registers.py",
+        "tools/test_verify_v15_registers.py"
+      ],
+      "host": 10,
+      "extended_host": 14,
+      "state": "DRAFT_HOLD_NEW_CI",
+      "target_followup": "local patch only; exact target native capture required"
+    }
+  ],
+  "dispatch": {
+    "total": 85,
+    "edges": 66,
+    "new_effective": 0,
+    "age": "UNKNOWN",
+    "blob": "e2031b732b545b0cc3360d2f2686cf5789ffe554",
+    "h03_manifest_blob": "4440494a327a5ab039aa16e54bfc07092d7fafaa",
+    "h03_replay": "NOT_RUN"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "automation_settings_changed": false,
+  "limitations": [
+    "No new local QEMU execution; stock receipt verified offline using exact artifact binary, local libfdt and libslirp missing",
+    "No physical experiment or formal verdict",
+    "Target merges observed at run start; native target raw traces not independently replayed",
+    "New A06 transcript fix tested on prior capture with prior explicit source binding; exact new CI capture pending",
+    "No new specialist grants"
+  ],
+  "next": [
+    "Verify PR239 latest native capture and all CI; merge only after closure",
+    "Independent target A06 follow-up from actual target source, preserve evidence scope",
+    "Verify other target merges and prioritize F03/F12/F13 production obligations and dispatch"
+  ]
+}
