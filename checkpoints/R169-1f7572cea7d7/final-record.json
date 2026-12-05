@@ -1,0 +1,93 @@
+{
+  "package_id": "R169-MAIN-PTE-CROSS-LEAF-REPORT-01",
+  "run_id": null,
+  "prior_run_id": "b68f2475-b3f0-8330-a874-490544203c49",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_manifest_blob": "ae9b4b7d45387c96db328b8ff6c2355ce28fe402",
+  "design_scope": "Prior verified immutable original and OOXML extraction reused; current tree identity and manifest hash checked; no fresh DOCX or r2 freeze.",
+  "base": "64c4ceae2f9fefcff69b4f022d393edd44ed06e0",
+  "base_tree": "669bdf14805d5c6cca670d166010eb5a15741fac",
+  "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "pr": 260,
+  "draft": true,
+  "old_head": "9a7fa8a6ae2c4e88d261326a46c7607c936431ab",
+  "head": "1f7572cea7d7d257942ab0f2a0d2f83043f5a864",
+  "tree": "443a5c490521ce59739ba5020b8bec0d1d4029c9",
+  "merge_test_commit": "1f3c4c1ba844bceaef7cc921677df955edba490b",
+  "blob": "418ccf3d49417e5c1a2ea371cbd624da1173d648",
+  "patch": {
+    "path": "checkpoints/R169-1f7572cea7d7/cross-leaf-report.diff",
+    "commit": "5aa6623ae162246ca8f2599607dc36c3b1323ae3",
+    "bytes": 7193,
+    "sha256": "52f54408c765282c8130f5b65e51a65e29002ab77fe34460181bd44c4712d5e8"
+  },
+  "ci": {
+    "old_pr": 47563323393,
+    "old_push": 47563316737,
+    "old_status": "success",
+    "new_pr": 47568381629,
+    "new_push": 47568377114,
+    "new_jobs": {
+      "host": "in_progress",
+      "native-builds": "success",
+      "reference-registers": "in_progress"
+    }
+  },
+  "local": {
+    "archive": "CyxDev-R169-evidence.zip",
+    "bytes": 35540,
+    "sha256": "551e3607da58eb2aef1470ad4e3a1fb7067f6e5c2f01daab161f34cef872391b",
+    "archive_members": 16,
+    "internal_hashes_verified": 15,
+    "whole_archive_mirrored": false,
+    "toolchain_verified": 9,
+    "source_blobs_verified": 51,
+    "host_command": "cargo test --locked --offline --workspace",
+    "host_exit": 0,
+    "passed": 64,
+    "failed": 0,
+    "ignored": 0,
+    "scope": "isolated two-crate workspace, synthetic local lock",
+    "new_tests": 2,
+    "cross_leaf_scenarios": 48,
+    "boundary_cases": 5,
+    "mutation_exit": 101,
+    "target_command": "cargo check --locked --offline --target x86_64-unknown-none -p cyxia-arch-x86_64 --features runtime",
+    "target_exit": 0
+  },
+  "ledger": {
+    "packages": 90,
+    "edges": 68,
+    "assigned": 5,
+    "matching_private_refs": 0,
+    "new_grants": 0
+  },
+  "specialists": {
+    "enabled": 14,
+    "completed": 12,
+    "in_progress": 2,
+    "main_self_peek": "inaccessible"
+  },
+  "gates": {
+    "G0": "PENDING_REVIEW",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "L1_L2_L3_new": [
+    0,
+    0,
+    0
+  ],
+  "limits": [
+    "No caller activation; old ProcessSpace still drops partial effects.",
+    "No approved full-range work bound; observed counts are not identity, physical release, TLB/DMA or absence evidence.",
+    "No formal contract freeze, native or physical replay, product build, new verdict or merge.",
+    "No schedule or access changes."
+  ],
+  "next": "Verify exact CI, coordinate bounded caller and original allocation/redemption/UNKNOWN/exit settlement before activation; continue AR01/02 and G0/G1."
+}
