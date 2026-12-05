@@ -1,0 +1,91 @@
+{
+  "run_id": "f3d8fa4b-606c-8331-970a-3341e5b7bbe1",
+  "prior_run_id": "6f4b4b5f-c0a4-8324-aa01-a890d989bca7",
+  "date": "2026-12-05",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "files_verified": 37,
+    "docx_parsed": 16,
+    "subtree": "b0597f00bab7895db68380d684c5421d2db3a400"
+  },
+  "main_before": "ef8557739f8b6f2175cbd10bf3c3b3bb701f9d90",
+  "main_after": "de43abd53124072d9982f07933e881fc79f03398",
+  "main_tree": "258694ee2b5c90524a968a8c7b93597c0f45ef13",
+  "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "L1_new": 1,
+  "L2_new": 0,
+  "L3_new": 0,
+  "pr253": {
+    "merged": true,
+    "head": "1b487321ff5cac816c1a49e50eaecee105a50c18",
+    "ci": 47512363012,
+    "postmerge_ci": 47512766317,
+    "results": "2/2 success each",
+    "artifacts": [
+      15929329267,
+      15929219090,
+      15929711710,
+      15929404207
+    ],
+    "patch_commit": "44e3505239f5f7fc4623a10b32777f28a2a3277f",
+    "patch_sha256": "c9fd37b21e7c931b6d78099f05da860dff837bcd985738d59d1c170a0c3e4e14",
+    "patch_bytes": 100799,
+    "red_exit": 1,
+    "green_exit": 0,
+    "tests_current": 23,
+    "tests_frozen": 23,
+    "historical_g0_exit": 1
+  },
+  "pr250": {
+    "merged": false,
+    "draft": true,
+    "head": "907d569969f248b9c6e3537fa069bd0929b5098b",
+    "tree": "73466c578d6c80b2d9a08a2886e32c52e02fc0af",
+    "merge_test": "f5c5b86eed1abe4b292b70fbecf25c885925a7c5",
+    "files": 29,
+    "ci": 47513184612,
+    "last_observed": "in_progress",
+    "manifest_commit": "6569a296e44a9ce5697aca8047f7a27d8db172e6"
+  },
+  "prior_ci252": {
+    "run": 47507012930,
+    "result": "2/2 success",
+    "artifacts": [
+      15927760289,
+      15926928629
+    ]
+  },
+  "dispatch": {
+    "packages": 88,
+    "edges": 68,
+    "new_grants": 0,
+    "cpu": "reported completed; original patch and evidence unavailable to main; not consumed",
+    "ipc": "missing R82 manifest and logs",
+    "network": "not integrable"
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "V302 branch server protection not enabled; no access-control changes",
+    "no local Rust/Cargo/QEMU or new native runtime/physical proof",
+    "exact relevant source bytes and full tree manifest verified, not full mainline source reconstruction",
+    "PR250 reconstruction manifest not independent full patch",
+    "no specialist raw delivery consumed; queue ages not verified"
+  ],
+  "evidence_zip": {
+    "name": "CyxDev-R159-evidence.zip",
+    "bytes": 611481,
+    "sha256": "c06639aad62f52471dbb4f9b12bc011b77ca875f155050cf18513459e46b2f79",
+    "members": 21,
+    "private_full_zip_mirrored": false
+  },
+  "next": "Read PR250 exact CI and original native evidence; consume verified CPU candidate only after durable handoff; retain G0/G1 pending and close 23 semantic mappings; resume IPC/network and eligible production assignments."
+}
