@@ -1,0 +1,111 @@
+{
+  "observation_id": "R167-e105016f048f",
+  "actual_run_id": null,
+  "run_id_status": "main peek inaccessible; observation identifier not a run ID",
+  "date": "2026-12-05",
+  "package": "R167-MAIN-PTE-REVOKE-PROGRESS-01",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_files_verified": 37,
+  "docx_parsed": 16,
+  "base": "64c4ceae2f9fefcff69b4f022d393edd44ed06e0",
+  "base_tree": "669bdf14805d5c6cca670d166010eb5a15741fac",
+  "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "candidate": "e105016f048fd44a78da9b0a603c48acb633d642",
+  "candidate_tree": "77b4dba9ede727e6a5fb9890df5f72fc9da42c57",
+  "candidate_blob": "6f9b07745b061ebdc050d296f9072427131d8aa7",
+  "base_blob": "dc72ff3399a9f1822d8d51c8ee04b4376076c7d3",
+  "pr": 260,
+  "pr_test_commit": "77bce5a9765fd3520fce6d18b637fb9ee5e35908",
+  "status": "DRAFT",
+  "private_patch": {
+    "commit": "39a6ac17966266aca71cb215eebc37b87ada9c1c",
+    "path": "checkpoints/R167-e105016f048f/pr260-github.diff",
+    "bytes": 11888,
+    "sha256": "87ad86d3e241d776436baa2e130f116cf33c7d1ef10b3903353f50b73c1a37d5"
+  },
+  "local_evidence": {
+    "name": "CyxDev-R167-evidence.zip",
+    "bytes": 767922,
+    "sha256": "ad3809714e1888ffe592f22f0318be23dfc513018aee6537c11414b3035b3740",
+    "mirrored": false,
+    "source_scope": "51 exact source files + synthetic component workspace",
+    "local_patch": {
+      "bytes": 11794,
+      "sha256": "5cb00ca84dee1f867dddb8d404683388662979e7adf57e9611de9730d5a9bb65"
+    },
+    "baseline_passed": 57,
+    "red_exit": 101,
+    "green_passed": 60,
+    "green_exit": 0,
+    "x86_runtime_check_exit": 0,
+    "red_log_sha256": "430db5408323bc4e2efeaef0e68c487ccab0698ad4c53683db6cff02dcdc6c1b",
+    "green_log_sha256": "a8b19bc0a75d07f2488ee9f12b7e17594a92f8925ef8ded5861bb510beae1bd0"
+  },
+  "toolchain": {
+    "source_run": 46181405652,
+    "archives": [
+      15278195601,
+      15278156269,
+      15278061788,
+      15278056906,
+      15277982468,
+      15277892894,
+      15277573558,
+      15277068330,
+      15277043440
+    ],
+    "rust": "1.95.0",
+    "cargo": "1.95.0",
+    "tar_name": "CyxDev-R167-toolchain-custody.tar",
+    "bytes": 215633920,
+    "sha256": "105a9b1e6f4a159a011c782483d7c4af8ced4c087324ba16d488678c05ed4cdf",
+    "mirrored": false
+  },
+  "postmerge_ci": {
+    "run": 47551522186,
+    "conclusion": "success",
+    "artifacts": [
+      15945534391,
+      15946225931,
+      15946356203
+    ],
+    "rust_passed": 2802,
+    "rust_failed": 0,
+    "rust_ignored": 1,
+    "python_main": 163,
+    "python_inherited": 253,
+    "register_scope": "A06 subcase; full A06 not verified"
+  },
+  "candidate_ci": {
+    "pr": 47557756018,
+    "push": 47557719814,
+    "last_observed": "native-builds success; host and reference-registers in progress"
+  },
+  "ledger": {
+    "blob": "9c25e4a222ba32550405e7ad3a85804b829cd2e3",
+    "packages": 90,
+    "edges": 68,
+    "new_grants": 0
+  },
+  "L1_L2_L3_new": [
+    0,
+    0,
+    0
+  ],
+  "next_steps": [
+    "review partial-revoke producer contract and exact CI; no PTE count as physical release",
+    "main aggregate table runs and preserve UNKNOWN; physical original allocation/grant custody and exit phase/settlement remain blocked",
+    "AI authentic deterministic origin/accounting and historical verifier separation; do not edit overlapping #250 files blindly",
+    "retrieve specialist complete patch evidence; no summary promotion",
+    "G0/G1 and full native/physical acceptance remain open"
+  ],
+  "limits": [
+    "no complete product local tree, native or physical replay",
+    "r2 full independent verification pending",
+    "no formal contract freeze",
+    "main peek inaccessible; 14 specialists read",
+    "no new grant or schedule changes"
+  ]
+}
