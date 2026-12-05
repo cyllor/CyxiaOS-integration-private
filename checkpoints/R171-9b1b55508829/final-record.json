@@ -1,0 +1,131 @@
+{
+  "package_id": "R171-MAIN-PTE-WALK-FAIL-CLOSED-01",
+  "run_id": null,
+  "run_id_status": "main self peek inaccessible",
+  "observed_utc": "2026-12-05T23:07:15Z",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "payload_verified": 37,
+    "docx_parsed": 16,
+    "owner_refs": [
+      "F03 §9.1",
+      "F03 安3",
+      "F12 §3.2 and resource lifetime"
+    ],
+    "r2_full_independent_review": false
+  },
+  "branches": {
+    "l1": "64c4ceae2f9fefcff69b4f022d393edd44ed06e0",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "candidate": {
+    "pr": 260,
+    "old_head": "431da6eb3f131826bee0b3f1a86ec22fb9eca455",
+    "head": "9b1b55508829380aa2ec1a84f6e25b4eaabe436c",
+    "tree": "a93d520484e311cdad9fabbdb4d04f588ef28d97",
+    "merge_commit": "e12f2f70765f687f802058aa478b2b2085f2a36e",
+    "draft": true,
+    "path": "crates/arch-x86_64/src/space.rs",
+    "before_blob": "4f7b7a074f252b1a05574036ee032e231ec1f538",
+    "after_blob": "023d801b6bb36a4cc04e3ab31731ba2ae97ca314",
+    "patch_bytes": 6201,
+    "patch_sha256": "4941ca668ff3f15d9b3b8c88fa0b4d2499f2092bb61cd6736a0cb3af49ed2fac",
+    "patch_git_blob": "4ddefd79562ad2e016f2cdbbac62830b3fa00231",
+    "scope": "Reject present-but-unwalkable parent paths during PTE revocation; preserve prior actual clears. No ABI, release authority, or upper layer activation changes."
+  },
+  "local": {
+    "rust": "1.95.0",
+    "toolchain_archives_verified": 9,
+    "source_blobs_verified": 51,
+    "workspace": "isolated 2 crates, synthetic workspace and generated local lockfile",
+    "red": {
+      "exit": 101,
+      "passed": 9,
+      "failed": 2,
+      "sha256": "ec91c9a799a730df524ac88775245d8a866f477a20dd16f49f845c285538eb17"
+    },
+    "green": {
+      "exit": 0,
+      "passed": 68,
+      "failed": 0,
+      "ignored": 0,
+      "sha256": "5c7dc9616c407b4303dc8684d66cbd37998a8fa0c179ad6cd2aaa9bed1ffcdbd"
+    },
+    "target": {
+      "exit": 0,
+      "sha256": "69164f9289b24028e775c8abf84fd40a6eb210e539a6144ef9d02c1f487527b2"
+    },
+    "rustfmt_exit": 0,
+    "reverse_patch_check_exit": 0
+  },
+  "ci": {
+    "pr_run": 47579982522,
+    "push_run": 47579977737,
+    "jobs_success": 6,
+    "artifact_ids": [
+      15958285857,
+      15957986894,
+      15957699696
+    ],
+    "verified_raw_zip_count": 3,
+    "host_rust": [
+      2813,
+      0,
+      1
+    ],
+    "python": [
+      163,
+      253
+    ],
+    "capture_inventory_verified": 35,
+    "register_events": 48,
+    "reference_scope": "A06 register context subcase only",
+    "full_a06_verified": false,
+    "native_acceptance_status": "NOT_RUN",
+    "runtime_truth_attested": false
+  },
+  "custody": {
+    "historical_source_artifact": 15920876553,
+    "archive_sha256": "0b05a7108b9c8e255c5dd645f65df0f609106137e811d97850e16f32523c203c",
+    "reconstructed_tree": "6addc3a6a1c9bdec594ffca2e7d3e67e6f7e607f",
+    "historical_files": 3446,
+    "current_unchanged": 3092,
+    "changed_existing": 226,
+    "new": 50,
+    "deleted": 128,
+    "build_related_changed_or_new": 139,
+    "full_current_source_recovered": false
+  },
+  "ledger": {
+    "blob": "9c25e4a222ba32550405e7ad3a85804b829cd2e3",
+    "packages": 90,
+    "edges": 68,
+    "conditional": 5,
+    "matching_private_refs": 0,
+    "new_grants": 0
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "new_l1_l2_l3": [
+    0,
+    0,
+    0
+  ],
+  "limitations": [
+    "No caller wiring, cumulative authorized scan/alias budget, or allocation/redemption reconciliation",
+    "Host fault injection, not physical fault or release proof; no full-product local build or native/physical acceptance",
+    "Current public source tar direct download precondition failed; prior source recovered and verified instead",
+    "No complete new private specialist handoff",
+    "R170 local evidence not fully mirrored; R171 local logs/archives not fully mirrored",
+    "No task settings changes or protection changes"
+  ],
+  "next": "Close actual ProcessSpace/Heap custody contract and authorized work budget; consume complete specialist candidates when available. Retain draft and formal gate debt."
+}
