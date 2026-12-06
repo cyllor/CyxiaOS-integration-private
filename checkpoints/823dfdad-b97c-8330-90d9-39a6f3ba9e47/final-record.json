@@ -1,0 +1,121 @@
+{
+  "round": "R186",
+  "run_id": "823dfdad-b97c-8330-90d9-39a6f3ba9e47",
+  "previous_run": "05840c9d-4158-8325-98bb-856b35919cce",
+  "observed_execution_utc": "2026-12-06T14:05:54Z",
+  "last_success": "private candidate-schema v2 standard PR merged; exact final tree and tested blobs read back",
+  "design": {
+    "published": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "tree": "b7c22c2576a27fb7f3b1ba4d46f8f3d9755ce6c3",
+    "prior_verified_manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+    "prior_design_review": "R184/R185 immutable baseline reuse; no new DOCX or manifest hash verification asserted",
+    "linux": {
+      "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+      "read_error": "HTTP 422 No commit found for SHA",
+      "observed_merged_pr": 262,
+      "source": "SOURCE_PENDING",
+      "capability": "Proposed"
+    }
+  },
+  "public_refs": {
+    "L1": "1f570ace62ee41b7c8eb6e61dd907c7bc9072674",
+    "L1_tree": "c53afae738d0c5c9b8207f80af50f39f291a9c41",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ci": {
+    "run": 47651896955,
+    "head": "1f570ace62ee41b7c8eb6e61dd907c7bc9072674",
+    "status": "completed success",
+    "jobs": [
+      146089622475,
+      146089622733,
+      146090283620
+    ],
+    "artifact_ids": [
+      15989250191,
+      15989046190,
+      15989045656
+    ],
+    "artifact_bytes": "not downloaded this round"
+  },
+  "private_schema": {
+    "pr": 2,
+    "base": "364a7ae61f5f177b06df6e1318bd602a7487d552",
+    "head": "49d51e1cc5863adb9dd1932585b1b949df6547df",
+    "combined": "0a2f22e2fd50faad0f3dfb5858dc109ce6da9a6d",
+    "merge": "494a2ac90a2ca4fbc18aa2dd538a2d7473bf9221",
+    "tree": "2d85c80d08a31b807d1486dbd670bb89be95db50",
+    "files": [
+      "README.md",
+      "schema/candidate-v2.json",
+      "schema/test_candidate_v2.py"
+    ],
+    "v1_blob": "a8bcf0ac3fe374a437d0940af46772b840ecf583",
+    "v2_blob": "3a1ef980912685b19a04b8834ddbdfb1ceea39f7",
+    "v2_sha256": "310fbf5ba0a0d69bee9d41a2bf7bf0adb96602b2cfae3019eee380e0845e5d5c",
+    "v2_bytes": 2966,
+    "test_blob": "29848ddc9d3883df08f2f38a7d0c4919e4add772",
+    "test_sha256": "45c1e3d08ef807cf9125cd7ff7e6723b9fc43eaaa28b78318390cd659341a660",
+    "test_bytes": 2973,
+    "command": "python test_candidate_v2.py",
+    "exit_code": 0,
+    "framework": "jsonschema 4.26.0 Draft202012Validator",
+    "synthetic_assertions": 23,
+    "log_sha256": "02b11c7ea97ab2ee572e00d028f789e12f895d1356de95b2c96847b2f6f11128",
+    "log_bytes": 875,
+    "log_blob": "a9939c4e3f99a5069b6443b7882f4a6ca1038e1c",
+    "legacy_authorization_transaction_schema_unchanged": true,
+    "private_rulesets_error": "HTTP 403 requires GitHub Pro or public repository",
+    "branch_protected": false,
+    "base_root_paths": [
+      "README.md",
+      "checkpoints",
+      "schema"
+    ],
+    "status_checks": [],
+    "scope": "structural handoff, not new grant or product ABI"
+  },
+  "cpu": {
+    "package": "R157-CPU-V302-TIMER-ARM-BOUNDS-01",
+    "ledger_blob": "7ba1858095684c125cc3403741e3b135dbc23568",
+    "assigned_base": "1efa40872422c6c242475efabad948b56a82361d",
+    "assigned_base_tree": "4c7ded7601c258e316be3072172c114724f2c237",
+    "matching_preimages": 10,
+    "new_test_file": "404 absent",
+    "open_L1_pr_overlap": [],
+    "exact_private_branch_search": "no result",
+    "specialist_result": "2ff3f9ff-77c8-8320-8073-5a20d6022cea",
+    "original_patch": "specialist reports 6640 bytes SHA256 bd28c10e1c00944869d6cf176583fbb0aaaaa113f255e45c2b4256c4c201cab9; main has not received full patch bytes",
+    "status": "schema blocker resolved; await complete original candidate and worker current identity recheck"
+  },
+  "team": {
+    "enabled": 15,
+    "specialists_latest_completed": 13,
+    "specialists_in_progress": 1,
+    "static_previous_result": "4eeb6098-9d5c-8323-b58a-836ba0a364cc"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "new_counts": {
+    "public_L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "private_engineering_merges": 1,
+    "new_grants": 0
+  },
+  "limits": [
+    "No new public product patch or Rust/QEMU/ARCH run.",
+    "No new full raw product artifact audit.",
+    "Original R166 patch still not independently obtained; no package acceptance.",
+    "PR267 old RED and latest combination evidence outstanding; historical storage timeout root cause UNKNOWN.",
+    "No new full design document parse; immutable prior verified baseline reused.",
+    "No changes to task configurations or access control."
+  ]
+}
