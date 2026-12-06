@@ -1,0 +1,115 @@
+{
+  "round": "R193",
+  "run": "e8baa69e-ab68-832f-9087-9d0f9acd19f3",
+  "prior": "192fb33a-4178-8322-a540-6bbc2f4267b8",
+  "package": "R191-MAIN-CDCF-GUEST-CLEANUP-CUSTODY-01",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+  "verified_markdown": [
+    "README_设计文档索引.md",
+    "F07",
+    "F08",
+    "F12",
+    "F15",
+    "historical V302 F08/F15/index",
+    "historical R3 F08/F15/index"
+  ],
+  "clauses": [
+    "F08 SEC-D04/D05",
+    "CDCF-T17",
+    "F15 11.4",
+    "F07 2.4.1,8.12,SEC-N10/N11",
+    "F12 original resource accounting"
+  ],
+  "linux": {
+    "commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "error": "404 Git commit object not found",
+    "state": "SOURCE_PENDING",
+    "capability": "Proposed"
+  },
+  "branches": {
+    "L1": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "base_tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+  "pr271": {
+    "old_head": "181c12dd5ebe58ce66b916b7bf382b0c4fdd146d",
+    "old_tree": "bbd1d0a3de96156326382b60b5c74e35d27a6b23",
+    "old_ci": 47695527045,
+    "old_ci_status": "3/3 success",
+    "old_ci_host_log_chars": 747130,
+    "head": "24ef9fcc41c9ff1cd630b3b2dfa505fa82139103",
+    "tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+    "merge": "943c29337be7d78a7760ff3a17453ac4988bd771",
+    "new_ci": 47700772553,
+    "new_ci_status": "in_progress",
+    "draft": true,
+    "mergeable": true,
+    "postimage": [
+      "47213c5baeb4ee8bbb5d2620029871f13f993740",
+      "d72c1c6f0aeade12b4bd8427feb924685d65921e"
+    ]
+  },
+  "patch": {
+    "bytes": 4034,
+    "sha256": "aa4c2e8bf3ccc067337e84b63724d497fad74aa0910668649783e5c1fc50e1b6",
+    "blob": "3e7a969f91afece0b82b5b905c1f13ee1ce37ae0",
+    "path": "checkpoints/e8baa69e-ab68-832f-9087-9d0f9acd19f3/pr271-final-seed.diff"
+  },
+  "logs": {
+    "bytes": 2148,
+    "sha256": "c51cd095716bc330498f9ada334906f81c993c6b4f7073c883f5ad851b3a115d",
+    "blob": "e7e07eb864d5505a277bec92e31b3f2df7ef8544",
+    "path": "checkpoints/e8baa69e-ab68-832f-9087-9d0f9acd19f3/test-logs.zip",
+    "red_sha256": "f9b50b88b307dd1245cc1fb835d5dca79f47cc408505242bc367c0dd8d8bb989",
+    "green_sha256": "99500247b4e7728ab936a5544c9c4388f08c19d6668e0dc293e3c6a16ddbcb5b"
+  },
+  "tests": {
+    "command_red": "python replay.py before",
+    "command_green": "python replay.py after",
+    "red_exit": 1,
+    "red_pass": 28,
+    "red_fail": 3,
+    "green_exit": 0,
+    "green_pass": 31,
+    "kind": "host Python fixtures; no Rust/QEMU or physical new run"
+  },
+  "queue": {
+    "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "private_refs": 215,
+    "new_R157_R164_refs": 0
+  },
+  "r48": {
+    "pr": 125,
+    "merge": "330030ffa0fe0c11eea8ac5d7107adc3da063496",
+    "tcp_test_blob": "d76a662fd5c3e96da1b92536ee84dd412a15e331",
+    "current_same": true,
+    "added_lines_preserved": 122,
+    "ci_run": 47688065430,
+    "host_job": 146204036228,
+    "actual_rust_test_names": 4,
+    "retained_python_test_execution": "NOT_RUN (not verified in CI log; no local Rust)",
+    "r157_preimages_match": "3/3",
+    "historical_harness_equivalence": "not closed",
+    "state": "HOLD; no new assignment or authority ledger edit"
+  },
+  "l1_new": 0,
+  "l2_new": 0,
+  "l3_new": 0,
+  "specialists": {
+    "enabled": 14,
+    "completed": 11,
+    "in_progress": 3
+  },
+  "limitations": [
+    "Initial slash-encoded branch fetch 400; literal branch read succeeded.",
+    "Initial test blob generation had one extra newline; object SHA mismatch detected before branch write; corrected only after readback; new blob matches local.",
+    "Remote diff first hunk label differs from local; corrected for exact patch preservation.",
+    "Specialist reports are not independent acceptance; no fresh DOCX parsing, no full original QEMU zip audit.",
+    "No new Rust/QEMU/hardware run; old CI applies to old tree only.",
+    "Historical FLUSH UNKNOWN remains open. R157 NET unactivated, existing historical ledger preserved."
+  ]
+}
