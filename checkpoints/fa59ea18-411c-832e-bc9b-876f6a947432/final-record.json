@@ -1,0 +1,104 @@
+{
+  "run_id": "fa59ea18-411c-832e-bc9b-876f6a947432",
+  "previous_run": "cd1354b0-bf54-8323-bd21-10db26d6890a",
+  "round": "R184",
+  "status": "END_PARTIAL",
+  "published_design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+  "preparation_manifest_sha256": "a7ef5ff0acd831115eee9c690e1b52b83596e16f4d5844f5bb501d0ff087373f",
+  "source_pending": {
+    "exact": "681a26b97527348e60e53641caaa1c49514678b3",
+    "error": "GitHub git/commits HTTP 404 before and after #262 merge",
+    "observed_alternate": "8e24c45f6afbfc95074de69452a0d0e40c7eaaa6",
+    "pr_head": "bd15a1f36f142a93986af154838f88a8bbeea429",
+    "two_manifest_sha256_match": true,
+    "adopted": false
+  },
+  "refs": {
+    "L1": "1efa40872422c6c242475efabad948b56a82361d",
+    "L1_tree": "4c7ded7601c258e316be3072172c114724f2c237",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "external_merge": {
+    "pr": 262,
+    "not_this_run": true,
+    "post_merge_CI": [
+      47647612228,
+      47647612257
+    ],
+    "conclusions": [
+      "success",
+      "success"
+    ]
+  },
+  "ledger_candidate": {
+    "pr": 268,
+    "head": "52c4bb362e79d6ed5a3e0f74cc66ed4de2875b5a",
+    "tree": "c53afae738d0c5c9b8207f80af50f39f291a9c41",
+    "combined": "e5b9efc258d0b801dddd3071c4f3e83849895f17",
+    "package": "R157-CPU-V302-TIMER-ARM-BOUNDS-01",
+    "packages": 90,
+    "other_unchanged": 89,
+    "dag_edges": 68,
+    "activation": "CONDITIONAL_NOT_ACTIVE",
+    "draft": true,
+    "ci_observed": 47648221888,
+    "ci_status": "in_progress",
+    "patch_commit": "4ae0a88438468e73a2a640448d5a14d10ba4b5ce",
+    "patch_blob": "f05276b1e47d997752eb831bcee9f2e6e1cfc2c3",
+    "patch_record_sha256": "6e3b1bfdd249871376efa2debef88f07dbd20e09811685536ad9037133d85a24",
+    "patch_record_bytes": 14267,
+    "raw_patch_sha256": "a88bb38e9038f0667600682e0d8956b949c89acc4a298b60d65b66496c65d55e"
+  },
+  "pr267": {
+    "old_head": "c50bbdd972d1f3a9193a7d58c47ae0fdaff88126",
+    "old_combined": "18b1b9f324dd4490b75b8b2e1ffb4d7c07abace6",
+    "old_tree": "247e64cd01e720c93747117508ea89de439a7dcd",
+    "ci": [
+      47641944079,
+      47641947580
+    ],
+    "old_ci_jobs": "6/6 PASS",
+    "new_base_revalidation": "NOT_RUN",
+    "rust_red": "NOT_RUN",
+    "historical_storage_failure": "OPEN_ROOT_CAUSE_UNKNOWN",
+    "artifact_ids": [
+      15984398594,
+      15984681394,
+      15984891587
+    ],
+    "zip_members": 423,
+    "internal_storage_evidence_hashes": 86,
+    "kernel_sha256": "3766ca1a9494ac9285a5e865cadd14db0e4de6695741b6a791a76c13daf7f867"
+  },
+  "published_preparation": {
+    "artifact": 15979346975,
+    "auxiliary_models": 6,
+    "states": 23376,
+    "edges": 335019,
+    "mutations": 16,
+    "formal_MODEL_CHECK": "NOT_RUN",
+    "freeze_open": 72,
+    "unbound": 14
+  },
+  "limits": [
+    "No new Rust RED, native execution, physical verification or formal verdict.",
+    "Local Rust/QEMU unavailable; historical toolchain artifact 15278195601 HTTP 404; git remote DNS failure.",
+    "Design originals independently checked subset: 15 text files, five DOCX; full package not independently verified.",
+    "No task prompt, schedule, enablement or model changed; no grant activated; no Linux candidate published."
+  ],
+  "new_counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  }
+}
