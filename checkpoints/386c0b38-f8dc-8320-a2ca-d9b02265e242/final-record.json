@@ -1,0 +1,111 @@
+{
+  "round": "R190",
+  "run": "386c0b38-f8dc-8320-a2ca-d9b02265e242",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "candidate": "681a26b97527348e60e53641caaa1c49514678b3",
+    "observed": "HTTP 404",
+    "adoption": "SOURCE_PENDING",
+    "capability": "Proposed"
+  },
+  "branches": {
+    "l1": "ca644d6611dde0d5fce9870f4360b3dac26238e5",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "l1_tree": "8517495a62c7d3637466a234c4b9e32e3d665fdc",
+  "prior_merge": {
+    "pr": 269,
+    "merge": "ca644d6611dde0d5fce9870f4360b3dac26238e5",
+    "post_merge_run": 47676658514,
+    "jobs": "3/3 success",
+    "timer_tests": "2/2 passed, native dedicated timer NOT_RUN"
+  },
+  "candidates": [
+    {
+      "pr": 270,
+      "base": "ca644d6611dde0d5fce9870f4360b3dac26238e5",
+      "head": "8159c5d8633407f5f9bc3bf578ed81d43e0ca9a3",
+      "tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+      "merge": "e6a704085b9a06fee800aebf649187f76c681ef9",
+      "ci": 47682380697,
+      "files": [
+        {
+          "path": "docs/implementation/v0301-parallel-work.json",
+          "base_blob": "7ba1858095684c125cc3403741e3b135dbc23568",
+          "head_blob": "88430e66832838374be9ec350ca856a421182410",
+          "hunks": 1
+        }
+      ],
+      "ci_status": "in_progress at last query"
+    },
+    {
+      "pr": 271,
+      "base": "ca644d6611dde0d5fce9870f4360b3dac26238e5",
+      "head": "8a4a6fb1e1849cd1abf0c6441e8782679e185bab",
+      "tree": "b4607b569efce06012d3ae0644f0d960439e06b1",
+      "merge": "0de6954cb5d0e12880648212ce0fb6cae1d04eb5",
+      "ci": 47682457005,
+      "files": [
+        {
+          "path": "tools/test_verify_cdcf_pci_recovery.py",
+          "base_blob": "b8f6a6f2d05f6b8af7be5b029464e8f9a0ee6766",
+          "head_blob": "6a42f70ace6f92fdfbbf438670de83822b92a8b4",
+          "hunks": 1
+        },
+        {
+          "path": "tools/verify_cdcf_media_cut.py",
+          "base_blob": "7105282b1456a72e3c7ca59716a1ab786efac20e",
+          "head_blob": "177b8bb8d3c226dda6122e6668b7e544f7e8b8fe",
+          "hunks": 3
+        },
+        {
+          "path": "tools/verify_cdcf_pci_recovery.py",
+          "base_blob": "d97efccba857894c620d67ac759d44b4a22eb9ac",
+          "head_blob": "e7d8c3bcadb1cdb4622f74d1d60574989684a5fc",
+          "hunks": 3
+        }
+      ],
+      "ci_status": "in_progress at last query"
+    }
+  ],
+  "local_replay": {
+    "artifact": "CyxDev-R189-evidence.zip",
+    "internal_sha256": "23/23 match",
+    "command_red": "python replay_pci.py base",
+    "red_exit": 1,
+    "red_tests": 14,
+    "red_errors": 4,
+    "command_green": "python replay_pci.py candidate",
+    "green_exit": 0,
+    "green_tests": 14,
+    "scope": "Actual Python modules; stubbed Guest/QMP; no QEMU run",
+    "original_patch_bytes": 11264,
+    "original_patch_sha256": "00a0ea44a343a88036cbde485d8c6aba277cb276d4a8fbb0bdffc86c71c75073"
+  },
+  "dispatch": {
+    "R157_CPU": "L1 merged; #270 ledger candidate only; no new assignment",
+    "R157_IPC": "2/2 write preimages; old design and complete evidence pending",
+    "R157_NET": "3/3 write preimages; R48 delivery NOT_RUN, old design",
+    "R164_PHYS": "3/3 write and 4/6 read preimages; user.rs and user/linux.rs changed",
+    "R164_AI": "1 write mismatch; 2/3 read match, parallel.rs changed"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "formal_new": 0,
+  "new_l1_merges": 0,
+  "new_l2_merges": 0,
+  "root_cause": "OPEN / ROOT_CAUSE_UNKNOWN",
+  "limitations": [
+    "No new Rust or QEMU local run; source and CI evidence only",
+    "Candidate #270 and #271 are draft; CI not completed",
+    "Prior raw archive checked locally, not fully mirrored",
+    "No new dispatch authorization or LAC implementation"
+  ]
+}
