@@ -1,0 +1,102 @@
+{
+  "round": "R188",
+  "run_id": "6690050e-cd8c-8332-a36f-d4fa0cd47a75",
+  "previous_run": "a9beb9ea-dbe0-8327-ad3c-d01c3da13be5",
+  "last_success": "R166 exact original patch reconstructed by SHA-256; old source RED-only PR #269 and exact GREEN tree objects; independent PR267 failed/passed QEMU artifacts audited",
+  "public_refs": {
+    "L1": "1f570ace62ee41b7c8eb6e61dd907c7bc9072674",
+    "L1_tree": "c53afae738d0c5c9b8207f80af50f39f291a9c41",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "published": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+    "verified_markdown": {
+      "F09": "b745f39659ada178e2e43d6e52e63ca50d91af5bc8a78f237a77fffc5740e2a3",
+      "F02": "ac2d0a983229a04c373ef92b2d6bc8da6dbb6ada9459259283bd4e943f4b5d37",
+      "index": "59d9e09d492cb647764ad99bcd40439b10ddb18445ed3303a48124ce2b0f511b"
+    },
+    "docx": "prior immutable R184/R185/R187 records reused",
+    "linux": {
+      "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+      "error": "HTTP 404 Git commit object Not Found",
+      "status": "SOURCE_PENDING",
+      "capability": "Proposed"
+    }
+  },
+  "r157": {
+    "package": "R157-CPU-V302-TIMER-ARM-BOUNDS-01",
+    "original_specialist_run": "3cb4ebb0-f5b0-8320-b353-4d1c2c781deb",
+    "ledger_blob": "7ba1858095684c125cc3403741e3b135dbc23568",
+    "authorized_base": "1efa40872422c6c242475efabad948b56a82361d",
+    "compatible_current_base": "1f570ace62ee41b7c8eb6e61dd907c7bc9072674",
+    "preimages_match": "10/10",
+    "new_file_absent": true,
+    "original_candidate_ref": "404 not found",
+    "patch_bytes": 6640,
+    "patch_sha256": "bd28c10e1c00944869d6cf176583fbb0aaaaa113f255e45c2b4256c4c201cab9",
+    "transport_bytes": 6641,
+    "transport_sha256": "b4f7ef3911e684f9a5179b410a3f641eb8c16ba98a5be68b731cc020a2f2c9b4",
+    "normalization": "remove one comma at zero-based byte 6542; exact original hash and test blob match, not a new implementation",
+    "test_blob": "cad6694c118877040b5bf3fe8ce9a8d675ebd2a4",
+    "source_before": "bb5a83da5eb9dec453be8db6c253ac9171d32e4c",
+    "source_after": "c9b9576a4201b9bf857571fc9446b9308813d3b7",
+    "pr": 269,
+    "red_only": true,
+    "head": "3fd3a9a9b7567948c53dc33bcaf305cd122d3834",
+    "red_tree": "d93d54137adf120d1a6f8dd16fb66dedeed4fa17",
+    "pr_combination": "7b73bd66759399292ab74f8f294f6e58b53674b5",
+    "green_tree": "8517495a62c7d3637466a234c4b9e32e3d665fdc",
+    "green_ref_published": false,
+    "ci": 47670232546,
+    "red": "in_progress at last query; do not merge",
+    "green": "NOT_RUN",
+    "history_logs": "not independently received"
+  },
+  "pr267": {
+    "head": "9e92e2a62c62b2cee824e537cb2592479a0308fc",
+    "combination": "10171c2319a8ec399b08410f4e32dc445af84588",
+    "tree": "b5d13d1fd74c3f51ceaf5751342847646d696f9c",
+    "push_ci": 47664225169,
+    "push_result": "3/3 success",
+    "pr_ci": 47664232041,
+    "pr_result": "2/3; reference-registers FAIL job 146129337432, exit 1",
+    "failure": "normal PCI seed FLUSH UNKNOWN before intentional fault; stop observation Ok(462050520) is absolute Guest now_ns (transport.rs 714-743), not elapsed, readonly rebind prior absent",
+    "failed_artifact": {
+      "id": 15994347322,
+      "bytes": 913588,
+      "sha256": "9e6a7951ff53cc0ef71c337c5915100b2458e5fee88e6ca00319e32d3ad7a21a"
+    },
+    "passed_artifact": {
+      "id": 15994481091,
+      "bytes": 1279220,
+      "sha256": "7bff82fe59348570db3cfb7fd87e69a5e49a6c4a1c5c9de7d2c87c36f7a10870"
+    },
+    "internal_digest_check": "91/91",
+    "elf_sha256": "3766ca1a9494ac9285a5e865cadd14db0e4de6695741b6a791a76c13daf7f867",
+    "failed_disk_sha256": "07ada2fa58d2728a52e6da02607df23f71bee2cd81136f1029f16941dbc0b6e7",
+    "same_historical_failed_disk": true,
+    "differ_from_pass": "20 bytes sector 0",
+    "failure_seed_qmp_commands": [
+      "qmp_capabilities",
+      "quit"
+    ],
+    "root_cause": "UNKNOWN",
+    "next": "capture PCI seed before and after stats and actual request, used ring, clock, reset observation without extending timeout or reissuing"
+  },
+  "counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "new_formal_verdict": 0
+  },
+  "limits": [
+    "No local Rust/Cargo/QEMU",
+    "No old R166 original log bytes yet",
+    "No all-stage remote checkpoints",
+    "Raw CI ZIPs local, original Actions artifacts not mirrored in private repo",
+    "No changes to automation configuration, ABI or authorizations/transactions",
+    "Linux exact source not adopted"
+  ]
+}
