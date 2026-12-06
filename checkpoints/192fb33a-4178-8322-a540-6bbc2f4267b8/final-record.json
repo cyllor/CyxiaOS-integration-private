@@ -1,0 +1,147 @@
+{
+  "round": "R192",
+  "run": "192fb33a-4178-8322-a540-6bbc2f4267b8",
+  "prior": "ebb12efb-3ca0-832b-adcb-47ac2d6a3b0d",
+  "package": "R191-MAIN-CDCF-GUEST-CLEANUP-CUSTODY-01",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+  "verified_markdown": [
+    "README_设计文档索引.md",
+    "F08",
+    "F15"
+  ],
+  "clauses": [
+    "F08 SEC-D04/D05",
+    "CDCF-T17",
+    "F15 §11.4"
+  ],
+  "linux": {
+    "commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "error": "HTTP 422 No commit found",
+    "state": "SOURCE_PENDING",
+    "capability": "Proposed"
+  },
+  "branches": {
+    "work/v0302-unified-cpu-refactor": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "work/v0301-refactor-r01": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "CyxiaOS-V0.30": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "main_tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+  "post_merge270": {
+    "run": 47688065430,
+    "status": "success",
+    "job_logs_chars": [
+      741431,
+      57106,
+      922838
+    ]
+  },
+  "pr271": {
+    "head": "181c12dd5ebe58ce66b916b7bf382b0c4fdd146d",
+    "base": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "merge": "7209cc4c4e9744ce81a93085d94da0810ebab220",
+    "draft": true,
+    "mergeable": true,
+    "tree": "bbd1d0a3de96156326382b60b5c74e35d27a6b23",
+    "parents": [
+      "8a4a6fb1e1849cd1abf0c6441e8782679e185bab",
+      "f5c88d21ec9c4563c9ce266540fbc3496486d16a"
+    ],
+    "old_ci": "47682457005: success on previous tree only",
+    "run": 47695527045,
+    "jobs": [
+      {
+        "id": 146227500996,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 146227501179,
+        "name": "native-builds",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "decision": "DRAFT / HOLD pending actual CI and applicable native evidence. Historical FLUSH UNKNOWN remains OPEN."
+  },
+  "patch": {
+    "relative_to": "8a4a6fb1e1849cd1abf0c6441e8782679e185bab",
+    "private_commit": "706d33a915a15d1305710e4fae547eaf16bcfafa",
+    "path": "checkpoints/192fb33a-4178-8322-a540-6bbc2f4267b8/pr271-followup.diff",
+    "bytes": 26444,
+    "sha256": "6485000139e32a8f78cae9c4651c65e728fe544a1e08310b510c88f1b9756d73",
+    "blob": "1c2ff2e9d3cf006d6c1c1832b9d5a8acb9ebe178",
+    "hunks": 22,
+    "postimages": {
+      "tools/test_verify_cdcf_media_cut.py": "c2d7f6e03bcbec3f92a0b9ad9dc27e612677cf04",
+      "tools/test_verify_cdcf_pci_recovery.py": "8249a1fddd43f5b842290d8324c0f62af7550101",
+      "tools/verify_cdcf_media_cut.py": "70964fb0f827e7bf0528904c6956e62aee387f21",
+      "tools/verify_cdcf_pci_recovery.py": "2d2444b5e9b3a19352f45fe5762cfcfae4b60bfb"
+    }
+  },
+  "tests": {
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "r191_replay": {
+      "red_exit": 1,
+      "green_exit": 0,
+      "green": "5/5"
+    },
+    "behavior_red": {
+      "cmd": "python replay_after.py prior_cleanup",
+      "result": "2 failures and 2 errors on real run() behavior; 2 paths each for unconfirmed exit hash and summary error overwrite",
+      "exit": 1,
+      "log_sha256": "6eb20a18cd169d94ea7f210e5538a6860e107f33ed5d3a23e78a99315996737b"
+    },
+    "integrated_red": {
+      "exit": 1,
+      "result": "14/26 passed, 2 failed, 10 errors; 8 additional failures are missing new API, not independent defects",
+      "log_sha256": "86f4b4e6f57a2973d1d41e270c4ac648284b7e836e96746ae89492ee338c7cec"
+    },
+    "integrated_green": {
+      "cmd": "python replay_after.py after",
+      "exit": 0,
+      "result": "26/26",
+      "log_sha256": "329c51324c3d76d4d246d66c5ebac2c5ed091bdfb6441bb72268555c482580b9"
+    },
+    "auxiliary_green": "7/7",
+    "py_compile": 0,
+    "apply_check": 0,
+    "postimage_match": 4,
+    "native": "NOT_RUN",
+    "arch": "NOT_RUN",
+    "formal_new": 0
+  },
+  "local_archive": {
+    "bytes": 64125,
+    "sha256": "e2531c929f7ef150b6e16bebca168a402f57dba4cdcef50cae7a9597435a8ce5",
+    "files_verified": 26
+  },
+  "queue": {
+    "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "integrated": 55,
+    "pending": 19,
+    "superseded": 8,
+    "parked": 4,
+    "conditional": 4,
+    "private_refs": 215
+  },
+  "specialists": {
+    "enabled": 14,
+    "completed": 11,
+    "in_progress": 3
+  },
+  "l1_new": 0,
+  "l2_new": 0,
+  "l3_new": 0,
+  "limitations": [
+    "Only host Python fixture execution for new candidate; no Rust/QEMU/physical run performed locally.",
+    "PR #271 old CI successful but not reusable for new tree.",
+    "Process exit observation is neither DMA stop nor durable FLUSH completion; remaining outer lease/NBD cleanup review.",
+    "New raw logs archived locally; private patch exact readback, full logs not all mirrored.",
+    "Prior DOCX review reused; no fresh DOCX parse. Direct protection API 403; rulesets read. No stage-by-stage private persistence."
+  ]
+}
