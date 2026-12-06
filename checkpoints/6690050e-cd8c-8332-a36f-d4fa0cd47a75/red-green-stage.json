@@ -1,0 +1,57 @@
+{
+  "round": "R188",
+  "run_id": "6690050e-cd8c-8332-a36f-d4fa0cd47a75",
+  "previous_checkpoint": "899ee3aef21b71bb5a608f8ce76442b738062066",
+  "package_id": "R157-CPU-V302-TIMER-ARM-BOUNDS-01",
+  "pr": 269,
+  "red": {
+    "commit": "3fd3a9a9b7567948c53dc33bcaf305cd122d3834",
+    "combination": "7b73bd66759399292ab74f8f294f6e58b53674b5",
+    "tree": "d93d54137adf120d1a6f8dd16fb66dedeed4fa17",
+    "run_id": 47670232546,
+    "job_id": 146147423808,
+    "command": "cargo test --locked --offline --features cyxia-kernel-core/v0301-candidate,cyxia-kernel-core/v0302-candidate,cyxia-net-transport/tls",
+    "exit_code": 101,
+    "result": "FAIL",
+    "cases": 50,
+    "overflow": 20,
+    "mismatches": 20,
+    "tests": {
+      "pass": 1,
+      "fail": 1
+    },
+    "raw_log": {
+      "bytes": 440853,
+      "sha256": "8c2697b26d5d17c693c33771b43ca9000a68f559a78f67dfed01bfbcb233188f",
+      "blob": "8b23c9b5c427a298250c766c0a0357710dea9d38"
+    },
+    "artifact": {
+      "id": 15995538925,
+      "bytes": 41847,
+      "sha256": "6f4d020b7cd3cb86108d690f1a774407e875a04ce93adc8055fef25e3e6d58b4",
+      "source_and_tree_verified": true
+    },
+    "toolchain": "rustc 1.95.0 (59807616e1fa2540724bfbac14d7976d7e4a3860)",
+    "native_build": "PASS",
+    "reference": "in_progress; not cancelled"
+  },
+  "green": {
+    "commit": "b9ebb7fe597774e6c5ad9eacaa76e8c36f1e0b15",
+    "tree": "8517495a62c7d3637466a234c4b9e32e3d665fdc",
+    "combination": "5d3e89ed96238d421c4c267d5f7f8485d6eb34ec",
+    "ci": 47670787797,
+    "status": "in_progress",
+    "changed_files": 2,
+    "exact_test_blob": "cad6694c118877040b5bf3fe8ce9a8d675ebd2a4",
+    "exact_source_blob": "c9b9576a4201b9bf857571fc9446b9308813d3b7",
+    "non_force_update": true,
+    "draft": true
+  },
+  "public_refs_unchanged": true,
+  "counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "remaining": "Verify actual GREEN and reference CI and current base before standard merge; retain original RED; no new ABI or enabled capability; PR267 failure remains open."
+}
