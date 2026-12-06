@@ -1,0 +1,79 @@
+{
+  "package_id": "R180-MAIN-CDCF-CI-PREFLIGHT-01",
+  "task_id": "6b0b307e819c8191af851dec7a234717",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "design_sha": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verified": "37/37 files; 16 DOCX, 131 tables; local retained archive",
+  "clauses": "F05/F06 durability and recovery; F08 device completion; F15 11.4 evidence and proof classes",
+  "base_sha": "c319346500b930b798aaa20896fa32e15bf00f94",
+  "base_tree": "d7a2a6f5cf4fc1562a59cff55979a33bd2cc560b",
+  "candidate_sha": "b6e1a811a3be15a02f985269216028c7ed9891ed",
+  "candidate_tree": "77b6a7c068cad28796bf8be793c7ad3c8e4b4375",
+  "pr": 265,
+  "pr_test_merge_sha": "36b7cd35c405c57e21461028e918f6b1f20c58a6",
+  "files": [
+    {
+      "path": "crates/kernel-core/src/control_plane/mod.rs",
+      "blob": "e45fcc4d84e9c08d2189c2e48bc6b4619a33eb6b",
+      "add": 1,
+      "del": 1
+    },
+    {
+      "path": "tools/test_verify_cdcf_pci_recovery.py",
+      "blob": "b8f6a6f2d05f6b8af7be5b029464e8f9a0ee6766",
+      "add": 30,
+      "del": 1
+    },
+    {
+      "path": "tools/verify_cdcf_media_cut.py",
+      "blob": "30ea6ffe1496ddd47c48d0b42e0bc81ff35d45e3",
+      "add": 4,
+      "del": 2
+    },
+    {
+      "path": "tools/verify_cdcf_pci_recovery.py",
+      "blob": "d97efccba857894c620d67ac759d44b4a22eb9ac",
+      "add": 10,
+      "del": 1
+    }
+  ],
+  "patch_bytes": 4997,
+  "patch_sha256": "f1c7adc4ce1fad1ca0b10aad9e87ba58ebd971e4647f140c322a6566d4da6dd8",
+  "original_failure": {
+    "run": 47621860787,
+    "host_job": 145994516723,
+    "host_exit": 1,
+    "reference_job": 145995210151,
+    "reference_exit": 1,
+    "host": "rustfmt module declaration order",
+    "reference": "requires QEMU 10.2.2 before guest recovery"
+  },
+  "local_replay": {
+    "scope": "isolated exact old predicate and proposed helper, not full module or QEMU",
+    "cases": 15,
+    "red_exit": 1,
+    "red_failures": 4,
+    "green_exit": 0,
+    "green_failures": 0,
+    "script_sha256": "3fa14a79ec692708b46b5552e88af705f91b9238384a047d7a4b09e67092b657",
+    "red_log_sha256": "06afdc6902be24a16a36fbafc2e6e580d5af49f7ecb091333bd522a5dfd497a1",
+    "green_log_sha256": "eeec87be9542b1acd3a447fdc1efdc0bfcb30b4c28ece9875cedc556686c1e6e"
+  },
+  "ci": {
+    "push": 47625671816,
+    "pr": 47625705513,
+    "native_builds": "both success",
+    "host_preflight": "both success",
+    "remaining": "in progress"
+  },
+  "prior_pr264": {
+    "head": "b5a5f99122d8dccd06878d51c53ef1b52a013099",
+    "old_ci": "6/6 success",
+    "current": "dirty, overlaps changed verification and workflow, requires semantic migration"
+  },
+  "formal": "DRAFT; no new verdict; G0/G1 not closed",
+  "status": "candidate published, not merged",
+  "limitations": "No local full Rust build, full module test, new native recovery, physical experiment; no new dispatch. Only patch and checkpoint mirrored; original CI logs remain at source runs; local replay logs not mirrored."
+}
