@@ -1,0 +1,202 @@
+{
+  "record_type": "observation-only integration checkpoint; not authorization",
+  "run_id": "9597dd82-50d0-832a-a2ee-74e74cb88ade",
+  "previous_result": "3fdd7ed7-1190-8333-b553-d1fd9bffc3f4",
+  "recorded_date": "2026-12-06",
+  "package": "R181-MAIN-CDCF-SEED-FAILURE-EVIDENCE-01",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "artifact": 15920876553,
+    "verified_files": 37,
+    "docx_parsed": 16,
+    "tables": 131,
+    "scope": "F05 F06 F08 F15 SAD-00; no new freeze"
+  },
+  "merge": {
+    "pr": 266,
+    "base": "eb8352ddb4e413ae8c1faafeadc615cd1cfb2a3f",
+    "head": "0fcd31834426bed42435312e235a1f144b9697b3",
+    "tested_commit": "5f5c2e152512f495e75e2c95319d5ded0a4c670e",
+    "merged_commit": "c0626f2c776bc3f421a122864faef0e42be56f0f",
+    "tree": "a5408c8e5d726642d61f1c68a3f4754ee1c176c4",
+    "merged_and_ref_readback": true,
+    "patch_bytes": 8207,
+    "patch_sha256": "55be6e0573ec16f27cdd65ef4ca35570a34ba4bdcaab9dab9a9787b361002ddd",
+    "full_patch_record_commit": "52d1974046782ab7bb5c3bd72bb259d80949b232",
+    "full_patch_record_path": "checkpoints/3fdd7ed7-1190-8333-b553-d1fd9bffc3f4/final-record.json",
+    "scope": "diagnostics only; original production fault remains open"
+  },
+  "heads": {
+    "v302": "c0626f2c776bc3f421a122864faef0e42be56f0f",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "counts": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "ci": {
+    "push": {
+      "id": 47633533659,
+      "conclusion": "success",
+      "jobs": 3
+    },
+    "pull_request": {
+      "id": 47633537522,
+      "conclusion": "success",
+      "jobs": 3
+    },
+    "post_merge": {
+      "id": 47636462888,
+      "conclusion": "PENDING",
+      "host": "in_progress",
+      "native_builds": "in_progress"
+    },
+    "host_cdcf_judge_tests": 47
+  },
+  "replay": {
+    "red_exit": 1,
+    "red_errors": 3,
+    "green_exit": 0,
+    "green_tests": 5,
+    "source_blobs_verified": 4,
+    "scope": "actual run() with mocked guest and QMP; NOT_RUN formal runtime"
+  },
+  "artifacts": [
+    {
+      "id": 15980219169,
+      "bytes": 97991,
+      "sha256": "a0f2886d8f7e98c7486a8e41817d0d5a44543846a2a95ee12c74ed23738e98cc"
+    },
+    {
+      "id": 15980529339,
+      "bytes": 818456,
+      "sha256": "d555773b8289dec545dc69bdabb9e67ee78910975209816d999c272805823863"
+    },
+    {
+      "id": 15980629620,
+      "bytes": 1276430,
+      "sha256": "fd1660d363c98e95291fb217cb56c7212b93959e996dbbfae3afdc756ab1e9c1"
+    }
+  ],
+  "observations": {
+    "media_cut_evidence_files_verified": 70,
+    "qmp_seed_blockstats_before": {
+      "rd_operations": 2,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "qmp_seed_blockstats_after": {
+      "rd_operations": 2,
+      "wr_operations": 2,
+      "wr_bytes": 1024,
+      "flush_operations": 2,
+      "failed_flush_operations": 0
+    },
+    "qmp_flush_total_time_ns": 467864,
+    "seed_bytes": 2097152,
+    "seed_sha256": "299f18feba04bbc10f4e3be30265359673a1fefe9dfa88e8c374cce8ae0604a0",
+    "qmp_sha256": "b42c158ae7058a3dbc61943d567ad6958e6d0722121e8dd99129532313435c00",
+    "serial_sha256": "4bd1589cdb74260f3412856634f0cb9da546636941f35f76d72bffbd8d00e2f6",
+    "kernel_sha256": "3a298386b7bf37b8e85c07bf9ff7ff1cbfe9b4d7c2b24aa472962c5195689376",
+    "prior_failed_seed_diff_bytes": 20,
+    "prior_failed_seed_diff_sectors": [
+      0
+    ],
+    "native_acceptance_status": "NOT_RUN",
+    "formal_verdict": false
+  },
+  "open_issues": [
+    {
+      "id": "normal-seed-flush-dma-stop",
+      "status": "FAIL_PRESERVED_ROOT_CAUSE_UNKNOWN",
+      "prior_run": 47630940523,
+      "prior_artifact": 15980445137,
+      "detail": "same kernel digest; first sector commit header absent; no completion or stop inferred from later PASS"
+    },
+    {
+      "id": "off-model-free",
+      "status": "OPEN",
+      "source": "kernel/src/desktop/storage.rs",
+      "blob": "3cee349e7add503b6209de7ea05f2a79190984f9",
+      "lines": "99-127,220-244,407-443",
+      "detail": "off run actually logs AI_DIRECT; anonymous_memory_policy and Window.prepare remain in production path; not H03 evidence and not proven cause of timeout"
+    },
+    {
+      "id": "registry-drift-262",
+      "status": "REVIEW_REQUIRED",
+      "candidate_head": "82081bf009310850100be8c6bddaa1b64631dc67",
+      "main_cases": 199,
+      "pr_cases": 171,
+      "missing": [
+        "CDCF-T01",
+        "CDCF-T02",
+        "CDCF-T03",
+        "CDCF-T04",
+        "CDCF-T05",
+        "CDCF-T06",
+        "CDCF-T07",
+        "CDCF-T08",
+        "CDCF-T09",
+        "CDCF-T10",
+        "CDCF-T11",
+        "CDCF-T12",
+        "CDCF-T13",
+        "CDCF-T14",
+        "CDCF-T15",
+        "CDCF-T16",
+        "CDCF-T17",
+        "CDCF-T18",
+        "CDCF-T19",
+        "CDCF-T20",
+        "V302-DB01",
+        "V302-DB02",
+        "V302-DB03",
+        "V302-DB04",
+        "V302-DB05",
+        "V302-DB06",
+        "V302-DB07",
+        "V302-DB08"
+      ],
+      "detail": "draft entries, not new approved acceptance scope"
+    }
+  ],
+  "ledger": {
+    "blob": "9c25e4a222ba32550405e7ad3a85804b829cd2e3",
+    "packages": 90,
+    "dependencies": 68,
+    "private_candidate_refs": 215,
+    "r164_refs": 0,
+    "oldest_age": "UNKNOWN",
+    "new_effective_assignments": 0
+  },
+  "specialists": {
+    "enabled": 14,
+    "completed_latest": 13,
+    "in_progress": 1,
+    "design_commit_in_prompts": 14
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "No local full Rust build or new independent QEMU run; original CI artifact replay only",
+    "Original archive audit initially searched wrong artifact for x86 ELF; corrected to reference artifact",
+    "No original failed path with new QMP diagnostics observed yet",
+    "R2/R3 full independent original re-review not completed; no approval inferred",
+    "No task configuration modified; original raw artifact ZIPs retained locally and by Actions, not mirrored fully to private repo"
+  ],
+  "next": [
+    "Verify post-merge CI 47636462888",
+    "Separate actual operation deadline, queue completion, reset status and clock evidence; no retry or deadline widening",
+    "Coordinate #250/#256/#260 and shared custody interfaces; #262 preserve registry drift obligations",
+    "Advance G0/G1 and independent evidence"
+  ]
+}
