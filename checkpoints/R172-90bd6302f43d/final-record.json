@@ -1,0 +1,363 @@
+{
+  "package_id": "R172-MAIN-V302-COSMIC-PATCH-SERIALIZATION-01",
+  "date": "2026-12-06",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verification": {
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "members": 432,
+    "attachment_r2": "NOT_RUN independent complete"
+  },
+  "repository": "cyllor/CyxiaOS",
+  "base": "3951672790a14e8d2f3af423234b8873cb8da8a7",
+  "base_tree": "ebe5c469bd013eccbf77828c6566d70dfab47a9b",
+  "head": "90bd6302f43d1d7cf09e2d0e4ed1fae18d1ba01e",
+  "tree": "d14b8b3ef0ce113e5711916c32a6e6c240e3f520",
+  "pr": 261,
+  "merge_test": "0c55692d9dbc80a6a714435b4c57578d00d70a61",
+  "patch": {
+    "path": "pr261.diff",
+    "bytes": 25279,
+    "sha256": "5f713bdfb6253b770f4e6e36a6268b2afb9a17b95ba1f103890bfda795c41e81",
+    "files": 15
+  },
+  "original_failure": {
+    "run": 47583006588,
+    "job": 145871550577,
+    "exit": 2,
+    "diagnostics": 93,
+    "blank_context_records": 91,
+    "raw_log": {
+      "bytes": 66122,
+      "sha256": "10caa4c316b071583b27e960646009a2997ba72c7ab48174fe87078b0eb30f4a"
+    }
+  },
+  "candidate_ci": {
+    "47585965366": [
+      {
+        "name": "native-builds",
+        "id": 145880924662,
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install the target toolchains",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check single-device dependency graphs",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Link AArch64 and x86 candidate kernels",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify dependency graph of the actual x86 build profile",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build the A06 reference register profile",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Link the local Echo roles with public fixture identity",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "host",
+        "id": 145880924918,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Bind source and fetch locked dependencies",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Test host workspace and compatibility gates",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Run inherited compatibility and evidence checks",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "name": "reference-registers",
+        "id": 145881443366,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build the pinned stock AArch64 QEMU",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Capture and independently replay the A06 register subcase",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      }
+    ],
+    "47585969870": [
+      {
+        "name": "native-builds",
+        "id": 145880939448,
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install the target toolchains",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check single-device dependency graphs",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Link AArch64 and x86 candidate kernels",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify dependency graph of the actual x86 build profile",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build the A06 reference register profile",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Link the local Echo roles with public fixture identity",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "host",
+        "id": 145880939569,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Bind source and fetch locked dependencies",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Test host workspace and compatibility gates",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run inherited compatibility and evidence checks",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "name": "reference-registers",
+        "id": 145881376863,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build the pinned stock AArch64 QEMU",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Capture and independently replay the A06 register subcase",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "hunks_exact_pre_post_equal": 111,
+    "patch_files": 9,
+    "direct_byte_digest_pins_recomputed_and_old_checked": 6,
+    "remote_postimage_hashes_equal": 15,
+    "synthetic_git_apply_fixtures": 7,
+    "synthetic_gate_red_exit": 2,
+    "synthetic_gate_green_exit": 0,
+    "pinned_softbuffer_exact_line_application_source_checks": 5,
+    "pinned_softbuffer_commit": "c2b2c19ddb38ff17495643699f97cb1f2064a1be",
+    "full_pinned_upstream_build": "NOT_RUN"
+  },
+  "remaining": [
+    "full COSMIC pinned source application/build and runtime",
+    "candidate exact CI",
+    "revalidate R164 PHYS 7/9 and AI 2/4 preimages; no new grants",
+    "PR250 overlapping process_arch.rs and parallel.rs; PR256/260 old base",
+    "formal gates unchanged; no product Verdic​t"
+  ],
+  "l1": 0,
+  "l2": 0,
+  "l3": 0
+}

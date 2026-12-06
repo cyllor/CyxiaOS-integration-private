@@ -1,0 +1,651 @@
+﻿2026-12-05T23:32:55.0070345Z Current runner version: '2.338.2'
+2026-12-05T23:32:55.0087084Z ##[group]Runner Image Provisioner
+2026-12-05T23:32:55.0087858Z Hosted Compute Agent
+2026-12-05T23:32:55.0088308Z Version: 20261111.635
+2026-12-05T23:32:55.0088809Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T23:32:55.0089367Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T23:32:55.0089869Z Worker ID: {fe683023-bb1c-4b65-97b4-20c62ce02cbf}
+2026-12-05T23:32:55.0090367Z Region: us-west-2
+2026-12-05T23:32:55.0090763Z Cloud: AWS
+2026-12-05T23:32:55.0091160Z ##[endgroup]
+2026-12-05T23:32:55.0092111Z ##[group]Operating System
+2026-12-05T23:32:55.0092542Z Ubuntu
+2026-12-05T23:32:55.0092911Z 24.04.5
+2026-12-05T23:32:55.0093286Z LTS
+2026-12-05T23:32:55.0093655Z ##[endgroup]
+2026-12-05T23:32:55.0094055Z ##[group]Runner Image
+2026-12-05T23:32:55.0094513Z Image: ubuntu-24.04
+2026-12-05T23:32:55.0094913Z Version: 20261129.29.1
+2026-12-05T23:32:55.0096035Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T23:32:55.0097375Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T23:32:55.0098067Z ##[endgroup]
+2026-12-05T23:32:55.0098891Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T23:32:55.0100469Z Contents: read
+2026-12-05T23:32:55.0100880Z Metadata: read
+2026-12-05T23:32:55.0101270Z ##[endgroup]
+2026-12-05T23:32:55.0102914Z Secret source: Actions
+2026-12-05T23:32:55.0103577Z Cache mode: write
+2026-12-05T23:32:55.0104117Z Prepare workflow directory
+2026-12-05T23:32:55.0366043Z Prepare all required actions
+2026-12-05T23:32:55.0415784Z Getting action download info
+2026-12-05T23:32:55.3872138Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-05T23:32:56.7437526Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T23:32:57.0383083Z Complete job name: host
+2026-12-05T23:32:57.0987773Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-05T23:32:57.0988794Z with:
+2026-12-05T23:32:57.0989229Z   persist-credentials: false
+2026-12-05T23:32:57.0989754Z   fetch-depth: 0
+2026-12-05T23:32:57.0990183Z   repository: cyllor/CyxiaOS
+2026-12-05T23:32:57.0993437Z   token: ***
+2026-12-05T23:32:57.0993887Z   ssh-strict: true
+2026-12-05T23:32:57.0994309Z   ssh-user: git
+2026-12-05T23:32:57.0994721Z   clean: true
+2026-12-05T23:32:57.0995176Z   sparse-checkout-cone-mode: true
+2026-12-05T23:32:57.0995650Z   fetch-tags: false
+2026-12-05T23:32:57.0996265Z   show-progress: true
+2026-12-05T23:32:57.0996701Z   lfs: false
+2026-12-05T23:32:57.0997341Z   submodules: false
+2026-12-05T23:32:57.0997788Z   set-safe-directory: true
+2026-12-05T23:32:57.0998415Z env:
+2026-12-05T23:32:57.0998847Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-05T23:32:57.0999305Z   CARGO_TERM_COLOR: never
+2026-12-05T23:32:57.0999767Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T23:32:57.1000349Z ##[endgroup]
+2026-12-05T23:33:00.1088412Z Syncing repository: cyllor/CyxiaOS
+2026-12-05T23:33:00.1089746Z ##[group]Getting Git version info
+2026-12-05T23:33:00.1090138Z Working directory is '/home/runner/work/CyxiaOS/CyxiaOS'
+2026-12-05T23:33:00.1090782Z [command]/usr/bin/git version
+2026-12-05T23:33:00.3462655Z git version 2.56.1
+2026-12-05T23:33:00.3479724Z ##[endgroup]
+2026-12-05T23:33:00.3490941Z Temporarily overriding HOME='/home/runner/work/_temp/520620b1-ce9c-46f2-ab05-977d943adf8c' before making global git config changes
+2026-12-05T23:33:00.3491911Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:33:00.3493878Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS/CyxiaOS
+2026-12-05T23:33:00.3944700Z Deleting the contents of '/home/runner/work/CyxiaOS/CyxiaOS'
+2026-12-05T23:33:00.3947173Z ##[group]Initializing the repository
+2026-12-05T23:33:00.3951150Z [command]/usr/bin/git init /home/runner/work/CyxiaOS/CyxiaOS
+2026-12-05T23:33:00.4389104Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T23:33:00.4389675Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T23:33:00.4390258Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T23:33:00.4390679Z hint: call:
+2026-12-05T23:33:00.4390921Z hint:
+2026-12-05T23:33:00.4391308Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T23:33:00.4391620Z hint:
+2026-12-05T23:33:00.4392037Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T23:33:00.4392492Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T23:33:00.4392909Z hint:
+2026-12-05T23:33:00.4393188Z hint: 	git branch -m <name>
+2026-12-05T23:33:00.4393454Z hint:
+2026-12-05T23:33:00.4393904Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T23:33:00.4394861Z Initialized empty Git repository in /home/runner/work/CyxiaOS/CyxiaOS/.git/
+2026-12-05T23:33:00.4401404Z [command]/usr/bin/git remote add origin https://github.com/cyllor/CyxiaOS
+2026-12-05T23:33:00.4442865Z ##[endgroup]
+2026-12-05T23:33:00.4443473Z ##[group]Disabling automatic garbage collection
+2026-12-05T23:33:00.4445105Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T23:33:00.4466189Z ##[endgroup]
+2026-12-05T23:33:00.4466600Z ##[group]Setting up auth
+2026-12-05T23:33:00.4471145Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:33:00.4496385Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T23:33:00.7113040Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:33:00.7137018Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T23:33:00.7283228Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T23:33:00.7308519Z ##[endgroup]
+2026-12-05T23:33:00.7309192Z ##[group]Fetching the repository
+2026-12-05T23:33:00.7319148Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-05T23:33:02.4206099Z From https://github.com/cyllor/CyxiaOS
+2026-12-05T23:33:02.4206960Z  * [new branch]        CyxiaOS-V0.1            -> origin/CyxiaOS-V0.1
+2026-12-05T23:33:02.4207500Z  * [new branch]        CyxiaOS-V0.11           -> origin/CyxiaOS-V0.11
+2026-12-05T23:33:02.4208081Z  * [new branch]        CyxiaOS-V0.12           -> origin/CyxiaOS-V0.12
+2026-12-05T23:33:02.4208690Z  * [new branch]        CyxiaOS-V0.13           -> origin/CyxiaOS-V0.13
+2026-12-05T23:33:02.4209267Z  * [new branch]        CyxiaOS-V0.14           -> origin/CyxiaOS-V0.14
+2026-12-05T23:33:02.4209844Z  * [new branch]        CyxiaOS-V0.15           -> origin/CyxiaOS-V0.15
+2026-12-05T23:33:02.4210497Z  * [new branch]        CyxiaOS-V0.16           -> origin/CyxiaOS-V0.16
+2026-12-05T23:33:02.4211039Z  * [new branch]        CyxiaOS-V0.17           -> origin/CyxiaOS-V0.17
+2026-12-05T23:33:02.4211583Z  * [new branch]        CyxiaOS-V0.18           -> origin/CyxiaOS-V0.18
+2026-12-05T23:33:02.4212070Z  * [new branch]        CyxiaOS-V0.19           -> origin/CyxiaOS-V0.19
+2026-12-05T23:33:02.4212603Z  * [new branch]        CyxiaOS-V0.20           -> origin/CyxiaOS-V0.20
+2026-12-05T23:33:02.4213101Z  * [new branch]        CyxiaOS-V0.30           -> origin/CyxiaOS-V0.30
+2026-12-05T23:33:02.4213606Z  * [new branch]        V0.20.1                 -> origin/V0.20.1
+2026-12-05T23:33:02.4214081Z  * [new branch]        V0.20.2                 -> origin/V0.20.2
+2026-12-05T23:33:02.4214572Z  * [new branch]        V0.20.3                 -> origin/V0.20.3
+2026-12-05T23:33:02.4215343Z  * [new branch]        V0.20.4                 -> origin/V0.20.4
+2026-12-05T23:33:02.4215830Z  * [new branch]        allmost-minimal         -> origin/allmost-minimal
+2026-12-05T23:33:02.4216573Z  * [new branch]        candidate/main/r164-dispatch-physical-ai -> origin/candidate/main/r164-dispatch-physical-ai
+2026-12-05T23:33:02.4217649Z  * [new branch]        candidate/main/r164-elf-entry-binding -> origin/candidate/main/r164-elf-entry-binding
+2026-12-05T23:33:02.4218452Z  * [new branch]        candidate/main/r165-ipc-pair-payload -> origin/candidate/main/r165-ipc-pair-payload
+2026-12-05T23:33:02.4219168Z  * [new branch]        candidate/r44-ipc-receive-ack-01 -> origin/candidate/r44-ipc-receive-ack-01
+2026-12-05T23:33:02.4219800Z  * [new branch]        candidate/r44-main-carrier-root-01 -> origin/candidate/r44-main-carrier-root-01
+2026-12-05T23:33:02.4220402Z  * [new branch]        candidate/r44-rolling-dispatch-01 -> origin/candidate/r44-rolling-dispatch-01
+2026-12-05T23:33:02.4220943Z  * [new branch]        candidate/r45-f12-credit-slot-01 -> origin/candidate/r45-f12-credit-slot-01
+2026-12-05T23:33:02.4221439Z  * [new branch]        candidate/r46-tls-local-security-01 -> origin/candidate/r46-tls-local-security-01
+2026-12-05T23:33:02.4221967Z  * [new branch]        candidate/r47-hal-dtb-identity-01 -> origin/candidate/r47-hal-dtb-identity-01
+2026-12-05T23:33:02.4222460Z  * [new branch]        candidate/r48-rolling-dispatch-01 -> origin/candidate/r48-rolling-dispatch-01
+2026-12-05T23:33:02.4223086Z  * [new branch]        candidate/r49-d01-evidence-prefix-01 -> origin/candidate/r49-d01-evidence-prefix-01
+2026-12-05T23:33:02.4223629Z  * [new branch]        candidate/r49-svc-tls-roster-01 -> origin/candidate/r49-svc-tls-roster-01
+2026-12-05T23:33:02.4224284Z  * [new branch]        candidate/r50-f12-final-gen-retirement-01 -> origin/candidate/r50-f12-final-gen-retirement-01
+2026-12-05T23:33:02.4225092Z  * [new branch]        candidate/r50-single-tcp-checkpoint-01 -> origin/candidate/r50-single-tcp-checkpoint-01
+2026-12-05T23:33:02.4225671Z  * [new branch]        candidate/r51-recovery-budget-01 -> origin/candidate/r51-recovery-budget-01
+2026-12-05T23:33:02.4226235Z  * [new branch]        candidate/r52-cpu-budget-conservation-01 -> origin/candidate/r52-cpu-budget-conservation-01
+2026-12-05T23:33:02.4227128Z  * [new branch]        candidate/r52-ipc-ack-wake-progress-01 -> origin/candidate/r52-ipc-ack-wake-progress-01
+2026-12-05T23:33:02.4227719Z  * [new branch]        candidate/r52-sync-v0300-target-history -> origin/candidate/r52-sync-v0300-target-history
+2026-12-05T23:33:02.4228226Z  * [new branch]        candidate/r53-dispatch-02 -> origin/candidate/r53-dispatch-02
+2026-12-05T23:33:02.4228721Z  * [new branch]        candidate/r53-f12-root-version-custody-01 -> origin/candidate/r53-f12-root-version-custody-01
+2026-12-05T23:33:02.4229374Z  * [new branch]        candidate/r53-hal-platform-identity-boundary-01 -> origin/candidate/r53-hal-platform-identity-boundary-01
+2026-12-05T23:33:02.4230028Z  * [new branch]        candidate/r53-phys-runtime-pool-custody-01 -> origin/candidate/r53-phys-runtime-pool-custody-01
+2026-12-05T23:33:02.4231004Z  * [new branch]        candidate/r53-recovery-budget-order-01 -> origin/candidate/r53-recovery-budget-order-01
+2026-12-05T23:33:02.4231593Z  * [new branch]        candidate/r54-f13-recovery-audit-watermark-01 -> origin/candidate/r54-f13-recovery-audit-watermark-01
+2026-12-05T23:33:02.4232266Z  * [new branch]        candidate/r54-f13-recovery-audit-watermark-dispatch-01 -> origin/candidate/r54-f13-recovery-audit-watermark-dispatch-01
+2026-12-05T23:33:02.4232877Z  * [new branch]        candidate/r55-tls-d02-dispatch -> origin/candidate/r55-tls-d02-dispatch
+2026-12-05T23:33:02.4233405Z  * [new branch]        candidate/r57-physical-d02-single-dispatch -> origin/candidate/r57-physical-d02-single-dispatch
+2026-12-05T23:33:02.4233974Z  * [new branch]        candidate/r59-dispatch-credit-uart-01 -> origin/candidate/r59-dispatch-credit-uart-01
+2026-12-05T23:33:02.4234649Z  * [new branch]        candidate/r59-hal-static-mmio-aperture-01 -> origin/candidate/r59-hal-static-mmio-aperture-01
+2026-12-05T23:33:02.4235177Z  * [new branch]        candidate/r63-audit-custody-ci-01 -> origin/candidate/r63-audit-custody-ci-01
+2026-12-05T23:33:02.4235721Z  * [new branch]        codex/cyxiaos-v0.1-complete-prototype -> origin/codex/cyxiaos-v0.1-complete-prototype
+2026-12-05T23:33:02.4236283Z  * [new branch]        codex/cyxiaos-v0.11-complete-prototype -> origin/codex/cyxiaos-v0.11-complete-prototype
+2026-12-05T23:33:02.4237078Z  * [new branch]        codex/v011-d04-dependency-snapshot -> origin/codex/v011-d04-dependency-snapshot
+2026-12-05T23:33:02.4237623Z  * [new branch]        codex/v011-file-probe-diagnostics -> origin/codex/v011-file-probe-diagnostics
+2026-12-05T23:33:02.4238119Z  * [new branch]        codex/v011-governance-image -> origin/codex/v011-governance-image
+2026-12-05T23:33:02.4238569Z  * [new branch]        codex/v011-governance-wire -> origin/codex/v011-governance-wire
+2026-12-05T23:33:02.4239013Z  * [new branch]        codex/v011-runtime-phase2 -> origin/codex/v011-runtime-phase2
+2026-12-05T23:33:02.4239452Z  * [new branch]        codex/v011-tls-exit-diagnostics -> origin/codex/v011-tls-exit-diagnostics
+2026-12-05T23:33:02.4239993Z  * [new branch]        codex/v012-complete-prototype-20261030 -> origin/codex/v012-complete-prototype-20261030
+2026-12-05T23:33:02.4240509Z  * [new branch]        codex/v012-native-retry-20261028 -> origin/codex/v012-native-retry-20261028
+2026-12-05T23:33:02.4240986Z  * [new branch]        codex/v012-tools-20261030 -> origin/codex/v012-tools-20261030
+2026-12-05T23:33:02.4241501Z  * [new branch]        codex/v013-preparation-credit-tail -> origin/codex/v013-preparation-credit-tail
+2026-12-05T23:33:02.4241988Z  * [new branch]        codex/v014-a01-a16-parallel-gates -> origin/codex/v014-a01-a16-parallel-gates
+2026-12-05T23:33:02.4242546Z  * [new branch]        debug/v0.14-native-prehash-budget -> origin/debug/v0.14-native-prehash-budget
+2026-12-05T23:33:02.4243032Z  * [new branch]        debug/v0.14-runtime-loop-verifier -> origin/debug/v0.14-runtime-loop-verifier
+2026-12-05T23:33:02.4243561Z  * [new branch]        debug/v014-runtime-loop-evidence-20261105 -> origin/debug/v014-runtime-loop-evidence-20261105
+2026-12-05T23:33:02.4244168Z  * [new branch]        desktop/native-wayland-pipeline-20261023 -> origin/desktop/native-wayland-pipeline-20261023
+2026-12-05T23:33:02.4244698Z  * [new branch]        dev/v0301-offline-toolchain -> origin/dev/v0301-offline-toolchain
+2026-12-05T23:33:02.4245196Z  * [new branch]        docs/v0302-control-plane-attachment -> origin/docs/v0302-control-plane-attachment
+2026-12-05T23:33:02.4245689Z  * [new branch]        docs/v0302-unified-cpu-design -> origin/docs/v0302-unified-cpu-design
+2026-12-05T23:33:02.4246184Z  * [new branch]        fix/first-level-subsystems-20261024 -> origin/fix/first-level-subsystems-20261024
+2026-12-05T23:33:02.4246725Z  * [new branch]        fix/v0.17-host-regressions-20261122 -> origin/fix/v0.17-host-regressions-20261122
+2026-12-05T23:33:02.4247332Z  * [new branch]        fix/v020-v0199-contract-gaps -> origin/fix/v020-v0199-contract-gaps
+2026-12-05T23:33:02.4247824Z  * [new branch]        infra/v0301-pr-ci-gate-20261130 -> origin/infra/v0301-pr-ci-gate-20261130
+2026-12-05T23:33:02.4248403Z  * [new branch]        infra/v0301-writer-probe-r39 -> origin/infra/v0301-writer-probe-r39
+2026-12-05T23:33:02.4248934Z  * [new branch]        infra/v0301-writer-probe-r39-20261130 -> origin/infra/v0301-writer-probe-r39-20261130
+2026-12-05T23:33:02.4249457Z  * [new branch]        integrate/ai-control-20261024 -> origin/integrate/ai-control-20261024
+2026-12-05T23:33:02.4249940Z  * [new branch]        integrate/r135-v0302-design-custody -> origin/integrate/r135-v0302-design-custody
+2026-12-05T23:33:02.4250470Z  * [new branch]        integrate/r141-f09-checked-timer-slack -> origin/integrate/r141-f09-checked-timer-slack
+2026-12-05T23:33:02.4250956Z  * [new branch]        integrate/r141-h03-dispatch -> origin/integrate/r141-h03-dispatch
+2026-12-05T23:33:02.4251543Z  * [new branch]        integrate/r143-wsp-linked-stack -> origin/integrate/r143-wsp-linked-stack
+2026-12-05T23:33:02.4252031Z  * [new branch]        integrate/r145-f09-attempt-bound -> origin/integrate/r145-f09-attempt-bound
+2026-12-05T23:33:02.4252574Z  * [new branch]        integrate/v030-a06-register-evidence-20261205 -> origin/integrate/v030-a06-register-evidence-20261205
+2026-12-05T23:33:02.4253194Z  * [new branch]        integrate/v030-signed-echo-evidence-20261205 -> origin/integrate/v030-signed-echo-evidence-20261205
+2026-12-05T23:33:02.4253788Z  * [new branch]        integrate/v030-timer-attempt-bound-20261205 -> origin/integrate/v030-timer-attempt-bound-20261205
+2026-12-05T23:33:02.4254397Z  * [new branch]        integrate/v030-workspace-prs-20261205 -> origin/integrate/v030-workspace-prs-20261205
+2026-12-05T23:33:02.4254993Z  * [new branch]        integration/desktop-control-cluster-20261024 -> origin/integration/desktop-control-cluster-20261024
+2026-12-05T23:33:02.4255560Z  * [new branch]        integration/el0-ai-smp-audit-20261024 -> origin/integration/el0-ai-smp-audit-20261024
+2026-12-05T23:33:02.4256073Z  * [new branch]        integration/import-el0-20261024 -> origin/integration/import-el0-20261024
+2026-12-05T23:33:02.4256576Z  * [new branch]        integration/native-ai-control-20261024 -> origin/integration/native-ai-control-20261024
+2026-12-05T23:33:02.4257316Z  * [new branch]        integration/r158-v302-pr-profile -> origin/integration/r158-v302-pr-profile
+2026-12-05T23:33:02.4257861Z  * [new branch]        integration/r159-v302-registry-custody -> origin/integration/r159-v302-registry-custody
+2026-12-05T23:33:02.4258369Z  * [new branch]        m1-kernel               -> origin/m1-kernel
+2026-12-05T23:33:02.4258904Z  * [new branch]        staging/el0-ai-smp-source-objects-20261024 -> origin/staging/el0-ai-smp-source-objects-20261024
+2026-12-05T23:33:02.4259559Z  * [new branch]        staging/governance-image-integration -> origin/staging/governance-image-integration
+2026-12-05T23:33:02.4260092Z  * [new branch]        staging/v013-audit-import-20261030 -> origin/staging/v013-audit-import-20261030
+2026-12-05T23:33:02.4260619Z  * [new branch]        transfer/el0-ai-smp-audit-20261024 -> origin/transfer/el0-ai-smp-audit-20261024
+2026-12-05T23:33:02.4261152Z  * [new branch]        validation/r132-wire-legacy-host -> origin/validation/r132-wire-legacy-host
+2026-12-05T23:33:02.4261738Z  * [new branch]        work/r130-net-reset-witness-custody -> origin/work/r130-net-reset-witness-custody
+2026-12-05T23:33:02.4262311Z  * [new branch]        work/r131-legacy-wire-relocation -> origin/work/r131-legacy-wire-relocation
+2026-12-05T23:33:02.4262875Z  * [new branch]        work/r131-net-terminal-custody -> origin/work/r131-net-terminal-custody
+2026-12-05T23:33:02.4263399Z  * [new branch]        work/r133-cpu-recovery-floor -> origin/work/r133-cpu-recovery-floor
+2026-12-05T23:33:02.4263883Z  * [new branch]        work/r133-echo-wire-custody -> origin/work/r133-echo-wire-custody
+2026-12-05T23:33:02.4264376Z  * [new branch]        work/r134-legacy-retention-floor -> origin/work/r134-legacy-retention-floor
+2026-12-05T23:33:02.4264969Z  * [new branch]        work/r135-legacy-periodic-retention-floor -> origin/work/r135-legacy-periodic-retention-floor
+2026-12-05T23:33:02.4265574Z  * [new branch]        work/r136-f15-proof-reconciliation -> origin/work/r136-f15-proof-reconciliation
+2026-12-05T23:33:02.4266295Z  * [new branch]        work/r136-publisher-settlement-boundary -> origin/work/r136-publisher-settlement-boundary
+2026-12-05T23:33:02.4267108Z  * [new branch]        work/r137-v302-dispatch-review -> origin/work/r137-v302-dispatch-review
+2026-12-05T23:33:02.4267815Z  * [new branch]        work/r139-m14-preservation-review -> origin/work/r139-m14-preservation-review
+2026-12-05T23:33:02.4268589Z  * [new branch]        work/r139-startup-seal-custody -> origin/work/r139-startup-seal-custody
+2026-12-05T23:33:02.4269205Z  * [new branch]        work/r140-cpu-inventory -> origin/work/r140-cpu-inventory
+2026-12-05T23:33:02.4270040Z  * [new branch]        work/r148-register-local-attestation -> origin/work/r148-register-local-attestation
+2026-12-05T23:33:02.4270791Z  * [new branch]        work/r150-a06-register-capture-custody -> origin/work/r150-a06-register-capture-custody
+2026-12-05T23:33:02.4271542Z  * [new branch]        work/r151-l2-f09-checked-slack -> origin/work/r151-l2-f09-checked-slack
+2026-12-05T23:33:02.4272213Z  * [new branch]        work/v012-native-integration -> origin/work/v012-native-integration
+2026-12-05T23:33:02.4272945Z  * [new branch]        work/v013-repair-verification-20261030 -> origin/work/v013-repair-verification-20261030
+2026-12-05T23:33:02.4273678Z  * [new branch]        work/v020-all-eleven-gates-review -> origin/work/v020-all-eleven-gates-review
+2026-12-05T23:33:02.4274315Z  * [new branch]        work/v020-audit-advice-causal-time -> origin/work/v020-audit-advice-causal-time
+2026-12-05T23:33:02.4274932Z  * [new branch]        work/v020-audit-apply-evidence -> origin/work/v020-audit-apply-evidence
+2026-12-05T23:33:02.4275531Z  * [new branch]        work/v020-audit-arm-clock -> origin/work/v020-audit-arm-clock
+2026-12-05T23:33:02.4276118Z  * [new branch]        work/v020-audit-console-receipts -> origin/work/v020-audit-console-receipts
+2026-12-05T23:33:02.4277418Z  * [new branch]        work/v020-audit-cpu0-guards -> origin/work/v020-audit-cpu0-guards
+2026-12-05T23:33:02.4278083Z  * [new branch]        work/v020-audit-device-epoch -> origin/work/v020-audit-device-epoch
+2026-12-05T23:33:02.4278797Z  * [new branch]        work/v020-audit-durable-generations -> origin/work/v020-audit-durable-generations
+2026-12-05T23:33:02.4279462Z  * [new branch]        work/v020-audit-fdt-boundary -> origin/work/v020-audit-fdt-boundary
+2026-12-05T23:33:02.4280041Z  * [new branch]        work/v020-audit-file-component -> origin/work/v020-audit-file-component
+2026-12-05T23:33:02.4280868Z  * [new branch]        work/v020-audit-frame-scan -> origin/work/v020-audit-frame-scan
+2026-12-05T23:33:02.4281586Z  * [new branch]        work/v020-audit-freeze-persistence -> origin/work/v020-audit-freeze-persistence
+2026-12-05T23:33:02.4282373Z  * [new branch]        work/v020-audit-gic-target-map -> origin/work/v020-audit-gic-target-map
+2026-12-05T23:33:02.4283015Z  * [new branch]        work/v020-audit-host-broker-link -> origin/work/v020-audit-host-broker-link
+2026-12-05T23:33:02.4283610Z  * [new branch]        work/v020-audit-ipc-custody -> origin/work/v020-audit-ipc-custody
+2026-12-05T23:33:02.4284131Z  * [new branch]        work/v020-audit-ipc-v3-receive -> origin/work/v020-audit-ipc-v3-receive
+2026-12-05T23:33:02.4284565Z  * [new branch]        work/v020-audit-joint-ci -> origin/work/v020-audit-joint-ci
+2026-12-05T23:33:02.4284980Z  * [new branch]        work/v020-audit-media-crc -> origin/work/v020-audit-media-crc
+2026-12-05T23:33:02.4285462Z  * [new branch]        work/v020-audit-native-regression -> origin/work/v020-audit-native-regression
+2026-12-05T23:33:02.4285989Z  * [new branch]        work/v020-audit-network-admission -> origin/work/v020-audit-network-admission
+2026-12-05T23:33:02.4286514Z  * [new branch]        work/v020-audit-optional-accounting -> origin/work/v020-audit-optional-accounting
+2026-12-05T23:33:02.4287291Z  * [new branch]        work/v020-audit-plan-generation-binding -> origin/work/v020-audit-plan-generation-binding
+2026-12-05T23:33:02.4287856Z  * [new branch]        work/v020-audit-receipt-index -> origin/work/v020-audit-receipt-index
+2026-12-05T23:33:02.4288449Z  * [new branch]        work/v020-audit-recovery-custody -> origin/work/v020-audit-recovery-custody
+2026-12-05T23:33:02.4289023Z  * [new branch]        work/v020-audit-role-authorization -> origin/work/v020-audit-role-authorization
+2026-12-05T23:33:02.4289721Z  * [new branch]        work/v020-audit-role-budget -> origin/work/v020-audit-role-budget
+2026-12-05T23:33:02.4290387Z  * [new branch]        work/v020-audit-role-fault-runtime -> origin/work/v020-audit-role-fault-runtime
+2026-12-05T23:33:02.4291034Z  * [new branch]        work/v020-audit-role-isolation -> origin/work/v020-audit-role-isolation
+2026-12-05T23:33:02.4291568Z  * [new branch]        work/v020-audit-role-launch-package -> origin/work/v020-audit-role-launch-package
+2026-12-05T23:33:02.4292086Z  * [new branch]        work/v020-audit-scheduler-boundary -> origin/work/v020-audit-scheduler-boundary
+2026-12-05T23:33:02.4292626Z  * [new branch]        work/v020-audit-security-finding-custody -> origin/work/v020-audit-security-finding-custody
+2026-12-05T23:33:02.4293194Z  * [new branch]        work/v020-audit-snapshot-clock -> origin/work/v020-audit-snapshot-clock
+2026-12-05T23:33:02.4293683Z  * [new branch]        work/v020-audit-snapshot-floor-proof -> origin/work/v020-audit-snapshot-floor-proof
+2026-12-05T23:33:02.4294185Z  * [new branch]        work/v020-audit-svc-spans -> origin/work/v020-audit-svc-spans
+2026-12-05T23:33:02.4294639Z  * [new branch]        work/v020-audit-svc-trap-fixture -> origin/work/v020-audit-svc-trap-fixture
+2026-12-05T23:33:02.4295228Z  * [new branch]        work/v020-audit-virtio-completion -> origin/work/v020-audit-virtio-completion
+2026-12-05T23:33:02.4295999Z  * [new branch]        work/v020-close-trust-recovery-learning -> origin/work/v020-close-trust-recovery-learning
+2026-12-05T23:33:02.4297059Z  * [new branch]        work/v020-d02-native-business-execution -> origin/work/v020-d02-native-business-execution
+2026-12-05T23:33:02.4297884Z  * [new branch]        work/v020-eight-role-audit-gates -> origin/work/v020-eight-role-audit-gates
+2026-12-05T23:33:02.4298653Z  * [new branch]        work/v020-eight-role-budget-recovery-fix -> origin/work/v020-eight-role-budget-recovery-fix
+2026-12-05T23:33:02.4299411Z  * [new branch]        work/v020-eight-role-live-adapters -> origin/work/v020-eight-role-live-adapters
+2026-12-05T23:33:02.4300168Z  * [new branch]        work/v020-eight-role-native-next -> origin/work/v020-eight-role-native-next
+2026-12-05T23:33:02.4301103Z  * [new branch]        work/v020-eight-role-service-integration -> origin/work/v020-eight-role-service-integration
+2026-12-05T23:33:02.4301955Z  * [new branch]        work/v020-five-round-integrated-closure -> origin/work/v020-five-round-integrated-closure
+2026-12-05T23:33:02.4302738Z  * [new branch]        work/v020-fs-index-securitystate -> origin/work/v020-fs-index-securitystate
+2026-12-05T23:33:02.4303358Z  * [new branch]        work/v020-gap-ai-evidence -> origin/work/v020-gap-ai-evidence
+2026-12-05T23:33:02.4303974Z  * [new branch]        work/v020-gap-apply-report -> origin/work/v020-gap-apply-report
+2026-12-05T23:33:02.4304671Z  * [new branch]        work/v020-gap-cpu0-native-role-fixture -> origin/work/v020-gap-cpu0-native-role-fixture
+2026-12-05T23:33:02.4305391Z  * [new branch]        work/v020-gap-cpu0-topology -> origin/work/v020-gap-cpu0-topology
+2026-12-05T23:33:02.4305982Z  * [new branch]        work/v020-gap-el0-roles -> origin/work/v020-gap-el0-roles
+2026-12-05T23:33:02.4306563Z  * [new branch]        work/v020-gap-elf-pie   -> origin/work/v020-gap-elf-pie
+2026-12-05T23:33:02.4307498Z  * [new branch]        work/v020-gap-file-abi  -> origin/work/v020-gap-file-abi
+2026-12-05T23:33:02.4308144Z  * [new branch]        work/v020-gap-fs-index-securitystate -> origin/work/v020-gap-fs-index-securitystate
+2026-12-05T23:33:02.4308934Z  * [new branch]        work/v020-gap-local-link-closure -> origin/work/v020-gap-local-link-closure
+2026-12-05T23:33:02.4309609Z  * [new branch]        work/v020-gap-local-only -> origin/work/v020-gap-local-only
+2026-12-05T23:33:02.4310165Z  * [new branch]        work/v020-gap-native-svc-el0 -> origin/work/v020-gap-native-svc-el0
+2026-12-05T23:33:02.4310807Z  * [new branch]        work/v020-gap-registration-retry -> origin/work/v020-gap-registration-retry
+2026-12-05T23:33:02.4311325Z  * [new branch]        work/v020-gap-svc-register -> origin/work/v020-gap-svc-register
+2026-12-05T23:33:02.4311800Z  * [new branch]        work/v020-gap-x86-native-firmware -> origin/work/v020-gap-x86-native-firmware
+2026-12-05T23:33:02.4312446Z  * [new branch]        work/v020-hardening-registration -> origin/work/v020-hardening-registration
+2026-12-05T23:33:02.4312968Z  * [new branch]        work/v020-integrated-eleven-gate-custody -> origin/work/v020-integrated-eleven-gate-custody
+2026-12-05T23:33:02.4313580Z  * [new branch]        work/v020-integrated-post100-frame-index -> origin/work/v020-integrated-post100-frame-index
+2026-12-05T23:33:02.4314318Z  * [new branch]        work/v020-integrated-post101-g4-custody -> origin/work/v020-integrated-post101-g4-custody
+2026-12-05T23:33:02.4314876Z  * [new branch]        work/v020-integrated-post102-d08 -> origin/work/v020-integrated-post102-d08
+2026-12-05T23:33:02.4315551Z  * [new branch]        work/v020-integrated-post103-d08-custody -> origin/work/v020-integrated-post103-d08-custody
+2026-12-05T23:33:02.4316365Z  * [new branch]        work/v020-integrated-post104-d08-replay -> origin/work/v020-integrated-post104-d08-replay
+2026-12-05T23:33:02.4317313Z  * [new branch]        work/v020-integrated-post105-verdict-key -> origin/work/v020-integrated-post105-verdict-key
+2026-12-05T23:33:02.4317907Z  * [new branch]        work/v020-integrated-post106-protected-gates -> origin/work/v020-integrated-post106-protected-gates
+2026-12-05T23:33:02.4318581Z  * [new branch]        work/v020-integrated-post107-empty-verdict-binding -> origin/work/v020-integrated-post107-empty-verdict-binding
+2026-12-05T23:33:02.4319320Z  * [new branch]        work/v020-integrated-post97-meter-observation -> origin/work/v020-integrated-post97-meter-observation
+2026-12-05T23:33:02.4319954Z  * [new branch]        work/v020-integrated-post99-media-diagnostics -> origin/work/v020-integrated-post99-media-diagnostics
+2026-12-05T23:33:02.4320571Z  * [new branch]        work/v020-live-executor-and-model-gates -> origin/work/v020-live-executor-and-model-gates
+2026-12-05T23:33:02.4321136Z  * [new branch]        work/v020-mounted-recovery-frame-ledger -> origin/work/v020-mounted-recovery-frame-ledger
+2026-12-05T23:33:02.4321796Z  * [new branch]        work/v020-multitask-production-integration -> origin/work/v020-multitask-production-integration
+2026-12-05T23:33:02.4322385Z  * [new branch]        work/v020-native-assisted-control-chain -> origin/work/v020-native-assisted-control-chain
+2026-12-05T23:33:02.4322941Z  * [new branch]        work/v020-native-control-safety -> origin/work/v020-native-control-safety
+2026-12-05T23:33:02.4323474Z  * [new branch]        work/v020-native-desired-bank-recovery -> origin/work/v020-native-desired-bank-recovery
+2026-12-05T23:33:02.4324007Z  * [new branch]        work/v020-native-durable-role-epoch -> origin/work/v020-native-durable-role-epoch
+2026-12-05T23:33:02.4324539Z  * [new branch]        work/v020-native-eight-role-candidate -> origin/work/v020-native-eight-role-candidate
+2026-12-05T23:33:02.4325096Z  * [new branch]        work/v020-native-eight-role-integration -> origin/work/v020-native-eight-role-integration
+2026-12-05T23:33:02.4325651Z  * [new branch]        work/v020-native-eight-role-restart -> origin/work/v020-native-eight-role-restart
+2026-12-05T23:33:02.4326154Z  * [new branch]        work/v020-native-g0-guard -> origin/work/v020-native-g0-guard
+2026-12-05T23:33:02.4326591Z  * [new branch]        work/v020-native-integrate-next -> origin/work/v020-native-integrate-next
+2026-12-05T23:33:02.4327343Z  * [new branch]        work/v020-native-service-continuation -> origin/work/v020-native-service-continuation
+2026-12-05T23:33:02.4327898Z  * [new branch]        work/v020-recursive-production-gates -> origin/work/v020-recursive-production-gates
+2026-12-05T23:33:02.4328517Z  * [new branch]        work/v020-replay-native-owners -> origin/work/v020-replay-native-owners
+2026-12-05T23:33:02.4329050Z  * [new branch]        work/v020-restore-and-unclaimed-closure -> origin/work/v020-restore-and-unclaimed-closure
+2026-12-05T23:33:02.4329608Z  * [new branch]        work/v020-snapshot-media-preflight -> origin/work/v020-snapshot-media-preflight
+2026-12-05T23:33:02.4330206Z  * [new branch]        work/v020-snapshot-native-test-plan -> origin/work/v020-snapshot-native-test-plan
+2026-12-05T23:33:02.4330792Z  * [new branch]        work/v020-snapshot-restore-guard -> origin/work/v020-snapshot-restore-guard
+2026-12-05T23:33:02.4331294Z  * [new branch]        work/v020-snapshot-retention-floor -> origin/work/v020-snapshot-retention-floor
+2026-12-05T23:33:02.4331826Z  * [new branch]        work/v020-versioned-apply-and-recovery -> origin/work/v020-versioned-apply-and-recovery
+2026-12-05T23:33:02.4332363Z  * [new branch]        work/v020-wave22-native-entry-guards -> origin/work/v020-wave22-native-entry-guards
+2026-12-05T23:33:02.4332861Z  * [new branch]        work/v0202-full-system-perf -> origin/work/v0202-full-system-perf
+2026-12-05T23:33:02.4333360Z  * [new branch]        work/v0203-architecture-remediation -> origin/work/v0203-architecture-remediation
+2026-12-05T23:33:02.4333863Z  * [new branch]        work/v030-blockers-local-20261205 -> origin/work/v030-blockers-local-20261205
+2026-12-05T23:33:02.4334352Z  * [new branch]        work/v030-f13-admission-20261205 -> origin/work/v030-f13-admission-20261205
+2026-12-05T23:33:02.4334862Z  * [new branch]        work/v030-g0-g1-contract-review-20261205 -> origin/work/v030-g0-g1-contract-review-20261205
+2026-12-05T23:33:02.4335388Z  * [new branch]        work/v030-r82-source-custody-20261205 -> origin/work/v030-r82-source-custody-20261205
+2026-12-05T23:33:02.4335887Z  * [new branch]        work/v0301-ci-bootstrap -> origin/work/v0301-ci-bootstrap
+2026-12-05T23:33:02.4336415Z  * [new branch]        work/v0301-findings-ci004-f11-f12-schema-d7-01 -> origin/work/v0301-findings-ci004-f11-f12-schema-d7-01
+2026-12-05T23:33:02.4337221Z  * [new branch]        work/v0301-merge-cpu0-role-page-custody-r107 -> origin/work/v0301-merge-cpu0-role-page-custody-r107
+2026-12-05T23:33:02.4337822Z  * [new branch]        work/v0301-merge-r102-link-evidence-strict -> origin/work/v0301-merge-r102-link-evidence-strict
+2026-12-05T23:33:02.4338432Z  * [new branch]        work/v0301-merge-r104-joint-io-window -> origin/work/v0301-merge-r104-joint-io-window
+2026-12-05T23:33:02.4339013Z  * [new branch]        work/v0301-merge-r19-feature-closure-01 -> origin/work/v0301-merge-r19-feature-closure-01
+2026-12-05T23:33:02.4339578Z  * [new branch]        work/v0301-merge-r20-net-peer-evidence-01 -> origin/work/v0301-merge-r20-net-peer-evidence-01
+2026-12-05T23:33:02.4340205Z  * [new branch]        work/v0301-merge-r23-cpu0-counter -> origin/work/v0301-merge-r23-cpu0-counter
+2026-12-05T23:33:02.4340820Z  * [new branch]        work/v0301-merge-r27-single-tls-fixture-migration-01 -> origin/work/v0301-merge-r27-single-tls-fixture-migration-01
+2026-12-05T23:33:02.4341454Z  * [new branch]        work/v0301-merge-r33-local-tcp-tests -> origin/work/v0301-merge-r33-local-tcp-tests
+2026-12-05T23:33:02.4342018Z  * [new branch]        work/v0301-merge-r34-tcp-ci-coverage -> origin/work/v0301-merge-r34-tcp-ci-coverage
+2026-12-05T23:33:02.4342608Z  * [new branch]        work/v0301-merge-r48-single-tcp-checkpoint-01 -> origin/work/v0301-merge-r48-single-tcp-checkpoint-01
+2026-12-05T23:33:02.4343309Z  * [new branch]        work/v0301-r100-d7-cross-operation-dispatch -> origin/work/v0301-r100-d7-cross-operation-dispatch
+2026-12-05T23:33:02.4343889Z  * [new branch]        work/v0301-r100-link-evidence-strict -> origin/work/v0301-r100-link-evidence-strict
+2026-12-05T23:33:02.4344404Z  * [new branch]        work/v0301-r103-joint-io-window -> origin/work/v0301-r103-joint-io-window
+2026-12-05T23:33:02.4344963Z  * [new branch]        work/v0301-r104-d15-serial-dispatch -> origin/work/v0301-r104-d15-serial-dispatch
+2026-12-05T23:33:02.4345554Z  * [new branch]        work/v0301-r105-role-page-custody -> origin/work/v0301-r105-role-page-custody
+2026-12-05T23:33:02.4346223Z  * [new branch]        work/v0301-r108-d7-custody-dispatch -> origin/work/v0301-r108-d7-custody-dispatch
+2026-12-05T23:33:02.4347125Z  * [new branch]        work/v0301-r109-negative-startup-publication -> origin/work/v0301-r109-negative-startup-publication
+2026-12-05T23:33:02.4348042Z  * [new branch]        work/v0301-r110-failed-lifecycle-capture -> origin/work/v0301-r110-failed-lifecycle-capture
+2026-12-05T23:33:02.4348618Z  * [new branch]        work/v0301-r111-d01-terminal-labels -> origin/work/v0301-r111-d01-terminal-labels
+2026-12-05T23:33:02.4349148Z  * [new branch]        work/v0301-r113-d01-positive-witness -> origin/work/v0301-r113-d01-positive-witness
+2026-12-05T23:33:02.4349706Z  * [new branch]        work/v0301-r114-local-volume-test -> origin/work/v0301-r114-local-volume-test
+2026-12-05T23:33:02.4350273Z  * [new branch]        work/v0301-r115-x86-page-wx -> origin/work/v0301-r115-x86-page-wx
+2026-12-05T23:33:02.4350762Z  * [new branch]        work/v0301-r116-d01-final-uart -> origin/work/v0301-r116-d01-final-uart
+2026-12-05T23:33:02.4351255Z  * [new branch]        work/v0301-r116-x86-ap-loader-range -> origin/work/v0301-r116-x86-ap-loader-range
+2026-12-05T23:33:02.4351782Z  * [new branch]        work/v0301-r117-x86-runtime-serial-flags -> origin/work/v0301-r117-x86-runtime-serial-flags
+2026-12-05T23:33:02.4352345Z  * [new branch]        work/v0301-r118-joint-uart-final-capture -> origin/work/v0301-r118-joint-uart-final-capture
+2026-12-05T23:33:02.4352960Z  * [new branch]        work/v0301-r118-legacy-signer-relocation -> origin/work/v0301-r118-legacy-signer-relocation
+2026-12-05T23:33:02.4353454Z  * [new branch]        work/v0301-r123-export-lineage -> origin/work/v0301-r123-export-lineage
+2026-12-05T23:33:02.4354164Z  * [new branch]        work/v0301-r123-stable-matrix-custody -> origin/work/v0301-r123-stable-matrix-custody
+2026-12-05T23:33:02.4354680Z  * [new branch]        work/v0301-r124-legacy-redo-custody -> origin/work/v0301-r124-legacy-redo-custody
+2026-12-05T23:33:02.4355198Z  * [new branch]        work/v0301-r62-d02-inventory-01 -> origin/work/v0301-r62-d02-inventory-01
+2026-12-05T23:33:02.4355706Z  * [new branch]        work/v0301-r64-b3-prefix-identity-01 -> origin/work/v0301-r64-b3-prefix-identity-01
+2026-12-05T23:33:02.4356232Z  * [new branch]        work/v0301-r65-ipc-dispatch-01 -> origin/work/v0301-r65-ipc-dispatch-01
+2026-12-05T23:33:02.4356942Z  * [new branch]        work/v0301-r65-single-offline-signature-01 -> origin/work/v0301-r65-single-offline-signature-01
+2026-12-05T23:33:02.4357555Z  * [new branch]        work/v0301-r66-recovery-verifier-dispatch-01 -> origin/work/v0301-r66-recovery-verifier-dispatch-01
+2026-12-05T23:33:02.4358096Z  * [new branch]        work/v0301-r68-qemu-provenance-01 -> origin/work/v0301-r68-qemu-provenance-01
+2026-12-05T23:33:02.4358645Z  * [new branch]        work/v0301-r69-f15-exhausted-free -> origin/work/v0301-r69-f15-exhausted-free
+2026-12-05T23:33:02.4359175Z  * [new branch]        work/v0301-r69-recovery-and-safety-dispatch -> origin/work/v0301-r69-recovery-and-safety-dispatch
+2026-12-05T23:33:02.4359736Z  * [new branch]        work/v0301-r70-ipc-retired-ack-01 -> origin/work/v0301-r70-ipc-retired-ack-01
+2026-12-05T23:33:02.4360240Z  * [new branch]        work/v0301-r71-f13-file-auth-export -> origin/work/v0301-r71-f13-file-auth-export
+2026-12-05T23:33:02.4360700Z  * [new branch]        work/v0301-r72-dispatch-01 -> origin/work/v0301-r72-dispatch-01
+2026-12-05T23:33:02.4361223Z  * [new branch]        work/v0301-r72-hal-fdt-reserved-memory-01 -> origin/work/v0301-r72-hal-fdt-reserved-memory-01
+2026-12-05T23:33:02.4361790Z  * [new branch]        work/v0301-r73-g1-redo-epoch-custody-01 -> origin/work/v0301-r73-g1-redo-epoch-custody-01
+2026-12-05T23:33:02.4362381Z  * [new branch]        work/v0301-r74-svc-role-recovery-witness -> origin/work/v0301-r74-svc-role-recovery-witness
+2026-12-05T23:33:02.4362893Z  * [new branch]        work/v0301-r75-witness-dispatch -> origin/work/v0301-r75-witness-dispatch
+2026-12-05T23:33:02.4363351Z  * [new branch]        work/v0301-r76-ipc-ai-dispatch -> origin/work/v0301-r76-ipc-ai-dispatch
+2026-12-05T23:33:02.4363872Z  * [new branch]        work/v0301-r77-vendor-source-custody-01 -> origin/work/v0301-r77-vendor-source-custody-01
+2026-12-05T23:33:02.4364353Z  * [new branch]        work/v0301-r78-dispatch-01 -> origin/work/v0301-r78-dispatch-01
+2026-12-05T23:33:02.4364908Z  * [new branch]        work/v0301-r79-ipc-admission-effect-01 -> origin/work/v0301-r79-ipc-admission-effect-01
+2026-12-05T23:33:02.4365474Z  * [new branch]        work/v0301-r81-ai-finding-review-key-01 -> origin/work/v0301-r81-ai-finding-review-key-01
+2026-12-05T23:33:02.4366093Z  * [new branch]        work/v0301-r82-f13-unknown-execution -> origin/work/v0301-r82-f13-unknown-execution
+2026-12-05T23:33:02.4366587Z  * [new branch]        work/v0301-r82-safety-dispatch -> origin/work/v0301-r82-safety-dispatch
+2026-12-05T23:33:02.4367297Z  * [new branch]        work/v0301-r83-fs-receipt-history -> origin/work/v0301-r83-fs-receipt-history
+2026-12-05T23:33:02.4367993Z  * [new branch]        work/v0301-r84-f15-fixed-peer-witness -> origin/work/v0301-r84-f15-fixed-peer-witness
+2026-12-05T23:33:02.4368814Z  * [new branch]        work/v0301-r85-hal-fdt-status-reservation-01 -> origin/work/v0301-r85-hal-fdt-status-reservation-01
+2026-12-05T23:33:02.4369654Z  * [new branch]        work/v0301-r86-dispatch-followups-01 -> origin/work/v0301-r86-dispatch-followups-01
+2026-12-05T23:33:02.4370340Z  * [new branch]        work/v0301-r88-d07-live-guard -> origin/work/v0301-r88-d07-live-guard
+2026-12-05T23:33:02.4370989Z  * [new branch]        work/v0301-r88-f15-fixed-content-witness -> origin/work/v0301-r88-f15-fixed-content-witness
+2026-12-05T23:33:02.4371679Z  * [new branch]        work/v0301-r89-dispatch -> origin/work/v0301-r89-dispatch
+2026-12-05T23:33:02.4372298Z  * [new branch]        work/v0301-r89-f15-offline-peer-declaration -> origin/work/v0301-r89-f15-offline-peer-declaration
+2026-12-05T23:33:02.4373022Z  * [new branch]        work/v0301-r90-ci-strict-witness -> origin/work/v0301-r90-ci-strict-witness
+2026-12-05T23:33:02.4373734Z  * [new branch]        work/v0301-r90-net-identity-cap -> origin/work/v0301-r90-net-identity-cap
+2026-12-05T23:33:02.4374527Z  * [new branch]        work/v0301-r91-fp-direct-control-flow -> origin/work/v0301-r91-fp-direct-control-flow
+2026-12-05T23:33:02.4375192Z  * [new branch]        work/v0301-r91-serial-dispatch -> origin/work/v0301-r91-serial-dispatch
+2026-12-05T23:33:02.4375834Z  * [new branch]        work/v0301-r93-d01-network-preentry -> origin/work/v0301-r93-d01-network-preentry
+2026-12-05T23:33:02.4376577Z  * [new branch]        work/v0301-r94-shared-authority-dispatch -> origin/work/v0301-r94-shared-authority-dispatch
+2026-12-05T23:33:02.4377623Z  * [new branch]        work/v0301-r95-fdt-ram-identity -> origin/work/v0301-r95-fdt-ram-identity
+2026-12-05T23:33:02.4378331Z  * [new branch]        work/v0301-r95-role-recovery-debit -> origin/work/v0301-r95-role-recovery-debit
+2026-12-05T23:33:02.4379060Z  * [new branch]        work/v0301-r97-hal-timer-frequency -> origin/work/v0301-r97-hal-timer-frequency
+2026-12-05T23:33:02.4379800Z  * [new branch]        work/v0301-r99-hal-device-class -> origin/work/v0301-r99-hal-device-class
+2026-12-05T23:33:02.4380489Z  * [new branch]        work/v0301-r99-recovery-roster -> origin/work/v0301-r99-recovery-roster
+2026-12-05T23:33:02.4381129Z  * [new branch]        work/v0301-refactor-r01 -> origin/work/v0301-refactor-r01
+2026-12-05T23:33:02.4381770Z  * [new branch]        work/v0302-ar04-prewriter-busy-20261205 -> origin/work/v0302-ar04-prewriter-busy-20261205
+2026-12-05T23:33:02.4382536Z  * [new branch]        work/v0302-architecture-audit-docs-r2 -> origin/work/v0302-architecture-audit-docs-r2
+2026-12-05T23:33:02.4383143Z  * [new branch]        work/v0302-custody-blockers-20261205 -> origin/work/v0302-custody-blockers-20261205
+2026-12-05T23:33:02.4383690Z  * [new branch]        work/v0302-production-closure-20261205 -> origin/work/v0302-production-closure-20261205
+2026-12-05T23:33:02.4384484Z  * [new branch]        work/v0302-pte-revoke-progress-20261205 -> origin/work/v0302-pte-revoke-progress-20261205
+2026-12-05T23:33:02.4385205Z  * [new branch]        work/v0302-r121-design-custody -> origin/work/v0302-r121-design-custody
+2026-12-05T23:33:02.4385864Z  * [new branch]        work/v0302-r125-legacy-v2-ci -> origin/work/v0302-r125-legacy-v2-ci
+2026-12-05T23:33:02.4387014Z  * [new branch]        work/v0302-r125-matrix-topic-closure -> origin/work/v0302-r125-matrix-topic-closure
+2026-12-05T23:33:02.4387764Z  * [new branch]        work/v0302-r125-pci-readback -> origin/work/v0302-r125-pci-readback
+2026-12-05T23:33:02.4388530Z  * [new branch]        work/v0302-r126-current-commit-custody -> origin/work/v0302-r126-current-commit-custody
+2026-12-05T23:33:02.4389264Z  * [new branch]        work/v0302-r127-elf-page-wx -> origin/work/v0302-r127-elf-page-wx
+2026-12-05T23:33:02.4389907Z  * [new branch]        work/v0302-r127-signed-refusal-witness -> origin/work/v0302-r127-signed-refusal-witness
+2026-12-05T23:33:02.4390572Z  * [new branch]        work/v0302-r129-ipc-revocation-progress -> origin/work/v0302-r129-ipc-revocation-progress
+2026-12-05T23:33:02.4391106Z  * [new branch]        work/v0302-r132-elf-symbol-definition -> origin/work/v0302-r132-elf-symbol-definition
+2026-12-05T23:33:02.4391700Z  * [new branch]        work/v0302-r132-export-source-custody -> origin/work/v0302-r132-export-source-custody
+2026-12-05T23:33:02.4392266Z  * [new branch]        work/v0302-r157-design-dispatch-sync -> origin/work/v0302-r157-design-dispatch-sync
+2026-12-05T23:33:02.4392746Z  * [new branch]        work/v0302-transition-r120 -> origin/work/v0302-transition-r120
+2026-12-05T23:33:02.4393216Z  * [new branch]        work/v0302-unified-cpu-refactor -> origin/work/v0302-unified-cpu-refactor
+2026-12-05T23:33:02.4394189Z [command]/usr/bin/git branch --list --remote origin/work/v0302-unified-cpu-refactor
+2026-12-05T23:33:02.4394625Z   origin/work/v0302-unified-cpu-refactor
+2026-12-05T23:33:02.4395570Z [command]/usr/bin/git rev-parse refs/remotes/origin/work/v0302-unified-cpu-refactor
+2026-12-05T23:33:02.4396036Z 3951672790a14e8d2f3af423234b8873cb8da8a7
+2026-12-05T23:33:02.4397000Z ##[endgroup]
+2026-12-05T23:33:02.4397420Z ##[group]Determining the checkout info
+2026-12-05T23:33:02.4397823Z ##[endgroup]
+2026-12-05T23:33:02.4398201Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T23:33:02.4398862Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T23:33:02.4399664Z ##[group]Checking out the ref
+2026-12-05T23:33:02.4400131Z [command]/usr/bin/git checkout --progress --force -B work/v0302-unified-cpu-refactor refs/remotes/origin/work/v0302-unified-cpu-refactor
+2026-12-05T23:33:02.6621077Z Switched to a new branch 'work/v0302-unified-cpu-refactor'
+2026-12-05T23:33:02.6627952Z branch 'work/v0302-unified-cpu-refactor' set up to track 'origin/work/v0302-unified-cpu-refactor'.
+2026-12-05T23:33:02.6638194Z ##[endgroup]
+2026-12-05T23:33:02.6668720Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T23:33:02.6685477Z 3951672790a14e8d2f3af423234b8873cb8da8a7
+2026-12-05T23:33:02.6694457Z ##[group]Removing auth
+2026-12-05T23:33:02.6695695Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:33:02.6717210Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T23:33:02.6867999Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:33:02.6888292Z http.https://github.com/.extraheader
+2026-12-05T23:33:02.6892288Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T23:33:02.6913398Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T23:33:02.7058565Z ##[endgroup]
+2026-12-05T23:33:02.7207695Z ##[group]Run set -euo pipefail
+2026-12-05T23:33:02.7208089Z [36;1mset -euo pipefail[0m
+2026-12-05T23:33:02.7208559Z [36;1mexpected_base=78af643ff45624c24ff984471fbea38f41cfed7f[0m
+2026-12-05T23:33:02.7208962Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-05T23:33:02.7209439Z [36;1mgit merge-base --is-ancestor "$expected_base" HEAD[0m
+2026-12-05T23:33:02.7209764Z [36;1mgit diff --check "$expected_base" HEAD[0m
+2026-12-05T23:33:02.7210168Z [36;1mrustup toolchain install 1.95.0 --profile minimal --no-self-update --component rustfmt[0m
+2026-12-05T23:33:02.7210569Z [36;1mcargo fetch --locked[0m
+2026-12-05T23:33:02.7210856Z [36;1mcargo fmt --all -- --check[0m
+2026-12-05T23:33:03.4058031Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:33:03.4058321Z env:
+2026-12-05T23:33:03.4058573Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-05T23:33:03.4058833Z   CARGO_TERM_COLOR: never
+2026-12-05T23:33:03.4059109Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T23:33:03.4059473Z ##[endgroup]
+2026-12-05T23:33:03.4990047Z ports/cosmic/native-app-library-v1/activation.patch:5: trailing whitespace.
+2026-12-05T23:33:03.4990630Z + 
+2026-12-05T23:33:03.4991121Z ports/cosmic/native-app-library-v1/activation.patch:9: trailing whitespace.
+2026-12-05T23:33:03.4991543Z + 
+2026-12-05T23:33:03.4991981Z ports/cosmic/native-app-library-v1/activation.patch:15: trailing whitespace.
+2026-12-05T23:33:03.4992421Z + 
+2026-12-05T23:33:03.4992871Z ports/cosmic/native-app-library-v1/activation.patch:21: trailing whitespace.
+2026-12-05T23:33:03.4993297Z + 
+2026-12-05T23:33:03.4993647Z ports/cosmic/native-app-library-v1/activation.patch:62: trailing whitespace.
+2026-12-05T23:33:03.4993996Z + 
+2026-12-05T23:33:03.4994277Z ports/cosmic/native-app-library-v1/activation.patch:71: trailing whitespace.
+2026-12-05T23:33:03.4994628Z + 
+2026-12-05T23:33:03.4994960Z ports/cosmic/native-compositor-performance-v1/native-scanout.patch:34: trailing whitespace.
+2026-12-05T23:33:03.4995327Z + 
+2026-12-05T23:33:03.4995687Z ports/cosmic/native-compositor-performance-v1/native.patch:8: trailing whitespace.
+2026-12-05T23:33:03.4996042Z + 
+2026-12-05T23:33:03.4996370Z ports/cosmic/native-compositor-performance-v1/native.patch:32: trailing whitespace.
+2026-12-05T23:33:03.4996722Z + 
+2026-12-05T23:33:03.4997268Z ports/cosmic/native-compositor-performance-v1/native.patch:215: trailing whitespace.
+2026-12-05T23:33:03.4997652Z + 
+2026-12-05T23:33:03.4997951Z ports/cosmic/native-compositor-performance-v1/native.patch:269: trailing whitespace.
+2026-12-05T23:33:03.4998321Z + 
+2026-12-05T23:33:03.4998630Z ports/cosmic/native-compositor-performance-v1/native.patch:288: trailing whitespace.
+2026-12-05T23:33:03.4998993Z + 
+2026-12-05T23:33:03.4999308Z ports/cosmic/native-compositor-performance-v1/native.patch:312: trailing whitespace.
+2026-12-05T23:33:03.4999656Z + 
+2026-12-05T23:33:03.4999971Z ports/cosmic/native-compositor-performance-v1/native.patch:316: trailing whitespace.
+2026-12-05T23:33:03.5000322Z + 
+2026-12-05T23:33:03.5000628Z ports/cosmic/native-compositor-performance-v1/native.patch:321: trailing whitespace.
+2026-12-05T23:33:03.5000979Z + 
+2026-12-05T23:33:03.5001304Z ports/cosmic/native-compositor-performance-v1/smithay-damage.patch:31: trailing whitespace.
+2026-12-05T23:33:03.5001763Z + 
+2026-12-05T23:33:03.5002093Z ports/cosmic/native-compositor-performance-v1/smithay-damage.patch:62: trailing whitespace.
+2026-12-05T23:33:03.5002457Z + 
+2026-12-05T23:33:03.5002788Z ports/cosmic/native-compositor-performance-v1/smithay-damage.patch:67: trailing whitespace.
+2026-12-05T23:33:03.5003159Z + 
+2026-12-05T23:33:03.5003455Z ports/cosmic/native-panel-frame-damage-v1/native.patch:37: trailing whitespace.
+2026-12-05T23:33:03.5003815Z + 
+2026-12-05T23:33:03.5004099Z ports/cosmic/native-panel-frame-damage-v1/native.patch:42: trailing whitespace.
+2026-12-05T23:33:03.5004432Z + 
+2026-12-05T23:33:03.5004762Z ports/cosmic/native-panel-frame-damage-v1/native.patch:51: trailing whitespace.
+2026-12-05T23:33:03.5005098Z + 
+2026-12-05T23:33:03.5005581Z ports/cosmic/native-panel-frame-damage-v1/native.patch:62: trailing whitespace.
+2026-12-05T23:33:03.5005922Z + 
+2026-12-05T23:33:03.5006214Z ports/cosmic/native-panel-frame-damage-v1/native.patch:73: trailing whitespace.
+2026-12-05T23:33:03.5006569Z + 
+2026-12-05T23:33:03.5007016Z ports/cosmic/native-panel-frame-damage-v1/native.patch:92: trailing whitespace.
+2026-12-05T23:33:03.5007441Z + 
+2026-12-05T23:33:03.5007732Z ports/cosmic/native-panel-frame-damage-v1/native.patch:111: trailing whitespace.
+2026-12-05T23:33:03.5008091Z + 
+2026-12-05T23:33:03.5008505Z ports/cosmic/native-panel-frame-damage-v1/native.patch:153: trailing whitespace.
+2026-12-05T23:33:03.5008858Z + 
+2026-12-05T23:33:03.5009173Z ports/cosmic/native-panel-frame-damage-v1/shm/panel.patch:49: trailing whitespace.
+2026-12-05T23:33:03.5009519Z + 
+2026-12-05T23:33:03.5009801Z ports/cosmic/native-panel-frame-damage-v1/shm/panel.patch:67: trailing whitespace.
+2026-12-05T23:33:03.5010178Z + 
+2026-12-05T23:33:03.5010476Z ports/cosmic/native-panel-frame-damage-v1/shm/panel.patch:126: trailing whitespace.
+2026-12-05T23:33:03.5010824Z + 
+2026-12-05T23:33:03.5011157Z ports/cosmic/native-panel-frame-damage-v1/shm/panel.patch:152: trailing whitespace.
+2026-12-05T23:33:03.5011490Z + 
+2026-12-05T23:33:03.5011825Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:11: trailing whitespace.
+2026-12-05T23:33:03.5012167Z + 
+2026-12-05T23:33:03.5012459Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:34: trailing whitespace.
+2026-12-05T23:33:03.5012810Z + 
+2026-12-05T23:33:03.5013100Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:42: trailing whitespace.
+2026-12-05T23:33:03.5013464Z + 
+2026-12-05T23:33:03.5013753Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:88: trailing whitespace.
+2026-12-05T23:33:03.5014118Z + 
+2026-12-05T23:33:03.5014426Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:102: trailing whitespace.
+2026-12-05T23:33:03.5014771Z + 
+2026-12-05T23:33:03.5015091Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:105: trailing whitespace.
+2026-12-05T23:33:03.5015440Z + 
+2026-12-05T23:33:03.5015726Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:146: trailing whitespace.
+2026-12-05T23:33:03.5016091Z + 
+2026-12-05T23:33:03.5016383Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:152: trailing whitespace.
+2026-12-05T23:33:03.5016872Z + 
+2026-12-05T23:33:03.5017220Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:168: trailing whitespace.
+2026-12-05T23:33:03.5017551Z + 
+2026-12-05T23:33:03.5017865Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:172: trailing whitespace.
+2026-12-05T23:33:03.5018208Z + 
+2026-12-05T23:33:03.5018512Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:183: trailing whitespace.
+2026-12-05T23:33:03.5018858Z + 
+2026-12-05T23:33:03.5019149Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:190: trailing whitespace.
+2026-12-05T23:33:03.5019498Z + 
+2026-12-05T23:33:03.5019791Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:196: trailing whitespace.
+2026-12-05T23:33:03.5020170Z + 
+2026-12-05T23:33:03.5020468Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:209: trailing whitespace.
+2026-12-05T23:33:03.5020808Z + 
+2026-12-05T23:33:03.5021360Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:214: trailing whitespace.
+2026-12-05T23:33:03.5021704Z + 
+2026-12-05T23:33:03.5022000Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:233: trailing whitespace.
+2026-12-05T23:33:03.5022361Z + 
+2026-12-05T23:33:03.5022650Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:245: trailing whitespace.
+2026-12-05T23:33:03.5023025Z + 
+2026-12-05T23:33:03.5147337Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:248: trailing whitespace.
+2026-12-05T23:33:03.5147923Z + 
+2026-12-05T23:33:03.5148378Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:260: trailing whitespace.
+2026-12-05T23:33:03.5148855Z + 
+2026-12-05T23:33:03.5149357Z ports/cosmic/native-shm-damage-v1/presentation/native.patch:329: trailing whitespace.
+2026-12-05T23:33:03.5149733Z + 
+2026-12-05T23:33:03.5150046Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:27: trailing whitespace.
+2026-12-05T23:33:03.5150432Z + 
+2026-12-05T23:33:03.5150715Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:37: trailing whitespace.
+2026-12-05T23:33:03.5151120Z + 
+2026-12-05T23:33:03.5151422Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:61: trailing whitespace.
+2026-12-05T23:33:03.5151776Z + 
+2026-12-05T23:33:03.5152112Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:95: trailing whitespace.
+2026-12-05T23:33:03.5152554Z + 
+2026-12-05T23:33:03.5152929Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:99: trailing whitespace.
+2026-12-05T23:33:03.5153335Z + 
+2026-12-05T23:33:03.5153736Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:109: trailing whitespace.
+2026-12-05T23:33:03.5154216Z + 
+2026-12-05T23:33:03.5154651Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:113: trailing whitespace.
+2026-12-05T23:33:03.5154995Z + 
+2026-12-05T23:33:03.5155266Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:116: trailing whitespace.
+2026-12-05T23:33:03.5155615Z + 
+2026-12-05T23:33:03.5155924Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:120: trailing whitespace.
+2026-12-05T23:33:03.5156264Z + 
+2026-12-05T23:33:03.5156560Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:130: trailing whitespace.
+2026-12-05T23:33:03.5157066Z + 
+2026-12-05T23:33:03.5157377Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:134: trailing whitespace.
+2026-12-05T23:33:03.5157704Z + 
+2026-12-05T23:33:03.5157985Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:137: trailing whitespace.
+2026-12-05T23:33:03.5158342Z + 
+2026-12-05T23:33:03.5158622Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:141: trailing whitespace.
+2026-12-05T23:33:03.5158988Z + 
+2026-12-05T23:33:03.5159261Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:145: trailing whitespace.
+2026-12-05T23:33:03.5159584Z + 
+2026-12-05T23:33:03.5159881Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:179: trailing whitespace.
+2026-12-05T23:33:03.5160208Z + 
+2026-12-05T23:33:03.5160497Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:188: trailing whitespace.
+2026-12-05T23:33:03.5160827Z + 
+2026-12-05T23:33:03.5161098Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:206: trailing whitespace.
+2026-12-05T23:33:03.5161501Z + 
+2026-12-05T23:33:03.5161801Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:211: trailing whitespace.
+2026-12-05T23:33:03.5162130Z + 
+2026-12-05T23:33:03.5162400Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:266: trailing whitespace.
+2026-12-05T23:33:03.5162714Z + 
+2026-12-05T23:33:03.5163028Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:270: trailing whitespace.
+2026-12-05T23:33:03.5163348Z + 
+2026-12-05T23:33:03.5163621Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:288: trailing whitespace.
+2026-12-05T23:33:03.5163950Z + 
+2026-12-05T23:33:03.5164233Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:303: trailing whitespace.
+2026-12-05T23:33:03.5164608Z + 
+2026-12-05T23:33:03.5164887Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:306: trailing whitespace.
+2026-12-05T23:33:03.5165208Z + 
+2026-12-05T23:33:03.5165491Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:308: trailing whitespace.
+2026-12-05T23:33:03.5165819Z + 
+2026-12-05T23:33:03.5166121Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:334: trailing whitespace.
+2026-12-05T23:33:03.5166445Z + 
+2026-12-05T23:33:03.5166710Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:344: trailing whitespace.
+2026-12-05T23:33:03.5167224Z + 
+2026-12-05T23:33:03.5167534Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:352: trailing whitespace.
+2026-12-05T23:33:03.5167883Z + 
+2026-12-05T23:33:03.5168158Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:359: trailing whitespace.
+2026-12-05T23:33:03.5168569Z + 
+2026-12-05T23:33:03.5168979Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:366: trailing whitespace.
+2026-12-05T23:33:03.5169306Z + 
+2026-12-05T23:33:03.5169605Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:374: trailing whitespace.
+2026-12-05T23:33:03.5169940Z + 
+2026-12-05T23:33:03.5170215Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:380: trailing whitespace.
+2026-12-05T23:33:03.5170627Z + 
+2026-12-05T23:33:03.5170917Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:382: trailing whitespace.
+2026-12-05T23:33:03.5171242Z + 
+2026-12-05T23:33:03.5171564Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:396: trailing whitespace.
+2026-12-05T23:33:03.5171906Z + 
+2026-12-05T23:33:03.5172201Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:408: trailing whitespace.
+2026-12-05T23:33:03.5172530Z + 
+2026-12-05T23:33:03.5172824Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:411: trailing whitespace.
+2026-12-05T23:33:03.5173170Z + 
+2026-12-05T23:33:03.5173471Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:415: trailing whitespace.
+2026-12-05T23:33:03.5173811Z + 
+2026-12-05T23:33:03.5174114Z ports/cosmic/native-shm-damage-v1/raster/raster.patch:415: new blank line at EOF.
+2026-12-05T23:33:03.5174531Z ports/cosmic/native-shm-damage-v1/softbuffer.patch:6: trailing whitespace.
+2026-12-05T23:33:03.5174875Z + 
+2026-12-05T23:33:03.5175159Z ports/cosmic/native-shm-damage-v1/softbuffer.patch:22: trailing whitespace.
+2026-12-05T23:33:03.5175482Z + 
+2026-12-05T23:33:03.5175760Z ports/cosmic/native-shm-damage-v1/softbuffer.patch:26: trailing whitespace.
+2026-12-05T23:33:03.5176095Z + 
+2026-12-05T23:33:03.5176399Z ports/cosmic/native-shm-damage-v1/softbuffer.patch:29: trailing whitespace.
+2026-12-05T23:33:03.5176723Z + 
+2026-12-05T23:33:03.5177148Z ports/cosmic/native-shm-damage-v1/softbuffer.patch:60: trailing whitespace.
+2026-12-05T23:33:03.5177495Z + 
+2026-12-05T23:33:03.5177783Z ports/cosmic/native-shm-damage-v1/softbuffer.patch:60: new blank line at EOF.
+2026-12-05T23:33:03.5186119Z ##[error]Process completed with exit code 2.
+2026-12-05T23:33:03.5269933Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T23:33:03.5270299Z with:
+2026-12-05T23:33:03.5270559Z   name: v0302-host-3951672790a14e8d2f3af423234b8873cb8da8a7
+2026-12-05T23:33:03.5270870Z   path: artifacts/v0302-host/
+2026-12-05T23:33:03.5271141Z   retention-days: 7
+2026-12-05T23:33:03.5271367Z   if-no-files-found: warn
+2026-12-05T23:33:03.5271620Z   compression-level: 6
+2026-12-05T23:33:03.5271877Z   overwrite: false
+2026-12-05T23:33:03.5272115Z   include-hidden-files: false
+2026-12-05T23:33:03.5272353Z env:
+2026-12-05T23:33:03.5272557Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-05T23:33:03.5272803Z   CARGO_TERM_COLOR: never
+2026-12-05T23:33:03.5273039Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T23:33:03.5273262Z ##[endgroup]
+2026-12-05T23:33:03.6478681Z (node:2180) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T23:33:03.6479536Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T23:33:03.6499822Z ##[warning]No files were found with the provided path: artifacts/v0302-host/. No artifacts will be uploaded.
+2026-12-05T23:33:03.6704201Z Post job cleanup.
+2026-12-05T23:33:03.7437804Z [command]/usr/bin/git version
+2026-12-05T23:33:03.7457498Z git version 2.56.1
+2026-12-05T23:33:03.7498067Z Temporarily overriding HOME='/home/runner/work/_temp/2b1a5083-c296-4b03-b09c-3c569ea2a68a' before making global git config changes
+2026-12-05T23:33:03.7499473Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:33:03.7500459Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS/CyxiaOS
+2026-12-05T23:33:03.7520066Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:33:03.7542998Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T23:33:03.7722121Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:33:03.7770341Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T23:33:03.8055868Z Cleaning up orphan processes
+2026-12-05T23:33:03.8307125Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
