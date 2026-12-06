@@ -1,0 +1,63 @@
+{
+  "package_id": "R176-MAIN-PTE-CHECKED-STAGING-SYNC-01",
+  "state": "DRAFT_NOT_MERGED",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "normative_scope": "F03 main §9.1/security §3; F12 custody and UNKNOWN",
+  "run_id": null,
+  "base": "c1aaf0a00251000a98e9ee89044879f043cd1f2a",
+  "base_tree": "52e3814c62ec8c47b298c4e153abb5043e5fe763",
+  "prior_candidate": "9b1b55508829380aa2ec1a84f6e25b4eaabe436c",
+  "head": "46f3fbe40724775a53fd88b234039d32a5882a02",
+  "tree": "23c6caadcf22573aac27b1929a5f1bf983c68a69",
+  "pr": 260,
+  "pr_test_merge": "6a492a20cf35e508b028094a8e89eb7ee0711878",
+  "files": {
+    "crates/arch-x86_64/src/space.rs": "f89d9b54037ca62a55e93ef3397d3af47bf5bb1b",
+    "kernel/src/desktop/address_space.rs": "474d8572b315d4a2b6fb9e93fefab9566ae45d7f"
+  },
+  "local_full_patch": {
+    "bytes": 38418,
+    "sha256": "7dfdec5dd94078678d7eb7b446c87d6d85672f42dabc86d123097e68bd0c7b43"
+  },
+  "local_increment": {
+    "bytes": 4015,
+    "sha256": "b146822035f279ab8aa3fb453c89abbdcd921998f3fac123bd737476b7f86f2d"
+  },
+  "test": {
+    "arch_red_adapter_exit": 101,
+    "caller_red_exit": 101,
+    "component_green_exit": 0,
+    "caller_green_exit": 0,
+    "host_tests": 70,
+    "caller_injected_cases": 6,
+    "x86_bare_metal_component_check_exit": 0,
+    "scope": "two-component workspace + exact PageTable source extraction with stub ProcessSpace wrapper; no product kernel build/native runtime or release proof"
+  },
+  "postmerge_263": {
+    "run": 47601259798,
+    "success": true,
+    "artifact_ids": [
+      15966598316,
+      15967127564,
+      15967408053
+    ],
+    "sha256_verified": 3,
+    "reference_inventory_verified": 35,
+    "elf_equal": true
+  },
+  "new_ci": {
+    "push": 47606442999,
+    "pr": 47606447531,
+    "status": "NOT_YET_CONFIRMED"
+  },
+  "pending": [
+    "full kernel CI",
+    "Heap and ProcessSpace revoke_range effect/UNKNOWN custody",
+    "budget authority",
+    "TLB DMA actual completion",
+    "G0/G1 freeze",
+    "formal native/physical acceptance"
+  ],
+  "no_formal_verdict": true
+}
