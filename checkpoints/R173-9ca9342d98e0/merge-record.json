@@ -1,0 +1,68 @@
+{
+  "package_id": "R173-MAIN-COSMIC-PATCH-SERIALIZATION",
+  "date": "2026-12-06",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "previous_checkpoint": "dc8b25b004d75a30ddeef916170ca32dae38ba19",
+  "base": "3951672790a14e8d2f3af423234b8873cb8da8a7",
+  "head": "9ca9342d98e09fbb5d191522abdb9470d9534dbd",
+  "test_merge": "2504a4d225d6f1f8d73bb05c65a024f6c8edcc5b",
+  "tree": "c4fdb034d5bc78cfe927051452c5d3a24826dd8a",
+  "merge": "3fbc1a12a4c3a795b6f76c5be0cdd3d9dba488d3",
+  "pr": 261,
+  "merged_at": "2026-12-06T01:16:01Z",
+  "ci": [
+    {
+      "run": 47591468645,
+      "jobs": [
+        145898605800,
+        145898606026,
+        145899013266
+      ],
+      "conclusion": "success"
+    },
+    {
+      "run": 47591472085,
+      "jobs": [
+        145898617151,
+        145898617636,
+        145899046714
+      ],
+      "conclusion": "success"
+    }
+  ],
+  "host_log": {
+    "job": 145898617151,
+    "checkout": "2504a4d225d6f1f8d73bb05c65a024f6c8edcc5b",
+    "python_tests": [
+      164,
+      253
+    ],
+    "new_test": "test_cosmic_patch_serialization",
+    "artifact": 15962523813
+  },
+  "mainline_after_merge": {
+    "run": 47592187873,
+    "status": "in_progress"
+  },
+  "readback": {
+    "branch_head": "3fbc1a12a4c3a795b6f76c5be0cdd3d9dba488d3",
+    "tree": "c4fdb034d5bc78cfe927051452c5d3a24826dd8a",
+    "parents": [
+      "3951672790a14e8d2f3af423234b8873cb8da8a7",
+      "9ca9342d98e09fbb5d191522abdb9470d9534dbd"
+    ],
+    "private_manifest_matches": 9,
+    "private_record_sha256": "74a07668cdab25f1968fc57614d1edb4a743030433e072aa0d1d90cbb8ccae3d"
+  },
+  "l1": 1,
+  "l2": 0,
+  "l3": 0,
+  "remaining": [
+    "post-merge CI",
+    "full actual upstream applications beyond Softbuffer and full COSMIC build/runtime",
+    "R164 PHYS/AI rebinding on new baseline",
+    "G0/G1 and formal acceptance"
+  ],
+  "decision": "L1 serialization-only merge based on exact hunk context equivalence, real pinned Softbuffer application, nine actual-patch synthetic fixtures and both exact candidate CI runs; no functional or formal closure claimed."
+}
