@@ -1,0 +1,104 @@
+{
+  "round": "R191",
+  "run": "ebb12efb-3ca0-832b-adcb-47ac2d6a3b0d",
+  "prior": "386c0b38-f8dc-8320-a2ca-d9b02265e242",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+  "verified_markdown": [
+    "README_设计文档索引.md",
+    "F08",
+    "F09",
+    "F15"
+  ],
+  "linux": {
+    "commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "error": "HTTP 404",
+    "state": "SOURCE_PENDING",
+    "capability": "Proposed"
+  },
+  "branches": {
+    "l1": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "merge": {
+    "pr": 270,
+    "head": "8159c5d8633407f5f9bc3bf578ed81d43e0ca9a3",
+    "base": "ca644d6611dde0d5fce9870f4360b3dac26238e5",
+    "test_merge": "e6a704085b9a06fee800aebf649187f76c681ef9",
+    "ci": 47682380697,
+    "job_logs_chars": [
+      744104,
+      57990,
+      856381
+    ],
+    "post_merge_ci": 47688065430,
+    "post_merge": "in_progress",
+    "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "changed_packages": 1,
+    "delivery": "L1_MERGED_NATIVE_DEBT"
+  },
+  "pr271": {
+    "head": "8a4a6fb1e1849cd1abf0c6441e8782679e185bab",
+    "tree": "b4607b569efce06012d3ae0644f0d960439e06b1",
+    "tested_merge": "0de6954cb5d0e12880648212ce0fb6cae1d04eb5",
+    "ci": 47682457005,
+    "ci_status": "3/3 success on old base",
+    "decision": "HOLD: new independently reproduced cleanup error masks original exception; base moved",
+    "source_blob": "e7d8c3bcadb1cdb4622f74d1d60574989684a5fc"
+  },
+  "local_candidate": {
+    "package": "R191-MAIN-CDCF-GUEST-CLEANUP-CUSTODY-01",
+    "state": "LOCAL_ONLY_NOT_AUTHORIZED_FOR_MERGE",
+    "source_blob_after": "7fc7805a5b1fcae43b8bb13e39f8d9f5f3a61b44",
+    "patch_bytes": 3195,
+    "patch_sha256": "68ced92f914bd36945a29555a29416de69b3a30a39becb4c602e3f26a33c3eaf",
+    "test_sha256": "62dbd79c13e39d98942d17c9738d6e83a4ca0b6a9ab1d858786b721403b69256",
+    "red_log_sha256": "f7b4c74ead8aa94d1455d1e9e804c1946d066746df92a5b3c989d070a55e35e0",
+    "green_log_sha256": "4fc2d8ec0e8b8c33f08cbb101b4669b7258c175ce1e921e71363a71744847cbc",
+    "regression_sha256": "be9f16504031077ed46175cf6c0f4895934646c15948bc43127cdafd3090180d",
+    "red_exit": 1,
+    "red": "1 pass,3 failures,1 error",
+    "green_exit": 0,
+    "green": "5/5",
+    "regression_exit": 0,
+    "regression": "14/14",
+    "apply_check": 0,
+    "scope": "actual guest() context manager; stubbed QMP, console, process. No actual QEMU. Need review outer summary writes, process exit observation not DMA stop, additional failure paths and rebase."
+  },
+  "queue": {
+    "integrated_candidate_only": 55,
+    "pending_v302_review": 19,
+    "superseded": 8,
+    "other_parked": 4,
+    "conditional": 4,
+    "private_refs": 215
+  },
+  "specialists": {
+    "enabled": 14,
+    "completed": 12,
+    "in_progress": 2
+  },
+  "formal_new": 0,
+  "l1_new": 1,
+  "l2_new": 0,
+  "formal_gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "root_cause": "OPEN / ROOT_CAUSE_UNKNOWN",
+  "limitations": [
+    "No new local Rust/QEMU or physical experiments",
+    "No complete independent download of new CI ZIPs this round",
+    "New cleanup prototype and logs are local, not remote candidate; no new dispatch",
+    "Prior Word review reused, no new DOCX parsing",
+    "No stage-by-stage private checkpoints"
+  ]
+}
