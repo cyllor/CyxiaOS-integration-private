@@ -1,0 +1,66 @@
+{
+  "record": {
+    "package_id": "R179-MAIN-CDCF-RING-EVIDENCE-01",
+    "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "scope": "F08/F15 engineering verifier only; synthetic traces, not actual driver or formal proof",
+    "base": "8e62cc797dee67ea4f4aa6ae9bd30207ef2d32fe",
+    "head": "b5a5f99122d8dccd06878d51c53ef1b52a013099",
+    "tree": "614e7524538fb213995a76cf30d8ccc09e8df426",
+    "pr": 264,
+    "merge_tree_verified": "4149cfe91625e0dedb32dd29405f331ee1d27eb5",
+    "push_run": 47620919232,
+    "state": "DRAFT_CI_PENDING",
+    "local": {
+      "old_fragment_sha256": "76ef9751194b5c0b4b7d464ffa5e58035f21dadad6cbc5cd196c17c33526b02d",
+      "new_fragment_sha256": "8e3ad1170e1c4b8cc5abc4ca4ef313e3867388562fa67871cd67e5aaa58e3885",
+      "red_exit": 1,
+      "red_failed_subtests": 15,
+      "green_exit": 0,
+      "green_test_methods": 3,
+      "green_fixture_scenarios": 28,
+      "r178_replay_red_exit": 1,
+      "r178_replay_green_exit": 0
+    },
+    "patch_validation": [
+      {
+        "path": ".github/workflows/v0302-development.yml",
+        "hunks": 1,
+        "blob": "fa2d6d122b0a5e7b2ebfc64e43a8b894d5c0e0af",
+        "bytes": 13068
+      },
+      {
+        "path": "tools/test_cdcf_ring_evidence_boundary.py",
+        "hunks": 1,
+        "blob": "0a0c85c50f14089bd3752b0f074121d5ccaf7989",
+        "bytes": 3471
+      },
+      {
+        "path": "tools/verify_cdcf_devices.py",
+        "hunks": 2,
+        "blob": "b08264afc18ff31f03a7d43dc8c034fef445a898",
+        "bytes": 18659
+      }
+    ],
+    "limits": [
+      "full native positive traces unavailable; conservative unmatched-pop rejection not physical completion",
+      "PR250 stale and workflow overlaps; R178 remains local",
+      "no L1/L2/L3 closure",
+      "no frozen R3 authority"
+    ]
+  },
+  "patches": [
+    {
+      "filename": ".github/workflows/v0302-development.yml",
+      "patch": "@@ -50,6 +50,7 @@ jobs:\n             tools.test_boot_disk_consumers test_prototype_entrypoints test_prototype_validation_lanes \\\n             tools.test_verify_v0302_design_custody tools.test_reconcile_v0302_proof_review \\\n             tools.test_verify_v0302_test_registry_candidate test_pair_probe_payload test_cosmic_patch_serialization test_cosmic_interaction_deadline \\\n+            tools.test_verify_cdcf_devices tools.test_cdcf_ring_evidence_boundary \\\n             2>&1 | tee artifacts/v0302-host/python.log\n           python3 -B -m tools.verify_v0302_test_registry_candidate --check \\\n             2>&1 | tee artifacts/v0302-host/registry-review.log"
+    },
+    {
+      "filename": "tools/test_cdcf_ring_evidence_boundary.py",
+      "patch": "@@ -0,0 +1,63 @@\n+import pathlib\n+import tempfile\n+import unittest\n+from verify_cdcf_devices import check_accepted_ring as check, rng_completions as completions, EVENT_IDX as event\n+\n+def ring(mode='native', size=16, addresses=(0x40000000,0x40001000,0x40002000)):\n+    words=[(0x70,0),(0x30,0),(0x70,3),(0x24,0),(0x20,event if mode=='linux-event-idx' else 0),(0x24,1),(0x20,1),(0x70,11),(0x30,0),(0x38,size)]\n+    for offset,address in zip((0x80,0x90,0xa0),addresses):\n+        words.extend([(offset,address & 0xffffffff),(offset+4,address>>32)])\n+    return words+[(0x44,1),(0x70,15),(0x50,0),(0x70,0),(0x30,0)]\n+\n+def before(w,at,x):\n+    i=w.index(at); return w[:i]+[x]+w[i:]\n+\n+class Test(unittest.TestCase):\n+    def test_valid(self):\n+        for mode in ('native','linux-event-idx'):\n+            for size in (2,4,8,16):\n+                with self.subTest(mode=mode,size=size): check(ring(mode,size),mode)\n+        check(ring(addresses=(0x40000000,0x40000100,0x40000124)), 'native')\n+    def test_invalid(self):\n+        w=ring()\n+        cases={\n+            'overlap': ring(addresses=(0x40000000,0x40000004,0x40002000)),\n+            'misaligned_desc': ring(addresses=(0x40000001,0x40001000,0x40002000)),\n+            'misaligned_avail': ring(addresses=(0x40000000,0x40001001,0x40002000)),\n+            'misaligned_used': ring(addresses=(0x40000000,0x40001000,0x40002002)),\n+            'size_three': ring(size=3), 'size_zero':ring(size=0), 'size_too_large':ring(size=65536),\n+            'active_queue_change': before(w,(0x50,0),(0x30,1)),\n+            'early_enable': before(w,(0x38,16),(0x44,1)),\n+            'repeated_address': before(w,(0x44,1),(0x80,0x40003000)),\n+            'before_selection': before(w,(0x70,11),(0x38,16)),\n+            'late_feature': [x for x in w if x!=(0x20,1)][:],\n+            'late_notify': w+[(0x50,0)],\n+            'extent_overflow':ring(addresses=((1<<64)-16,0x40001000,0x40002000)),\n+            'same_address':ring(addresses=(0x40000000,0x40000000,0x40002000)),\n+        }\n+        cases['late_feature']=before(cases['late_feature'],(0x44,1),(0x20,1))\n+        for name,rows in cases.items():\n+            with self.subTest(case=name),self.assertRaises(ValueError): check(rows,'native')\n+        with self.subTest(case=\"event_idx_tail_overlap\"), self.assertRaises(ValueError):\n+            check(ring('linux-event-idx',addresses=(0x40000000,0x40000100,0x40000124)),'linux-event-idx')\n+    def test_completion_epoch(self):\n+        def status(n): return f\"memory_region_ops_write cpu 0 mr 0xee addr 0xa003a70 value {n:#x} size 4 name 'virtio-mmio'\\n\"\n+        pop='virtio_rng_popped rng 0xee: elem popped\\n'; push='virtio_rng_pushed rng 0xee: 8 bytes pushed\\n'\n+        with tempfile.TemporaryDirectory() as d:\n+            path=pathlib.Path(d)/'trace'\n+            for label, trace, expected in (\n+                ('complete', status(15)+pop+push+status(0), [8]),\n+                ('stale', status(15)+pop+status(0)+status(15)+push, None),\n+                ('fresh_after_reset', status(15)+pop+push+status(0)+status(15)+pop+push, [8,8]),\n+            ):\n+                with self.subTest(case=label):\n+                    path.write_text(trace)\n+                    if expected is None:\n+                        with self.assertRaises(ValueError):\n+                            completions(path, 0xa003a00, rejected=False)\n+                    else:\n+                        self.assertEqual(completions(path, 0xa003a00, rejected=False), expected)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()"
+    },
+    {
+      "filename": "tools/verify_cdcf_devices.py",
+      "patch": "@@ -105,7 +105,10 @@ def rng_completions(path, base, *, rejected):\n             elif \"memory_region_ops_write \" in line:\n                 row = TRACE.search(line)\n                 if row and int(row[2], 16) == base + 0x70:\n-                    active = int(row[3], 16) == 15\n+                    next_active = int(row[3], 16) == 15\n+                    if active and not next_active:\n+                        require(not any(pending.values()), \"unmatched RNG pop at active interval boundary\")\n+                    active = next_active\n     if not rejected:\n         require(len(sources) == 1 and returned, \"no positive-length entropy descriptor returned by QEMU\")\n     return returned\n@@ -134,14 +137,45 @@ def check_accepted_ring(writes, mode):\n             f\"driver feature writes disagree with {mode}: low={low} high={high}\")\n     statuses = [value for offset, value in writes if offset == 0x70]\n     require(statuses == [0, 3, 11, 15, 0], f\"RNG did not negotiate, activate and reset: {statuses}\")\n-    setup = writes[writes.index((0x70, 11)) + 1:writes.index((0x70, 15))]\n+    negotiation = writes.index((0x70, 3))\n+    features_ok = writes.index((0x70, 11))\n+    driver_ok = writes.index((0x70, 15))\n+    reset = next(index for index in range(driver_ok + 1, len(writes)) if writes[index] == (0x70, 0))\n+    setup = writes[features_ok + 1:driver_ok]\n+    # This diagnostic observes a single split-ring queue, not a general\n+    # transport policy. A queue-zero selection for reset readback is legal.\n+    config_offsets = QUEUE_ADDRESSES | {0x38, 0x44}\n+    for index, (offset, value) in enumerate(writes):\n+        if offset in (0x20, 0x24):\n+            require(negotiation < index < features_ok, \"driver features written outside negotiation\")\n+        elif offset in config_offsets:\n+            require(features_ok < index < driver_ok, \"queue configuration outside setup\")\n+        elif offset == 0x30:\n+            require(value == 0, \"RNG selected a different queue\")\n+        elif offset == 0x50:\n+            require(driver_ok < index < reset and value == 0,\n+                    \"RNG notified outside its active queue\")\n     require([(offset, value) for offset, value in setup if offset == 0x30] == [(0x30, 0)]\n             and setup[-1:] == [(0x44, 1)], \"RNG queue zero was not selected and armed before DRIVER_OK\")\n-    registers = dict(setup[setup.index((0x30, 0)) + 1:])\n-    require(QUEUE_ADDRESSES <= registers.keys() and registers.get(0x38, 0) > 0,\n-            \"RNG ring size or addresses were not programmed\")\n+    selection = setup.index((0x30, 0))\n+    require(not any(offset in config_offsets for offset, _ in setup[:selection]),\n+            \"RNG programmed queue before selection\")\n+    programmed = [(offset, value) for offset, value in setup[selection + 1:] if offset in config_offsets]\n+    require(len(programmed) == len(config_offsets) and {offset for offset, _ in programmed} == config_offsets,\n+            \"RNG queue registers missing or repeated\")\n+    registers = dict(programmed)\n+    require(all(0 <= word < 2**32 for word in registers.values()), \"RNG register word out of range\")\n+    size = registers[0x38]\n+    require(0 < size <= 32768 and size & (size - 1) == 0, \"invalid split-ring size\")\n     addresses = [registers[lo] | (registers[lo + 4] << 32) for lo in (0x80, 0x90, 0xa0)]\n-    require(len(set(addresses)) == 3 and all(addresses), \"RNG ring addresses are empty or overlap\")\n+    event_bytes = 2 if mode == \"linux-event-idx\" else 0\n+    lengths = (16 * size, 4 + 2 * size + event_bytes, 4 + 8 * size + event_bytes)\n+    require(all(address and address % align == 0 and address + length <= 2**64\n+                for address, align, length in zip(addresses, (16, 2, 4), lengths)),\n+            \"invalid split-ring address, alignment or extent\")\n+    ranges = sorted((address, address + length) for address, length in zip(addresses, lengths))\n+    require(all(left[1] <= right[0] for left, right in zip(ranges, ranges[1:])),\n+            \"RNG split-ring extents overlap\")\n \n \n def rng_address(qmp):"
+    }
+  ]
+}
