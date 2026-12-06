@@ -1,0 +1,181 @@
+{
+  "record_type": "main-integration-observation-not-authorization",
+  "run_id": "3fdd7ed7-1190-8333-b553-d1fd9bffc3f4",
+  "previous_result": "9ed569dc-0e24-8328-9531-1e2718193937",
+  "recorded_at": "2026-12-06T09:36:10.779Z",
+  "design": {
+    "commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+    "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+    "payloads_verified": 37,
+    "docx_parsed": 16,
+    "tables": 131,
+    "review": "G0 pending; no new approval",
+    "relevant": "F05 F06 F08 F15"
+  },
+  "heads": {
+    "start": "d3338eb61e5a07bb2fc6a1ad419ca0ca2c017bfd",
+    "end": "eb8352ddb4e413ae8c1faafeadc615cd1cfb2a3f",
+    "tree": "310622f305335896ae8dbb52553dbd5ada19412f",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "increment": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0,
+    "formal_verdicts": 0
+  },
+  "observed_previous_merge": {
+    "pr": 265,
+    "sha": "d3338eb61e5a07bb2fc6a1ad419ca0ca2c017bfd",
+    "counted": false
+  },
+  "merge": {
+    "pr": 264,
+    "head": "5932da37f13aa1028cfa3ed8aca0a91c21431109",
+    "combination": "3e7618468e01de29229649de4844ce0fd68fb7e9",
+    "merge": "eb8352ddb4e413ae8c1faafeadc615cd1cfb2a3f",
+    "tree": "310622f305335896ae8dbb52553dbd5ada19412f",
+    "push": 47631570839,
+    "pr_ci": 47631575776,
+    "ci": "6/6 success",
+    "post_merge": 47632894171,
+    "post_merge_ci": "3/3 success",
+    "raw_ring_traces": 23,
+    "accepted": 22,
+    "expected_rejection": 1,
+    "active_epochs": 28,
+    "judge_tests": 44,
+    "scope": "engineering verifier only; not runtime closure"
+  },
+  "failure": {
+    "run": 47630940523,
+    "job": 146023716962,
+    "artifact": 15980445137,
+    "status": "FAIL",
+    "stage": "media-cut normal seed checkpoint before deliberate fault",
+    "pci_recovery": "PASS",
+    "media_cut_cases": "NOT_RUN",
+    "a06": "NOT_RUN",
+    "serial": [
+      "STORAGE_RECOVERY operation=Flush result=unknown dma_stop=Err(Timeout) backend=ModernPci",
+      "STORAGE_ERROR Timeout MECHANISM; disk retained; restart required"
+    ],
+    "cause": "UNKNOWN",
+    "backend_stats": "UNKNOWN: no captured QMP block statistics",
+    "failed_disk_sha256": "07ada2fa58d2728a52e6da02607df23f71bee2cd81136f1029f16941dbc0b6e7",
+    "identical_x86_elf_sha256": "3a298386b7bf37b8e85c07bf9ff7ff1cbfe9b4d7c2b24aa472962c5195689376",
+    "same_boot_and_manifest": true,
+    "passing_repeat_does_not_erase_failure": true
+  },
+  "candidate": {
+    "id": "R181-MAIN-CDCF-SEED-FAILURE-EVIDENCE-01",
+    "pr": 266,
+    "status": "DRAFT",
+    "base": "eb8352ddb4e413ae8c1faafeadc615cd1cfb2a3f",
+    "head": "0fcd31834426bed42435312e235a1f144b9697b3",
+    "tree": "a5408c8e5d726642d61f1c68a3f4754ee1c176c4",
+    "combination": "5f5c2e152512f495e75e2c95319d5ded0a4c670e",
+    "local_diff_bytes": 8207,
+    "local_diff_sha256": "55be6e0573ec16f27cdd65ef4ca35570a34ba4bdcaab9dab9a9787b361002ddd",
+    "before_blobs": [
+      "30ea6ffe1496ddd47c48d0b42e0bc81ff35d45e3",
+      "c084a714632f458cd4ab6e2efc57fcd3953a91e4"
+    ],
+    "after_blobs": [
+      "7105282b1456a72e3c7ca59716a1ab786efac20e",
+      "81b7b826eb1c04fd8fe776f651f03c4abf90e891"
+    ],
+    "red": {
+      "exit": 1,
+      "pass": 2,
+      "errors": 3,
+      "sha256": "e5d1eb02948e4e706a4d7e8a0a7a3f592fb51d1e54726523181914ed0d117f9d"
+    },
+    "green": {
+      "exit": 0,
+      "pass": 5,
+      "sha256": "f57f21c0b9fddaf5451cb78c4362499bb2a474646ce46e7aa3cb1d5c0807dd20"
+    },
+    "push_ci": 47633533659,
+    "pr_ci": 47633537522,
+    "last_ci": "both native-builds success; host/reference in progress",
+    "evidence_type": "host adapters exercising actual verifier run",
+    "remaining": "real guest run, diagnostic perturbation, original physical completion and root cause; no retry or deadline relaxation"
+  },
+  "artifacts": [
+    {
+      "id": 15980445137,
+      "sha256": "69485d9e0c0c9023eab8e830450609c31f945b035b943d50d207f448528b4ac0"
+    },
+    {
+      "id": 15979958295,
+      "sha256": "68b00846a8b96aa9fa71ee51419e43c7fa9c7c5aaf61e0b7e42945628498629d"
+    },
+    {
+      "id": 15979944001,
+      "sha256": "47ce2938cff1c000882fc1f99274bfa22072d09b6e6070e43795802b44e5a48f"
+    },
+    {
+      "id": 15979843221,
+      "sha256": "3face8cab90bf16a0d2425b376d6b3fa136268e73573ef2600f42e880ca3943d"
+    },
+    {
+      "id": 15980399461,
+      "sha256": "b77ea0ce069eb62d6b594405eb73d3e4edc475007bfa1e8a7ad4627a7d2e3cc3"
+    }
+  ],
+  "ledger": {
+    "blob": "9c25e4a222ba32550405e7ad3a85804b829cd2e3",
+    "packages": 90,
+    "edges": 68,
+    "refs": 215,
+    "enabled_specialists": 14,
+    "completed": 12,
+    "in_progress": 2,
+    "new_authorizations": 0,
+    "oldest_age": "UNKNOWN"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "branch protection endpoint 403; rulesets read successfully",
+    "R2/R3 not fully independently revalidated",
+    "raw CI ZIPs preserved separately, not mirrored to private repo",
+    "no local full Rust/QEMU/physical run",
+    "no new dispatch"
+  ],
+  "next": "Read back #266 CI and keep original storage failure open; diagnose PCI FLUSH and reset timeout without broadening deadlines; coordinate stale #250/#256/#260; G0/G1 and R164 handoff",
+  "patches": {
+    "264": [
+      {
+        "filename": ".github/workflows/v0302-development.yml",
+        "patch": "@@ -66,7 +66,7 @@ jobs:\n           cargo test --locked --offline -p cyxia-net-transport --features smoltcp --test virtio_custody \\\n             2>&1 | tee artifacts/v0302-host/cdcf-attachment-net.log\n           PYTHONPATH=tools:tests/host:. python3 -B -m unittest -v tools.test_cdcf_dpt \\\n-            tools.test_verify_cdcf_devices tools.test_verify_cdcf_irq tools.test_verify_cdcf_pci_recovery \\\n+            tools.test_verify_cdcf_devices tools.test_cdcf_ring_evidence_boundary tools.test_verify_cdcf_irq tools.test_verify_cdcf_pci_recovery \\\n             tools.test_verify_cdcf_media_cut tools.test_benchmark_cdcf_rng test_cdcf_port_rng \\\n             test_cdcf_linux_ring test_checkpoint_reuse \\\n             2>&1 | tee artifacts/v0302-host/cdcf-judges.log"
+      },
+      {
+        "filename": "tools/test_cdcf_ring_evidence_boundary.py",
+        "patch": "@@ -0,0 +1,73 @@\n+import pathlib\n+import tempfile\n+import unittest\n+from verify_cdcf_devices import check_accepted_ring as check, rng_completions as completions, EVENT_IDX as event\n+\n+def ring(mode='native', size=16, addresses=(0x40000000,0x40001000,0x40002000)):\n+    words=[(0x70,0),(0x30,0),(0x70,3),(0x24,0),(0x20,event if mode=='linux-event-idx' else 0),(0x24,1),(0x20,1),(0x70,11),(0x30,0),(0x38,size)]\n+    for offset,address in zip((0x80,0x90,0xa0),addresses):\n+        words.extend([(offset,address & 0xffffffff),(offset+4,address>>32)])\n+    return words+[(0x44,1),(0x70,15),(0x50,0),(0x70,0),(0x30,0)]\n+\n+def before(w,at,x):\n+    i=w.index(at); return w[:i]+[x]+w[i:]\n+\n+class Test(unittest.TestCase):\n+    def test_valid(self):\n+        for mode in ('native','linux-event-idx'):\n+            for size in (2,4,8,16):\n+                with self.subTest(mode=mode,size=size): check(ring(mode,size),mode)\n+        check(ring(addresses=(0x40000000,0x40000100,0x40000124)), 'native')\n+    def test_invalid(self):\n+        w=ring()\n+        cases={\n+            'overlap': ring(addresses=(0x40000000,0x40000004,0x40002000)),\n+            'misaligned_desc': ring(addresses=(0x40000001,0x40001000,0x40002000)),\n+            'misaligned_avail': ring(addresses=(0x40000000,0x40001001,0x40002000)),\n+            'misaligned_used': ring(addresses=(0x40000000,0x40001000,0x40002002)),\n+            'size_three': ring(size=3), 'size_zero':ring(size=0), 'size_too_large':ring(size=65536),\n+            'active_queue_change': before(w,(0x50,0),(0x30,1)),\n+            'early_enable': before(w,(0x38,16),(0x44,1)),\n+            'repeated_address': before(w,(0x44,1),(0x80,0x40003000)),\n+            'before_selection': before(w,(0x70,11),(0x38,16)),\n+            'late_feature': [x for x in w if x!=(0x20,1)][:],\n+            'late_notify': w+[(0x50,0)],\n+            'wrong_doorbell': [((0x50,1) if x==(0x50,0) else x) for x in w],\n+            'config_before_selection': w[:w.index((0x70,11))+1]+[(0x38,16)]+w[w.index((0x70,11))+1:],\n+            'extent_overflow':ring(addresses=((1<<64)-16,0x40001000,0x40002000)),\n+            'same_address':ring(addresses=(0x40000000,0x40000000,0x40002000)),\n+        }\n+        cases['late_feature']=before(cases['late_feature'],(0x44,1),(0x20,1))\n+        for name,rows in cases.items():\n+            with self.subTest(case=name),self.assertRaises(ValueError): check(rows,'native')\n+        with self.subTest(case=\"event_idx_tail_overlap\"), self.assertRaises(ValueError):\n+            check(ring('linux-event-idx',addresses=(0x40000000,0x40000100,0x40000124)),'linux-event-idx')\n+    def test_port_requires_both_activations_valid(self):\n+        good=ring()\n+        bad=ring(addresses=(0x40000000,0x40000004,0x40002000))\n+        check(good+good, 'port-rust-rng')\n+        for writes in (bad+good, good+bad, good):\n+            with self.subTest(writes=len(writes)),self.assertRaises(ValueError):\n+                check(writes, 'port-rust-rng')\n+    def test_completion_epoch(self):\n+        def status(n): return f\"memory_region_ops_write cpu 0 mr 0xee addr 0xa003a70 value {n:#x} size 4 name 'virtio-mmio'\\n\"\n+        pop='virtio_rng_popped rng 0xee: elem popped\\n'; push='virtio_rng_pushed rng 0xee: 8 bytes pushed\\n'\n+        with tempfile.TemporaryDirectory() as d:\n+            path=pathlib.Path(d)/'trace'\n+            for label, trace, expected, minimum in (\n+                ('complete', status(15)+pop+push+status(0), [8], (1,)),\n+                ('stale', status(15)+pop+push+pop+status(0)+status(15)+push, None, (1,1)),\n+                ('fresh_after_reset', status(15)+pop+push+pop+status(0)+status(15)+pop+push+status(0), [8,8], (1,1)),\n+                ('missing_second_completion', status(15)+pop+push+status(0)+status(15)+status(0), None, (1,1)),\n+            ):\n+                with self.subTest(case=label):\n+                    path.write_text(trace)\n+                    if expected is None:\n+                        with self.assertRaises(ValueError):\n+                            completions(path, 0xa003a00, rejected=False, epoch_minimum=minimum)\n+                    else:\n+                        self.assertEqual(completions(path, 0xa003a00, rejected=False, epoch_minimum=minimum), expected)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()"
+      },
+      {
+        "filename": "tools/verify_cdcf_devices.py",
+        "patch": "@@ -156,22 +156,45 @@ def check_accepted_ring(writes, mode):\n             f\"driver feature writes disagree with {mode}: low={low} high={high}\")\n     statuses = [value for offset, value in writes if offset == 0x70]\n     require(statuses == [0, 3, 11, 15, 0], f\"RNG did not negotiate, activate and reset: {statuses}\")\n-    negotiated = writes.index((0x70, 11))\n-    active = writes.index((0x70, 15))\n-    stopped = len(writes) - 1 - writes[::-1].index((0x70, 0))\n-    for i, (offset, _) in enumerate(writes):\n-        if offset in QUEUE_ADDRESSES | {0x38, 0x44}:\n-            require(negotiated < i < active, \"RNG queue programmed outside setup\")\n-        if offset == 0x50:\n-            require(active < i < stopped, \"RNG doorbell outside active generation\")\n-    setup = writes[negotiated + 1:active]\n+    negotiation = writes.index((0x70, 3))\n+    features_ok = writes.index((0x70, 11))\n+    driver_ok = writes.index((0x70, 15))\n+    reset = next(index for index in range(driver_ok + 1, len(writes)) if writes[index] == (0x70, 0))\n+    setup = writes[features_ok + 1:driver_ok]\n+    # This diagnostic observes a single split-ring queue, not a general\n+    # transport policy. A queue-zero selection for reset readback is legal.\n+    config_offsets = QUEUE_ADDRESSES | {0x38, 0x44}\n+    for index, (offset, value) in enumerate(writes):\n+        if offset in (0x20, 0x24):\n+            require(negotiation < index < features_ok, \"driver features written outside negotiation\")\n+        elif offset in config_offsets:\n+            require(features_ok < index < driver_ok, \"queue configuration outside setup\")\n+        elif offset == 0x30:\n+            require(value == 0, \"RNG selected a different queue\")\n+        elif offset == 0x50:\n+            require(driver_ok < index < reset and value == 0,\n+                    \"RNG notified outside its active queue\")\n     require([(offset, value) for offset, value in setup if offset == 0x30] == [(0x30, 0)]\n             and setup[-1:] == [(0x44, 1)], \"RNG queue zero was not selected and armed before DRIVER_OK\")\n-    registers = dict(setup[setup.index((0x30, 0)) + 1:])\n-    require(QUEUE_ADDRESSES <= registers.keys() and registers.get(0x38, 0) > 0,\n-            \"RNG ring size or addresses were not programmed\")\n+    selection = setup.index((0x30, 0))\n+    require(not any(offset in config_offsets for offset, _ in setup[:selection]),\n+            \"RNG programmed queue before selection\")\n+    programmed = [(offset, value) for offset, value in setup[selection + 1:] if offset in config_offsets]\n+    require(len(programmed) == len(config_offsets) and {offset for offset, _ in programmed} == config_offsets,\n+            \"RNG queue registers missing or repeated\")\n+    registers = dict(programmed)\n+    require(all(0 <= word < 2**32 for word in registers.values()), \"RNG register word out of range\")\n+    size = registers[0x38]\n+    require(0 < size <= 32768 and size & (size - 1) == 0, \"invalid split-ring size\")\n     addresses = [registers[lo] | (registers[lo + 4] << 32) for lo in (0x80, 0x90, 0xa0)]\n-    require(len(set(addresses)) == 3 and all(addresses), \"RNG ring addresses are empty or overlap\")\n+    event_bytes = 2 if mode == \"linux-event-idx\" else 0\n+    lengths = (16 * size, 4 + 2 * size + event_bytes, 4 + 8 * size + event_bytes)\n+    require(all(address and address % align == 0 and address + length <= 2**64\n+                for address, align, length in zip(addresses, (16, 2, 4), lengths)),\n+            \"invalid split-ring address, alignment or extent\")\n+    ranges = sorted((address, address + length) for address, length in zip(addresses, lengths))\n+    require(all(left[1] <= right[0] for left, right in zip(ranges, ranges[1:])),\n+            \"RNG split-ring extents overlap\")\n \n \n def rng_address(qmp):"
+      }
+    ],
+    "266": [
+      {
+        "filename": "tools/test_verify_cdcf_media_cut.py",
+        "patch": "@@ -1,4 +1,12 @@\n+from contextlib import contextmanager, nullcontext\n+import hashlib\n+import json\n+from pathlib import Path\n+import tempfile\n import unittest\n+from unittest.mock import Mock, patch\n+\n+import verify_cdcf_media_cut as media\n \n from verify_cdcf_media_cut import check_schedule, torn_sector\n \n@@ -20,3 +28,86 @@ def test_check_both_barriers_and_original_write_sectors(self):\n                          [right[1], right[0], *right[2:]], right[:4] + [right[3], right[4]]]:\n             with self.subTest(sequence=sequence), self.assertRaises(ValueError):\n                 check_schedule(sequence, 650)\n+\n+\n+class FailedSeedEvidence(unittest.TestCase):\n+    def exercise(self, *, stats_unavailable=False, committed=False):\n+        with tempfile.TemporaryDirectory() as tmp:\n+            root = Path(tmp)\n+            build, output = root / 'build', root / 'evidence'\n+            build.mkdir()\n+            output.mkdir()\n+            for filename in ('build-manifest.json', 'kernel.elf'):\n+                (build / filename).write_bytes(filename.encode())\n+            qmp = object()\n+            console = Mock()\n+            seed_bytes = bytes(512) + b'partial-payload'\n+            original_error = ValueError('guest failure')\n+            before = dict(flush_operations=0, failed_flush_operations=0, wr_operations=0)\n+            after = dict(flush_operations=0, failed_flush_operations=0, wr_operations=1)\n+            if committed:\n+                after['flush_operations'] = 2\n+            observations = [before, OSError('QMP disconnected') if stats_unavailable else after]\n+\n+            def create_seed(path):\n+                path.write_bytes(seed_bytes)\n+                return path\n+\n+            @contextmanager\n+            def fake_guest(*args, **kwargs):\n+                yield console, qmp\n+\n+            def require(value, message):\n+                if not value:\n+                    raise ValueError(message)\n+\n+            def write_json(path, value):\n+                path.write_text(json.dumps(value))\n+\n+            result = Mock(side_effect=original_error) if not committed else Mock(\n+                return_value=dict(generation=1, flushes=2, reused=False))\n+            # Stop after the seed in the positive receipt case; no later\n+            # media-cut experiments or guest I/O are part of this fixture.\n+            with patch.multiple(media, native_lease=lambda *_: nullcontext(),\n+                                idle_native_host=lambda: None, create_disk=create_seed,\n+                                guest=fake_guest, snapshot=Mock(side_effect=original_error),\n+                                stats=Mock(side_effect=observations)), \\\n+                    patch.object(media.os_smoke, 'storage_checkpoint', result), \\\n+                    patch.object(media.os_x86, 'validate_build', return_value=dict(\n+                        features=['graphics'], source_sha256='fixture', control_plane='off')), \\\n+                    patch.object(media.os_x86, 'producer_sources', return_value={}), \\\n+                    patch.multiple(media.pc, require=require, executable=lambda path: path,\n+                                   qemu_identity=lambda path: dict(version='QEMU emulator version 10.2.2'),\n+                                   fresh_output=lambda path: path, write_json=write_json,\n+                                   sha=lambda path: hashlib.sha256(path.read_bytes()).hexdigest()):\n+                with self.assertRaises(ValueError) as error:\n+                    media.run(build, output, 'fixture-qemu')\n+                self.assertIs(error.exception, original_error)\n+                result.assert_called_once_with(console)\n+                summary = json.loads((output / 'summary.json').read_text())\n+                self.assertEqual(summary['status'], 'FAIL')\n+                self.assertFalse(summary['formal_verdict'])\n+                self.assertEqual(summary['error'], 'ValueError: guest failure')\n+                self.assertEqual(summary['seed_blockstats']['before_checkpoint'],\n+                                 dict(status='OBSERVED', counters=before))\n+                stage = 'after_success' if committed else 'after_failure'\n+                if stats_unavailable:\n+                    self.assertEqual(summary['seed_blockstats'][stage],\n+                                     dict(status='UNKNOWN', error='OSError: QMP disconnected'))\n+                else:\n+                    self.assertEqual(summary['seed_blockstats'][stage],\n+                                     dict(status='OBSERVED', counters=after))\n+                self.assertEqual(summary['seed_image_observed'], dict(\n+                    status='OBSERVED', bytes=len(seed_bytes),\n+                    sha256=hashlib.sha256(seed_bytes).hexdigest()))\n+                self.assertEqual(media.stats.call_count, 2)\n+                self.assertEqual((output / 'committed.raw').read_bytes(), seed_bytes)\n+\n+    def test_failed_seed_retains_observations_and_original_failure(self):\n+        self.exercise()\n+\n+    def test_missing_qmp_observation_remains_unknown(self):\n+        self.exercise(stats_unavailable=True)\n+\n+    def test_seed_receipt_success_is_not_later_experiment_success(self):\n+        self.exercise(committed=True)"
+      },
+      {
+        "filename": "tools/verify_cdcf_media_cut.py",
+        "patch": "@@ -119,6 +119,24 @@ def cold_read(build, qemu, directory, disk, generation):\n     return dict(generation=generation, slot=slot, disk_sha256=before, qmp=usage)\n \n \n+def observe_seed_stats(qmp, result, stage):\n+    \"\"\"Retain diagnostic counters; unavailable observation is not completion.\"\"\"\n+    try:\n+        observation = dict(status='OBSERVED', counters=stats(qmp))\n+    except Exception as error:\n+        observation = dict(status='UNKNOWN', error=f'{type(error).__name__}: {error}')\n+    result.setdefault('seed_blockstats', {})[stage] = observation\n+\n+\n+def observe_seed_image(path, result):\n+    \"\"\"Bind the observed seed bytes after the guest context has exited.\"\"\"\n+    try:\n+        observation = dict(status='OBSERVED', bytes=path.stat().st_size, sha256=pc.sha(path))\n+    except Exception as error:\n+        observation = dict(status='UNKNOWN', error=f'{type(error).__name__}: {error}')\n+    result['seed_image_observed'] = observation\n+\n+\n def run(build, output, qemu):\n     build = Path(build).resolve(strict=True)\n     manifest = os_x86.validate_build(build)\n@@ -137,11 +155,17 @@ def run(build, output, qemu):\n         with native_lease(DEFAULT_NATIVE_LOCK):\n             idle_native_host()\n             seed = create_disk(output / 'committed.raw')\n-            with guest(output / 'seed', build, seed, qemu) as (console, _qmp):\n+            with guest(output / 'seed', build, seed, qemu) as (console, qmp):\n                 console.until(rb'STORAGE_EMPTY BOOTSTRAP')\n                 console.command('write /cdcf-state ' + OLD)\n-                pc.require(os_smoke.storage_checkpoint(console) ==\n-                           dict(generation=1, flushes=2, reused=False), 'seed not durable')\n+                observe_seed_stats(qmp, result, 'before_checkpoint')\n+                stage = 'after_failure'\n+                try:\n+                    pc.require(os_smoke.storage_checkpoint(console) ==\n+                               dict(generation=1, flushes=2, reused=False), 'seed not durable')\n+                    stage = 'after_success'\n+                finally:\n+                    observe_seed_stats(qmp, result, stage)\n             old = snapshot(seed, 1, 0)\n             stable, full, schedule = capture_nbd(build, qemu, output / 'complete', seed)\n             new = snapshot(stable, 2, 1, expected=NEW, excluded=OLD)\n@@ -185,6 +209,7 @@ def run(build, output, qemu):\n         result['error'] = f'{type(error).__name__}: {error}'\n         raise\n     finally:\n+        observe_seed_image(output / 'committed.raw', result)\n         result['evidence_sha256'] = {str(p.relative_to(output)): pc.sha(p) for p in sorted(output.rglob('*'))\n                                      if p.is_file() and p.name not in ('disk.raw', 'committed.raw')}\n         pc.write_json(output / 'summary.json', result)"
+      }
+    ]
+  }
+}
