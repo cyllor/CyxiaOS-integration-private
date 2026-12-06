@@ -1,0 +1,155 @@
+{
+  "round": "R194",
+  "previous": "R193",
+  "scope": "read-only failure evidence audit and candidate regression; no product changes",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+  "verified_markdown": 3,
+  "linux": {
+    "commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "result": "HTTP 404",
+    "adoption": "SOURCE_PENDING"
+  },
+  "branches": {
+    "V302": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "base_tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+  "pr271": {
+    "head": "24ef9fcc41c9ff1cd630b3b2dfa505fa82139103",
+    "combination": "943c29337be7d78a7760ff3a17453ac4988bd771",
+    "tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+    "run": 47700772553,
+    "host": "success",
+    "native_builds": "success",
+    "reference": "failure",
+    "job": 146244794247,
+    "exit": 1,
+    "failed_path": "cdcf/port-benchmark-on/02-port-rust-rng/terminal",
+    "disposition": "HOLD"
+  },
+  "artifact": {
+    "id": 16009710339,
+    "bytes": 389447,
+    "sha256": "92d76da17767a66e89a8e513b177825259559f37980d228a22b2b84f2ea4b583",
+    "members": 198,
+    "unique_paths": true,
+    "zip_crc": "OK",
+    "stop_records": 23,
+    "serial_frames": 83,
+    "wire_bytes": 5590,
+    "wire_sha256": "f8cd2c06a22747bfa39cc9357df24a17848f6188c8151b586fb06f090635255d",
+    "uart_equal": true
+  },
+  "stop": {
+    "record_sha256": "94890fec5c88b6fcf9c466d2f84dbe2d664bcd00aa7ee68b54e85551f8b2cfa2",
+    "words": [
+      "4853007188388433921",
+      1,
+      257,
+      15,
+      13,
+      2,
+      2,
+      8733402,
+      21157994,
+      62500000,
+      14,
+      0,
+      1,
+      257,
+      0,
+      8739061,
+      1023,
+      1,
+      2,
+      257,
+      1,
+      21327635,
+      15,
+      2,
+      4,
+      257,
+      2,
+      8775990,
+      15,
+      3,
+      8,
+      257,
+      3,
+      8779532,
+      15
+    ],
+    "elapsed_ns": 198793472,
+    "late_cpu1_ack_ns": 201507728,
+    "late_after_seal_ns": 2714256,
+    "dma_record_present": false,
+    "root_cause": "UNKNOWN",
+    "elf_sha256": "4b3ef17df3a3ebda8a03bb214070454f82d183ddf300f4ed3a5a0c4e8b94f155",
+    "qemu_sha256": "9ac1dd9a135f2c0f3fd6470024156e1a1493f83d3a7142582abf9578b353c8e5",
+    "same_run_matching_elf_qemu_pass_elapsed_ns": [
+      815536,
+      1136960
+    ],
+    "source_blob": "f8a8e42eb3f9b70055aa1181654adc8b1655a074",
+    "verifier_blob": "e5f693618f92b98e201734ccc94b379d0cde18b7"
+  },
+  "failed_attempt_samples": {
+    "count": 64,
+    "sum_guest_ns": 15838224,
+    "sum_guest_cycles": 15753712,
+    "p50_ns": 215584,
+    "p95_ns": 362352,
+    "p99_ns": 943920,
+    "not_physical": true
+  },
+  "replay": {
+    "prior_manifest": "13/13",
+    "exact_candidate_blobs": "4/4",
+    "red": {
+      "tests": 31,
+      "failed": 3,
+      "exit": 1
+    },
+    "green": {
+      "tests": 31,
+      "failed": 0,
+      "exit": 0
+    },
+    "mock_guest_qmp": true,
+    "ci_cdcf_host_tests": 68,
+    "new_pci_native": "NOT_RUN"
+  },
+  "queue": {
+    "packages": 90,
+    "edges": 68,
+    "integrated_candidate_only": 55,
+    "parked_pending_v302_review": 19,
+    "superseded": 8,
+    "other_parked": 4,
+    "conditional": 4,
+    "new_dispatch": 0
+  },
+  "specialists": {
+    "enabled": 15,
+    "completed": 12,
+    "in_progress": 2
+  },
+  "l1_new": 0,
+  "l2_new": 0,
+  "l3_new": 0,
+  "local_bundle": {
+    "bytes": 331679,
+    "sha256": "fa5485b2ea0d5156a649736487034ab803314550375f8ce3a8cf8dff36ae3599"
+  },
+  "limitations": [
+    "no local Rust or QEMU or physical tests",
+    "no public writes, no CI rerun",
+    "host/build ZIPs not downloaded independently this round",
+    "full original reference ZIP retained locally, not mirrored in private repository",
+    "no formal verdict; no Linux adoption; no proof of root cause",
+    "no complete per-stage checkpoints",
+    "oldest complete private candidate age UNKNOWN"
+  ]
+}
