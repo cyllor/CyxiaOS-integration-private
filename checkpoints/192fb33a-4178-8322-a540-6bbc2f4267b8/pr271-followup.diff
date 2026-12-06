@@ -1,0 +1,533 @@
+diff --git a/tools/test_verify_cdcf_media_cut.py b/tools/test_verify_cdcf_media_cut.py
+index 81b7b82..c2d7f6e 100644
+--- a/tools/test_verify_cdcf_media_cut.py
++++ b/tools/test_verify_cdcf_media_cut.py
+@@ -31,7 +31,7 @@ class MediaCutTests(unittest.TestCase):
+ 
+ 
+ class FailedSeedEvidence(unittest.TestCase):
+-    def exercise(self, *, stats_unavailable=False, committed=False):
++    def exercise(self, *, stats_unavailable=False, committed=False, exit_unknown=False, summary_failure=False):
+         with tempfile.TemporaryDirectory() as tmp:
+             root = Path(tmp)
+             build, output = root / 'build', root / 'evidence'
+@@ -55,13 +55,19 @@ class FailedSeedEvidence(unittest.TestCase):
+ 
+             @contextmanager
+             def fake_guest(*args, **kwargs):
+-                yield console, qmp
++                try:
++                    yield console, qmp
++                finally:
++                    if 'exit_observation' in kwargs and not exit_unknown:
++                        kwargs['exit_observation'].update(status='OBSERVED', returncode=0)
+ 
+             def require(value, message):
+                 if not value:
+                     raise ValueError(message)
+ 
+             def write_json(path, value):
++                if summary_failure and path.name == 'summary.json':
++                    raise OSError('summary failed')
+                 path.write_text(json.dumps(value))
+ 
+             result = Mock(side_effect=original_error) if not committed else Mock(
+@@ -84,6 +90,9 @@ class FailedSeedEvidence(unittest.TestCase):
+                     media.run(build, output, 'fixture-qemu')
+                 self.assertIs(error.exception, original_error)
+                 result.assert_called_once_with(console)
++                if summary_failure:
++                    self.assertTrue(any('summary failed' in note for note in error.exception.__notes__))
++                    return
+                 summary = json.loads((output / 'summary.json').read_text())
+                 self.assertEqual(summary['status'], 'FAIL')
+                 self.assertFalse(summary['formal_verdict'])
+@@ -97,9 +106,13 @@ class FailedSeedEvidence(unittest.TestCase):
+                 else:
+                     self.assertEqual(summary['seed_blockstats'][stage],
+                                      dict(status='OBSERVED', counters=after))
+-                self.assertEqual(summary['seed_image_observed'], dict(
+-                    status='OBSERVED', bytes=len(seed_bytes),
+-                    sha256=hashlib.sha256(seed_bytes).hexdigest()))
++                if exit_unknown:
++                    self.assertEqual(summary['seed_image_observed']['status'], 'UNKNOWN')
++                    self.assertNotIn('sha256', summary['seed_image_observed'])
++                else:
++                    self.assertEqual(summary['seed_image_observed'], dict(
++                        status='OBSERVED', bytes=len(seed_bytes),
++                        sha256=hashlib.sha256(seed_bytes).hexdigest()))
+                 self.assertEqual(media.stats.call_count, 2)
+                 self.assertEqual((output / 'committed.raw').read_bytes(), seed_bytes)
+ 
+@@ -111,3 +124,9 @@ class FailedSeedEvidence(unittest.TestCase):
+ 
+     def test_seed_receipt_success_is_not_later_experiment_success(self):
+         self.exercise(committed=True)
++
++    def test_seed_wait_unknown_does_not_publish_disk_hash(self):
++        self.exercise(exit_unknown=True)
++
++    def test_summary_write_failure_preserves_original_checkpoint_error(self):
++        self.exercise(summary_failure=True)
+diff --git a/tools/test_verify_cdcf_pci_recovery.py b/tools/test_verify_cdcf_pci_recovery.py
+index 6a42f70..8249a1f 100644
+--- a/tools/test_verify_cdcf_pci_recovery.py
++++ b/tools/test_verify_cdcf_pci_recovery.py
+@@ -58,7 +58,7 @@ class QemuVersionTests(unittest.TestCase):
+ 
+ 
+ class SeedCustodyTests(unittest.TestCase):
+-    def exercise(self, mode):
++    def exercise(self, mode, *, exit_unknown=False, summary_failure=False):
+         from contextlib import contextmanager, nullcontext
+         import hashlib
+         import json
+@@ -87,7 +87,11 @@ class SeedCustodyTests(unittest.TestCase):
+ 
+             @contextmanager
+             def guest(*args, **kwargs):
+-                yield console, qmp
++                try:
++                    yield console, qmp
++                finally:
++                    if 'exit_observation' in kwargs and not exit_unknown:
++                        kwargs['exit_observation'].update(status='OBSERVED', returncode=0)
+ 
+             def create_seed(path):
+                 path.write_bytes(seed_bytes)
+@@ -105,6 +109,11 @@ class SeedCustodyTests(unittest.TestCase):
+                     raise disconnected
+                 return after
+ 
++            def write_json(path, obj):
++                if summary_failure and path.name == 'summary.json':
++                    raise OSError('summary failed')
++                path.write_text(json.dumps(obj))
++
+             expected = (disconnected if mode == 'success_missing_stats' else later_failure
+                         if mode == 'success' else failure)
+             with patch.multiple(pci, native_lease=lambda *_: nullcontext(),
+@@ -118,12 +127,15 @@ class SeedCustodyTests(unittest.TestCase):
+                     patch.multiple(pci.pc, require=require, executable=lambda path: path,
+                                    qemu_identity=lambda path: dict(version='QEMU emulator version 10.2.2'),
+                                    fresh_output=lambda path: path,
+-                                   write_json=lambda path, obj: path.write_text(json.dumps(obj)),
++                                   write_json=write_json,
+                                    sha=lambda path: hashlib.sha256(path.read_bytes()).hexdigest()):
+                 with self.assertRaises(type(expected)) as observed:
+                     pci.run(build, output, 'fixture-qemu')
+                 self.assertIs(observed.exception, expected)
+                 checkpoint.assert_called_once_with(console)
++                if summary_failure:
++                    self.assertTrue(any('summary failed' in note for note in observed.exception.__notes__))
++                    return
+                 summary = json.loads((output / 'summary.json').read_text())
+                 self.assertEqual(summary['status'], 'FAIL')
+                 self.assertFalse(summary['formal_verdict'])
+@@ -136,9 +148,13 @@ class SeedCustodyTests(unittest.TestCase):
+                 else:
+                     self.assertEqual(summary['seed_blockstats'][stage],
+                                      dict(status='OBSERVED', counters=after))
+-                self.assertEqual(summary['seed_image_observed'], dict(
+-                    status='OBSERVED', bytes=len(seed_bytes),
+-                    sha256=hashlib.sha256(seed_bytes).hexdigest()))
++                if exit_unknown:
++                    self.assertEqual(summary['seed_image_observed']['status'], 'UNKNOWN')
++                    self.assertNotIn('sha256', summary['seed_image_observed'])
++                else:
++                    self.assertEqual(summary['seed_image_observed'], dict(
++                        status='OBSERVED', bytes=len(seed_bytes),
++                        sha256=hashlib.sha256(seed_bytes).hexdigest()))
+                 self.assertEqual(pci.stats.call_count, 2)
+                 self.assertEqual((output / 'committed.raw').read_bytes(), seed_bytes)
+ 
+@@ -153,3 +169,129 @@ class SeedCustodyTests(unittest.TestCase):
+ 
+     def test_successful_receipt_requires_backend_statistics(self):
+         self.exercise('success_missing_stats')
++
++    def test_seed_wait_unknown_does_not_publish_disk_hash(self):
++        self.exercise('failure', exit_unknown=True)
++
++    def test_summary_write_failure_preserves_original_checkpoint_error(self):
++        self.exercise('failure', summary_failure=True)
++
++
++class GuestExitCustodyTests(unittest.TestCase):
++    def exercise(self, *, primary=False, quit_failure=False, wait_failure=False,
++                 close_failure=False, forced=False, cleanup_write_failure=False):
++        import hashlib
++        import json
++        from pathlib import Path
++        import subprocess
++        import tempfile
++        from unittest.mock import Mock, patch
++        import verify_cdcf_pci_recovery as pci
++
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp)
++            directory, disk = root / 'seed', root / 'committed.raw'
++            disk.write_bytes(b'fixture')
++            process, console, qmp = Mock(), Mock(), Mock()
++            process.poll.return_value = None
++            process.wait.return_value = 0
++            console.commands = [{'command': 'storage checkpoint'}]
++            qmp.receive.return_value = {'QMP': {}}
++            qmp.transcript = [{'direction': 'receive', 'message': {'QMP': {}}}]
++            original = ValueError('checkpoint failed')
++            quit_error = OSError('quit disconnected')
++            wait_error = OSError('wait failed')
++            close_error = OSError('console close failed')
++            write_error = OSError('cleanup write failed')
++            if quit_failure:
++                def execute(command):
++                    if command == 'quit':
++                        raise quit_error
++                qmp.execute.side_effect = execute
++            if wait_failure:
++                process.wait.side_effect = wait_error
++            if forced:
++                process.wait.side_effect = [subprocess.TimeoutExpired('qemu', 3), -9]
++            if close_failure:
++                console.sock.close.side_effect = close_error
++            def write_json(path, value):
++                if cleanup_write_failure and path.name == 'cleanup.json':
++                    raise write_error
++                path.write_text(json.dumps(value))
++            receipt = {}
++            with patch.multiple(pci.os_smoke, Console=lambda *a: console,
++                                connect=lambda *a: None, PROMPT=b'>'), \
++                    patch.object(pci.os_x86, 'launch_argv', return_value=['qemu', '-serial', 'stdio']), \
++                    patch.multiple(pci.pc, write_json=write_json, env=lambda: {},
++                                   sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()), \
++                    patch.object(pci.subprocess, 'Popen', return_value=process), \
++                    patch.object(pci, 'Qmp', return_value=qmp):
++                expected = (original if primary else quit_error if quit_failure else
++                            wait_error if wait_failure else close_error if close_failure else
++                            write_error if cleanup_write_failure else None)
++                def run_guest():
++                    with pci.guest(directory, root, disk, 'qemu', exit_observation=receipt):
++                        if primary:
++                            raise original
++                if expected is None:
++                    run_guest()
++                else:
++                    with self.assertRaises(type(expected)) as observed:
++                        run_guest()
++                    self.assertIs(observed.exception, expected)
++                self.assertTrue((directory / 'commands.json').is_file())
++                self.assertTrue((directory / 'qmp.json').is_file())
++                expected_receipt = (dict(status='UNKNOWN', returncode=None) if wait_failure else
++                                    dict(status='OBSERVED', returncode=-9 if forced else 0))
++                self.assertEqual(receipt, expected_receipt)
++                if not cleanup_write_failure:
++                    cleanup = json.loads((directory / 'cleanup.json').read_text())
++                    self.assertEqual(cleanup['process_exit'], expected_receipt)
++                    self.assertEqual(cleanup['process_stopped'], not wait_failure)
++                    self.assertEqual(cleanup['status'], 'FAIL' if any((quit_failure, wait_failure, close_failure)) else 'PASS')
++                else:
++                    self.assertTrue(any('cleanup write failed' in note for note in expected.__notes__))
++                if forced:
++                    process.kill.assert_called_once()
++
++    def test_normal_exit_receipt(self):
++        self.exercise()
++
++    def test_primary_and_quit_failure(self):
++        self.exercise(primary=True, quit_failure=True)
++
++    def test_cleanup_only_failure(self):
++        self.exercise(quit_failure=True)
++
++    def test_wait_failure_keeps_transcripts_and_unknown_exit(self):
++        self.exercise(primary=True, quit_failure=True, wait_failure=True)
++
++    def test_close_failure_keeps_qmp(self):
++        self.exercise(primary=True, close_failure=True)
++
++    def test_forced_exit_records_nonzero_code(self):
++        self.exercise(forced=True)
++
++    def test_cleanup_write_failure_preserves_primary(self):
++        self.exercise(primary=True, cleanup_write_failure=True)
++
++    def test_temporary_resource_cleanup_preserves_body_failure(self):
++        from contextlib import contextmanager
++        import verify_cdcf_pci_recovery as pci
++        original = ValueError('body failed')
++        cleanup = OSError('temporary cleanup failed')
++        @contextmanager
++        def resource():
++            try:
++                yield None
++            finally:
++                raise cleanup
++        with self.assertRaises(ValueError) as observed:
++            with pci.preserve_primary_cleanup(resource(), 'temporary directory'):
++                raise original
++        self.assertIs(observed.exception, original)
++        self.assertIn('temporary cleanup failed', pci.diagnostic_error(original))
++        with self.assertRaises(OSError) as observed:
++            with pci.preserve_primary_cleanup(resource(), 'temporary directory'):
++                pass
++        self.assertIs(observed.exception, cleanup)
+diff --git a/tools/verify_cdcf_media_cut.py b/tools/verify_cdcf_media_cut.py
+index 177b8bb..70964fb 100644
+--- a/tools/verify_cdcf_media_cut.py
++++ b/tools/verify_cdcf_media_cut.py
+@@ -13,7 +13,7 @@ import os_x86
+ from storage import create_disk
+ from v13_fault_disk import Backend, Server
+ from verify_cdcf_pci_recovery import (
+-    OLD, NEW, SLOT, SECTOR, guest, observe_seed_image, observe_seed_stats,
++    OLD, NEW, SLOT, SECTOR, guest, diagnostic_error, finalize_evidence, observe_seed_stats,
+     require_pinned_qemu_version, show_file, snapshot, stats,
+ )
+ import x86_64 as pc
+@@ -134,11 +134,13 @@ def run(build, output, qemu):
+                   build_manifest_sha256=pc.sha(build / 'build-manifest.json'),
+                   kernel_sha256=pc.sha(build / 'kernel.elf'), qemu=identity,
+                   producer_inputs=os_x86.producer_sources(__file__))
++    primary = None
+     try:
+         with native_lease(DEFAULT_NATIVE_LOCK):
+             idle_native_host()
+             seed = create_disk(output / 'committed.raw')
+-            with guest(output / 'seed', build, seed, qemu) as (console, qmp):
++            with guest(output / 'seed', build, seed, qemu,
++                       exit_observation=result.setdefault('seed_process_exit', {})) as (console, qmp):
+                 console.until(rb'STORAGE_EMPTY BOOTSTRAP')
+                 console.command('write /cdcf-state ' + OLD)
+                 observe_seed_stats(qmp, result, 'before_checkpoint', reader=stats)
+@@ -188,14 +190,13 @@ def run(build, output, qemu):
+                                              torn_sector_sha256=pc.sha_bytes(mixed), cold=cold)
+             pc.require(seed.read_bytes() == preimage and stable.read_bytes() == completed, 'reference images changed')
+             result.update(status='PASS', seed_disk_sha256=pc.sha(seed), stable_disk_sha256=pc.sha(stable))
+-    except Exception as error:
++    except BaseException as error:
++        primary = error
+         result['error'] = f'{type(error).__name__}: {error}'
+         raise
+     finally:
+-        observe_seed_image(output / 'committed.raw', result)
+-        result['evidence_sha256'] = {str(p.relative_to(output)): pc.sha(p) for p in sorted(output.rglob('*'))
+-                                     if p.is_file() and p.name not in ('disk.raw', 'committed.raw')}
+-        pc.write_json(output / 'summary.json', result)
++        finalize_evidence(output, result, (p for p in output.rglob('*')
++                                         if p.name not in ('disk.raw', 'committed.raw')), primary)
+     return result
+ 
+ 
+@@ -208,4 +209,4 @@ if __name__ == '__main__':
+     try:
+         print(run(args.build, args.output, args.qemu)['status'])
+     except (ValueError, OSError, RuntimeError, TimeoutError, KeyError) as error:
+-        sys.exit(str(error))
++        sys.exit(diagnostic_error(error))
+diff --git a/tools/verify_cdcf_pci_recovery.py b/tools/verify_cdcf_pci_recovery.py
+index e7d8c3b..2d2444b 100644
+--- a/tools/verify_cdcf_pci_recovery.py
++++ b/tools/verify_cdcf_pci_recovery.py
+@@ -107,6 +107,9 @@ def observe_seed_stats(qmp, result, stage, *, reader, required=False):
+ 
+ def observe_seed_image(path, result):
+     """Bind the observed seed bytes after the guest context has exited."""
++    if result.get('seed_process_exit', {}).get('status') != 'OBSERVED':
++        result['seed_image_observed'] = dict(status='UNKNOWN', error='seed process exit not observed')
++        return
+     try:
+         observation = dict(status='OBSERVED', bytes=path.stat().st_size, sha256=pc.sha(path))
+     except Exception as error:
+@@ -114,11 +117,74 @@ def observe_seed_image(path, result):
+     result['seed_image_observed'] = observation
+ 
+ 
++def finalize_evidence(output, result, paths, primary):
++    """Keep the original failure; no complete evidence claim on a hash/write error."""
++    observe_seed_image(output / 'committed.raw', result)
++    if primary is not None and getattr(primary, '__notes__', None):
++        result['error_notes'] = list(primary.__notes__)
++    errors = []
++    first_error = None
++    digests = {}
++    try:
++        for path in sorted(paths):
++            try:
++                if path.is_file():
++                    digests[str(path.relative_to(output))] = pc.sha(path)
++            except Exception as error:
++                if first_error is None:
++                    first_error = error
++                errors.append(dict(path=str(path.relative_to(output)), error=f'{type(error).__name__}: {error}'))
++    except Exception as error:
++        first_error = first_error or error
++        errors.append(dict(path='evidence enumeration', error=f'{type(error).__name__}: {error}'))
++    result['evidence_sha256'] = digests
++    if errors:
++        result['status'] = 'FAIL'
++        result['evidence_errors'] = errors
++    try:
++        pc.write_json(output / 'summary.json', result)
++    except Exception as error:
++        result['status'] = 'FAIL'
++        first_error = first_error or error
++        errors.append(dict(path='summary.json', error=f'{type(error).__name__}: {error}'))
++    if first_error is not None:
++        reported = primary if primary is not None else first_error
++        for failure in errors:
++            reported.add_note(f"evidence {failure['path']}: {failure['error']}")
++        if primary is None:
++            raise first_error
++
++
++def diagnostic_error(error):
++    """Preserve attached secondary errors in CLI output as well as tracebacks."""
++    return '\n'.join([str(error), *getattr(error, '__notes__', ())])
++
++
+ @contextmanager
+-def guest(directory, build, disk, qemu, *, fault=False, nbd_socket=None):
++def preserve_primary_cleanup(resource, stage):
++    """Wrap a non-suppressing host cleanup context without losing the body error."""
++    primary = None
++    try:
++        with resource as value:
++            try:
++                yield value
++            except BaseException as error:
++                primary = error
++                raise
++    except Exception as cleanup:
++        if primary is None or cleanup is primary:
++            raise
++        primary.add_note(f'{stage}: {type(cleanup).__name__}: {cleanup}')
++        raise primary from None
++
++
++@contextmanager
++def guest(directory, build, disk, qemu, *, fault=False, nbd_socket=None, exit_observation=None):
++    exit_state = exit_observation if exit_observation is not None else {}
++    exit_state.update(status='UNKNOWN', returncode=None)
+     directory.mkdir()
+-    with tempfile.TemporaryDirectory(prefix='cdcf-pci-') as temp, (
+-            directory / 'qemu-stderr.log').open('wb') as stderr:
++    with preserve_primary_cleanup(tempfile.TemporaryDirectory(prefix='cdcf-pci-'), 'socket directory cleanup') as temp, \
++            preserve_primary_cleanup((directory / 'qemu-stderr.log').open('wb'), 'stderr cleanup') as stderr:
+         sockets = Path(temp)
+         argv = os_x86.launch_argv(qemu, build / 'boot.bin', qmp=sockets / 'q.sock', ram_mib=256)
+         index = argv.index('-serial')
+@@ -142,6 +208,7 @@ def guest(directory, build, disk, qemu, *, fault=False, nbd_socket=None):
+         pc.write_json(directory / 'argv.json', argv)
+         process = subprocess.Popen(argv, stdout=subprocess.DEVNULL, stderr=stderr, env=pc.env())
+         qmp = console = None
++        primary = None
+         try:
+             console = os_smoke.Console(os_smoke.connect(sockets / 's.sock', process), process,
+                                        directory / 'serial.raw')
+@@ -150,22 +217,57 @@ def guest(directory, build, disk, qemu, *, fault=False, nbd_socket=None):
+             qmp.execute('qmp_capabilities')
+             console.until(os_smoke.PROMPT)
+             yield console, qmp
++        except BaseException as error:
++            primary = error
++            raise
+         finally:
+-            try:
++            # Cleanup failure must not replace the original guest failure. Preserve
++            # independent evidence attempts even when another cleanup stage fails.
++            errors = []
++            first_error = None
++
++            def attempt(stage, action):
++                nonlocal first_error
++                try:
++                    action()
++                    return True
++                except Exception as error:
++                    if first_error is None:
++                        first_error = error
++                    errors.append(dict(stage=stage, error=f'{type(error).__name__}: {error}'))
++                    return False
++
++            def quit_guest():
+                 if qmp and process.poll() is None:
+                     qmp.execute('quit')
+-            finally:
++
++            def wait_guest():
+                 try:
+-                    process.wait(timeout=3)
++                    returncode = process.wait(timeout=3)
+                 except subprocess.TimeoutExpired:
+                     process.kill()
+-                    process.wait(timeout=3)
+-                if console:
+-                    console.sock.close()
+-                    pc.write_json(directory / 'commands.json', console.commands)
+-                if qmp:
+-                    qmp.sock.close()
+-                    pc.write_json(directory / 'qmp.json', qmp.transcript)
++                    returncode = process.wait(timeout=3)
++                exit_state.update(status='OBSERVED', returncode=returncode)
++
++            attempt('quit', quit_guest)
++            stopped = attempt('wait', wait_guest)
++            if console:
++                attempt('console_close', console.sock.close)
++                attempt('commands_write', lambda: pc.write_json(directory / 'commands.json', console.commands))
++            if qmp:
++                attempt('qmp_close', qmp.sock.close)
++                attempt('qmp_write', lambda: pc.write_json(directory / 'qmp.json', qmp.transcript))
++            attempt('cleanup_write', lambda: pc.write_json(directory / 'cleanup.json', dict(
++                status='FAIL' if errors else 'PASS', process_stopped=stopped,
++                process_exit=exit_state,
++                primary_error=None if primary is None else f'{type(primary).__name__}: {primary}',
++                errors=errors)))
++            if errors:
++                reported = primary if primary is not None else first_error
++                for failure in errors:
++                    reported.add_note(f"guest cleanup {failure['stage']}: {failure['error']}")
++                if primary is None:
++                    raise first_error
+ 
+ 
+ def show_file(console, value):
+@@ -186,11 +288,13 @@ def run(build, output, qemu):
+                   source_sha256=manifest['source_sha256'], control_plane=manifest['control_plane'],
+                   kernel_sha256=pc.sha(build / 'kernel.elf'), qemu=identity,
+                   producer_inputs=os_x86.producer_sources(__file__))
++    primary = None
+     try:
+         with native_lease(DEFAULT_NATIVE_LOCK):
+             idle_native_host()
+             seed = create_disk(output / 'committed.raw')
+-            with guest(output / 'seed', build, seed, qemu) as (console, qmp):
++            with guest(output / 'seed', build, seed, qemu,
++                       exit_observation=result.setdefault('seed_process_exit', {})) as (console, qmp):
+                 console.until(rb'STORAGE_EMPTY BOOTSTRAP')
+                 console.command('write /cdcf-state ' + OLD)
+                 show_file(console, OLD)
+@@ -249,14 +353,12 @@ def run(build, output, qemu):
+             pc.require(pc.sha(disk) == before_restart, 'disk changed across read-only cold verification')
+             result.update(status='PASS', reboot_stats=final_stats, seed_disk_sha256=pc.sha(seed),
+                           final_disk_sha256=before_restart)
+-    except Exception as error:
++    except BaseException as error:
++        primary = error
+         result['error'] = f'{type(error).__name__}: {error}'
+         raise
+     finally:
+-        observe_seed_image(output / 'committed.raw', result)
+-        result['evidence_sha256'] = {str(p.relative_to(output)): pc.sha(p) for p in sorted(output.glob('*/*'))
+-                                     if p.is_file()}
+-        pc.write_json(output / 'summary.json', result)
++        finalize_evidence(output, result, (p for p in output.glob('*/*')), primary)
+     return result
+ 
+ 
+@@ -269,4 +371,4 @@ if __name__ == '__main__':
+     try:
+         print(run(args.build, args.output, args.qemu)['status'])
+     except (ValueError, OSError, RuntimeError, TimeoutError, KeyError) as error:
+-        sys.exit(str(error))
++        sys.exit(diagnostic_error(error))
