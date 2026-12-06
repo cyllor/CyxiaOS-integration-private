@@ -1,0 +1,154 @@
+{
+  "round": "R187",
+  "run_id": "a9beb9ea-dbe0-8327-ad3c-d01c3da13be5",
+  "previous_run": "823dfdad-b97c-8330-90d9-39a6f3ba9e47",
+  "observed_execution_utc": "2026-12-06T15:02:10Z",
+  "last_success": "PR267 non-force candidate merge with current L1, complete leaf tree diff and exact PR combination readback",
+  "design": {
+    "published": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+    "manifest_entries": 153,
+    "verified_markdown_count": 7,
+    "verified_markdown": [
+      "SAD-00",
+      "F08",
+      "F09",
+      "F14",
+      "F15",
+      "ICD",
+      "README index"
+    ],
+    "docx": "prior immutable R184/R185 evidence reused; no new DOCX parsing claimed",
+    "linux": {
+      "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+      "actual_error": "HTTP 422 No commit found for SHA",
+      "published_pr": 262,
+      "status": "SOURCE_PENDING",
+      "capability": "Proposed"
+    }
+  },
+  "public_refs": {
+    "L1": "1f570ace62ee41b7c8eb6e61dd907c7bc9072674",
+    "L1_tree": "c53afae738d0c5c9b8207f80af50f39f291a9c41",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "candidate": {
+    "package_id": "R183-MAIN-CDI-OBSERVATION-DEADLINE-01",
+    "pr": 267,
+    "old_head": "c50bbdd972d1f3a9193a7d58c47ae0fdaff88126",
+    "old_base": "c0626f2c776bc3f421a122864faef0e42be56f0f",
+    "head": "9e92e2a62c62b2cee824e537cb2592479a0308fc",
+    "base": "1f570ace62ee41b7c8eb6e61dd907c7bc9072674",
+    "tree": "b5d13d1fd74c3f51ceaf5751342847646d696f9c",
+    "combined": "10171c2319a8ec399b08410f4e32dc445af84588",
+    "combined_tree": "b5d13d1fd74c3f51ceaf5751342847646d696f9c",
+    "tree_entry_counts": [
+      3833,
+      3833,
+      4795,
+      4795
+    ],
+    "main_changed_blob_paths": 691,
+    "candidate_overlap": 0,
+    "new_candidate_changed_paths": 3,
+    "patch_hunks_reconstructed": 4,
+    "postimages_equal": 3,
+    "update_ref_expected_sha": "c50bbdd972d1f3a9193a7d58c47ae0fdaff88126",
+    "force": false,
+    "draft": true,
+    "mergeable": true,
+    "patch_sha256": "09fc39a82446326b1d1ae52c55e2cb38fa08584e175296f3a0391ee8ea064565",
+    "patch_bytes": 5760,
+    "patch_sha_basis": "local preserved R183 full git diff bytes; remote per-file patch reconstructed against current source before update",
+    "patches": [
+      {
+        "filename": "crates/driver-virtio/src/block/batched.rs",
+        "patch": "@@ -1711,6 +1711,81 @@ mod tests {\n         assert_eq!(avail(), 1);\n     }\n \n+    #[test]\n+    fn cdi_predeadline_empty_poll_preserves_completion_during_idle_ack() {\n+        use crate::cdi::{BlockSessionV1, RequestStatus};\n+        use cyxia_contracts::{Generation, RedemptionId, TaskId};\n+        let (device, platform, memory) = fixture();\n+        let mut session = BlockSessionV1::from_new_device(\n+            device,\n+            TaskId::new(4).unwrap(),\n+            Generation::new(2).unwrap(),\n+        );\n+        let grant = RedemptionId::new(7).unwrap();\n+        let key = session.next_key(grant).unwrap();\n+        let deadline = 250_000_000;\n+        assert_eq!(\n+            session.submit(key, Operation::Flush, &[0; 512], deadline, &platform),\n+            Ok(RequestStatus::Pending)\n+        );\n+        platform.clock.set(deadline - 1);\n+        platform.idle_completion.set(Some((memory, 0, false)));\n+        platform.idle_clock.set(Some(deadline));\n+        assert_eq!(session.poll(key, &mut [0; 512], &platform), Ok(None));\n+        assert_eq!(platform.clock.get(), deadline);\n+        assert_eq!(session.query(key), Ok(RequestStatus::Pending));\n+        assert_eq!(session.acknowledge(key), Err(Error::Busy));\n+        assert_eq!(session.next_key(grant), Err(Error::Busy));\n+        assert_eq!(\n+            session.poll(key, &mut [0; 512], &platform),\n+            Ok(Some(Operation::Flush))\n+        );\n+        assert_eq!(\n+            session.query(key),\n+            Ok(RequestStatus::Completed(Operation::Flush))\n+        );\n+        session.acknowledge(key).unwrap();\n+        assert_eq!(unsafe { read_volatile((memory + 4098) as *const u16) }, 1);\n+    }\n+\n+    #[test]\n+    fn cdi_fresh_empty_poll_at_original_deadline_still_times_out() {\n+        use crate::cdi::{BlockSessionV1, RequestStatus};\n+        use cyxia_contracts::{Generation, RedemptionId, TaskId};\n+        let (device, platform, memory) = fixture();\n+        let mut session = BlockSessionV1::from_new_device(\n+            device,\n+            TaskId::new(4).unwrap(),\n+            Generation::new(2).unwrap(),\n+        );\n+        let grant = RedemptionId::new(7).unwrap();\n+        let key = session.next_key(grant).unwrap();\n+        // Keep the caller's absolute deadline below the lower driver's\n+        // timeout so the CDI expiry path itself is exercised.\n+        let deadline = 1_000_000;\n+        assert_eq!(\n+            session.submit(key, Operation::Flush, &[0; 512], deadline, &platform),\n+            Ok(RequestStatus::Pending)\n+        );\n+        platform.clock.set(deadline - 1);\n+        platform.idle_clock.set(Some(deadline));\n+        assert_eq!(session.poll(key, &mut [0; 512], &platform), Ok(None));\n+        assert_eq!(platform.clock.get(), deadline);\n+        assert_eq!(\n+            session.poll(key, &mut [0; 512], &platform),\n+            Err(Error::Timeout)\n+        );\n+        assert_eq!(session.query(key), Ok(RequestStatus::Pending));\n+        session.abandon(Error::Timeout);\n+        assert_eq!(\n+            session.query(key),\n+            Ok(RequestStatus::Unknown(Error::Timeout))\n+        );\n+        assert_eq!(session.acknowledge(key), Err(Error::Busy));\n+        assert_eq!(session.cancel(key), Err(Error::Busy));\n+        assert_eq!(unsafe { read_volatile((memory + 4098) as *const u16) }, 1);\n+    }\n+\n     #[test]\n     fn cdi_partial_submit_and_real_reset_never_certify_an_unknown_flush() {\n         use crate::cdi::{BlockSessionV1, RequestStatus};"
+      },
+      {
+        "filename": "crates/driver-virtio/src/cdi.rs",
+        "patch": "@@ -292,6 +292,11 @@ impl BlockSessionV1 {\n             RequestStatus::Pending => {}\n         }\n         let request = entry.request.as_ref().ok_or(Error::Response)?;\n+        // Match the lower queue's observation boundary. A clock sample taken\n+        // after an empty poll (including IRQ ACK) cannot establish that the\n+        // queue was still empty at the original deadline. No deadline is\n+        // renewed: the next poll observes completion or expiry again.\n+        let observed_ns = p.now_ns();\n         let error = match device.poll_retained(p) {\n             Ok(Some(done))\n                 if Some(done.token) == entry.token && done.operation == request.operation =>\n@@ -303,7 +308,7 @@ impl BlockSessionV1 {\n                 return Ok(Some(done.operation));\n             }\n             Ok(Some(_)) => Error::Response,\n-            Ok(None) if p.now_ns() >= request.deadline_ns => return Err(Error::Timeout),\n+            Ok(None) if observed_ns >= request.deadline_ns => return Err(Error::Timeout),\n             Ok(None) => return Ok(None),\n             Err(error) => error,\n         };"
+      },
+      {
+        "filename": "kernel/build/cdcf-policy.json",
+        "patch": "@@ -7,7 +7,7 @@\n     \"cyxia-driver-virtio\": {\n       \"path\": \"crates/driver-virtio\",\n       \"license\": \"NOASSERTION\",\n-      \"inputs_sha256\": \"7eaa161cf0699e08b9ccdfe0fe36c27119a0fb4e7745ed2ee7bebc42123ff499\"\n+      \"inputs_sha256\": \"126cae1e1fa451793d2e6d802e68a673733aa8f7d34eef831d2c0e50682dd3c2\"\n     },\n     \"cyxia-contracts\": {\n       \"path\": \"crates/contracts\","
+      }
+    ]
+  },
+  "ci": {
+    "previous_main": {
+      "id": 47651896955,
+      "jobs": "3/3 success; readback"
+    },
+    "new_preparation": {
+      "id": 47664225241,
+      "job": 146128446079,
+      "status": "success"
+    },
+    "new_push": {
+      "id": 47664225169,
+      "status": "in_progress"
+    },
+    "new_pr": {
+      "id": 47664232041,
+      "status": "in_progress"
+    },
+    "old_rust_red": "NOT_RUN",
+    "new_rust_green": "NOT_RUN (new tree CI in progress)",
+    "new_qemu": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "r157": {
+    "ledger_blob": "7ba1858095684c125cc3403741e3b135dbc23568",
+    "packages": 90,
+    "dependencies": 68,
+    "preimages": "10/10",
+    "new_test_absent": true,
+    "exact_candidate_ref_error": "HTTP 422 No commit found for SHA",
+    "prior_patch_reported": {
+      "bytes": 6640,
+      "sha256": "bd28c10e1c00944869d6cf176583fbb0aaaaa113f255e45c2b4256c4c201cab9",
+      "independent_bytes": "not obtained"
+    },
+    "pr250_read_dependency": {
+      "path": "crates/kernel-core/src/v0302/mod.rs",
+      "current": "2eb23f6b986126fb5e42539cbb462cad11a8ee20",
+      "candidate": "eb4b4d8eb754cacc9a783685f50fb6566f74b05d",
+      "addition": "pub mod container;"
+    }
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 14,
+    "completed": 11,
+    "in_progress": 3,
+    "partial_results": "not accepted as complete packages"
+  },
+  "rules": {
+    "active": [
+      28390350,
+      28390443
+    ],
+    "single_writer_disabled": 28407401,
+    "branch_protection_direct_query": "HTTP 400 invalid repository path; actual rulesets fetched"
+  },
+  "formal": {
+    "L1_new": 0,
+    "L2_new": 0,
+    "L3_new": 0,
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "remaining": [
+    "No locally available rustc/cargo/QEMU; no old Rust RED or new native execution claimed",
+    "Original normal FLUSH and DMA-stop timeout remains OPEN / ROOT_CAUSE_UNKNOWN",
+    "R166 complete patch still not obtained; no duplicate work or new grant",
+    "Linux exact source not available; no publication or new ABI",
+    "New candidate CI and exact source applicable evidence before merge"
+  ]
+}
