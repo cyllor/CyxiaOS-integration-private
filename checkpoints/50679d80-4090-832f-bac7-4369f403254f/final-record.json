@@ -1,0 +1,95 @@
+{
+  "package_id": "R177-MAIN-PTE-ANCESTOR-BACKEDGE-01",
+  "run_id": "50679d80-4090-832f-bac7-4369f403254f",
+  "previous_run_id": "1d1c5baa-e148-8324-a6b7-0838bd2ee80f",
+  "state": "DRAFT_NOT_MERGED",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "normative_scope": "F03 main §9.1/security §3; F12 UNKNOWN custody; SAD-00 quarantine not free",
+  "design_verified": {
+    "files": 37,
+    "docx": 16,
+    "tables": 131
+  },
+  "base": "c1aaf0a00251000a98e9ee89044879f043cd1f2a",
+  "base_tree": "52e3814c62ec8c47b298c4e153abb5043e5fe763",
+  "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "prior_head": "46f3fbe40724775a53fd88b234039d32a5882a02",
+  "prior_ci": [
+    47606442999,
+    47606447531
+  ],
+  "prior_ci_jobs": "6/6 success",
+  "head": "450db0db27881147e937174f1909c3df6d2768a7",
+  "tree": "da655a44117471690fbd8368cab10c82e4bda847",
+  "pr": 260,
+  "pr_merge": "45f2c089cb27a4dab726c6869027eb3e4d0e92b3",
+  "pr_patch": {
+    "bytes": 44381,
+    "sha256": "9f937c84327487e7d7f653c0f37b2caf3f41159581b9525fb0945e4b87e238b3",
+    "verified_hunks": [
+      {
+        "path": "crates/arch-x86_64/src/space.rs",
+        "hunks": 8,
+        "base_blob": "dc72ff3399a9f1822d8d51c8ee04b4376076c7d3",
+        "head_blob": "dd04626888951ccdb8cd9fe341e4ee1d3c37430b",
+        "exact_postimage": true
+      },
+      {
+        "path": "kernel/src/desktop/address_space.rs",
+        "hunks": 1,
+        "base_blob": "dcc17d111d9803beebd3a39457435676e673f822",
+        "head_blob": "474d8572b315d4a2b6fb9e93fefab9566ae45d7f",
+        "exact_postimage": true
+      }
+    ]
+  },
+  "increment_local": {
+    "bytes": 5721,
+    "sha256": "b8eaf1aefaaee9bf7a498fcca82f9596a1c481d9f73b63d5b808b039e870e5ea"
+  },
+  "tests": [
+    {
+      "command": "cargo test --locked --offline -p cyxia-arch-x86_64 --lib backedge -- --nocapture",
+      "exit": 101,
+      "old_candidate_failures": 2
+    },
+    {
+      "command": "cargo test --locked --offline --workspace",
+      "exit": 0,
+      "scope": "local two-component workspace, 72 tests including existing harness"
+    },
+    {
+      "command": "cargo check --locked --offline --target x86_64-unknown-none -p cyxia-arch-x86_64 --features runtime",
+      "exit": 0
+    },
+    {
+      "command": "cargo test --locked --offline -p cyxia-arch-x86_64 --test staging_sync -- --nocapture",
+      "exit": 0,
+      "scope": "3 local harness tests; real arch drop panics caught as diagnostic, not successful recovery"
+    }
+  ],
+  "new_cases": {
+    "checked_walk": 6,
+    "mapping_walk": 3,
+    "actual_staging_partial_effect": 1,
+    "persistent_fault_destructor_panics": 2
+  },
+  "new_ci": [
+    47611357186,
+    47611362141
+  ],
+  "new_ci_status": "in_progress at initial readback",
+  "l1": 0,
+  "l2": 0,
+  "l3": 0,
+  "formal_verdict": "none",
+  "limitations": [
+    "path-local ancestor check only; sibling aliases/free-list and all-tree custody not proved",
+    "persistent malformed table retirement panic still open",
+    "no product native or physical proof",
+    "local original logs not mirrored in private repository",
+    "no new assignment activated; five exact candidate refs returned 404"
+  ]
+}
