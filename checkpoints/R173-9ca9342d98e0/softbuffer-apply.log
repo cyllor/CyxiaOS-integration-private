@@ -1,0 +1,35 @@
+git version 2.47.3
+PINNED PREIMAGE src/wayland/mod.rs blob d61a5f16c3244aea165d960813138830a2b7a2b7 sha256 79db632c1890c89821f3e4d68efb9e8412a36974e0450e0f75682eac018e6103
+PINNED PREIMAGE src/wayland/buffer.rs blob 06abbfca531b3e12c535367ebdf09ca5e19a0030 sha256 27bb6a6f2afd7ea0ee11dbfc533e71202326e3407e3f29f181fb9de4fa18624a
+PATCH original bytes 1924 blob 706e6006b9902614fcb9339e4a471f636b0694f8 sha256 f52a3ebdcff3e49efb75ea17868a11ff1c99013746ce0e60ad99ff89aac87bfa
+OUTER DIFF CHECK 2
+outer.patch:6: trailing whitespace.
++ 
+outer.patch:22: trailing whitespace.
++ 
+outer.patch:26: trailing whitespace.
++ 
+outer.patch:29: trailing whitespace.
++ 
+outer.patch:60: trailing whitespace.
++ 
+outer.patch:60: new blank line at EOF.
+FULL PATCH APPLY CHECK 0
+FULL PATCH APPLY 0
+PINNED POSTIMAGE src/wayland/mod.rs sha256 d8dbddbc2dc982e50f818b6e3d6dfefe549bac4f9443e10ccae82db33933ef37
+PINNED POSTIMAGE src/wayland/buffer.rs sha256 be280ace266aecc63603079636e5af25c60117fcc5cb941dbe5fdb0a299bf752
+PATCH r172 bytes 1934 blob 30bac7b8080552381ce2118e2f1c42f30eaa9da7 sha256 f5617d9f711020aa82b8f77461e64a63af1d1774925f7792fd2be1c8feab3680
+OUTER DIFF CHECK 0
+FULL PATCH APPLY CHECK 1
+error: patch failed: src/wayland/mod.rs:269
+error: src/wayland/mod.rs: patch does not apply
+PATCH proposed bytes 1934 blob 1cc6e642ecec4f26c92280da54a296bd15d99d76 sha256 f091e2c104d448204db3fdf7f708c640b300385a384128cf25c7768e768f32f5
+OUTER DIFF CHECK 0
+FULL PATCH APPLY CHECK 0
+FULL PATCH APPLY 0
+PINNED POSTIMAGE src/wayland/mod.rs sha256 d8dbddbc2dc982e50f818b6e3d6dfefe549bac4f9443e10ccae82db33933ef37
+PINNED POSTIMAGE src/wayland/buffer.rs sha256 be280ace266aecc63603079636e5af25c60117fcc5cb941dbe5fdb0a299bf752
+SYNTHETIC EXACT HUNK GREEN original 3
+SYNTHETIC EXACT HUNK RED ('native-shm-damage-v1/softbuffer.patch', ['--check'], 'error: patch failed: src/wayland/mod.rs:269\nerror: src/wayland/mod.rs: patch does not apply\n')
+SYNTHETIC EXACT HUNK GREEN proposed 3
+PASS: all expected outcomes; no full upstream build or runtime performed

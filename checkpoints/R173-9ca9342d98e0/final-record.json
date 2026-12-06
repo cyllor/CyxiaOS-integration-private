@@ -1,0 +1,138 @@
+{
+  "package_id": "R173-MAIN-V302-COSMIC-CONTEXT-SEMANTICS-01",
+  "date": "2026-12-06",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verification": {
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "members": 432
+  },
+  "repository": "cyllor/CyxiaOS",
+  "base": "3951672790a14e8d2f3af423234b8873cb8da8a7",
+  "previous_head": "90bd6302f43d1d7cf09e2d0e4ed1fae18d1ba01e",
+  "head": "9ca9342d98e09fbb5d191522abdb9470d9534dbd",
+  "tree": "c4fdb034d5bc78cfe927051452c5d3a24826dd8a",
+  "pr": 261,
+  "merge_test": "2504a4d225d6f1f8d73bb05c65a024f6c8edcc5b",
+  "changed_files": 17,
+  "verification": {
+    "old_candidate_ci": [
+      47585969870,
+      47585965366
+    ],
+    "old_candidate_real_apply": "FAIL exit 1 pinned Softbuffer",
+    "corrected_apply": "PASS exit 0 exact two files, locked postimage digest",
+    "original_outer_check": 2,
+    "old_candidate_outer_check": 0,
+    "corrected_outer_check": 0,
+    "context_records": 91,
+    "hunks": 111,
+    "patch_files": 9,
+    "digest_pins": 6,
+    "terminal_trailers": 2,
+    "fixture_scope": "local Softbuffer three hunks passed; all nine CI test newly wired",
+    "full_upstream_build": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "ci": {
+    "47591472085": [
+      {
+        "id": 145898617151,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 145898617636,
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145899046714,
+        "name": "reference-registers",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "47591468645": [
+      {
+        "id": 145898605800,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 145898606026,
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145899013266,
+        "name": "reference-registers",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "manifest": [
+    {
+      "path": "pr261.diff",
+      "bytes": 31460,
+      "sha256": "d956fdec70e2cf056cdae6760b0d25f069e48b24c5c80fd79116a905e718438f"
+    },
+    {
+      "path": "pr261-patches.json",
+      "bytes": 29414,
+      "sha256": "e189ee10ec1250f3c55e585fb0682294e56e1be16989199f61439bc955d9cc5e"
+    },
+    {
+      "path": "softbuffer-original/src/wayland/mod.rs",
+      "bytes": 9687,
+      "sha256": "79db632c1890c89821f3e4d68efb9e8412a36974e0450e0f75682eac018e6103"
+    },
+    {
+      "path": "softbuffer-original/src/wayland/buffer.rs",
+      "bytes": 5766,
+      "sha256": "27bb6a6f2afd7ea0ee11dbfc533e71202326e3407e3f29f181fb9de4fa18624a"
+    },
+    {
+      "path": "softbuffer-original.patch",
+      "bytes": 1924,
+      "sha256": "f52a3ebdcff3e49efb75ea17868a11ff1c99013746ce0e60ad99ff89aac87bfa"
+    },
+    {
+      "path": "softbuffer-r172.patch",
+      "bytes": 1934,
+      "sha256": "f5617d9f711020aa82b8f77461e64a63af1d1774925f7792fd2be1c8feab3680"
+    },
+    {
+      "path": "softbuffer-proposed.patch",
+      "bytes": 1934,
+      "sha256": "f091e2c104d448204db3fdf7f708c640b300385a384128cf25c7768e768f32f5"
+    },
+    {
+      "path": "test_cosmic_patch_serialization.py",
+      "bytes": 4854,
+      "sha256": "bbdbfdc09eeb88aa768537b6b9ee8824c063883fe20689afc5c82ccc87ed0886"
+    },
+    {
+      "path": "softbuffer-apply.log",
+      "bytes": 2021,
+      "sha256": "f238889e0288c0807b2d43bd2b2bde18a26c77ef2cdda74f611092564d1a8214"
+    }
+  ],
+  "remaining": [
+    "new exact CI and full applicability",
+    "R164 preimage rebind",
+    "PR250 workflow overlap and earlier two source overlaps",
+    "R3 PR262 remains unapproved DRAFT",
+    "G0/G1 and formal verdict"
+  ],
+  "l1": 0,
+  "l2": 0,
+  "l3": 0
+}

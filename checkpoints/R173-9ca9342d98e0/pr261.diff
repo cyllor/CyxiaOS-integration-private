@@ -1,0 +1,934 @@
+diff --git a/.github/workflows/v0302-development.yml b/.github/workflows/v0302-development.yml
+index 5d1448ba..6d266e5b 100644
+--- a/.github/workflows/v0302-development.yml
++++ b/.github/workflows/v0302-development.yml
+@@ -49,7 +49,7 @@ jobs:
+             tools.test_v0199_local_link_graph tools.test_v19_native_security_source \
+             tools.test_boot_disk_consumers test_prototype_entrypoints test_prototype_validation_lanes \
+             tools.test_verify_v0302_design_custody tools.test_reconcile_v0302_proof_review \
+-            tools.test_verify_v0302_test_registry_candidate test_pair_probe_payload \
++            tools.test_verify_v0302_test_registry_candidate test_pair_probe_payload test_cosmic_patch_serialization \
+             2>&1 | tee artifacts/v0302-host/python.log
+           python3 -B -m tools.verify_v0302_test_registry_candidate --check \
+             2>&1 | tee artifacts/v0302-host/registry-review.log
+diff --git a/ports/cosmic/native-app-library-v1/activation.patch b/ports/cosmic/native-app-library-v1/activation.patch
+index 3801214b..a7435b43 100644
+--- a/ports/cosmic/native-app-library-v1/activation.patch
++++ b/ports/cosmic/native-app-library-v1/activation.patch
+@@ -2,23 +2,23 @@
+ +++ b/src/main.rs
+ @@ -13,6 +13,4 @@
+  use log::info;
+- 
++
+ -use localize::localize;
+ -
+  use crate::config::VERSION;
+- 
++
+ @@ -24,6 +22,4 @@
+      info!("Cosmic App Library ({})", APP_ID);
+      info!("Version: {}", VERSION);
+ -    // Prepare i18n
+ -    localize();
+- 
++
+      app::run()
+ --- a/src/app.rs
+ +++ b/src/app.rs
+ @@ -173,6 +173,41 @@
+  }
+- 
++
+ +// A secondary invocation only forwards an activation. Theme, font and window
+ +// settings are needed when this process becomes the GUI owner.
+ +#[cfg(feature = "cyxia-native")]
+@@ -59,7 +59,7 @@
+      let settings = Settings::default()
+          .antialiasing(true)
+ @@ -1296,5 +1331,7 @@
+- 
++
+      fn view_window<'a>(&'a self, id: SurfaceId) -> Element<'a, Message> {
+ -        if self.dummy_id.is_some_and(|dummy| dummy == id) {
+ +        if self.dummy_id.is_some_and(|dummy| dummy == id)
+@@ -68,7 +68,7 @@
+              return horizontal().into();
+          }
+ @@ -1859,4 +1896,5 @@
+- 
++
+      fn init(mut core: Core, flags: Args) -> (Self, iced::Task<cosmic::Action<Self::Message>>) {
+ +        crate::localize::localize();
+          core.set_keyboard_nav(false);
+diff --git a/ports/cosmic/native-app-library-v1/native-recipe.json b/ports/cosmic/native-app-library-v1/native-recipe.json
+index 6939d3a4..21a3b5c4 100644
+--- a/ports/cosmic/native-app-library-v1/native-recipe.json
++++ b/ports/cosmic/native-app-library-v1/native-recipe.json
+@@ -20,7 +20,7 @@
+     },
+     {
+       "path": "activation.patch",
+-      "sha256": "cbca6c7dbfa8f573efd590add68131cb7710b514862e0b612f19bdee263065a5"
++      "sha256": "59137aa2ab4c8924aea9b1dd85e73b53750b09e8c51a6f75f69b50f5aa8092c7"
+     }
+   ],
+   "native_inputs": [
+diff --git a/ports/cosmic/native-compositor-performance-v1/native-scanout.patch b/ports/cosmic/native-compositor-performance-v1/native-scanout.patch
+index e57f1362..46bd4a1c 100644
+--- a/ports/cosmic/native-compositor-performance-v1/native-scanout.patch
++++ b/ports/cosmic/native-compositor-performance-v1/native-scanout.patch
+@@ -31,7 +31,7 @@
+ @@ -142,6 +144,11 @@
+          self.observe_first_frame = observe;
+      }
+- 
++
+ +    /// Pixman provides native B,G,R,unused bytes for the fixed XRGB scanout.
+ +    pub fn use_native_bgrx(&mut self) {
+ +        self.native_bgrx = true;
+diff --git a/ports/cosmic/native-compositor-performance-v1/native.patch b/ports/cosmic/native-compositor-performance-v1/native.patch
+index b60e02fb..3be9415c 100644
+--- a/ports/cosmic/native-compositor-performance-v1/native.patch
++++ b/ports/cosmic/native-compositor-performance-v1/native.patch
+@@ -5,7 +5,7 @@
+  pub(crate) mod phase;
+  mod scheduling;
+ +mod software;
+- 
++
+  use crate::{
+      backend::render::{self, CursorMode, ScreenFilterStorage, init_shaders},
+ @@ -33,7 +34,7 @@
+@@ -29,7 +29,7 @@
+ @@ -80,8 +81,19 @@
+      Ok(())
+  }
+- 
++
+ +enum FrameMapping {
+ +    Gles(GlesMapping),
+ +    Shm(std::rc::Rc<software::ShmFramebuffer>),
+@@ -212,7 +212,7 @@
+ +            states,
+ +        })
+      }
+- 
++
+      fn advance_presentation(&mut self, common: &mut Common) -> Result<()> {
+ @@ -290,10 +369,12 @@
+          if frame.presentation.observes_first_frame() {
+@@ -266,7 +266,7 @@
+ @@ -629,7 +629,7 @@
+      LayerShellOnly,
+  }
+- 
++
+ -#[cfg(feature = "backend-kms")]
+ +#[cfg(any(feature = "backend-kms", feature = "backend-cyxia"))]
+  pub fn output_elements<R>(
+@@ -285,7 +285,7 @@
+ --- a/src/wayland/handlers/image_copy_capture/mod.rs
+ +++ b/src/wayland/handlers/image_copy_capture/mod.rs
+ @@ -42,6 +42,8 @@
+- 
++
+  mod render;
+  mod user_data;
+ +#[cfg(feature = "backend-cyxia")]
+@@ -309,16 +309,16 @@
+ --- a/Cargo.toml
+ +++ b/Cargo.toml
+ @@ -8,6 +8,7 @@
+- 
++
+  [workspace]
+  members = ["cosmic-comp-config"]
+ +exclude = ["cyxia-smithay"]
+- 
++
+  [dependencies]
+  anyhow = { version = "1.0.102", features = ["backtrace"] }
+ @@ -149,5 +150,10 @@
+  cosmic-protocols = { git = "https://github.com/pop-os//cosmic-protocols", branch = "main" }
+- 
++
+  [patch.crates-io]
+ -smithay = { git = "https://github.com/smithay/smithay.git", rev = "e3d461a" }
+ +smithay = { path = "cyxia-smithay" }
+diff --git a/ports/cosmic/native-compositor-performance-v1/smithay-damage.patch b/ports/cosmic/native-compositor-performance-v1/smithay-damage.patch
+index f7e626e0..d0825a65 100644
+--- a/ports/cosmic/native-compositor-performance-v1/smithay-damage.patch
++++ b/ports/cosmic/native-compositor-performance-v1/smithay-damage.patch
+@@ -28,7 +28,7 @@
+          self.last_instances
+ @@ -499,6 +499,19 @@
+          let mut element_damage = std::mem::take(&mut self.element_damage);
+- 
++
+          let mut element_visible_area_workhouse = std::mem::take(&mut self.element_visible_area_workhouse);
+ +        // Inserting or removing a layer damages its own geometry. The indices of
+ +        // lower layers may shift even though their relative stacking is unchanged.
+@@ -59,11 +59,11 @@
+ +++ b/src/backend/renderer/pixman/mod.rs
+ @@ -594,7 +594,8 @@
+              };
+- 
++
+              src_image.set_filter(filter, &[])?;
+ -            src_image.set_repeat(Repeat::None);
+ +            // The native GLES texture path clamps scaled edge samples to the last texel.
+ +            src_image.set_repeat(Repeat::Pad);
+- 
++
+              let has_alpha = DrmFourcc::try_from(src_image.format())
+                  .ok()
+diff --git a/ports/cosmic/native-compositor-performance-v1/source-policy.json b/ports/cosmic/native-compositor-performance-v1/source-policy.json
+index ccdac190..c543c06f 100644
+--- a/ports/cosmic/native-compositor-performance-v1/source-policy.json
++++ b/ports/cosmic/native-compositor-performance-v1/source-policy.json
+@@ -44,5 +44,5 @@
+       "after": "da7fb66c1c2262e22ad20b9742e362a2c93f2364194e7f3d592e61d47f467185"
+     }
+   },
+-  "scanout_sha256": "07f36bd3adccca7dce77f152aae19fbbc655decf5b5eeb5c719a9eec296fb1f9"
++  "scanout_sha256": "f19f13081ec2d597fd9c0a6f793a1f7ae55e493790e98c07396c79baea217880"
+ }
+diff --git a/ports/cosmic/native-panel-frame-damage-v1/native.patch b/ports/cosmic/native-panel-frame-damage-v1/native.patch
+index 4b358930..c43829e7 100644
+--- a/ports/cosmic/native-panel-frame-damage-v1/native.patch
++++ b/ports/cosmic/native-panel-frame-damage-v1/native.patch
+@@ -34,12 +34,12 @@
+ +    surface.swap_buffers(None)?;
+ +    Ok(())
+  }
+- 
++
+  impl PanelSpace {
+ @@ -278,12 +298,10 @@
+                      elements.extend(bg);
+                  };
+- 
++
+ -                let _res =
+ +                let res =
+                      my_renderer.render_output(renderer, &mut f, age, &elements, clear_color)?;
+@@ -48,7 +48,7 @@
+ -
+ -                egl_surface.swap_buffers(None)?;
+ +                present_damage(egl_surface, res)?;
+- 
++
+                  for window in self.space.elements().filter_map(|w| {
+                      if let CosmicMappedInternal::Window(w) = w { Some(w) } else { None }
+ @@ -354,9 +372,7 @@
+@@ -59,7 +59,7 @@
+ -
+ -            p.popup.egl_surface.as_ref().unwrap().swap_buffers(dmg.as_deref_mut())?;
+ +            present_damage(p.popup.egl_surface.as_ref().unwrap(), res)?;
+- 
++
+              if let Some(output) = popup_output.as_ref() {
+                  let primary_output = output.clone();
+ @@ -408,9 +424,7 @@
+@@ -70,7 +70,7 @@
+ -
+ -            subsurface.subsurface.egl_surface.swap_buffers(dmg.as_deref_mut())?;
+ +            present_damage(&subsurface.subsurface.egl_surface, res)?;
+- 
++
+              if let Some(output) = popup_output.as_ref() {
+                  let primary_output = output.clone();
+ @@ -526,9 +540,7 @@
+@@ -89,7 +89,7 @@
+ @@ -196,14 +196,17 @@
+                      smithay::backend::renderer::element::Kind::Unspecified,
+                  );
+- 
++
+ -            _ = output_tracker.render_output(renderer, &mut f, age, &elements, *clear_color);
+ +            let rendered = match output_tracker.render_output(renderer, &mut f, age, &elements, *clear_color) {
+ +                Ok(frame) => frame.damage.is_some(),
+@@ -108,7 +108,7 @@
+ +            if rendered {
+ +                egl_surface.swap_buffers(None).unwrap();
+ +            }
+- 
++
+              // // TODO what if there is "no output"?
+              for o in &self.client_state.outputs {
+ --- a/cosmic-panel-bin/src/xdg_shell_wrapper/client/state.rs
+@@ -150,6 +150,6 @@
+ +            } else {
+ +                c_layer.wl_surface().commit();
+ +            }
+- 
++
+              // TODO what if there is "no output"?
+              for o in &self.outputs {
+diff --git a/ports/cosmic/native-panel-frame-damage-v1/shm/panel.patch b/ports/cosmic/native-panel-frame-damage-v1/shm/panel.patch
+index 7f599acc..62e76869 100644
+--- a/ports/cosmic/native-panel-frame-damage-v1/shm/panel.patch
++++ b/ports/cosmic/native-panel-frame-damage-v1/shm/panel.patch
+@@ -46,7 +46,7 @@
+                  else {
+ @@ -299,8 +300,17 @@
+                  };
+- 
++
+ -                let res =
+ -                    my_renderer.render_output(renderer, &mut f, age, &elements, clear_color)?;
+ -                drop(f);
+@@ -64,7 +64,7 @@
+ +                    drop(f);
+ +                    present_damage(egl_surface, res)?;
+ +                }
+- 
++
+                  for window in self.space.elements().filter_map(|w| {
+ @@ -345,33 +355,30 @@
+                  && !p.popup.pending_initial_commit
+@@ -123,7 +123,7 @@
+ -            )?;
+ -            drop(f);
+ -            present_damage(p.popup.egl_surface.as_ref().unwrap(), res)?;
+- 
++
+              if let Some(output) = popup_output.as_ref() {
+ --- a/cosmic-panel-bin/src/space/wrapper_space.rs
+ +++ b/cosmic-panel-bin/src/space/wrapper_space.rs
+@@ -149,7 +149,7 @@
+ +
+ +    *global_state.space.shared.popup_pool.borrow_mut() =
+ +        sctk::shm::slot::SlotPool::new(2 * 1024 * 1024, &global_state.client_state.shm_state).ok();
+- 
++
+      let multipool = MultiPool::new(&global_state.client_state.shm_state);
+ --- a/cosmic-panel-bin/src/xdg_shell_wrapper/space/popup.rs
+ +++ b/cosmic-panel-bin/src/xdg_shell_wrapper/space/popup.rs
+diff --git a/ports/cosmic/native-panel-frame-damage-v1/shm/source-policy.json b/ports/cosmic/native-panel-frame-damage-v1/shm/source-policy.json
+index 191cf759..575f7a70 100644
+--- a/ports/cosmic/native-panel-frame-damage-v1/shm/source-policy.json
++++ b/ports/cosmic/native-panel-frame-damage-v1/shm/source-policy.json
+@@ -1,5 +1,5 @@
+ {
+-  "patch_sha256": "d9710cecf48b4814e0f355d52d15e918c4dca188971fc1f67ca673ce536770ac",
++  "patch_sha256": "e77b50383595d9ad63a498a9cefd53a0d3b9935080a65f345154cd348189800a",
+   "modules": {
+     "native_layer.rs": "467e0a653b872b288d746dd2c83bf83647d64bf8bd9dbeac47ae64613b46929c",
+     "native_popup.rs": "ca4df835f91f17d0ca9e25c150fc3adb8e661fdbe117cd7daaaee275aef4db57"
+diff --git a/ports/cosmic/native-panel-frame-damage-v1/source-policy.json b/ports/cosmic/native-panel-frame-damage-v1/source-policy.json
+index d0fa8043..9d20415c 100644
+--- a/ports/cosmic/native-panel-frame-damage-v1/source-policy.json
++++ b/ports/cosmic/native-panel-frame-damage-v1/source-policy.json
+@@ -1,6 +1,6 @@
+ {
+   "kind": "cosmic-panel-frame-damage-v1",
+-  "patch_sha256": "9b1618385106b2187a861b26c4bebd725a78e0b69c7d5d6b15fcbd0b221064af",
++  "patch_sha256": "83b13827332523e3cd2aa3c0c41f132a3a19f88ac3e2f8ca2e2bec76eccd5bd5",
+   "exports": {
+     "base": {
+       "before": "2a69af06a3451d8d1bf74e999f709f9d7e387989c4f79aafa8de6dcbcb15d0a7",
+diff --git a/ports/cosmic/native-shm-damage-v1/presentation/native.patch b/ports/cosmic/native-shm-damage-v1/presentation/native.patch
+index 73f49d31..cfb5ea5b 100644
+--- a/ports/cosmic/native-shm-damage-v1/presentation/native.patch
++++ b/ports/cosmic/native-shm-damage-v1/presentation/native.patch
+@@ -8,7 +8,7 @@
+ +    front: Option<WaylandBuffer>,
+ +    back: Option<WaylandBuffer>,
+      size: Option<(NonZeroI32, NonZeroI32)>,
+- 
++
+      /// The pointer to the window object.
+ @@ -108,7 +109,8 @@
+          Ok(Self {
+@@ -31,7 +31,7 @@
+ @@ -137,7 +140,7 @@
+              .size
+              .expect("Must set size of surface before calling `buffer_mut()`");
+- 
++
+ -        if let Some((_front, back)) = &mut self.buffers {
+ +        if let Some(back) = &mut self.back {
+              // Block if back buffer not released yet
+@@ -39,7 +39,7 @@
+                  let mut event_queue = self.display.event_queue.borrow_mut();
+ @@ -152,29 +155,29 @@
+              }
+- 
++
+              // Resize, if buffer isn't large enough
+ -            back.resize(width.get(), height.get());
+ +            back.resize(width.get(), height.get())
+@@ -85,7 +85,7 @@
+ @@ -192,13 +195,12 @@
+              .borrow_mut()
+              .dispatch_pending(&mut State);
+- 
++
+ -        if let Some((front, back)) = &mut self.buffers {
+ -            // Swap front and back buffer
+ -            std::mem::swap(front, back);
+@@ -99,10 +99,10 @@
+ +            if let Some(back) = self.back.as_mut().filter(|b| b.age != 0) {
+ +                back.age = back.age.saturating_add(1);
+              }
+- 
++
+              front.attach(self.surface.as_ref().unwrap());
+ @@ -270,22 +272,31 @@
+- 
++
+      pub fn present(self) -> Result<(), SoftBufferError> {
+          let imp = self.stack.into_container();
+ -        let (front, back) = imp.buffers.as_ref().unwrap();
+@@ -143,13 +143,13 @@
+ +        imp.present_with_damage(&[region])
+      }
+  }
+- 
++
+ --- a/src/wayland/buffer.rs
+ +++ b/src/wayland/buffer.rs
+ @@ -58,13 +58,14 @@
+      panic!("Failed to generate non-existant shm name")
+  }
+- 
++
+ -// Round size to use for pool for given dimentions, rounding up to power of 2
+ +// wl_shm accepts an exact byte length. The kernel rounds backing to pages.
+  fn get_pool_size(width: i32, height: i32) -> i32 {
+@@ -165,11 +165,11 @@
+ +    // The buffer owns the file and grows it before mapping the new size.
+ +    unsafe { MmapMut::map_mut(file.as_raw_fd()) }
+  }
+- 
++
+  pub(super) struct WaylandBuffer {
+ @@ -81,14 +82,19 @@
+  }
+- 
++
+  impl WaylandBuffer {
+ -    pub fn new(shm: &wl_shm::WlShm, width: i32, height: i32, qh: &QueueHandle<State>) -> Self {
+ +    pub fn new(
+@@ -180,20 +180,20 @@
+ +    ) -> std::io::Result<Self> {
+          // Calculate size to use for shm pool
+          let pool_size = get_pool_size(width, height);
+- 
++
+          // Create an `mmap` shared memory
+          let tempfile = create_memfile();
+ -        let _ = tempfile.set_len(pool_size as u64);
+ -        let map = unsafe { map_file(&tempfile) };
+ +        tempfile.set_len(pool_size as u64)?;
+ +        let map = map_file(&tempfile)?;
+- 
++
+          // Create wayland shm pool and buffer
+          let pool = shm.create_pool(tempfile.as_fd(), pool_size, qh, ());
+ @@ -103,7 +109,7 @@
+              released.clone(),
+          );
+- 
++
+ -        Self {
+ +        Ok(Self {
+              qh: qh.clone(),
+@@ -206,12 +206,12 @@
+ -        }
+ +        })
+      }
+- 
++
+      pub(super) fn size(&self) -> (i32, i32) {
+ @@ -125,21 +131,20 @@
+          &self.map[..self.width as usize * self.height as usize * 4]
+      }
+- 
++
+ -    pub fn resize(&mut self, width: i32, height: i32) {
+ +    pub fn resize(&mut self, width: i32, height: i32) -> std::io::Result<()> {
+          // If size is the same, there's nothing to do
+@@ -230,7 +230,7 @@
+                  self.pool_size = size;
+ -                self.map = unsafe { map_file(&self.tempfile) };
+              }
+- 
++
+ +            self.age = 0;
+ +            self.buffer.destroy();
+              // Create buffer with correct size
+@@ -242,10 +242,10 @@
+          }
+ +        Ok(())
+      }
+- 
++
+      pub fn attach(&self, surface: &wl_surface::WlSurface) {
+ @@ -162,6 +168,14 @@
+- 
++
+      pub fn released(&self) -> bool {
+          self.released.load(Ordering::SeqCst)
+ +    }
+@@ -257,7 +257,7 @@
+ +            self.age = front.age;
+ +        }
+      }
+- 
++
+      fn len(&self) -> usize {
+ --- a/src/wayland/damage.rs
+ +++ b/src/wayland/damage.rs
+@@ -326,7 +326,7 @@
+ +    }
+ +    Some((first / 4, (end - 1) / 4))
+  }
+- 
++
+  #[cfg(test)]
+ @@ -74,4 +98,31 @@
+          assert_eq!(changed_bounds(&a, &b, 4), Some((2, 1, 1, 1)));
+diff --git a/ports/cosmic/native-shm-damage-v1/presentation/source-policy.json b/ports/cosmic/native-shm-damage-v1/presentation/source-policy.json
+index bdcc5115..01f8adff 100644
+--- a/ports/cosmic/native-shm-damage-v1/presentation/source-policy.json
++++ b/ports/cosmic/native-shm-damage-v1/presentation/source-policy.json
+@@ -1,5 +1,5 @@
+ {
+-  "patch_sha256": "1d5408f36659f733ddca0ade712acd12220d47ed3c814be14142019ebf4731ec",
++  "patch_sha256": "f195ea6eeb06f772a3c376de060db758ae18b8073754623d5e9647f4876d0436",
+   "sources": {
+     "src/wayland/mod.rs": {
+       "before": "d8dbddbc2dc982e50f818b6e3d6dfefe549bac4f9443e10ccae82db33933ef37",
+diff --git a/ports/cosmic/native-shm-damage-v1/raster/raster.patch b/ports/cosmic/native-shm-damage-v1/raster/raster.patch
+index 67ccd6b3..312a6970 100644
+--- a/ports/cosmic/native-shm-damage-v1/raster/raster.patch
++++ b/ports/cosmic/native-shm-damage-v1/raster/raster.patch
+@@ -24,7 +24,7 @@
+ +        self.mask
+ +    }
+  }
+- 
++
+ @@ -36,5 +56,5 @@
+          transformation: Transformation,
+          pixels: &mut tiny_skia::PixmapMut<'_>,
+@@ -34,7 +34,7 @@
+      ) {
+ @@ -45,6 +65,25 @@
+          }
+- 
++
+ -        let clip_mask = (!physical_bounds.is_within_strict(&clip_bounds))
+ -            .then_some(clip_mask as &_);
+ +        if let Background::Color(color) = background {
+@@ -58,7 +58,7 @@
+ +
+ +        let clip_mask = (!(physical_bounds.is_within_strict(&clip_bounds) || (integer_edges(clip_bounds) && physical_bounds.is_within(&clip_bounds))))
+ +            .then(|| clip_mask.get(clip_bounds));
+- 
++
+          let transform = into_transform(transformation);
+ @@ -338,5 +377,5 @@
+          transformation: Transformation,
+@@ -92,11 +92,11 @@
+                          }
+                      };
+ @@ -487,5 +523,5 @@
+- 
++
+                  let clip_mask = (!physical_bounds.is_within(&clip_bounds))
+ -                    .then_some(clip_mask as &_);
+ +                    .then(|| clip_mask.get(clip_bounds));
+- 
++
+                  self.text_pipeline.draw_raw(
+ @@ -506,5 +542,5 @@
+          transformation: Transformation,
+@@ -106,18 +106,18 @@
+          clip_bounds: Rectangle,
+      ) {
+ @@ -527,5 +563,5 @@
+- 
++
+                  let clip_mask = (!physical_bounds.is_within(&clip_bounds))
+ -                    .then_some(clip_mask as &_);
+ +                    .then(|| clip_mask.get(clip_bounds));
+- 
++
+                  pixels.fill_path(
+ @@ -558,5 +594,5 @@
+- 
++
+                  let clip_mask = (!physical_bounds.is_within(&clip_bounds))
+ -                    .then_some(clip_mask as &_);
+ +                    .then(|| clip_mask.get(clip_bounds));
+- 
++
+                  pixels.stroke_path(
+ @@ -576,5 +612,5 @@
+          _transformation: Transformation,
+@@ -127,22 +127,22 @@
+          _clip_bounds: Rectangle,
+      ) {
+ @@ -589,5 +625,5 @@
+- 
++
+                  let clip_mask = (!physical_bounds.is_within(&_clip_bounds))
+ -                    .then_some(_clip_mask as &_);
+ +                    .then(|| _clip_mask.get(_clip_bounds));
+- 
++
+                  let center = physical_bounds.center();
+ @@ -620,5 +656,5 @@
+- 
++
+                  let clip_mask = (!physical_bounds.is_within(&_clip_bounds))
+ -                    .then_some(_clip_mask as &_);
+ +                    .then(|| _clip_mask.get(_clip_bounds));
+- 
++
+                  let center = physical_bounds.center();
+ @@ -853,5 +889,36 @@
+  }
+- 
++
+ +fn integer_edges(bounds: Rectangle) -> bool {
+ +    [bounds.x, bounds.y, bounds.width, bounds.height]
+ +        .into_iter().all(|value| value.fract() == 0.0)
+@@ -176,7 +176,7 @@
+ +        return;
+ +    }
+      clip_mask.clear();
+- 
++
+ --- a/src/lib.rs
+ +++ b/src/lib.rs
+ @@ -47,14 +47,19 @@
+@@ -185,7 +185,7 @@
+ -    engine: Engine, // TODO: Shared engine
+ +    engine: std::rc::Rc<std::cell::RefCell<Engine>>,
+  }
+- 
++
+  impl Renderer {
+      pub fn new(default_font: Font, default_text_size: Pixels) -> Self {
+ +        Self::with_engine(default_font, default_text_size, std::rc::Rc::new(std::cell::RefCell::new(Engine::new())))
+@@ -203,12 +203,12 @@
+      }
+ @@ -77,31 +82,39 @@
+          self.layers.flush();
+- 
++
+ +        let mut engine = self.engine.borrow_mut();
+ +        let mut clip = engine::Clip::new(clip_mask);
+          for &damage_bounds in damage {
+              let damage_bounds = damage_bounds * scale_factor;
+- 
++
+ -            let path = tiny_skia::PathBuilder::from_rect(
+ -                tiny_skia::Rect::from_xywh(
+ -                    damage_bounds.x,
+@@ -263,11 +263,11 @@
+ +                    None,
+ +                );
+ +            }
+- 
++
+              for layer in self.layers.iter() {
+ @@ -112,15 +125,13 @@
+                  };
+- 
++
+ -                engine::adjust_clip_mask(clip_mask, layer_bounds);
+ -
+                  if !layer.quads.is_empty() {
+@@ -285,7 +285,7 @@
+                          );
+ @@ -140,18 +151,15 @@
+                          };
+- 
++
+ -                        engine::adjust_clip_mask(clip_mask, group_bounds);
+ -
+                          for primitive in group.as_slice() {
+@@ -300,12 +300,12 @@
+                                  group_bounds,
+                              );
+                          }
+- 
++
+ -                        engine::adjust_clip_mask(clip_mask, layer_bounds);
+                      }
+- 
++
+ @@ -163,9 +171,9 @@
+- 
++
+                      for image in &layer.images {
+ -                        self.engine.draw_image(
+ +                        engine.draw_image(
+@@ -331,7 +331,7 @@
+                              );
+ @@ -196,5 +204,5 @@
+          }
+- 
++
+ -        self.engine.trim();
+ +        engine.trim();
+      }
+@@ -341,7 +341,7 @@
+          // TODO: Concurrency
+ -        callback(self.engine.raster_pipeline.load(_handle));
+ +        { let result = self.engine.borrow_mut().raster_pipeline.load(_handle); callback(result); }
+- 
++
+          #[cfg(not(feature = "image"))]
+ @@ -392,5 +400,5 @@
+          handle: &Self::Handle,
+@@ -349,21 +349,21 @@
+ -        self.engine.raster_pipeline.load(handle)
+ +        self.engine.borrow_mut().raster_pipeline.load(handle)
+      }
+- 
++
+ @@ -399,5 +407,5 @@
+          handle: &Self::Handle,
+      ) -> Option<crate::core::Size<u32>> {
+ -        self.engine.raster_pipeline.dimensions(handle)
+ +        self.engine.borrow_mut().raster_pipeline.dimensions(handle)
+      }
+- 
++
+ @@ -419,5 +427,5 @@
+          handle: &core::svg::Handle,
+      ) -> crate::core::Size<u32> {
+ -        self.engine.vector_pipeline.viewport_dimensions(handle)
+ +        self.engine.borrow_mut().vector_pipeline.viewport_dimensions(handle)
+      }
+- 
++
+ --- a/src/window/compositor.rs
+ +++ b/src/window/compositor.rs
+ @@ -12,4 +12,5 @@
+@@ -371,15 +371,15 @@
+      settings: Settings,
+ +    engine: std::rc::Rc<std::cell::RefCell<crate::engine::Engine>>,
+  }
+- 
++
+ @@ -23,4 +24,5 @@
+      background_color: Color,
+      max_age: u8,
+ +    configured_size: Option<(u32, u32)>,
+  }
+- 
++
+ @@ -50,7 +52,8 @@
+- 
++
+      fn create_renderer(&self) -> Self::Renderer {
+ -        Renderer::new(
+ +        Renderer::with_engine(
+@@ -393,7 +393,7 @@
+              max_age: 0,
+ +            configured_size: None,
+          };
+- 
++
+ @@ -89,4 +93,5 @@
+          height: u32,
+      ) {
+@@ -405,11 +405,12 @@
+          surface.layer_stack.clear();
+ +        surface.configured_size = Some((width, height));
+      }
+- 
++
+ @@ -144,5 +150,5 @@
+          .expect("Create softbuffer context");
+- 
++
+ -    Compositor { context, settings }
+ +    Compositor { context, settings, engine: std::rc::Rc::new(std::cell::RefCell::new(crate::engine::Engine::new())) }
+  }
+- 
++
++# End of patch
+diff --git a/ports/cosmic/native-shm-damage-v1/raster/source-policy.json b/ports/cosmic/native-shm-damage-v1/raster/source-policy.json
+index c285bf72..2e6aba97 100644
+--- a/ports/cosmic/native-shm-damage-v1/raster/source-policy.json
++++ b/ports/cosmic/native-shm-damage-v1/raster/source-policy.json
+@@ -4,7 +4,7 @@
+   "before": "1cd212203921b09a0ea713783c59ad02cb0847b1066b9980aabcd662d05f251e",
+   "after": "bea3ccca2e6d663df3fa9a431536d85dab4105ebb88aa04343f32dbc1dc89184",
+   "manifest_sha256": "a7913cc3c00920112bfb7fc74e0bc658a5501fab83ef278a69f9fac4949d8cb4",
+-  "patch_sha256": "0d8ea1e80db599f2c485351b22097c24e6a04ae7ca7a9f50cb79e42fa00a6805",
++  "patch_sha256": "3eec5a41e8d025e183e6778cfb0336a463b4ea3f96b317cb5489e0724a2b6c44",
+   "projects": {
+     "app": {
+       "Cargo.toml": {
+diff --git a/ports/cosmic/native-shm-damage-v1/softbuffer.patch b/ports/cosmic/native-shm-damage-v1/softbuffer.patch
+index 706e6006..1cc6e642 100644
+--- a/ports/cosmic/native-shm-damage-v1/softbuffer.patch
++++ b/ports/cosmic/native-shm-damage-v1/softbuffer.patch
+@@ -3,7 +3,7 @@
+ @@ -117,6 +117,14 @@
+          }
+      }
+- 
++
+ +    pub(super) fn size(&self) -> (i32, i32) {
+ +        (self.width, self.height)
+ +    }
+@@ -19,14 +19,14 @@
+ +++ b/src/wayland/mod.rs
+ @@ -16,6 +16,7 @@
+  };
+- 
++
+  mod buffer;
+ +mod damage;
+  use buffer::WaylandBuffer;
+- 
++
+  struct State;
+ @@ -269,16 +270,22 @@
+- 
++
+      pub fn present(self) -> Result<(), SoftBufferError> {
+          let imp = self.stack.into_container();
+ -        let (width, height) = imp
+@@ -57,4 +57,5 @@
+ +        imp.present_with_damage(region.as_slice())
+      }
+  }
+- 
++
++# End of patch
+diff --git a/tests/host/test_cosmic_patch_serialization.py b/tests/host/test_cosmic_patch_serialization.py
+new file mode 100644
+index 00000000..623aad29
+--- /dev/null
++++ b/tests/host/test_cosmic_patch_serialization.py
+@@ -0,0 +1,118 @@
++"""Exercise the actual locked COSMIC patch files with Git, without upstream downloads.
++
++The source fixtures are synthesized from exact hunk preimages, not upstream builds.
++In particular, preserve a non-EOF suffix when the original patch has trailing
++context; converting that context to delete/add can make git apply require EOF.
++"""
++from pathlib import Path
++import re
++import subprocess
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[2] / 'ports/cosmic'
++PATCHES = (
++    'native-app-library-v1/activation.patch',
++    'native-compositor-performance-v1/native.patch',
++    'native-compositor-performance-v1/native-scanout.patch',
++    'native-compositor-performance-v1/smithay-damage.patch',
++    'native-panel-frame-damage-v1/native.patch',
++    'native-panel-frame-damage-v1/shm/panel.patch',
++    'native-shm-damage-v1/softbuffer.patch',
++    'native-shm-damage-v1/presentation/native.patch',
++    'native-shm-damage-v1/raster/raster.patch',
++)
++# The original pinned patches have no trailing context on these two EOF hunks.
++EOF_FILES = {
++    ('native-compositor-performance-v1/native.patch',
++     'src/wayland/handlers/image_copy_capture/user_data.rs'),
++    ('native-compositor-performance-v1/native.patch', 'Cargo.toml'),
++}
++HUNK = re.compile(rb'^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@[^\n]*\n$')
++
++
++def parse_patch(data):
++    """Parse only the reviewed, non-renaming text patch subset; fail on ambiguity."""
++    lines = data.splitlines(keepends=True)
++    files = {}
++    i = 0
++    while i < len(lines):
++        if lines[i:] == [b'# End of patch\n']:
++            break
++        assert lines[i].startswith(b'--- a/'), (i, lines[i])
++        name = lines[i][6:-1].decode('utf-8')
++        assert name and all(p not in ('', '.', '..') for p in name.split('/'))
++        assert lines[i + 1] == b'+++ b/' + name.encode() + b'\n'
++        assert name not in files
++        files[name] = hunks = []
++        i += 2
++        while i < len(lines) and lines[i].startswith(b'@@ '):
++            m = HUNK.fullmatch(lines[i])
++            assert m, lines[i]
++            old_pos, old_n, new_pos, new_n = (int(x or b'1') for x in m.groups())
++            old = []
++            new = []
++            i += 1
++            while len(old) < old_n or len(new) < new_n:
++                line = lines[i]
++                i += 1
++                if line == b'\n' or line.startswith(b' '):
++                    value = line if line == b'\n' else line[1:]
++                    old.append(value)
++                    new.append(value)
++                elif line.startswith(b'-'):
++                    old.append(line[1:])
++                elif line.startswith(b'+'):
++                    new.append(line[1:])
++                else:
++                    raise AssertionError((name, line))
++                assert len(old) <= old_n and len(new) <= new_n
++            hunks.append((old_pos - bool(old_n), old, new_pos - bool(new_n), new))
++        assert hunks
++    assert files
++    return files
++
++
++def check_fixture(port, relative):
++    patch = (port / relative).resolve()
++    files = parse_patch(patch.read_bytes())
++    expected = {}
++    with tempfile.TemporaryDirectory(prefix='cosmic-patch-serialization-') as temporary:
++        stage = Path(temporary)
++        for name, hunks in files.items():
++            pre = []
++            post = []
++            for old_pos, old, new_pos, new in hunks:
++                assert old_pos >= len(pre), (name, old_pos, len(pre))
++                gap = [f'CYXIA_FIXTURE_UNCHANGED_{i}\n'.encode()
++                       for i in range(len(pre), old_pos)]
++                pre.extend(gap)
++                post.extend(gap)
++                assert new_pos == len(post), (name, new_pos, len(post))
++                pre.extend(old)
++                post.extend(new)
++            if (relative, name) not in EOF_FILES:
++                pre.append(b'CYXIA_FIXTURE_NON_EOF_SUFFIX\n')
++                post.append(b'CYXIA_FIXTURE_NON_EOF_SUFFIX\n')
++            path = stage / name
++            path.parent.mkdir(parents=True, exist_ok=True)
++            path.write_bytes(b''.join(pre))
++            expected[path] = b''.join(post)
++        for flags in (['--check'], []):
++            result = subprocess.run(['git', 'apply', *flags, str(patch)], cwd=stage,
++                                    capture_output=True, timeout=20)
++            assert result.returncode == 0, (relative, flags, result.stderr.decode())
++        for path, contents in expected.items():
++            assert path.read_bytes() == contents, (relative, path.name)
++    return sum(len(hunks) for hunks in files.values())
++
++
++class CosmicPatchSerialization(unittest.TestCase):
++    def test_locked_patch_hunk_fixtures(self):
++        for relative in PATCHES:
++            with self.subTest(patch=relative):
++                self.assertGreater(check_fixture(ROOT, relative), 0)
++
++
++if __name__ == '__main__':
++    unittest.main()
