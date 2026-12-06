@@ -1,0 +1,91 @@
+{
+  "package_id": "R174-MAIN-COSMIC-DEADLINE-PRECISION-01",
+  "date": "2026-12-06",
+  "run_id": null,
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "base": "3fbc1a12a4c3a795b6f76c5be0cdd3d9dba488d3",
+  "head": "94f98cff4dd82b3e2214c859a75afc8ca131341b",
+  "tree": "52e3814c62ec8c47b298c4e153abb5043e5fe763",
+  "test_merge": "de3d70d862e82adee81894fe01e32eb35f14cdf8",
+  "pr": 263,
+  "patch": {
+    "sha256": "f894c146d005f72001f8fc7af0263ac18e943dc8d82bad6a2d5c1180d211dffa",
+    "bytes": 6547
+  },
+  "ci": {
+    "47592187873": [
+      {
+        "id": 145900872916,
+        "name": "host",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145900873153,
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145901279207,
+        "name": "reference-registers",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "47596054653": [
+      {
+        "id": 145913162780,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 145913163103,
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145913591504,
+        "name": "reference-registers",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "47596059165": [
+      {
+        "id": 145913176947,
+        "name": "native-builds",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 145913177112,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "mainline_readback": "3fbc1a12a4c3a795b6f76c5be0cdd3d9dba488d3",
+  "host": {
+    "command": "python3 -B tests/host/test_cosmic_interaction_deadline.py -v",
+    "red_exit": 1,
+    "red_subtest_failures": 48,
+    "green_exit": 0,
+    "cases": 64,
+    "proof": "source expression execution with injected host clock; not guest timing"
+  },
+  "remaining": [
+    "full exact candidate CI",
+    "45-second startup capture deadline proof",
+    "actual guest interaction and ARCH proofs",
+    "R164 preimage/shared interface conflicts",
+    "G0/G1"
+  ],
+  "l1": 0,
+  "l2": 0,
+  "l3": 0
+}
