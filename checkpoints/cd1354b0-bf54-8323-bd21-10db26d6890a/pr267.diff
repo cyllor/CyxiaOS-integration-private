@@ -1,0 +1,124 @@
+diff --git a/crates/driver-virtio/src/block/batched.rs b/crates/driver-virtio/src/block/batched.rs
+index 9a1699c8a3e6f858805105283e039912737d25a4..a4bc1b7bb677204e9d334a45cd2a3c0da92136a2 100644
+--- a/crates/driver-virtio/src/block/batched.rs
++++ b/crates/driver-virtio/src/block/batched.rs
+@@ -1711,6 +1711,81 @@ mod tests {
+         assert_eq!(avail(), 1);
+     }
+ 
++    #[test]
++    fn cdi_predeadline_empty_poll_preserves_completion_during_idle_ack() {
++        use crate::cdi::{BlockSessionV1, RequestStatus};
++        use cyxia_contracts::{Generation, RedemptionId, TaskId};
++        let (device, platform, memory) = fixture();
++        let mut session = BlockSessionV1::from_new_device(
++            device,
++            TaskId::new(4).unwrap(),
++            Generation::new(2).unwrap(),
++        );
++        let grant = RedemptionId::new(7).unwrap();
++        let key = session.next_key(grant).unwrap();
++        let deadline = 250_000_000;
++        assert_eq!(
++            session.submit(key, Operation::Flush, &[0; 512], deadline, &platform),
++            Ok(RequestStatus::Pending)
++        );
++        platform.clock.set(deadline - 1);
++        platform.idle_completion.set(Some((memory, 0, false)));
++        platform.idle_clock.set(Some(deadline));
++        assert_eq!(session.poll(key, &mut [0; 512], &platform), Ok(None));
++        assert_eq!(platform.clock.get(), deadline);
++        assert_eq!(session.query(key), Ok(RequestStatus::Pending));
++        assert_eq!(session.acknowledge(key), Err(Error::Busy));
++        assert_eq!(session.next_key(grant), Err(Error::Busy));
++        assert_eq!(
++            session.poll(key, &mut [0; 512], &platform),
++            Ok(Some(Operation::Flush))
++        );
++        assert_eq!(
++            session.query(key),
++            Ok(RequestStatus::Completed(Operation::Flush))
++        );
++        session.acknowledge(key).unwrap();
++        assert_eq!(unsafe { read_volatile((memory + 4098) as *const u16) }, 1);
++    }
++
++    #[test]
++    fn cdi_fresh_empty_poll_at_original_deadline_still_times_out() {
++        use crate::cdi::{BlockSessionV1, RequestStatus};
++        use cyxia_contracts::{Generation, RedemptionId, TaskId};
++        let (device, platform, memory) = fixture();
++        let mut session = BlockSessionV1::from_new_device(
++            device,
++            TaskId::new(4).unwrap(),
++            Generation::new(2).unwrap(),
++        );
++        let grant = RedemptionId::new(7).unwrap();
++        let key = session.next_key(grant).unwrap();
++        // Keep the caller's absolute deadline below the lower driver's
++        // timeout so the CDI expiry path itself is exercised.
++        let deadline = 1_000_000;
++        assert_eq!(
++            session.submit(key, Operation::Flush, &[0; 512], deadline, &platform),
++            Ok(RequestStatus::Pending)
++        );
++        platform.clock.set(deadline - 1);
++        platform.idle_clock.set(Some(deadline));
++        assert_eq!(session.poll(key, &mut [0; 512], &platform), Ok(None));
++        assert_eq!(platform.clock.get(), deadline);
++        assert_eq!(
++            session.poll(key, &mut [0; 512], &platform),
++            Err(Error::Timeout)
++        );
++        assert_eq!(session.query(key), Ok(RequestStatus::Pending));
++        session.abandon(Error::Timeout);
++        assert_eq!(
++            session.query(key),
++            Ok(RequestStatus::Unknown(Error::Timeout))
++        );
++        assert_eq!(session.acknowledge(key), Err(Error::Busy));
++        assert_eq!(session.cancel(key), Err(Error::Busy));
++        assert_eq!(unsafe { read_volatile((memory + 4098) as *const u16) }, 1);
++    }
++
+     #[test]
+     fn cdi_partial_submit_and_real_reset_never_certify_an_unknown_flush() {
+         use crate::cdi::{BlockSessionV1, RequestStatus};
+diff --git a/crates/driver-virtio/src/cdi.rs b/crates/driver-virtio/src/cdi.rs
+index 29092112f90984cd9040ed85c4763c871af1d50c..9c0383bb75c3560305ece1f43ea1ed8ef802afc0 100644
+--- a/crates/driver-virtio/src/cdi.rs
++++ b/crates/driver-virtio/src/cdi.rs
+@@ -292,6 +292,11 @@ impl BlockSessionV1 {
+             RequestStatus::Pending => {}
+         }
+         let request = entry.request.as_ref().ok_or(Error::Response)?;
++        // Match the lower queue's observation boundary. A clock sample taken
++        // after an empty poll (including IRQ ACK) cannot establish that the
++        // queue was still empty at the original deadline. No deadline is
++        // renewed: the next poll observes completion or expiry again.
++        let observed_ns = p.now_ns();
+         let error = match device.poll_retained(p) {
+             Ok(Some(done))
+                 if Some(done.token) == entry.token && done.operation == request.operation =>
+@@ -303,7 +308,7 @@ impl BlockSessionV1 {
+                 return Ok(Some(done.operation));
+             }
+             Ok(Some(_)) => Error::Response,
+-            Ok(None) if p.now_ns() >= request.deadline_ns => return Err(Error::Timeout),
++            Ok(None) if observed_ns >= request.deadline_ns => return Err(Error::Timeout),
+             Ok(None) => return Ok(None),
+             Err(error) => error,
+         };
+diff --git a/kernel/build/cdcf-policy.json b/kernel/build/cdcf-policy.json
+index 8ce5fbc251e73b8df2237a613dbb3c2bc6b83641..fbb19bcb13980f044ef42af56adc9d1138fc8c3d 100644
+--- a/kernel/build/cdcf-policy.json
++++ b/kernel/build/cdcf-policy.json
+@@ -7,7 +7,7 @@
+     "cyxia-driver-virtio": {
+       "path": "crates/driver-virtio",
+       "license": "NOASSERTION",
+-      "inputs_sha256": "7eaa161cf0699e08b9ccdfe0fe36c27119a0fb4e7745ed2ee7bebc42123ff499"
++      "inputs_sha256": "126cae1e1fa451793d2e6d802e68a673733aa8f7d34eef831d2c0e50682dd3c2"
+     },
+     "cyxia-contracts": {
+       "path": "crates/contracts",

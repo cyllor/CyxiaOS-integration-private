@@ -1,0 +1,97 @@
+{
+  "package": "R183-MAIN-CDI-OBSERVATION-DEADLINE-01",
+  "run_id": "cd1354b0-bf54-8323-bd21-10db26d6890a",
+  "previous_run": "9597dd82-50d0-832a-a2ee-74e74cb88ade",
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "design_manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_payload_verified": 37,
+  "docx_parsed": 16,
+  "design_refs": [
+    "F08 main 8.9/8.11, security 5",
+    "F09 8.7",
+    "F14 10/10.1",
+    "F15 evidence"
+  ],
+  "repository": "cyllor/CyxiaOS",
+  "base": "c0626f2c776bc3f421a122864faef0e42be56f0f",
+  "base_tree": "a5408c8e5d726642d61f1c68a3f4754ee1c176c4",
+  "head": "c50bbdd972d1f3a9193a7d58c47ae0fdaff88126",
+  "tree": "247e64cd01e720c93747117508ea89de439a7dcd",
+  "test_merge": "18b1b9f324dd4490b75b8b2e1ffb4d7c07abace6",
+  "pr": 267,
+  "patch_bytes": 5760,
+  "patch_sha256": "09fc39a82446326b1d1ae52c55e2cb38fa08584e175296f3a0391ee8ea064565",
+  "files": [
+    {
+      "path": "crates/driver-virtio/src/block/batched.rs",
+      "base_blob": "9a1699c8a3e6f858805105283e039912737d25a4",
+      "head_blob": "a4bc1b7bb677204e9d334a45cd2a3c0da92136a2",
+      "base_sha256": "4a9c3f12f6c11aad873410bf93f6f121ca373ff24ed37814cd3e6166b2c6c01b",
+      "head_sha256": "ffdd83df467cea15b15e45630dfc14a51339781663ad4dc4b7a498e8716617cd",
+      "base_bytes": 73128,
+      "head_bytes": 76328,
+      "hunks": 1
+    },
+    {
+      "path": "crates/driver-virtio/src/cdi.rs",
+      "base_blob": "29092112f90984cd9040ed85c4763c871af1d50c",
+      "head_blob": "9c0383bb75c3560305ece1f43ea1ed8ef802afc0",
+      "base_sha256": "c1b263698dc8dd2ffd54c4a665941486c44b5118771f040ea8ab063860a16dfe",
+      "head_sha256": "4800b332f6dc2654b1d9d34eb997b0273ba979ac06f7724cd87725ae590d4094",
+      "base_bytes": 15687,
+      "head_bytes": 16026,
+      "hunks": 2
+    },
+    {
+      "path": "kernel/build/cdcf-policy.json",
+      "base_blob": "8ce5fbc251e73b8df2237a613dbb3c2bc6b83641",
+      "head_blob": "fbb19bcb13980f044ef42af56adc9d1138fc8c3d",
+      "base_sha256": "fd2659dd9094a2a97ca8f9d1d24a3069dc8a8b1650aaf640be38f41114ef59be",
+      "head_sha256": "499302a14429da3b0f03a3ef83d82ef3ae97fa488224c038abe19f6d73e8e070",
+      "base_bytes": 883,
+      "head_bytes": 883,
+      "hunks": 1
+    }
+  ],
+  "driver_input_review": {
+    "prior_receipt_artifact": 15980529339,
+    "receipt_sha256": "f9b7fb57cbbcfde511dde855b94de92d6fb0e54640d5337bc3e159989c6f790e",
+    "original_inputs": "7eaa161cf0699e08b9ccdfe0fe36c27119a0fb4e7745ed2ee7bebc42123ff499",
+    "reviewed_candidate_inputs": "126cae1e1fa451793d2e6d802e68a673733aa8f7d34eef831d2c0e50682dd3c2",
+    "input_count": 18,
+    "unchanged": 16,
+    "changed": 2,
+    "method": "Prior receipt SHA-256 and ELF checked locally; exact base/candidate tree diff and independently hashed four changed file byte sequences; locally recomputed canonical records. Initial CI rejected mismatched source lock. Candidate digest change only; gate stays strict."
+  },
+  "previous_candidate": "cddc03248f919023e39ffe784c8119a8b0fcdd9f",
+  "previous_ci": {
+    "push": 47641368237,
+    "pr": 47641392779,
+    "host_jobs": [
+      146056311003,
+      146056391599
+    ],
+    "native_jobs": [
+      146056310731,
+      146056391967
+    ],
+    "host_tests": "both new Rust tests pass in all 3 tested feature configurations in each job; full host job fails DPT approval",
+    "native": "FAIL before link, exit 101: DPT digest mismatch",
+    "reference": "SKIPPED"
+  },
+  "current_ci": {
+    "push": 47641944079,
+    "pr": 47641947580,
+    "status": "in_progress at last read"
+  },
+  "historical_storage_failure": "OPEN; root cause UNKNOWN",
+  "local_rust_red": "NOT_RUN (no local toolchain)",
+  "native_fault": "NOT_RUN",
+  "merge_status": "DRAFT; no L1/L2/L3 closure",
+  "limitations": [
+    "Full re-fetch of 18 inputs hit connector call limit; used prior verified receipt and actual tree diff, rehashed four changed byte sequences instead.",
+    "Actual Rust RED on old implementation not yet obtained.",
+    "Raw CI logs retained at linked Actions jobs; not copied to this checkpoint."
+  ],
+  "private_checkpoint_only": true
+}
