@@ -1,0 +1,158 @@
+{
+  "round": "R195",
+  "scope": "actual draft candidate synchronization, source review, offline evidence replay; no L1/L2/L3 merge or formal verdict",
+  "previous_checkpoint": "51549083468066c24a0e08172d5c5fe5f14e81ba",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+  "verified_markdown": [
+    "F02",
+    "F03",
+    "F06",
+    "F08",
+    "F12",
+    "F14",
+    "F15"
+  ],
+  "linux": {
+    "candidate": "681a26b97527348e60e53641caaa1c49514678b3",
+    "actual_git_object_http": 404,
+    "status": "SOURCE_PENDING",
+    "capability": "Proposed"
+  },
+  "branches": {
+    "l1": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "base_tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "dependencies": 68,
+    "private_candidate_refs": 215,
+    "new_matching_R157_R164": 0
+  },
+  "pr256": {
+    "package": "R163-MAIN-AR04-PREWRITER-BUSY-01",
+    "old_head": "bd2ca8c22bb5b564fab27f81a42ccaf448fd3033",
+    "old_base": "c25f97c4b210433da404eb2415a05ecbf8168518",
+    "new_head": "bfd11dc6c9a81ef31670ff6e84c859c9a3f44082",
+    "tree": "58f5aed42d48d7ca55c0d56a9304e9261012692b",
+    "combination": "a377ea30665b13f4c0316e1088cd025f8937f2d5",
+    "design_refs": [
+      "F06 §9.10.5",
+      "F14 §10.7"
+    ],
+    "exact_patch_replay": {
+      "hunks": 3,
+      "files": 2,
+      "postimage_match": true
+    },
+    "preimages": [
+      "210800b1ad30dce628ab26cd5b458a985e60dbe8",
+      "4d134c6fcc184b00fd86509ad01daf20fa6ec794"
+    ],
+    "postimages": [
+      {
+        "path": "kernel/src/arch/aarch64/production/media_staging.rs",
+        "blob": "6cde1e5bcdc6cdbb2fe5c4d3db0b78ec05f1523f",
+        "patch": "@@ -327,6 +327,12 @@ impl SignedResidentBoot {\n         self.audit_inode\n     }\n \n+    // Status only: this does not authorize acquiring the runtime writer.\n+    #[cfg(cyxia_startup_catalog)]\n+    pub(super) fn runtime_writer_restart_pending(&self) -> bool {\n+        self.restarts.pending()\n+    }\n+\n     #[cfg(cyxia_startup_catalog)]\n     pub(super) fn with_runtime_writer<T>(\n         &mut self,\n@@ -340,7 +346,7 @@ impl SignedResidentBoot {\n         if cyxia_arch_aarch64::cpu::slot() != 0 {\n             return Err(SecurityError::Unauthorized);\n         }\n-        if self.restarts.pending() {\n+        if self.runtime_writer_restart_pending() {\n             return Err(SecurityError::Busy);\n         }\n         let epoch = self.policy()?.boot_epoch();"
+      },
+      {
+        "path": "kernel/src/arch/aarch64/production/signed_resident/snapshots.rs",
+        "blob": "0f43637c84d51227f76d9f1f05176a16eb4fc677",
+        "patch": "@@ -400,6 +400,13 @@ impl SnapshotEndpoint {\n         let (binding, grant) =\n             self.grant\n                 .authorize_restore(&policy, boot.current_runtime_mount()?, &request)?;\n+        // The role restart blocks acquisition before the writer or restore\n+        // closure can run. Preserve the original boot intent for a later turn.\n+        // Do not re-arm on an arbitrary Busy/Unknown from inside the writer.\n+        if boot.runtime_writer_restart_pending() {\n+            self.restore_pending = true;\n+            return Err(Error::Busy);\n+        }\n         let audit_inode = boot.audit_inode();\n         let receipt = boot.with_runtime_writer(checkpoint, |writer, mount, _| {\n             let mounted = *mount;"
+      }
+    ],
+    "overlap_open_prs": [
+      246,
+      250,
+      260,
+      267,
+      271,
+      248
+    ],
+    "overlap_count": 0,
+    "related_specialist": "R91 PARKED_PENDING_V302_REVIEW",
+    "main_tree_comparison": {
+      "old_base_to_current_changed_blobs": 854,
+      "candidate_files_changed": 2,
+      "overlap": 0
+    },
+    "status": "DRAFT",
+    "preparation_ci": 47713182114,
+    "preparation_status": "success",
+    "push_ci": 47713182141,
+    "combination_ci": 47713184765,
+    "combination_status": "in_progress",
+    "direct_caller": "signed_resident.rs changed overall, recovery selection and advance call segment observed identical",
+    "limitations": "current full signed native/role restart Busy test not run; Rust RED/GREEN not run locally; dependency closure and profile not frozen; fixed CPU0 gate inherited, not endorsed as final design"
+  },
+  "pr246_pr250": {
+    "ancestor": "65c66db1c5e55274b13792426620c5feabade224",
+    "descendant": "a5562c982e2e19f401128ef7525fb0ea76f40b31",
+    "ahead": 40,
+    "shared_paths": 5,
+    "identical": 1,
+    "changed": 4,
+    "pr246_current_tree_overlap": 0,
+    "pr250_current_tree_overlap": 4,
+    "notes": "250 extends 246 with independent completion callback, exact execution receipt; avoid duplicating older repair; review scope and closure before merge"
+  },
+  "stop_cohort": {
+    "input_archives": 6,
+    "unique_records": 143,
+    "pass_labels": 142,
+    "fail_labels": 1,
+    "successful_order_mismatch": 17,
+    "max_success_seal_ns": 10448448,
+    "frames": 11036,
+    "dma_records": 142,
+    "device_reset_writes": 426,
+    "failed": {
+      "seal_ns": 198793472,
+      "ack1_ns": 201507728,
+      "uart_start_after_seal_ns": 219648,
+      "uart_elapsed_ns": 559552,
+      "eoi_after_terminal": [
+        1
+      ],
+      "reset_writes": 0,
+      "dma_record": false
+    },
+    "local_bundle": {
+      "path": "R195/R195-stop-cohort.zip",
+      "bytes": 59191,
+      "sha256": "eb6e1ca711c6efa7a03371c5105fd91a9f3e320599012265248bb05aba7e0be7"
+    },
+    "local_program_sha256": "7a8aca18d3edc6845ffe9d9e216fd96db2269c5aa9599e38f23286c567574679",
+    "local_report_sha256": "5c8a303011fd5f8d75ef2ffaf6f749378008af0ab539f0876f0795b02f35f2b9",
+    "exit": 0,
+    "not_formal_verdict": true
+  },
+  "pr271": {
+    "head": "24ef9fcc41c9ff1cd630b3b2dfa505fa82139103",
+    "ci": 47700772553,
+    "reference": "FAIL",
+    "root_cause": "UNKNOWN",
+    "status": "HOLD"
+  },
+  "specialists": {
+    "enabled": 15,
+    "completed": 12,
+    "in_progress": 2,
+    "latest_results_read": 14,
+    "results_may_be_truncated": true
+  },
+  "l1_new": 0,
+  "l2_new": 0,
+  "l3_new": 0,
+  "new_dispatch": 0,
+  "limitations": [
+    "No new local Rust/Cargo or native QEMU/hardware execution",
+    "No new formal Verdict",
+    "No full private mirror of offline evidence archive; local report only",
+    "No prompt or schedule change; no repeated CI dispatch",
+    "No all-stage checkpoint sequence"
+  ]
+}
