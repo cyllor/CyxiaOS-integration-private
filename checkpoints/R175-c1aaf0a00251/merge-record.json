@@ -1,0 +1,114 @@
+{
+  "round": "R175",
+  "date": "2026-12-06",
+  "package_id": "R174-MAIN-COSMIC-DEADLINE-PRECISION-01",
+  "run_id": null,
+  "design_commit": "9fa707058cbd93fa0489e48c983e081271c80da1",
+  "manifest_sha256": "87ba1ade0233a706d846f8130012d8e2ddbda95a90b3fd9d3d8f6f8d99a65c88",
+  "design_verified": {
+    "files": 37,
+    "docx": 16,
+    "tables": 131,
+    "members": 432
+  },
+  "base": "3fbc1a12a4c3a795b6f76c5be0cdd3d9dba488d3",
+  "head": "94f98cff4dd82b3e2214c859a75afc8ca131341b",
+  "test_merge": "de3d70d862e82adee81894fe01e32eb35f14cdf8",
+  "tree": "52e3814c62ec8c47b298c4e153abb5043e5fe763",
+  "merge": "c1aaf0a00251000a98e9ee89044879f043cd1f2a",
+  "pr": 263,
+  "remote_readback": true,
+  "ci": {
+    "47596059165": {
+      "status": "success",
+      "jobs": [
+        145913176947,
+        145913177112,
+        145913665616
+      ]
+    },
+    "47596054653": {
+      "status": "success",
+      "jobs": [
+        145913162780,
+        145913163103,
+        145913591504
+      ]
+    },
+    "47601259798": {
+      "status": "in_progress",
+      "jobs": [
+        145929764029,
+        145929764272
+      ]
+    }
+  },
+  "host": {
+    "red_exit": 1,
+    "red_failures": 48,
+    "green_exit": 0,
+    "subcases": 64,
+    "remote_rust_pass": 2803,
+    "remote_rust_fail": 0,
+    "remote_rust_ignored": 1,
+    "remote_python": [
+      165,
+      253
+    ],
+    "proof": "injected clock expression execution, not guest timing"
+  },
+  "prior_patch": {
+    "ref": "1b8f1eaeb98ede0875288cfd15bac5b0365e8bb3",
+    "path": "checkpoints/R174-94f98cff4dd8/pr263-patches.json",
+    "sha256": "f894c146d005f72001f8fc7af0263ac18e943dc8d82bad6a2d5c1180d211dffa",
+    "bytes": 6547
+  },
+  "ledger": {
+    "sha": "9c25e4a222ba32550405e7ad3a85804b829cd2e3",
+    "packages": 90,
+    "dependencies": 68,
+    "preimages": {
+      "R157-IPC": [
+        2,
+        2
+      ],
+      "R157-CPU": [
+        1,
+        1
+      ],
+      "R157-NET": [
+        3,
+        3
+      ],
+      "R164-PHYS": [
+        7,
+        9
+      ],
+      "R164-AI": [
+        2,
+        4
+      ]
+    },
+    "new_paths_present": 0,
+    "active_specialists": 14,
+    "completed_latest": 12,
+    "in_progress_latest": 2,
+    "own_run_query": "not accessible",
+    "new_authorizations": 0
+  },
+  "r164_changes": {
+    "kernel/src/desktop/user.rs": "1e57b89346d656e3912834d44f2c91390e769d70",
+    "kernel/src/desktop/user/linux.rs": "df98c185c62a20f1ebaae47a208bc4da5d0e2b10",
+    "kernel/src/desktop/user/parallel.rs": "042fbe2bdf7d299583c3633b9b5b27b117e16e92"
+  },
+  "remaining": [
+    "postmerge CI",
+    "R164 shared producer and provenance contracts; preserve COSMIC display polling and new buffer copy, no blind rebind",
+    "45s startup deadline observation proof",
+    "PR 250/256/260 revalidation",
+    "G0/G1 and native/physical formal proofs"
+  ],
+  "l1": 1,
+  "l2": 0,
+  "l3": 0
+}
