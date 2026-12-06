@@ -1,0 +1,166 @@
+{
+  "round": "R185",
+  "run_id": "05840c9d-4158-8325-98bb-856b35919cce",
+  "previous_run": "fa59ea18-411c-832e-bc9b-876f6a947432",
+  "status": "END_PARTIAL",
+  "observed_start": "2026-12-06T12:51:08.842419Z",
+  "design": {
+    "published": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+    "verified_texts": 6,
+    "F09_sha256": "b745f39659ada178e2e43d6e52e63ca50d91af5bc8a78f237a77fffc5740e2a3",
+    "previous_docx_review": "R184; same immutable published baseline; no new DOCX parsing claimed",
+    "linux": {
+      "exact": "681a26b97527348e60e53641caaa1c49514678b3",
+      "error": "GitHub API 422 No commit found for SHA",
+      "published_pr": 262,
+      "observed_merge": "1efa40872422c6c242475efabad948b56a82361d",
+      "main_manifest_sha256": "ccca7c36f15208c92a3b89e19d5e2625d9db25d07ee8f0ab0046f48a28d37903",
+      "chapter_manifest_sha256": "cccc45e140259baf2908a64b138ef3fe7b1885b913c905bde21c71aae3ad9043",
+      "adoption": "SOURCE_PENDING",
+      "capability": "Proposed"
+    }
+  },
+  "refs": {
+    "L1_before": "1efa40872422c6c242475efabad948b56a82361d",
+    "L1": "1f570ace62ee41b7c8eb6e61dd907c7bc9072674",
+    "L1_tree": "c53afae738d0c5c9b8207f80af50f39f291a9c41",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger_merge": {
+    "pr": 268,
+    "package": "R157-CPU-V302-TIMER-ARM-BOUNDS-01",
+    "expected_head": "52c4bb362e79d6ed5a3e0f74cc66ed4de2875b5a",
+    "tested_combined": "e5b9efc258d0b801dddd3071c4f3e83849895f17",
+    "merge": "1f570ace62ee41b7c8eb6e61dd907c7bc9072674",
+    "merge_confirmed": true,
+    "tree_equal": true,
+    "base_blob": "9c25e4a222ba32550405e7ad3a85804b829cd2e3",
+    "merged_blob": "7ba1858095684c125cc3403741e3b135dbc23568",
+    "changed_files": 1,
+    "additions": 102,
+    "deletions": 11,
+    "packages": 90,
+    "other_packages_unchanged": 89,
+    "dag_edges": 68,
+    "patch_replay": {
+      "prior_commit": "4ae0a88438468e73a2a640448d5a14d10ba4b5ce",
+      "prior_path": "checkpoints/fa59ea18-411c-832e-bc9b-876f6a947432/ledger-patch.json",
+      "hunks": 4,
+      "exact_postimage": true,
+      "raw_patch_equal": true
+    },
+    "post_merge_preimages": "10/10",
+    "new_test_file_absent": true,
+    "overlap_with_other_explicit_file_whitelists": 0,
+    "open_L1_pr_overlap": 0,
+    "private_CPU_refs_found": 3,
+    "exact_R157_ref_found": false,
+    "activation": "CONDITIONAL; pending post-merge CI and complete R166 prior handoff review; no production enablement or new effective grant",
+    "ci": {
+      "pr_run": 47648221888,
+      "actual_checkout": "e5b9efc258d0b801dddd3071c4f3e83849895f17",
+      "jobs": [
+        {
+          "id": 146078021464,
+          "name": "host",
+          "conclusion": "success",
+          "log_chars": 743243
+        },
+        {
+          "id": 146078021612,
+          "name": "native-builds",
+          "conclusion": "success",
+          "log_chars": 57988
+        },
+        {
+          "id": 146078746215,
+          "name": "reference-registers",
+          "conclusion": "success",
+          "log_chars": 1121981
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15987133193,
+          "bytes": 98028,
+          "digest": "f86ae96df5dd1eda4ffba0b848b4f5ebab04bbcc67d8f41f0c4cc057f51e6e82"
+        },
+        {
+          "id": 15986898467,
+          "bytes": 818467,
+          "digest": "e84ca70e1481a6a847294f74ee39980b5112988160a2268386eec3c5bdd02e90"
+        },
+        {
+          "id": 15986778634,
+          "bytes": 1283259,
+          "digest": "5eb34fcd7c92f2be106e69795daa5ebdfa04deb2a4a42a8c8ab0be326b6308be"
+        }
+      ],
+      "artifact_bytes_independently_downloaded": false,
+      "post_merge_run": 47651896955,
+      "post_merge_status": "in_progress"
+    }
+  },
+  "pr267": {
+    "head": "c50bbdd972d1f3a9193a7d58c47ae0fdaff88126",
+    "original_base": "c0626f2c776bc3f421a122864faef0e42be56f0f",
+    "old_ci": "6/6 PASS",
+    "main_ahead": 8,
+    "three_exact_source_preimages_unchanged": true,
+    "latest_mergeable": false,
+    "actual_old_rust_red": "NOT_RUN",
+    "new_combination": "NOT_RUN",
+    "historical_failure": "OPEN_ROOT_CAUSE_UNKNOWN"
+  },
+  "team": {
+    "specialists_enabled": 14,
+    "completed_latest": 12,
+    "in_progress_latest": 2,
+    "main_enabled": true,
+    "latest_cpu_run": "cd349e11-99fc-8320-a93d-97d020d40695",
+    "cpu_prior_R166_patch_reported_bytes": 6640,
+    "cpu_prior_R166_patch_reported_sha256": "bd28c10e1c00944869d6cf176583fbb0aaaaa113f255e45c2b4256c4c201cab9",
+    "prior_patch_independent_bytes": "NOT_OBTAINED",
+    "queue": {
+      "candidate_only_integrated": 54,
+      "pending_review": 19,
+      "superseded": 8,
+      "parked": 4,
+      "conditional": 5
+    },
+    "oldest_age": "UNKNOWN"
+  },
+  "rules": {
+    "L1_branch_protected": false,
+    "direct_protection_error": 403,
+    "active_rulesets": [
+      28390350,
+      28390443
+    ],
+    "single_writer_disabled": 28407401,
+    "no_changes": true
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "Ledger-only L1 merge, not implementation of timer or Linux ABI.",
+    "No new local Rust, QEMU or physical test; no old Rust RED.",
+    "Exact Linux source remains inaccessible; do not publish or substitute.",
+    "Candidate CI logs reviewed; artifact ZIP bytes not independently downloaded this run.",
+    "Do not activate R157 before post-merge checks and original candidate custody are closed; no changes to task settings."
+  ],
+  "new_counts": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0,
+    "effective_dispatch": 0
+  }
+}
