@@ -1,0 +1,18 @@
+{
+  "stage": "PRE_WRITE",
+  "run_id": "44e1a2bc-b970-8323-b723-1457951c4ab2",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "base": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "scope": "validation only; exact-source FP host regression and ELF custody; no production changes",
+  "request": {
+    "id": "R219-STATIC-FP-LINKED-VALIDATION-01",
+    "commit": "5514b743c071a0e38a37512ac93151d0cc7d249d",
+    "blob": "60337409d2816afb0ee5b5d8c04cc59ae9254bd7"
+  },
+  "target_branch": "work/r219-fp-validation",
+  "target_path": ".github/workflows/r219-fp-validation.yml",
+  "old_run": "47842310712",
+  "reason": "existing workflow excludes test_check_v0199_el1_fp and archives only requested exact ELF digest; no exact ELF bytes in native artifact; do not re-run existing full Guest workflow",
+  "limitations": "linked STATIC_EL1 check requires independently pinned objdump; no formal verdict"
+}
