@@ -1,0 +1,125 @@
+{
+  "package_id": "R208-MAIN-X86-TERMINAL-STATE-REVIEW-01",
+  "stage": "END",
+  "status": "PRIVATE_REVIEW_ONLY",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": {
+    "commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "http_status": 422
+  },
+  "l1": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+  "l1_tree": "20b4f7c364469a2c24fd60b5215dea699f935198",
+  "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "pr": 250,
+  "candidate": "6f481601c21b2165b6f2ac08d2a450ad01ad83a3",
+  "tree": "ad025dbc3f555d436a575893d5ef6386756454ec",
+  "combination": "79c2f1db8871c2ee4daec491319e49d2e97d3fa4",
+  "ci": {
+    "push": 47811012605,
+    "combination": 47811022863,
+    "jobs_success": 6,
+    "original_artifacts": [
+      {
+        "id": 16056586171,
+        "bytes": 3999914,
+        "sha256": "bfb60f68affc0894390132e09b2ec231576291991cddb9070040f92469e9399d"
+      },
+      {
+        "id": 16054939652,
+        "bytes": 3997017,
+        "sha256": "28575a723d51e4c82e60686cd9b12ad924131bc46a46e33d8f026be1cb704020"
+      }
+    ],
+    "members_verified": 740,
+    "development_qemu_runs_verified": 10,
+    "formal_verdict": false
+  },
+  "patch": {
+    "commit": "b58536a77a9832ce7a2cfc27b46c9bba078a6b01",
+    "blob": "1b5bdacc580ffee182d5895ddca8bf6fbc1e9eb6",
+    "path": "checkpoints/f0fad91a-2c4c-8320-829a-7a2e5544a91f/candidate.diff",
+    "bytes": 3571,
+    "sha256": "10a261caca1e00e162c5778e4ed829aa247078121467e76536c59ba4fef62486",
+    "preimages": [
+      "bb5a6f0fb0d6f85015897821cd2a5b6aa6a705df",
+      "fa6a753902d81388ebd97623a26385249e110f81"
+    ],
+    "postimage_sha256": [
+      "b5244a3a49c86d33b8252dfdf0fa9b22dce9b7f8f83ad3b90fa747dc38cc6f18",
+      "2bfee758b357c46b6f9778a3db432e8077f0104d9a8c01c3a76ec20c74edc224"
+    ],
+    "scope": "fixed non-ported development fixture; no product ABI or Linux signals; not public candidate update"
+  },
+  "commands": [
+    {
+      "command": "python audit.py",
+      "exit": 0
+    },
+    {
+      "command": "python terminal_replay.py before",
+      "exit": 1,
+      "raw_log": "before: 76/286 correct; 210 incorrect\n"
+    },
+    {
+      "command": "python terminal_replay.py after",
+      "exit": 0,
+      "raw_log": "after: 286/286 correct; 0 incorrect\n"
+    },
+    {
+      "command": "python terminal_replay.py after unit",
+      "exit": 0,
+      "observed": "Ran 16 tests in 7.650s\n\nOK\n"
+    },
+    {
+      "command": "git apply --check && git apply && cmp both postimages",
+      "exit": 0
+    }
+  ],
+  "semantic_provenance": {
+    "stable": 127,
+    "changed": 39,
+    "changed_null_revision": 23,
+    "stable_v303_assertion_hash_mismatches": 0,
+    "stable_catalog_field_mismatches": 0,
+    "initial_r1_changed": [
+      "SEC-N16"
+    ],
+    "r1_r2_changed": [],
+    "r2_l1_changed": [],
+    "l1_v303_inherited_changed": [],
+    "manifest_payload_matches": 4,
+    "explicit_avp_supplement_intersection": {
+      "SEC-D10": "V303-CORE04/07",
+      "SEC-F11": "V303-DATA-01/02"
+    },
+    "M14": "ARCH_A53 PRESERVED; historical Word source attribution REVIEW_REQUIRED (F15 report, not independently parsed here)",
+    "old_v301_docx_and_verdict": "NOT independently obtained",
+    "new_candidates": "8 Proposed NOT_RUN; not added to production acceptance denominator"
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "new_dispatches": 0,
+    "private_refs": 215
+  },
+  "local_archive": {
+    "bytes": 60613,
+    "sha256": "391ddf4deef75e3cb14e7d8d246a6394b43cd60d451f4c1fdb87262c563d9388",
+    "payloads": 17,
+    "manifest_sha256": "5724d3678d31e323ed9522570f939013ca75f642788b603a0b85a8bcae8d39b0"
+  },
+  "new_l1_l2_l3": [
+    0,
+    0,
+    0
+  ],
+  "limitations": [
+    "no new local Rust/QEMU/physical run; no public writes",
+    "source audit used actual remote texts and independent hash, not all DOCX",
+    "complete diagnostics and replay remain in local evidence archive; not all privately mirrored",
+    "legacy branch protection read rejected by connector HTTP 400; actual rulesets read",
+    "candidate remains HOLD: owner, migration, cross-core CPU billing, cold OFF, remaining terminal-state review"
+  ]
+}
