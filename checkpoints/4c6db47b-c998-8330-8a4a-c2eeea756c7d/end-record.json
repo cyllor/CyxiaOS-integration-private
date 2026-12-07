@@ -1,0 +1,76 @@
+{
+  "round": "R206",
+  "status": "LOCAL_VERIFIED_CANDIDATE_NOT_DISPATCHED",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": "SOURCE_PENDING_HTTP_404",
+  "heads": {
+    "v302": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "pr": 250,
+  "head": "a55d568809396b39a09a86f2a409151bfa1e4963",
+  "tree": "6447abaf39038d24babb96ca5ef0b9c255090821",
+  "combination": "840b07d2ecbdf8c0e34f514f835e5b49126eb9e9",
+  "ci": [
+    {
+      "id": 47787270038,
+      "passed": 3,
+      "artifact": 16046670366,
+      "sha256": "c505eaff0107eab75a20381b0ee9af3cc00b39b6c6d035b93acc8c23e2e1e353"
+    },
+    {
+      "id": 47787282489,
+      "passed": 3,
+      "artifact": 16045369699,
+      "sha256": "c37f05e46234e0f3c8fe8f7a7f78a402ad0101f19974587234a93fee48d6efc1"
+    }
+  ],
+  "audit": {
+    "zip_entries": 740,
+    "uart_stderr_disk_matches": 30,
+    "recorded_host_returncode_zero": 10,
+    "recorded_uart_eof_true": 10,
+    "full_business_end_records": 6,
+    "formal_verdict": false,
+    "sha256": "4cd65c0c792f3743adcd8ea58fee7f4e9e2dac3c19b7d9658c34bb3fa52fd60f"
+  },
+  "patch": {
+    "commit": "84cbc7ad9cecb12003c41e63b1f64e18741f3837",
+    "blob": "30543152a350e00806ec50dd79e6eeb200610f1f",
+    "bytes": 5146,
+    "sha256": "6e5094859aad1bfde826e76582a3a649d3e8be2c9d2b2869f20076cecb7a8a49",
+    "preimages": [
+      "15ace7184abca791a22be84f8defc25232557aac",
+      "c4fd24105c19e6051313660431bb5d972bcd9c28"
+    ]
+  },
+  "tests": {
+    "audit_exit": 0,
+    "red_exit": 1,
+    "red_failures": 12,
+    "green_exit": 0,
+    "regression_exit": 0,
+    "regression_methods": 14,
+    "patch_apply_exit": 0,
+    "local_qemu": "NOT_RUN",
+    "scope": "host process fixtures and original UART replay"
+  },
+  "local_archive": {
+    "bytes": 32273,
+    "sha256": "c63ba701a29bc48a77757d32990426b56ffe865aed1700afa220c5c64d9b16bd",
+    "remote_archive": "NOT_UPLOADED"
+  },
+  "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+  "l1": 0,
+  "l2": 0,
+  "l3": 0,
+  "public_writes": 0,
+  "remaining": [
+    "full eligible CPU execution and real billing",
+    "cold OFF deterministic path",
+    "retest final control/recovery candidate on exact CI",
+    "R157/R164 dependencies",
+    "G0/G1 and formal acceptance"
+  ]
+}
