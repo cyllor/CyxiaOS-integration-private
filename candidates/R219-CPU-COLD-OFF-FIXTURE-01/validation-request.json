@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R219-CPU-COLD-OFF-FIXTURE-01",
+  "task_id": "Automation_c08a1f7cf6ac81919737534f13fc72cd",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+  "head_sha": "6f481601c21b2165b6f2ac08d2a450ad01ad83a3",
+  "checkout_sha": "79c2f1db8871c2ee4daec491319e49d2e97d3fa4",
+  "source_tree_sha": "ad025dbc3f555d436a575893d5ef6386756454ec",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F02 unified eligibility and actual CPU accounting, lines 157-167",
+    "F02 attachment switch and local task/budget continuity, lines 169-177",
+    "F02 scheduling hot path and actual combination review, lines 179-183"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "candidate-cold-off-build",
+      "argv": [
+        "bash",
+        "-euc",
+        "test \"$(git rev-parse HEAD)\" = 79c2f1db8871c2ee4daec491319e49d2e97d3fa4; test \"$(git rev-parse HEAD^{tree})\" = ad025dbc3f555d436a575893d5ef6386756454ec; mkdir -p artifacts/r219-cpu-candidate-off; git rev-parse HEAD HEAD^{tree} > artifacts/r219-cpu-candidate-off/source.txt; rustc -Vv; cargo -V; CYXIA_CONTROL_PLANE=off python3 -B tools/os_x86.py build --profile dev --feature v0302-candidate --output artifacts/r219-cpu-candidate-off/build"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev; control plane OFF; historical exact #250 checkout for conditional diagnostic only",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1320,
+      "assertions": [
+        "Coordinator only: first deduplicate and decide whether this older exact #250 checkout remains useful. Current L1 HEAD observed 6c3899fc0e9536d385507f19fbfa556a02b74888 differs from base. HOLD rather than execute if current combined #250/#274 tree is required or an equivalent OFF result exists; any changed source requires a new exact request. This is no production authorization.",
+        "Use locked Rust/Cargo 1.95.0, reviewed offline dependency cache and existing runner setup; preserve actual version, command, exit, complete build log, compiler inputs, source receipt, boot.bin and kernel.elf bytes and digests.",
+        "Manifest must record target x86_64-unknown-none, profile dev, features os-runtime and v0302-candidate, control_plane off; compare source and producer maps to original ON archive 16054939652. Do not reuse ON image for OFF.",
+        "Existing source only, no new shared workflow or production patch by specialist; no formal verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "candidate-cold-off-guest",
+      "argv": [
+        "bash",
+        "-euc",
+        "test \"$(git rev-parse HEAD)\" = 79c2f1db8871c2ee4daec491319e49d2e97d3fa4; test \"$(git rev-parse HEAD^{tree})\" = ad025dbc3f555d436a575893d5ef6386756454ec; qsrc=\"${RUNNER_TEMP:?}/qemu-source\"; sha256sum -c artifacts/v0302-registers/qemu-x86.sha256; export CYXIA_PINNED_QEMU_FIRMWARE=\"$qsrc/pc-bios\"; set +e; timeout --kill-after=10s 180s python3 -B tools/verify_v0302_x86.py --build artifacts/r219-cpu-candidate-off/build --qemu \"$qsrc/build/qemu-system-x86_64\" --control-plane off --timeout 25 --output artifacts/r219-cpu-candidate-off/run > artifacts/r219-cpu-candidate-off/runner.log 2>&1; rc=$?; set -e; printf '%s\\n' \"$rc\" > artifacts/r219-cpu-candidate-off/runner-exit-code.txt; cat artifacts/r219-cpu-candidate-off/runner.log; exit \"$rc\""
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev; fixed cold OFF; existing POSIX demo/pair and VirtIO recovery fixture",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 210,
+      "assertions": [
+        "Requires preceding exact OFF build and independently pinned QEMU 10.2.2 binary plus firmware, existing native lease, fresh output and coordinator-approved run; no ON rerun.",
+        "Retain raw UART, original run summary, argv, actual exit and artifact hashes on success, failure or timeout. Verifier SHA256 8514411064aa121c82b3429fbc7f9d01894677ee44c23cbd987cd8cf2a10629f; source tree and boot/QEMU digests must match actual inputs.",
+        "Expected existing fixture only: fresh 1/2/4-vCPU boots, POSIX demo, native IPC pair for >1 CPUs, exact terminal records and control_plane off, then four-vCPU durable reopen and corrupt-header refusal; require all five runs [1,2,4,4,4] and exact existing assertions for a limited development success.",
+        "Preserve raw AiDirect/model counters and AI_GAPS. Existing terminal parser requires AI_DIRECT pair and cpu_billing=false; success is not evidence of model-independent F02 scheduling, complete all-CPU coverage, source stop or CPU accounting. Do not promote formal OFF or billing verdict; revised claims need new semantically versioned fixture and independent adjudication.",
+        "Guest negative results and missing runs stay FAIL/UNKNOWN/NOT_RUN as applicable. Do not repeat, cancel or restart in-flight work; no formal verdict and no new LAC scope."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
