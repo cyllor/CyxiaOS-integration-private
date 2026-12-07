@@ -1,0 +1,96 @@
+{
+  "package_id": "R210-MAIN-PR274-EXACT-BINARY-BOOT-AUDIT-01",
+  "run_id": "1bd1a567-95f4-8322-86bf-c90e04be68e6",
+  "previous_run": "1c7b1a93-661c-832b-859e-ec66ce1d895f",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": {
+    "candidate": "681a26b97527348e60e53641caaa1c49514678b3",
+    "error": "HTTP 422 No commit found for SHA"
+  },
+  "l1_base": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+  "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "candidate": "3217d2494981f2d7cc268247494abc4b52d99066",
+  "tested_commit": "a0371b3617fbbf020b1b954312757eda83d2ec7b",
+  "tested_tree": "9234cef65d998b18648b6fc3f3aa6e6d3edabe54",
+  "ci": {
+    "run": 47826775498,
+    "jobs": {
+      "host": "success",
+      "native-builds": "success",
+      "reference-registers": "success"
+    },
+    "push_runs_returned": 0
+  },
+  "archives": [
+    {
+      "id": 16061684770,
+      "bytes": 1279634,
+      "sha256": "3ff73835cde66147255e9e9436fc19a2f07fd567def2136d837df68e939f113d",
+      "members": 347
+    },
+    {
+      "id": 16063870107,
+      "bytes": 818500,
+      "sha256": "690f51cb1e6d48eda82e0d1fa12a2ec9f6b18c4f92e23505830748b832972f5f",
+      "members": 62
+    },
+    {
+      "id": 16063081518,
+      "bytes": 98087,
+      "sha256": "e69e578941e551b71aea2f59371aa48cdee40d9fe18c6afad4a01cbc7b1a7c73",
+      "members": 14
+    }
+  ],
+  "audit": {
+    "command": "python /mnt/data/R210/audit_pr274.py",
+    "exit_code": 0,
+    "log": "Archive digests 3/3; CRC members 423\nSource maps 1709/1709; 2 actual release binaries verified; storage evidence 86\n13/13 four-vCPU boot receipts; live RAM 256M (manifest 1024 MiB); no page table dump\nCompiled high/low permission branch and CR3 instruction verified; generic runtime transition NOT_RUN\nL1 HOLD; formal_verdict=false\n",
+    "files": [
+      {
+        "name": "audit_pr274.py",
+        "bytes": 6203,
+        "sha256": "d2bc885f5e62ea5fd9abbebeee7e091c114e21627e3e9e0cc65de89faa1c8159"
+      },
+      {
+        "name": "audit.json",
+        "bytes": 6892,
+        "sha256": "ecd8e5bb2a478054cbf04a400b923f564ee8787d1b2127dd1e4de26244009eee"
+      },
+      {
+        "name": "audit.log",
+        "bytes": 332,
+        "sha256": "9056b87b9c159e6934bcb69c04d368689747942ff855f04a509350022af2d063"
+      },
+      {
+        "name": "install-disassembly.txt",
+        "bytes": 21130,
+        "sha256": "246c8f55e895f451ec8c689021423cf21877c669618c6cb8e4842965724f07bf"
+      }
+    ]
+  },
+  "result": {
+    "kernel_space_blob": "d2f9a1880598d4f5ac3030d4ec3055d45ed457af",
+    "release_elf": "afbfc314c0dc9c6168dad03d732d3acee840b5cdb985fac9b5b90f75a703828f",
+    "runtime_profile": "release os-runtime,graphics OFF attachment absent 256MiB argv",
+    "candidate_profile": "dev os-runtime,v0302-candidate ON build only",
+    "boot_receipts": 13,
+    "storage_evidence_hashes": 86,
+    "ai_direct_present_in_logs": 7,
+    "live_page_table_walk": "NOT_RUN",
+    "runtime_generic_permission_rejection": "NOT_RUN",
+    "formal_verdict": false,
+    "l1": "HOLD",
+    "new_l1": 0,
+    "new_l2": 0,
+    "new_l3": 0
+  },
+  "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+  "limitations": [
+    "No new public write, build or QEMU invocation; no local rust/cargo/qemu",
+    "Artifact and audit code remain local; this checkpoint preserves identities and stdout only",
+    "No fresh complete ruleset/tree API inspection; no merge",
+    "Partial/truncated specialist results; no new dispatch",
+    "Actual active page roots, cross-root alias and permission mutation evidence still required"
+  ]
+}
