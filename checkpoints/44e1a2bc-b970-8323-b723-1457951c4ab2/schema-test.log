@@ -1,0 +1,38 @@
+no-patch no-input request: PASS
+known related package: PASS
+bound input: PASS
+known run: PASS
+reject kind: PASS
+reject schema_version: PASS
+reject integrable: PASS
+reject production_patch: PASS
+reject status: PASS
+reject source_repo: PASS
+reject target_branch: PASS
+reject design_sha: PASS
+reject base_sha: PASS
+reject checkout_sha: PASS
+reject request_id: PASS
+reject task_id: PASS
+reject design_refs: PASS
+reject experiments: PASS
+reject authorization: PASS
+reject patch_sha256: PASS
+reject experiment resultPASS: PASS
+reject experiment exit_code0: PASS
+reject experiment timeout_seconds0: PASS
+reject experiment timeout_seconds21601: PASS
+reject experiment assertions[]: PASS
+reject experiment argv[]: PASS
+reject experiment features['a', 'a']: PASS
+reject experiment proof_classFULL_ACCEPTANCE: PASS
+reject unsafe path '../x': PASS
+reject unsafe path '/tmp/x': PASS
+reject unsafe path 'inputs/../x': PASS
+reject unsafe path 'inputs/x\n': PASS
+reject unsafe path 'inputs/x//y': PASS
+reject oversized input: PASS
+missing checkout: PASS
+missing patch discriminator: PASS
+missing explicit NOT_RUN: PASS
+exit=0
