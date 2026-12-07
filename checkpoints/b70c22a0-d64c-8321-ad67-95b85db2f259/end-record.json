@@ -1,0 +1,130 @@
+{
+  "package_id": "R217-MAIN-PR274-REAL-ACTIVE-ROOT-REPLAY-01",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": "681a26b97527348e60e53641caaa1c49514678b3 HTTP 404",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "historical_line": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "previous_checkpoint": "700923a98db42ea4a2f8c338b1f26ef9e14a2909",
+  "completed_ci": {
+    "run_id": 47906747647,
+    "attempt": 1,
+    "head": "9f7ab916dc703b34d619cfa63459899d98c906b4",
+    "merge": "b69eef0299bb94b43930845d1e820a45679fdeab",
+    "tree": "90464989411618b4af2edc5f7a36ec287cc48fc3",
+    "conclusion": "failure",
+    "host": {
+      "id": 146933166661,
+      "result": "failure",
+      "cause": "git diff --check lines 334 and 340 trailing whitespace; rust tests skipped"
+    },
+    "native": {
+      "id": 146933166821,
+      "result": "success"
+    },
+    "reference": {
+      "id": 146934972574,
+      "result": "success",
+      "log_chars": 1028331,
+      "step": "Collect paused x86 AP paging structures (development evidence)",
+      "artifact_id": 16099242616,
+      "bytes": 2129380,
+      "sha256": "4078a7b935a479de76b5fa4764ca5717fa7fbf5e2536084d2c8be2c8b8e4f032"
+    }
+  },
+  "audit": {
+    "command": "python audit_capture.py R217-reference.zip",
+    "exit_code": 0,
+    "script_sha256": "1fbbc86f67aa9866bde4187056e512e37e855782c87975e92e9650c8de2ff06a",
+    "result_sha256": "3fb7c7803d296dd163ad98f21bc46d6d4656e0fb2a6efb7c24ef96a3f827d7f7",
+    "walker_sha256": "758fe04165d9c2435633071f3c9de4d9953c9e85238e222b700bdd8cad0b53b9",
+    "zip_members": 1395,
+    "page_pairs": 519,
+    "requests": 1057,
+    "physical_width": 40,
+    "root": "0x9c4000",
+    "cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "aliases": [
+      {
+        "va": "0x7000",
+        "writable": false,
+        "executable": true,
+        "user": false
+      },
+      {
+        "va": "0xffff800000007000",
+        "writable": false,
+        "executable": false,
+        "user": false
+      }
+    ],
+    "capture_receipt_sha256": "391b11432bb53b88abda728144d5c117d5c22424db25d180fc8b219fa15efa08",
+    "qmp_sha256": "95b172a958f10207b657a391ee0e7a57eb976b4af6a099e771bdad57acd38456",
+    "negative": {
+      "command": "python negative_replay.py R217-reference.zip",
+      "exit_code": 0,
+      "script_sha256": "d0bf11ee95ed9a70e5c28f04c8e5f88ad01d3bc9d5e9538a97a19ae629df1697",
+      "result_sha256": "ed7967b9c2cd202c551d409757232ae36e964e1b367996f6cd920e157ed5d0c6",
+      "cases": 5,
+      "scope": "offline mutations only"
+    },
+    "status": "PASS",
+    "formal_verdict": false
+  },
+  "updated_candidate": {
+    "head": "3e831443872b157a1cd8528700bafd598c1fe670",
+    "merge": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+    "tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+    "workflow_blob": "89dc44d54c011377a05750b45249627ef582873a",
+    "expected_previous_head": "9f7ab916dc703b34d619cfa63459899d98c906b4",
+    "new_run": 47917977009,
+    "attempt": 1,
+    "status": "in_progress",
+    "host_bind_source": "success",
+    "gate": "HOLD"
+  },
+  "intake": {
+    "kind": "main coordinator observation only; not candidate/authorization",
+    "schema": "candidate-v2 requires nonempty files and patch",
+    "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+    "requests": [
+      {
+        "scope": "R48 stage diagnostic",
+        "report": "95f89e7b-dea8-8333-802c-384cbfdda956",
+        "command": "PYTHONPATH=tools:tests/host:. python3 -B -m unittest test_network_piece_trace -v",
+        "state": "PENDING_INPUT; resolve temporary Cargo cyxia-contracts dependency and binding"
+      },
+      {
+        "scope": "PR272 app net",
+        "report": "95f89e7b-dea8-8333-802c-384cbfdda956",
+        "state": "PENDING original 12-case evidence and candidate input binding"
+      },
+      {
+        "scope": "SEC-N host fixture",
+        "report": "95f89e7b-dea8-8333-802c-384cbfdda956",
+        "command": "python3 -B tools/verify_v0199_sec_n.py --build --output artifacts/sec-n-fixture --timeout 240",
+        "state": "PENDING dedup and applicability; simulated Port, not native NIC"
+      },
+      {
+        "scope": "old media migration",
+        "report": "c32057d1-e060-8325-8615-2e265558f5b6",
+        "state": "PENDING signed input, trust root, migration ELF and matching patched QEMU"
+      }
+    ],
+    "new_dispatches": 0
+  },
+  "L1_merged": 0,
+  "L2_merged": 0,
+  "L3_closed": 0,
+  "limitations": [
+    "active roots only, no TLB or runtime permission API or inactive root proof",
+    "capture archive retained by Actions; no full private mirror",
+    "no schema or permission changes",
+    "not new formal Verdict"
+  ]
+}
