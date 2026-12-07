@@ -1,0 +1,94 @@
+{
+  "round": "R203",
+  "package": "R203-MAIN-PORT-RNG-OUTPUT-01",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F08 CDCF-T02",
+    "F15 independent evidence"
+  ],
+  "linux_source": {
+    "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "http": 404
+  },
+  "heads": {
+    "L1": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "new_dispatch": 0
+  },
+  "candidate": {
+    "pr": 273,
+    "branch": "work/v0302-r203-port-rng-output-01",
+    "head": "aea43c579ca1f77e71436cbd5cabdaa4aaa435c8",
+    "tree": "20b4f7c364469a2c24fd60b5215dea699f935198",
+    "combination": "c7447e5cb5da32fa271c0c7b22eb062826489d92",
+    "path": "tests/host/test_cdcf_port_rng.py",
+    "before_blob": "237c6badba9ad5dcd4f6c51f3ed455826069286e",
+    "after_blob": "17ce61115ff3708e38704b61570dd72900a0e224",
+    "patch_bytes": 1424,
+    "patch_sha256": "d617cab45c53aa38c4b75f69c4e51780cb21837df335953c0608ce04632d70c5",
+    "ci_pr": 47768481667,
+    "ci_push": 47768437983,
+    "ci_status": "in_progress",
+    "draft": true
+  },
+  "tests": {
+    "commands": [
+      "python -B test_harness.py before",
+      "python -B test_harness.py after",
+      "git apply --check; git apply; cmp"
+    ],
+    "exit_codes": [
+      1,
+      0,
+      0
+    ],
+    "red_pass": 4,
+    "red_fail": 3,
+    "green_pass": 7,
+    "proof_class": "HOST_DIAGNOSTIC; actual pinned C oracle, synthetic Cargo process; actual Rust/QEMU NOT_RUN",
+    "donor_sha256": "9cae2e7942ba01731d2d3711d815c343a901c35202ecb9b7c60391347e90d061"
+  },
+  "private_archive": {
+    "commit": "e84c1cef744fb37b9a0b2657a079ff26b3d9c496",
+    "path": "checkpoints/5a738300-845c-8323-9297-a13593fa39ea/raw-harness.zip.b64",
+    "blob": "3f3e9bbdf495ad26304099e2d0e03fc3e70970d9",
+    "decoded_bytes": 3517,
+    "sha256": "f21b8e381c9485588d2d63b26546d9a159d361332520eaec86abfde626e67748",
+    "encoded_readback_exact": true
+  },
+  "local_evidence": {
+    "bytes": 14286,
+    "sha256": "9fbf482d0c49459dd2db2490ed3dbf337f1246523b359cab0d22a6f26e591a0c"
+  },
+  "pr250": {
+    "head": "feb6c3c15277fd1621fde609b0949e4ed5f19501",
+    "status": "HOLD",
+    "push_host": "FAIL",
+    "cause": "UNKNOWN; stdout absent; synthetic reproduction of prefix sensitivity only",
+    "new_F15_report": "five causal marker/exit/end boundary hypotheses reported; no main replay yet"
+  },
+  "pr272": {
+    "head": "e0504e6708be489eabde65a1530e5ebf229835ee",
+    "files": 42,
+    "report_blob": "1d7587f5cadd01fcc248bf48bdcd8182e5d10cac",
+    "reported_assertions": 12,
+    "scope": "G1-pending, default disabled, exclusive diagnostic NIC; no formal gate claims",
+    "status": "review required; no merge by this run"
+  },
+  "formal_verdict": false,
+  "new_L1": 0,
+  "new_L2": 0,
+  "new_L3": 0,
+  "limitations": [
+    "No local Rust or QEMU toolchain; no actual Rust execution.",
+    "No new product or ABI changes; no full DOCX or main package rehash.",
+    "No new effective dispatch, no full private queue age audit, no all-phase remote checkpoints.",
+    "No F15 new counterexample independent replay; no PR272 original QEMU artifacts audit."
+  ],
+  "next": "Read PR273 CI exact host output and preserve previous FAIL; if L1 closed, merge via standard PR then validate PR250 against new base. Review #272 actual source, ABI/profile and R157 custody; no Proposed scope enablement."
+}
