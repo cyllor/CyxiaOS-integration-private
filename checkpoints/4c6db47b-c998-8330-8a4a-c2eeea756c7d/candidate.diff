@@ -1,0 +1,91 @@
+--- a/tools/verify_v0302_x86.py
++++ b/tools/verify_v0302_x86.py
+@@ -50,6 +50,17 @@
+     expected = CONTROL_LABEL + b" enabled=" + enabled + b" attachment=absent"
+     observed = [line for line in serial.splitlines() if line.split(maxsplit=1)[:1] == [CONTROL_LABEL]]
+     pc.require(observed == [expected], f"expected one x86 control state for {mode}, got {observed!r}")
++
++
++def verify_final_control_state(raw: bytes, mode: str, count: int) -> None:
++    """Fixed-mode candidate only: no authorized attachment transition in this run."""
++    pc.require(mode in ("on", "off"), "invalid control plane expectation")
++    enabled = b"true" if mode == "on" else b"false"
++    expected = CONTROL_LABEL + b" enabled=" + enabled + b" attachment=absent"
++    parts = raw.split(b"\n")
++    pc.require(CONTROL_LABEL not in parts[-1], "unterminated control state")
++    observed = [line.removesuffix(b"\r") for line in parts[:-1] if CONTROL_LABEL in line]
++    pc.require(observed == [expected] * count, "invalid final control state receipts")
+ 
+ 
+ class Serial:
+@@ -150,7 +161,7 @@
+                "QEMU host cleanup did not complete as requested")
+ 
+ 
+-def execute(binary, image, output, cpus, disk, timeout, check, *, control_plane, final_check=None):
++def execute(binary, image, output, cpus, disk, timeout, check, *, control_plane, final_check=None, control_records=1):
+     output.mkdir()
+     argv = os_x86.launch_argv(binary, image, cpus=cpus, disk=disk)
+     result = {"cpus": cpus, "command": argv, "status": "FAIL"}
+@@ -176,8 +187,10 @@
+             (output / "uart.log").write_bytes(serial.capture)
+         if "error" not in result and "cleanup_error" not in result:
+             try:
++                raw = bytes(serial.capture)
++                verify_final_control_state(raw, control_plane, control_records)
+                 if final_check is not None:
+-                    final_check(bytes(serial.capture), result)
++                    final_check(raw, result)
+                 result.update(status="PASS", control_plane=control_plane, control_rpc_attached=False)
+             except (OSError, ValueError) as error:
+                 result["error"] = str(error)
+@@ -302,7 +315,7 @@
+                        "final disk differs from the durable receipt")
+ 
+     return execute(binary, image, output, cpus, disk, timeout, check,
+-                   control_plane=control_plane, final_check=final_check)
++                   control_plane=control_plane, final_check=final_check, control_records=2)
+ 
+ 
+ def recovery(binary, image, output, disk, receipt, timeout, *, control_plane):
+@@ -329,6 +342,8 @@
+         pc.require(len(records) == 1 and raw.count(b"STORAGE_RECOVERED") == 1
+                    and tuple(map(int, records[0])) == (receipt["generation"], receipt["slot"]),
+                    "final UART recovery receipt differs from the committed generation and slot")
++        pc.require(b"STORAGE_ERROR" not in raw, "storage error in final recovery UART")
++        pc.require(PROMPT.startswith(raw.rsplit(b"\n", 1)[-1]), "unterminated recovery UART record")
+ 
+     runs = [execute(binary, image, output / "cold-reboot", 4, disk, timeout, reopen,
+                     control_plane=control_plane, final_check=final_reopen)]
+@@ -345,8 +360,9 @@
+     clone_digest = pc.sha(clone)
+     def final_reject(raw, result):
+         pc.require(b"STORAGE_RECOVERED" not in raw, "corrupt header was accepted in final UART")
+-        lines = raw.split(b"\n")[:-1]
+-        pc.require([line.removesuffix(b"\r") for line in lines if b"STORAGE_ERROR" in line]
++        parts = raw.split(b"\n")
++        pc.require(PROMPT.startswith(parts[-1]), "unterminated rejection UART record")
++        pc.require([line.removesuffix(b"\r") for line in parts[:-1] if b"STORAGE_ERROR" in line]
+                    == [error_marker], "invalid final storage rejection record")
+ 
+     runs.append(execute(binary, image, output / "corrupt-reboot", 4, clone, timeout, reject,
+--- a/tools/test_verify_v0302_x86.py
++++ b/tools/test_verify_v0302_x86.py
+@@ -149,6 +149,17 @@
+                    ' os.write(1,b"CONTRADICT\\n")\n sys.exit(0)\nsignal.signal(signal.SIGTERM,stop)')
+         self.run_child(handler, "FAIL", late=True)
+ 
++    def test_late_control_state_cannot_pass(self):
++        for late in (b"\nCYXIA_CONTROL_PLANE enabled=false attachment=absent\n",
++                     b"\nCYXIA_CONTROL_PLANE enabled=true attachment=absent\n",
++                     b"\nCYXIA_CONTROL_PLANE enabled=true attachment=absent"):
++            handler = ('def stop(*a):\n os.write(2,f"qemu: terminating on signal 15 from pid {os.getppid()} (python3)\\n".encode())\n'
++                       f' os.write(1,{late!r})\n sys.exit(0)\nsignal.signal(signal.SIGTERM,stop)')
++            with self.subTest(late=late):
++                result = self.run_child(handler, "FAIL")
++                self.assertTrue(result["host_uart_eof"])
++                self.assertIn("control state", result["error"])
++
+     def test_forced_kill_cannot_pass(self):
+         result = self.run_child("signal.signal(signal.SIGTERM,signal.SIG_IGN)", "FAIL")
+         self.assertTrue(result["host_forced_kill"])
