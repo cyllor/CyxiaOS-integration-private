@@ -1,0 +1,54 @@
+{
+  "package_id": "R205-MAIN-X86-TERMINAL-CUSTODY-01",
+  "stage": "HOST_GREEN_PRE_WRITE",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_blobs": [
+    "092175e74bf9c48c5ca9629e0db0aaba6a7e35d2",
+    "d30bedf5d003cb8c95bc434a21810467a2bd50ee"
+  ],
+  "base": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+  "base_tree": "20b4f7c364469a2c24fd60b5215dea699f935198",
+  "old_head": "feb6c3c15277fd1621fde609b0949e4ed5f19501",
+  "old_tree": "dab4f49b81ff3e4e91801b174080ace7038d87cb",
+  "proposed_tree": "6447abaf39038d24babb96ca5ef0b9c255090821",
+  "changed_candidate_files": [
+    {
+      "path": "tools/verify_v0302_x86.py",
+      "before_blob": "d284b11071c5ff3101109265f12ba34d3700a366",
+      "after_blob": "15ace7184abca791a22be84f8defc25232557aac",
+      "after_sha256": "b5c01719dd779f8a0377a576b7337fb1fba1fc95dbd1c163c8a76513b7987ae4"
+    },
+    {
+      "path": "tools/test_verify_v0302_x86.py",
+      "before_blob": "16b6d38e3744f5619d1cd66630de7afc6d362750",
+      "after_blob": "c4fd24105c19e6051313660431bb5d972bcd9c28",
+      "after_sha256": "bb6f35c6f52fdf53deb16f5780c34ca9eb5d82cc451ab2e728d4217c1c308d07"
+    }
+  ],
+  "main_delta": "tests/host/test_cdcf_port_rng.py",
+  "candidate_delta_count": 23,
+  "host": {
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "red_exit": 1,
+    "green_exit": 0,
+    "terminal_correct_before": 6,
+    "terminal_correct_after": 62,
+    "terminal_total": 62,
+    "independent_methods": 11,
+    "unit_methods": 13,
+    "unit_red_exit": 1,
+    "unit_green_exit": 0,
+    "patch_apply_check_exit": 0,
+    "scope": "Exact full verifier with stub adapters and real host subprocesses; archival UART mutations, three missing endings synthetically completed only for controlled cases; not QEMU, no formal Verdict."
+  },
+  "patch": {
+    "bytes": 21489,
+    "sha256": "3fc4c28423cfb9db1ed4a1024e56aeb671d2f93b58cac99d3fdc8379ee12c363"
+  },
+  "remaining": [
+    "actual QEMU and full host CI on exact new tree",
+    "actual CPU consumption, migration, ownership and cold OFF",
+    "Linux source pending exact commit 404"
+  ]
+}
