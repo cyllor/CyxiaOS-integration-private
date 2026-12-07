@@ -1,0 +1,81 @@
+{
+  "package_id": "R212-MAIN-LAC-PUBLICATION-BYTE-AND-ALIAS-DIAGNOSTIC-01",
+  "stage": "END",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "l1_tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "source": {
+    "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "requested_error": "HTTP 422 No commit found for SHA",
+    "published": "8e24c45f6afbfc95074de69452a0d0e40c7eaaa6",
+    "tree": "3672fdd8bb9d19aa489fe1d7db3e025a70653b6b",
+    "trailer_commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "trailer_tree": "3672fdd8bb9d19aa489fe1d7db3e025a70653b6b",
+    "unsigned": true,
+    "ancestor_of_l1": true,
+    "publication_ci": 47646071959,
+    "publication_ci_success": true,
+    "main_manifest_sha256": "ccca7c36f15208c92a3b89e19d5e2625d9db25d07ee8f0ab0046f48a28d37903",
+    "chapter_manifest_sha256": "cccc45e140259baf2908a64b138ef3fe7b1885b913c905bde21c71aae3ad9043",
+    "main_payloads": 175,
+    "inventory": 177,
+    "checksum_entries": 176,
+    "direct_verified": 64,
+    "unchanged_verified_from_old_archive": 111,
+    "unchanged_tree_blob_mismatch": 0,
+    "old_archive_sha256": "43ffa8915acfd3c9af356a15342166fff158c6c8d30f392f5bc7cf23a6c89324",
+    "old_tree": "9901d2db93bc948988134d830cb6fad3c73e3b3e",
+    "old_payloads_verified": 153,
+    "chapter_payloads": 14,
+    "chapter_manifest_mismatch": 0,
+    "all_plan_values_except_revision_equal": true,
+    "adoption": false,
+    "status": "SOURCE_PENDING"
+  },
+  "pr274": {
+    "head": "3217d2494981f2d7cc268247494abc4b52d99066",
+    "hold": true,
+    "old_combination_ci": 47826775498,
+    "old_ci_jobs": 3,
+    "local_prototype_host_tests": 18,
+    "local_cli_cases": 3,
+    "native_snapshot": "NOT_RUN",
+    "actual_permission_api": "NOT_RUN",
+    "tlb_retirement": "NOT_RUN"
+  },
+  "pr250": {
+    "head": "6f481601c21b2165b6f2ac08d2a450ad01ad83a3",
+    "hold": true,
+    "old_ci_jobs": 6
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "new_authority": 0
+  },
+  "current_ci": [
+    47842310712,
+    47842310721
+  ],
+  "current_ci_jobs_success": 4,
+  "integrations": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "formal_verdicts": 0,
+    "public_writes": 0
+  },
+  "local_archive": {
+    "name": "R212-evidence.zip",
+    "bytes": 9355,
+    "sha256": "afc309c54c6574a990198a48e32a6632e092ffa54a2f1d9e00060058d502d631"
+  },
+  "limits": [
+    "Raw remote file data not mirrored; per-file hashes observed in connector tool results; full DOCX fidelity not rerun.",
+    "AP walk prototype uses synthetic snapshots only. No actual QMP capture, Rust/Cargo/QEMU or production code edits.",
+    "No new dispatch, no source substitution or formal approval. No full private queue age audit."
+  ]
+}
