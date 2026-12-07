@@ -1,0 +1,130 @@
+{
+  "round": "R197",
+  "scope": "Independent published-source identity reconciliation and PR260 exact CI/caller contract review; observation only, not a grant or design adoption",
+  "run_id": "6fe60ca4-ac1c-8331-96d1-2954d6ea1118",
+  "previous_checkpoint": {
+    "commit": "6ba216a267578444f83a2667ea6ae506cc09ad3b",
+    "blob": "e41743098d68a6798c4d901654c01fc184cefb28",
+    "run": "682efc90-e18c-8328-b34a-17b8cb6e84ac"
+  },
+  "branches": {
+    "l1": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "l1_tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554"
+  },
+  "source": {
+    "effective": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "specified": "681a26b97527348e60e53641caaa1c49514678b3",
+    "specified_git_object_http": 404,
+    "observed_remote": "8e24c45f6afbfc95074de69452a0d0e40c7eaaa6",
+    "observed_remote_commit_date": "2026-12-06T11:51:39Z",
+    "observed_remote_tree": "3672fdd8bb9d19aa489fe1d7db3e025a70653b6b",
+    "source_local_commit_trailer": "681a26b97527348e60e53641caaa1c49514678b3",
+    "source_local_tree_trailer": "3672fdd8bb9d19aa489fe1d7db3e025a70653b6b",
+    "verification": "unsigned",
+    "pr262": {
+      "merged": true,
+      "merge": "1efa40872422c6c242475efabad948b56a82361d",
+      "merged_at": "2026-12-06T12:08:50Z"
+    },
+    "ancestor_distance": 23,
+    "main_manifest": {
+      "sha256": "ccca7c36f15208c92a3b89e19d5e2625d9db25d07ee8f0ab0046f48a28d37903",
+      "bytes": 37889,
+      "entries": 175,
+      "blob": "301a404627df4aa8dc8043451c6791ae9c4cfb26"
+    },
+    "lac_manifest": {
+      "sha256": "cccc45e140259baf2908a64b138ef3fe7b1885b913c905bde21c71aae3ad9043",
+      "bytes": 5556,
+      "entries": 14,
+      "blob": "90ba5c7e824ec94a7ac46743b13b661bd5f0254d"
+    },
+    "verified_lac_payloads": 14,
+    "verified_selected_main_payloads": 8,
+    "design_blob_identity_current": 243,
+    "g1_blob_identity_prior": 66,
+    "tree_counts": [
+      4749,
+      4796
+    ],
+    "all_tree_responses_untruncated": true,
+    "verification_plan_delta": [
+      {
+        "path": "/proposal_revision",
+        "old": "0.2",
+        "new": "0.3"
+      }
+    ],
+    "lac_counts": {
+      "stages": 7,
+      "conditions": 31,
+      "requirements": 10,
+      "test_groups": 19,
+      "profiles": 5,
+      "audit_followups": 5
+    },
+    "status": "SOURCE_PENDING",
+    "reason": "Specified commit object unavailable; remote commit/tree/content corroborated, but exact commit adoption rule not changed by coordinator. Explicit publication identity binding needed. No new ABI or Proposed enablement."
+  },
+  "pr260": {
+    "head": "eacfa043bff29eb21b642c624222e3365fb956cc",
+    "merge": "eac6309afe0913f7503bc811ba0d6aeb98d3ad5d",
+    "tree": "9e16245b7b9038bd84a070a370421b02a1496dc2",
+    "push_run": 47719221149,
+    "pr_run": 47719225372,
+    "jobs": {
+      "host": {
+        "id": 146302685980,
+        "chars": 745909,
+        "conclusion": "success",
+        "focused_tests": 14
+      },
+      "native": {
+        "id": 146302685743,
+        "chars": 57990,
+        "conclusion": "success"
+      },
+      "reference": {
+        "id": 146303484714,
+        "chars": 1242311,
+        "conclusion": "success",
+        "native_acceptance_status": "NOT_RUN",
+        "full_a06_verified": false
+      }
+    },
+    "all_six_success": true,
+    "source": {
+      "space_blob": "dd04626888951ccdb8cd9fe341e4ee1d3c37430b",
+      "caller_blob": "474d8572b315d4a2b6fb9e93fefab9566ae45d7f",
+      "space_lines": "619-775",
+      "caller_lines": "501-539"
+    },
+    "finding": "Caller still uses unmap_table_run(...).map_err(...) and discards cleared_pages; new unmap_range_report max_scan_pages guard not connected there. Saturating elapsed measurement is not cumulative admission or recovery budget proof. Local observation only; no new defect verdict.",
+    "status": "HOLD",
+    "remaining": "Owner contract review, production custody, admitted scan/time bound across retries, actual release/stop evidence per scope"
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "integrated_candidate_only": 55,
+    "parked_pending_v302_review": 19,
+    "superseded": 8,
+    "other_parked": 4,
+    "conditional": 4,
+    "new_effective_dispatch": 0,
+    "private_candidate_refs": 215
+  },
+  "l1_new": 0,
+  "l2_new": 0,
+  "l3_new": 0,
+  "public_writes": 0,
+  "limitations": [
+    "No new Rust, QEMU, physical tests or complete artifact ZIP download. No DOCX semantic or rendering revalidation.",
+    "Full main manifest 175 entries not independently rehashed this round; selected 8 and all 14 LAC payloads hashed. First combined batch hit connector call limit; individual smaller batches completed the recorded checks.",
+    "Specialist reports may be truncated and not independently consumed unless explicitly recorded.",
+    "No full per-stage remote checkpoints; final observation only."
+  ]
+}
