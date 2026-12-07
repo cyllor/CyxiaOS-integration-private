@@ -1,0 +1,34 @@
+{
+  "package": "R214-MAIN-AP-GDT-ACCESSED-01",
+  "run": "b757eaea-5ea4-8326-a485-b8960e307ce4",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "old_pr": "3217d2494981f2d7cc268247494abc4b52d99066",
+  "current_l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "old_pr_tree": "9234cef65d998b18648b6fc3f3aa6e6d3edabe54",
+  "l1_tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "file": "crates/arch-x86_64/src/ap_entry.S",
+  "before_blob": "c6ac4ba7d3708bb22360ecad50d4771cb0fe56b3",
+  "after_blob_expected": "79e010bfa6712b896733e362d55ac0c2860451d1",
+  "patch_sha256": "e413f60a5287ace3bafdcef102c522a0300826e2147d8ab1168eb92f1bf3fb3a",
+  "patch_bytes": 601,
+  "local_zip_sha256": "c736171ddefb96869c0ea7918cfe83b13976173166fb303105bb146dbd7e0766",
+  "local_zip_bytes": 10667,
+  "checks": {
+    "red": {
+      "pass": 14,
+      "total": 18,
+      "exit": 1
+    },
+    "green": {
+      "pass": 18,
+      "total": 18,
+      "exit": 0
+    },
+    "patch_replay_exit": 0
+  },
+  "historical_archive": "3ff73835cde66147255e9e9436fc19a2f07fd567def2136d837df68e939f113d",
+  "formal_verdict": false,
+  "actual_qemu": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "purpose": "Update existing candidate only, preserve old candidate and current L1 as parents, no merge into L1."
+}
