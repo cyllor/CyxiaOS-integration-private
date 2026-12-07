@@ -1,0 +1,26 @@
+{
+  "run": 47906747647,
+  "attempt": 1,
+  "checkout": "b69eef0299bb94b43930845d1e820a45679fdeab",
+  "tree": "90464989411618b4af2edc5f7a36ec287cc48fc3",
+  "host": {
+    "job": 146933166661,
+    "conclusion": "failure",
+    "exit_code": 2
+  },
+  "native": {
+    "job": 146933166821,
+    "conclusion": "success",
+    "artifact": {
+      "id": 16098679739,
+      "bytes": 818469,
+      "digest": "sha256:1703547dffaae494a465258764f26537e45a612c248def9b6fe7284ab73bb25e",
+      "independent_download": false
+    }
+  },
+  "reference": {
+    "job": 146934972574,
+    "status": "in_progress"
+  },
+  "formal_verdict": false
+}
