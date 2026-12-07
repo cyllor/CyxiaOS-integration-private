@@ -1,0 +1,156 @@
+{
+  "round": "R198",
+  "run_id": "1c483172-be74-8328-b16f-04f9e7e2add9",
+  "previous": {
+    "round": "R197",
+    "commit": "5fb9884e42612a5daf93c4ab02379ba401ff6fbc",
+    "blob": "2b240bf4da6a65f7a06a0321a4fee3354e368a8d"
+  },
+  "scope": "Local R48 test harness dependency repair, preparation-only verification; no product or dispatch authorization",
+  "branches": {
+    "l1": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "l1_tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "first_last_match": true,
+    "tree_entries": 4796
+  },
+  "design": {
+    "effective": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+    "f07_sha256": "f5ba0def57fbea6c855b866826d78f04cda6cf5ad8a9324f793fe31ee4df62a7",
+    "f15_sha256": "c5566fb04a12d02bc87a757f7efc537cd0a4db21c7b64734659d1f74e9416b69",
+    "linux_requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "requested_commit_http": 422,
+    "observed_mapping_prior": "8e24c45f6afbfc95074de69452a0d0e40c7eaaa6",
+    "status": "SOURCE_PENDING",
+    "reason": "exact requested commit unavailable; no new adoption authority"
+  },
+  "candidate": {
+    "package": "R198-MAIN-R48-HARNESS-DEPENDENCY-01",
+    "prior_dependency": "R48-SINGLE-TCP-CHECKPOINT-PORT-01",
+    "dependent": "R157-NET-V302-TCP-RETIREMENT-PORT-01",
+    "file": "tests/host/test_network_piece_trace.py",
+    "preimage": "bdecddea21e1ba620e4dc5deb123ae796538f270",
+    "postimage": "19f4586a3cb846216105dec5b198131166e0e65d",
+    "root_manifest": "9818d9aee12c16e1af74d728019664e3b3c9cf6d",
+    "driver_manifest": "9fcb2c959c24aa16b463a0d829d006b5363d0fb7",
+    "contracts_manifest": "fad567100773d7bc22889b8aec1e1846b4da5bb5",
+    "patch": {
+      "bytes": 2714,
+      "sha256": "d39be4c964fef7ce5c07c0e335fc5d972481479d38b4a16d7c57536d515874eb",
+      "commit": "90cbb583082015266c77379bed9d4eb49fb35f36",
+      "blob": "2a84ebcba432733e138326b641b629cf8875cce7",
+      "path": "r48-harness.diff"
+    },
+    "raw": {
+      "encoding": "base64 ZIP (single complete block, verified decoded length and sha256)",
+      "encoded_bytes": 4248,
+      "encoded_sha256": "26e3738085e588738f23777b770fbb00806ecaa27034a5da50f56fe219ce5fdc",
+      "decoded_bytes": 3184,
+      "decoded_sha256": "77310d1ae72d1c68c6482b17c1df405b7640824195b4957d2223ec9af3deb5e9",
+      "commit": "04f385bfcaef763c9a46b30b45e6e9e3be46bde1",
+      "blob": "dac9b600324c05f4e2ac59a99ff39ecf16278eca",
+      "path": "host-preparation-raw.zip.b64",
+      "members": {
+        "test_preparation_py": {
+          "bytes": 3981,
+          "sha256": "58161799623067b1e35f0c8a61fd323547345ab8de0970f1851872c11c972ca2"
+        },
+        "red_log": {
+          "bytes": 7240,
+          "sha256": "24a0ff747bc3acba04930458c5ef42a38284912d6a4c330ebad2291947444bbc"
+        },
+        "green_log": {
+          "bytes": 507,
+          "sha256": "a6d7201db3393c144bd0c4506206d7ea180e74b2c807ad4688b787bb5dd195fc"
+        }
+      }
+    },
+    "test": {
+      "python": "3.13.5",
+      "git": "2.47.3",
+      "red": {
+        "command": "python test_preparation.py old",
+        "pass": 0,
+        "fail": 3,
+        "exit_code": 1
+      },
+      "green": {
+        "command": "python test_preparation.py new",
+        "pass": 3,
+        "fail": 0,
+        "exit_code": 0
+      },
+      "apply_check": {
+        "command": "git apply --check ../r48-harness.diff (old dir)",
+        "exit_code": 0
+      },
+      "embedded_rust_tests_unchanged": 3,
+      "tcp_method_ast_unchanged": true,
+      "proof_class": "HOST_PYTHON_PREPARATION_DIAGNOSTIC_ONLY",
+      "rust": "NOT_RUN",
+      "qemu": "NOT_RUN",
+      "physical": "NOT_RUN",
+      "note": "Synthetic Rust fixture, subprocess intercepted and stopped before cargo. No Rust success simulated."
+    },
+    "local_zip": {
+      "bytes": 13401,
+      "sha256": "293988a027f22ac33a34bb14f50f1b2d7103f2256fb39c19f51a039049863377",
+      "verified_payloads": 11
+    },
+    "status": "LOCAL_CANDIDATE_ONLY",
+    "workflow_conflict": "Current V302 host enumeration omits test_network_piece_trace; PR250 also changes .github/workflows/v0302-development.yml. Coordinate existing owner before CI wiring; no competing write.",
+    "next": "Run exact full R48 with verified toolchain and complete source, preserve failures, then coordinate CI and ledger; do not activate R157 until approved profile, owner, original dependency evidence and all gates."
+  },
+  "ci": {
+    "main": {
+      "id": 47688065430,
+      "conclusion": "3/3 success"
+    },
+    "pr256": {
+      "id": 47713184765,
+      "conclusion": "3/3 success",
+      "hold": "AR04 directed native proof"
+    },
+    "pr260": {
+      "id": 47719225372,
+      "conclusion": "3/3 success",
+      "hold": "owner/caller custody, scan budget"
+    },
+    "pr271": {
+      "id": 47700772553,
+      "conclusion": "2/3; reference failure",
+      "hold": "ARM stop"
+    }
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "private_candidate_refs": 215,
+    "new_effective_dispatch": 0,
+    "r157_r164_refs": 0
+  },
+  "task_observations": {
+    "enabled": 15,
+    "specialists_latest_run_completed": 13,
+    "specialists_in_progress": 1,
+    "report_truncation": true
+  },
+  "server_rules": {
+    "single_writer": "disabled",
+    "v301": "active",
+    "v030": "active",
+    "legacy_branch_protection_query_http": 403
+  },
+  "l1_new": 0,
+  "l2_new": 0,
+  "l3_new": 0,
+  "public_writes": 0,
+  "limits": [
+    "No local rust/cargo/qemu. No native or physical runs. No new DOCX parse. No full latest artifact downloads. Specialist results are reports unless independently consumed.",
+    "Full new source manifest not rehashed; no alternative source adopted.",
+    "No authoritative ledger mutation; no new dispatch. Only final private checkpoint and two raw evidence objects saved; no complete per-stage checkpoint series."
+  ]
+}
