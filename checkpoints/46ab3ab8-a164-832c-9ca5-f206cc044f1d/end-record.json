@@ -1,0 +1,107 @@
+{
+  "package_id": "R218-MAIN-PR274-FULL-ACTIVE-MAPPING-AUDIT-01",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": "681a26b97527348e60e53641caaa1c49514678b3 HTTP 404",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "historical_line": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "previous_checkpoint": "9888c9925f6f17f50fddf9ed7787a213e18caeae",
+  "candidate": {
+    "head": "3e831443872b157a1cd8528700bafd598c1fe670",
+    "merge": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+    "tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+    "draft": true,
+    "gate": "HOLD"
+  },
+  "ci": {
+    "run_id": 47917977009,
+    "attempt": 1,
+    "conclusion": "success",
+    "jobs": {
+      "host": 146972989280,
+      "native": 146972988691,
+      "reference": 146974470846
+    },
+    "logs_chars": {
+      "host": 744188,
+      "native": 57988,
+      "reference": 1154087
+    },
+    "host_test_occurrences": {
+      "passed": 3358,
+      "failed": 0,
+      "ignored": 1,
+      "summary_lines": 283
+    },
+    "reference_artifact": {
+      "id": 16104067549,
+      "bytes": 2130772,
+      "sha256": "0e6fe8f68ac981f64fd20d2c04d13d52c8bee11ef03c43397f473af9095d4341",
+      "crc_members": 1395
+    },
+    "capture_step": "Collect paused x86 AP paging structures (development evidence)",
+    "full_a06_verified": false,
+    "native_acceptance_status": "NOT_RUN"
+  },
+  "audit": {
+    "command": "python /mnt/data/R218/audit_active_root.py",
+    "exit_code": 0,
+    "script_sha256": "935c53d44b8e36c187df3224cfddac3322bde5fed6f7596249b8bdde6ab3e8f0",
+    "result_sha256": "4eb2e9a0a40459a2789ef7b67b41d9e862bb93ccb211ad63a7ba15536d8c437d",
+    "capture_replay": {
+      "command": "python /mnt/data/R218/audit_capture.py /mnt/data/R218-reference.zip",
+      "exit_code": 0,
+      "script_sha256": "cbbbe8ca24bd0ba2f9f4e1e74ae690c3e682b6ec41d48c53c87f1ba1dc2ca08f",
+      "result_sha256": "8abdb6a741818036ee439cbaca6edcbe612535d100f7638237a622a4c6fe5953",
+      "qmp_requests": 1057,
+      "page_pairs": 519
+    },
+    "roots": 1,
+    "cpus": 4,
+    "table_pages": 519,
+    "cross_run_identical_pages": 519,
+    "leaf_count": 262645,
+    "physical_wx_overlap_bytes": 0,
+    "offline_negative_wx_overlap_bytes": 4096,
+    "user_accessible_leaves": 0,
+    "global_leaves": 0,
+    "pge_enabled_cpus": 0,
+    "writable_mapped_table_pages": 519,
+    "direct_map_above_configured_guest_ram_bytes": 805306368,
+    "range": [
+      "0x10000000",
+      "0x40000000"
+    ],
+    "formal_verdict": false
+  },
+  "findings": [
+    {
+      "scope": "existing x86 reference kernel direct map",
+      "source_blobs": {
+        "runtime": "69148c202a2ab1e5177282d0fc4eccfad19074da",
+        "space": "dc72ff3399a9f1822d8d51c8ee04b4376076c7d3",
+        "base_kernel_space": "55104bc5bd514e80d00041c2feb79f6369fdf9c1",
+        "candidate_kernel_space": "d2f9a1880598d4f5ac3030d4ec3055d45ed457af"
+      },
+      "design": "F01 line 139; F03 lines 38,128,152,154",
+      "observation": "All 519 active table physical frames have writable mappings, and 768 MiB direct map exceeds configured 256 MiB RAM; preexisting layout/limit issue, not evidence of actual unauthorized access or newly introduced PR regression.",
+      "next": "HAL/physical-page/F13 coordinate map qualification and table write-window lifetime under existing ledger; confirm full physical memory map, actual ownership and permissions; runtime negative on reserved trampoline and post-startup retirement separately."
+    }
+  ],
+  "intake": {
+    "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+    "schema_blob": "3a1ef980912685b19a04b8834ddbdfb1ceea39f7",
+    "new_dispatches": 0,
+    "notes": "All 14 specialist reports read as summaries; some truncated. Network reports reusable workflow; no new validated input or patch consumed."
+  },
+  "L1_merged": 0,
+  "L2_merged": 0,
+  "L3_closed": 0,
+  "new_ci_triggered": 0,
+  "limitations": [
+    "No new Guest trigger this round: previously triggered corrected tree completed; no repeat of same input.",
+    "No runtime permission API, inactive root, TLB retirement or physical proof.",
+    "Local audit files not fully mirrored in private repo; checkpoint stores identities and results.",
+    "No public writes, authorization changes, or schedule changes."
+  ]
+}
