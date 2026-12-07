@@ -1,0 +1,44 @@
+{
+  "stage": "PRE_WRITE",
+  "run_id": "1c7b1a93-661c-832b-859e-ec66ce1d895f",
+  "package_id": "R209-MAIN-X86-AP-TRAMPOLINE-ALIAS-01",
+  "repository": "cyllor/CyxiaOS",
+  "base": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+  "base_tree": "20b4f7c364469a2c24fd60b5215dea699f935198",
+  "target": "work/v0302-unified-cpu-refactor",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F01 S3/S4 and kernel W^X",
+    "F03 SEC-M15"
+  ],
+  "file": "crates/arch-x86_64/src/kernel_space.rs",
+  "preimage_blob": "55104bc5bd514e80d00041c2feb79f6369fdf9c1",
+  "postimage_blob": "d2f9a1880598d4f5ac3030d4ec3055d45ed457af",
+  "patch_bytes": 1269,
+  "patch_sha256": "30dd682a9ba6c62d97f7f07b8c091f3f23046eb26f6305d0c6eaa06d3291f8c1",
+  "patch": "--- a/crates/arch-x86_64/src/kernel_space.rs\n+++ b/crates/arch-x86_64/src/kernel_space.rs\n@@ -69,6 +69,10 @@\n                         .any(|&(a, b)| (a..b).contains(&address))\n                 {\n                     0\n+                } else if address == crate::ap_boot::TRAMPOLINE_PHYSICAL {\n+                    // The low AP startup mapping is RX after the boot copy.\n+                    // Its high direct alias must never remain writable.\n+                    address | P | NX\n                 } else if (layout.text.0..layout.text.1).contains(&address) {\n                     address | P\n                 } else if (layout.rodata.0..layout.rodata.1).contains(&address) {\n@@ -113,7 +117,11 @@\n /// Caller owns the frame and prevents all user/reference reuse until its real\n /// cross-CPU invalidation completes. Only an existing normal RAM alias changes.\n pub unsafe fn set_direct_permissions(physical: u64, writable: bool) -> Result<(), Error> {\n-    if physical == 0 || physical >= RUNTIME_RAM_BYTES || physical % 4096 != 0 {\n+    if physical == 0\n+        || physical == crate::ap_boot::TRAMPOLINE_PHYSICAL\n+        || physical >= RUNTIME_RAM_BYTES\n+        || physical % 4096 != 0\n+    {\n         return Err(Error::Address);\n     }\n     let entry = unsafe {\n",
+  "static_reconstruction": {
+    "old": 10,
+    "new": 14,
+    "total": 14,
+    "exit_code": 0,
+    "leaf_pages": 262144,
+    "changed": [
+      "0x7000"
+    ],
+    "low_pte": "0x7001",
+    "old_high_pte": "0x8000000000007003",
+    "new_high_pte": "0x8000000000007001",
+    "guard_pages": 12,
+    "artifact_ids": [
+      16056586171,
+      16054939652
+    ],
+    "elf_sha256": "b1ff3081a4b622c9ff04b8cccb03fdea5124d38a2396ee8fa59dd92ae2806d50",
+    "audit_json_sha256": "57340a937b8ea834e06efd1503a700b22b5ea495d28872ba8c610f747ed2a119"
+  },
+  "rust_build": "NOT_RUN",
+  "runtime_page_table_walk": "NOT_RUN",
+  "formal_verdict": false,
+  "planned": "independent one-file draft candidate; no merge until real build/runtime and applicable checks; no new dispatch or ABI; existing PR 250 unaffected until base integration"
+}
