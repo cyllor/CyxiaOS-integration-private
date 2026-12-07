@@ -1,0 +1,19 @@
+{
+  "records": 10,
+  "end_missing": 3,
+  "cases": 44,
+  "old_correct": 6,
+  "strict_correct": 44,
+  "fragment_cases": 96,
+  "old_early": 12
+}
+pr 1 8308 LF-end False report-end-line False stderr-signal-15 True
+pr 2 8677 LF-end True report-end-line True stderr-signal-15 True
+pr 4 9254 LF-end False report-end-line True stderr-signal-15 True
+pr cold-reboot 1195 LF-end False report-end-line None stderr-signal-15 True
+pr corrupt-reboot 1166 LF-end False report-end-line None stderr-signal-15 True
+push 1 8307 LF-end False report-end-line False stderr-signal-15 True
+push 2 8675 LF-end False report-end-line False stderr-signal-15 True
+push 4 9251 LF-end True report-end-line True stderr-signal-15 True
+push cold-reboot 1195 LF-end False report-end-line None stderr-signal-15 True
+push corrupt-reboot 1165 LF-end False report-end-line None stderr-signal-15 True
