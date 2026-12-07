@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "exact_remote_before_blob": true,
+    "historical_archive_digest": true,
+    "historical_archive_crc": true,
+    "source_manifest_binding": true,
+    "historical_elf_digest": true,
+    "historical_boot_unique_ap_image": true,
+    "original_assembly_matches_historical_image": true,
+    "image_size_unchanged": true,
+    "all_symbol_offsets_unchanged": true,
+    "gdt_and_gdtr_offsets_match_elf": true,
+    "gdtr_unchanged": true,
+    "all_code_and_non_gdt_bytes_unchanged": true,
+    "null_descriptor_preserved": true,
+    "other_descriptor_bits_unchanged": true,
+    "code32_accessed_preset": false,
+    "data_accessed_preset": false,
+    "code64_accessed_preset": false,
+    "changes_exactly_three_access_bytes": false
+  },
+  "passed": 14,
+  "total": 18,
+  "info": {
+    "source_before_sha256": "331ece89afbb3cce59c22cf1b068f12debce6c27a065cec931594cc31e6b755a",
+    "source_under_test_sha256": "331ece89afbb3cce59c22cf1b068f12debce6c27a065cec931594cc31e6b755a",
+    "source_under_test_blob": "c6ac4ba7d3708bb22360ecad50d4771cb0fe56b3",
+    "before_image_sha256": "af54f4a16c91ad58a0fa93c889821bdaf712f839b271e43853fc892c81e366d3",
+    "image_sha256": "af54f4a16c91ad58a0fa93c889821bdaf712f839b271e43853fc892c81e366d3",
+    "old_gdt": [
+      "0000000000000000",
+      "00cf9a000000ffff",
+      "00cf92000000ffff",
+      "00af9a000000ffff"
+    ],
+    "new_gdt": [
+      "0000000000000000",
+      "00cf9a000000ffff",
+      "00cf92000000ffff",
+      "00af9a000000ffff"
+    ],
+    "changed_offsets_zero_based": [],
+    "boot_offset": 364752,
+    "gdt_offset": 240,
+    "gdtr_offset": 272,
+    "image_bytes": 278
+  },
+  "scope": "HOST_ASSEMBLY_BYTE_DIAGNOSTIC",
+  "formal_verdict": false,
+  "qemu": "NOT_RUN",
+  "physical": "NOT_RUN"
+}
