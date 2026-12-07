@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R219-PHYS-AP-1024-ACTIVE-ROOT-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "3e831443872b157a1cd8528700bafd598c1fe670",
+  "checkout_sha": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+  "source_tree_sha": "58b8e6bd23b877db26577218b3b406ea438904c8",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F03 SEC-M15: RX kernel pages have no writable physical alias",
+    "F03 SEC-M14: physical reuse and ACK remain separate",
+    "F15 evidence classification; development evidence only"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "ap1024-build",
+      "argv": [
+        "bash",
+        "-euc",
+        "test \"$(git rev-parse HEAD)\" = 6a5d74d5877caaba7731b51dbe1fdcdadf95556c; test \"$(git rev-parse HEAD^{tree})\" = 58b8e6bd23b877db26577218b3b406ea438904c8; mkdir -p artifacts/r219-phys-ap1024; rustc -Vv; cargo -V; CYXIA_CONTROL_PLANE=off python3 -B tools/os_x86.py build --graphics --profile release --output artifacts/r219-phys-ap1024/build"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release; graphics; control plane OFF",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1320,
+      "assertions": [
+        "Coordinator deduplicate first; reuse verified identical exact-source OFF build if available, with original bytes and receipts; do not use a build from another tree.",
+        "Bind exact checkout/tree and locked Rust/Cargo 1.95.0, preserve full compiler commands, build log, boot.bin, kernel.elf and manifest SHA-256. No production patch or formal verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "ap1024-paused-active-root",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import sys; exec('\\n'.join(sys.argv[1:]))",
+        "import sys, os, subprocess, textwrap, json, struct, hashlib\nfrom pathlib import Path\ndef git(*a): return subprocess.check_output(['git',*a],text=True).strip()\nassert git('rev-parse','HEAD')=='6a5d74d5877caaba7731b51dbe1fdcdadf95556c'\nassert git('rev-parse','HEAD^{tree}')=='58b8e6bd23b877db26577218b3b406ea438904c8'\nassert os.environ['GITHUB_SHA']==git('rev-parse','HEAD')\nqsrc=Path(os.environ['RUNNER_TEMP'])/'qemu-source'\nassert git('-C',str(qsrc),'rev-parse','HEAD')=='f8ed81651e61d9c2166df6121ce2af0f44f06b3e'\nsubprocess.run(['sha256sum','-c','artifacts/v0302-registers/qemu-x86.sha256'],check=True)\nos.environ['CYXIA_PINNED_QEMU_FIRMWARE']=str(qsrc/'pc-bios')\nsys.path.insert(0,str(Path('tools').resolve()))\nraw=Path('.github/workflows/v0302-development.yml').read_text()\nraw=raw.split('      - name: Collect paused x86 AP paging structures (development evidence)',1)[1]",
+        "code=textwrap.dedent(raw.split(\"          PYTHONPATH=tools python3 -B - <<'PY'\\n\",1)[1].split(\"\\n          PY\\n\",1)[0])\ndef change(a,b):\n global code\n assert code.count(a)==1,a\n code=code.replace(a,b,1)\nchange('import os_x86\\n','import os_x86\\nlaunch_original=os_x86.launch_argv\\ndef launch_1024(*args,**kwargs):\\n    assert kwargs.pop(\"ram_mib\")==256\\n    return launch_original(*args,ram_mib=1024,**kwargs)\\nos_x86.launch_argv=launch_1024\\n')\nchange('ram_bytes=256*1024*1024','ram_bytes=1024*1024*1024')\nchange('artifacts/v0302-registers/ap-alias-capture','artifacts/r219-phys-ap1024/capture')\nchange('artifacts/v0302-registers/cdcf/x86-off/build','artifacts/r219-phys-ap1024/build')\nexec(compile(code,'exact-workflow-derived-capture','exec'),{})\n",
+        "out=Path('artifacts/r219-phys-ap1024/capture')\ndef load(name): return json.loads((out/name).read_text())\nr=load('capture-receipt.json'); b=load('before.json'); a=load('after.json')\nassert r['status']=='CAPTURED' and r['ram_bytes']==1024*1024*1024 and r['formal_verdict'] is False\nargv=load('guest/argv.json'); assert argv[argv.index('-m')+1]=='1024M'\nassert b==a and b['state']['status']=='paused' and b['state']['running'] is False\nassert sorted(x['cpu_index'] for x in b['registers'])==list(range(4))\nwidth=load('physical-width-observations.json')\nassert sorted(x['cpu_index'] for x in width)==list(range(4)) and all(x['value']==40 for x in width)\nserial=(out/'guest/serial.raw').read_bytes()\nassert b'CYXIA_CONTROL_PLANE enabled=false attachment=absent' in serial\nmask=((1<<40)-1)&~4095\ntables={}\nfor k,digest in r['page_sha256'].items():\n pa=int(k,16); t=(out/f'table-{pa:016x}.bin').read_bytes()\n assert len(t)==4096",
+        " assert t==(out/f'recheck-{pa:016x}.bin').read_bytes() and hashlib.sha256(t).hexdigest()==digest\n tables[pa]=struct.unpack('<512Q',t)\nroots=set()\nfor c in b['registers']:\n assert c['cr0']&(1<<31) and c['cr0']&(1<<16) and c['cr4']&(1<<5) and not c['cr4']&(1<<12) and c['efer']&(1<<10) and c['efer']&(1<<11)\n roots.add(c['cr3']&mask)\nseen=set(); aliases=set(); visits=0\ndef walk(root,pa,level,va,rw,us,nx,path):\n global visits\n assert pa in tables and pa not in path\n seen.add(pa); visits+=1; assert visits<=8192\n for i,e in enumerate(tables[pa]):\n  if not e&1: continue\n  assert not e&(((1<<52)-1)^((1<<40)-1))\n  shift=12+9*(level-1); v=va+(i<<shift); w=rw and bool(e&2); u=us and bool(e&4); n=nx or bool(e>>63); ps=bool(e&128)\n  assert not(level==4 and ps)",
+        "  if level==1 or (level in (2,3) and ps):\n   size=1<<shift; phys=e&mask\n   if level>1:\n    assert not (phys & (size-1) & ~4096); phys &= ~(size-1)\n   for target in (0x7000,0x8000):\n    if phys<=target<phys+size:\n     addr=v+target-phys; addr=addr|0xffff000000000000 if addr&(1<<47) else addr\n     aliases.add((root,target,addr,w,u,not n,size))\n  else: walk(root,e&mask,level-1,v,w,u,n,path+(pa,))\nfor root in sorted(roots): walk(root,root,4,0,True,True,False,())\nassert seen==set(tables)\nexpected={(root,t,v,w,False,x,4096) for root in roots for t,v,w,x in [(0x7000,0x7000,False,True),(0x7000,0xffff800000007000,False,False),(0x8000,0x8000,True,False),(0x8000,0xffff800000008000,True,False)]}\nassert aliases==expected\nprint(json.dumps({'scope':'1024 MiB paused active roots only','roots':sorted(roots),'table_pages':len(tables),'aliases':sorted(aliases),'formal_verdict':False},indent=2))\n"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release; cold OFF; four vCPU; actual 1024 MiB; pinned QEMU 10.2.2 TCG",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Coordinator review/deduplicate and hold if exact PR274 tree is superseded or equivalent 1024 MiB active-root evidence already exists. Existing 256 MiB runs 47906747647 and 47917977009 are not this fixture.",
+        "Use verified pinned QEMU source and executable digest, reviewed firmware and disposable blank disk; existing native lease. Preserve actual argv, capture receipt, QMP transcript, serial, all tables and rechecks, command exit status and complete log, boot/ELF/build manifest hashes; retain failures and UNKNOWN.",
+        "The existing exact workflow capture is adapted in memory only (RAM, output and build paths); no tracked files or workflow are edited. Require actual -m 1024M, four stopped vCPUs, all physical widths 40, identical before/after state and double reads, complete active-root traversal with ancestor permissions.",
+        "Require each active root to expose AP 0x7000 only as supervisor 4KiB RX low and RO/NX high aliases; mailbox 0x8000 as supervisor RW/NX low/high. Nonactive roots, stale TLB, interface rejection, physical DMA and reclaim remain unproved.",
+        "No new ABI, no formal PASS or physical proof; null exit code until real run. Coordinator owns trigger and actual checkout configuration."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
