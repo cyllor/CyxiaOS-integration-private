@@ -1,0 +1,245 @@
+{
+  "run_id": "bfa9626b-c064-8333-99b3-9ce242e6850b",
+  "phase": "END",
+  "date": "2026-12-07",
+  "previous_checkpoint": "73aaa25589e52f7a86ac3c6ffee7ad428e2a612a",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": "SOURCE_PENDING; exact original commit 404; no new authorization",
+  "main_sha": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+  "historical_sha": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "target_sha": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "pr250": {
+    "old_head": "a5562c982e2e19f401128ef7525fb0ea76f40b31",
+    "old_merge_base": "c25f97c4b210433da404eb2415a05ecbf8168518",
+    "new_head": "bf0e3f8adae835cc018463120264c945bc387d31",
+    "tree": "4ff898d891206cbe57a0fa801c6d4b687ad566a3",
+    "merge_test_sha": "5c2eb6c183ee58e7457ae760cc20a9960f2fb7b9",
+    "changed_paths": 23,
+    "overlap_paths": 4,
+    "reapplied_hunks": 16,
+    "unchanged_candidate_paths": 19,
+    "full_tree_entries": 4800,
+    "full_patch": {
+      "commit": "1c046756ed95f897e3bef4ce2fb1ff3552ff55bd",
+      "blob": "3bf866801d2bca673d867de5350f5f1f40cc8d28",
+      "bytes": 154911,
+      "additions": 2449,
+      "deletions": 301,
+      "hunks": 119,
+      "checks": [
+        {
+          "path": ".github/workflows/v0302-development.yml",
+          "blob": "e4229285553092b3211fc467a30a509cb82e8a23",
+          "additions": 1,
+          "deletions": 0,
+          "hunks": 1,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/src/control_plane/snapshot_store_v3.rs",
+          "blob": "3026b3cc36216e2d5171a6bd4634cb0e23feb8ac",
+          "additions": 123,
+          "deletions": 5,
+          "hunks": 3,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/src/v0301_candidate/page_transfer.rs",
+          "blob": "e8e0b37b857409d3db89e4a6b68288ba8c105c8d",
+          "additions": 20,
+          "deletions": 1,
+          "hunks": 4,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/src/v0301_candidate/quota.rs",
+          "blob": "2d5b8f095ec933055d9ae33380c8d8d668e5322d",
+          "additions": 212,
+          "deletions": 47,
+          "hunks": 20,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/src/v0302/budget.rs",
+          "blob": "b92392b52f5e4703af787a4fe5dc162c047e7f92",
+          "additions": 25,
+          "deletions": 6,
+          "hunks": 7,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/src/v0302/container.rs",
+          "blob": "bb718f44c1f64d41e9dbdc027f355ed2b4e58226",
+          "additions": 121,
+          "deletions": 0,
+          "hunks": 1,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/src/v0302/mod.rs",
+          "blob": "eb4b4d8eb754cacc9a783685f50fb6566f74b05d",
+          "additions": 1,
+          "deletions": 0,
+          "hunks": 1,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/src/v0302/scheduling.rs",
+          "blob": "0d7e3d47b63ed1849f36656d8febd9924ab769b6",
+          "additions": 235,
+          "deletions": 46,
+          "hunks": 4,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/tests/v0301_atomic_admission.rs",
+          "blob": "fd505481b79390eeb1e957e6d212a95f0d1683f2",
+          "additions": 397,
+          "deletions": 22,
+          "hunks": 11,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/tests/v0302_containers.rs",
+          "blob": "4caf06b45fe5a9655d716cdf35f25810ea9926c8",
+          "additions": 257,
+          "deletions": 0,
+          "hunks": 1,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/tests/v0302_cpu.rs",
+          "blob": "3079bc24b5f3ba9151572ee7ebf042c5ba3e5e02",
+          "additions": 298,
+          "deletions": 38,
+          "hunks": 2,
+          "match": true
+        },
+        {
+          "path": "crates/kernel-core/tests/v0302_resources.rs",
+          "blob": "3e9af6c4b1712e640c4ebdc724d2e87bdb64a3e4",
+          "additions": 166,
+          "deletions": 30,
+          "hunks": 19,
+          "match": true
+        },
+        {
+          "path": "kernel/src/arch/aarch64/production/signed_control/native.rs",
+          "blob": "042d1d9792ee8318b7373731fd9fcd540f99a8e5",
+          "additions": 1,
+          "deletions": 2,
+          "hunks": 1,
+          "match": true
+        },
+        {
+          "path": "kernel/src/arch/aarch64/smp.rs",
+          "blob": "f85cd2b26d8b5b2329f40a254cd44018baa2a91e",
+          "additions": 13,
+          "deletions": 3,
+          "hunks": 1,
+          "match": true
+        },
+        {
+          "path": "kernel/src/arch/x86_64/dispatch.rs",
+          "blob": "a01e9eda23e56fd474dd4741daa675ce77b9fe6f",
+          "additions": 133,
+          "deletions": 26,
+          "hunks": 10,
+          "match": true
+        },
+        {
+          "path": "kernel/src/arch/x86_64/runtime.rs",
+          "blob": "01d29ec528777b004473218e883af2cb7ec17239",
+          "additions": 8,
+          "deletions": 0,
+          "hunks": 2,
+          "match": true
+        },
+        {
+          "path": "kernel/src/arch/x86_64/runtime/user_cpus.rs",
+          "blob": "7daf06182f1b4ccaae4ab3adcf5af929796f9f59",
+          "additions": 86,
+          "deletions": 0,
+          "hunks": 1,
+          "match": true
+        },
+        {
+          "path": "kernel/src/desktop/process_arch.rs",
+          "blob": "88bd4b723ec26d3d52abc47077ee2cfd6045f687",
+          "additions": 6,
+          "deletions": 0,
+          "hunks": 1,
+          "match": true
+        },
+        {
+          "path": "kernel/src/desktop/user/parallel.rs",
+          "blob": "8975b29750349f5f67f53fdf3e319d459deaed8e",
+          "additions": 127,
+          "deletions": 18,
+          "hunks": 13,
+          "match": true
+        },
+        {
+          "path": "kernel/src/desktop/user/threads.rs",
+          "blob": "77d8138847f816d0c6882317f69af0a140e9ff7f",
+          "additions": 14,
+          "deletions": 0,
+          "hunks": 3,
+          "match": true
+        },
+        {
+          "path": "tests/host/single_cpu_age_harness.rs",
+          "blob": "aead1bde9dee6631c30da83e31ad46290242decc",
+          "additions": 10,
+          "deletions": 1,
+          "hunks": 5,
+          "match": true
+        },
+        {
+          "path": "tools/test_verify_v0302_x86.py",
+          "blob": "f377a1c1eed14a3824d75cb0724f7001e9f77a9e",
+          "additions": 32,
+          "deletions": 1,
+          "hunks": 2,
+          "match": true
+        },
+        {
+          "path": "tools/verify_v0302_x86.py",
+          "blob": "2dfc3f62a4ccb2d27e5badd0514083357a982ace",
+          "additions": 163,
+          "deletions": 55,
+          "hunks": 6,
+          "match": true
+        }
+      ]
+    },
+    "ci": {
+      "pull_request": 47740086428,
+      "push": 47740083086,
+      "preparation": 47740083077,
+      "preparation_result": "success",
+      "host_and_native": "in_progress",
+      "reference": "not yet observed"
+    },
+    "state": "DRAFT_CANDIDATE_SYNC_ONLY",
+    "remaining": [
+      "actual task migration and original owner stop evidence",
+      "cross-CPU actual billing",
+      "container/VM/dual-brain isolation",
+      "signed FILE_AUTH and user FSYNC",
+      "formal contract and original evidence gates"
+    ]
+  },
+  "stop_verifier": {
+    "patch_checkpoint": "73aaa25589e52f7a86ac3c6ffee7ad428e2a612a",
+    "red": 242,
+    "green": 792,
+    "total": 792,
+    "wrong_duplicate": 352,
+    "wrong_mmio": 198,
+    "hold": true
+  },
+  "l1_merged": 0,
+  "l2_merged": 0,
+  "l3_closed": 0
+}
