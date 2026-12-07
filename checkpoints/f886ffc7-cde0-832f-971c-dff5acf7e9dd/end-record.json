@@ -1,0 +1,86 @@
+{
+  "package_id": "R213-MAIN-AP-QMP-CAPTURE-ADAPTER-01",
+  "stage": "END",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source": {
+    "l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "l1_tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "requested_error": "HTTP 404",
+    "source_adoption": "SOURCE_PENDING",
+    "prior_publication": "8e24c45f6afbfc95074de69452a0d0e40c7eaaa6",
+    "prior_checkpoint": "c60d22f950647d8caf595ff6ad0e90e69483f941"
+  },
+  "candidate": {
+    "pr": 274,
+    "head": "3217d2494981f2d7cc268247494abc4b52d99066",
+    "tree": "9234cef65d998b18648b6fc3f3aa6e6d3edabe54",
+    "kernel_space_blob": "d2f9a1880598d4f5ac3030d4ec3055d45ed457af",
+    "status": "HOLD",
+    "old_ci": 47826775498
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "new_effective_dispatches": 0
+  },
+  "historical_qmp": {
+    "archive_sha256": "3ff73835cde66147255e9e9436fc19a2f07fd567def2136d837df68e939f113d",
+    "qmp_files": 13,
+    "info_registers_requests": 0,
+    "pmemsave_requests": 0
+  },
+  "new_adapter": {
+    "class": "HOST_SYNTHETIC_SOCKET_FIXTURE_ONLY",
+    "command": "python -m unittest -v test_capture_ap_alias test_ap_alias_walk",
+    "exit_code": 0,
+    "new_tests": 18,
+    "replayed_old_tests": 18,
+    "offline_replay": [
+      {
+        "status": "PASS",
+        "exit": 0
+      },
+      {
+        "status": "FAIL",
+        "exit": 1
+      }
+    ],
+    "changed_page_status": "UNKNOWN",
+    "new_source_archive": {
+      "commit": "24ac963463d959cea40a183e1bb365d96f696189",
+      "blob": "5c15ff3dcd467db2c0e1789e96e589e8dec344d9",
+      "base64_bytes": 7640,
+      "decoded_bytes": 5728,
+      "sha256": "8e3fa8c422c98b63757ba500f8fdeb6cc878a1c35b7269bd03fdeb8bda9d81a3"
+    },
+    "test_log": {
+      "commit": "b4632ba4645e1383c29339f7e4a5443d11a361f7",
+      "blob": "dbd3d8443bff4c4247e457de400260709c41811f",
+      "bytes": 2811,
+      "sha256": "7b8e6d0495ea2ccde57c51a10a4e6f125415a34a76437e230ddaaf3fdda4547a"
+    },
+    "local_archive": {
+      "bytes": 33623,
+      "sha256": "8c21f72c3a1b3eb57bcd1b1e9a25d2c7af4ccad7e66bfa7e23cccc2ac0fab2e7",
+      "payloads": 56
+    }
+  },
+  "actual_qemu": "NOT_RUN",
+  "permission_api": "NOT_RUN",
+  "tlb_retirement": "NOT_RUN",
+  "formal_verdicts": 0,
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "public_writes": 0,
+  "limitations": [
+    "No Rust/Cargo/QEMU on PATH; QMP peer synthetic, not a new native run.",
+    "External physical width, executable identity, boot receipt, exclusive monitor and RAM quiescence are unverified profile inputs; repeated reads cannot prove atomicity or TLB retirement.",
+    "Complete local archive and previous offline walker not mirrored in this checkpoint; new source and actual test log read back exactly.",
+    "No full DOCX review, no queue oldest age, no effective dispatch change."
+  ]
+}
