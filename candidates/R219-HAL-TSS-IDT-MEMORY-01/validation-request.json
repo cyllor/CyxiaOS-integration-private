@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R219-HAL-TSS-IDT-MEMORY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "3e831443872b157a1cd8528700bafd598c1fe670",
+  "checkout_sha": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+  "source_tree_sha": "58b8e6bd23b877db26577218b3b406ea438904c8",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F01 S3/S4; startup and per-CPU exception tables",
+    "F15 A01/A04; development evidence only"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/capture_tables.py",
+      "bytes": 8239,
+      "sha256": "47cc66070f58aef19a27d4ba29fa50ce42434a9b8df394bb8a6a3e0cdf976621"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "TABLE-JUDGE-CONTROLS",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/capture_tables.py",
+        "--build",
+        "artifacts/v0302-registers/cdcf/x86-off/build",
+        "--selftest"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 60,
+      "assertions": [
+        "Four synthetic valid table images accepted and 36 single-bit mutations rejected; not actual Guest evidence."
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release; OFF; qemu64; 4 vCPU; 256 MiB; pinned TCG multi",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "PAUSED-TABLE-MEMORY",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/capture_tables.py",
+        "--build",
+        "artifacts/v0302-registers/cdcf/x86-off/build",
+        "--output",
+        "artifacts/v0302-registers/hal-table-memory"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 180,
+      "assertions": [
+        "Stage reviewed input at inputs/capture_tables.py in exact checkout; use existing locked OFF release build and pinned QEMU and firmware; fail closed on binary mismatch.",
+        "Use disposable blank disk and four CPU paused reference Guest, only read four fixed linked table objects, two captures each (17024 bytes per pass).",
+        "GDTR/IDTR/TR base and limits match each CPU expected object; memory TSS descriptor base/limit/type matches expected busy TSS, TR cached base/limit; do not assert cached busy bit.",
+        "RSP0/IST1, I/O map offset, remaining TSS fields and all 1024 IDT entries match exact ELF/source-derived targets, selector, DPL and IST.",
+        "Preserve raw QMP/UART, register snapshots, both object captures and receipt; no exception execution, TLB retirement, Linux ABI or formal verdict implied."
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release; OFF; qemu64; 4 vCPU; 256 MiB; pinned TCG multi",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
