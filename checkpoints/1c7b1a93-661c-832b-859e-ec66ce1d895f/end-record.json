@@ -1,0 +1,100 @@
+{
+  "stage": "END",
+  "package_id": "R209-MAIN-X86-AP-TRAMPOLINE-ALIAS-01",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "actual_http": 404,
+    "state": "SOURCE_PENDING"
+  },
+  "heads": [
+    {
+      "branch": "work/v0302-unified-cpu-refactor",
+      "sha": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567"
+    },
+    {
+      "branch": "work/v0301-refactor-r01",
+      "sha": "457fe3f2ac32dcaa4c194e4d40426284def83d39"
+    },
+    {
+      "branch": "CyxiaOS-V0.30",
+      "sha": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+    }
+  ],
+  "pr274": {
+    "head": "3217d2494981f2d7cc268247494abc4b52d99066",
+    "base": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+    "tree": "9234cef65d998b18648b6fc3f3aa6e6d3edabe54",
+    "merge_commit": "a0371b3617fbbf020b1b954312757eda83d2ec7b",
+    "draft": true,
+    "mergeable": true,
+    "run": 47826775498,
+    "jobs": [
+      {
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 146655028791
+      },
+      {
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146655029180
+      },
+      {
+        "name": "reference-registers",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 146656237729
+      }
+    ]
+  },
+  "pr250": {
+    "head": "6f481601c21b2165b6f2ac08d2a450ad01ad83a3",
+    "tree": "ad025dbc3f555d436a575893d5ef6386756454ec",
+    "prior_ci": "6/6 confirmed",
+    "hold": true,
+    "r208_private_replay": {
+      "old": "76/286",
+      "old_exit": 1,
+      "new": "286/286",
+      "new_exit": 0,
+      "unit": "16/16",
+      "unit_exit": 0,
+      "patch_blob": "1b5bdacc580ffee182d5895ddca8bf6fbc1e9eb6",
+      "not_applied_to_remote": true
+    }
+  },
+  "evidence": {
+    "prewrite": "d080ef07cf4129b2279f2fee70770d7b23bf5ba6",
+    "patch_sha256": "30dd682a9ba6c62d97f7f07b8c091f3f23046eb26f6305d0c6eaa06d3291f8c1",
+    "audit_log_commit": "022ac5b273f693672019b9a71242b0740ffe4a23",
+    "audit_log_blob": "25ad741df6043b04814b990eae821d72e5a6de3e",
+    "audit_script_commit": "211ad15ae4fa9c2ce860a74817dda1c743c5326b",
+    "audit_script_blob": "9f62cf17cb8e7aeb473d3053cb1b7d3276550b5f",
+    "local_archive": {
+      "bytes": 12771,
+      "sha256": "0bc703f18e2f37587de5fb4d1587e01c9acb33425253804b79f48beba8b715d7"
+    },
+    "static_reconstruction": "10/14 -> 14/14; 262144 modeled leaves; 1 changed"
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "new_dispatches": 0
+  },
+  "l1_new_merges": 0,
+  "l2_new_merges": 0,
+  "l3_new_closures": 0,
+  "formal_verdict": false,
+  "missing": [
+    "new Rust build",
+    "actual live page-table walk and AP startup regression",
+    "all root alias / stale TLB and recovery proof",
+    "G0/G1 formal closure",
+    "complete private evidence mirror and queue age",
+    "R208 private terminal patch not yet published"
+  ]
+}
