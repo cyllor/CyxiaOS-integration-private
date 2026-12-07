@@ -1,0 +1,41 @@
+test_changed_inventory (test_capture_ap_alias.CaptureTests.test_changed_inventory) ... ok
+test_changed_page (test_capture_ap_alias.CaptureTests.test_changed_page) ... ok
+test_changed_register (test_capture_ap_alias.CaptureTests.test_changed_register) ... ok
+test_clean (test_capture_ap_alias.CaptureTests.test_clean) ... ok
+test_duplicate (test_capture_ap_alias.CaptureTests.test_duplicate) ... ok
+test_eof (test_capture_ap_alias.CaptureTests.test_eof) ... ok
+test_error (test_capture_ap_alias.CaptureTests.test_error) ... ok
+test_missing_register (test_capture_ap_alias.CaptureTests.test_missing_register) ... ok
+test_profile_missing (test_capture_ap_alias.CaptureTests.test_profile_missing) ... ok
+test_profile_unbounded (test_capture_ap_alias.CaptureTests.test_profile_unbounded) ... ok
+test_profile_unquiesced (test_capture_ap_alias.CaptureTests.test_profile_unquiesced) ... ok
+test_register_duplicate (test_capture_ap_alias.CaptureTests.test_register_duplicate) ... ok
+test_resume_event (test_capture_ap_alias.CaptureTests.test_resume_event) ... ok
+test_resumed (test_capture_ap_alias.CaptureTests.test_resumed) ... ok
+test_running (test_capture_ap_alias.CaptureTests.test_running) ... ok
+test_short (test_capture_ap_alias.CaptureTests.test_short) ... ok
+test_unsafe (test_capture_ap_alias.CaptureTests.test_unsafe) ... ok
+test_wrong_id (test_capture_ap_alias.CaptureTests.test_wrong_id) ... ok
+test_correct (test_ap_alias_walk.Tests.test_correct) ... ok
+test_different_root (test_ap_alias_walk.Tests.test_different_root) ... ok
+test_duplicate_cpu (test_ap_alias_walk.Tests.test_duplicate_cpu) ... ok
+test_hidden_third_alias (test_ap_alias_walk.Tests.test_hidden_third_alias) ... ok
+test_large_alias_1g (test_ap_alias_walk.Tests.test_large_alias_1g) ... ok
+test_large_alias_2m (test_ap_alias_walk.Tests.test_large_alias_2m) ... ok
+test_large_leaf_reserved (test_ap_alias_walk.Tests.test_large_leaf_reserved) ... ok
+test_missing_low (test_ap_alias_walk.Tests.test_missing_low) ... ok
+test_missing_nxe (test_ap_alias_walk.Tests.test_missing_nxe) ... ok
+test_missing_page (test_ap_alias_walk.Tests.test_missing_page) ... ok
+test_nx_parent (test_ap_alias_walk.Tests.test_nx_parent) ... ok
+test_original_writable_alias (test_ap_alias_walk.Tests.test_original_writable_alias) ... ok
+test_parent_permissions (test_ap_alias_walk.Tests.test_parent_permissions) ... ok
+test_recursive_mapping (test_ap_alias_walk.Tests.test_recursive_mapping) ... ok
+test_table_bound (test_ap_alias_walk.Tests.test_table_bound) ... ok
+test_user_alias (test_ap_alias_walk.Tests.test_user_alias) ... ok
+test_wp_disabled (test_ap_alias_walk.Tests.test_wp_disabled) ... ok
+test_wrong_mode (test_ap_alias_walk.Tests.test_wrong_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.114s
+
+OK
