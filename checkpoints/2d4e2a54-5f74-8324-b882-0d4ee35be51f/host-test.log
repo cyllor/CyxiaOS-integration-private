@@ -1,0 +1,23 @@
+test_correct (test_ap_alias_walk.Tests.test_correct) ... ok
+test_different_root (test_ap_alias_walk.Tests.test_different_root) ... ok
+test_duplicate_cpu (test_ap_alias_walk.Tests.test_duplicate_cpu) ... ok
+test_hidden_third_alias (test_ap_alias_walk.Tests.test_hidden_third_alias) ... ok
+test_large_alias_1g (test_ap_alias_walk.Tests.test_large_alias_1g) ... ok
+test_large_alias_2m (test_ap_alias_walk.Tests.test_large_alias_2m) ... ok
+test_large_leaf_reserved (test_ap_alias_walk.Tests.test_large_leaf_reserved) ... ok
+test_missing_low (test_ap_alias_walk.Tests.test_missing_low) ... ok
+test_missing_nxe (test_ap_alias_walk.Tests.test_missing_nxe) ... ok
+test_missing_page (test_ap_alias_walk.Tests.test_missing_page) ... ok
+test_nx_parent (test_ap_alias_walk.Tests.test_nx_parent) ... ok
+test_original_writable_alias (test_ap_alias_walk.Tests.test_original_writable_alias) ... ok
+test_parent_permissions (test_ap_alias_walk.Tests.test_parent_permissions) ... ok
+test_recursive_mapping (test_ap_alias_walk.Tests.test_recursive_mapping) ... ok
+test_table_bound (test_ap_alias_walk.Tests.test_table_bound) ... ok
+test_user_alias (test_ap_alias_walk.Tests.test_user_alias) ... ok
+test_wp_disabled (test_ap_alias_walk.Tests.test_wp_disabled) ... ok
+test_wrong_mode (test_ap_alias_walk.Tests.test_wrong_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.006s
+
+OK
