@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyxiaOS validation request v1 (non-integrable, no production patch)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "request_id",
+    "task_id",
+    "run_id",
+    "source_repo",
+    "base_sha",
+    "head_sha",
+    "checkout_sha",
+    "source_tree_sha",
+    "design_sha",
+    "design_refs",
+    "target_branch",
+    "related_package",
+    "integrable",
+    "production_patch",
+    "status",
+    "inputs",
+    "experiments"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "validation_request"
+    },
+    "request_id": {
+      "$ref": "#/$defs/id"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^(Automation_)?[0-9a-f]{32}(?![\\s\\S])"
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "source_repo": {
+      "const": "cyllor/CyxiaOS"
+    },
+    "base_sha": {
+      "$ref": "#/$defs/git"
+    },
+    "head_sha": {
+      "$ref": "#/$defs/git"
+    },
+    "source_tree_sha": {
+      "$ref": "#/$defs/git"
+    },
+    "design_sha": {
+      "const": "82081bf009310850100be8c6bddaa1b64631dc67"
+    },
+    "design_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/short"
+      }
+    },
+    "target_branch": {
+      "const": "work/v0302-unified-cpu-refactor"
+    },
+    "related_package": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "integrable": {
+      "const": false
+    },
+    "production_patch": {
+      "type": "null"
+    },
+    "status": {
+      "const": "REQUESTED_NOT_RUN"
+    },
+    "inputs": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/input"
+      }
+    },
+    "experiments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/experiment"
+      }
+    },
+    "checkout_sha": {
+      "$ref": "#/$defs/git"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+    },
+    "git": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
+    },
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^inputs/[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*(?![\\s\\S])"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 268435456
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "argv",
+        "target",
+        "profile",
+        "features",
+        "proof_class",
+        "timeout_seconds",
+        "assertions",
+        "result",
+        "exit_code"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "argv": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/short"
+          }
+        },
+        "target": {
+          "$ref": "#/$defs/short"
+        },
+        "profile": {
+          "$ref": "#/$defs/short"
+        },
+        "features": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "proof_class": {
+          "enum": [
+            "HOST_TEST",
+            "BUILD",
+            "AUXILIARY",
+            "STATIC_EL1",
+            "MODEL_CHECK",
+            "RUNTIME_QEMU",
+            "ARCH_A53"
+          ]
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 21600
+        },
+        "assertions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/short"
+          }
+        },
+        "result": {
+          "const": "NOT_RUN"
+        },
+        "exit_code": {
+          "type": "null"
+        }
+      }
+    }
+  }
+}
