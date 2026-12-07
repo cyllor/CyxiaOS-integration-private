@@ -1,0 +1,62 @@
+{
+  "package_id": "R215-MAIN-PR274-BINARY-AND-CAPTURE-CUSTODY-01",
+  "run_id": "111ae004-dcb0-8331-9180-6cc4e12c5e9f",
+  "phase": "END",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "heads": {
+    "L1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "pr274": {
+    "head": "548c007b252d77670256ba704c4750a8fbba4fc1",
+    "tested_commit": "d51049a0a8fee609541ccc02c2ebf2cac70a2e09",
+    "tree": "93f3a256865bdca975b12f964333cfa03ec69417",
+    "jobs": [
+      "host",
+      "native-builds",
+      "reference-registers",
+      "documentation-skills-and-auxiliary-models"
+    ],
+    "ci": "PASS",
+    "decision": "HOLD"
+  },
+  "artifact": {
+    "id": 16090296830,
+    "bytes": 1277176,
+    "sha256": "db9b3909a9e4615972a0aacdb32a7640ba21a4e3a722b49bb0050b34273ca574",
+    "members": 347
+  },
+  "local_evidence": {
+    "bytes": 11457,
+    "sha256": "78e4f03abf7317947816af4fc8d2da0f224b1cdf1d736e88aac69deb0bf2be94",
+    "manifest_sha256": "7f2b9ed2914cdd7398c646fcdf13cc84588d7eb7e8a851a239ebeeea5f7feacc",
+    "audit_log_sha256": "2ee65882e74da1cadcc8e24a5ad9842527829ce43a2245b2cb7528940bd6aca9",
+    "test_log_sha256": "101c9109b237c59f51ecc383589df56a96080e441f9f2df9c43ebd00ab387ea5",
+    "replay_source_sha256": "8c458869583c9965f7b5112f42ba58844f44b0531084c04df11aa88a0650e6fe",
+    "status": "LOCAL_ONLY_NOT_MIRRORED"
+  },
+  "commands": [
+    {
+      "command": "python audit_binary.py",
+      "exit_code": 0,
+      "result": "694 ZIP members, 86 storage hashes, 13 boot observations, exactly 3 bytes changed per binary"
+    },
+    {
+      "command": "python -m unittest -v test_replay_capture",
+      "exit_code": 0,
+      "result": "16/16 synthetic fixture tests; original walker accepts altered recheck or wire; strict replay UNKNOWN"
+    }
+  ],
+  "linux": "SOURCE_PENDING: exact commit 404; no new approval",
+  "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+  "actual_page_walk": "NOT_RUN",
+  "permission_api": "NOT_RUN",
+  "tlb_retirement": "NOT_RUN",
+  "formal_verdict": false,
+  "public_writes": 0,
+  "L1_new": 0,
+  "L2_new": 0,
+  "L3_new": 0,
+  "next": "Actual stopped QEMU capture; runtime permission refusal and retirement; candidate integration and direct dependency review"
+}
