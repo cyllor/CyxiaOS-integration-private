@@ -1,0 +1,148 @@
+{
+  "package_id": "R205-MAIN-X86-TERMINAL-CUSTODY-01",
+  "stage": "END_REMOTE_READBACK",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "http_status": 404,
+    "status": "SOURCE_PENDING"
+  },
+  "refs": {
+    "work/v0302-unified-cpu-refactor": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+    "work/v0301-refactor-r01": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "CyxiaOS-V0.30": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "work/v0302-production-closure-20261205": "a55d568809396b39a09a86f2a409151bfa1e4963"
+  },
+  "previous_candidate": "feb6c3c15277fd1621fde609b0949e4ed5f19501",
+  "candidate": "a55d568809396b39a09a86f2a409151bfa1e4963",
+  "tree": "6447abaf39038d24babb96ca5ef0b9c255090821",
+  "combination": "840b07d2ecbdf8c0e34f514f835e5b49126eb9e9",
+  "pr": 250,
+  "pr_status": "draft; hold",
+  "jobs": {
+    "47776274515": [
+      {
+        "id": 146484207163,
+        "name": "host",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146484207545,
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146485468115,
+        "name": "reference-registers",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "47787270038": [
+      {
+        "id": 146520477377,
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146520477746,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 146521709354,
+        "name": "reference-registers",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "47787282489": [
+      {
+        "id": 146520518695,
+        "name": "native-builds",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 146520519084,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 146521683793,
+        "name": "reference-registers",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "prewrite_checkpoint": "0f296cc8347561481eff905821dd15c5af230db1",
+  "transition_patch": {
+    "commit": "98a9f7f6347eef456ff5de6a3904c340f85be8d3",
+    "blob": "051a265381101996837e3f79d64189d5ef8e5dd0",
+    "characters": 25234,
+    "files": 3,
+    "hunks": 12,
+    "additions": 278,
+    "deletions": 31,
+    "replay": "3/3 exact before/after"
+  },
+  "local_patch": {
+    "bytes": 21489,
+    "sha256": "3fc4c28423cfb9db1ed4a1024e56aeb671d2f93b58cac99d3fdc8379ee12c363"
+  },
+  "green_logs": [
+    {
+      "commit": "1c98d55cd492190a621d6f21d42ea28988906ed1",
+      "blob": "400af773e61ff41b693afc9b6006c5eb9f6fbe86",
+      "bytes": 1178,
+      "sha256": "062fea4b02c684e3356771668c92396e476220e6c0d0f95ec276f5acea02ed7d"
+    },
+    {
+      "commit": "8f648ab911f4c28b02d1c1935a934b2841293198",
+      "blob": "896c9664f5537e34a3a7cbbb5b751d5f1733a855",
+      "bytes": 2046,
+      "sha256": "78cb212541ff2601e93fdc7a97b80d4ec42f81fa10f04fb8292fded4138d5e7f"
+    }
+  ],
+  "local_full_evidence": {
+    "bytes": 38204,
+    "sha256": "a7ec98cf032bada79134de6c539db45509e52abce6ca4cc59d8b87398ebfb445",
+    "red_logs_and_independent_scripts_not_yet_mirrored": true
+  },
+  "tests": {
+    "terminal_old_correct": 6,
+    "terminal_new_correct": 62,
+    "terminal_total": 62,
+    "independent_green_methods": 11,
+    "unit_green_methods": 13,
+    "old_red_exit": 1,
+    "new_green_exit": 0,
+    "historical_raw_complete": 3,
+    "historical_raw_incomplete": 3,
+    "actual_qemu": "NOT_RUN_LOCALLY",
+    "formal_verdict": false
+  },
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "dispatch": {
+    "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "dag_edges": 68,
+    "new_active": 0
+  },
+  "remaining": [
+    "new exact tree host CI and QEMU",
+    "complete eligible CPU execution, migration, owner and actual CPU billing",
+    "cold OFF and native authority",
+    "R157/R164 and G0/G1; preserve historic failures"
+  ]
+}
