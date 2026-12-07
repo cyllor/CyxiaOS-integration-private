@@ -1,0 +1,93 @@
+{
+  "class": "source_reconstruction_with_historical_elf_NOT_RUNTIME",
+  "archives": [
+    {
+      "artifact": 16056586171,
+      "zip_sha256": "bfb60f68affc0894390132e09b2ec231576291991cddb9070040f92469e9399d",
+      "elf_sha256": "b1ff3081a4b622c9ff04b8cccb03fdea5124d38a2396ee8fa59dd92ae2806d50",
+      "source_sha256": "eaf5e22eea682926a69826717e20ca34e554b529066884232c84550ae08fd632",
+      "profile": "dev",
+      "ram_mib": 1024
+    },
+    {
+      "artifact": 16054939652,
+      "zip_sha256": "28575a723d51e4c82e60686cd9b12ad924131bc46a46e33d8f026be1cb704020",
+      "elf_sha256": "b1ff3081a4b622c9ff04b8cccb03fdea5124d38a2396ee8fa59dd92ae2806d50",
+      "source_sha256": "eaf5e22eea682926a69826717e20ca34e554b529066884232c84550ae08fd632",
+      "profile": "dev",
+      "ram_mib": 1024
+    }
+  ],
+  "source_before_sha256": "eaf5e22eea682926a69826717e20ca34e554b529066884232c84550ae08fd632",
+  "source_after_sha256": "eb55ade07e443df91816a184dd4196f5e0e9b453df721f42c322fa68e3979dab",
+  "text": [
+    "0x105000",
+    "0x161000"
+  ],
+  "rodata": [
+    "0x161000",
+    "0x183000"
+  ],
+  "guard_pages": [
+    "0x8c0000",
+    "0x901000",
+    "0x90a000",
+    "0x65a000",
+    "0x66b000",
+    "0x674000",
+    "0x679000",
+    "0x68a000",
+    "0x693000",
+    "0x698000",
+    "0x6a9000",
+    "0x6b2000"
+  ],
+  "trampoline_bytes": 278,
+  "leaf_pages": 262144,
+  "changed_leaf_pages": [
+    "0x7000"
+  ],
+  "old_alias_conflicts": [
+    "0x7000"
+  ],
+  "new_alias_conflicts": [],
+  "old_trampoline_high_pte": "0x8000000000007003",
+  "new_trampoline_high_pte": "0x8000000000007001",
+  "low_trampoline_pte": "0x7001",
+  "old_checks": {
+    "trampoline_alias_not_writable": false,
+    "trampoline_high_nx": true,
+    "trampoline_low_rx": true,
+    "trampoline_cannot_regrant_rw": false,
+    "trampoline_rejects_general_permission_api": false,
+    "mailbox_low_rw_nx": true,
+    "mailbox_high_rw_nx": true,
+    "guard_pages_unmapped": true,
+    "null_unmapped": true,
+    "text_rx": true,
+    "rodata_ro_nx": true,
+    "normal_data_permission_transition": true,
+    "invalid_permission_inputs_rejected": true,
+    "no_low_high_wx_alias_conflict": false
+  },
+  "new_checks": {
+    "trampoline_alias_not_writable": true,
+    "trampoline_high_nx": true,
+    "trampoline_low_rx": true,
+    "trampoline_cannot_regrant_rw": true,
+    "trampoline_rejects_general_permission_api": true,
+    "mailbox_low_rw_nx": true,
+    "mailbox_high_rw_nx": true,
+    "guard_pages_unmapped": true,
+    "null_unmapped": true,
+    "text_rx": true,
+    "rodata_ro_nx": true,
+    "normal_data_permission_transition": true,
+    "invalid_permission_inputs_rejected": true,
+    "no_low_high_wx_alias_conflict": true
+  },
+  "native_page_table_walk": "NOT_RUN",
+  "rust_build": "NOT_RUN",
+  "formal_verdict": false
+}
+static obligations: RED 10/14 GREEN 14/14
