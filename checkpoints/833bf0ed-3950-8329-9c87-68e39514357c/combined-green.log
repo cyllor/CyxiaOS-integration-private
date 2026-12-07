@@ -1,0 +1,13 @@
+test_existing (__main__.Tests.test_existing) ... ...............
+----------------------------------------------------------------------
+Ran 15 tests in 8.345s
+
+OK
+ok
+test_real_child_final_control (__main__.Tests.test_real_child_final_control) ... ok
+test_recovery_callbacks_on_actual_uart (__main__.Tests.test_recovery_callbacks_on_actual_uart) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 13.033s
+
+OK

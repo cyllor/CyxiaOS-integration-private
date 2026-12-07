@@ -1,0 +1,75 @@
+{
+  "package_id": "R207-MAIN-X86-IPC-FINAL-CUSTODY-01",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": "681a26b97527348e60e53641caaa1c49514678b3",
+  "branch_heads": {
+    "L1": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "previous_candidate": "a55d568809396b39a09a86f2a409151bfa1e4963",
+  "pr": 250,
+  "head": "6f481601c21b2165b6f2ac08d2a450ad01ad83a3",
+  "tree": "ad025dbc3f555d436a575893d5ef6386756454ec",
+  "merge_test": "79c2f1db8871c2ee4daec491319e49d2e97d3fa4",
+  "patch_commit": "f8b34ada3b9ecd54b7513ac7965f018f222336db",
+  "patch_blob": "f80c7d6c331850b8ede3decc06836c177106a55e",
+  "local_patch": {
+    "bytes": 7994,
+    "sha256": "893f6e234107af95b34dad7e7abc1f526acf4cc8f1a73fb44e45fb608b3ff546"
+  },
+  "local_archive": {
+    "bytes": 33074,
+    "sha256": "4f9fff3c840575404b2721fe515daba4e8979257fcc895d320424f90e19d7378"
+  },
+  "logs": {
+    "pair-red.log": "47184b26a8ca844c99b281dd7aa96a4fbdcf5120",
+    "pair-green.log": "fff318c3907bf1eb3be3f038290a4a7603f0d569",
+    "combined-green.log": "61deae991095f8795649f31ae8bd088f4f8ba7a8"
+  },
+  "commands": [
+    {
+      "command": "python pair_replay.py before.py",
+      "exit_code": 1,
+      "result": "6/32"
+    },
+    {
+      "command": "python pair_replay.py combined.py",
+      "exit_code": 0,
+      "result": "32/32"
+    },
+    {
+      "command": "python replay_combined.py combined.py",
+      "exit_code": 0,
+      "result": "15 unittest methods; 5 real host subprocess cases and 18 replay cases"
+    },
+    {
+      "command": "git apply --check + git apply + cmp both postimages",
+      "exit_code": 0
+    }
+  ],
+  "previous_artifacts": {
+    "16045369699": "c37f05e46234e0f3c8fe8f7a7f78a402ad0101f19974587234a93fee48d6efc1",
+    "16046670366": "c505eaff0107eab75a20381b0ee9af3cc00b39b6c6d035b93acc8c23e2e1e353"
+  },
+  "CI": {
+    "push": 47811012605,
+    "merge": 47811022863,
+    "status": "host and native-builds in_progress; reference not yet observed"
+  },
+  "integrations": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "scope": "Existing PR fixed development verifier only; no Rust, product or ABI change; 2 paths already in PR, total 23 unchanged",
+  "remaining": [
+    "new QEMU and CI NOT_RUN/in_progress",
+    "unique owner, billing, CPU2/3, cold OFF, G0/G1",
+    "R157/R164 historical dependency and authorization rebind",
+    "23 unresolved semantic revisions; not automatically assigned",
+    "private mirror of full local archive and per-case JSON not complete",
+    "branch protection endpoint invalid-path 400; rulesets read"
+  ],
+  "formal_verdict": false
+}
