@@ -1,0 +1,93 @@
+{
+  "run_id": "bfa9626b-c064-8333-99b3-9ce242e6850b",
+  "package_id": "R199-MAIN-STOP-VERIFIER-IDENTITY-01",
+  "status": "LOCAL_CANDIDATE_HOLD",
+  "repository": "cyllor/CyxiaOS",
+  "base_sha": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+  "base_tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F08 SEC-D04/D14, CDCF-T08",
+    "F15 original §0.9, evidence identity"
+  ],
+  "source": {
+    "path": "tools/verify_v020_panic_stop.py",
+    "base_blob": "e5f693618f92b98e201734ccc94b379d0cde18b7",
+    "hunks": 2,
+    "old_functions": [
+      {
+        "name": "stopped_cpus",
+        "bytes": 937,
+        "fnv": "00d22c05"
+      },
+      {
+        "name": "read_mmio32",
+        "bytes": 325,
+        "fnv": "98a744d4"
+      },
+      {
+        "name": "validate_device_registers",
+        "bytes": 525,
+        "fnv": "29fcccd7"
+      }
+    ],
+    "new_functions": [
+      {
+        "name": "stopped_cpus",
+        "bytes": 1021,
+        "fnv": "2f67c229"
+      },
+      {
+        "name": "read_mmio32",
+        "bytes": 426,
+        "fnv": "fb4105ac"
+      },
+      {
+        "name": "validate_device_registers",
+        "bytes": 525,
+        "fnv": "29fcccd7"
+      }
+    ]
+  },
+  "patch": {
+    "bytes": 1069,
+    "sha256": "e3c1c3c8cb0fb4ad6a1a1195f76ecef2267adb572976d7f047c4705fc7cdb178"
+  },
+  "replay": {
+    "bytes": 4436,
+    "sha256": "addad0ce2c08b06065b06060fa1470743922a396eea061517a754812f57766e2",
+    "python": "3.13.5",
+    "red": {
+      "exit": 1,
+      "correct": 242,
+      "total": 792,
+      "log_sha256": "90a5d57b8934c9c922abcaf915e09df227e0c14f68c58a5ca6fe8e2e58d8f453"
+    },
+    "green": {
+      "exit": 0,
+      "correct": 792,
+      "total": 792,
+      "log_sha256": "dd8d729c8ed1741a40f724b099c456d7d82f747fe95949501e3a7c5b3ae16cd8"
+    },
+    "duplicate_wrong_accepts": 352,
+    "wrong_mmio_accepts": 198,
+    "input_sha256": "92d76da17767a66e89a8e513b177825259559f37980d228a22b2b84f2ea4b583",
+    "input_scope": "22 prior PASS summaries, constructed HMP replies; 23rd historic failure retained separately; PC park interval constructed; not full verify() nor actual QEMU"
+  },
+  "local_archive": {
+    "bytes": 17131,
+    "sha256": "047566a4f11d657a4451c81da5f21e79bb6da1f65ffa7e6da1bd701bc539c550",
+    "red_json_sha256": "33b07c54bbec3c17393dfa6d80d7fcb9e62de218f7bf26db1a6645dbac502534",
+    "green_json_sha256": "666606f83c7acb7f41c49e0499c8e83c93e22cbaa7f92ec5d3add2abec555009"
+  },
+  "hold": [
+    "cleanup PASS+error issue not addressed",
+    "per-queue readback not addressed",
+    "full original entrypoint and native/physical NOT_RUN",
+    "not merged, not grant"
+  ],
+  "linux_source": "SOURCE_PENDING",
+  "l1": 0,
+  "l2": 0,
+  "l3": 0
+}

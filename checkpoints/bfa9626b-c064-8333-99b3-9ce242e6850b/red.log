@@ -1,0 +1,41 @@
+function identities {"stopped_cpus": {"bytes": 937, "fnv1a": "00d22c05", "sha256": "baa0002d36819c02e14f4a846e28a7099c65efe24945faaeb98579ccfda6ee56"}, "read_mmio32": {"bytes": 325, "fnv1a": "98a744d4", "sha256": "79e2e61114c50475ca8cce496db15506bda1134343914d657f406104ec63a47f"}, "validate_device_registers": {"bytes": 525, "fnv1a": "29fcccd7", "sha256": "e605f5a6697e668907298f2320c359600305b33a452641a73c97ef517d9bea8d"}}
+{
+  "archive_sha256": "92d76da17767a66e89a8e513b177825259559f37980d228a22b2b84f2ea4b583",
+  "source_sha256": "c0950c570f7b199296dd8a28d35f6b3d8f6c99074e3f3a0fe81269df3a2aa3e0",
+  "total": 792,
+  "passed": 242,
+  "groups": {
+    "unique": [
+      44,
+      44
+    ],
+    "reversed": [
+      44,
+      44
+    ],
+    "duplicate": [
+      352,
+      0
+    ],
+    "missing": [
+      44,
+      44
+    ],
+    "invalid": [
+      44,
+      44
+    ],
+    "correct": [
+      22,
+      22
+    ],
+    "wrong": [
+      220,
+      22
+    ],
+    "malformed": [
+      22,
+      22
+    ]
+  }
+}

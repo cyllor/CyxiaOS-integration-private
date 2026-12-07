@@ -1,0 +1,17 @@
+--- a/tools/verify_v020_panic_stop.py
++++ b/tools/verify_v020_panic_stop.py
+@@ -50,4 +50,5 @@
+         require(park["va"] + 4 <= pc <= park["va"] + 8, f"CPU{index} left its terminal wait")
+         require(pstate & 0x3DF == 0x3C5, f"CPU{index} is not masked EL1h")
++        require(int(index) not in rows, f"duplicate terminal CPU identity {index}")
+         rows[int(index)] = {"pc": f"{pc:#x}", "pstate": f"{pstate:#x}"}
+     require(set(rows) == set(range(cpus)), "could not enumerate all stop PCs")
+@@ -183,5 +184,6 @@
+ def read_mmio32(qmp, address):
+     reply = qmp.execute("human-monitor-command", {"command-line": f"xp /1wx {address:#x}"})
+-    value = re.fullmatch(r"[0-9a-f]+:\s+0x([0-9a-f]{8})\s*", reply, re.IGNORECASE)
++    value = re.fullmatch(r"([0-9a-f]+):\s+0x([0-9a-f]{8})\s*", reply, re.IGNORECASE)
+     require(value is not None, f"failed to observe device MMIO register at {address:#x}")
+-    return int(value[1], 16)
++    require(int(value[1], 16) == address, f"MMIO reply address differs from request {address:#x}")
++    return int(value[2], 16)
