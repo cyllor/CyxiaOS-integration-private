@@ -1,0 +1,156 @@
+{
+  "package_id": "R216-MAIN-PR274-ACTIONS-PAGE-CAPTURE-01",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": "681a26b97527348e60e53641caaa1c49514678b3 HTTP 404",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "9f7ab916dc703b34d619cfa63459899d98c906b4",
+  "merge_sha": "b69eef0299bb94b43930845d1e820a45679fdeab",
+  "tree": "90464989411618b4af2edc5f7a36ec287cc48fc3",
+  "workflow_blob": "b9b350640fdab0f6a03ecbc743ef4b442cc0922e",
+  "run_id": 47906747647,
+  "attempt": 1,
+  "jobs": [
+    {
+      "id": 146933166661,
+      "name": "host",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Bind source and fetch locked dependencies",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Test host workspace and compatibility gates",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify CDCF default, optional source profiles, and receipts",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run inherited compatibility and evidence checks",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 146933166821,
+      "name": "native-builds",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the target toolchains",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check single-device dependency graphs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Link AArch64 and x86 candidate kernels",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify dependency graph of the actual x86 build profile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build CDCF device profiles and verify compiler inputs before reusing the target",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build the A06 reference register profile",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Link the local Echo roles with public fixture identity",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "actual_host_failure": "2026-12-07T20:02:58.8726328Z .github/workflows/v0302-development.yml:334: trailing whitespace.\n2026-12-07T20:02:58.8727547Z .github/workflows/v0302-development.yml:340: trailing whitespace.\n2026-12-07T20:02:58.8764260Z ##[error]Process completed with exit code 2.",
+  "prepared_correction": {
+    "commit": "3e831443872b157a1cd8528700bafd598c1fe670",
+    "tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+    "blob": "89dc44d54c011377a05750b45249627ef582873a",
+    "ref_updated": false,
+    "reason": "Do not replace existing active QEMU attempt. After completion read capture evidence and apply correction with exact expected head, incorporating any observed capture failure."
+  },
+  "historical_local_replay": {
+    "initial_exit": 1,
+    "reason": "16 errors from missing extracted fixture directory",
+    "restored_exit": 0,
+    "tests": 52,
+    "classification": "synthetic host regression only"
+  },
+  "formal_verdict": false,
+  "gate": "HOLD",
+  "L1_merged": 0,
+  "L2_merged": 0,
+  "L3_closed": 0,
+  "limitations": [
+    "No new completed page capture at checkpoint unless jobs show it.",
+    "Public change is one workflow file; no private candidate material copied to public.",
+    "Existing A06 step is preserved; correction places capture after it.",
+    "No workflow rerun or cancellation."
+  ]
+}

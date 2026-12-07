@@ -1,0 +1,3 @@
+2026-12-07T20:02:58.8726328Z .github/workflows/v0302-development.yml:334: trailing whitespace.
+2026-12-07T20:02:58.8727547Z .github/workflows/v0302-development.yml:340: trailing whitespace.
+2026-12-07T20:02:58.8764260Z ##[error]Process completed with exit code 2.
