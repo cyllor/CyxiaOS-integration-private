@@ -1,0 +1,130 @@
+{
+  "package_id": "R200-MAIN-X86-RECEIPT-IDENTITY-01",
+  "stage": "END_REMOTE_READBACK",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+  "design_verified": [
+    "F02",
+    "F15"
+  ],
+  "linux_source": "SOURCE_PENDING: original fixed commit GET returned 404; R197 alternate publication mapping not adopted",
+  "source": {
+    "l1": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "previous_candidate": {
+    "head": "bf0e3f8adae835cc018463120264c945bc387d31",
+    "tree": "4ff898d891206cbe57a0fa801c6d4b687ad566a3",
+    "merge": "5c2eb6c183ee58e7457ae760cc20a9960f2fb7b9",
+    "push": 47740083086,
+    "pr_ci": 47740086428,
+    "ci_status": "6/6 success; candidate profile native execution NOT_RUN"
+  },
+  "candidate": {
+    "pr": 250,
+    "head": "9af3b374721888a0f1194fbc4154d4c52f95a0db",
+    "tree": "fc5ef058a424cb7629ac235edf6c83851fb132ef",
+    "merge": "7fe1708c790f6b2b2405f699c0fa11979ac440fa",
+    "draft": true,
+    "ref_readback": true,
+    "changed_paths": [
+      "tools/verify_v0302_x86.py",
+      "tools/test_verify_v0302_x86.py"
+    ],
+    "changed_paths_in_pr": 23,
+    "tree_entries": 4800,
+    "postimage_blobs": [
+      "d284b11071c5ff3101109265f12ba34d3700a366",
+      "16b6d38e3744f5619d1cd66630de7afc6d362750"
+    ],
+    "reconstructed_hunks": 4,
+    "jobs": {
+      "47746390619": [
+        {
+          "name": "native-builds",
+          "id": 146389049917,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "host",
+          "id": 146389050175,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "47746396493": [
+        {
+          "name": "native-builds",
+          "id": 146389068424,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "host",
+          "id": 146389069504,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "source_patch_commit": "777203aa42b76c235a7b1f79d3ff740ab7bb7713",
+    "source_patch_record_sha256": "e86b31bb3b5cad341eb0d8fc2968ec9b30a211d1c099820291e2cf86719cea1e",
+    "raw_log_commit": "646a8d7161a01c9bee8fa7a6422aba96946148c8",
+    "raw_log_zip_sha256": "2bddc89b11add328dfe8b067210990b1596c34f1037c3817fc94dc70d58f7459",
+    "raw_log_bytes": 2149,
+    "patch_sha256": "abc502184850da84486878b65a50a43901c19659b8bf099e67dc6073f9864265",
+    "patch_bytes": 2659,
+    "local_archive_sha256": "a1d3c0ae46e6c149da7c9aa23364c9df1b7852dd9a96b193e4dc1ea416416179",
+    "commands": [
+      [
+        "python3 replay.py red",
+        1
+      ],
+      [
+        "python3 replay.py green",
+        0
+      ],
+      [
+        "python3 unit_replay.py before",
+        1
+      ],
+      [
+        "python3 unit_replay.py after",
+        0
+      ]
+    ],
+    "python": "3.13.5",
+    "diagnostics": {
+      "red_correct": 24,
+      "green_correct": 62,
+      "total": 62,
+      "unit_methods": 8,
+      "red_failures_including_subtests": 4,
+      "green_failures": 0
+    },
+    "limitations": "isolated functions with require adapter matching source, synthetic serial inputs, not complete imported verifier entry point; native and physical tests NOT_RUN; full local diagnostic JSON/replay scripts not mirrored remotely"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "L1_new": 0,
+    "L2_new": 0,
+    "L3_new": 0
+  },
+  "remaining": [
+    "bind execution receipts to actual generation/owner and runtime evidence; wall time is not CPU billing",
+    "exact candidate x86 profile native execution; migration, budget, OFF, signed paths",
+    "historical FLUSH and ARM stop failure remain"
+  ],
+  "errors": [
+    "first code-mode batch call limit; read back actual ref before proceeding, no repeat mutable operation"
+  ]
+}
