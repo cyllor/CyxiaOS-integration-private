@@ -1,0 +1,59 @@
+--- a/tools/verify_v0302_x86.py
++++ b/tools/verify_v0302_x86.py
+@@ -41,7 +41,7 @@
+ IPC_CLIENT_OK = b"NATIVE_IPC_CLIENT_PASS"
+ REPORT_END = b"AI_SYSTEM_END"
+ USER_EXIT = re.compile(rb"USER pid=(\d+) Exited code=(-?\d+) free_pages=\d+"
+-                       rb" fault=0x[0-9a-fA-F]+ far=0x[0-9a-fA-F]+")
++                       rb" fault=0x([0-9a-fA-F]+) far=0x([0-9a-fA-F]+)")
+ 
+ 
+ def verify_control_state(serial: bytes, mode: str) -> None:
+@@ -244,11 +244,18 @@
+                    f"invalid business terminal marker {marker!r}")
+     exits = {}
+     for index, line in enumerate(lines):
+-        if b"USER pid=" in line and b"Exited" in line:
++        # Fixed non-ported POSIX/IPC fixture: any inactive-state report or
++        # terminal field must describe the one successful exit, not a second
++        # contradictory state. Recoverable Linux signals are outside this test.
++        if b"USER pid=" in line and any(token in line for token in (
++                b"Exited", b"Fault", b"Timeout", b"Killed", b"Idle",
++                b" code=", b" free_pages=", b" fault=", b" far=")):
+             match = USER_EXIT.fullmatch(line)
+-            pc.require(match is not None, "malformed user exit record")
+-            pid, code = map(int, match.groups())
+-            pc.require(pid not in exits and code == 0, "duplicate or unsuccessful user exit")
++            pc.require(match is not None, "malformed or unsuccessful user terminal record")
++            pid, code = map(int, match.groups()[:2])
++            fault, far = (int(value, 16) for value in match.groups()[2:])
++            pc.require(pid not in exits and code == 0 and fault == 0 and far == 0,
++                       "duplicate or unsuccessful user exit")
+             exits[pid] = index
+     pc.require(set(exits) == ({1, 2, 3} if cpus > 1 else {1}), "user exit identity mismatch")
+     headers = [i for i, line in enumerate(lines) if b"AI_SYSTEM schema=" in line]
+--- a/tools/test_verify_v0302_x86.py
++++ b/tools/test_verify_v0302_x86.py
+@@ -107,6 +107,22 @@
+             with self.subTest(raw=raw), self.assertRaises(ValueError):
+                 v.verify_business_terminal(raw, 2, "on")
+ 
++    def test_rejects_conflicting_inactive_state_and_nonzero_diagnostics(self):
++        terminal = b"USER pid=3 Exited code=0 free_pages=56 fault=0x0 far=0x0\n"
++        for state in (b"Fault", b"Timeout", b"Killed", b"Idle"):
++            contradictory = terminal.replace(b"Exited", state).replace(b"code=0", b"code=139")
++            for raw in (self.raw.replace(terminal, contradictory + terminal),
++                        self.raw.replace(terminal, terminal + contradictory),
++                        self.raw + contradictory, self.raw + b"NOT " + contradictory,
++                        self.raw.replace(terminal, contradictory)):
++                with self.subTest(raw=raw), self.assertRaises(ValueError):
++                    v.verify_business_terminal(raw, 2, "on")
++        for raw in (self.raw.replace(terminal, terminal.replace(b"fault=0x0", b"fault=0x1")),
++                    self.raw.replace(terminal, terminal.replace(b"far=0x0", b"far=0x1000")),
++                    self.raw + b"USER pid=3 Fault code=139\n"):
++            with self.subTest(raw=raw), self.assertRaises(ValueError):
++                v.verify_business_terminal(raw, 2, "on")
++
+     def test_rejects_negation_duplication_truncation_and_late_receipts(self):
+         for raw in (self.raw.replace(b"POSIX EL0", b"NOT POSIX EL0"),
+                     self.raw.replace(b"NATIVE_IPC_CLIENT_PASS", b"NOT NATIVE_IPC_CLIENT_PASS"),
