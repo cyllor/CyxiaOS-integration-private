@@ -1,0 +1,256 @@
+{
+  "package_id": "R211-MAIN-SOURCE-RECONCILIATION-PREPARATION-REPLAY-01",
+  "run_id": "4fd42fa8-4fc4-832d-8f08-03f057eb46e8",
+  "previous_run": "1bd1a567-95f4-8322-86bf-c90e04be68e6",
+  "stage": "END",
+  "observed_utc": "2026-12-07T14:58:31Z",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": {
+    "specified": "681a26b97527348e60e53641caaa1c49514678b3",
+    "observed_error": "HTTP 404 on exact Git commit object",
+    "matched_other_commit": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+    "matching_main_manifest_sha256": "ccca7c36f15208c92a3b89e19d5e2625d9db25d07ee8f0ab0046f48a28d37903",
+    "matching_lac_manifest_sha256": "cccc45e140259baf2908a64b138ef3fe7b1885b913c905bde21c71aae3ad9043",
+    "current_main_manifest_sha256": "85f475c1ed95706119d6729567303cb7c750b97a8e246ed72d86ceb474eaf457",
+    "current_lac_manifest_same": true,
+    "current_chapter_payloads_verified": 14,
+    "adoption": false
+  },
+  "l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "l1_tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "mainline_advance": {
+    "prior": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+    "commits": [
+      "5a0b672792d1d9f62cb493a8409bb796f1c28b14",
+      "6c3899fc0e9536d385507f19fbfa556a02b74888"
+    ],
+    "changed_files": 52,
+    "scope": "browser design and isolated preparation workflow; no kernel or Cargo changes; not authored or merged by this run"
+  },
+  "ci": {
+    "historical_failures": [
+      {
+        "run": 47840292793,
+        "job": 146701856409,
+        "step": "Bind source and fetch locked dependencies"
+      },
+      {
+        "run": 47840292650,
+        "job": 146701856185,
+        "step": "Check fresh results without promoting formal gates"
+      }
+    ],
+    "current_runs": [
+      {
+        "run": 47842310712,
+        "conclusion": "success",
+        "jobs": 3
+      },
+      {
+        "run": 47842310721,
+        "conclusion": "success",
+        "jobs": 1
+      }
+    ],
+    "prep_artifact": {
+      "id": 16070940097,
+      "bytes": 3269207,
+      "sha256": "ed6af0e6b144dd46f39eca2b8c86e172334c93dad65f93a1003033228042e2ed",
+      "outer_members": 91,
+      "inner_members": 155
+    }
+  },
+  "preparation_replay": {
+    "command": "/opt/pyvenv/bin/python -B /mnt/data/R211/audit_preparation.py",
+    "exit_code": 0,
+    "canonical_files": 66,
+    "manifest_payloads": 64,
+    "log_hashes": 8,
+    "historical_source_commit": "b06c713e544daf81187bd61d62436b00780cc599",
+    "historical_design_documents": 19,
+    "historical_selected_source_files": 14,
+    "models": [
+      [
+        "timer_work_shutdown",
+        34,
+        122,
+        2
+      ],
+      [
+        "durable_admit_bound_unknown",
+        35,
+        87,
+        2
+      ],
+      [
+        "layered_resource_and_record_retirement",
+        106,
+        277,
+        2
+      ],
+      [
+        "optional_source_gate",
+        14336,
+        181248,
+        2
+      ],
+      [
+        "independent_brain_epochs",
+        288,
+        7776,
+        4
+      ],
+      [
+        "bounded_suggestion_retirement",
+        8577,
+        145509,
+        4
+      ]
+    ],
+    "all_model_rows_equal_except_host_elapsed": true,
+    "states": 23376,
+    "edges": 335019,
+    "deliberate_mutants": 16,
+    "validator_fixtures": 28,
+    "cli_negative_cases": 3,
+    "open_gaps": 72,
+    "unbound_profile_parameters": 14,
+    "formal_verdict": false
+  },
+  "source_reconciliation": {
+    "selected_source_blobs_same": 12,
+    "selected_source_blobs_changed": [
+      {
+        "path": "tools/verify_v0302_control_attachment.py",
+        "old": "ab4c69474b934b0b90286fbc20828ea3af2efc9f",
+        "current": "4fb3cae288bcc6eb88e0ebd30e8cd9d0e244b2d7",
+        "meaning": "optional source rotation and capture lifecycle added"
+      },
+      {
+        "path": "tools/verify_v0302_test_registry_candidate.py",
+        "old": "666295287e37cfadd629d7bffc844977c2089699",
+        "current": "b5658a6ed7376da9c7a92e2f73cf38c2d6e08891",
+        "meaning": "R3 registry extension added"
+      }
+    ],
+    "historical_design_hashes_vs_current_manifest_different": 19,
+    "meaning": "Historical model/producer identity must not be rebound to current source or manifest; compare changed semantics after source adoption."
+  },
+  "contract_dependency_review": {
+    "register_sha256": "525a4407f6425a4450241a6ca0c373edc96997b4e980550e01932fd8400a66cd",
+    "joint_closure": [
+      "G1-IF-02",
+      "G1-IF-08",
+      "G1-IF-09"
+    ],
+    "layers": [
+      [
+        "G1-IF-01"
+      ],
+      [
+        "G1-IF-02+G1-IF-08+G1-IF-09"
+      ],
+      [
+        "G1-IF-03",
+        "G1-IF-06"
+      ],
+      [
+        "G1-IF-04",
+        "G1-IF-07"
+      ],
+      [
+        "G1-IF-05"
+      ]
+    ],
+    "authority_issued": false
+  },
+  "candidate_status": {
+    "pr274": {
+      "head": "3217d2494981f2d7cc268247494abc4b52d99066",
+      "ahead": 1,
+      "behind": 2,
+      "old_combination_ci": 47826775498,
+      "old_ci_success": 3,
+      "current_kernel_space_preimage": "55104bc5bd514e80d00041c2feb79f6369fdf9c1",
+      "candidate_blob": "d2f9a1880598d4f5ac3030d4ec3055d45ed457af",
+      "new_source_finding": "direct runtime waits for ONLINE then enters os::run; no explicit low startup mapping retirement in inspected path",
+      "hold": [
+        "active roots physical aliases",
+        "runtime permission rejection",
+        "startup retirement/lifetime",
+        "exact new combination evidence"
+      ]
+    },
+    "pr250": {
+      "head": "6f481601c21b2165b6f2ac08d2a450ad01ad83a3",
+      "ahead": 20,
+      "behind": 2,
+      "hold": true
+    }
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "new_authorizations": 0
+  },
+  "rules": {
+    "single_writer_disabled": true,
+    "production_active": true,
+    "v301_active": true
+  },
+  "task_records": {
+    "enabled": 15,
+    "specialists_completed": 13,
+    "specialists_in_progress": 1,
+    "network_latest_completed_only": true
+  },
+  "integrations": {
+    "new_l1": 0,
+    "new_l2": 0,
+    "new_l3": 0,
+    "new_formal_verdicts": 0,
+    "public_writes": 0
+  },
+  "files": [
+    {
+      "name": "audit_preparation.py",
+      "bytes": 5501,
+      "sha256": "32ec62082e314f65cf52e2b20280b56c217e6da42577ed1ea0612567b6335100",
+      "git_blob": "647a81d0ff28b2646c3fb063717c509da456761f",
+      "private_commit": "63fdd0e8862b95fdabbad39c448329788497e268"
+    },
+    {
+      "name": "audit.log",
+      "bytes": 1617,
+      "sha256": "619fca607733b31580d9886bea89275c495ba77a56a08ebd2e2b6adbcffab0c5",
+      "git_blob": "a7cc886d89874ed65ee9e4a75b59d37dcc2d02c2",
+      "private_commit": "0cafe88a7767a075ba9c225ed2c1a4c9d0d93e1c"
+    },
+    {
+      "name": "audit.json",
+      "bytes": 3666,
+      "sha256": "1a1f79782e3f0ee6f896e9f3ffdb513dfab496e2c0669db9b91f16fa6f4bbb5f"
+    },
+    {
+      "name": "contract-dependency-review.json",
+      "bytes": 3435,
+      "sha256": "8c268b40327637fbe08361c1ba3f3b5ed9826adfefbb443cd913d8ac1026aa9d"
+    },
+    {
+      "name": "R211-evidence.zip",
+      "bytes": 32208,
+      "sha256": "963bcb4f207b24cbe6e12ffe64eb2f4fc807356fbfa9de7618011681d99a34ca"
+    }
+  ],
+  "limits": [
+    "Local producer replay, not independent transition-system proof; no native or physical execution, no Rust/Cargo/QEMU available",
+    "New design contents retrieved for identity but exact candidate source not adopted; full current main package and DOCX semantic review incomplete",
+    "All specialist records queried; excerpts and truncated results not treated as independently verified delivery",
+    "Private program and log exact; larger raw ZIP and local detailed results not mirrored",
+    "No new dispatch; no authoritative changes or formal gate updates; staged checkpoint coverage incomplete",
+    "No complete private candidate age audit; initial branch REST encoded path HTTP 400 corrected by Git refs"
+  ]
+}
