@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R219-STATIC-FP-LINKED-VALIDATION-01",
+  "task_id": "Automation_42a2145b73108191946e20b927ad7fe3",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "checkout_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "source_tree_sha": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F01 §1.2/2.2.1/13.2",
+    "F03 SEC-M08",
+    "F15 A06/安§7.4"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R86-MODEL-FP-DIRECT-CONTROL-FLOW-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "fp-host-regression",
+      "argv": [
+        "bash",
+        "-euc",
+        "test \"$(git rev-parse HEAD)\" = 6c3899fc0e9536d385507f19fbfa556a02b74888; test \"$(git rev-parse HEAD^{tree})\" = 04ede22f0c69dce07ea69b1fbb858858ecb50cd1; python3 -B -m unittest -v tools.test_check_v0199_el1_fp"
+      ],
+      "target": "Actions Linux host",
+      "profile": "host unittest; existing checker only",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Reuse an exact existing result if independently found; no Guest rerun.",
+        "Execute all existing FP regression cases, retain full output and exit code; no formal acceptance."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "fp-candidate-elf-custody",
+      "argv": [
+        "bash",
+        "-euc",
+        "test \"$(git rev-parse HEAD)\" = 6c3899fc0e9536d385507f19fbfa556a02b74888; test \"$(git rev-parse HEAD^{tree})\" = 04ede22f0c69dce07ea69b1fbb858858ecb50cd1; mkdir -p artifacts/r219-fp; rustc -Vv; cargo -V; cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --features v0302-candidate; cp target/aarch64-unknown-none-softfloat/debug/cyxia-kernel artifacts/r219-fp/candidate.elf; sha256sum artifacts/r219-fp/candidate.elf; printf '%s  %s\\n' 9931333cdd0bc53a51408f18573273e3f3a5b08000fcb3c3e9b22d23eed8d84b artifacts/r219-fp/candidate.elf | sha256sum -c -"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "debug; default features plus v0302-candidate; reproduce existing native-builds step 5",
+      "features": [
+        "v0199-local-native",
+        "v020-production",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Rust/Cargo 1.95.0; same reviewed build environment as run 47842310712. Reuse exact ELF if recovered; rebuild only for missing bytes.",
+        "Historical archived expected digest 9931333cdd0bc53a51408f18573273e3f3a5b08000fcb3c3e9b22d23eed8d84b. Retain actual bytes, logs, command and digest even on mismatch; hold on mismatch, do not silently change expected input.",
+        "Archive artifacts/r219-fp/candidate.elf with checkout, toolchain, build config, command and raw output. No deployment or Guest execution."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "fp-linked-check",
+      "argv": [
+        "bash",
+        "-euc",
+        "test \"$(git rev-parse HEAD)\" = 6c3899fc0e9536d385507f19fbfa556a02b74888; test \"$(git rev-parse HEAD^{tree})\" = 04ede22f0c69dce07ea69b1fbb858858ecb50cd1; : \"${PINNED_LLVM_OBJDUMP_SHA256:?coordinator must independently verify and pin exact LLVM 22.1.2 binary first}\"; python3 -B tools/check_v0199_el1_fp.py --elf artifacts/r219-fp/candidate.elf --elf-sha256 9931333cdd0bc53a51408f18573273e3f3a5b08000fcb3c3e9b22d23eed8d84b --objdump-sha256 \"$PINNED_LLVM_OBJDUMP_SHA256\" --output artifacts/r219-fp/check"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "linked EL1 FP audit of exact candidate.elf",
+      "features": [
+        "v0199-local-native",
+        "v020-production",
+        "v0302-candidate"
+      ],
+      "proof_class": "STATIC_EL1",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Requires prior successful exact ELF custody and independently verified LLVM 22.1.2 objdump pin supplied by coordinator; unknown digest is a HOLD, not self-attestation.",
+        "Retain summary.json, objdump.txt, actual argv, exit code, tool digest and raw logs on success or failure.",
+        "Expect status PASS, context_state_moves PASS, context_direct_control_flow PASS, outside_context_policy PASS, reviewed_software_pan true for this candidate if both transitions are present; missing transitions remain NOT_RUN, mismatches FAIL at subcheck level.",
+        "formal_verdict must remain false; indirect target, caller/exception-frame provenance, async and hardware obligations stay open. No full STATIC_EL1 or A06/SEC-M08 closure."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
