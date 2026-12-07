@@ -1,0 +1,151 @@
+{
+  "round": "R202",
+  "kind": "readonly-runtime-evidence-audit",
+  "run_id": "428a4919-262c-832c-a5c7-e60226c0669f",
+  "previous_run_id": "be8f74ee-3974-8321-8340-fba91940d5e8",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "http_status": 404,
+    "adoption": "SOURCE_PENDING"
+  },
+  "heads": {
+    "L1": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68
+  },
+  "pr": 250,
+  "head": "feb6c3c15277fd1621fde609b0949e4ed5f19501",
+  "combination": "e99f4286981d5a60c4bc87fc3e03dc0b37f5c9ed",
+  "tree": "dab4f49b81ff3e4e91801b174080ace7038d87cb",
+  "ci": {
+    "pr": {
+      "run": 47753250143,
+      "host": "PASS",
+      "native": "PASS",
+      "reference": "PASS"
+    },
+    "push": {
+      "run": 47753244613,
+      "host": "FAIL",
+      "native": "PASS",
+      "reference": "PASS",
+      "failed_test": "test_cdcf_port_rng.PortRng.test_original_copy_and_read_against_native_driver",
+      "job": 146410689455,
+      "actual_exit_code": 1,
+      "missing_vectors": [
+        "PORT_VECTOR 3 0b0c0d",
+        "PORT_VECTOR 4 0e0f1011"
+      ],
+      "root_cause": "UNKNOWN; interleaved harness prefix is a reproducible synthetic hypothesis, not confirmed"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16030483372,
+      "bytes": 3998366,
+      "sha256": "fe4281d83ad3de85567264c30c2c8a1530797502fe61dcf3c7a044d03b2ca345",
+      "members": 370
+    },
+    {
+      "id": 16030982337,
+      "bytes": 3997427,
+      "sha256": "a03fae143e6f70849eabb57b8c8062385525fe29669b0de527375243c5e15aa6",
+      "members": 370
+    },
+    {
+      "id": 16030557878,
+      "bytes": 96058,
+      "sha256": "5b5fe9ba61fdb153e13e8304628f983d865c99a2c9e91abcb2175dcb613c32d8",
+      "members": 10
+    }
+  ],
+  "audit": {
+    "command": "python /mnt/data/R202/audit.py /mnt/data/R202-reference.zip /mnt/data/R202-push-reference.zip",
+    "exit_code": 0,
+    "proof_class": "offline replay of RUNTIME_QEMU development evidence",
+    "runs": 10,
+    "internal_hash_comparisons": 34,
+    "boot_sha256": "2a8ced3fa552de8e4be382a05292a578e4881d1768de3be533c21643e9529b40",
+    "elf_sha256": "b1ff3081a4b622c9ff04b8cccb03fdea5124d38a2396ee8fa59dd92ae2806d50",
+    "qemu_sha256": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+    "verifier_sha256": "83ab8cf2dd1ebe6e6f8971573dea5b910043b97acf820636d44fabeebc1379d9",
+    "source_sha256": "8384fe4f4b9d9ad7c3a61f32762bf3dbf1595a07328a1009051ae75d1e4dfe20",
+    "syscalls": {
+      "pr": [
+        [
+          56,
+          0,
+          0,
+          0
+        ],
+        [
+          627,
+          422,
+          0,
+          0
+        ],
+        [
+          626,
+          421,
+          0,
+          0
+        ]
+      ],
+      "push": [
+        [
+          56,
+          0,
+          0,
+          0
+        ],
+        [
+          625,
+          422,
+          0,
+          0
+        ],
+        [
+          628,
+          422,
+          0,
+          0
+        ]
+      ]
+    },
+    "checkpoint": {
+      "generation": 1,
+      "slot": 0,
+      "bytes": 158,
+      "reported_flushes": 2,
+      "disk_sha256": "322b16a24d0e51516ac27ad82cebe05e6f05ca6fd7d3e137a31b490357ac942f",
+      "corrupt_clone_diff_offset": 508
+    },
+    "local_digests": {
+      "audit.py": "fa6e0a47425dba29464c91abe062d276250c2104e81085b7e141f1131afc59f8",
+      "audit.json": "48a4b596dd3f545a87a9921bfd3e9685c02c4a9d5a99bdbe17c4b44600293cd5",
+      "push-cdcf-judges.log": "237b04a0ba7cc13579eaa2250a39254a57f3da660ae6efa39de64962ac294a60",
+      "port_rng_stream_diagnostic.py": "11f92520b9fb327421e43fd7141260937c805f48fa577b1e9e9102cb9ebbaddc",
+      "stream-diagnostic.log": "27e44889623eef014238153a6068d73ac6dbe8d71854adad3e62d3eec3797e01"
+    },
+    "synthetic_prefix_cases": 32,
+    "exact_missing_pattern_matches": 1
+  },
+  "disposition": "HOLD",
+  "formal_verdict": false,
+  "new_L1": 0,
+  "new_L2": 0,
+  "new_L3": 0,
+  "limitations": [
+    "No new Rust or QEMU runs locally; no product modification.",
+    "ON without attachment; no cold OFF, migration, actual CPU billing, full CPU coverage, signed FSYNC or physical proof.",
+    "Raw ZIPs and local scripts not mirrored to private repository; only this checkpoint persisted.",
+    "No new dispatch; no public writes."
+  ],
+  "next": "Capture complete Cargo stdout and isolate vector evidence without weakening driver tests. Then establish exact failure causality, fix and verify before L1. Keep candidate runtime evidence as development-only."
+}
