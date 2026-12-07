@@ -1,0 +1,154 @@
+{
+  "package": "R201-MAIN-X86-CANDIDATE-RUNTIME-CI-01",
+  "run": "be8f74ee-3974-8321-8340-fba91940d5e8",
+  "stage": "END",
+  "observed_utc": "2026-12-07T05:01:38Z",
+  "design": {
+    "authorized": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "manifest_sha256": "5c7fdb244276bd754e6eb2f23305b11ae03cc611e5cef42b08b3b37fed005dff",
+    "f03_sha256": "9cef24b66556ee5506819d050d5b1fc9cf351b68beeaa44b919f1b1017e7decf",
+    "f12_sha256": "30a71a79d4a4d3afeb3801b79ff642e5826bd013374c541593823c3390955717",
+    "linux_requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "linux_error": "HTTP 422 No commit found for SHA",
+    "linux_status": "SOURCE_PENDING",
+    "linux_capability": "Proposed"
+  },
+  "branches": {
+    "work/v0302-unified-cpu-refactor": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "work/v0301-refactor-r01": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "CyxiaOS-V0.30": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "main_tree": "788adbc88148300d1f7d3bfa5a61c7c591c9e554",
+  "prior_ci": {
+    "head": "9af3b374721888a0f1194fbc4154d4c52f95a0db",
+    "tree": "fc5ef058a424cb7629ac235edf6c83851fb132ef",
+    "merge": "7fe1708c790f6b2b2405f699c0fa11979ac440fa",
+    "runs": [
+      47746396493,
+      47746390619
+    ],
+    "jobs_success": 6,
+    "logs": [
+      {
+        "id": 146389069504,
+        "chars": 745882
+      },
+      {
+        "id": 146389068424,
+        "chars": 57987
+      },
+      {
+        "id": 146390051656,
+        "chars": 905039
+      }
+    ],
+    "python_tests": 187,
+    "profile_run": "NOT_RUN"
+  },
+  "candidate": {
+    "head": "feb6c3c15277fd1621fde609b0949e4ed5f19501",
+    "parent": "9af3b374721888a0f1194fbc4154d4c52f95a0db",
+    "tree": "dab4f49b81ff3e4e91801b174080ace7038d87cb",
+    "merge": "e99f4286981d5a60c4bc87fc3e03dc0b37f5c9ed",
+    "pr": 250,
+    "changed_path": ".github/workflows/v0302-development.yml",
+    "before_blob": "e4229285553092b3211fc467a30a509cb82e8a23",
+    "after_blob": "e61a76ab6e94b02661235a56643caa7d92ee0b3a",
+    "after_sha256": "568e1f34debd047e20ac2b583b622a63450dbe22a42219b660082cbf3c80800b",
+    "added_lines": 74,
+    "removed_lines": 0,
+    "step_bytes": 3954,
+    "step_sha256": "dca84f859f8c85804ecf8bfa51731713ef747db524fc86f9085e8cc3d130845d",
+    "patch": "@@ -338,6 +338,80 @@ jobs:\n           assert receipt['register_subcase_status'] == 'PASS' and receipt['full_a06_verified'] is False\n           assert receipt['native_acceptance_status'] == 'NOT_RUN' and receipt['runtime_truth_attested'] is False\n           PY\n+      - name: Run the x86 unified CPU candidate profile (development evidence only)\n+        if: ${{ !cancelled() }}\n+        timeout-minutes: 22\n+        run: |\n+          set -euo pipefail\n+          qsrc=\"$RUNNER_TEMP/qemu-source\"\n+          out=artifacts/v0302-registers/x86-candidate-on\n+          mkdir -p \"$out\"\n+          test \"$(git rev-parse HEAD)\" = \"$GITHUB_SHA\"\n+          test \"$(sed -n '1p' artifacts/v0302-native/source.txt)\" = \"$GITHUB_SHA\"\n+          test \"$(sed -n '2p' artifacts/v0302-native/source.txt)\" = \"$(git rev-parse HEAD^{tree})\"\n+          git rev-parse HEAD HEAD^{tree} > \"$out/source.txt\"\n+          sha256sum -c artifacts/v0302-registers/qemu-x86.sha256\n+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none\n+          cargo fetch --locked\n+          export CYXIA_PINNED_QEMU_FIRMWARE=\"$qsrc/pc-bios\"\n+          CYXIA_CONTROL_PLANE=on python3 -B tools/os_x86.py build --profile dev \\\n+            --feature v0302-candidate --output \"$out/build\"\n+          python3 -B - \"$out\" <<'PY'\n+          import json\n+          import sys\n+          from pathlib import Path\n+          out = Path(sys.argv[1])\n+          prior = json.loads(Path('artifacts/v0302-x86/build-manifest.json').read_text())\n+          current = json.loads((out / 'build/build-manifest.json').read_text())\n+          for manifest in (prior, current):\n+              assert manifest['target'] == 'x86_64-unknown-none'\n+              assert manifest['profile'] == 'dev'\n+              assert manifest['features'] == ['os-runtime', 'v0302-candidate']\n+              assert manifest['control_plane'] == 'on'\n+          for field in ('sources', 'source_sha256', 'producer_sources'):\n+              assert prior[field] == current[field], f'candidate source mismatch: {field}'\n+          comparison = {'prior_artifacts': prior['artifacts'], 'run_artifacts': current['artifacts'],\n+                        'same_artifacts': prior['artifacts'] == current['artifacts'],\n+                        'formal_verdict': False}\n+          (out / 'build-comparison.json').write_text(json.dumps(comparison, indent=2) + '\\n')\n+          PY\n+          set +e\n+          timeout --kill-after=10s 180s python3 -B tools/verify_v0302_x86.py \\\n+            --build \"$out/build\" --qemu \"$qsrc/build/qemu-system-x86_64\" \\\n+            --control-plane on --timeout 25 --output \"$out/run\" \\\n+            > \"$out/runner.log\" 2>&1\n+          rc=$?\n+          set -e\n+          printf '%s\\n' \"$rc\" > \"$out/runner-exit-code.txt\"\n+          cat \"$out/runner.log\"\n+          if [ \"$rc\" -ne 0 ]; then\n+            exit \"$rc\"\n+          fi\n+          python3 -B - \"$out\" \"$qsrc/build/qemu-system-x86_64\" <<'PY'\n+          import hashlib\n+          import json\n+          import sys\n+          from pathlib import Path\n+          out = Path(sys.argv[1])\n+          manifest = json.loads((out / 'build/build-manifest.json').read_text())\n+          summary = json.loads((out / 'run/summary.json').read_text())\n+          def digest(path):\n+              with Path(path).open('rb') as stream:\n+                  return hashlib.file_digest(stream, 'sha256').hexdigest()\n+          assert summary['formal_verdict'] is False\n+          assert summary['proof_class'] == 'RUNTIME_QEMU'\n+          assert summary['control_plane'] == 'on'\n+          assert summary['source_sha256'] == manifest['source_sha256']\n+          assert summary['boot_sha256'] == manifest['artifacts']['boot.bin']\n+          assert summary['qemu_sha256'] == digest(sys.argv[2])\n+          assert summary['verifier_sha256'] == digest('tools/verify_v0302_x86.py')\n+          runs = summary['runs']\n+          assert len(runs) == 5 and all(run['status'] == 'PASS' for run in runs)\n+          assert [run['cpus'] for run in runs] == [1, 2, 4, 4, 4]\n+          assert runs[3]['durable_file'] == '/posix-result'\n+          assert runs[3]['volatile_file_absent'] == '/v0302-volatile'\n+          assert runs[4]['corrupt_header_rejected'] is True\n+          PY\n       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n         if: always()\n         with:",
+    "scope": "dev os-runtime,v0302-candidate ON only, 1/2/4 vCPU and cold-reboot/corrupt-header subcases; exact current source/profile/tool and separate build/run artifact identity; existing verifier 25s per guest and outer 180s watchdog; 22min step cap; no formal verdict",
+    "push_run": 47753244613,
+    "pr_run": 47753250143,
+    "jobs": [
+      {
+        "id": 146410705667,
+        "name": "native-builds",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 146410705950,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "runtime": "NOT_RUN"
+  },
+  "local_tests": {
+    "command": "python /mnt/data/R201/test_step.py",
+    "exit": 0,
+    "tests": 8,
+    "python": "3.13.5",
+    "script_sha256": "b6b058a677935aae81e414f4e1781dc053af6a93643c03625887e5e2ec8e199c",
+    "log_sha256": "0922a16be1508145b2482267aa290f85832e28dfe5fb76566828f7bb8dc1a0da",
+    "log": "test_different_artifacts_recorded_not_inherited (__main__.CandidateStep.test_different_artifacts_recorded_not_inherited) ... ok\ntest_equal_builds (__main__.CandidateStep.test_equal_builds) ... ok\ntest_missing_summary (__main__.CandidateStep.test_missing_summary) ... ok\ntest_shell_syntax (__main__.CandidateStep.test_shell_syntax) ... ok\ntest_valid_bound_summary (__main__.CandidateStep.test_valid_bound_summary) ... ok\ntest_wrong_build_scope (__main__.CandidateStep.test_wrong_build_scope) ... ok\ntest_wrong_run_coverage (__main__.CandidateStep.test_wrong_run_coverage) ... ok\ntest_wrong_summary_identity (__main__.CandidateStep.test_wrong_summary_identity) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 16.285s\n\nOK\n",
+    "limitations": "synthetic manifest and summary fixtures, actual Bash syntax and embedded Python, no local Rust/QEMU or physical execution"
+  },
+  "r57": {
+    "private_commit": "5fe9636ba77f009695a71c575817e59e4bca48c1",
+    "path": "candidates/R57-PHYS-FINAL-GEN-CLEAN-RETIRE-01/patch.diff",
+    "bytes": 19207,
+    "sha256": "cc9000578e23ff67180d24b1236ae93e8e763e1ef47ce3b30ab023deb2ee2550",
+    "blob": "1ff803d215b3b388d736515dc35ed10f840a8863",
+    "hunks": 14,
+    "files": [
+      {
+        "path": "crates/kernel-core/src/frame_meta_v0199.rs",
+        "pre": "77f4eb93e8bfe025f9c45ca0bdc4658553152375",
+        "post": "5990ef478a2e99b5386c7f0101d2d644d7299665"
+      },
+      {
+        "path": "crates/kernel-core/src/frames.rs",
+        "pre": "801a9d71c14c5ec17fc32ff3745aa2634e6bc132",
+        "post": "26c56dd834890fb6ac7f5737ee16624b3d7decaf"
+      }
+    ],
+    "state": "PARKED_PENDING_V302_REVIEW",
+    "predecessor": "R53-PHYS-RUNTIME-POOL-CUSTODY-01 INTEGRATED_CANDIDATE_ONLY; delivery NOT_RUN",
+    "overlap_prs": [
+      246,
+      248,
+      250,
+      256,
+      260,
+      267,
+      271
+    ],
+    "overlap_count": 0,
+    "caller": "pool.rs:143-151 calls begin_revoke, zero, finish_revoke; user_heap.rs:361-374 clears handle then release_completed. After R57, final generation Retiring remains held; direct caller cleanup and precise completion/accounting contract need coordination with R164. This is static integration gap, no runtime defect claimed."
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "candidate_refs": 215,
+    "activated": 0
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN",
+    "new_formal_verdicts": 0
+  },
+  "merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "limitations": [
+    "No local Rust/Cargo/QEMU",
+    "No full latest CI artifact ZIP read",
+    "No new physical test",
+    "No DOCX reparse",
+    "No changes to automation configuration or ledger",
+    "Initial JavaScript hash helper hit TDZ before any write; reread refs, fixed and verified local step SHA-256 before commit."
+  ]
+}
