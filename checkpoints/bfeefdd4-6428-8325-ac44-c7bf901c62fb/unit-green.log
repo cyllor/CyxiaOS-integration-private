@@ -1,0 +1,18 @@
+test_complete_business_terminal_and_partial_prompt (test_verify_v0302_x86.BusinessTerminal.test_complete_business_terminal_and_partial_prompt) ... ok
+test_rejects_negation_duplication_truncation_and_late_receipts (test_verify_v0302_x86.BusinessTerminal.test_rejects_negation_duplication_truncation_and_late_receipts) ... ok
+test_boot_and_diagnostic_line_endings (test_verify_v0302_x86.ControlState.test_boot_and_diagnostic_line_endings) ... ok
+test_old_missing_duplicate_wrong_mode_and_wrong_attachment_fail (test_verify_v0302_x86.ControlState.test_old_missing_duplicate_wrong_mode_and_wrong_attachment_fail) ... ok
+test_allows_equal_times_and_unqualified_idle_placeholder (test_verify_v0302_x86.CpuReceiptTests.test_allows_equal_times_and_unqualified_idle_placeholder) ... ok
+test_binds_sparse_apic_ids_to_their_execution_slots (test_verify_v0302_x86.CpuReceiptTests.test_binds_sparse_apic_ids_to_their_execution_slots) ... ok
+test_rejects_malformed_extra_execution_receipts (test_verify_v0302_x86.CpuReceiptTests.test_rejects_malformed_extra_execution_receipts) ... ok
+test_rejects_missing_duplicate_and_malformed_qualification (test_verify_v0302_x86.CpuReceiptTests.test_rejects_missing_duplicate_and_malformed_qualification) ... ok
+test_rejects_reversed_execution_receipt_times (test_verify_v0302_x86.CpuReceiptTests.test_rejects_reversed_execution_receipt_times) ... ok
+test_requires_real_calls_from_a_qualified_application_cpu (test_verify_v0302_x86.CpuReceiptTests.test_requires_real_calls_from_a_qualified_application_cpu) ... ok
+test_forced_kill_cannot_pass (test_verify_v0302_x86.HostTermination.test_forced_kill_cannot_pass) ... ok
+test_requested_signal_and_unexpected_exit (test_verify_v0302_x86.HostTermination.test_requested_signal_and_unexpected_exit) ... ok
+test_zero_exit_requires_bound_diagnostic_and_checks_late_bytes (test_verify_v0302_x86.HostTermination.test_zero_exit_requires_bound_diagnostic_and_checks_late_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 6.178s
+
+OK
