@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R220-NET-V303-SEC-N-FIXTURE-VALIDATION-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "checkout_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "source_tree_sha": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F07 main 2.4.1, 2.4.5; security section 4: bounded fixture evidence only, no new ABI or formal SEC-N coverage",
+    "F15: exact source and evidence custody; legacy fixed CPU fixture is not a unified-pool verdict"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "BUILD-SEC-N-GUEST",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import sys; sys.path.insert(0, 'tools'); from verify_v0199_sec_n import build_guest; build_guest()"
+      ],
+      "target": "aarch64-unknown-none",
+      "profile": "release; original public test identity, guest feature; isolated runner",
+      "features": [
+        "guest"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1200,
+      "assertions": [
+        "Check exact checkout and tree before and after; Rust/Cargo 1.95.0; verified locked offline dependency cache, clang target flags; no private keys outside repository test fixtures",
+        "Retain actual command, exit, build log, guest ELF SHA-256 and source/toolchain receipts; stop if build fails"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "BUILD-SEC-N-KERNEL",
+      "argv": [
+        "env",
+        "-u",
+        "RUSTFLAGS",
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-kernel",
+        "--target",
+        "aarch64-unknown-none-softfloat",
+        "--features",
+        "smp-selftest,v0199-sec-n-selftest"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "debug; legacy v0199 SEC-N deployment fixture, not v0302-candidate",
+      "features": [
+        "smp-selftest",
+        "v0199-sec-n-selftest"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1200,
+      "assertions": [
+        "Run only after successful BUILD-SEC-N-GUEST on same checkout and verified guest ELF; never substitute a stale embedded ELF",
+        "Use pinned Rust/Cargo 1.95.0; preserve Cargo.lock; record exact build command, feature resolution, ELF hash, exit and logs"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "RUN-SEC-N-NEGATIVES",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/verify_v0199_sec_n.py",
+        "--elf",
+        "target/aarch64-unknown-none-softfloat/debug/cyxia-kernel",
+        "--output",
+        "artifacts/r220-sec-n-fixture",
+        "--timeout",
+        "240"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "Cortex-A53 SMP4, legacy SEC-N EL0 deployment fixture, mock port, no NIC; not current unified-pool acceptance",
+      "features": [
+        "smp-selftest",
+        "v0199-sec-n-selftest"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 360,
+      "assertions": [
+        "Coordinator first checks no equivalent in-flight or verified exact-input run; run only after both builds succeed; use verified stock QEMU 10.2.2 on PATH, record full executable SHA-256 and actual argv; fresh output directory",
+        "Use original verifier blob 29f949109afef5b054093ff91628dbf152d3ee5d unchanged; identity mismatch does not poll or use entropy and parks",
+        "Budget phase: at least 8192 turns, entropy requested, no pre-ClientHello egress; stale phase: 200 to less than 8192 turns, generation advances to 2, parks",
+        "At least three finish refusals without quiescence; serial and memory evidence match; no fabricated retirement",
+        "Retain original legacy four-core/fixed-role assertions without interpreting them as V303 authority or unified scheduling proof; scope must remain mock port, production=false, device=false, echo_turn=false, finish=false",
+        "Archive complete fixture source manifest, source/tree, guest and kernel ELF, QEMU version/hash/argv, raw serial and stderr, memory evidence, report, actual exit and run/job/attempt; no formal verdict"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
