@@ -1,0 +1,95 @@
+{
+  "stage": "END",
+  "run_id": "44e1a2bc-b970-8323-b723-1457951c4ab2",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": "681a26b97527348e60e53641caaa1c49514678b3: HTTP 404",
+  "branches": {
+    "L1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+  "integrations": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "requests": [
+    {
+      "id": "R219-CPU-COLD-OFF-FIXTURE-01",
+      "commit": "c5a6a30132045bae5e9c60cd77e192068f782e05",
+      "bytes": 5432,
+      "sha256": "c3e316181174b8d94e752d64b9648883f902e3ce162d9dd00c9727981d63aa65",
+      "state": "HOLD_OLD_EXACT_SOURCE; newer same-scope diagnostic already executed, not exact old tree; no duplicate run"
+    },
+    {
+      "id": "R219-STATIC-FP-LINKED-VALIDATION-01",
+      "commit": "5514b743c071a0e38a37512ac93151d0cc7d249d",
+      "bytes": 5026,
+      "sha256": "fc35645def36168bddb9ff2f512ba734dd3328096021ee3adb59da3f56c499bd",
+      "state": "host and ELF custody complete, linked check NOT_RUN"
+    }
+  ],
+  "fp": {
+    "workflow_head": "8618526fbd99e0d5f3c751345313dca0ca206d08",
+    "workflow_tree": "d9429f2db619b3989eea96c44cc1ee0a9d88c30c",
+    "source_checkout": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "source_tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+    "run": 47944344464,
+    "attempt": 1,
+    "host_job": 147065747667,
+    "host_pass": 6,
+    "elf_job": 147065747123,
+    "status": "success",
+    "elf_bytes": 1923072,
+    "elf_sha256": "9931333cdd0bc53a51408f18573273e3f3a5b08000fcb3c3e9b22d23eed8d84b",
+    "artifacts": [
+      {
+        "id": 16114239498,
+        "sha256": "19f63caf5aebba46e0313a97f22d30d9d58514784b5ffdfffcda5f1ad63872dc"
+      },
+      {
+        "id": 16115657217,
+        "sha256": "95f127392c85c7ce5f46bc431ebb6769924030d08fda006e2f61fe69ea674b95"
+      }
+    ],
+    "linked_check": "NOT_RUN: independently pinned LLVM objdump required"
+  },
+  "pr250": {
+    "head": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+    "checkout": "5d99b926d7e3c9858c088b8c201cf838ff446d8e",
+    "tree": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+    "run": 47940542758,
+    "attempt": 1,
+    "job": 147054180023,
+    "artifact": 16115520945,
+    "sha256": "46962d32f9c3d4d5fc9b331dee02a187420865346464e1386d6aa2d5eb7a5a56",
+    "local_audit_exit": 0,
+    "audit_script_sha256": "f80e30222789db2544570c230d7a82c922e4c02b7c5aab83a2baf7b06387eae1",
+    "audit_result_sha256": "eccdb7846ebda55ab9bef427f9d0fd119c994eead5ba48de4d5b06d8e35112f2",
+    "on_off_subcases": "5+5 limited diagnostic",
+    "four_cpu_on_syscalls": [
+      625,
+      422,
+      0,
+      0
+    ],
+    "four_cpu_off_syscalls": [
+      628,
+      421,
+      0,
+      0
+    ],
+    "off_cpu_process_ai": 1050,
+    "off_cpu_quantum_ai": 1050,
+    "both_attachment": "absent",
+    "billing": "false",
+    "formal_verdict": false
+  },
+  "limits": [
+    "No new Guest trigger by this round; inspected exact existing PR250 run.",
+    "No formal verdict or merge.",
+    "No full physical, TLB, inactive-root or runtime permission-rejection proof.",
+    "Private checkpoint branch already existed; preserved existing files and wrote distinct path."
+  ]
+}
