@@ -1,0 +1,31 @@
+{
+  "package": "R207-MAIN-X86-IPC-FINAL-CUSTODY-01",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "run": "833bf0ed-3950-8329-9c87-68e39514357c",
+  "base": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+  "previous_candidate": "a55d568809396b39a09a86f2a409151bfa1e4963",
+  "previous_tree": "6447abaf39038d24babb96ca5ef0b9c255090821",
+  "candidate_tree": "ad025dbc3f555d436a575893d5ef6386756454ec",
+  "files": [
+    {
+      "path": "tools/verify_v0302_x86.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5a6f0fb0d6f85015897821cd2a5b6aa6a705df"
+    },
+    {
+      "path": "tools/test_verify_v0302_x86.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa6a753902d81388ebd97623a26385249e110f81"
+    }
+  ],
+  "patch_sha256": "893f6e234107af95b34dad7e7abc1f526acf4cc8f1a73fb44e45fb608b3ff546",
+  "diagnostics": {
+    "pair_red": "6/32 exit 1",
+    "pair_green": "32/32 exit 0",
+    "combined": "15 unit methods and 23 replay cases, exit 0",
+    "git_apply": 0
+  },
+  "scope": "Only fixed x86 verification fixture. No kernel, ABI, feature or owner proof. R206 private patch plus IPC role receipt binding; not formal verdict."
+}
