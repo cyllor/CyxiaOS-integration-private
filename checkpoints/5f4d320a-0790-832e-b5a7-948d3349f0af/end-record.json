@@ -1,0 +1,97 @@
+{
+  "round": "R204",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux": {
+    "requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "http": 404
+  },
+  "heads": {
+    "L1_before": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+    "L1_after": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "integrated": {
+    "pr": 273,
+    "package": "R203-MAIN-PORT-RNG-OUTPUT-01",
+    "head": "aea43c579ca1f77e71436cbd5cabdaa4aaa435c8",
+    "tested_merge": "c7447e5cb5da32fa271c0c7b22eb062826489d92",
+    "actual_merge": "01cc758cb0d9cb3c909de3f3a62a11c9d9b2a567",
+    "tree": "20b4f7c364469a2c24fd60b5215dea699f935198",
+    "path": "tests/host/test_cdcf_port_rng.py",
+    "after_blob": "17ce61115ff3708e38704b61570dd72900a0e224",
+    "ci": [
+      47768481667,
+      47768437983
+    ],
+    "jobs_pass": 6,
+    "jobs_total": 6,
+    "cdcf_host": 94,
+    "postmerge_ci": 47776274515,
+    "postmerge_status": "in_progress",
+    "historical_failure": "47753244613 still FAIL; actual root cause UNKNOWN"
+  },
+  "pr250": {
+    "head": "feb6c3c15277fd1621fde609b0949e4ed5f19501",
+    "status": "HOLD",
+    "new_base_behind": 2,
+    "compare_files": 23,
+    "overlap_with_pr273": 0,
+    "verifier_blob": "d284b11071c5ff3101109265f12ba34d3700a366",
+    "reason": "defer another candidate CI until terminal capture and process exit evidence issues addressed; no ref update"
+  },
+  "diagnostic": {
+    "archives": [
+      "R202-reference.zip",
+      "R202-push-reference.zip"
+    ],
+    "archive_sha256": [
+      "fe4281d83ad3de85567264c30c2c8a1530797502fe61dcf3c7a044d03b2ca345",
+      "a03fae143e6f70849eabb57b8c8062385525fe29669b0de527375243c5e15aa6"
+    ],
+    "historical_uart_count": 10,
+    "incomplete_end_line": 3,
+    "report_count": 6,
+    "stderr_signal15": 10,
+    "case_count": 44,
+    "old_correct": 6,
+    "proposed_correct": 44,
+    "fragment_cases": 96,
+    "old_early": 12,
+    "exit_code": 0,
+    "scope": "host predicate diagnostic using raw UART and synthetic edits; not original full verifier execution, no QEMU run, no frozen ABI",
+    "script": {
+      "commit": "b71a550327a63fd755566716cf4cc77916a4410c",
+      "blob": "6aad7b425e0667b5e84087bae6c784c243523e80",
+      "sha256": "fbfeee63bd22c114f43e62e0d7f2bdf003f7f9cdf70ece2049400ab26f8febd0",
+      "bytes": 5144
+    },
+    "log": {
+      "commit": "5ce519edded244f675e03848d11308c0553d3455",
+      "blob": "3a96e47b9e5860bc78efe48e991f8a6cd14ff3ca",
+      "sha256": "55e187a6aaf41c93caf0c7217e73a88da5cefc6d954d43bc8cdeccabeeb035f0",
+      "bytes": 859
+    },
+    "local_json": {
+      "sha256": "05ce24706326835af79bd5452fe0282dc14560f7e69a372e2e3181982699e566",
+      "bytes": 26722
+    }
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "new_dispatch": 0
+  },
+  "new_L1": 1,
+  "new_L2": 0,
+  "new_L3": 0,
+  "new_formal_verdict": 0,
+  "limitations": [
+    "No local Rust/Cargo/QEMU or physical run",
+    "Full original verifier not rerun; proposed predicate not product patch",
+    "Raw archives and full generated JSON not mirrored this run; script and stdout exact private readback",
+    "Specialist report truncation; no complete queue age audit; no all-phase checkpoint",
+    "No change to authority ledger or task configurations"
+  ],
+  "next": "Check post-merge CI, fix exact #250 verifier bounded terminal capture and process cleanup/exit evidence, then synchronize new base and rerun actual candidate. Keep source binding and proposed compatibility separate."
+}
