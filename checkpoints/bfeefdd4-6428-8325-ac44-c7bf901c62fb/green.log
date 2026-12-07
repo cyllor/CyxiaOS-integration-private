@@ -1,0 +1,26 @@
+test_early_nonzero (__main__.Process.test_early_nonzero) ... PROCESS early7 FAIL 7 False True 113
+ok
+test_early_zero (__main__.Process.test_early_zero) ... PROCESS early0 FAIL 0 False True 113
+ok
+test_expected_qemu_style_zero (__main__.Process.test_expected_qemu_style_zero) ... PROCESS term0 PASS 0 False True 118
+ok
+test_forced_kill (__main__.Process.test_forced_kill) ... PROCESS ignore FAIL -9 True True 113
+ok
+test_late_conflict (__main__.Process.test_late_conflict) ... PROCESS late_conflict FAIL 0 False True 124
+ok
+test_nonzero (__main__.Process.test_nonzero) ... PROCESS term7 FAIL 7 False True 113
+ok
+test_overflow (__main__.Process.test_overflow) ... PROCESS overflow FAIL 0 True False 1048689
+ok
+test_sigterm (__main__.Process.test_sigterm) ... PROCESS sigterm PASS -15 False True 113
+ok
+test_unbound_zero (__main__.Process.test_unbound_zero) ... PROCESS term0_unbound FAIL 0 False True 113
+ok
+test_archive_variants (__main__.Terminal.test_archive_variants) ... TERMINAL_DIAGNOSTICS 62/62
+ok
+test_wait_line_fragment (__main__.Terminal.test_wait_line_fragment) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 8.773s
+
+OK
