@@ -1,0 +1,75 @@
+{
+  "package": "R214-MAIN-AP-GDT-ACCESSED-01",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "pr": 274,
+  "old_head": "3217d2494981f2d7cc268247494abc4b52d99066",
+  "new_head": "548c007b252d77670256ba704c4750a8fbba4fc1",
+  "candidate_tree": "93f3a256865bdca975b12f964333cfa03ec69417",
+  "merge_test_commit": "d51049a0a8fee609541ccc02c2ebf2cac70a2e09",
+  "merge_test_tree": "93f3a256865bdca975b12f964333cfa03ec69417",
+  "changed_paths": [
+    "crates/arch-x86_64/src/ap_entry.S",
+    "crates/arch-x86_64/src/kernel_space.rs"
+  ],
+  "new_ap_blob": "79e010bfa6712b896733e362d55ac0c2860451d1",
+  "retained_alias_blob": "d2f9a1880598d4f5ac3030d4ec3055d45ed457af",
+  "candidate_update": "SUCCESS_READ_BACK",
+  "pr_status": "DRAFT_HOLD",
+  "host_diagnostic": {
+    "red": [
+      14,
+      18,
+      1
+    ],
+    "green": [
+      18,
+      18,
+      0
+    ],
+    "scope": "HOST_ASSEMBLY_BYTE_DIAGNOSTIC",
+    "changed_offsets": [
+      253,
+      261,
+      269
+    ],
+    "trampoline_bytes": 278
+  },
+  "ci": [
+    {
+      "id": 47886157508,
+      "status": "in_progress",
+      "jobs": [
+        "native-builds in_progress",
+        "host in_progress"
+      ]
+    },
+    {
+      "id": 47886143322,
+      "status": "success",
+      "jobs": [
+        "documentation-skills-and-auxiliary-models success"
+      ]
+    }
+  ],
+  "formal_verdict": false,
+  "qemu_new": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "source_linux": "SOURCE_PENDING",
+  "l1_merges": 0,
+  "l2_merges": 0,
+  "l3_closed": 0,
+  "new_dispatch": 0,
+  "private_evidence": {
+    "patch_blob": "136acc73521154717f00678230813718c8696bfe",
+    "red_blob": "2cb311655d0f91a4f72ac1fe8503ac7fba037c67",
+    "green_blob": "bae4daa92962b3498674d96ec6f170b9d9117798",
+    "exit_blob": "af9035c2aef1149b8cc1680d63c68c8ee3346017",
+    "full_local_zip_sha256": "c736171ddefb96869c0ea7918cfe83b13976173166fb303105bb146dbd7e0766",
+    "full_local_zip_bytes": 10667,
+    "unmirrored": "full audit script, assembly objects and full archive remain local; source before and after in immutable public commits"
+  },
+  "next": "Confirm exact-tree CI, capture live QMP registers and physical page tables, prove permission transition refusal and retire startup mappings with TLB/stop evidence; retain #250 hold and existing dispatch boundaries."
+}
