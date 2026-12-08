@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "F13-R54-6C3899FC-AUDIT-CUSTODY-HOST-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "checkout_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "source_tree_sha": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F13 SEC-I04",
+    "F13 SEC-I05",
+    "F13 V303-ARCH-105 (partial host custody only)",
+    "F15 proof-class separation"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R54-F13-RECOVERY-AUDIT-WATERMARK-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "R54-EXACT-HOST-CUSTODY-PROBE",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tools.test_v0301_volatile_audit_custody"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Cargo dev/test optimized+debuginfo; standalone rustc --edition=2024 --test; Rust/Cargo 1.95.0",
+      "features": [
+        "v0301-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Run from exact repository root with locked fetched dependencies; preserve actual Cargo and rustc subprocess outputs, exact checkout/tree, versions and exit codes.",
+        "Wrapper Blob 16c00f3489b7962f1782ce2bce9c682f2515031a; probe Blob 65440b0c99b0104bb7a4e2fe3eb02491ca279fd0; audit_record Blob 783d7d93203a35b6b016a4cad2c9adb3991768b7; user audit Blob b0448c100836940db5a8b28aa1c92a80984b938a.",
+        "all_ack_orders_preserve_contiguous_custody_and_retry: six permutations, reject gaps without changing records or watermark, retry ordered ACK, no double release.",
+        "denial_does_not_weaken_existing_identity_and_digest_checks: reject wrong boot, role, capability, endpoint, holder generation and digest; no mutation.",
+        "rpc_rejects_skipping_then_preserves_exact_replay_and_ordered_ack: reject skip before ticket, exact replay without reauthorization or second release.",
+        "snapshot_endpoint_and_audit_boot_epoch_are_distinct; require all four Rust probe tests pass with zero failed or ignored and outer unittest exit zero.",
+        "Host fixture only: caller, copyout and stopped-writer facts supplied; no claim of native consumer takeover, all-feature V302 equivalence, Guest or formal verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
