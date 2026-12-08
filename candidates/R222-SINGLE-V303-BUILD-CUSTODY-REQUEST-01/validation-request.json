@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R222-SINGLE-V303-BUILD-CUSTODY-REQUEST-01",
+  "task_id": "Automation_8001a86224148191b7111f2d84ee2559",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "checkout_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "source_tree_sha": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "SAD-00 1.1/1.3/1.4",
+    "F06 9.10",
+    "F15 11.9",
+    "F15 H03; evidence scope only"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R11-SINGLE-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/capture.py",
+      "bytes": 5179,
+      "sha256": "55d60add5c534c6cda0a3d64bbf343bb81228c53e1acdeaaa1b25761ab237790"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "CAPTURE-ARM",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/capture.py",
+        "arm"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "dev",
+      "features": [
+        "default",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Step 5: cargo build --locked --offline -p cyxia-kernel --target aarch64-unknown-none-softfloat --features v0302-candidate; capture one ordinary ARM ELF.",
+        "Coordinator stages the exact immutable input outside the checkout; execute the proposed argv from that staged request directory with GITHUB_WORKSPACE and RUNNER_TEMP set by the existing runner.",
+        "Use only the next independently authorized build of the bound checkout. First seek existing usable original artifacts and deduplicate active/completed runs; do not trigger a new build solely to re-create historical bytes. If source/configuration changes, hold for explicit rebinding.",
+        "After the indicated existing successful build step and before target reuse, verify tracked checkout, Rust/Cargo 1.95.0, same-run receipt, ELF SHA-256 and machine; preserve original ELF, original receipt/log, readelf output, raw dep-info and run/attempt/job/step.",
+        "Coordinator independently checks checkout and run provenance, profile/features/environment, same-run receipt/ELF hashes and artifact visibility; preserve actual compiler-unit messages and matched dep-info/link mapping where available. Unbound dep-info inventory does not prove closure.",
+        "No production patch, public upload, workflow change, ABI authorization, Guest or formal verdict from this request. Keep closure UNKNOWN and Guest NOT_RUN until corresponding evidence exists."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "CAPTURE-X86",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/capture.py",
+        "x86"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Step 5: python3 -B tools/os_x86.py build --feature v0302-candidate --output artifacts/v0302-x86; actual manifest must bind no-default-features, os-runtime,v0302-candidate and cache root; capture one ordinary x86 ELF.",
+        "Coordinator stages the exact immutable input outside the checkout; execute the proposed argv from that staged request directory with GITHUB_WORKSPACE and RUNNER_TEMP set by the existing runner.",
+        "Use only the next independently authorized build of the bound checkout. First seek existing usable original artifacts and deduplicate active/completed runs; do not trigger a new build solely to re-create historical bytes. If source/configuration changes, hold for explicit rebinding.",
+        "After the indicated existing successful build step and before target reuse, verify tracked checkout, Rust/Cargo 1.95.0, same-run receipt, ELF SHA-256 and machine; preserve original ELF, original receipt/log, readelf output, raw dep-info and run/attempt/job/step.",
+        "Coordinator independently checks checkout and run provenance, profile/features/environment, same-run receipt/ELF hashes and artifact visibility; preserve actual compiler-unit messages and matched dep-info/link mapping where available. Unbound dep-info inventory does not prove closure.",
+        "No production patch, public upload, workflow change, ABI authorization, Guest or formal verdict from this request. Keep closure UNKNOWN and Guest NOT_RUN until corresponding evidence exists."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "CAPTURE-ECHO",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/capture.py",
+        "echo"
+      ],
+      "target": "aarch64-unknown-none",
+      "profile": "release",
+      "features": [
+        "guest-resident"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Step 9: cargo build --locked --offline --release --manifest-path user/local-echo/Cargo.toml --features guest-resident --target aarch64-unknown-none with the exact existing public fixture identity and compiler flags; capture all three Echo ELF roles.",
+        "Coordinator stages the exact immutable input outside the checkout; execute the proposed argv from that staged request directory with GITHUB_WORKSPACE and RUNNER_TEMP set by the existing runner.",
+        "Use only the next independently authorized build of the bound checkout. First seek existing usable original artifacts and deduplicate active/completed runs; do not trigger a new build solely to re-create historical bytes. If source/configuration changes, hold for explicit rebinding.",
+        "After the indicated existing successful build step and before target reuse, verify tracked checkout, Rust/Cargo 1.95.0, same-run receipt, ELF SHA-256 and machine; preserve original ELF, original receipt/log, readelf output, raw dep-info and run/attempt/job/step.",
+        "Coordinator independently checks checkout and run provenance, profile/features/environment, same-run receipt/ELF hashes and artifact visibility; preserve actual compiler-unit messages and matched dep-info/link mapping where available. Unbound dep-info inventory does not prove closure.",
+        "No production patch, public upload, workflow change, ABI authorization, Guest or formal verdict from this request. Keep closure UNKNOWN and Guest NOT_RUN until corresponding evidence exists."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
