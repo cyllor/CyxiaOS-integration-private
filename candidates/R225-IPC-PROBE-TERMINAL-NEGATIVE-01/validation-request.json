@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R225-IPC-PROBE-TERMINAL-NEGATIVE-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "checkout_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "source_tree_sha": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 8.5 IPC and synchronous D05: no duplicate or dangling references",
+    "F15 11.9: no false PASS; auxiliary evidence only"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/terminal_fixture.py",
+      "bytes": 6332,
+      "sha256": "6e73ef6262075c98e7b8bc3fed15399d94c8fc369df1c3cc54ac03b3715d22ac"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "probe-terminal-negative",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/terminal_fixture.py",
+        "tools/os_signal_restart.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "isolated-python-terminal",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 30,
+      "assertions": [
+        "Stage verified input in exact isolated checkout; do not alter tracked files; verify HEAD/tree and source blob.",
+        "AST-extract run_probe only; all process, console, QMP, and resource inputs are synthetic; no Guest execution.",
+        "Accept clean shutdown; reject early/late failure, final serial I/O error, unsolicited nonzero exit, nonzero quit and shutdown timeout.",
+        "Preserve stdout and exit status; a mismatch is auxiliary verifier evidence only. Check overlap with existing terminal remediation before execution. No production change."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
