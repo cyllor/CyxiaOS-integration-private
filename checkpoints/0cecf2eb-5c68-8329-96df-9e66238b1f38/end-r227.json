@@ -1,0 +1,116 @@
+{
+  "round": "R227",
+  "run_id": "0cecf2eb-5c68-8329-96df-9e66238b1f38",
+  "previous_run": "3efd692b-0924-8332-9db2-4312e57e2120",
+  "design": {
+    "published": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux": "681a26b97527348e60e53641caaa1c49514678b3",
+    "linux_status": "SOURCE_PENDING",
+    "error": "HTTP 422 No commit found for SHA"
+  },
+  "heads": {
+    "L1": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+    "L1_tree": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "completed": {
+    "request": "R220-FS-PR271-STORAGE-SKIPPED-VALIDATION-01",
+    "run": 47999372380,
+    "attempt": 1,
+    "job": 147250458183,
+    "workflow_head": "97a1c04a29771eb10877629f36d1966fbd8d4b7f",
+    "checkout": "943c29337be7d78a7760ff3a17453ac4988bd771",
+    "tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+    "artifact": 16140152679,
+    "sha256": "7820a5445a48301ab4be979a4db36b4a4452ff51c5b39f6ae24871ae191f41c3",
+    "bytes": 615978,
+    "members": 126,
+    "raw_log_chars": 283995,
+    "steps": {
+      "3": "SUCCESS",
+      "4": "SUCCESS",
+      "5": "SUCCESS",
+      "6": "SUCCESS"
+    },
+    "actual_exit_codes": {
+      "pci": 0,
+      "media": 0,
+      "offline_audit": 0
+    },
+    "audit": {
+      "registered_hashes": 99,
+      "actual_launch_records": 13,
+      "ram_mib": 256,
+      "build_ram_mib": 1024,
+      "nbd_requests": 41,
+      "disk_reconstruction": 6,
+      "cold_recovery": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "formal_verdict": false
+    },
+    "current_pr271_tree": "ef19a9957c2f223f9bc59481b24b907015fe70fb",
+    "prior_device_failure": "preserved"
+  },
+  "candidate": {
+    "package": "R224-IPC-V302-RIGHTS-RECEIPT-PARSER-01",
+    "private_commit": "9001432dd933fdad582d7850853ebf06c7763d25",
+    "manifest_sha256": "0aa7341c90564b07a78e8584e9418eef708ca6133fbf4164f6d915b4ea5de1f6",
+    "patch_bytes": 7852,
+    "patch_sha256": "9c616c9359c9364a9c050ae28af8819ceceeaa014de8748b5a18b48c01dbdf35",
+    "evidence_bytes": 8356,
+    "evidence_sha256": "f605c71818f42cdde2f64a39c66be940ad540e113029333f9f9833d07bc0ffe5",
+    "status": "ACCEPTED_FOR_VALIDATION_NOT_MERGED",
+    "pr": 276,
+    "head": "ce501ba9025bd0b2b658f046e8484253f4d87a83",
+    "merge_test": "48f42ae54de425de6772d63833ad0569fe17a1a3",
+    "tree": "37967527508564cf8518fe499f5d938a19b52c24",
+    "run": 48006997916,
+    "attempt": 1,
+    "host_job": 147275510592,
+    "native_job": 147275510926,
+    "host_log_error": "404 BlobNotFound in progress",
+    "artifact_count_at_read": 0,
+    "known_separate_terminal_defect": "FAIL retained; not changed by parser patch",
+    "workflow_overlap_prs": [
+      250,
+      274
+    ],
+    "workflow_change": "add tools.test_os_signal_restart to existing list; verified no other line changes",
+    "unreferenced_preparation_tree_rejected": "45e6feda9f9ff2765621496a0d6a10e8332791bc (postimage mismatch, no ref or commit)"
+  },
+  "status": {
+    "L1_new_merges": 0,
+    "L2_new_merges": 0,
+    "L3_new_verdicts": 0,
+    "formal": "NOT_RUN for unclosed obligations",
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "specialists_read": 14,
+    "specialists_latest_completed": 13,
+    "specialists_in_progress": 1,
+    "main_enabled": true,
+    "all_15_enabled": true
+  },
+  "limitations": [
+    "private evidence archive bytes and digest verified, internal members not yet independently unpacked",
+    "official schema test result from specialist not independently rerun by main",
+    "branch protection HTTP 403; actual rulesets read",
+    "not all private requests and queue ages verified",
+    "raw storage artifact and audit script attached locally; not fully mirrored to private repo",
+    "no new formal guest verdict; historical source only",
+    "first JS replacement interpreted dollar-quote expansion; detected and rejected via postimage guard before ref/commit"
+  ],
+  "next": [
+    "Read run 48006997916 exact job logs and artifacts; verify new 18 tests and full CI; independently unpack private evidence and assess terminal defect separation before merge",
+    "Reconcile shared workflow against #250 and #274 when retesting",
+    "Continue #274 retirement/TLB and #250 deterministic scheduling and actual CPU accounting",
+    "Retain #271 historical failure; current merge tree verification remains missing"
+  ]
+}
