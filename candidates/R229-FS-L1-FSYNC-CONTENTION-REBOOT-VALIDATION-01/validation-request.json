@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R229-FS-L1-FSYNC-CONTENTION-REBOOT-VALIDATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "head_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "checkout_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "source_tree_sha": "37967527508564cf8518fe499f5d938a19b52c24",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F05 主§9.3–9.4（冻结目标、真实FLUSH、唯一写者）",
+    "F06 主§9.10.2（原义务及恢复身份保管；本实验不覆盖完整受保护签名恢复）"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R15-FS-NATIVE-REOPEN-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "fsync-sdk",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "test \"$(git rev-parse HEAD)\" = \"$1\"; test \"$(git rev-parse HEAD^{tree})\" = \"$2\"; git diff --quiet; git diff --cached --quiet; o=artifacts/fsync-diagnostic; export RUSTUP_TOOLCHAIN=1.95.0; python3 -B tools/build_sysroot.py build --arch x86_64 --jobs 4; python3 -B tools/build_sysroot.py probes --arch x86_64 --probe fsync-probe --probe fsync-concurrent-probe --jobs 4",
+        "fsync",
+        "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+        "37967527508564cf8518fe499f5d938a19b52c24"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Reuse digest-verified musl acquisition and compiler environment from run 48024241521 step 4; do not reuse incompatible SCM-only SDK catalog.",
+        "Preserve SDK reports, source archive pins, tool versions, probe ELF digests, actual commands and exit codes. Both probes must be present in the exact build catalog."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "fsync-off-image",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "test \"$(git rev-parse HEAD)\" = \"$1\"; test \"$(git rev-parse HEAD^{tree})\" = \"$2\"; git diff --quiet; git diff --cached --quiet; o=artifacts/fsync-diagnostic; export RUSTUP_TOOLCHAIN=1.95.0 CYXIA_CONTROL_PLANE=off; python3 -B tools/os_x86.py build --profile release --graphics --ported --feature full-os --feature v0302-candidate --sysroot artifacts/sysroot/x86_64-musl --output \"$o/build\"",
+        "fsync",
+        "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+        "37967527508564cf8518fe499f5d938a19b52c24"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Use Rust/Cargo 1.95.0 and locked dependencies. Actual manifest target, features, profile, SDK digests, producer source closure and image bytes must match; retain full build log.",
+        "Cold OFF, no attachment; exact source-provided fsync_probe.c and fsync_concurrent_probe.c; no production code changes."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "fsync-concurrent",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "test \"$(git rev-parse HEAD)\" = \"$1\"; test \"$(git rev-parse HEAD^{tree})\" = \"$2\"; git diff --quiet; git diff --cached --quiet; o=artifacts/fsync-diagnostic; q=\"$RUNNER_TEMP/qemu-source\"; export PATH=\"$q/build:$PATH\" CYXIA_PINNED_QEMU_FIRMWARE=\"$q/pc-bios\"; test \"$(git -C \"$q\" rev-parse HEAD)\" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e; qemu-system-x86_64 --version | grep -Fx \"QEMU emulator version 10.2.2 (v10.2.2)\"; PYTHONPATH=tools python3 -B -c 'import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)'; timeout --kill-after=10s 600 python3 -B tools/os_smoke.py --build \"$o/build\" --output \"$o/first\" --scenario fsync-concurrent",
+        "fsync",
+        "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+        "37967527508564cf8518fe499f5d938a19b52c24"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 660,
+      "assertions": [
+        "Runner must verify built QEMU 10.2.2 binary and firmware digests before and after both Guest launches; reuse lawful preparation from 48024241521 steps 3–6. Record actual argv, QMP, UART, disk, summary, stderr, tool/image digests and exits, including failure or UNKNOWN.",
+        "Actual Guest cold OFF attachment absent, 4 vCPU, 1024 MiB. Require OS_FSYNC-CONCURRENT_PASS and normal QEMU exit, not only intermediate markers.",
+        "Throttled real disk I/O: caller reclaimed while old commit pending; release throttle and observe durable completion of same generation; subsequent unchanged root fsync must not add writes or flushes.",
+        "Concurrent, interrupt, reuse, admitted-interrupt each require actual ordered checkpoint begin, later write after frozen snapshot, two matching durable generations and second FLUSH delta 2. Interrupted or stale descriptor must not silently gain authority; verify raw process and object reclamation.",
+        "No extra operator checkpoint may mask stale fsync; preserve first completed data.raw and summary.json byte-for-byte. Timeout is diagnostic bound, not formal stop budget. Does not establish signed ADMITTED/BOUND, COW or physical durability."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "fsync-cold-reboot",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "test \"$(git rev-parse HEAD)\" = \"$1\"; test \"$(git rev-parse HEAD^{tree})\" = \"$2\"; git diff --quiet; git diff --cached --quiet; o=artifacts/fsync-diagnostic; q=\"$RUNNER_TEMP/qemu-source\"; export PATH=\"$q/build:$PATH\" CYXIA_PINNED_QEMU_FIRMWARE=\"$q/pc-bios\"; test \"$(git -C \"$q\" rev-parse HEAD)\" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e; qemu-system-x86_64 --version | grep -Fx \"QEMU emulator version 10.2.2 (v10.2.2)\"; PYTHONPATH=tools python3 -B -c 'import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)'; mkdir \"$o/replay-input\"; cp \"$o/first/\"{data.raw,summary.json} \"$o/replay-input/\"; timeout --kill-after=10s 600 python3 -B tools/os_smoke.py --build \"$o/build\" --output \"$o/reboot\" --scenario fsync-concurrent --recover-disk \"$o/replay-input/data.raw\"",
+        "fsync",
+        "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+        "37967527508564cf8518fe499f5d938a19b52c24"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 660,
+      "assertions": [
+        "Only run when actual first Guest has OS_FSYNC-CONCURRENT_PASS, original summary and media digest agree, and copied bytes are verified. Preserve original disk and summary unchanged, use a disposable copy for cold reboot.",
+        "Require actual OS_REBOOT_FSYNC-CONCURRENT_PASS, FSYNC_CONCURRENT_PROBE RECOVERED PASS, normal QEMU exit, and recovered bytes for all four modes; verify source summary digest linkage, original and copy pre/post hashes, raw QMP/UART and actual argv.",
+        "If first Guest did not complete, report recovery NOT_RUN; retain all original failure evidence. Do not infer complete formal FSYNC receipt or physical power loss from this diagnostic."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
