@@ -1,0 +1,185 @@
+{
+  "round": "R235",
+  "date": "2026-12-08",
+  "run": "52de7ddf-d694-8333-bc56-8d47d922e588",
+  "previous": "f8ea76cb-8738-8328-aa7b-5422b02198fa",
+  "stage": "END",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "error": "HTTP 422 No commit found",
+    "observed_main_manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "observed_lac_manifest_blob": "90ba5c7e824ec94a7ac46743b13b661bd5f0254d",
+    "note": "Different main package, not adopted"
+  },
+  "branches": {
+    "L1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "L1_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "merges": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0
+  },
+  "tasks": {
+    "enabled": 15,
+    "specialists_read": 14,
+    "latest_completed": 12,
+    "ledger_packages": 92,
+    "edges": 69
+  },
+  "network": {
+    "pr": 279,
+    "head": "70d650fea32baaf9e591aacbd63ff2afa38b1962",
+    "combined": "fdfa0ace6d0047105432d052b0cae51a5f6c0f9a",
+    "merge": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "ci": {
+      "run": 48077557728,
+      "attempt": 1,
+      "jobs": [
+        147516461719,
+        147516462175,
+        147518043369
+      ],
+      "status": "SUCCESS",
+      "rust_pass": 3358,
+      "rust_fail": 0,
+      "rust_ignored": 1,
+      "python_batches": [
+        187,
+        47,
+        255
+      ]
+    },
+    "post_merge": {
+      "run": 48088501472,
+      "attempt": 1,
+      "status": "IN_PROGRESS",
+      "jobs": [
+        147555414942,
+        147555415132
+      ]
+    }
+  },
+  "ipc": {
+    "package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+    "private_commit": "ab536ac4d2fa63733d511af5c843f32bd4d12c49",
+    "tested_tree": "a996cfcf4c6f7530c7d82e3c025e77742d30d6de",
+    "run": 48077131568,
+    "attempt": 1,
+    "job": 147514984737,
+    "step": 8,
+    "artifact": 16175471497,
+    "serial_bytes": 18417,
+    "serial_sha256": "efc53eddd0ab586d18e2ca0644e8b18f339985c1b65763a0523632f31fb812bc",
+    "guest_exit": 0,
+    "qemu_exit_producer": 0,
+    "serial_eof_producer": true,
+    "checks": 10,
+    "grant_release": {
+      "process": [
+        16,
+        16
+      ],
+      "elf": [
+        1046,
+        1046
+      ],
+      "ancillary_messages": [
+        26,
+        26
+      ],
+      "ancillary_references": [
+        32,
+        32
+      ]
+    },
+    "status": "LIMITED_DIAGNOSTIC_PASS",
+    "formal": "NOT_RUN",
+    "hold": [
+      "PR278 shared file",
+      "specialist explained old archive copy; complete archive correction not independently verified",
+      "shared console boundedness"
+    ]
+  },
+  "hal": {
+    "source": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+    "tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+    "run": 48076765898,
+    "attempt": 1,
+    "job": 147513715564,
+    "step": 7,
+    "artifact": 16176346624,
+    "guest_exit": 0,
+    "table_bytes": 34048,
+    "internal_hashes": 40,
+    "idt_gates_executable_range": 1024,
+    "qmp_pairs": 24,
+    "status": "CAPTURED_CHECKED",
+    "formal": "NOT_RUN",
+    "scope": "Paused table data; no exact stub semantic proof or mapping retirement"
+  },
+  "archives": [
+    {
+      "id": 16176631391,
+      "sha256": "7475b72ed404dcf12e38d0ed6dbc495b25084922a86a8457ec7dc0394c802341",
+      "members": 347
+    },
+    {
+      "id": 16174098817,
+      "sha256": "68f664d424d419fc503d33055374ae3a5be07640de89435a7ccf95c10872fe2f",
+      "members": 14
+    },
+    {
+      "id": 16173839730,
+      "sha256": "890dfc2bd6b9a2bdf96b467ea11950f60326895980d7e92290cea9c941b125b7",
+      "members": 62
+    },
+    {
+      "id": 16175471497,
+      "sha256": "e16649200d9ee89d321e9dc70112bee27a77445b5c013b29bb2ccdeabb63b4b6",
+      "members": 39
+    },
+    {
+      "id": 16176346624,
+      "sha256": "7ea39d641bd2cfd9f772eca25b055d50c29ed05ac2cf434da3d5358ebddafd5d",
+      "members": 41
+    }
+  ],
+  "other": {
+    "pr274": "mapping retirement and TLB NOT_RUN; historical HAL capture does not substitute",
+    "pr250": "old base, actual CPU billing NOT_RUN",
+    "fs_request": {
+      "id": "R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01",
+      "commit": "4332370cb721d836120965f7a5b2def6e91fa6c7",
+      "status": "READ_PENDING_DIGEST_AND_PRIVATE_ARTIFACT_STAGING"
+    }
+  },
+  "counts": {
+    "new_independent_actions": 0,
+    "new_merge_actions": 1,
+    "previous_actions_completed": 3,
+    "local_archive_members_crc": 503,
+    "local_audit_exit": 0
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "L1 direct branch protection path HTTP 400",
+    "not all candidate input bytes/schema fixtures and backlog ages verified",
+    "no full DOCX verification",
+    "no new local QEMU",
+    "no physical hardware",
+    "no task settings changed"
+  ]
+}
