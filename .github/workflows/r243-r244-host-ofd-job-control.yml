@@ -1,0 +1,123 @@
+name: R243 R244 exact private host diagnostics
+on:
+  push:
+    branches: ['validation/r243-r244-host-ofd-job-control']
+permissions:
+  contents: read
+jobs:
+  exact-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: mixed-ofd
+            handoff: 72d6abe540420f907728e49fb736dd24ee75580c
+            request: R244-F12-V302-SPAWN-MIXED-OFD-01
+            checkout: f5be6f1036f5e84fec1766994f09cae052dec847
+            tree: eef0f5348c58661125833406f286b457bdbf5b7e
+          - name: job-control
+            handoff: 578709fae8748f3128ec19d6eb1de9b3449ca022
+            request: R244-F15-JOB-CONTROL-HOST-01
+            checkout: ab662524a44e6f42d512c6fee2d716fa434e245e
+            tree: 092d9e72d5d05f3f2f6404928640c0dfa5803166
+    env:
+      RUSTUP_TOOLCHAIN: '1.95.0'
+      CARGO_TERM_COLOR: never
+      CASE: ${{ matrix.name }}
+      REQUEST: ${{ matrix.request }}
+      EXPECTED_HEAD: ${{ matrix.checkout }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      HANDOFF: ${{ matrix.handoff }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.handoff }}
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: ${{ matrix.checkout }}
+          path: src
+          persist-credentials: false
+      - name: Verify exact source, handoff and schema
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test "$(git -C ../handoff rev-parse HEAD)" = "$HANDOFF"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > ../result/source.txt
+          git -C ../handoff rev-parse HEAD HEAD^{tree} > ../result/handoff.txt
+          sha256sum Cargo.lock > ../result/lock.sha256
+          python3 -B ../handoff/schema/test_validation_request_v1.py 2>&1 | tee ../result/schema-tests.log
+          python3 -B - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path('../handoff/candidates')/os.environ['REQUEST']
+          def unique(items):
+              out={}
+              for k,v in items:
+                  assert k not in out
+                  out[k]=v
+              return out
+          raw=(p/'validation-request.json').read_bytes()
+          m=json.loads(raw,object_pairs_hook=unique)
+          schema=json.loads(Path('../handoff/schema/validation-request-v1.json').read_bytes(),object_pairs_hook=unique)
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(m)
+          assert m['request_id']==os.environ['REQUEST']
+          assert m['checkout_sha']==os.environ['EXPECTED_HEAD']
+          assert m['source_tree_sha']==os.environ['EXPECTED_TREE']
+          assert len({e['id'] for e in m['experiments']})==len(m['experiments'])==1
+          assert len({i['path'] for i in m['inputs']})==len(m['inputs'])
+          expected={'validation-request.json'}
+          for i in m['inputs']:
+              f=p/i['path']; assert f.is_file() and not f.is_symlink() and f.resolve().is_relative_to(p.resolve())
+              data=f.read_bytes()
+              assert len(data)==i['bytes'] and hashlib.sha256(data).hexdigest()==i['sha256']
+              expected.add(i['path'])
+              dest=Path('../result')/i['path']; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data)
+          assert {str(f.relative_to(p)) for f in p.rglob('*') if f.is_file()}==expected
+          assert sum(i['bytes'] for i in m['inputs'])<=100000
+          Path('../result/validation-request.json').write_bytes(raw)
+          print('manifest sha256',hashlib.sha256(raw).hexdigest(),'input count',len(m['inputs']))
+          PY
+      - name: Install pinned host toolchain and fetch locked dependencies
+        working-directory: src
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/cargo-fetch.log
+      - name: Execute reviewed host test without altering assertions
+        working-directory: src
+        run: |
+          set -euo pipefail
+          set +e
+          if [ "$CASE" = mixed-ofd ]; then
+            timeout --kill-after=5s 660 python3 -B "$GITHUB_WORKSPACE/handoff/candidates/$REQUEST/inputs/run.py" > ../result/test.log 2>&1
+            rc=$?
+          else
+            timeout --kill-after=5s 1800 cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu -j1 --test signal_unwind --test sigpending --test orphan_groups --test tty_job_control --test termios -- --test-threads=1 > ../result/test.log 2>&1
+            rc=$?
+          fi
+          printf '%s\n' "$rc" > ../result/test.exit
+          cat ../result/test.log
+          set -e
+          sha256sum -c ../result/lock.sha256
+          git status --porcelain --untracked-files=all > ../result/final-status.txt
+          test ! -s ../result/final-status.txt
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r243-r244-${{ matrix.name }}
+          path: result/
+          retention-days: 7
