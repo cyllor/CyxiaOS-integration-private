@@ -1,0 +1,137 @@
+{
+  "round": "R222",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "pending_design": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "actual_error": "HTTP 422 No commit found for SHA"
+  },
+  "source_heads": {
+    "l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "source_tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "new_effective_dispatch": 0
+  },
+  "results": [
+    {
+      "request": "R220-NET-V303-SEC-N-FIXTURE-VALIDATION-01",
+      "run": 47958871034,
+      "attempt": 1,
+      "job": 147115734616,
+      "step": 6,
+      "workflow_commit": "c829f2ef3d868e28c9ddf4756836a76b613856d8",
+      "artifact": 16121513767,
+      "archive_bytes": 2247872,
+      "sha256": "e131b4bc7c1f18309ccf6247de6c38b0b7f6639413139b244c69132417c46f44",
+      "exit": [
+        0,
+        0
+      ],
+      "qemu_exit": 0,
+      "independent_audit": {
+        "status": "PASS",
+        "exit": 0,
+        "script_sha256": "37314600a7606819bfbe05caaf2a62cd2dd85a5f0a2808b5fa3c82ca445d9887",
+        "result_sha256": "60ad826861e953f96b4a499f41b7c2fa4aebbacf8701bf919b51abe939ef87bc",
+        "qmp_pairs": 278,
+        "frames": 19,
+        "identity_dispatch": 65,
+        "budget_dispatch": 64880,
+        "budget_polls": 16204,
+        "stale_dispatch": 863,
+        "quiescence_refusals": 3
+      },
+      "scope": "historical mock-port fixture, no production network or TLS echo/retirement claim",
+      "prior_failure": {
+        "run": 47958374844,
+        "kernel_build_exit": 101,
+        "guest": "NOT_RUN"
+      }
+    },
+    {
+      "request": "F13-R54-6C3899FC-AUDIT-CUSTODY-HOST-01",
+      "request_commit": "006e4278699d8f7b40ae4dceebbc1b27ffdf57e7",
+      "request_blob": "45354927afc8d1416c61e8d80240be47fb3c1ec5",
+      "workflow_commit": "38bc7c9968c39c672fb409a626928ed868a99ab4",
+      "workflow_branch": "work/r222-audit-custody-validation",
+      "run": 47966511639,
+      "attempt": 1,
+      "job": 147141575607,
+      "step": 4,
+      "artifact": 16125088602,
+      "archive_bytes": 5025,
+      "sha256": "9f6e66a0930dd88ddd74e0ce3dc8f63b989bcbbe8c8874a3935810555fada6ec",
+      "exit": [
+        0,
+        0
+      ],
+      "subprocess_exits": [
+        0,
+        0,
+        0
+      ],
+      "rust": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      },
+      "python": {
+        "passed": 1,
+        "failed": 0
+      },
+      "scope": "HOST_TEST, six ACK orders and retry, identity/digest denial, RPC replay, client boot epoch. No native takeover or formal claim."
+    }
+  ],
+  "read_requests": [
+    {
+      "id": "R220-FS-PR271-STORAGE-SKIPPED-VALIDATION-01",
+      "blob": "fcc5f6c848c80f5092fa7d87e3b709bcc59c9308",
+      "status": "pending exact historical build and dedup review"
+    },
+    {
+      "id": "R221-F14-PR250-HOST-COST-DIAGNOSTIC-01",
+      "blob": "8f25e18be89facba9c49f87767827b303d78582c",
+      "status": "pending host-cost dedup, not formal paired measurement"
+    },
+    {
+      "id": "R220-SVC-V303-NATIVE-FAULT-RECOVERY-OFF-01",
+      "blob": "2c0e07d7a5c6b81bd0896922a95477d927f3973b",
+      "status": "HOLD pending input and fault provenance oracle review"
+    },
+    {
+      "id": "R222-SINGLE-V303-BUILD-CUSTODY-REQUEST-01",
+      "blob": "7559f6190b23326d6e0bdc177ecf3929603c81dc",
+      "status": "pending input review and existing eligible builds, no redundant historical rebuild"
+    }
+  ],
+  "pr274": {
+    "head": "3e831443872b157a1cd8528700bafd598c1fe670",
+    "merge": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+    "guard": "crates/arch-x86_64/src/kernel_space.rs:119 rejects trampoline before volatile entry access",
+    "runtime_negative": "NOT_RUN",
+    "tlb_retirement": "NOT_RUN"
+  },
+  "pr250": {
+    "head": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+    "merge": "5d99b926d7e3c9858c088b8c201cf838ff446d8e",
+    "status": "draft, not merged"
+  },
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "formal_verdict": false,
+  "limitations": [
+    "Full schema validation and all private inputs not completed; requests not automatically executed.",
+    "No new production code or dispatch in this round.",
+    "Raw artifacts remain in Actions and local delivery; full private mirroring not completed.",
+    "Server rulesets/complete branch protection not independently read this round.",
+    "Fourteen latest specialist reports read; four truncated."
+  ],
+  "next": "Verify #274 actual interface rejection and retire obligations; prioritize production scope; consume pending exact validation inputs after dedup."
+}
