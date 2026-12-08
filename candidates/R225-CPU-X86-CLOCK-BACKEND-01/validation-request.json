@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R225-CPU-X86-CLOCK-BACKEND-01",
+  "task_id": "Automation_c08a1f7cf6ac81919737534f13fc72cd",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "head_sha": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "checkout_sha": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "source_tree_sha": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F02 lines 157-167: actual CPU interval attribution, separate wall and steal; no billing from unconnected clocks",
+    "F09 lines 32-42: monotonic source, generation, deadline and execution time separation",
+    "F15 evidence classes: backend build and C host fault test are not Guest, G4/G5 or formal acceptance"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "pinned-x86-execution-backend-build",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "test \"$(git rev-parse HEAD)\" = e6873b84ef82dc94a2bcba70446f7dce3aca1f3a; test \"$(git rev-parse HEAD^{tree})\" = f40e3b79145559356c70b7f0e96d6bdc937599e9; : \"${RUNNER_TEMP:?}\" \"${GITHUB_RUN_ID:?}\" \"${GITHUB_RUN_ATTEMPT:?}\"; dst=\"/private/tmp/cyxia-r225-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT\"; lock=artifacts/v016-focus-a03-a10-20261109-r9/native-session.lock; mkdir -p \"$(dirname \"$lock\")\" artifacts/r225-clock; test -d /private/tmp && test -w /private/tmp; qsrc=\"$RUNNER_TEMP/qemu-source\"; test \"$(git -C \"$qsrc\" rev-parse HEAD)\" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e; python3 -B tools/qemu/build_x86_accounting.py prepare --base-source \"$qsrc\" --destination \"$dst\" --fetch-dependencies | tee artifacts/r225-clock/prepare.json; python3 -B tools/qemu/build_x86_accounting.py build --source \"$dst\" --jobs 2 --native-lock \"$lock\" | tee artifacts/r225-clock/build.json; python3 -B tools/qemu/x86_accounting.py --source \"$dst\" --binary \"$dst/build/qemu-system-x86_64\" | tee artifacts/r225-clock/attestation.json"
+      ],
+      "target": "x86_64-softmmu / GitHub Actions runner",
+      "profile": "QEMU 10.2.2 standalone execution-clock ABI 1, two build jobs, no Guest",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 7200,
+      "assertions": [
+        "Coordinator must first deduplicate historical, current and in-flight exact source/patch/dependency/host profile experiments; reuse verified matching source/binary and HOLD unnecessary rebuild. Resolve newer checkout via a separate request, not substitution.",
+        "Require approved runner provisioning: existing writable real /private/tmp parent, pinned stock QEMU checkout at RUNNER_TEMP/qemu-source, required compiler and packages, shared native lease; if absent HOLD and arrange lawful environment, do not relax checks or permissions. Only explicit manifest dependency URLs/revisions may be fetched; prefer an independently verified dependency cache under coordinator review.",
+        "Use fresh unique destination; exact upstream commit, standalone patch digest and all six postimages and three dependency identities verified by existing tools; no ambient compiler overrides, no mutation of stock QEMU, no hidden downloads at configure/build.",
+        "Preserve actual configure/build logs, receipts, compiler and dependency identities, binary hash and raw exit codes including failures in restricted appropriate artifact storage. No native execution or formal verdict follows from BUILT_NOT_RUN."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "execution-accumulator-c-fault-harness",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "test \"$(git rev-parse HEAD)\" = e6873b84ef82dc94a2bcba70446f7dce3aca1f3a; test \"$(git rev-parse HEAD^{tree})\" = f40e3b79145559356c70b7f0e96d6bdc937599e9; : \"${RUNNER_TEMP:?}\" \"${GITHUB_RUN_ID:?}\" \"${GITHUB_RUN_ATTEMPT:?}\"; dst=\"/private/tmp/cyxia-r225-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT\"; lock=artifacts/v016-focus-a03-a10-20261109-r9/native-session.lock; mkdir -p \"$(dirname \"$lock\")\" artifacts/r225-clock; python3 -B tools/qemu/verify_x86_clock_core.py --source \"$dst\" --native-lock \"$lock\" | tee artifacts/r225-clock/fault.json"
+      ],
+      "target": "runner host C / attested QEMU source",
+      "profile": "Exact extracted common clock code; same runner prepared source as preceding experiment",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Run only with attested prepared source from first experiment or separately verified matching source after coordinator deduplication; use existing shared native lease; preserve actual command, output and exit status.",
+        "Expect ACCUMULATOR_FAULT_TESTS_PASS_NOT_NATIVE_TIMING and X86_CLOCK_CORE_FAULT_TESTS_PASS: non-owner query, between-TB exclusion, start/stop error latching, regression, overflow, nested interval, idempotent cleanup.",
+        "No real busy/HLT/sibling/role-swap/exception Guest observation, no budget billing, no CPU production patch, no new ABI, no formal Verdict; those remain separate obligations."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
