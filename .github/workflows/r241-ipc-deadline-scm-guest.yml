@@ -1,0 +1,184 @@
+name: R241 private combined IPC deadline and SCM stage identity Guest
+on:
+  push:
+    branches: ['validation/r241-ipc-deadline-scm-guest']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  scm-rights:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ab536ac4d2fa63733d511af5c843f32bd4d12c49
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: r241-parallel-deadline-green
+          run-id: 48160171020
+          github-token: ${{ github.token }}
+          path: inputs/deadline
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: r241-scm-stage-identity-green
+          run-id: 48161054184
+          github-token: ${{ github.token }}
+          path: inputs/scm
+      - name: Verify checkout and prepare build tools
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = f5be6f1036f5e84fec1766994f09cae052dec847
+          test "$(git rev-parse HEAD^{tree})" = eef0f5348c58661125833406f286b457bdbf5b7e
+          test -z "$(git status --porcelain)"
+          test "$(git -C "$GITHUB_WORKSPACE/handoff" rev-parse HEAD)" = ab536ac4d2fa63733d511af5c843f32bd4d12c49
+          p="$GITHUB_WORKSPACE/handoff/candidates/R230-IPC-V302-SNAPSHOT-TERMINAL-01/patch.diff"
+          printf '%s  %s\n' 8d18b5b31019eb78c2e6d8dea3fb93ed367e46ac439f292854b12c4ccc57eefd "$p" | sha256sum -c -
+          git apply --check "$p"
+          git apply "$p"
+          printf '%s  %s\n' 89f427d8ffa9c9b7f612a0442c6ad842f1bced745840945cabf14fc88f69c3ac tools/os_signal_restart.py a9388383c83cbee6b0f6764ebccd23c4a017eebfd3a8b7b8f165da358fa00493 tools/test_os_signal_restart.py | sha256sum -c -
+          d="$GITHUB_WORKSPACE/inputs/deadline/combined-patch.diff"
+          s="$GITHUB_WORKSPACE/inputs/scm/scm-stage-delta.diff"
+          printf '%s  %s\n' ebe5b28705bd1642d4a3006a28358496447269fe4e0548886294e526121081dd "$d" 8fe3bcb20744e0a73e91d5a11495c1a30d6252a4e439934883367f8836242dfa "$s" | sha256sum -c -
+          git apply --check "$d"
+          git apply "$d"
+          git apply --check "$s"
+          git apply "$s"
+          printf '%s  %s\n' 0df70cf97ff98798ceb3dcca80e2c3f7859c8a7b79d32664b90e6b655f5b98fe tools/os_smoke.py 5d99d90d67a363d9600e48b12cea629e8820b056971b17883943f07eecb412db tools/run_qemu.py c0e9371c074bde074b26c4a0d952bf9077e88052f65f5d1da17b3ad9207bff4d tools/os_signal_restart.py | sha256sum -c -
+          git add tools/os_signal_restart.py tools/test_os_signal_restart.py tools/os_smoke.py tools/run_qemu.py
+          git write-tree
+          git diff --cached --check
+          test "$(git hash-object user/ported/scm_probe.c)" = 727c4ea653d5a2b0fd56c97ec73ae30459015c4f
+          git hash-object tools/os_scm_probe.py tools/os_signal_restart.py user/ported/scm_probe.c > artifacts-fixture-blobs.txt
+          mkdir -p artifacts/scm-rights-diagnostic
+          mv artifacts-fixture-blobs.txt artifacts/scm-rights-diagnostic/fixture-blobs.txt
+          git rev-parse HEAD HEAD^{tree} > artifacts/scm-rights-diagnostic/source.txt
+          git write-tree > artifacts/scm-rights-diagnostic/tested-tree.txt
+          git diff --cached --name-only > artifacts/scm-rights-diagnostic/changed-files.txt
+          git diff --cached --binary > artifacts/scm-rights-diagnostic/combined.patch
+          sha256sum tools/os_smoke.py tools/run_qemu.py tools/os_signal_restart.py tools/test_os_signal_restart.py artifacts/scm-rights-diagnostic/combined.patch > artifacts/scm-rights-diagnostic/combined.sha256
+          cp "$d" "$s" artifacts/scm-rights-diagnostic/
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none --component llvm-tools-preview
+          rustc -Vv > artifacts/scm-rights-diagnostic/rustc.txt
+          cargo -V > artifacts/scm-rights-diagnostic/cargo.txt
+          clang --version > artifacts/scm-rights-diagnostic/clang.txt
+          cargo fetch --locked 2>&1 | tee artifacts/scm-rights-diagnostic/cargo-fetch.log
+      - name: Combined host regressions
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools:tests/host:. timeout 120 python3 -B -m unittest -v tools.test_os_signal_restart tools.test_os_smoke tools.test_os_smoke_finalization tools.test_os_x86 tools.test_verify_v0302_x86 2>&1 | tee artifacts/scm-rights-diagnostic/combined-host.log
+      - name: Build pinned target C library and probe
+        run: |
+          set -euo pipefail
+          # Alternate HTTPS transport; keep the exact checked-in archive pins and existing cache verifier.
+          curl --version > artifacts/scm-rights-diagnostic/curl-version.txt
+          PYTHONPATH=tools python3 -B - <<'PY' 2>&1 | tee artifacts/scm-rights-diagnostic/source-acquisition.log
+          import hashlib, json, subprocess, tempfile
+          from pathlib import Path
+          import desktop_ports
+          packages = json.loads(Path("ports/libc/manifest.json").read_text())["packages"]
+          with tempfile.TemporaryDirectory() as tmp:
+              for package in packages:
+                  name = package["name"]
+                  url = package["source_url"]
+                  expected = package["expected_sha256"]
+                  print("acquire", name, url, "expected_sha256", expected, flush=True)
+                  path = Path(tmp) / (name + ".archive")
+                  command = ["curl", "--fail", "--location", "--proto", "=https",
+                             "--proto-redir", "=https", "--connect-timeout", "30",
+                             "--max-time", "180", "--retry", "2", "--retry-delay", "3",
+                             "--max-filesize", str(8*1024*1024), "--output", str(path), url]
+                  print("argv", json.dumps(command), flush=True)
+                  rc = subprocess.run(command).returncode
+                  print("curl_exit", name, rc, flush=True)
+                  if rc != 0:
+                      raise SystemExit(rc)
+                  assert path.stat().st_size <= 8*1024*1024
+                  actual = hashlib.sha256(path.read_bytes()).hexdigest()
+                  print("actual_sha256", name, actual, flush=True)
+                  if actual != expected:
+                      raise SystemExit("archive digest mismatch")
+                  print(json.dumps(desktop_ports.fetch(package, desktop_ports.DEFAULT_CACHE,
+                        offline_file=path, max_bytes=8*1024*1024), sort_keys=True), flush=True)
+          PY
+          python3 -B tools/build_sysroot.py build --arch x86_64 --jobs 4 2>&1 | tee artifacts/scm-rights-diagnostic/sysroot.log
+          python3 -B tools/build_sysroot.py probes --arch x86_64 --probe scm-probe --jobs 4 2>&1 | tee artifacts/scm-rights-diagnostic/probe.log
+          sdk=artifacts/sysroot/x86_64-musl
+          test -s "$sdk/scm-probe.elf"
+          sha256sum "$sdk/probe.elf" "$sdk/scm-probe.elf" "$sdk/sysroot/usr/lib/libc.a" "$sdk/bin/x86_64-linux-musl-cc" > artifacts/scm-rights-diagnostic/sdk.sha256
+      - name: Build full-os x86 image with optional control plane off
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/scm-rights-diagnostic/sdk.sha256
+          python3 -B tools/os_x86.py build --profile release --graphics --ported --feature full-os --feature v0302-candidate --sysroot artifacts/sysroot/x86_64-musl --output artifacts/scm-rights-diagnostic/build
+          sha256sum artifacts/scm-rights-diagnostic/build/{boot.bin,kernel.elf,build-manifest.json} > artifacts/scm-rights-diagnostic/image.sha256
+          git diff --exit-code
+      - name: Build pinned x86 QEMU and verify firmware
+        id: emulator
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > artifacts/scm-rights-diagnostic/qemu-source.txt
+          (
+            cd "$qsrc"
+            ./configure --target-list=aarch64-softmmu,x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/scm-rights-diagnostic/configure.log"
+            ninja -C build qemu-system-x86_64 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/scm-rights-diagnostic/qemu-build.log"
+          )
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/scm-rights-diagnostic/qemu.sha256
+          "$qsrc/build/qemu-system-x86_64" --version > artifacts/scm-rights-diagnostic/qemu-version.txt
+      - name: Observe actual SCM rights Guest reclamation
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/scm-rights-diagnostic/{sdk,image,qemu}.sha256
+          export PATH="$RUNNER_TEMP/qemu-source/build:$PATH"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          PYTHONPATH=tools python3 -B -c 'import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)'
+          set +e
+          timeout 300 python3 -B - <<'PY' 2>&1 | tee artifacts/scm-rights-diagnostic/guest.log
+          import json, runpy, sys
+          from pathlib import Path
+          out = Path("artifacts/scm-rights-diagnostic")
+          def audit(event, args):
+              if event == "subprocess.Popen" and "qemu-system-x86_64" in str(args[0]):
+                  with (out / "qemu-launch.jsonl").open("a") as f:
+                      f.write(json.dumps({"executable": args[0], "argv": args[1]}) + "\n")
+          sys.addaudithook(audit)
+          sys.path.insert(0, "tools")
+          sys.argv = ["tools/os_scm_probe.py", "--build", str(out / "build"), "--output", str(out / "guest")]
+          runpy.run_path(sys.argv[0], run_name="__main__")
+          PY
+          rc=${PIPESTATUS[0]}
+          printf '%s\n' "$rc" > artifacts/scm-rights-diagnostic/guest.exit
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r241-private-combined-ipc-deadline-scm
+          path: |
+            src/artifacts/scm-rights-diagnostic/
+            src/artifacts/sysroot/x86_64-musl/*report.json
+            src/artifacts/sysroot/x86_64-musl/*layout.json
+            src/artifacts/sysroot/x86_64-musl/probe.elf
+            src/artifacts/sysroot/x86_64-musl/scm-probe.elf
+            src/artifacts/sysroot/x86_64-musl/sysroot/usr/lib/libc.a
+            src/artifacts/sysroot/x86_64-musl/bin/x86_64-linux-musl-cc
+          retention-days: 7
