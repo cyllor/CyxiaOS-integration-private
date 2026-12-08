@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R226-FS-PR271-FAILED-SEED-CUSTODY-VALIDATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+  "head_sha": "24ef9fcc41c9ff1cd630b3b2dfa505fa82139103",
+  "checkout_sha": "943c29337be7d78a7760ff3a17453ac4988bd771",
+  "source_tree_sha": "8cca3fbd714098187b797f539c7858ec807e60f1",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F05 section 9.6.1 and SEC-F11",
+    "F06 sections 9.10.1 and 9.10.2",
+    "F15 sections 7.2 and 11.9"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/seed_fault.py",
+      "bytes": 654,
+      "sha256": "09cf3e97f46ee361214550f480a9f146bb1261fd9edf2b0cae43cd4c6271e083"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "pci-seed-failure",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 943c29337be7d78a7760ff3a17453ac4988bd771; test \"$(git rev-parse HEAD^{tree})\" = 8cca3fbd714098187b797f539c7858ec807e60f1; test -z \"$(git status --porcelain --untracked-files=no)\"; sha256sum -c artifacts/storage-diagnostic/qemu.sha256; printf '%s  %s\\n' 09cf3e97f46ee361214550f480a9f146bb1261fd9edf2b0cae43cd4c6271e083 \"$CYXIA_VALIDATION_INPUT_DIR/seed_fault.py\" | sha256sum -c -; export CYXIA_PINNED_QEMU_FIRMWARE=\"$RUNNER_TEMP/qemu-source/pc-bios\"; export CYXIA_CONTROL_PLANE=off; python3 -B \"$CYXIA_VALIDATION_INPUT_DIR/seed_fault.py\" verify_cdcf_pci_recovery artifacts/storage-diagnostic/build artifacts/r226-fs-pr271/pci-seed-failure \"$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64\""
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Coordinator must first deduplicate against existing or in-flight failed-seed cases; R220 run 47999372380 attempt 1 job 147250458183 steps 5 and 6 covered normal seed success only. Hold or explicitly rebind if historical checkout is superseded.",
+        "Exact historical checkout and clean tracked files; reuse a verified compatible OFF build and QEMU 10.2.2/firmware from R225 or prepare equivalent checked inputs under artifacts/storage-diagnostic. Verify ELF, boot, build manifest, producer inputs and QEMU/firmware bytes; stage immutable inputs/seed_fault.py under CYXIA_VALIDATION_INPUT_DIR. Run only on disposable 2 MiB seed media. Do not expose private evidence or credentials.",
+        "Wrapper changes only the in-process guest call for directory seed to fault=True, reusing exact existing blkdebug first write/FLUSH EIO fixture. Non-seed launch is denied. Product source and verifier files remain unchanged.",
+        "Require actual Guest reaches initial checkpoint, actual BLOCK_IO_ERROR for cdcf-disk, failed FLUSH increment, no falsely durable receipt. Preserve actual nonzero inner exit and original checkpoint exception; do not treat setup failure, timeout alone, unexpected progress or exit code alone as expected-negative success.",
+        "Inspect summary.json status FAIL, original error, seed_blockstats before_checkpoint and after_failure, seed_process_exit, seed_image_observed, original UART/QMP/stderr/commands/cleanup and committed.raw. Recompute image hash only after observed process exit, preserve UNKNOWN if not observed; independently check raw QMP counters and error event; save raw exit/log even if wrapper or assertions fail.",
+        "No later fault/complete/reboot experiment, no duplicate normal seed runs, no physical power-loss or formal acceptance claim. Preserve original CPU stop FAIL/UNKNOWN, historical FLUSH UNKNOWN, R91 HOLD. This is a distinct auxiliary negative-path evidence request; main owns execution and classification."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "media-seed-failure",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 943c29337be7d78a7760ff3a17453ac4988bd771; test \"$(git rev-parse HEAD^{tree})\" = 8cca3fbd714098187b797f539c7858ec807e60f1; test -z \"$(git status --porcelain --untracked-files=no)\"; sha256sum -c artifacts/storage-diagnostic/qemu.sha256; printf '%s  %s\\n' 09cf3e97f46ee361214550f480a9f146bb1261fd9edf2b0cae43cd4c6271e083 \"$CYXIA_VALIDATION_INPUT_DIR/seed_fault.py\" | sha256sum -c -; export CYXIA_PINNED_QEMU_FIRMWARE=\"$RUNNER_TEMP/qemu-source/pc-bios\"; export CYXIA_CONTROL_PLANE=off; python3 -B \"$CYXIA_VALIDATION_INPUT_DIR/seed_fault.py\" verify_cdcf_media_cut artifacts/storage-diagnostic/build artifacts/r226-fs-pr271/media-seed-failure \"$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64\""
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Coordinator must first deduplicate against existing or in-flight failed-seed cases; R220 run 47999372380 attempt 1 job 147250458183 steps 5 and 6 covered normal seed success only. Hold or explicitly rebind if historical checkout is superseded.",
+        "Exact historical checkout and clean tracked files; reuse a verified compatible OFF build and QEMU 10.2.2/firmware from R225 or prepare equivalent checked inputs under artifacts/storage-diagnostic. Verify ELF, boot, build manifest, producer inputs and QEMU/firmware bytes; stage immutable inputs/seed_fault.py under CYXIA_VALIDATION_INPUT_DIR. Run only on disposable 2 MiB seed media. Do not expose private evidence or credentials.",
+        "Wrapper changes only the in-process guest call for directory seed to fault=True, reusing exact existing blkdebug first write/FLUSH EIO fixture. Non-seed launch is denied. Product source and verifier files remain unchanged.",
+        "Require actual Guest reaches initial checkpoint, actual BLOCK_IO_ERROR for cdcf-disk, failed FLUSH increment, no falsely durable receipt. Preserve actual nonzero inner exit and original checkpoint exception; do not treat setup failure, timeout alone, unexpected progress or exit code alone as expected-negative success.",
+        "Inspect summary.json status FAIL, original error, seed_blockstats before_checkpoint and after_failure, seed_process_exit, seed_image_observed, original UART/QMP/stderr/commands/cleanup and committed.raw. Recompute image hash only after observed process exit, preserve UNKNOWN if not observed; independently check raw QMP counters and error event; save raw exit/log even if wrapper or assertions fail.",
+        "No later fault/complete/reboot experiment, no duplicate normal seed runs, no physical power-loss or formal acceptance claim. Preserve original CPU stop FAIL/UNKNOWN, historical FLUSH UNKNOWN, R91 HOLD. This is a distinct auxiliary negative-path evidence request; main owns execution and classification."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
