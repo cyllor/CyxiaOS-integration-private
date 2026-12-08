@@ -1,0 +1,170 @@
+{
+  "round": "R236",
+  "previous": "888e24387e79fc617c0e8c92d847702feccdae96",
+  "stage": "END",
+  "design_commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source_pending": {
+    "commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "actual_http": 422
+  },
+  "heads": {
+    "work/v0302-unified-cpu-refactor": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "work/v0301-refactor-r01": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "CyxiaOS-V0.30": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "l1_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "ledger": {
+    "packages": 92,
+    "dependency_edges": 69
+  },
+  "specialists": {
+    "read": 14,
+    "enabled_project_tasks": 15,
+    "in_progress": [
+      "F12"
+    ],
+    "completed": 13
+  },
+  "post279": {
+    "run_id": 48088501472,
+    "attempt": 1,
+    "conclusion": "success",
+    "jobs": [
+      147555414942,
+      147555415132,
+      147557001767
+    ],
+    "logs_chars": [
+      57106,
+      743998,
+      958446
+    ],
+    "rust": [
+      3358,
+      0,
+      1
+    ],
+    "rust_summaries": 283,
+    "python_inherited": 255,
+    "artifacts": [
+      {
+        "id": 16180153387,
+        "sha256": "4f470cec0f30dcd746d49fb3dca8bf44190a1de469ba448c656cd8b64c2e127a",
+        "members": 14
+      },
+      {
+        "id": 16178749354,
+        "sha256": "826e2cc2f19147650ea2c3dd3059485ee4f7a3fa8359e0371f88bc1794853b7f",
+        "members": 62
+      },
+      {
+        "id": 16178779775,
+        "sha256": "79e178ad788735ea1dde008938eaf483f8674cc91494c442f62e40ef6dd95ba6",
+        "members": 347
+      }
+    ],
+    "storage_digest_checks": 86,
+    "storage_generations": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "full_a06_verified": false,
+    "formal": "NOT_RUN"
+  },
+  "ipc_archive": {
+    "request": "R236-IPC-R233-ARCHIVE-RECONCILIATION-01",
+    "handoff_commit": "e90f81f18bf69c80e5eaabbfd5bd58d4630739c6",
+    "handoff_tree": "2adb1b34f1e2d5547f2d4f322bdf746e859894c4",
+    "workflow_commit": "87d136f6e3896217788a98afc373dbf99bcc48c8",
+    "workflow_tree": "b56587d3e81d078139caf9aed1b3519bc3524681",
+    "source": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+    "source_tree": "cf000a4cb4601f57aaa7611306e49225296849e6",
+    "run_id": 48100754462,
+    "attempt": 1,
+    "job_id": 147599103446,
+    "step4": "success; actual Draft202012Validator input and candidate schema",
+    "step5": "success",
+    "exit_code": 0,
+    "log_chars": 31789,
+    "artifact": 16185192804,
+    "artifact_sha256": "0e25ca7c99727dc6191210a7a641499b7b6706522bd1934908402d217aed4c4f",
+    "corrected_bytes": 11852,
+    "corrected_members": 13,
+    "corrected_sha256": "c08d486caf429be020d05336abfca70173511071b1bc4e376d1d6f90b9f3cf3b",
+    "prior_guest_producer_match": true,
+    "proof_class": "AUXILIARY",
+    "new_guest": 0,
+    "remaining_holds": [
+      "PR278 overlapping run_probe",
+      "shared console bound and deadline"
+    ],
+    "formal": "NOT_RUN"
+  },
+  "cold_reopen": {
+    "request": "R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01",
+    "handoff_commit": "4332370cb721d836120965f7a5b2def6e91fa6c7",
+    "workflow_commit": "964ee16c9ee44d058509cc2ed50365e09f4d1cfd",
+    "workflow_tree": "d647e57648ea240e3f4b33d237fa37e684f783d6",
+    "source": "943c29337be7d78a7760ff3a17453ac4988bd771",
+    "source_tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+    "input_artifact": 16166441324,
+    "input_sha256": "bcc42e24bcc5ca12c4808791bb0470e2de9129450aa8d92d648fadead6555964",
+    "run_id": 48101120047,
+    "attempt": 1,
+    "job_id": 147600400208,
+    "observed_status": "in_progress",
+    "step6": "server success; original logs unavailable; reuse vs rebuild unknown",
+    "step7": "in_progress",
+    "step8": "not evidenced",
+    "logs_error": "HTTP 404 BlobNotFound",
+    "artifacts": [],
+    "guest": "NOT_RUN",
+    "exit_code": null
+  },
+  "pr_holds": {
+    "250": {
+      "tree": "f881eb61de2690944ef787faeeb2774177acc524",
+      "base": "f5be6f1036f5e84fec1766994f09cae052dec847",
+      "reason": "new combination parent current L1; old CI not transferable"
+    },
+    "274": {
+      "tree": "efe65f06fcf1a2592e7a7c227d102970a945e65d",
+      "base": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+      "reason": "prior combination not current L1; paused page capture only, retirement and TLB ACK missing"
+    },
+    "278": {
+      "tree": "f56c61fae2cc7d9968e5e5e00a0719de46d7e80c",
+      "reason": "overlap with assigned IPC runner; prepare/probe_timeout and QEMU identity additions; do not overwrite"
+    }
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "local_audit": {
+    "exit_code": 0,
+    "new_zip_members": 431,
+    "prior_scm_members": 39,
+    "new_guest": 0
+  },
+  "limitations": [
+    "full candidate queue age and full DOCX not checked",
+    "L1 protection path HTTP 400",
+    "official schema fixture suites not executed; actual two manifest schemas validated in runner",
+    "cold raw logs unavailable",
+    "no public writes or task configuration changes"
+  ]
+}
