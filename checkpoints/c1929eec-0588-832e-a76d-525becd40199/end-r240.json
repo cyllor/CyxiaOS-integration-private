@@ -1,0 +1,92 @@
+{
+  "round": "R240",
+  "run_id": "c1929eec-0588-832e-a76d-525becd40199",
+  "previous": "5af76eb6-bffc-8323-a256-5d0d4370e7e3",
+  "phase": "END",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "heads": {
+    "L1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "L1_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "reviewed": [
+    {
+      "run": 48136455221,
+      "attempt": 1,
+      "job": 147726154368,
+      "steps": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tree": "eae9cb36daf3424ad681e3271328ca2f40fc630b",
+      "artifact": 16202069604,
+      "sha256": "7b363b42906decd9b9b24d23c779406ae6de0f75f501c74c09877afaf227c27e",
+      "host_tests": 67,
+      "guest_checks": 10,
+      "producer_exit": 0,
+      "formal": false
+    },
+    {
+      "run": 48137057543,
+      "attempt": 1,
+      "job": 147728265648,
+      "steps": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "checkout": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+      "tree": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+      "artifact": 16202254642,
+      "sha256": "c104d1b5674fe437d78ac8216660570318cd2b3b5e48086e03736778d658ee9c",
+      "reuse_exit": 1,
+      "guest": 1,
+      "auxiliary_replays": 2,
+      "formal": false
+    }
+  ],
+  "new_run": {
+    "run": 48147533155,
+    "attempt": 1,
+    "job": 147765465508,
+    "step": 6,
+    "workflow_head": "aa5084024aa59926e9e59dac1db226fd7f27bbcb",
+    "tested_tree": "b527df1d8d04a90bd9bb9cd225169cf5d03076c8",
+    "artifact": 16207559009,
+    "sha256": "df95f45acedbba01c8dc85463aebb332f32de423785ebc67e7ebfa2c1bed96d1",
+    "exit": 1,
+    "tests": 3,
+    "fail": 2,
+    "scope": "synthetic clock/QMP and serial, actual Console and parallel_checks; no Guest"
+  },
+  "local_audit_exit": 0,
+  "hold": [
+    "parallel_checks accepts late QMP and late pump; fix caller deadline and bound QMP; other callers and capture prefix remain open",
+    "IPC #278 overlap",
+    "F12 R71 inner audit pending",
+    "274 retirement/TLB",
+    "250 unique billing",
+    "Linux specified commit 422"
+  ],
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  }
+}
