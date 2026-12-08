@@ -1,0 +1,154 @@
+{
+  "round": "R226",
+  "run_id": "3efd692b-0924-8332-9db2-4312e57e2120",
+  "prior_run": "4cb2e74e-0c38-8327-a9e2-5e16b514b62e",
+  "stage": "END",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "http": 422,
+    "state": "SOURCE_PENDING"
+  },
+  "heads": {
+    "l1": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+    "l1_tree": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "499ee8a633766727c39aec276ea52616c56419ae",
+    "package": "R224-IPC-V302-RIGHTS-RECEIPT-PARSER-01",
+    "scope": "receipt parser and independent regression only; no extension to run_probe terminal",
+    "new_candidate_ref": "not found at read"
+  },
+  "prior_postmerge": {
+    "run": 47990818980,
+    "attempt": 1,
+    "job_ids": [
+      147222378027,
+      147222377685,
+      147223493187
+    ],
+    "status": "SUCCESS",
+    "host_pass_invocations": 3358,
+    "host_failed": 0,
+    "host_ignored": 1,
+    "artifacts": [
+      {
+        "id": 16136757656,
+        "sha256": "08c82989c311e33860aa06d8cc6943d50faf79413d25c80394f1d21f12164404",
+        "members": 14
+      },
+      {
+        "id": 16136387490,
+        "sha256": "e58f726e155f3ce94ad94ce53d9c3b34129fb5b51da97c2667639fceb65b4c24",
+        "members": 62
+      },
+      {
+        "id": 16137406514,
+        "sha256": "0bcfc0cf7f9bf73817d9fea6532fa77b57b120314abc5e14752920de101a000f",
+        "members": 347
+      }
+    ],
+    "storage_evidence_hashes_verified": 86,
+    "formal": "NOT_RUN"
+  },
+  "new_remote": [
+    {
+      "request": "R224-STATIC-H04-LEGACY-TRACE-VALIDATION-01",
+      "request_commit": "3b6c8b852677d041b507e5fa54e869e921a45c72",
+      "request_sha256": "962c4583b0ca13d80d41a9ba99a4b0854cb401126f2a732adda58d383af94300",
+      "workflow_commit": "efb089b2f52019e8f2720d519a71c78d62c8187b",
+      "workflow_tree": "f28becf409c3038135920f71764f54a0e0b9ae70",
+      "checkout": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+      "tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+      "run": 47998806051,
+      "attempt": 1,
+      "job": 147248599909,
+      "steps": [
+        4,
+        5,
+        6
+      ],
+      "artifact": 16140181678,
+      "archive_sha256": "cc0ca640102cc55ce9235a1e768f831c270501bab027b51fd0e5ad120ccd0349",
+      "harness_sha256": "2cacfec5f9ab6822d6f54f2b35dc093a510a14c38f732e50175a2d9dcb0503de",
+      "trace_sha256": "1ed917254fa25761299becc7532a4d28119685481fe05c1507422a3a7c3f845f",
+      "cases": 1872,
+      "verifier": "MATCHED",
+      "formal": "NOT_RUN",
+      "proof": "BUILD/AUXILIARY only"
+    },
+    {
+      "request": "R220-FS-PR271-STORAGE-SKIPPED-VALIDATION-01",
+      "request_commit": "c5b6ecb53121b3494b283ce10bf18d30ca22e4cc",
+      "request_sha256": "1c103716a3451ccb04763111ed9d7a5924a866721020f96613f84ccb120d73c5",
+      "workflow_commit": "97a1c04a29771eb10877629f36d1966fbd8d4b7f",
+      "workflow_tree": "4a434dd7dafaeb5aa68bce5d36b64eac0a1b62e1",
+      "checkout": "943c29337be7d78a7760ff3a17453ac4988bd771",
+      "tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+      "prior_run": 47700772553,
+      "prior_job": 146244794247,
+      "prior_step5": "FAIL",
+      "prior_step6": "SKIPPED",
+      "run": 47999372380,
+      "attempt": 1,
+      "job": 147250458183,
+      "step3": "success",
+      "step4": "in_progress",
+      "steps5_6": "pending",
+      "artifact": null,
+      "formal": "NOT_RUN"
+    }
+  ],
+  "ipc_terminal": {
+    "request": "R225-IPC-PROBE-TERMINAL-NEGATIVE-01",
+    "request_commit": "ef4b3a2a431bb1b77805d7f5f707beb0935e3173",
+    "source": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+    "source_blob": "d91ff74b6b5afce060acf809be2bd374f40ca557",
+    "fixture_blob": "b8cb2f98fbf2a0d45620a56d0cf064777c8117f0",
+    "fixture_sha256": "6e73ef6262075c98e7b8bc3fed15399d94c8fc369df1c3cc54ac03b3715d22ac",
+    "python": "3.13.5",
+    "argv": [
+      "python3",
+      "-B",
+      "terminal_fixture.py",
+      "os_signal_restart.py",
+      "--output",
+      "observations.json"
+    ],
+    "exit_code": 1,
+    "assertion_mismatches": 3,
+    "cases": 7,
+    "false_accept": [
+      "late_failure",
+      "late_io_error",
+      "spontaneous_nonzero"
+    ],
+    "log_blob": "c94c671fd2d30974966a96099c1def14821ee79d",
+    "log_sha256": "72907dda68efd228010c7db6308a2012fbcf6bcefb9414e1a6c87b6c3fbde668",
+    "proof": "AUXILIARY",
+    "disposition": "separate defect; no new patch or production write; do not expand R224 receipt scope, coordinate future serial ownership"
+  },
+  "other_requests": {
+    "cpu": "schema/checkout match; review runner provisioning and existing backend evidence",
+    "f14": "schema/checkout match; check exact firmware and paired host configuration",
+    "net": "schema/checkout match; recover original evidence before reexecution",
+    "ai": "manifest read; private input completeness not finished",
+    "hal": "previous request pending; complete schema validation not finished"
+  },
+  "local_audit_sha256": "323e4312c22a83956d32891866ee5431282d6ba93bf2201ecbd32c92719a77eb",
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "new_formal_verdicts": 0,
+  "limits": [
+    "No full private queue age or complete candidate inventory",
+    "Private request structural checker is custom subset; not full official schema validator",
+    "direct protection read HTTP 400; rulesets read",
+    "No complete private archive mirror",
+    "14 specialist records queried; 3 latest in_progress; some summaries truncated",
+    "New isolated historical storage job still in flight; no repeat/cancel",
+    "No task configuration changes"
+  ]
+}
