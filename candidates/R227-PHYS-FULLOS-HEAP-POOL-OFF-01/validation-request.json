@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R227-PHYS-FULLOS-HEAP-POOL-OFF-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "head_sha": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "checkout_sha": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "source_tree_sha": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F03 9.1, SEC-M14: exact frame custody, zero before reuse, conservation",
+    "F03 9.1C/9.1D: distinct stop and reference-retirement proof",
+    "F15 11.9: evidence identity, no formal closure"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R164-PHYS-V302-ANON-REVOKE-CUSTODY-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/run.sh",
+      "bytes": 2709,
+      "sha256": "5b3508106c93818b3568112bc4236cb6add5b2849a16661afe2a047a55e311b9"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "sysroot-x86",
+      "argv": [
+        "bash",
+        "artifacts/r227-phys-heap-pool/request/inputs/run.sh",
+        "sysroot"
+      ],
+      "target": "x86_64-musl",
+      "profile": "repository cross-build recipe",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Coordinator stages verified inputs/run.sh at artifacts/r227-phys-heap-pool/request/inputs/run.sh; all stages use the same isolated exact checkout and runner, not the source repository tree for modifications.",
+        "Install Rust/Cargo 1.95.0, llvm-tools-preview, x86_64-unknown-none and existing clang/make prerequisites on Actions. Build only musl 1.2.6 and compiler-rt 20.1.8 from ports/libc/manifest.json verified SHA-256; no unpinned replacement. Preserve actual commands, dependency receipts and failures.",
+        "Use fresh default x86 SDK directory; preserve sysroot build report and real probe.elf identity. A missing or unavailable prerequisite is not a product verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "heap-pool-probe",
+      "argv": [
+        "bash",
+        "artifacts/r227-phys-heap-pool/request/inputs/run.sh",
+        "probe"
+      ],
+      "target": "x86_64-musl",
+      "profile": "existing O2 C probe",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Compile existing user/ported/heap_pool_probe.c through tools/build_sysroot.py, no new fixture semantics or dummy ELF. Preserve probe ELF and layout/SDK/source receipts.",
+        "Use original sysroot from first stage and bind actual probe, libc and compiler driver SHA-256."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "full-os-off-kernel",
+      "argv": [
+        "bash",
+        "artifacts/r227-phys-heap-pool/request/inputs/run.sh",
+        "build"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1200,
+      "assertions": [
+        "Use actual tools/os_x86.py with full-os, graphics, ported, v0302-candidate and CYXIA_CONTROL_PLANE=off; no default-feature or source edits. Verify Cargo compiler-artifact features and exact checkout; retain build.log, manifest, ELF and boot.bin hashes.",
+        "Success means build only. full_os_verified=false is expected from builder and cannot be treated as a full-OS acceptance verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "heap-pool-off-guest",
+      "argv": [
+        "bash",
+        "artifacts/r227-phys-heap-pool/request/inputs/run.sh",
+        "guest"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Coordinator reuses or builds pinned PC QEMU 10.2.2 from existing development workflow Step 4; verify actual executable/firmware digests and source commit, capture actual argv. Four vCPU, 1024 MiB, multi-thread TCG, isolated scratch disk, no network.",
+        "Use existing os_smoke.py heap-pool and original os_heap_pool.py checks without weakening them. Preserve serial.raw, qmp.json, commands.json, summary.json, boot registers and all failure logs even on failure, timeout or UNKNOWN.",
+        "Check real 40 MiB two-cycle mmap/munmap and pthread stacks, four 15360-page holders plus fifth 4064-page holder with 32-page reserve; exact ledger conservation, grant delta, normal exit and kill, replacement capacity and every-word zero/payload checks, final pool 65536 free and 0 used. These are existing finite fixture assertions, not newly approved thresholds.",
+        "The existing inferred 15328 minimum killed-owner reused pages is capacity arithmetic, not exact PFN identity; do not certify per-frame pin retirement, TLB/DMA ACK, failure injection, generation exhaustion or physical hardware. Record actual FAIL/UNKNOWN/NOT_RUN; no formal verdict.",
+        "Upload artifacts/r227-phys-heap-pool/ on success and failure; also preserve source/sysroot build and probe diagnostics, approved artifact paths and exact process exit statuses. Keep full original ELF/boot input identities. No production patch or R164 activation."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
