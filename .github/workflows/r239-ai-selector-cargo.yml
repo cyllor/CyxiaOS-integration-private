@@ -1,0 +1,102 @@
+name: R239 private selector Cargo-managed link repair
+on:
+  push:
+    branches: ['validation/r239-ai-selector-cargo']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  ai-selector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5101f5590538d6fbda1477514c13857dab937c8c
+          path: r225
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 5d99b926d7e3c9858c088b8c201cf838ff446d8e
+          path: src
+          persist-credentials: false
+      - name: Verify reviewed request and exact historical source
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C r225 rev-parse HEAD)" = 5101f5590538d6fbda1477514c13857dab937c8c
+          test "$(git -C src rev-parse HEAD)" = 5d99b926d7e3c9858c088b8c201cf838ff446d8e
+          test "$(git -C src rev-parse HEAD^{tree})" = d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d
+          test -z "$(git -C src status --porcelain)"
+          git -C src rev-parse HEAD HEAD^{tree} | tee evidence/source.txt
+          python3 -c 'import jsonschema' || python3 -m pip install --user jsonschema==4.23.0
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          roots = ['r225/candidates/R225-AI-V303-OLD-SELECTOR-BOUNDARY-PROBE-01']
+          roots=[Path(x) for x in roots]
+          for root in roots:
+              request=root
+              req=json.loads((request/'validation-request.json').read_bytes(),object_pairs_hook=unique)
+              schema=json.loads((request.parents[1]/'schema/validation-request-v1.json').read_bytes(),object_pairs_hook=unique)
+              Draft202012Validator(schema).validate(req)
+              assert req['source_tree_sha']=='d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d'
+              ids=[e['id'] for e in req['experiments']]
+              assert len(ids)==len(set(ids))
+              paths=[x['path'] for x in req['inputs']]
+              assert len(paths)==len(set(paths))
+              assert sorted(str(x.relative_to(request)) for x in request.rglob('*') if x.is_file())==sorted(paths+['validation-request.json'])
+              for x in req['inputs']:
+                  f=request/x['path']; assert not f.is_symlink()
+                  b=f.read_bytes(); assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']
+                  print(req['request_id'],x['path'],len(b),hashlib.sha256(b).hexdigest())
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          (cd src && cargo +1.95.0 fetch --locked)
+      - name: Execute original Rust body through Cargo dependency closure
+        working-directory: src
+        run: |
+          set -euo pipefail
+          p=../r225/candidates/R225-AI-V303-OLD-SELECTOR-BOUNDARY-PROBE-01/inputs/process_probe.py
+          printf '%s  %s\n' 2c69a42ef34571f017e5d8d94b6fb240438fbac7f0ceac2853d58a3ebedf3303 "$p" | sha256sum -c -
+          test ! -e crates/ai-runtime/examples/r239_selector_matrix.rs
+          mkdir -p crates/ai-runtime/examples
+          python3 - "$p" <<'PY'
+          import ast, hashlib, sys
+          from pathlib import Path
+          src=Path(sys.argv[1]).read_bytes()
+          m=ast.parse(src)
+          vals=[ast.literal_eval(n.value) for n in m.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='RUST' for t in n.targets)]
+          assert len(vals)==1 and isinstance(vals[0],str)
+          raw=vals[0].encode('utf-8')
+          p=Path('crates/ai-runtime/examples/r239_selector_matrix.rs')
+          p.write_bytes(raw)
+          Path('../evidence/original-rust-body.rs').write_bytes(raw)
+          print(len(raw),hashlib.sha256(raw).hexdigest())
+          PY
+          sha256sum Cargo.lock crates/ai-runtime/examples/r239_selector_matrix.rs > ../evidence/input.sha256
+          set +e
+          timeout --kill-after=10s 300 cargo +1.95.0 run --locked --offline -p cyxia-ai-runtime --target x86_64-unknown-linux-gnu --example r239_selector_matrix 2>&1 | tee ../evidence/probe.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > ../evidence/exit.txt
+          git diff --exit-code
+          git status --porcelain > ../evidence/status.txt
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r239-ai-selector-cargo-repair
+          path: evidence/
+          retention-days: 7
