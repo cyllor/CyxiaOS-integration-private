@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R229-F15-SCM-NATIVE-RECLAMATION-01",
+  "task_id": "Automation_589b698a2f0481918a63a3d47063cfdc",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "head_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "checkout_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "source_tree_sha": "37967527508564cf8518fe499f5d938a19b52c24",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 8.5 IPC and synchronization; sender cancellation, receiver exit and reference custody (limited compatibility diagnostic, not the native ABI verdict)",
+    "F15 11.4-11.5, 11.9; independent original evidence and semantic revision; no formal verdict",
+    "F04 optional attachment cold OFF: legal new IPC and retained completion/recovery obligations"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R224-IPC-V302-RIGHTS-RECEIPT-PARSER-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "SDK_BUILD",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/build_sysroot.py",
+        "build",
+        "--arch",
+        "x86_64",
+        "--jobs",
+        "4"
+      ],
+      "target": "x86_64-linux-musl",
+      "profile": "pinned sysroot",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Execute in a fresh isolated runner; coordinator checks duplicates/in-flight runs and exact checkout/tree before any step.",
+        "Preload exact locked musl 1.2.6 and compiler-rt 20.1.8 via verified cache or the bounded checksum-verified acquisition entry from run 48016867430; do not repeat a failed unbounded fetch. Preserve archive hashes and actual acquisition logs; hold if unavailable.",
+        "Use Rust/Cargo 1.95.0 for subsequent kernel build; preserve actual C compiler identity, source build reports, probe.elf, libc and driver digests."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "SCM_FIXTURE_BUILD",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/build_sysroot.py",
+        "probes",
+        "--arch",
+        "x86_64",
+        "--probe",
+        "scm-probe",
+        "--jobs",
+        "4"
+      ],
+      "target": "x86_64-linux-musl",
+      "profile": "existing C probe, optimized",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Exact fixture user/ported/scm_probe.c blob 727c4ea653d5a2b0fd56c97ec73ae30459015c4f and cyxia_spawn.h from checkout; bind actual build report, compiler, inputs and output scm-probe.elf.",
+        "No external SDK-origin fabrication; this narrower existing scm-probe path is distinct from build_socket_rights_probe.py and its additional SDK dependencies."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "KERNEL_BUILD",
+      "argv": [
+        "env",
+        "CYXIA_CONTROL_PLANE=off",
+        "python3",
+        "-B",
+        "tools/os_x86.py",
+        "build",
+        "--profile",
+        "release",
+        "--graphics",
+        "--ported",
+        "--feature",
+        "full-os",
+        "--feature",
+        "v0302-candidate",
+        "--sysroot",
+        "artifacts/sysroot/x86_64-musl",
+        "--output",
+        "artifacts/r229-scm/build"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Use freshly verified catalog from preceding steps, no undeclared ELF inputs; preserve complete source/build manifest, kernel.elf, boot.bin and actual embedded scm-probe.elf hash.",
+        "Use existing native lock initialization and clean output; control plane OFF; no production file or shared workflow changes by specialist."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "SCM_GUEST",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/os_scm_probe.py",
+        "--build",
+        "artifacts/r229-scm/build",
+        "--output",
+        "artifacts/r229-scm/run"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release; qemu64 x4; 1024 MiB; TCG multi; cold OFF",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Coordinator provisions verified QEMU 10.2.2 and firmware on PATH and native lock, records actual argv and binary/firmware hashes; no external network in Guest.",
+        "Observe actual SCM_PROBE CREATOR_EXIT, INFLIGHT_IDENTITY, STREAM_BOUNDARY, FAILURE_ATOMICITY, CONTROL_TRUNCATION, FD_CAPACITY, QUEUE_BACKPRESSURE, SHORT_WRITE, BLOCKING_SEND_BOUNDARY, UNRECEIVED_RELEASE and final PASS plus actual process exit 0.",
+        "Independently delimit each ai system command to one anchored schema=1 header and unique exact AI_SYSTEM_END within command window; reject duplicate/missing/after-END fields; compare before/after OFD object counts and grant/release deltas for ancillary_messages and ancillary_references. Known R228 terminal parser defects are not repaired by this request; producer PASS alone insufficient.",
+        "Preserve raw UART, commands, manifest, QEMU stderr, QMP/exit evidence if available, result JSON and failure artifacts. Missing QMP or exit custody remains unknown. No full IPC, formal verdict, Linux LA-T, or ARCH_A53 promotion; no rerun solely to obtain PASS."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
