@@ -1,0 +1,117 @@
+name: R234 private IPC snapshot and terminal candidate validation
+on:
+  push:
+    branches: ['validation/r234-ipc-snapshot-terminal']
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  ipc-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 'ab536ac4d2fa63733d511af5c843f32bd4d12c49'
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 'a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140'
+          path: src
+          persist-credentials: false
+      - name: Bind source and verify complete immutable candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C handoff rev-parse HEAD)" = 'ab536ac4d2fa63733d511af5c843f32bd4d12c49'
+          test "$(git -C src rev-parse HEAD)" = 'a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140'
+          test "$(git -C src rev-parse HEAD^{tree})" = 'cf000a4cb4601f57aaa7611306e49225296849e6'
+          git -C src rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          python3 -VV > evidence/python.txt
+          test "$(git -C src hash-object tools/os_signal_restart.py)" = 'e870ae90a049f4c1578fa98881fecd6c99309466'
+          test "$(git -C src hash-object tools/test_os_signal_restart.py)" = 'cc280d0a6ec83ce73525de74a44fc1f36e8dc0fa'
+          python3 -B - <<'PY' | tee evidence/candidate-custody.json
+          import json, hashlib, tarfile, pathlib
+          root=pathlib.Path('handoff')
+          p=root/'candidates/R230-IPC-V302-SNAPSHOT-TERMINAL-01'
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate JSON key '+k)
+                  d[k]=v
+              return d
+          m=json.loads((p/'manifest.json').read_bytes(), object_pairs_hook=unique)
+          assert m['schema_version']==2 and m['package_id']=='R230-IPC-V302-SNAPSHOT-TERMINAL-01'
+          assert m['source_repo']=='cyllor/CyxiaOS' and m['target_branch']=='work/v0302-unified-cpu-refactor'
+          assert m['design_sha']=='82081bf009310850100be8c6bddaa1b64631dc67'
+          assert m['base_sha']=='3695bc6166a199e0e6812805681ec20dfeba9b0f'
+          assert m['files']==['tools/os_signal_restart.py','tools/test_os_signal_restart.py']
+          patch=p/'patch.diff'
+          archive=root/'evidence/R230-IPC-V302-SNAPSHOT-TERMINAL-01/evidence.tar.xz'
+          for f,k,n in [(patch,'patch_sha256',22070),(archive,'evidence_sha256',7800)]:
+              b=f.read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==m[k]
+          entries=[]
+          seen=set()
+          with tarfile.open(archive,'r:xz') as t:
+              for x in t:
+                  path=pathlib.PurePosixPath(x.name)
+                  assert not path.is_absolute() and '..' not in path.parts
+                  assert x.name not in seen and (x.isfile() or x.isdir())
+                  seen.add(x.name)
+                  assert x.size<=1048576 and len(seen)<=100
+                  if x.isfile():
+                      b=t.extractfile(x).read()
+                      entries.append({'name':x.name,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+          print(json.dumps({'patch_sha256':m['patch_sha256'],'evidence_sha256':m['evidence_sha256'],'members':entries},indent=2))
+          PY
+      - name: Candidate RED and GREEN on exact current source
+        shell: bash
+        working-directory: src
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/handoff/candidates/R230-IPC-V302-SNAPSHOT-TERMINAL-01/patch.diff"
+          out="$GITHUB_WORKSPACE/evidence"
+          git apply --check "$p"
+          git apply --include=tools/test_os_signal_restart.py "$p"
+          git add tools/test_os_signal_restart.py
+          git write-tree > "$out/red-tree.txt"
+          set +e
+          PYTHONPATH=tools:tests/host:. timeout 120 python3 -B -m unittest -v tools.test_os_signal_restart 2>&1 | tee "$out/red.log"
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${codes[0]}" > "$out/red.exit"
+          test "${codes[1]}" = 0
+          git restore --source=HEAD --staged --worktree tools/test_os_signal_restart.py
+          git apply "$p"
+          test "$(sha256sum tools/os_signal_restart.py | cut -d' ' -f1)" = '89f427d8ffa9c9b7f612a0442c6ad842f1bced745840945cabf14fc88f69c3ac'
+          test "$(sha256sum tools/test_os_signal_restart.py | cut -d' ' -f1)" = 'a9388383c83cbee6b0f6764ebccd23c4a017eebfd3a8b7b8f165da358fa00493'
+          git add tools/os_signal_restart.py tools/test_os_signal_restart.py
+          git write-tree > "$out/green-tree.txt"
+          git diff --cached --check
+          git diff --cached --name-only > "$out/changed-files.txt"
+          set +e
+          PYTHONPATH=tools:tests/host:. timeout 120 python3 -B -m unittest -v tools.test_os_signal_restart tools.test_os_smoke tools.test_os_smoke_finalization tools.test_os_x86 tools.test_verify_v0302_x86 2>&1 | tee "$out/green.log"
+          codes=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${codes[0]}" > "$out/green.exit"
+          test "${codes[1]}" = 0
+          test "$(cat "$out/red.exit")" = 1
+          grep -Eq '^Ran [1-9][0-9]* tests?' "$out/red.log"
+          grep -q '^FAILED (' "$out/red.log"
+          test "$(cat "$out/green.exit")" = 0
+      - name: Preserve raw private evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r234-ipc-private-host
+          path: evidence/
+          retention-days: 7
