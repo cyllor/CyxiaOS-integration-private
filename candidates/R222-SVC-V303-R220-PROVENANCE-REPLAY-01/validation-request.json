@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R222-SVC-V303-R220-PROVENANCE-REPLAY-01",
+  "task_id": "Automation_ed2d4ae10c3481918f7078ff6564c189",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "checkout_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "source_tree_sha": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F14 section 8.14 D14: attributable EL0 fault",
+    "F14 section 10: preserve unaffected legal business and safe reuse"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/verify_fault_recovery.py",
+      "bytes": 4398,
+      "sha256": "98276ea9d4477af585110140811a1cc76291fd7b3937181d0c88f9a0253d01fb"
+    },
+    {
+      "path": "inputs/replay_fault_provenance.py",
+      "bytes": 2722,
+      "sha256": "3145184b4930f95451a71d894fedb1ec87049da599844feffb6a4f9fc4ed8b02"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "r220-uart-provenance-replay",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; python3 -B \"$CYXIA_VALIDATION_INPUTS/replay_fault_provenance.py\" \"$CYXIA_R220_UART\" \"$CYXIA_R220_UART_SHA256\""
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 30,
+      "assertions": [
+        "Supplement R220 private commit 8d30781b4e8809bfe7488e65425b83bce43249d0; no new Guest launch, no duplicate trigger, no cancellation or mutation of original request.",
+        "Coordinator independently binds R220 actual run/job/attempt, checkout/tree, cold OFF manifest, QEMU cleanup and raw UART digest to exact receipt; stage inputs privately. If no matching raw UART, leave NOT_RUN and retain the original request.",
+        "Replay only after matching evidence exists; preserve original run and verdict separately. Never use synthetic UART as a Guest result.",
+        "Unique actual hardware fault trace, expected vector/address/user data access, matching error and address in PID 2 terminal, correct sequence and final resource state; reject entry errors, malformed/truncated/duplicate traces, mismatched bytes.",
+        "No PID in hardware fault trace: limited single-probe correlation only. Not a complete D14, TLB, permission failure, release failure or formal verdict. Do not publish private inputs or evidence."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
