@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R243-IPC-SOCKET-CYCLE-GUEST-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "head_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "checkout_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "source_tree_sha": "eef0f5348c58661125833406f286b457bdbf5b7e",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 8.5 IPC completion/reference custody (limited existing compatibility diagnostic, not new ABI or D05 acceptance)",
+    "F15 11.9 exact evidence identity; no new formal verdict or gate closure"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/cycle_check.py",
+      "bytes": 9214,
+      "sha256": "0eae1d525f57b6b19ae53c7a24df95b8d31fbf9389246bdee70a47095289e4b7"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "prepare-exact-combination",
+      "argv": [
+        "python3",
+        "-B",
+        "../request/inputs/cycle_check.py",
+        "prepare",
+        ".",
+        "../prior/16217287142.zip"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "isolated-checkout",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Coordinator independently checks current authority, private candidate bytes, and deduplicates completed/in-flight SOCKET_RIGHTS_PROBE evidence before scheduling; no new public write or workflow by specialist.",
+        "All argv are from isolated source checkout; request files in ../request; prior archive in ../prior. Obtain exact existing private Artifact 16217287142 from run 48161741229 attempt 1 job 147815790606, SHA256 a9b2860c1f8d1a91abede940acd8d2d46ddf0b1307ef0a58c260b501e1772393; original retained evidence is a dependency, not a new production patch.",
+        "Checkout identity is HEAD f5be6f1036f5e84fec1766994f09cae052dec847 and source tree eef0f5348c58661125833406f286b457bdbf5b7e; apply only the existing independently tested combined.patch (28953 bytes, SHA256 930511a5e120f0187add48883d02400fbfcefbaa9c6009f399ba24ade8c75e7e) in a disposable checkout; actual index tree must equal 6c71bbe1adc4003b044efccb2158dc6b358d95a6. Hold if original artifact unavailable or identity differs.",
+        "Existing production probe C blob eab65c9bb8707154c2f864f9638f2042fa9e8ef6, spawn header 9e0b6c35365b21b92ca71be3f97d06e13b078f64, entry 273daf3eeb77cc749ead50e78c5bdde772aa4f53; no edits. Existing 67-test and SCM-probe run are not to be repeated for a reporting round."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "sdk-if-needed",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/build_sysroot.py",
+        "build",
+        "--arch",
+        "x86_64",
+        "--jobs",
+        "4"
+      ],
+      "target": "x86_64-linux-musl",
+      "profile": "pinned-static-sdk",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Reuse full verified complete SDK/cache from prior exact run if available; otherwise use existing locked sources, archive hash checks and runner acquisition as in run 48161741229. The previous ZIP alone lacks full headers/CRT/linker; do not claim it is a complete SDK.",
+        "Preserve actual build report, compiler/linker, libc/builtins/CRT, source acquisition logs and hashes; no new dependency or ABI. Skip duplicate SDK work if matching complete inputs exist."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "link-existing-socket-probe",
+      "argv": [
+        "python3",
+        "-B",
+        "../request/inputs/cycle_check.py",
+        "link",
+        ".",
+        "artifacts/sysroot/x86_64-musl",
+        "artifacts/ipc-cycle/catalog"
+      ],
+      "target": "x86_64-linux-musl",
+      "profile": "static-ET_EXEC-O2",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 180,
+      "assertions": [
+        "Precondition: prepare-exact-combination and complete verified SDK; use existing C source and same compiler flags as tools/build_socket_rights_probe.py, preserve existing catalog and add only socket-rights-probe.elf to isolated new catalog.",
+        "Preserve actual link argv/status, link.log, origin.json, static ELF layout/target and full SDK receipts. Fail closed on any changed original source or catalog."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "build-off-image",
+      "argv": [
+        "env",
+        "RUSTUP_TOOLCHAIN=1.95.0",
+        "CYXIA_CONTROL_PLANE=off",
+        "python3",
+        "-B",
+        "tools/os_x86.py",
+        "build",
+        "--profile",
+        "release",
+        "--graphics",
+        "--ported",
+        "--feature",
+        "full-os",
+        "--feature",
+        "v0302-candidate",
+        "--sysroot",
+        "artifacts/ipc-cycle/catalog",
+        "--output",
+        "artifacts/ipc-cycle/build"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1200,
+      "assertions": [
+        "Exact tested tree 6c71bbe1adc4003b044efccb2158dc6b358d95a6; verified Rust/Cargo 1.95.0 with locked dependencies, preserve actual build manifest, input and image hashes; build profile release, control plane OFF, four vCPUs, 1024 MiB.",
+        "Catalog now contains a different application ELF; prior boot.bin is not interchangeable. Reuse verified build only if all image/producer/config/input bytes match."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "socket-cycle-guest",
+      "argv": [
+        "bash",
+        "-c",
+        "set +e; PYTHONPATH=tools timeout --kill-after=5s 300 python3 -B -c 'import json,runpy,sys; from pathlib import Path; import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK); out=Path(\"artifacts/ipc-cycle\"); sys.addaudithook(lambda event,args: (out/\"qemu-launch.jsonl\").open(\"a\").write(json.dumps({\"executable\":args[0],\"argv\":args[1]})+\"\\n\") if event==\"subprocess.Popen\" and \"qemu-system-x86_64\" in str(args[0]) else None); sys.argv=[\"tools/os_socket_rights_probe.py\",\"--build\",str(out/\"build\"),\"--output\",str(out/\"guest\")]; runpy.run_path(sys.argv[0],run_name=\"__main__\")' > artifacts/ipc-cycle/guest.log 2>&1; rc=$?; printf '%s\\n' \"$rc\" > artifacts/ipc-cycle/guest.exit; exit \"$rc\""
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release-off-4vcpu-1024mib",
+      "features": [
+        "os-runtime",
+        "graphics",
+        "ported",
+        "full-os",
+        "v0302-candidate"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 330,
+      "assertions": [
+        "Use actual runner-verified QEMU 10.2.2 source f8ed81651e61d9c2166df6121ce2af0f44f06b3e and verified firmware; set PATH and CYXIA_PINNED_QEMU_FIRMWARE as in run 48161741229; record actual version, QEMU binary/firmware hashes, launch argv, exit, raw UART and all artifacts, including failures.",
+        "Existing probe executes INFLIGHT, ROUNDTRIP, RELEASE, CREATOR_EXIT, SELF_CYCLE, CROSS_CYCLE (96 iterations), ROOTED_CYCLE, SHUTDOWN_CHAIN, TRUNCATION and CANCELLED_SEND. Assert exact existing order and parent exit; rooted self/cross-cycle stays live until last root closes, then EOF and no weak-watch retention; cancellation returns EPIPE without staged leak. Do not count 96 iterations as independent Guest launches.",
+        "Wrapper rc, QEMU rc and confirmed EOF required; raw before/after OFD counts and positive balanced grant/release deltas. If missing/timeout/ambiguous preserve FAIL/UNKNOWN; no invented PASS. This is limited diagnostic on existing rebuilt app; no full four-core concurrency, concurrent receiver-exit, finite continuation or formal acceptance claim."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "independent-uart-receipts",
+      "argv": [
+        "python3",
+        "-B",
+        "../request/inputs/cycle_check.py",
+        "audit",
+        ".",
+        "artifacts/ipc-cycle"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "offline-uart-audit",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 60,
+      "assertions": [
+        "Independently verify new raw UART digest, command windows, exactly ten ordered complete stage records and START/terminal records, matched parent start/exit, OFF witness, zero OFD/reference state, balanced positive resource deltas and actual producer/image/ELF identity; no substring-only PASS.",
+        "Preserve diagnostic output and actual exit code separately from Guest, no protected-event identity or hardware claim. Audit does not replace raw logs/actual QEMU exit/EOF. No G0/G1/G4/G5 verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
