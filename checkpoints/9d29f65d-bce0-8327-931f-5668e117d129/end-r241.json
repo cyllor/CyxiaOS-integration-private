@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "round": "R241",
+  "automation_run_id": "9d29f65d-bce0-8327-931f-5668e117d129",
+  "previous_round": "R240",
+  "previous_run_id": "c1929eec-0588-832e-a76d-525becd40199",
+  "date_utc": "2026-12-08",
+  "last_successful_phase": "isolated host repair RED/GREEN, historical raw Guest evidence independent audit, combined real Guest runner started",
+  "head": {
+    "l1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "l1_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "active": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "pending": "681a26b97527348e60e53641caaa1c49514678b3",
+    "pending_status": "SOURCE_PENDING_HTTP422",
+    "specialist_report_alternate": "8e24c45f6afbfc95074de69452a0d0e40c7eaaa6",
+    "alternate_adopted": false
+  },
+  "merged": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_including_main": 15,
+    "latest_observation": "13 completed; F12 in_progress; prior result available; some result truncation",
+    "full_queue_age": "UNKNOWN"
+  },
+  "new_runs": [
+    {
+      "run": 48160044022,
+      "attempt": 1,
+      "commit": "5068c29be6ae9fe5c3298509eb37c18eccfca5bf",
+      "state": "failure_no_jobs_no_artifacts",
+      "cause": "workflow generated multiline Python replacement broke YAML indentation; corrected"
+    },
+    {
+      "run": 48160171020,
+      "attempt": 1,
+      "commit": "113ac18b7f449c8a1aa58d666192bfa0cdb853f1",
+      "jobs": [
+        {
+          "id": 147810270565,
+          "step": 6,
+          "state": "PASS",
+          "tree": "428ff8c2f6b9af9315311884917375871d9c08b7",
+          "counts": {
+            "parallel": 3,
+            "qmp": 5,
+            "adjacent": 48
+          },
+          "exit": 0,
+          "artifact": 16213498208,
+          "sha256": "8552200e05ef9a251792a258ae229912e04411722c50a5db072a640d45a7a634",
+          "patch_sha256": "ebe5b28705bd1642d4a3006a28358496447269fe4e0548886294e526121081dd"
+        },
+        {
+          "id": 147810271353,
+          "step": 5,
+          "state": "RED",
+          "correct": 2,
+          "incorrect": 4,
+          "exit": 1,
+          "artifact": 16214404914,
+          "sha256": "6679d4ca2ea34cf33b688cb1e757a8b5d12f2cbbf6f936db48256020f993a8d3",
+          "request": "R241-IPC-SCM-STAGE-IDENTITY-EXACT-01",
+          "request_commit": "3a2e43672541c69023d0f2bff44b4ad457eed1de"
+        }
+      ]
+    },
+    {
+      "run": 48160691422,
+      "attempt": 1,
+      "job": 147812065920,
+      "step": 6,
+      "state": "FAIL",
+      "tree": "d386a64ac059c0ad8f4c97a5513f193356906dc8",
+      "correct": 5,
+      "adjacent": 67,
+      "reason": "helper unavailable to extracted function test; positive false rejection",
+      "artifact": 16217020550,
+      "sha256": "e31fe0e600e40ced4b642e0597f46acee4baa40cc13fc42351fd90e1784854f1"
+    },
+    {
+      "run": 48161054184,
+      "attempt": 1,
+      "job": 147813350265,
+      "step": 6,
+      "state": "PASS",
+      "tree": "f59072f9488506d686f9b3dccab93b0d38de64fb",
+      "correct": 6,
+      "adjacent": 67,
+      "exit": 0,
+      "artifact": 16213804021,
+      "sha256": "4f60d4692abd2e8eaf8c61035934de1a4b452f5d5d300ce68cbb4cbfad505f2b",
+      "patch_sha256": "8fe3bcb20744e0a73e91d5a11495c1a30d6252a4e439934883367f8836242dfa"
+    },
+    {
+      "run": 48161741229,
+      "attempt": 1,
+      "job": 147815790606,
+      "workflow_commit": "cd036bbb1547398203aea08c020c3119c52ba33f",
+      "workflow_tree": "d3e67e7fc92a64611f6c042fb105182b466001c3",
+      "state": "in_progress",
+      "step": 8,
+      "steps_1_to_7": "success metadata only",
+      "actual_combined_tree": "UNKNOWN pending logs",
+      "guest": "NOT_RUN",
+      "exit": null,
+      "logs": "404 BlobNotFound while in progress",
+      "artifacts": []
+    }
+  ],
+  "historical": [
+    {
+      "run": 48147533155,
+      "job": 147765465508,
+      "prior_RED": 2,
+      "logs_chars": 41437
+    },
+    {
+      "run": 47917977009,
+      "job": 146974470846,
+      "step": 8,
+      "source": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+      "tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+      "artifact": 16104067549,
+      "sha256": "0e6fe8f68ac981f64fd20d2c04d13d52c8bee11ef03c43397f473af9095d4341",
+      "pages": 519,
+      "qmp_pairs": 1057,
+      "scope": "historical paused active root, no dynamic retirement/TLB",
+      "formal_verdict": false
+    },
+    {
+      "run": 48054687618,
+      "job": 147437036311,
+      "step": 6,
+      "source": "1e76faa54b43aa3c23efa5278ad3fa67566d7fab",
+      "tree": "2eeff372b9ed4b355c7c1e64fdb6870b780698f4",
+      "artifact": 16163773787,
+      "sha256": "6d5adf42ea7bb8bff9e0379da2b1b45be01b9ff36f8088c675164a8984d366ce",
+      "guests": 15,
+      "reclaimed_frame_observations": 12,
+      "held_frame_observations": 48,
+      "scope": "isolated AArch64 retirement selftest; not production Linux nor physical hardware",
+      "other_failed_job": 147437035912,
+      "other_failure": "KeyError: with_task_services"
+    }
+  ],
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "remaining": [
+    "combined SCM Guest raw result",
+    "parallel real Guest and timeout cleanup fault control",
+    "PR274 current combination dynamic map retirement and TLB",
+    "PR250 actual deterministic scheduling and unique accounting",
+    "PR278 shared file and exec ownership generation review",
+    "F12 root version and R71 audit",
+    "candidate queue complete byte/age audit and complete design DOCX"
+  ],
+  "limitations": [
+    "no new completed Guest or native build evidence yet",
+    "no public write",
+    "L1 branch protection HTTP400",
+    "local audit first script assertion assumed log ended OK, corrected to exact OK line"
+  ],
+  "local_audit": {
+    "host": "R241/host-audit.json",
+    "ap": "R241/ap-audit.json",
+    "phys": "R241/phys-audit.json",
+    "exit": 0
+  }
+}
