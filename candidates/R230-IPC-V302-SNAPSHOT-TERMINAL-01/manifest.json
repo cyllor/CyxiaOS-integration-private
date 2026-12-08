@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "package_id": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "files": [
+    "tools/os_signal_restart.py",
+    "tools/test_os_signal_restart.py"
+  ],
+  "patch_sha256": "8d18b5b31019eb78c2e6d8dea3fb93ed367e46ac439f292854b12c4ccc57eefd",
+  "evidence_sha256": "0d59465bb64b6ffaae63a3ad5fa9f1d6da602d36e8e525764f7de50ce003685d",
+  "tests": [
+    {
+      "command": "python -B -m unittest -v tools.test_os_signal_restart (RED; exact base runner, new AST fixture)",
+      "exit_code": 1,
+      "source_tree_sha": "d8c5c880887fe5860f94d8e6c03cdda645e409dc",
+      "result": "FAIL"
+    },
+    {
+      "command": "python -B -m unittest -v tools.test_os_signal_restart.TerminalTests.test_eof_bare_failure_token tools.test_os_signal_restart.TerminalTests.test_eof_nonfailure_prefix (R232 runner, new AST fixture)",
+      "exit_code": 1,
+      "source_tree_sha": "7798c14423636afcd821f9ee5e92e10c921d3d00",
+      "result": "FAIL"
+    },
+    {
+      "command": "python -B -m unittest -v tools.test_os_signal_restart (GREEN; revised AST fixture)",
+      "exit_code": 0,
+      "source_tree_sha": "c0afc3a104bbfdf60b530fe36a321f4d08b9bd57",
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=tools:tests/host:. python3 -B -m unittest -v tools.test_os_signal_restart tools.test_os_smoke tools.test_os_smoke_finalization tools.test_os_x86 tools.test_verify_v0302_x86 (main coordinated full checkout)",
+      "exit_code": null,
+      "source_tree_sha": "a996cfcf4c6f7530c7d82e3c025e77742d30d6de",
+      "result": "NOT_RUN"
+    }
+  ]
+}
