@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R225-AI-V303-OLD-SELECTOR-BOUNDARY-PROBE-01",
+  "task_id": "Automation_c3e231a7a9a881918c39deeff3ffa2dd",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "checkout_sha": "5d99b926d7e3c9858c088b8c201cf838ff446d8e",
+  "source_tree_sha": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F02 V0.30.3 scheduling hot path and true combined review",
+    "F11 section 6.1 independent deterministic decision; F15 evidence classification"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R164-AI-V302-PROCESS-HOTPATH-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/process_probe.py",
+      "bytes": 3626,
+      "sha256": "2c69a42ef34571f017e5d8d94b6fb240438fbac7f0ceac2853d58a3ebedf3303"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "OLD-PROCESS-SELECTOR-GUARD-TIE-DIAGNOSTIC",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/process_probe.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "dev",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Stage the immutable input privately at the exact reviewed checkout root; verify HEAD/tree and tracked cleanliness. Coordinator checks duplicate coverage before scheduling; no public upload of private inputs.",
+        "Actual locked offline Rust 1.95.0 cyxia-ai-runtime library; two existing process APIs, 12x12 ages and 4 bound-flag pairs each, with a hole in eligibility. 1152 cases plus two empty cases.",
+        "Selected index always eligible; unique oldest at >=100ms wins; equal-age mixed-bound guard ties retain old model ranking. Verify 16 such guard ties, model 0x3001 and legacy sources.",
+        "Old session scoring decays at age 32; equal-age comparisons on both sides of 32 and 100. This is historical baseline evidence only, not an approved deterministic fallback, real caller reachability or a V303 PASS."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
