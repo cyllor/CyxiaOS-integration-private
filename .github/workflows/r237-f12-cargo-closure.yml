@@ -1,0 +1,73 @@
+name: R237 private F12 Cargo-managed fixture linkage
+on:
+  push:
+    branches: ['validation/r237-f12-cargo-closure']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  f12:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2588a88a0b1dc215eb1c9ffc96bad59b26f1041c
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - name: Bind original request and exact fixture
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          test "$(git rev-parse HEAD)" = f5be6f1036f5e84fec1766994f09cae052dec847
+          test "$(git rev-parse HEAD^{tree})" = eef0f5348c58661125833406f286b457bdbf5b7e
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git -C ../handoff rev-parse HEAD)" = 2588a88a0b1dc215eb1c9ffc96bad59b26f1041c
+          p=../handoff/candidates/R237-F12-V302-COMBINED-SNAPSHOT-DIAGNOSTIC-01
+          printf '%s  %s\n' a55dc19e112180b1d75b245a6b6a6e0d3a3a8e5fb7b35b9588c15f53fcc68b9e "$p/validation-request.json" 338096c84de647adfdc487b8c619e4e7d493fe2fe826a3fbf7b4f19c16537ce5 "$p/inputs/combined_snapshot.rs" e2a3ab53807a751d9f34ce63dd88eccfc3b562660bde119d7c90d379b90332d0 "$p/inputs/run.py" | sha256sum -c | tee evidence/input-check.log
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee evidence/rustc.txt
+          cargo -V | tee evidence/cargo.txt
+          sha256sum Cargo.lock > evidence/cargo-lock.sha256
+          cargo fetch --locked
+      - name: Execute unchanged fixture using Cargo dependency closure
+        run: |
+          set -euo pipefail
+          p=../handoff/candidates/R237-F12-V302-COMBINED-SNAPSHOT-DIAGNOSTIC-01
+          t=crates/kernel-core/tests/r237_combined_snapshot.rs
+          test ! -e "$t"
+          cp "$p/inputs/combined_snapshot.rs" "$t"
+          trap 'rm -f "$t"' EXIT
+          sha256sum "$t" > evidence/overlay.sha256
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/f12-target" CARGO_NET_OFFLINE=true
+          cmd=(cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --target x86_64-unknown-linux-gnu --test r237_combined_snapshot -- --nocapture --test-threads=1)
+          printf '%q ' "${cmd[@]}" > evidence/argv.txt
+          set +e
+          timeout --kill-after=10s 600 "${cmd[@]}" > evidence/stdout.log 2> evidence/stderr.log
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > evidence/exit.txt
+          cat evidence/stdout.log evidence/stderr.log
+          rm -f "$t"
+          trap - EXIT
+          git status --porcelain --untracked-files=no > evidence/tracked-status.txt
+          test ! -s evidence/tracked-status.txt
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r237-f12-cargo-closure
+          path: src/evidence/
+          retention-days: 7
