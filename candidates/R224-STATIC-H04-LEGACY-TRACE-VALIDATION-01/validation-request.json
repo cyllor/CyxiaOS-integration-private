@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R224-STATIC-H04-LEGACY-TRACE-VALIDATION-01",
+  "task_id": "Automation_42a2145b73108191946e20b927ad7fe3",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "checkout_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "source_tree_sha": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F15 main H04; security 7.4",
+    "F11 sections 6.1 and 6.4 (advice custody, scope authority, deterministic fallback)",
+    "F13 reserved completion/recovery resources; legacy wire applicability only"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R11-MODEL-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "h04-build",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 6c3899fc0e9536d385507f19fbfa556a02b74888; test \"$(git rev-parse HEAD^{tree})\" = 04ede22f0c69dce07ea69b1fbb858858ecb50cd1; test ! -e artifacts/r224-h04; mkdir -p artifacts/r224-h04; git rev-parse HEAD HEAD^{tree} > artifacts/r224-h04/source.txt; rustc +1.95.0 -Vv > artifacts/r224-h04/rustc.txt; cargo +1.95.0 -V > artifacts/r224-h04/cargo.txt; CARGO_TARGET_DIR=\"$PWD/artifacts/r224-h04/target\" cargo +1.95.0 build --locked --offline -p cyxia-kernel-core --no-default-features --target x86_64-unknown-linux-gnu --example v0199_h04_model_check 2>&1 | tee artifacts/r224-h04/build.log; cp artifacts/r224-h04/target/x86_64-unknown-linux-gnu/debug/examples/v0199_h04_model_check artifacts/r224-h04/harness; sha256sum artifacts/r224-h04/harness > artifacts/r224-h04/harness.sha256"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "dev",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Use exact clean checkout and independently verified runner Rust/Cargo 1.95.0 and pre-fetched locked dependencies; preserve actual target/profile, complete output, exit status and harness bytes; do not substitute old harness. Exclude target cache from uploaded evidence.",
+        "Host only; no QEMU required. No source edits."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "h04-trace",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; sha256sum -c artifacts/r224-h04/harness.sha256; artifacts/r224-h04/harness > artifacts/r224-h04/observed.tsv 2> artifacts/r224-h04/harness.stderr; sha256sum artifacts/r224-h04/observed.tsv > artifacts/r224-h04/observed.sha256"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "dev",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Run only after successful h04-build in the same custody context; preserve raw trace, stderr and actual exit status even on failure. Expected 1872 distinct bounded cases, excluding header; no invented results.",
+        "Historical serialized owner fixture, synthetic identities/time, one AdviceKey, one RULE_ONLY D01 publication/claim. D01 CoreSet semantics are obsolete in V302; never promote legacy traces into new scope/attachment proof."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "h04-verify",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; export RUSTUP_TOOLCHAIN=1.95.0; sha256sum -c artifacts/r224-h04/harness.sha256; sha256sum -c artifacts/r224-h04/observed.sha256; python3 -B tools/check_v0199_h04_model.py --observed artifacts/r224-h04/observed.tsv --harness artifacts/r224-h04/harness --output artifacts/r224-h04/summary.json 2>&1 | tee artifacts/r224-h04/checker.log"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "dev",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 300,
+      "assertions": [
+        "After h04-trace, preserve independent verifier stdout, summary, actual exit code and first mismatch if any; expect bounded_check MATCHED and coverage.cases 1872 only for historic fixture, formal_status NOT_RUN.",
+        "Bind all actual source and binary identities, including baseline, checker, harness and dependencies; retain source hashes for Cargo manifests, lock and relevant transitive Rust modules. No change to expected values if disagreement.",
+        "No proof of early EXPIRED by both roles, later exact terminal query then time rollback, real OFF/ATTACHED isolation, completion reserve, concurrency or Guest behavior. Those gaps need separate approved current-model work."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
