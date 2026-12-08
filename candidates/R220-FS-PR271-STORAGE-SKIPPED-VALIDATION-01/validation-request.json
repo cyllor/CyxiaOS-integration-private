@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R220-FS-PR271-STORAGE-SKIPPED-VALIDATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+  "head_sha": "24ef9fcc41c9ff1cd630b3b2dfa505fa82139103",
+  "checkout_sha": "943c29337be7d78a7760ff3a17453ac4988bd771",
+  "source_tree_sha": "8cca3fbd714098187b797f539c7858ec807e60f1",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F05 section 9.6.1 and SEC-F11",
+    "F06 sections 9.10.1 and 9.10.2",
+    "F15 sections 7.2 and 11.9"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "pr271-off-build",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 943c29337be7d78a7760ff3a17453ac4988bd771; test \"$(git rev-parse HEAD^{tree})\" = 8cca3fbd714098187b797f539c7858ec807e60f1; rustup target add x86_64-unknown-none; cargo fetch --locked; CYXIA_CONTROL_PLANE=off python3 -B tools/os_x86.py build --graphics --profile release --output artifacts/r220-fs-pr271/build"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "proof_class": "BUILD",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Read-only evidence for exact historical PR #271 merge checkout; not current L1, not a migration or R91 activation. Coordinator must check applicability and existing/in-flight evidence before execution; hold or explicitly rebind if superseded.",
+        "Rust/Cargo 1.95.0; clean exact checkout and locked dependencies; reuse an existing byte-verified exact build if applicable instead of rebuilding.",
+        "Record build manifest, ELF, boot image, toolchain and all producer input hashes; cold OFF, no control RPC attachment."
+      ]
+    },
+    {
+      "id": "pr271-pci-flush",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 943c29337be7d78a7760ff3a17453ac4988bd771; test \"$(git rev-parse HEAD^{tree})\" = 8cca3fbd714098187b797f539c7858ec807e60f1; sha256sum -c artifacts/v0302-registers/qemu-x86.sha256; export CYXIA_PINNED_QEMU_FIRMWARE=\"$RUNNER_TEMP/qemu-source/pc-bios\"; python3 -B tools/verify_cdcf_pci_recovery.py --build artifacts/r220-fs-pr271/build --qemu \"$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64\" --output artifacts/r220-fs-pr271/pci-recovery"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Use prior exact OFF build and pinned QEMU 10.2.2, verified firmware and QEMU hashes; disposable test disk only; run from exact checkout root.",
+        "Preserve the original run 47700772553 job 146244794247 step 5 FAIL and CPU stop UNKNOWN; step 6 was SKIPPED. This is independent evidence, not a rerun of that device suite or a formal gate override.",
+        "Capture actual seed checkpoint and its original failure if any, original UART/QMP/stderr, command/exit status and disk digest; require observed PCI FLUSH fault, original FLUSH UNKNOWN, read-only rebind and cold recovery with zero write/FLUSH operations for the normal successful diagnostic.",
+        "Do not infer a deliberately failed seed checkpoint case from normal seed success; if not executed, that negative case stays NOT_RUN. Do not infer DMA budget or physical proof."
+      ]
+    },
+    {
+      "id": "pr271-interrupted-checkpoints",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 943c29337be7d78a7760ff3a17453ac4988bd771; test \"$(git rev-parse HEAD^{tree})\" = 8cca3fbd714098187b797f539c7858ec807e60f1; sha256sum -c artifacts/v0302-registers/qemu-x86.sha256; export CYXIA_PINNED_QEMU_FIRMWARE=\"$RUNNER_TEMP/qemu-source/pc-bios\"; python3 -B tools/verify_cdcf_media_cut.py --build artifacts/r220-fs-pr271/build --qemu \"$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64\" --output artifacts/r220-fs-pr271/media-cut"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Use same exact verified build and pinned QEMU/firmware; keep the case independent of prior PCI or device-step failure when safe; retain each raw exit status.",
+        "Observe five cold-recovery cases: before payload FLUSH generation 1, before header FLUSH generation 1, after header FLUSH ACK generation 2, torn header generation 1, torn payload generation 1; all reboot writes and FLUSH counts zero.",
+        "Preserve raw UART, QMP, NBD requests/events and disk hashes including any failure artifacts; no deletion of original UNKNOWN, no claim of signed AArch64 AR-04, full D7, or physical power-loss proof."
+      ]
+    }
+  ]
+}
