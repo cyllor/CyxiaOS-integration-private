@@ -1,0 +1,115 @@
+name: R232 private HAL table-memory validation
+on:
+  push:
+    branches: ['validation/r232-hal-table-memory']
+permissions:
+  contents: read
+jobs:
+  tables:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c7357ea0e72037fb3fe02dc93a05043b6807f899
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 6a5d74d5877caaba7731b51dbe1fdcdadf95556c
+          path: src
+          persist-credentials: false
+      - name: Bind private request, original input and public source
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git -C handoff rev-parse HEAD)" = c7357ea0e72037fb3fe02dc93a05043b6807f899
+          p=handoff/candidates/R219-HAL-TSS-IDT-MEMORY-01
+          test "$(git -C handoff rev-parse HEAD:candidates/R219-HAL-TSS-IDT-MEMORY-01/validation-request.json)" = 4990c0f1d2992c6d45a704318f193137c8d89450
+          test "$(git -C handoff rev-parse HEAD:candidates/R219-HAL-TSS-IDT-MEMORY-01/inputs/capture_tables.py)" = 1bf0212d5cb8e06a2865e9204690e712c677deab
+          test "$(wc -c < "$p/inputs/capture_tables.py")" -eq 8239
+          printf '%s  %s\n' 47cc66070f58aef19a27d4ba29fa50ce42434a9b8df394bb8a6a3e0cdf976621 "$p/inputs/capture_tables.py" | sha256sum -c -
+          sha256sum "$p/validation-request.json" "$p/inputs/capture_tables.py" > "$o/request.sha256"
+          git -C src rev-parse HEAD HEAD^{tree} | tee "$o/source.txt"
+          test "$(git -C src rev-parse HEAD)" = 6a5d74d5877caaba7731b51dbe1fdcdadf95556c
+          test "$(git -C src rev-parse HEAD^{tree})" = 58b8e6bd23b877db26577218b3b406ea438904c8
+          printf 'run=%s\nattempt=%s\nworkflow_sha=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" > "$o/run.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv python3-jsonschema binutils
+          /usr/bin/python3 handoff/schema/test_validation_request_v1.py | tee "$o/schema-fixtures.log"
+          /usr/bin/python3 - "$p/validation-request.json" handoff/schema/validation-request-v1.json <<'PY'
+          import json,sys
+          from jsonschema import Draft202012Validator
+          def no_duplicates(pairs):
+              result={}
+              for key,value in pairs:
+                  if key in result: raise ValueError('duplicate key '+key)
+                  result[key]=value
+              return result
+          request=json.load(open(sys.argv[1]),object_pairs_hook=no_duplicates)
+          schema=json.load(open(sys.argv[2]),object_pairs_hook=no_duplicates)
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(request)
+          assert len({x['id'] for x in request['experiments']})==len(request['experiments'])
+          assert len(request['inputs'])==1
+          assert request['inputs'][0]['path']=='inputs/capture_tables.py'
+          assert request['checkout_sha']=='6a5d74d5877caaba7731b51dbe1fdcdadf95556c'
+          assert request['source_tree_sha']=='58b8e6bd23b877db26577218b3b406ea438904c8'
+          print('PRIVATE_REQUEST_SCHEMA_AND_IDENTITIES_OK')
+          PY
+      - name: Build exact OFF kernel and run synthetic judge controls
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          b=artifacts/v0302-registers/cdcf/x86-off/build
+          trap 'echo $? > "$o/build-and-selftest.exit"' EXIT
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          export RUSTUP_TOOLCHAIN=1.95.0
+          rustc -vV > "$o/rustc.txt"
+          cargo fetch --locked 2>&1 | tee "$o/cargo-fetch.log"
+          CYXIA_CONTROL_PLANE=off python3 -B tools/os_x86.py build --graphics --profile release --output "$b" 2>&1 | tee "$o/kernel-build.log"
+          sha256sum "$b/kernel.elf" "$b/boot.bin" > "$o/kernel.sha256"
+          printf '%s  %s\n' 47f85c327028fcd4723a5c01a3ea7388a3fefbfb2f60959339f6584e64718faf "$b/kernel.elf" | sha256sum -c -
+          printf '%s  %s\n' d95593c19c7fe2b06a4f4022b7465691f68ede1ec2248d99e4b71aa5140bf6fe "$b/boot.bin" | sha256sum -c -
+          python3 -B "$GITHUB_WORKSPACE/handoff/candidates/R219-HAL-TSS-IDT-MEMORY-01/inputs/capture_tables.py" --build "$b" --selftest 2>&1 | tee "$o/selftest.log"
+          echo 0 > "$o/selftest.exit"
+      - name: Obtain exact pinned QEMU and firmware
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          trap 'echo $? > "$o/qemu-build.exit"' EXIT
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > "$o/qemu-source.txt"
+          (cd "$qsrc"; ./configure --target-list=aarch64-softmmu,x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$o/configure.log"; ninja -C build qemu-system-aarch64 qemu-system-x86_64 2>&1 | tee "$o/qemu-build.log")
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > "$o/qemu.sha256"
+          printf '%s  %s\n' 395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5 "$qsrc/build/qemu-system-x86_64" | sha256sum -c -
+          printf '%s  %s\n' ae6f6aa973aaccc143f57aa960fb035fd9de4daee4ad0cd713322f8c259e7650 "$qsrc/pc-bios/bios-256k.bin" | sha256sum -c -
+      - name: Capture and verify private diagnostic table memory
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          trap 'echo $? > "$o/guest.exit"' EXIT
+          mkdir -p artifacts/v016-focus-a03-a10-20261109-r9
+          timeout --kill-after=10s 180 python3 -B "$GITHUB_WORKSPACE/handoff/candidates/R219-HAL-TSS-IDT-MEMORY-01/inputs/capture_tables.py" --build artifacts/v0302-registers/cdcf/x86-off/build --output "$o/tables" 2>&1 | tee "$o/guest.log"
+      - name: Preserve complete private diagnostic evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          b=src/artifacts/v0302-registers/cdcf/x86-off/build
+          if [ -d "$b" ]; then cp -a "$b" "$o/kernel-build"; fi
+          (cd "$o"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r232-private-hal-table-memory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 7
