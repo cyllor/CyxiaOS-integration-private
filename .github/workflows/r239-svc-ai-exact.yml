@@ -1,0 +1,243 @@
+name: R239 private service fault and old selector exact diagnostics
+on:
+  push:
+    branches: ['validation/r239-svc-ai-exact']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  service-fault:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8d30781b4e8809bfe7488e65425b83bce43249d0
+          path: r220
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c4c89a54ad5d5c0d223ff3397265e50b6611f75b
+          path: r222
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4d569de7c4cf7d36ef0eafb3b16d5202da475208
+          path: r238
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f641b27f0d7c5220d024fc4625fcd698b37c77ce
+          path: src
+          persist-credentials: false
+      - name: Validate exact private requests and source
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C r220 rev-parse HEAD)" = 8d30781b4e8809bfe7488e65425b83bce43249d0
+          test "$(git -C r222 rev-parse HEAD)" = c4c89a54ad5d5c0d223ff3397265e50b6611f75b
+          test "$(git -C r238 rev-parse HEAD)" = 4d569de7c4cf7d36ef0eafb3b16d5202da475208
+          test "$(git -C src rev-parse HEAD)" = f641b27f0d7c5220d024fc4625fcd698b37c77ce
+          test "$(git -C src rev-parse HEAD^{tree})" = d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d
+          test -z "$(git -C src status --porcelain)"
+          git -C src rev-parse HEAD HEAD^{tree} | tee evidence/source.txt
+          python3 -c 'import jsonschema' || python3 -m pip install --user jsonschema==4.23.0
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          roots = ['r220/candidates/R220-SVC-V303-NATIVE-FAULT-RECOVERY-OFF-01','r222/candidates/R222-SVC-V303-R220-PROVENANCE-REPLAY-01','r238/candidates/R238-SVC-R220-TERMINAL-CENSUS-01']
+          roots=[Path(x) for x in roots]
+          for root in roots:
+              request=root
+              req=json.loads((request/'validation-request.json').read_bytes(),object_pairs_hook=unique)
+              schema=json.loads((request.parents[1]/'schema/validation-request-v1.json').read_bytes(),object_pairs_hook=unique)
+              Draft202012Validator(schema).validate(req)
+              assert req['source_tree_sha']=='d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d'
+              ids=[e['id'] for e in req['experiments']]
+              assert len(ids)==len(set(ids))
+              paths=[x['path'] for x in req['inputs']]
+              assert len(paths)==len(set(paths))
+              assert sorted(str(x.relative_to(request)) for x in request.rglob('*') if x.is_file())==sorted(paths+['validation-request.json'])
+              for x in req['inputs']:
+                  f=request/x['path']; assert not f.is_symlink()
+                  b=f.read_bytes(); assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']
+                  print(req['request_id'],x['path'],len(b),hashlib.sha256(b).hexdigest())
+          PY
+          python3 -B r238/schema/test_validation_request_v1.py 2>&1 | tee evidence/schema-fixtures.log
+      - name: Obtain historical build custody and prepare exact image
+        working-directory: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CYXIA_CONTROL_PLANE: off
+        run: |
+          set -euo pipefail
+          o=artifacts/v0302-registers
+          mkdir -p "$o/x86-candidate-off"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none --component llvm-tools-preview
+          cargo fetch --locked
+          rustc -Vv > "$o/rustc.txt"
+          cargo -V > "$o/cargo.txt"
+          curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 180 --max-filesize 8388608 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' --output "$o/historical.zip" https://api.github.com/repos/cyllor/CyxiaOS/actions/artifacts/16113189622/zip
+          printf '%s  %s\n' 5d38b0d6770d57584afd8a7ff42521c9fd2b9cfa228135e138f7242f878d3733 "$o/historical.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,hashlib
+          from pathlib import Path
+          o=Path('artifacts/v0302-registers')
+          with zipfile.ZipFile(o/'historical.zip') as z:
+              assert z.testzip() is None
+              prefix='x86-candidate-off/build/'
+              for n,d in [('boot.bin','ea2e42ff0ee0d451e53a40496d30b877b52fe4d02567bfdf92273660d91f04a6'),('kernel.elf','676ac2411d910ad4bb61b45076546e77d3535366b184b43d4521c6be4dd94a1d'),('build-manifest.json','3da7c54160c9afe05c5df6f5c8e2fa121952a9208442b06147395ed46b7ca720')]:
+                  b=z.read(prefix+n); assert hashlib.sha256(b).hexdigest()==d
+                  p=o/'x86-candidate-off'/'build'/n; p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+          PY
+          set +e
+          PYTHONPATH=tools python3 -B -c 'import os_x86; from pathlib import Path; os_x86.validate_build(Path("artifacts/v0302-registers/x86-candidate-off/build").resolve())' > "$o/reuse.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/reuse.exit"
+          cat "$o/reuse.log"
+          if [ "$rc" != 0 ]; then
+            mv "$o/x86-candidate-off/build" "$o/x86-candidate-off/original-build"
+            python3 -B tools/os_x86.py build --profile dev --feature v0302-candidate --output "$o/x86-candidate-off/build"
+          fi
+          sha256sum "$o/x86-candidate-off/build/"{boot.bin,kernel.elf,build-manifest.json} > "$o/actual-image.sha256"
+          git diff --exit-code
+      - name: Build pinned stock QEMU and firmware
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/src/artifacts/v0302-registers"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > "$o/qemu-source.txt"
+          (cd "$qsrc"; ./configure --target-list=aarch64-softmmu,x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$o/configure.log"; ninja -C build qemu-system-x86_64 2>&1 | tee "$o/qemu-build.log")
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > "$o/qemu-x86.sha256"
+          "$qsrc/build/qemu-system-x86_64" --version > "$o/qemu-version.txt"
+      - name: Execute R220 once and replay same UART with R222 and R238
+        working-directory: src
+        env:
+          CYXIA_CONTROL_PLANE: off
+        run: |
+          set -euo pipefail
+          o=artifacts/v0302-registers
+          sha256sum -c "$o/qemu-x86.sha256" "$o/actual-image.sha256"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          PYTHONPATH=tools python3 -B -c 'import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)'
+          set +e
+          timeout --kill-after=10s 180 python3 -B ../r220/candidates/R220-SVC-V303-NATIVE-FAULT-RECOVERY-OFF-01/inputs/verify_fault_recovery.py --repo "$PWD" --build "$o/x86-candidate-off/build" --qemu "$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64" --output "$o/native-fault-recovery-off" 2>&1 | tee "$o/r220.log"
+          a=${PIPESTATUS[0]}
+          printf '%s\n' "$a" > "$o/r220.exit"
+          set -e
+          uart="$o/native-fault-recovery-off/guest/uart.log"
+          if [ "$a" != 0 ] || [ ! -s "$uart" ]; then
+            printf 'R222/R238 NOT_RUN: original R220 did not complete successfully\n' > "$o/replay.status"
+            exit 1
+          fi
+          sha=$(sha256sum "$uart" | cut -d' ' -f1)
+          printf '%s  %s\n' "$sha" "$uart" > "$o/uart.sha256"
+          set +e
+          timeout 30 python3 -B ../r222/candidates/R222-SVC-V303-R220-PROVENANCE-REPLAY-01/inputs/replay_fault_provenance.py "$uart" "$sha" 2>&1 | tee "$o/r222.log"
+          b=${PIPESTATUS[0]}
+          timeout 30 python3 -B ../r238/candidates/R238-SVC-R220-TERMINAL-CENSUS-01/inputs/check_terminal_guard.py "$uart" "$sha" 2>&1 | tee "$o/r238.log"
+          c=${PIPESTATUS[0]}
+          set -e
+          printf 'r220=%s\nr222=%s\nr238=%s\n' "$a" "$b" "$c" | tee "$o/exit.txt"
+          test "$b" = 0 && test "$c" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r239-svc-native-fault-and-replay
+          path: |
+            evidence/
+            src/artifacts/v0302-registers/
+          retention-days: 7
+  ai-selector:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5101f5590538d6fbda1477514c13857dab937c8c
+          path: r225
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 5d99b926d7e3c9858c088b8c201cf838ff446d8e
+          path: src
+          persist-credentials: false
+      - name: Verify reviewed request and exact historical source
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C r225 rev-parse HEAD)" = 5101f5590538d6fbda1477514c13857dab937c8c
+          test "$(git -C src rev-parse HEAD)" = 5d99b926d7e3c9858c088b8c201cf838ff446d8e
+          test "$(git -C src rev-parse HEAD^{tree})" = d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d
+          test -z "$(git -C src status --porcelain)"
+          git -C src rev-parse HEAD HEAD^{tree} | tee evidence/source.txt
+          python3 -c 'import jsonschema' || python3 -m pip install --user jsonschema==4.23.0
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          roots = ['r225/candidates/R225-AI-V303-OLD-SELECTOR-BOUNDARY-PROBE-01']
+          roots=[Path(x) for x in roots]
+          for root in roots:
+              request=root
+              req=json.loads((request/'validation-request.json').read_bytes(),object_pairs_hook=unique)
+              schema=json.loads((request.parents[1]/'schema/validation-request-v1.json').read_bytes(),object_pairs_hook=unique)
+              Draft202012Validator(schema).validate(req)
+              assert req['source_tree_sha']=='d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d'
+              ids=[e['id'] for e in req['experiments']]
+              assert len(ids)==len(set(ids))
+              paths=[x['path'] for x in req['inputs']]
+              assert len(paths)==len(set(paths))
+              assert sorted(str(x.relative_to(request)) for x in request.rglob('*') if x.is_file())==sorted(paths+['validation-request.json'])
+              for x in req['inputs']:
+                  f=request/x['path']; assert not f.is_symlink()
+                  b=f.read_bytes(); assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']
+                  print(req['request_id'],x['path'],len(b),hashlib.sha256(b).hexdigest())
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          (cd src && cargo +1.95.0 fetch --locked)
+      - name: Execute original complete selector matrix
+        working-directory: src
+        run: |
+          set -euo pipefail
+          test ! -e inputs/process_probe.py
+          mkdir -p inputs
+          cp ../r225/candidates/R225-AI-V303-OLD-SELECTOR-BOUNDARY-PROBE-01/inputs/process_probe.py inputs/process_probe.py
+          printf '%s  %s\n' 2c69a42ef34571f017e5d8d94b6fb240438fbac7f0ceac2853d58a3ebedf3303 inputs/process_probe.py | sha256sum -c -
+          set +e
+          timeout --kill-after=10s 300 python3 -B inputs/process_probe.py 2>&1 | tee ../evidence/probe.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > ../evidence/exit.txt
+          git diff --exit-code
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r239-ai-old-selector-matrix
+          path: evidence/
+          retention-days: 7
