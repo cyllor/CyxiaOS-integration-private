@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R244-F15-JOB-CONTROL-HOST-01",
+  "task_id": "Automation_589b698a2f0481918a63a3d47063cfdc",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "81fcffcc01f0c9098f264135c71b298e68d178bb",
+  "head_sha": "ab662524a44e6f42d512c6fee2d716fa434e245e",
+  "checkout_sha": "ab662524a44e6f42d512c6fee2d716fa434e245e",
+  "source_tree_sha": "092d9e72d5d05f3f2f6404928640c0dfa5803166",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F15 11.4 evidence minimum; 11.9 proof classification",
+    "F15 security 7.2: candidate host regression does not satisfy G4-QEMU or G5-ARCH"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "posix-job-control-source-host",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-posix",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-j1",
+        "--test",
+        "signal_unwind",
+        "--test",
+        "sigpending",
+        "--test",
+        "orphan_groups",
+        "--test",
+        "tty_job_control",
+        "--test",
+        "termios",
+        "--",
+        "--test-threads=1"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Coordinator checks current dispatch, source stack PR #278 -> #280 -> #281, exact parent/head/tree and any existing or in-flight equivalent before execution; isolated candidate only, no current-L1 or merge authorization.",
+        "Runner obtains locked Rust/Cargo 1.95.0 and cargo dependencies through existing approved preparation; no network assumption or production feature enablement.",
+        "Exact checkout must be ab662524a44e6f42d512c6fee2d716fa434e245e and tree 092d9e72d5d05f3f2f6404928640c0dfa5803166; record actual target, profile, tool identities, Cargo.lock, raw logs and artifacts.",
+        "Execute the 2 signal_unwind, 5 sigpending, 12 orphan_groups, 9 tty_job_control, 37 termios source-defined test methods (65 expected total), without skipping failures or ignored tests. Preserve actual counts and exit code; expected 65 passed, 0 failed, 0 ignored.",
+        "Signal tests must independently exercise repeated nonlocal handler exits and returning from an outer handler after an inner nonlocal exit; no substitution with prompt Ctrl-C or guest claims.",
+        "No external test input is required by these five source-defined Rust host test files; no OpenSSH daemon, catalog, QEMU, or physical device execution is requested. Full guest proof and source adoption remain separate."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
