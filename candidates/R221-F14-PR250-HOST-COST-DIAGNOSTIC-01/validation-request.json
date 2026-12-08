@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R221-F14-PR250-HOST-COST-DIAGNOSTIC-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "checkout_sha": "5d99b926d7e3c9858c088b8c201cf838ff446d8e",
+  "source_tree_sha": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F14 10.8-10.9",
+    "F15 11.6.1",
+    "F15 V302-CP11 (formal pairing remains NOT_RUN)"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R11-F14-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "build-off",
+      "argv": [
+        "env",
+        "CYXIA_CONTROL_PLANE=off",
+        "python3",
+        "-B",
+        "tools/os_x86.py",
+        "build",
+        "--profile",
+        "dev",
+        "--feature",
+        "v0302-candidate",
+        "--output",
+        "artifacts/f14-r221-host-cost/off/build"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "proof_class": "BUILD",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Coordinator deduplicates first: reuse exact verified artifacts if available; no rerun for round number.",
+        "Require exact checkout SHA and tree from this request, locked Rust/Cargo 1.95.0, locked dependencies, build source manifest and actual ELF/boot hashes; preserve build logs and exit code.",
+        "Require build manifest mode=off; no production change or grant. Existing repository supplies fixture bytes."
+      ]
+    },
+    {
+      "id": "build-on",
+      "argv": [
+        "env",
+        "CYXIA_CONTROL_PLANE=on",
+        "python3",
+        "-B",
+        "tools/os_x86.py",
+        "build",
+        "--profile",
+        "dev",
+        "--feature",
+        "v0302-candidate",
+        "--output",
+        "artifacts/f14-r221-host-cost/on/build"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "proof_class": "BUILD",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Coordinator deduplicates first: reuse exact verified artifacts if available; no rerun for round number.",
+        "Require exact checkout SHA and tree from this request, locked Rust/Cargo 1.95.0, locked dependencies, build source manifest and actual ELF/boot hashes; preserve build logs and exit code.",
+        "Require build manifest mode=on; no production change or grant. Existing repository supplies fixture bytes."
+      ]
+    },
+    {
+      "id": "host-cost-off",
+      "argv": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "artifacts/f14-r221-host-cost/off/host-time.txt",
+        "--",
+        "timeout",
+        "--kill-after=10s",
+        "180s",
+        "python3",
+        "-B",
+        "tools/verify_v0302_x86.py",
+        "--build",
+        "artifacts/f14-r221-host-cost/off/build",
+        "--qemu",
+        "/home/runner/work/_temp/qemu-source/build/qemu-system-x86_64",
+        "--control-plane",
+        "off",
+        "--timeout",
+        "25",
+        "--output",
+        "artifacts/f14-r221-host-cost/off/run"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 210,
+      "assertions": [
+        "Do not schedule if exact same-scope raw host resource counters already exist or equivalent measurement is in flight; ask main to review and choose lawful existing Actions entry. New observation is host process-tree CPU and memory scope, absent in previous reference summaries; not a repeat for PASS.",
+        "Run on one runner, after both builds, OFF then ON, no extra trials, same QEMU 10.2.2 executable hash and BIOS, unchanged source/toolchain and resource configuration. Record actual runner hardware, affinity, quotas, host contention/steal or UNKNOWN and before/after identities; missing executable/time utility is a real step failure, not inferred.",
+        "Require verifier SHA-256 8514411064aa121c82b3429fbc7f9d01894677ee44c23cbd987cd8cf2a10629f; check actual checkout/tree and image/source hashes. Retain raw time report, complete UART, stderr, disks, summary, argv, run/job/attempt and actual exit codes even on failure, timeout or cleanup uncertainty.",
+        "Scope only: 5 existing subcases (1,2,4 vCPU, cold reboot, corrupt reboot), mode=off, attachment=absent as required by existing verifier, no ATTACHED/DETACHED claim. Verify correct business/recovery markers using original verifier. No new Guest authority or capability.",
+        "Report measured host user+system CPU for the waited verifier/QEMU process tree, wall elapsed, context switches, faults and reported maximum RSS; this is not Guest CPU billing, whole-runner CPU, aggregate RSS, memory reclamation, per-request latency or full recovery time. Keep nonzero/timeout results, distinguish unknown cleanup; no extrapolation from HPET_WALL.",
+        "No formal regression threshold or speedup from this diagnostic. Both actual attachment states must be demonstrated and a formal measurement profile frozen before calculating any ON/OFF difference. R163-F14-CP-PAIR-03 and V302-CP11 remain NOT_RUN."
+      ]
+    },
+    {
+      "id": "host-cost-on",
+      "argv": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "artifacts/f14-r221-host-cost/on/host-time.txt",
+        "--",
+        "timeout",
+        "--kill-after=10s",
+        "180s",
+        "python3",
+        "-B",
+        "tools/verify_v0302_x86.py",
+        "--build",
+        "artifacts/f14-r221-host-cost/on/build",
+        "--qemu",
+        "/home/runner/work/_temp/qemu-source/build/qemu-system-x86_64",
+        "--control-plane",
+        "on",
+        "--timeout",
+        "25",
+        "--output",
+        "artifacts/f14-r221-host-cost/on/run"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 210,
+      "assertions": [
+        "Do not schedule if exact same-scope raw host resource counters already exist or equivalent measurement is in flight; ask main to review and choose lawful existing Actions entry. New observation is host process-tree CPU and memory scope, absent in previous reference summaries; not a repeat for PASS.",
+        "Run on one runner, after both builds, OFF then ON, no extra trials, same QEMU 10.2.2 executable hash and BIOS, unchanged source/toolchain and resource configuration. Record actual runner hardware, affinity, quotas, host contention/steal or UNKNOWN and before/after identities; missing executable/time utility is a real step failure, not inferred.",
+        "Require verifier SHA-256 8514411064aa121c82b3429fbc7f9d01894677ee44c23cbd987cd8cf2a10629f; check actual checkout/tree and image/source hashes. Retain raw time report, complete UART, stderr, disks, summary, argv, run/job/attempt and actual exit codes even on failure, timeout or cleanup uncertainty.",
+        "Scope only: 5 existing subcases (1,2,4 vCPU, cold reboot, corrupt reboot), mode=on, attachment=absent as required by existing verifier, no ATTACHED/DETACHED claim. Verify correct business/recovery markers using original verifier. No new Guest authority or capability.",
+        "Report measured host user+system CPU for the waited verifier/QEMU process tree, wall elapsed, context switches, faults and reported maximum RSS; this is not Guest CPU billing, whole-runner CPU, aggregate RSS, memory reclamation, per-request latency or full recovery time. Keep nonzero/timeout results, distinguish unknown cleanup; no extrapolation from HPET_WALL.",
+        "No formal regression threshold or speedup from this diagnostic. Both actual attachment states must be demonstrated and a formal measurement profile frozen before calculating any ON/OFF difference. R163-F14-CP-PAIR-03 and V302-CP11 remain NOT_RUN."
+      ]
+    }
+  ]
+}
