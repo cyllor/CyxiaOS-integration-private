@@ -1,0 +1,151 @@
+name: R236 private cold reopen of failed seed
+on:
+  push:
+    branches: ['validation/r236-failed-seed-cold-reopen']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  cold-reopen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4332370cb721d836120965f7a5b2def6e91fa6c7
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 943c29337be7d78a7760ff3a17453ac4988bd771
+          path: src
+          persist-credentials: false
+      - name: Bind exact request and source
+        run: |
+          set -euo pipefail
+          o=artifacts/r232-fs-input
+          mkdir -p "$o"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git rev-parse HEAD)" = 943c29337be7d78a7760ff3a17453ac4988bd771
+          test "$(git rev-parse HEAD^{tree})" = 8cca3fbd714098187b797f539c7858ec807e60f1
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git -C ../handoff rev-parse HEAD)" = 4332370cb721d836120965f7a5b2def6e91fa6c7
+          /usr/bin/python3 -B - <<'PY' | tee "$o/request-check.log"
+          import hashlib,json,pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path("../handoff/candidates/R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01")
+          def strict(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError("duplicate JSON key")
+                  d[k]=v
+              return d
+          data=(root/"validation-request.json").read_bytes()
+          print("request",len(data),hashlib.sha256(data).hexdigest())
+          req=json.loads(data,object_pairs_hook=strict)
+          Draft202012Validator(json.loads(pathlib.Path("../handoff/schema/validation-request-v1.json").read_text())).validate(req)
+          assert req["checkout_sha"]=="943c29337be7d78a7760ff3a17453ac4988bd771"
+          assert req["source_tree_sha"]=="8cca3fbd714098187b797f539c7858ec807e60f1"
+          assert len(req["inputs"])==1 and len({e["id"] for e in req["experiments"]})==len(req["experiments"])==2
+          x=req["inputs"][0]
+          p=root/x["path"]
+          assert not p.is_symlink() and p.is_file()
+          assert x["path"]=="inputs/cold_failed_seed.py"
+          b=p.read_bytes()
+          assert (len(b),hashlib.sha256(b).hexdigest())==(6193,"620ddcdc94078e7178be7244c92994d9121691f4d4be362f98b3bae291e4c75d")
+          assert (len(b),hashlib.sha256(b).hexdigest())==(x["bytes"],x["sha256"])
+          print("schema and input valid",x["path"],len(b),hashlib.sha256(b).hexdigest())
+          PY
+      - name: Obtain exact prior public artifact using scoped runner token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          o=artifacts/r232-fs-input
+          set +e
+          curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 120 --max-filesize 1048576 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' --output "$o/seed-negative.zip" --write-out '%{http_code}\n' https://api.github.com/repos/cyllor/CyxiaOS/actions/artifacts/16166441324/zip > "$o/download.http"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/download.exit"
+          cat "$o/download.http" "$o/download.exit"
+          test "$rc" = 0
+          test "$(stat -c%s "$o/seed-negative.zip")" = 547038
+          printf '%s  %s\n' bcc42e24bcc5ca12c4808791bb0470e2de9129450aa8d92d648fadead6555964 "$o/seed-negative.zip" | sha256sum -c -
+          python3 -B ../handoff/candidates/R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01/inputs/cold_failed_seed.py "$o/seed-negative.zip" | tee "$o/input-inspect.json"
+      - name: Validate reusable image or build exact historical OFF image
+        run: |
+          set -euo pipefail
+          o=artifacts/r232-fs-input
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          rustc -Vv > "$o/rustc.txt"
+          cargo -V > "$o/cargo.txt"
+          cargo fetch --locked
+          python3 -B - <<'PY'
+          import pathlib,zipfile
+          root=pathlib.Path("artifacts/r232-fs-input")
+          with zipfile.ZipFile(root/"seed-negative.zip") as z:
+              for n in z.namelist():
+                  if n.startswith("build/") and not n.endswith("/"):
+                      p=pathlib.PurePosixPath(n)
+                      assert not p.is_absolute() and ".." not in p.parts
+                      dest=root/n
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      dest.write_bytes(z.read(n))
+          PY
+          set +e
+          PYTHONPATH=tools python3 -B -c 'import os_x86; from pathlib import Path; os_x86.validate_build(Path("artifacts/r232-fs-input/build").resolve())' > "$o/reuse.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/reuse.exit"
+          cat "$o/reuse.log"
+          if [ "$rc" != 0 ]; then
+            mv "$o/build" "$o/prior-build"
+            python3 -B tools/os_x86.py build --graphics --profile release --output "$o/build" 2>&1 | tee "$o/build.log"
+          fi
+          printf '%s  %s\n' 3a298386b7bf37b8e85c07bf9ff7ff1cbfe9b4d7c2b24aa472962c5195689376 "$o/build/kernel.elf" d3c7a25e1296a70dd283f388e8e2c14165f39960ed72ee17d992c1b3001ea173 "$o/build/boot.bin" | sha256sum -c -
+      - name: Build pinned QEMU and bind firmware
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/src/artifacts/r232-fs-input"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > "$o/qemu-source.txt"
+          (
+            cd "$qsrc"
+            ./configure --target-list=aarch64-softmmu,x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$o/configure.log"
+            ninja -C build qemu-system-x86_64 2>&1 | tee "$o/qemu-build.log"
+          )
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > "$o/qemu.sha256"
+          "$qsrc/build/qemu-system-x86_64" --version > "$o/qemu-version.txt"
+      - name: One independent cold reopen without fault injection
+        run: |
+          set -euo pipefail
+          o=artifacts/r232-fs-input
+          sha256sum -c "$o/qemu.sha256"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios" PYTHONPATH=tools
+          python3 -B -c 'import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)'
+          set +e
+          timeout --kill-after=10s 300 python3 -B ../handoff/candidates/R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01/inputs/cold_failed_seed.py "$o/seed-negative.zip" --build "$o/build" --qemu "$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64" --output artifacts/r232-fs-reboot 2>&1 | tee "$o/cold-reopen.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$o/cold-reopen.exit"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r236-private-failed-seed-cold-reopen
+          path: |
+            src/artifacts/r232-fs-input/
+            src/artifacts/r232-fs-reboot/
+          retention-days: 7
