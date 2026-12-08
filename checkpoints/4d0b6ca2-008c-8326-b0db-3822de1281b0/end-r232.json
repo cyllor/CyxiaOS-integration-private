@@ -1,0 +1,133 @@
+{
+  "round": "R232",
+  "previous": "e377b29f-dc50-832f-90b7-8719a18081d6",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "error": "GitHub HTTP 422 No commit found for SHA"
+  },
+  "branches": {
+    "L1": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+    "L1_tree": "cf000a4cb4601f57aaa7611306e49225296849e6",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "packages": 92,
+    "edges": 69
+  },
+  "clock": {
+    "request": "R225-CPU-X86-CLOCK-BACKEND-01",
+    "request_sha256": "f23fb3fc74ed0ee01420347368663a9449e1d81ac45cbab090badf21643d6582",
+    "run": 48054568191,
+    "attempt": 1,
+    "job": 147436614941,
+    "workflow_sha": "850281638226ee8fc47d7ddba5b7fe9da0654730",
+    "checkout": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+    "tree": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+    "artifact": 16165775988,
+    "archive_sha256": "799c265a12103a2aec1b2884f6bf080a6b742d01dbe0aa5ceb94336080842676",
+    "binary_sha256": "2efcb4cf789c0b8bbe6c9cb9c1c299850bcc06a98e1f50ff08ef7826db246288",
+    "members": 25,
+    "member_hashes": 24,
+    "exits": {
+      "prepare": 0,
+      "fault": 0,
+      "build": 0,
+      "attestation": 0
+    },
+    "source_inputs_rehash": 5,
+    "source_blobs_current_match": 6,
+    "postimage_and_dependency_receipts_only": true,
+    "classification": "BUILD and HOST_TEST; NOT_RUN native guest accounting; discovered completed prior trigger, not retriggered"
+  },
+  "seed": {
+    "request": "R226-FS-PR271-FAILED-SEED-CUSTODY-VALIDATION-01",
+    "request_sha256": "f12c5a3d259df8f03ef8a823f049ecb68904fd9308e8552cebe5b8c3a3e18c91",
+    "private_input_bytes": 654,
+    "private_input_sha256": "09cf3e97f46ee361214550f480a9f146bb1261fd9edf2b0cae43cd4c6271e083",
+    "input_match": true,
+    "exact_private_fixture_execution": "NOT_RUN",
+    "separate_public_source_diagnostic": true,
+    "run": 48057528069,
+    "attempt": 1,
+    "job": 147446800755,
+    "workflow_sha": "5109712820f7ab128b44d30b95df29f878891e69",
+    "workflow_tree": "d484faa60e4e269b57cae269c000a1fa977ce171",
+    "checkout": "943c29337be7d78a7760ff3a17453ac4988bd771",
+    "tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+    "last_observed_step3": "success",
+    "step4": "in_progress",
+    "step5": "pending",
+    "logs": "HTTP 404 BlobNotFound",
+    "artifacts": [],
+    "guest": "NOT_RUN"
+  },
+  "hal": {
+    "request": "R219-HAL-TSS-IDT-MEMORY-01",
+    "request_sha256": "49e16f10b41154134bf7809eed64596185705c6d097df4229e8e6ac18f5fe193",
+    "input_bytes": 8239,
+    "input_sha256": "47cc66070f58aef19a27d4ba29fa50ce42434a9b8df394bb8a6a3e0cdf976621",
+    "input_match": true,
+    "status": "accepted pending lawful private input staging"
+  },
+  "ipc": {
+    "package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+    "private_branch_lookup": "no match",
+    "specialist_report": "20700 byte patch; 35 GREEN methods; remote handoff incomplete; unverified",
+    "state": "await exact bytes and evidence"
+  },
+  "pr274": {
+    "head": "3e831443872b157a1cd8528700bafd598c1fe670",
+    "merge": "2c8725e96d02b61ccc6e0778d27b581288a961c3",
+    "tree": "efe65f06fcf1a2592e7a7c227d102970a945e65d",
+    "retirement": "NOT_RUN"
+  },
+  "pr250": {
+    "head": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+    "merge": "5d99b926d7e3c9858c088b8c201cf838ff446d8e",
+    "tree": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+    "old_base": true
+  },
+  "prior_fsync_replay": {
+    "artifact": 16161755534,
+    "cpu_user_entries": [
+      1225,
+      0,
+      0,
+      0
+    ],
+    "billing": false,
+    "quarantine": 280,
+    "granted_released_pages": [
+      280,
+      280
+    ],
+    "proof": "prior UART re-read, not new Guest"
+  },
+  "specialists": {
+    "read": 14,
+    "enabled": 14,
+    "latest_completed": 13,
+    "latest_in_progress": 1
+  },
+  "schema": "custom structural checker, not official schema test suite; 3 requests checked, unique experiment ids, exact checkout trees and two private input digests matched",
+  "L1_new": 0,
+  "L2_new": 0,
+  "L3_new": 0,
+  "limits": [
+    "branch protection endpoint HTTP 400",
+    "private full queue ages not verified",
+    "no full official schema tests or DOCX re-read",
+    "no new formal verdict",
+    "no private fixture copied publicly"
+  ],
+  "next": [
+    "read run 48057528069 raw results and check exact negative conditions",
+    "consume immutable IPC candidate after private publication",
+    "native accounting Guest busy/HLT/sibling/fault test and production billing wiring",
+    "AP mapping retirement and TLB, actual source correction before tests"
+  ]
+}
