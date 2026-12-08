@@ -1,0 +1,9 @@
+source_blob=d91ff74b6b5afce060acf809be2bd374f40ca557 sha256=83b4e819a4f545bffb84e59034a17dbbbc5c4e977d6c864438c988fbd1314027
+{"actual_exit": 0, "error": null, "expected_exit": 0, "reclamation_status": "PASS", "reported_qemu_exit": 0, "reported_status": "PASS", "scenario": "clean", "serial_late_fail": false, "shutdown_error": null, "synthetic_process_exit": 0}
+{"actual_exit": 1, "error": "guest failure", "expected_exit": 1, "reclamation_status": "FAIL", "reported_qemu_exit": 0, "reported_status": "FAIL", "scenario": "early_failure", "serial_late_fail": false, "shutdown_error": null, "synthetic_process_exit": 0}
+{"actual_exit": 0, "error": null, "expected_exit": 1, "reclamation_status": "PASS", "reported_qemu_exit": 0, "reported_status": "PASS", "scenario": "late_failure", "serial_late_fail": true, "shutdown_error": null, "synthetic_process_exit": 0}
+{"actual_exit": 0, "error": null, "expected_exit": 1, "reclamation_status": "PASS", "reported_qemu_exit": 0, "reported_status": "PASS", "scenario": "late_io_error", "serial_late_fail": false, "shutdown_error": null, "synthetic_process_exit": 0}
+{"actual_exit": 0, "error": null, "expected_exit": 1, "reclamation_status": "PASS", "reported_qemu_exit": null, "reported_status": "PASS", "scenario": "spontaneous_nonzero", "serial_late_fail": false, "shutdown_error": null, "synthetic_process_exit": 7}
+{"actual_exit": 1, "error": null, "expected_exit": 1, "reclamation_status": "PASS", "reported_qemu_exit": 7, "reported_status": "FAIL", "scenario": "shutdown_nonzero", "serial_late_fail": false, "shutdown_error": null, "synthetic_process_exit": 7}
+{"actual_exit": 1, "error": null, "expected_exit": 1, "reclamation_status": "PASS", "reported_qemu_exit": null, "reported_status": "FAIL", "scenario": "shutdown_timeout", "serial_late_fail": false, "shutdown_error": "synthetic timeout", "synthetic_process_exit": -15}
+assertion_mismatches=3/7
