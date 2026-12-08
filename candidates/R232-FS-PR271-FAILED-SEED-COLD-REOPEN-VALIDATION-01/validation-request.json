@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+  "head_sha": "24ef9fcc41c9ff1cd630b3b2dfa505fa82139103",
+  "checkout_sha": "943c29337be7d78a7760ff3a17453ac4988bd771",
+  "source_tree_sha": "8cca3fbd714098187b797f539c7858ec807e60f1",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F05 sections 9.6.1 and SEC-F11",
+    "F06 sections 9.10.1 and 9.10.2",
+    "F15 sections 7.2 and 11.9"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/cold_failed_seed.py",
+      "bytes": 6193,
+      "sha256": "620ddcdc94078e7178be7244c92994d9121691f4d4be362f98b3bae291e4c75d"
+    }
+  ],
+  "experiments": [
+    {
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "id": "failed-seed-off-image-if-needed",
+      "proof_class": "BUILD",
+      "timeout_seconds": 900,
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 943c29337be7d78a7760ff3a17453ac4988bd771; test \"$(git rev-parse HEAD^{tree})\" = 8cca3fbd714098187b797f539c7858ec807e60f1; test -z \"$(git status --porcelain --untracked-files=no)\"; CYXIA_CONTROL_PLANE=off python3 -B tools/os_x86.py build --graphics --profile release --output artifacts/r232-fs-input/build"
+      ],
+      "assertions": [
+        "Conditional only: reuse the original digest-bound R231 build if os_x86.validate_build can establish every source, root, compiler, producer, cache and artifact identity on the runner. Do not rerun a valid existing build solely for this request. If reuse is impossible, rebuild at exact checkout using locked Rust/Cargo 1.95.0 and verify both original ELF and boot.bin SHA-256; if bytes differ hold or explicitly rebind, no implicit substitution.",
+        "Keep build manifest, command, source tree, profile, features, toolchain and actual exit/logs. The selected build must be available at artifacts/r232-fs-input/build and validated before the Guest starts."
+      ]
+    },
+    {
+      "target": "x86_64-unknown-none",
+      "profile": "release",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "id": "failed-seed-cold-reopen",
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 943c29337be7d78a7760ff3a17453ac4988bd771; test \"$(git rev-parse HEAD^{tree})\" = 8cca3fbd714098187b797f539c7858ec807e60f1; test -z \"$(git status --porcelain --untracked-files=no)\"; printf '%s  %s\\n' 620ddcdc94078e7178be7244c92994d9121691f4d4be362f98b3bae291e4c75d \"$CYXIA_VALIDATION_INPUT_DIR/cold_failed_seed.py\" | sha256sum -c -; sha256sum -c artifacts/r232-fs-input/qemu.sha256; export CYXIA_CONTROL_PLANE=off CYXIA_PINNED_QEMU_FIRMWARE=\"$RUNNER_TEMP/qemu-source/pc-bios\" PYTHONPATH=tools; python3 -B \"$CYXIA_VALIDATION_INPUT_DIR/cold_failed_seed.py\" artifacts/r232-fs-input/seed-negative.zip --build artifacts/r232-fs-input/build --qemu \"$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64\" --output artifacts/r232-fs-reboot"
+      ],
+      "assertions": [
+        "Main must deduplicate against all existing/in-flight cases before scheduling. R231 run 48057528069 attempt 1 job 147446800755 step 5 actually failed both first checkpoints, did not cold reboot. Both exact post-exit media are byte-identical, so request one independent cold boot, not two and no repeat fault injection.",
+        "Stage the original public artifact 16166441324 (547038 bytes, SHA-256 bcc42e24bcc5ca12c4808791bb0470e2de9129450aa8d92d648fadead6555964) unchanged at artifacts/r232-fs-input/seed-negative.zip. Verify original failure/exit/summary/cleanup and raw evidence; preserve original archive. Helper verifies both images, original source, blank headers and orphan payload, then writes one disposable copy.",
+        "Use QEMU 10.2.2 source f8ed81651e61d9c2166df6121ce2af0f44f06b3e and checked firmware (record executable and firmware digests; stage checked digest list at artifacts/r232-fs-input/qemu.sha256); validate exact build and source, actual 4 vCPU/256 MiB cold OFF argv. No failure injection or new checkpoint during cold boot.",
+        "Expect STORAGE_EMPTY BOOTSTRAP with explicit checkpoint required and real UART cat /cdcf-state error: NotFound, no exposure of orphan payload, no recovered or durable generation. Verify independent raw QMP counters: two header reads, no writes, no successful or failed FLUSH or failed read/write, unchanged counters across cat; process exit observed 0, unchanged media bytes. Capture raw UART, commands, QMP, stderr, argv, cleanup, original exit/log and image/summary hashes. Independently review terminal capture and raw QMP transcript, not just summary PASS.",
+        "Keep original operation UNKNOWN, original two producer FAIL results, old CPU stop FAIL, R91 HOLD and all formal obligations. Empty BOOTSTRAP is a prediction from exact desktop implementation, not proof of protected SEC-F11 authority, G1 or physical power loss. Any unexpected boot outcome remains FAIL/UNKNOWN with raw evidence; do not widen or retry automatically. No private evidence or credentials in public workflow artifacts."
+      ]
+    }
+  ]
+}
