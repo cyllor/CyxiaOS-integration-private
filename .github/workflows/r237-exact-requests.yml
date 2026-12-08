@@ -1,0 +1,217 @@
+name: R237 private exact CPU F12 and network diagnostics
+on:
+  push:
+    branches: ['validation/r237-exact-requests']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kind: f12
+            ref: 2588a88a0b1dc215eb1c9ffc96bad59b26f1041c
+            package: R237-F12-V302-COMBINED-SNAPSHOT-DIAGNOSTIC-01
+          - kind: network
+            ref: b54f7405697db80eea2b284935fd86e70294e066
+            package: R237-NET-R157-RETIREMENT-CAUSE-UNKNOWN-PROBE-01
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.ref }}
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and reviewed inputs
+        env:
+          PACKAGE: ${{ matrix.package }}
+          HANDOFF: ${{ matrix.ref }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          test "$(git rev-parse HEAD)" = f5be6f1036f5e84fec1766994f09cae052dec847
+          test "$(git rev-parse HEAD^{tree})" = eef0f5348c58661125833406f286b457bdbf5b7e
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git -C ../handoff rev-parse HEAD)" = "$HANDOFF"
+          /usr/bin/python3 -B - <<'PY' | tee evidence/input-check.log
+          import hashlib,json,os,pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path("../handoff/candidates")/os.environ["PACKAGE"]
+          def strict(pairs):
+              out={}
+              for k,v in pairs:
+                  if k in out: raise ValueError("duplicate key")
+                  out[k]=v
+              return out
+          data=(root/"validation-request.json").read_bytes()
+          req=json.loads(data,object_pairs_hook=strict)
+          Draft202012Validator(json.loads(pathlib.Path("../handoff/schema/validation-request-v1.json").read_text())).validate(req)
+          assert req["request_id"]==os.environ["PACKAGE"]
+          assert req["checkout_sha"]=="f5be6f1036f5e84fec1766994f09cae052dec847"
+          assert req["source_tree_sha"]=="eef0f5348c58661125833406f286b457bdbf5b7e"
+          expected={"f12":{"inputs/combined_snapshot.rs":(3426,"338096c84de647adfdc487b8c619e4e7d493fe2fe826a3fbf7b4f19c16537ce5"),"inputs/run.py":(3179,"e2a3ab53807a751d9f34ce63dd88eccfc3b562660bde119d7c90d379b90332d0")},"network":{"inputs/r237_retirement_probe.rs":(3533,"874240a86080d46dd4204b7bbcd9cea3b70987ecc6052c60c50ba55c5c312ce7")}}[os.environ["KIND"]]
+          assert len(req["experiments"])==1 and len(req["inputs"])==len(expected)
+          assert {x["path"] for x in req["inputs"]}==set(expected)
+          assert {str(p.relative_to(root)) for p in (root/"inputs").rglob("*") if p.is_file()}==set(expected)
+          for x in req["inputs"]:
+              p=root/x["path"]
+              assert p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root.resolve())
+              b=p.read_bytes()
+              assert (len(b),hashlib.sha256(b).hexdigest())==expected[x["path"]]==(x["bytes"],x["sha256"])
+              print(x["path"],len(b),hashlib.sha256(b).hexdigest())
+          print("request",len(data),hashlib.sha256(data).hexdigest())
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee evidence/rustc.txt
+          cargo -V | tee evidence/cargo.txt
+          sha256sum Cargo.lock > evidence/cargo-lock.sha256
+          cargo fetch --locked
+      - name: Execute exact bounded host diagnostic
+        env:
+          PACKAGE: ${{ matrix.package }}
+          KIND: ${{ matrix.kind }}
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/handoff/candidates/$PACKAGE/inputs"
+          if [ "$KIND" = f12 ]; then
+            cmd=(python3 -B "$p/run.py")
+          else
+            test "$(git hash-object crates/net-transport/tests/tcp_contract.rs)" = d76a662fd5c3e96da1b92536ee84dd412a15e331
+            test "$(git hash-object crates/net-transport/src/tcp.rs)" = 1124b12c2d87fd142cc36ba34f2992baa4e94394
+            t=crates/net-transport/tests/r237_retirement_probe.rs
+            test ! -e "$t"
+            cp "$p/r237_retirement_probe.rs" "$t"
+            sha256sum "$t" > evidence/overlay.sha256
+            trap 'rm -f "$t"' EXIT
+            export CARGO_TARGET_DIR="$RUNNER_TEMP/net-target"
+            cmd=(cargo test --locked --offline -p cyxia-net-transport --features tls --test r237_retirement_probe -- r237_ --nocapture --test-threads=1)
+          fi
+          printf '%q ' "${cmd[@]}" > evidence/argv.txt
+          set +e
+          timeout --kill-after=10s 600 "${cmd[@]}" > evidence/stdout.log 2> evidence/stderr.log
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > evidence/exit.txt
+          cat evidence/stdout.log evidence/stderr.log
+          if [ "$KIND" = network ]; then rm -f "$t"; trap - EXIT; fi
+          git status --porcelain --untracked-files=no > evidence/tracked-status.txt
+          test ! -s evidence/tracked-status.txt
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r237-${{ matrix.kind }}-host
+          path: src/evidence/
+          retention-days: 7
+  clock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5b1c4678d75aa5ee396a3c1c05cb44ab98c5e19f
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and immediate fault request
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          test "$(git rev-parse HEAD)" = a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          test "$(git rev-parse HEAD^{tree})" = cf000a4cb4601f57aaa7611306e49225296849e6
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test "$(git -C ../handoff rev-parse HEAD)" = 5b1c4678d75aa5ee396a3c1c05cb44ab98c5e19f
+          /usr/bin/python3 -B - <<'PY' | tee evidence/input-check.log
+          import hashlib,json,pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path("../handoff/candidates/R236-CPU-X86-CLOCK-IMMEDIATE-FAILURE-01")
+          def strict(pairs):
+              out={}
+              for k,v in pairs:
+                  if k in out: raise ValueError("duplicate key")
+                  out[k]=v
+              return out
+          b=(root/"validation-request.json").read_bytes()
+          req=json.loads(b,object_pairs_hook=strict)
+          Draft202012Validator(json.loads(pathlib.Path("../handoff/schema/validation-request-v1.json").read_text())).validate(req)
+          assert req["checkout_sha"]=="a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140"
+          assert req["source_tree_sha"]=="cf000a4cb4601f57aaa7611306e49225296849e6"
+          assert len(req["experiments"])==len(req["inputs"])==1
+          x=req["inputs"][0]
+          assert x["path"]=="inputs/run_immediate_failure.py"
+          p=root/x["path"]
+          assert p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root.resolve())
+          assert {str(q.relative_to(root)) for q in (root/"inputs").rglob("*") if q.is_file()}=={x["path"]}
+          data=p.read_bytes()
+          assert (len(data),hashlib.sha256(data).hexdigest())==(5368,"96185ad74e45355e2858f5e658c53f8fffc0564dfade12ac944e66220303cc33")== (x["bytes"],x["sha256"])
+          print("request",len(b),hashlib.sha256(b).hexdigest(),"input",len(data),hashlib.sha256(data).hexdigest())
+          PY
+      - name: Retrieve exact prior artifacts and pinned firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libglib2.0-0t64 libpixman-1-0
+          for pair in '16165775988 backend' '16168354521 guest'; do
+            read -r id label <<< "$pair"
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 180 --max-filesize 30000000 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/cyllor/CyxiaOS/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$label.zip"
+          done
+          printf '%s  %s\n' 799c265a12103a2aec1b2884f6bf080a6b742d01dbe0aa5ceb94336080842676 "$RUNNER_TEMP/backend.zip" aace4f9092124458aa0fb94e3219b303d0c0ffa4b0e54f7c872eba6168ca2662 "$RUNNER_TEMP/guest.zip" | sha256sum -c | tee evidence/archive-check.log
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$RUNNER_TEMP/qemu-source"
+          test "$(git -C "$RUNNER_TEMP/qemu-source" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          printf '%s  %s\n' ae6f6aa973aaccc143f57aa960fb035fd9de4daee4ad0cd713322f8c259e7650 "$RUNNER_TEMP/qemu-source/pc-bios/bios-256k.bin" | sha256sum -c | tee evidence/firmware-check.log
+      - name: Execute one bounded immediate failure Guest
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/handoff/candidates/R236-CPU-X86-CLOCK-IMMEDIATE-FAILURE-01/inputs/run_immediate_failure.py"
+          cmd=(python3 -B "$p" --backend "$RUNNER_TEMP/backend.zip" --guest "$RUNNER_TEMP/guest.zip" --firmware-dir "$RUNNER_TEMP/qemu-source/pc-bios" --output "$RUNNER_TEMP/immediate" --native-lock artifacts/v016-focus-a03-a10-20261109-r9/native-session.lock)
+          printf '%q ' "${cmd[@]}" > evidence/argv.txt
+          set +e
+          timeout --kill-after=10s 120 "${cmd[@]}" > evidence/stdout.log 2> evidence/stderr.log
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > evidence/exit.txt
+          cat evidence/stdout.log evidence/stderr.log
+          if [ -d "$RUNNER_TEMP/immediate" ]; then
+            mkdir -p evidence/guest
+            for f in argv.json identity.json serial.raw stderr.log exit.json frames.json; do
+              if [ -f "$RUNNER_TEMP/immediate/$f" ]; then cp "$RUNNER_TEMP/immediate/$f" evidence/guest/; fi
+            done
+          fi
+          git status --porcelain --untracked-files=no > evidence/tracked-status.txt
+          test ! -s evidence/tracked-status.txt
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r237-immediate-clock-guest
+          path: src/evidence/
+          retention-days: 7
