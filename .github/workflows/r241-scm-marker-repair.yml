@@ -68,8 +68,8 @@ jobs:
           p=Path('source-checkout/tools/os_signal_restart.py')
           s=p.read_text()
           assert hashlib.sha256(p.read_bytes()).hexdigest()=='89f427d8ffa9c9b7f612a0442c6ad842f1bced745840945cabf14fc88f69c3ac'
-          anchor='def run_probe(build, output, program, marker, checks, *, producer_entry=None, end_pattern=None,'
-          helper="def validate_scm_stages(raw, checks):\n    expected = [('SCM_PROBE ' + name + ' PASS').encode() for name in checks]\n    expected.append(b'SCM_PROBE PASS')\n    rows = [line for line in bytes(raw).splitlines() if line.startswith(b'SCM_PROBE ')]\n    pc.require(rows == expected, 'SCM stage identity, order or multiplicity mismatch')\n\n\n"
+          anchor="    output.mkdir(parents=True, exist_ok=False)"
+          helper="    def validate_scm_stages(raw, checks):\n        expected = [('SCM_PROBE ' + name + ' PASS').encode() for name in checks]\n        expected.append(b'SCM_PROBE PASS')\n        rows = [line for line in bytes(raw).splitlines() if line.startswith(b'SCM_PROBE ')]\n        pc.require(rows == expected, 'SCM stage identity, order or multiplicity mismatch')\n"
           assert s.count(anchor)==1
           s=s.replace(anchor,helper+anchor)
           before="                for name in checks:\n                    pc.require((marker + ' ' + name + ' PASS').encode() in console.raw[at:],\n                               'missing actual guest check: ' + name)\n"
