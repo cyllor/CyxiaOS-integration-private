@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R220-SVC-V303-NATIVE-FAULT-RECOVERY-OFF-01",
+  "task_id": "Automation_ed2d4ae10c3481918f7078ff6564c189",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "checkout_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "source_tree_sha": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F14 section 8.14 D14: attributable EL0 fault",
+    "F14 section 10: preserve unaffected legal business and safe reuse"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/verify_fault_recovery.py",
+      "bytes": 4398,
+      "sha256": "98276ea9d4477af585110140811a1cc76291fd7b3937181d0c88f9a0253d01fb"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "native-fault-recovery-off",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; sha256sum -c artifacts/v0302-registers/qemu-x86.sha256; export CYXIA_PINNED_QEMU_FIRMWARE=\"$RUNNER_TEMP/qemu-source/pc-bios\"; python3 -B \"$CYXIA_VALIDATION_INPUTS/verify_fault_recovery.py\" --repo \"$PWD\" --build artifacts/v0302-registers/x86-candidate-off/build --qemu \"$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64\" --output artifacts/v0302-registers/native-fault-recovery-off"
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 180,
+      "assertions": [
+        "Run from exact clean checkout root; coordinator stages reviewed input outside checkout and sets CYXIA_VALIDATION_INPUTS to its inputs directory. Reuse only an identity-valid cold OFF build and pinned QEMU 10.2.2; otherwise use the existing locked build step.",
+        "Four vCPUs; cold OFF attachment absent; existing native idle and fault fixtures only.",
+        "Idle reaches private-memory PASS; fault PID 2 terminates with code 139 and free_pages=56; idle PID 1 remains eligible for explicit kill.",
+        "After killing PID 1, a fresh POSIX demo PID 3 succeeds and exits with free_pages=64; file query returns expected content.",
+        "Reject unexpected failure markers, duplicate or misordered terminal receipts, host cleanup failure; retain raw UART, stderr, disk digest, manifest and verifier identities.",
+        "This is an EL0 fault/normal retirement/re-entry subcase only, not permission-transition failure, release-receipt failure, TLB proof or formal acceptance."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
