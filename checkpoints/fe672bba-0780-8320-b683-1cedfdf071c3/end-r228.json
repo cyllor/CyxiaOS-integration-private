@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "round": "R228",
+  "run_id": "fe672bba-0780-8320-b683-1cedfdf071c3",
+  "previous_run_id": "0cecf2eb-5c68-8329-96df-9e66238b1f38",
+  "stage": "END",
+  "design": {
+    "published": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux_candidate": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "actual_error": "HTTP 422 No commit found for SHA"
+  },
+  "source": {
+    "before": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+    "after": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+    "tree": "37967527508564cf8518fe499f5d938a19b52c24",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "integrated": {
+    "pr": 276,
+    "package_id": "R224-IPC-V302-RIGHTS-RECEIPT-PARSER-01",
+    "head": "ce501ba9025bd0b2b658f046e8484253f4d87a83",
+    "tested_merge": "48f42ae54de425de6772d63833ad0569fe17a1a3",
+    "merged_at": "2026-12-08T08:02:12Z",
+    "L1": 1,
+    "L2": 0,
+    "L3": 0,
+    "scope": "auxiliary receipt field parser and regression only",
+    "ledger_blob": "499ee8a633766727c39aec276ea52616c56419ae",
+    "packages": 91,
+    "edges": 68,
+    "private_candidate": "9001432dd933fdad582d7850853ebf06c7763d25",
+    "patch_sha256": "9c616c9359c9364a9c050ae28af8819ceceeaa014de8748b5a18b48c01dbdf35",
+    "evidence_sha256": "f605c71818f42cdde2f64a39c66be940ad540e113029333f9f9833d07bc0ffe5",
+    "postimage_match": true,
+    "workflow_test_insertion_only": true
+  },
+  "verified_ci": {
+    "run": 48006997916,
+    "attempt": 1,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 147275510592,
+        "chars": 745554,
+        "step": 4,
+        "python_tests": 187,
+        "rust_pass": 3358,
+        "rust_fail": 0,
+        "rust_ignored": 1,
+        "rust_summaries": 283
+      },
+      {
+        "id": 147275510926,
+        "chars": 57988
+      },
+      {
+        "id": 147276781029,
+        "chars": 930380
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16143612219,
+        "bytes": 98185,
+        "members": 14,
+        "sha256": "24e6ad5035219a89b4d9cc9dc692a9cc2c7b981d1bb7c8ec65ca2e2b00fa023a"
+      },
+      {
+        "id": 16144735002,
+        "bytes": 818521,
+        "members": 62,
+        "sha256": "a1080255855c46d58df63cfd80e92f8cb993b420170b134e4fe7f5bf60565fd7"
+      },
+      {
+        "id": 16143867279,
+        "bytes": 1278679,
+        "members": 347,
+        "sha256": "e50b93a934697b01f74032ca063e17d6a84ea294b9cf0946e4fe9c7747b58faf"
+      }
+    ],
+    "artifact_hashes_verified": true,
+    "full_a06_verified": false,
+    "native_acceptance_status": "NOT_RUN",
+    "actual_ipc_reclamation": "NOT_RUN"
+  },
+  "local_auxiliary": {
+    "command": "python -B /mnt/data/R228/review_parser.py",
+    "exit_code": 0,
+    "field_old_correct": 8,
+    "field_new_correct": 18,
+    "field_total": 18,
+    "boundary_old_false_accept": 6,
+    "boundary_new_false_accept": 6,
+    "boundary_total": 7,
+    "unchanged_boundary_defect": true,
+    "formal_verdict": false
+  },
+  "new_runs": [
+    {
+      "id": 48015821775,
+      "trigger": "merge push",
+      "status": "in_progress",
+      "head": "3695bc6166a199e0e6812805681ec20dfeba9b0f"
+    },
+    {
+      "id": 48016158911,
+      "attempt": 1,
+      "job": 147305604089,
+      "status": "in_progress",
+      "step": 3,
+      "request": "R227-PHYS-FULLOS-HEAP-POOL-OFF-01",
+      "request_commit": "77bf81c3897942c727ab421ad12006f388ad6761",
+      "request_manifest_sha256": "84e2b69b9706288c4f97d11f1fb26b4b33cc6e7d33865751d11915f1a59c9571",
+      "input_sha256": "5b3508106c93818b3568112bc4236cb6add5b2849a16661afe2a047a55e311b9",
+      "workflow_commit": "a39151a313578d76f3f4cda822bd4e6da98baa04",
+      "workflow_tree": "6f43e9bea6120945b76b946ac5652c03f1594366",
+      "checkout": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+      "tree": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+      "private_input_not_published": true,
+      "guest": "NOT_RUN",
+      "artifact": "not yet present"
+    }
+  ],
+  "accepted_pending": [
+    {
+      "id": "R226-FS-PR271-FAILED-SEED-CUSTODY-VALIDATION-01",
+      "commit": "9e128e8c854ff951638f5aebfda784e0f6015d44",
+      "manifest_sha256": "f12c5a3d259df8f03ef8a823f049ecb68904fd9308e8552cebe5b8c3a3e18c91",
+      "input_sha256": "09cf3e97f46ee361214550f480a9f146bb1261fd9edf2b0cae43cd4c6271e083",
+      "checkout": "943c29337be7d78a7760ff3a17453ac4988bd771",
+      "tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+      "schema_input_tree_verified": true,
+      "status": "PENDING_VALIDATION",
+      "reason": "distinct failed seed negative, require private-input safe runner lane and exact duplicate check"
+    }
+  ],
+  "specialists": {
+    "read": 14,
+    "enabled_total": 15,
+    "completed": 13,
+    "in_progress": [
+      "F12"
+    ],
+    "some_truncated": true
+  },
+  "limits": [
+    "direct branch protection HTTP 403 Resource not accessible by integration",
+    "custom schema subset check not full external validator",
+    "private archive bytes hashed but contents not independently unpacked",
+    "raw artifact archives not all mirrored to private repo",
+    "known terminal and snapshot boundary defects remain separately blocked",
+    "no physical hardware or formal verdict"
+  ],
+  "next": [
+    "read both in-flight runs without duplicate trigger",
+    "serially dispatch terminal/snapshot corrections on new exact HEAD after post-merge CI and sole owner recheck",
+    "prepare private failed-seed lane and exact input dedup",
+    "continue #274 retirement/TLB and #250 deterministic scheduler/accounting"
+  ]
+}
