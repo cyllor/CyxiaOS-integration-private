@@ -1,0 +1,111 @@
+{
+  "round": "R242",
+  "run_id": "3192f3ee-e1ec-8332-8682-576b7f11b099",
+  "stage": "END",
+  "observed_at_utc": "2026-12-08T22:09:34Z",
+  "design": {
+    "commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux_requested_commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "linux_read": "HTTP 422 No commit found for SHA",
+    "linux_status": "SOURCE_PENDING",
+    "formal": "G0 REVIEW_PENDING; G1 NOT_READY; G2/G3/G4-QEMU/G5-ARCH NOT_RUN"
+  },
+  "source": {
+    "L1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "ledger_blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0"
+  },
+  "prior_completed": {
+    "run": 48161741229,
+    "attempt": 1,
+    "job": 147815790606,
+    "workflow_head": "cd036bbb1547398203aea08c020c3119c52ba33f",
+    "tested_tree": "6c71bbe1adc4003b044efccb2158dc6b358d95a6",
+    "patch_sha256": "930511a5e120f0187add48883d02400fbfcefbaa9c6009f399ba24ade8c75e7e",
+    "raw_log_chars": 353651,
+    "artifact": 16217287142,
+    "archive_sha256": "a9b2860c1f8d1a91abede940acd8d2d46ddf0b1307ef0a58c260b501e1772393",
+    "archive_bytes": 1675346,
+    "crc": "44/44",
+    "host_pass": 67,
+    "guest_runs": 1,
+    "scm_subcases": 10,
+    "guest_wrapper_exit": 0,
+    "producer_qemu_exit": 0,
+    "producer_uart_eof": true,
+    "uart_sha256": "bd7ba1867f5b62bd43e4a563d2185274aa7bdbe452402bfd545ca34ccd2fe21e",
+    "raw_resource_units": {
+      "ancillary_messages": [
+        26,
+        26
+      ],
+      "ancillary_references": [
+        32,
+        32
+      ]
+    },
+    "local_audit_exit": 0,
+    "scope": "limited SCM evidence; no formal verdict, no L1 merge; QEMU/firmware actual bytes absent; lifecycle position not protected event identity"
+  },
+  "new_run": {
+    "run": 48172468825,
+    "attempt": 1,
+    "job": 147853728004,
+    "branch": "validation/r242-pr250-active-roots-tlb",
+    "workflow_commit": "c03a87bdd7efcc276fea5e23b98443fec4d8bfd8",
+    "workflow_tree": "68ae77bb641f5a1501e2ee0a26570f93ce1faa9c",
+    "checkout": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+    "checkout_tree": "f881eb61de2690944ef787faeeb2774177acc524",
+    "state": "in_progress",
+    "steps": {
+      "3": "success",
+      "4": "success",
+      "5": "in_progress",
+      "6": "pending",
+      "7": "pending"
+    },
+    "raw_logs": "HTTP 404 BlobNotFound 2026-12-08T22:09:34.5310882Z",
+    "artifacts": [],
+    "exit_code": null,
+    "scope": "read-only active page roots and TLB epoch/ACK before/after legal demo; not boot mapping retirement, generation binding or DMA stop proof"
+  },
+  "historical_R222": {
+    "request_commit": "31b1abc7e6b304bffb98dbe944ab9da95be376b3",
+    "manifest_blob": "7559f6190b23326d6e0bdc177ecf3929603c81dc",
+    "input_blob": "aff4721ceb2ac905a84d69c303ac6c3ff32840f1",
+    "run": 47842310712,
+    "attempt": 1,
+    "job": 146708882554,
+    "artifact": 16071045770,
+    "archive_sha256": "5901cff2011832a1ece3b4113a79b6f0186251c21c8c8b8d8b90354e27911709",
+    "archive_bytes": 818454,
+    "crc": "62/62",
+    "log_chars": 57106,
+    "status": "historical build receipts recovered; ordinary ELF originals and dep-info absent; exact old checkout differs from L1; no re-trigger; request schema and byte hash not independently completed"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_tasks": 15,
+    "limitations": "some result truncation and incomplete candidate verification; latest F14 adjacent deadline, static lifecycle issues unverified by main; keep HOLD"
+  },
+  "integration": {
+    "L1_new": 0,
+    "L2_new": 0,
+    "L3_new": 0,
+    "public_writes": 0,
+    "PR274": "old combination; dynamic retirement absent",
+    "PR250": "latest combination; generation-bound ACK and checked epoch missing",
+    "PR278": "overlap tools/os_signal_restart.py; no overwrite",
+    "F12_R59": "PARKED_PENDING_V302_REVIEW",
+    "direct_L1_protection": "HTTP 400"
+  },
+  "resume": [
+    "Retrieve run 48172468825 actual logs/artifacts and independently decode before/after TLB and active roots; do not duplicate run",
+    "Coordinate boot retirement generation-bound authority, missing ACK and old refs without claiming CAPTURED as PASS",
+    "Independently reproduce F14 and static lifecycle observations on precise four-file candidate and coordinate PR278",
+    "Rebind R222 only on independently authorized new build; preserve old receipts"
+  ],
+  "note": "No change to tasks, rules, public repository or formal verdict. Checkpoint records observation, not authority or lock."
+}
