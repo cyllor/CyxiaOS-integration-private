@@ -1,0 +1,21 @@
+{
+  "run_id": 48024241521,
+  "job_id": 147332740009,
+  "last_verified_steps": {
+    "checkout": "success",
+    "sdk_and_scm_probe": "success",
+    "kernel_build": "success",
+    "qemu_build": "in_progress",
+    "guest": "pending",
+    "upload": "pending"
+  },
+  "raw_log": {
+    "error": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:b6c50bbe-b01e-00a7-77f2-867f33000000\nTime:2026-12-08T08:59:03.9790723Z</Message></Error>"
+  },
+  "formal_verdict": "NOT_RUN",
+  "design_review_blobs": {
+    "F03": "2fedc8c575b293e2b2d4045e64433fe22520cd45",
+    "F04": "ae3794a13fca7137cde1428d795fdee6b996642c",
+    "F15": "092175e74bf9c48c5ca9629e0db0aaba6a7e35d2"
+  }
+}
