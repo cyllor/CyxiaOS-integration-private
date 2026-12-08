@@ -1,0 +1,119 @@
+{
+  "round": "R221",
+  "run_id": "63f307cc-9a80-8323-ab47-83d10f01bfd3",
+  "previous_result": "b5192ee6-6104-832e-858f-2b18c4371322",
+  "last_completed_stage": "exact-source AP 1024 retry completed; downloaded artifacts and offline independent audit; separate legacy SEC-N validation in progress",
+  "design": {
+    "baseline": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "requested_linux": "681a26b97527348e60e53641caaa1c49514678b3",
+    "source_status": "SOURCE_PENDING",
+    "actual_commit_api_error": "422 No commit found for SHA"
+  },
+  "production": {
+    "l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "l1_tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "ledger_blob": "88430e66832838374be9ec350ca856a421182410",
+    "new_l1": 0,
+    "new_l2": 0,
+    "new_l3": 0,
+    "new_dispatch": 0
+  },
+  "ap": {
+    "request": "R219-PHYS-AP-1024-ACTIVE-ROOT-01",
+    "source_commit": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+    "source_tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+    "failed": {
+      "run": 47950238668,
+      "attempt": 1,
+      "job": 147086127098,
+      "step": 5,
+      "exit": 1,
+      "reason": "ValueError('native lock parent/target') before guest()",
+      "artifact": 16118209743,
+      "bytes": 525866,
+      "sha256": "1dff4a91751f45b87e09de6c50fbf830ce963a2a937e4b582eee3e1eff76425f",
+      "capture": "UNKNOWN",
+      "guest": "NOT_RUN"
+    },
+    "retry": {
+      "workflow_commit": "1f4b155c0b6f23a3e4ac6e17a00948e3b6fc0e5f",
+      "workflow_tree": "2e90c3562d73b009f1ce9d03f3b440e76b031b52",
+      "workflow_blob": "9d61f11566808bd1deb99a8c5b004e807b0310b3",
+      "run": 47957863183,
+      "attempt": 1,
+      "job": 147112314765,
+      "step": 5,
+      "conclusion": "success",
+      "artifact": 16122217652,
+      "bytes": 1377049,
+      "sha256": "c0b4b0b5805dbabf329cf5954f96a90d2d454c861f3b850c1d21e5b58a11b891",
+      "members": 1058,
+      "ram_mib": 1024,
+      "cpus": 4,
+      "qemu_sha256": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+      "capture": "CAPTURED",
+      "snapshot_diagnostic": "PASS",
+      "formal_verdict": false
+    },
+    "audit": {
+      "failed_custody_checks": 21,
+      "failed_custody_exit": 0,
+      "failed_audit_sha256": "27fedae8eac181df9804d8a3f828721987bf813e2238e1a3a7a8488724f92322",
+      "capture_audit_exit": 0,
+      "capture_audit_sha256": "e538eafb8c52d7517591a4ae2c42d48d16aaa49245053b0b1392b6dd22498ad2",
+      "root_audit_exit": 0,
+      "root_audit_sha256": "1d6545abb3c946e527c32a4649961fb1d83d481350daef6f7d12417797a1b629",
+      "pages": 519,
+      "same_pages_vs_256_mib": 519,
+      "qmp_requests": 1057,
+      "leaf_count": 262645,
+      "wx_overlap_bytes": 0,
+      "offline_negative_wx_overlap_bytes": 4096,
+      "writable_table_pages": 519,
+      "prior_above_configured_ram_bytes": 805306368,
+      "current_above_configured_ram_bytes": 0,
+      "prior_ram_discovered_bytes": 267894784,
+      "current_ram_discovered_bytes": 1073201152,
+      "limit": "configured RAM ceiling not E820 usable ranges; no process-root, permission-API, TLB, DMA or physical verdict",
+      "initial_local_capture_audit_exit": 1,
+      "initial_local_error": "SMP argv used explicit cpus=4,sockets=1,cores=4,threads=1 instead of literal 4; exact topology check corrected and rerun"
+    }
+  },
+  "net": {
+    "request": "R220-NET-V303-SEC-N-FIXTURE-VALIDATION-01",
+    "request_commit": "3e0e92ded08b30bec87ef5a00bc462177110ef3f",
+    "request_blob": "b6f225c036cda2ab54e1e0657bf161c22a22baa8",
+    "workflow_commit": "3df4e63631622ae7ea946b04fceb79b4a8957dae",
+    "workflow_tree": "9b2f46fafb4ae6ae7ff5f32224de4025ce49d9db",
+    "workflow_blob": "117b4e779aa92f3c63047c734f3e34d3b569e435",
+    "run": 47958374844,
+    "job": 147114049226,
+    "last_status": "in_progress",
+    "step": 4,
+    "checkout": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "verifier_blob": "29f949109afef5b054093ff91628dbf152d3ee5d",
+    "scope": "historical isolated mock Port only, no V303 formal acceptance"
+  },
+  "other_requests": [
+    {
+      "id": "R220-SVC-V303-NATIVE-FAULT-RECOVERY-OFF-01",
+      "commit": "8d30781b4e8809bfe7488e65425b83bce43249d0",
+      "blob": "2c0e07d7a5c6b81bd0896922a95477d927f3973b",
+      "state": "manifest read; private input and safe staging not completed"
+    },
+    {
+      "id": "R221-F14-PR250-HOST-COST-DIAGNOSTIC-01",
+      "commit": "cb1b882f5ec22fc324d43919ca7112d2b32bb1b3",
+      "blob": "8f25e18be89facba9c49f87767827b303d78582c",
+      "state": "manifest read; exact input deduplication pending"
+    }
+  ],
+  "limitations": [
+    "No production merge; #274 remains draft with required permission denial, inactive roots and retirement missing.",
+    "Direct branch-protection endpoint 403; rulesets readable.",
+    "Full binary archives retained on Actions and supplied downloads; private mirror not complete.",
+    "No formal verdict and no change to task schedules or permissions."
+  ]
+}
