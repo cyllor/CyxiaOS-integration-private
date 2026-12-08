@@ -4,6 +4,8 @@ on:
     branches: ['validation/r232-hal-table-memory']
 permissions:
   contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
 jobs:
   tables:
     runs-on: ubuntu-24.04
@@ -97,6 +99,13 @@ jobs:
           o="$GITHUB_WORKSPACE/evidence"
           trap 'echo $? > "$o/guest.exit"' EXIT
           mkdir -p artifacts/v016-focus-a03-a10-20261109-r9
+          PYTHONPATH=tools python3 -B - <<'PY' | tee "$o/compiler-identity-preflight.json"
+          import json, os, pathlib
+          import x86_64 as pc
+          manifest=json.loads(pathlib.Path('artifacts/v0302-registers/cdcf/x86-off/build/build-manifest.json').read_bytes())
+          versions,binaries=pc.compiler_tools(pc.executable('cargo'),pc.executable('rustc'))
+          print(json.dumps(dict(rustup_toolchain=os.environ.get('RUSTUP_TOOLCHAIN'),expected_versions=manifest['tool_versions'],actual_versions=versions,expected_binaries=manifest['compiler_binaries'],actual_binaries=binaries,match=manifest['tool_versions']==versions and manifest['compiler_binaries']==binaries),indent=2))
+          PY
           timeout --kill-after=10s 180 python3 -B "$GITHUB_WORKSPACE/handoff/candidates/R219-HAL-TSS-IDT-MEMORY-01/inputs/capture_tables.py" --build artifacts/v0302-registers/cdcf/x86-off/build --output "$o/tables" 2>&1 | tee "$o/guest.log"
       - name: Preserve complete private diagnostic evidence
         if: always()
