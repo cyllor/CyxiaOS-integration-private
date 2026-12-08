@@ -1,0 +1,94 @@
+name: R243 mixed spawn OFD isolated repair
+on:
+  push:
+    branches: ['validation/r243-ofd-repair']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  RUST_MIN_STACK: '16777216'
+jobs:
+  exact-repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 72d6abe540420f907728e49fb736dd24ee75580c
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - name: Bind exact RED inputs and prepare one-file diagnostic candidate
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = f5be6f1036f5e84fec1766994f09cae052dec847
+          test "$(git rev-parse HEAD^{tree})" = eef0f5348c58661125833406f286b457bdbf5b7e
+          test "$(git -C ../handoff rev-parse HEAD)" = 72d6abe540420f907728e49fb736dd24ee75580c
+          test "$(git hash-object crates/posix/src/spawn.rs)" = f3fed9c3412d96330bef939dab488428157ad7eb
+          test "$(git hash-object crates/posix/src/open_description.rs)" = 4cf8cd56a8cfed9c4f34830000b838455bfec1bd
+          p=../handoff/candidates/R244-F12-V302-SPAWN-MIXED-OFD-01
+          printf '%s  %s\n' 92a2896b53fd933364ebf3e357ba58034236cc5615c11fe265983d24755e504a "$p/validation-request.json" 58e1fd044d307239138ab6da9133d0fdc315d003553288d0730e277f26549071 "$p/inputs/spawn_mixed.rs" 0edce3569cb73e4cee9a3f2ec2918f4b847a5e15f60f636eb9d9de864430db67 "$p/inputs/run.py" | sha256sum -c -
+          python3 -B - <<'PY'
+          from pathlib import Path
+          p=Path('crates/posix/src/spawn.rs')
+          s=p.read_bytes()
+          old=b"""        self.objects.free_into(&mut prepared.nulls[..null_count])?;
+              self.objects
+                  .free_into(&mut prepared.consoles[..console_count])?;"""
+          # Use exact indentation; no global substitution.
+          old=b'        self.objects.free_into(&mut prepared.nulls[..null_count])?;\n        self.objects\n            .free_into(&mut prepared.consoles[..console_count])?;'
+          new=b'        // Select distinct free generations for both kinds in one inventory scan.\n        let total = null_count + console_count;\n        self.objects.free_into(&mut prepared.nulls[..total])?;\n        prepared.consoles[..console_count]\n            .copy_from_slice(&prepared.nulls[null_count..total]);'
+          assert s.count(old)==1
+          p.write_bytes(s.replace(old,new))
+          PY
+          git rev-parse HEAD HEAD^{tree} > ../result/source.txt
+          git add crates/posix/src/spawn.rs
+          test "$(git diff --cached --name-only)" = crates/posix/src/spawn.rs
+          git write-tree > ../result/tested-tree.txt
+          git diff --cached --binary > ../result/patch.diff
+          sha256sum ../result/patch.diff
+          git hash-object crates/posix/src/spawn.rs > ../result/spawn-blob.txt
+          sha256sum Cargo.lock > ../result/lock.sha256
+          cp "$p/validation-request.json" "$p/inputs/spawn_mixed.rs" "$p/inputs/run.py" ../result/
+      - name: Prepare pinned Rust toolchain and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../result/rustc.txt
+          cargo -V > ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/cargo-fetch.log
+      - name: Exact original Rust fixture and adjacent spawn regression
+        run: |
+          set -euo pipefail
+          p=../handoff/candidates/R244-F12-V302-SPAWN-MIXED-OFD-01
+          test ! -e crates/posix/tests/r244_spawn_mixed.rs
+          cp "$p/inputs/spawn_mixed.rs" crates/posix/tests/r244_spawn_mixed.rs
+          set +e
+          timeout --kill-after=5s 600 cargo +1.95.0 test --locked --offline -p cyxia-posix --features full-os --target x86_64-unknown-linux-gnu --test r244_spawn_mixed -- --nocapture --test-threads=1 > ../result/fixture.log 2>&1
+          fixture=$?
+          timeout --kill-after=5s 600 cargo +1.95.0 test --locked --offline -p cyxia-posix --features full-os --target x86_64-unknown-linux-gnu --lib spawn::tests -- --test-threads=1 > ../result/adjacent.log 2>&1
+          adjacent=$?
+          set -e
+          printf 'fixture=%s\nadjacent=%s\n' "$fixture" "$adjacent" > ../result/exit.txt
+          cat ../result/{fixture,adjacent}.log
+          rm crates/posix/tests/r244_spawn_mixed.rs
+          sha256sum -c ../result/lock.sha256
+          git diff --exit-code
+          test "$(git write-tree)" = "$(cat ../result/tested-tree.txt)"
+          test "$fixture" = 0 && test "$adjacent" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r243-ofd-repair
+          path: result/
+          retention-days: 7
