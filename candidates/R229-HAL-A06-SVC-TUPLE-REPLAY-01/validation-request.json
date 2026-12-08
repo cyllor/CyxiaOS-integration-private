@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R229-HAL-A06-SVC-TUPLE-REPLAY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "head_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "checkout_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "source_tree_sha": "37967527508564cf8518fe499f5d938a19b52c24",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F01 lines 86,94,150: exception context and return obligations",
+    "F15 A06 and section 11.9: supplementary fixture-specific host evidence only"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/replay.py",
+      "bytes": 2149,
+      "sha256": "47ef06e6d2fc7df703c8b8f9b4bcd4e05fd180c70af5333dbc163ceb708a5c3e"
+    },
+    {
+      "path": "inputs/local-replay.log",
+      "bytes": 305,
+      "sha256": "a60c61112ee91e362bf473e676c5829c28f9aa30c4f6dd488a856c7069c41694"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "A06-SVC-TUPLE-HOST-REPLAY",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/replay.py",
+        "16147727094.zip"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "release; register-v15-selftest; prior QEMU virt-10.2 cortex-a53 GICv2 4 vCPU 1024 MiB TCG multi",
+      "features": [
+        "register-v15-selftest"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 60,
+      "assertions": [
+        "Reuse exact already-completed Actions run 48015821775 attempt 1 job 147305671233 step 7 artifact 16147727094; stage original ZIP at 16147727094.zip. No new Guest or workflow trigger needed.",
+        "Verify original ZIP SHA-256, inventory, exact fixture ELF and duplicate capture.",
+        "24 SVC records: x0 seed, x1 DATA, x2 mode, x10=1, x11=31, x12=0, x30=0, PC=0x10554, NZCV=0x60000000 and ESR=0x56000606.",
+        "240 single-field mutations rejected by supplementary host tuple check; old raw checker gap is not a production failure.",
+        "Report separately from native A06, ERET, full GPR, signal ABI and physical hardware; retain formal NOT_RUN."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
