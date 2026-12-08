@@ -1,0 +1,155 @@
+{
+  "round": "R239",
+  "date": "2026-12-08",
+  "main_run": "5af76eb6-bffc-8323-a256-5d0d4370e7e3",
+  "previous_run": "2eb5e2f4-242c-832c-b611-910149369edf",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "observed": "HTTP 422 No commit found"
+  },
+  "branches": {
+    "l1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "l1_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "packages": 92,
+    "edges": 69
+  },
+  "specialist_peek": 14,
+  "enabled": 15,
+  "integrations": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "workflows": [
+    {
+      "run": 48136455221,
+      "attempt": 1,
+      "job": 147726154368,
+      "workflow_commit": "c0bf2fc0108ef99368f0352d341f3f78d7b8ba97",
+      "workflow_tree": "0e8c8d483dc6da9be51ca2a0f74546b0afc6f11a",
+      "source": "f5be6f1036f5e84fec1766994f09cae052dec847",
+      "base_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+      "tested_tree": "UNKNOWN pending raw log",
+      "ipc_patch_sha256": "8d18b5b31019eb78c2e6d8dea3fb93ed367e46ac439f292854b12c4ccc57eefd",
+      "console_patch_sha256": "061939921c660c292868e5d7a392cfe11597b531f21422e293bb2a4845191209",
+      "status": "in_progress",
+      "step": "8 QEMU build; steps 4-7 successful per GitHub steps, raw logs HTTP 404 BlobNotFound, no artifact",
+      "guest": "NOT_RUN"
+    },
+    {
+      "run": 48137057543,
+      "attempt": 1,
+      "job": 147728265648,
+      "workflow_commit": "7b8d85a85387e8fc18c6aa93b28ff95a5eb183cd",
+      "source": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+      "tree": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+      "requests": [
+        "R220-SVC-V303-NATIVE-FAULT-RECOVERY-OFF-01",
+        "R222-SVC-V303-R220-PROVENANCE-REPLAY-01",
+        "R238-SVC-R220-TERMINAL-CENSUS-01"
+      ],
+      "status": "in_progress",
+      "step": "8 QEMU build; steps 6-7 successful per GitHub steps; raw logs unavailable; reuse versus rebuild unknown",
+      "guest": "NOT_RUN",
+      "supplements": "NOT_RUN"
+    },
+    {
+      "run": 48137057543,
+      "attempt": 1,
+      "job": 147728266174,
+      "source": "5d99b926d7e3c9858c088b8c201cf838ff446d8e",
+      "tree": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+      "step": 5,
+      "status": "FAIL",
+      "exit": 1,
+      "error": "rustc E0463 can't find crate for cyxia_ai_runtime; Cargo library build success; matrix NOT_RUN",
+      "artifact": {
+        "id": 16199864943,
+        "bytes": 3960,
+        "sha256": "7ec1a8579117a1b00bddf3b6777a65786307d48e75f45287b3c54b48139f0332"
+      }
+    },
+    {
+      "run": 48137464360,
+      "attempt": 1,
+      "job": 147729720733,
+      "workflow_commit": "1a682ef3ab0241f04b012ac06c1345f3051e9038",
+      "source": "5d99b926d7e3c9858c088b8c201cf838ff446d8e",
+      "tree": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+      "status": "SUCCESS",
+      "step": 5,
+      "command": "cargo +1.95.0 run --locked --offline -p cyxia-ai-runtime --target x86_64-unknown-linux-gnu --example r239_selector_matrix",
+      "exit": 0,
+      "rust_body_sha256": "379a657abb81b62c2c7c1c374bf261cea095963eefa79540c5cf514cc11c1b74",
+      "observed_rows": 1152,
+      "guarded_mixed_ties": 16,
+      "empty_cases_producer": 2,
+      "classification": "historical HOST_TEST baseline only",
+      "artifact": {
+        "id": 16203710057,
+        "bytes": 6183,
+        "sha256": "7b88f616198e2357ad087caa996d7240596a9658febe309a9d446a42246ca190"
+      }
+    }
+  ],
+  "reused": {
+    "r220_artifact": {
+      "id": 16113189622,
+      "run": 47940532123,
+      "bytes": 6721498,
+      "sha256": "5d38b0d6770d57584afd8a7ff42521c9fd2b9cfa228135e138f7242f878d3733",
+      "members": 392,
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "kernel": "676ac2411d910ad4bb61b45076546e77d3535366b184b43d4521c6be4dd94a1d",
+      "boot": "ea2e42ff0ee0d451e53a40496d30b877b52fe4d02567bfdf92273660d91f04a6"
+    },
+    "R71": {
+      "commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+      "parts": 7,
+      "bytes": 20208,
+      "sha256": "f3ff4f5947cee8580e8acfc5a5bf1e1864d8537f2c7fc22112fc513dc2057639",
+      "verified": "all part lengths, Git blobs and SHA256; reassembled exact bytes; xz not unpacked, not accepted for integration"
+    }
+  },
+  "prs": {
+    "p274": {
+      "merge": "2c8725e96d02b61ccc6e0778d27b581288a961c3",
+      "tree": "efe65f06fcf1a2592e7a7c227d102970a945e65d",
+      "retirement": "NOT_RUN"
+    },
+    "p250": {
+      "merge": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+      "tree": "f881eb61de2690944ef787faeeb2774177acc524",
+      "exact_pr_runs": [],
+      "billing": "NOT_RUN"
+    },
+    "p278": {
+      "merge": "4ed50561e3ec085c50decf7e9a381b4dbf2656ec",
+      "hold": "shared file conflict"
+    }
+  },
+  "next": [
+    "Read runs 48136455221 and 48137057543 without duplicate trigger; verify logs/archives and tested trees.",
+    "IPC direct pump deadline and partial UART prefix evidence not closed; reconcile #278 before L1.",
+    "R71 F12 archive unpack and design/authority review, no blind migration.",
+    "#274 actual retirement and CPU generation ACK, #250 exact combined run and billing proof.",
+    "R19/R78 L2 dependency review"
+  ],
+  "limitations": [
+    "No public writes",
+    "L1 protection API HTTP 400",
+    "No new completed guest proof",
+    "No all candidate ages/full DOCX",
+    "New private workflow steps not formal G2/G3/G4/G5"
+  ]
+}
