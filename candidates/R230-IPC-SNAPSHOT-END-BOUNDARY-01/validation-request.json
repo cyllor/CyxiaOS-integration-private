@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R230-IPC-SNAPSHOT-END-BOUNDARY-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "head_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "checkout_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "source_tree_sha": "37967527508564cf8518fe499f5d938a19b52c24",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 8.5 IPC: completion and reference custody evidence",
+    "F15 11.9: exact evidence identity; no false PASS"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/snapshot_boundary_fixture.py",
+      "bytes": 3475,
+      "sha256": "ae0aa215b46dd3830d2b4fcf930b5dba02e72dbf2a877d8d051849fb8429e0a0"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "snapshot-end-boundary",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/snapshot_boundary_fixture.py",
+        "tools/os_signal_restart.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "isolated-python-snapshot-framing",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 30,
+      "assertions": [
+        "Check exact checkout and source blob; stage verified fixture without editing tracked files.",
+        "Accept complete frame and harmless prompt suffix. Reject missing in-frame OFD or either ancillary row even if the row appears after the first AI_SYSTEM_END in the same receive chunk. Reject missing and duplicate in-frame OFD rows.",
+        "Synthetic serial bytes and AST isolated function only; no Guest or product resource proof. Check overlap with already acknowledged snapshot boundary remediation before running. Preserve stdout and exit status."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
