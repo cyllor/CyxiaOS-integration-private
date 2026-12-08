@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "package_id": "R224-IPC-V302-RIGHTS-RECEIPT-PARSER-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "files": [
+    "tools/os_signal_restart.py",
+    "tools/test_os_signal_restart.py"
+  ],
+  "patch_sha256": "9c616c9359c9364a9c050ae28af8819ceceeaa014de8748b5a18b48c01dbdf35",
+  "evidence_sha256": "f605c71818f42cdde2f64a39c66be940ad540e113029333f9f9833d07bc0ffe5",
+  "tests": [
+    {
+      "command": "python -B -m unittest -v tools.test_os_signal_restart (RED; exact source function isolated)",
+      "exit_code": 1,
+      "source_tree_sha": "306ccff01c51908b9b9318e4612eca27b2559b61",
+      "result": "FAIL"
+    },
+    {
+      "command": "python -B -m unittest -v tools.test_os_signal_restart (GREEN; exact source function isolated)",
+      "exit_code": 0,
+      "source_tree_sha": "d4f95e097941bea34a0fd09575c7f7df071ba7be",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B evidence/replay_raw.py ../r220ipc (AUXILIARY; historical UART reparse)",
+      "exit_code": 0,
+      "source_tree_sha": "d4f95e097941bea34a0fd09575c7f7df071ba7be",
+      "result": "PASS"
+    },
+    {
+      "command": "python -B evidence/terminal-rebound.py work/tools/os_signal_restart.py --output evidence/terminal-after.json (AUXILIARY; R225 separate known defect)",
+      "exit_code": 1,
+      "source_tree_sha": "d4f95e097941bea34a0fd09575c7f7df071ba7be",
+      "result": "FAIL"
+    },
+    {
+      "command": "python3 -B -m unittest -v tools.test_os_signal_restart tools.test_os_x86 tools.test_verify_v0302_x86 (proposed Actions full checkout; main coordinates)",
+      "exit_code": null,
+      "source_tree_sha": "d4f95e097941bea34a0fd09575c7f7df071ba7be",
+      "result": "NOT_RUN"
+    }
+  ]
+}
