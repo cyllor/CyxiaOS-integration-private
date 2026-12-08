@@ -1,0 +1,83 @@
+name: R238 private exact Console boundedness diagnostic
+on:
+  push:
+    branches: ['validation/r238-ipc-console-bound-exact']
+permissions:
+  contents: read
+jobs:
+  console:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ce6399d6a68ceb306f61dac72f9092b6c61e85de
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and reviewed request
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git -C src rev-parse HEAD HEAD^{tree} | tee evidence/source.txt
+          test "$(git -C src rev-parse HEAD)" = f5be6f1036f5e84fec1766994f09cae052dec847
+          test "$(git -C src rev-parse HEAD^{tree})" = eef0f5348c58661125833406f286b457bdbf5b7e
+          test -z "$(git -C src status --porcelain)"
+          test "$(git -C handoff rev-parse HEAD)" = ce6399d6a68ceb306f61dac72f9092b6c61e85de
+          p=handoff/candidates/R238-IPC-CONSOLE-BOUND-EXACT-01
+          printf '%s  %s\n' dd6cc876b0a44fe5c0b840d036cb3e0d57e49bed5866fb7e772679e8ce896516 "$p/validation-request.json" 80c4bd721b37669eeef0447c8f8c062dcd44b7cad1f0aca1b4961a3c36d93155 "$p/inputs/console_bound_exact.py" 83ab776363f7ad64fc72dc556f45cd27b7582c40842925b5b311fdc5deacde9f "$p/inputs/r234-original.log" | sha256sum -c | tee evidence/input-check.log
+          python3 -V | tee evidence/python.txt
+          python3 -c 'import jsonschema' || python3 -m pip install --user jsonschema==4.23.0
+          python3 - <<'PY' | tee evidence/schema.log
+          import json, hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path("handoff/candidates/R238-IPC-CONSOLE-BOUND-EXACT-01")
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError("duplicate JSON key")
+                  d[k]=v
+              return d
+          req=json.loads((p/"validation-request.json").read_bytes(),object_pairs_hook=unique)
+          schema=json.loads(Path("handoff/schema/validation-request-v1.json").read_bytes(),object_pairs_hook=unique)
+          Draft202012Validator(schema).validate(req)
+          paths=[x["path"] for x in req["inputs"]]
+          assert len(paths)==len(set(paths))
+          ids=[x["id"] for x in req["experiments"]]
+          assert ids==["CONSOLE-BOUND-EXACT"]
+          assert sorted(str(x.relative_to(p)) for x in p.rglob("*") if x.is_file())==sorted(paths+["validation-request.json"])
+          assert not any(x.is_symlink() for x in p.rglob("*"))
+          for x in req["inputs"]:
+              b=(p/x["path"]).read_bytes()
+              assert len(b)==x["bytes"] and hashlib.sha256(b).hexdigest()==x["sha256"]
+          print("exact inputs and Draft202012 schema verified")
+          PY
+          python3 -B handoff/schema/test_validation_request_v1.py > evidence/schema-fixtures.log 2>&1
+          cat evidence/schema-fixtures.log
+      - name: Execute reviewed unchanged finite synthetic diagnostic
+        run: |
+          set -euo pipefail
+          p=handoff/candidates/R238-IPC-CONSOLE-BOUND-EXACT-01
+          cmd=(python3 -B "$p/inputs/console_bound_exact.py" src)
+          printf '%q ' "${cmd[@]}" > evidence/argv.txt
+          set +e
+          timeout --kill-after=5s 30 "${cmd[@]}" > evidence/stdout.log 2> evidence/stderr.log
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > evidence/exit.txt
+          cat evidence/stdout.log evidence/stderr.log
+          git -C src status --porcelain > evidence/source-status.txt
+          test ! -s evidence/source-status.txt
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r238-ipc-console-bound-exact
+          path: evidence/
+          retention-days: 7
