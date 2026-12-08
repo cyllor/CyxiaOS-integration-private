@@ -1,0 +1,141 @@
+{
+  "round": "R225",
+  "date": "2026-12-08",
+  "stage": "END",
+  "previous_checkpoint": "570f7b4420ed4e7b33c7db0376321b71a4c63e0f",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "http": 422,
+    "state": "SOURCE_PENDING"
+  },
+  "l1_before": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "l1_after": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "pr": 275,
+  "head": "d9a0d132849b06337669483582195baa31b9aded",
+  "tested_commit": "d9136039ea32a12a46e112c795e953d9ab8b2f92",
+  "tree": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+  "merged": true,
+  "merge_sha": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "premerge_run": {
+    "id": 47983424078,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 147197949505,
+        "conclusion": "success",
+        "log_chars": 745121
+      },
+      {
+        "id": 147197949812,
+        "conclusion": "success",
+        "log_chars": 57988
+      },
+      {
+        "id": 147198975878,
+        "conclusion": "success",
+        "log_chars": 1020748
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16134181006,
+        "bytes": 1280128,
+        "sha256": "c13d51089ee62c7bf8dff783669a0aabf36dd80a9391d95340509a020c4b1679",
+        "zip_members": 347
+      },
+      {
+        "id": 16134117376,
+        "bytes": 98053,
+        "sha256": "cec91aff652d1d05658b4b592b74eef6bcb2abc990c1974de49a18d4eb46271b",
+        "zip_members": 14
+      },
+      {
+        "id": 16134026009,
+        "bytes": 818468,
+        "sha256": "e0557bd883fdaf4665fb7588b2c48a45893b0b1363c2e7f0ec0043864460745c",
+        "zip_members": 62
+      }
+    ],
+    "rust_test_summaries": 283,
+    "passed_occurrences": 3358,
+    "failed": 0,
+    "ignored": 1
+  },
+  "postmerge_run": {
+    "id": 47990818980,
+    "jobs": [
+      {
+        "id": 147222377685,
+        "name": "native-builds",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 147222378027,
+        "name": "host",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "ledger": {
+    "old_blob": "88430e66832838374be9ec350ca856a421182410",
+    "new_blob": "499ee8a633766727c39aec276ea52616c56419ae",
+    "old_packages_preserved": 90,
+    "packages": 91,
+    "dependency_edges": 68,
+    "new_package": "R224-IPC-V302-RIGHTS-RECEIPT-PARSER-01",
+    "preimage": "d91ff74b6b5afce060acf809be2bd374f40ca557",
+    "new_file_not_found": true,
+    "other_eight_open_l1_pr_file_overlaps": 0
+  },
+  "integration": {
+    "l1_ledger_only": 1,
+    "l1_product": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "requests_read": [
+    {
+      "id": "R225-NET-PR272-ORIGINAL-ACCEPTANCE-CUSTODY-01",
+      "blob": "ce6556eb4ee2d2b8f5ca862f194e64c3d7d02f0e",
+      "state": "recovery first; no workflow runs returned for original checkout push or pull_request"
+    },
+    {
+      "id": "R225-AI-V303-OLD-SELECTOR-BOUNDARY-PROBE-01",
+      "blob": "dd1db35d549261b2caecc18fb1461724234cd24d",
+      "state": "pending full input review"
+    },
+    {
+      "id": "R221-F14-PR250-HOST-COST-DIAGNOSTIC-01",
+      "blob": "8f25e18be89facba9c49f87767827b303d78582c",
+      "state": "pending firmware and measurement review"
+    },
+    {
+      "id": "R224-STATIC-H04-LEGACY-TRACE-VALIDATION-01",
+      "blob": "ebf7f98d237ca8537cc3977120288e163a4480da",
+      "state": "pending exact execution and deduplication"
+    },
+    {
+      "id": "R225-IPC-PROBE-TERMINAL-NEGATIVE-01",
+      "blob": "824cc792115e00e8c8ffa5f1fdfba9f530268ada",
+      "input_blob": "b8cb2f98fbf2a0d45620a56d0cf064777c8117f0",
+      "state": "read only; not yet independently executed"
+    }
+  ],
+  "limitations": [
+    "Direct branch rules/protection path rejected 400; active ruleset details read; ordinary PR merge succeeded.",
+    "No new guest experiment manually dispatched; premerge CI completed and normal postmerge CI triggered.",
+    "All 14 specialist records read; F12 in progress; SVC and HAL reports truncated.",
+    "Full private request byte/schema/queue inventory not completed; no product patch integrated; no formal verdict."
+  ],
+  "next": [
+    "Check postmerge CI and activation conditions, consume IPC private candidate",
+    "Reconcile exact #272 evidence custody",
+    "Advance #274 retirement/TLB and #250 deterministic scheduling/CPU accounting",
+    "Keep fifteen tasks enabled; do not stop or publish."
+  ]
+}
