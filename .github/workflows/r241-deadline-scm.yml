@@ -1,0 +1,331 @@
+name: R241 private deadline repair and SCM stage identity
+on:
+  push:
+    branches: ['validation/r241-deadline-and-scm-identity']
+permissions:
+  contents: read
+jobs:
+  console:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ce6399d6a68ceb306f61dac72f9092b6c61e85de
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and reviewed request
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git -C src rev-parse HEAD HEAD^{tree} | tee evidence/source.txt
+          test "$(git -C src rev-parse HEAD)" = f5be6f1036f5e84fec1766994f09cae052dec847
+          test "$(git -C src rev-parse HEAD^{tree})" = eef0f5348c58661125833406f286b457bdbf5b7e
+          test -z "$(git -C src status --porcelain)"
+          test "$(git -C handoff rev-parse HEAD)" = ce6399d6a68ceb306f61dac72f9092b6c61e85de
+          p=handoff/candidates/R238-IPC-CONSOLE-BOUND-EXACT-01
+          printf '%s  %s\n' dd6cc876b0a44fe5c0b840d036cb3e0d57e49bed5866fb7e772679e8ce896516 "$p/validation-request.json" 80c4bd721b37669eeef0447c8f8c062dcd44b7cad1f0aca1b4961a3c36d93155 "$p/inputs/console_bound_exact.py" 83ab776363f7ad64fc72dc556f45cd27b7582c40842925b5b311fdc5deacde9f "$p/inputs/r234-original.log" | sha256sum -c | tee evidence/input-check.log
+          python3 -V | tee evidence/python.txt
+          python3 -c 'import jsonschema' || python3 -m pip install --user jsonschema==4.23.0
+          python3 - <<'PY' | tee evidence/schema.log
+          import json, hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path("handoff/candidates/R238-IPC-CONSOLE-BOUND-EXACT-01")
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError("duplicate JSON key")
+                  d[k]=v
+              return d
+          req=json.loads((p/"validation-request.json").read_bytes(),object_pairs_hook=unique)
+          schema=json.loads(Path("handoff/schema/validation-request-v1.json").read_bytes(),object_pairs_hook=unique)
+          Draft202012Validator(schema).validate(req)
+          paths=[x["path"] for x in req["inputs"]]
+          assert len(paths)==len(set(paths))
+          ids=[x["id"] for x in req["experiments"]]
+          assert ids==["CONSOLE-BOUND-EXACT"]
+          assert sorted(str(x.relative_to(p)) for x in p.rglob("*") if x.is_file())==sorted(paths+["validation-request.json"])
+          assert not any(x.is_symlink() for x in p.rglob("*"))
+          for x in req["inputs"]:
+              b=(p/x["path"]).read_bytes()
+              assert len(b)==x["bytes"] and hashlib.sha256(b).hexdigest()==x["sha256"]
+          print("exact inputs and Draft202012 schema verified")
+          PY
+          python3 -B handoff/schema/test_validation_request_v1.py > evidence/schema-fixtures.log 2>&1
+          cat evidence/schema-fixtures.log
+      - name: Apply minimal bounded capture and deadline candidate
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('src/tools/os_smoke.py')
+          b=p.read_bytes()
+          assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()=='6965ce3db8853c20f1269f882eb3d3929dd4462a'
+          edits=[
+              (b"    def pump(self, *, require_running=True):\n        while True:\n", b"    def pump(self, *, require_running=True, deadline=None):\n        while True:\n            if deadline is not None and time.monotonic() >= deadline:\n                raise TimeoutError('guest output deadline during serial drain')\n"),
+              (b"                self.raw.extend(data)\n                with self.capture_path.open('ab') as capture: capture.write(data)\n", b"                pc.require(len(self.raw) + len(data) < 4 * 1024 * 1024, 'OS serial capture budget')\n                self.raw.extend(data)\n                with self.capture_path.open('ab') as capture: capture.write(data)\n"),
+              (b"            self.pump()\n            found = re.search(pattern, self.raw[start:], re.MULTILINE)\n            if found: return found\n            if time.monotonic() >= deadline: raise TimeoutError(f'guest output: {pattern!r}')\n", b"            self.pump(deadline=deadline)\n            if time.monotonic() >= deadline: raise TimeoutError(f'guest output: {pattern!r}')\n            found = re.search(pattern, self.raw[start:], re.MULTILINE)\n            if time.monotonic() >= deadline: raise TimeoutError(f'guest output: {pattern!r}')\n            if found: return found\n")
+          ]
+          for old,new in edits:
+              assert b.count(old)==1
+              b=b.replace(old,new)
+          p.write_bytes(b)
+          fixture=Path('handoff/candidates/R238-IPC-CONSOLE-BOUND-EXACT-01/inputs/console_bound_exact.py').read_bytes()
+          old=b'6965ce3db8853c20f1269f882eb3d3929dd4462a'
+          assert fixture.count(old)==1
+          new=hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest().encode()
+          Path('evidence/candidate-fixture.py').write_bytes(fixture.replace(old,new))
+          print('candidate blob',new.decode())
+          PY
+          git -C src diff --check
+          git -C src diff --binary > evidence/patch.diff
+          git -C src add tools/os_smoke.py
+          git -C src write-tree | tee evidence/candidate-tree.txt
+          sha256sum evidence/patch.diff evidence/candidate-fixture.py src/tools/os_smoke.py | tee evidence/candidate.sha256
+      - name: Exact repaired Console and parallel caller deadline controls
+        run: |
+          set -euo pipefail
+          test "$(git -C src write-tree)" = b527df1d8d04a90bd9bb9cd225169cf5d03076c8
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('src/tools/os_smoke.py')
+          s=p.read_text()
+          start=s.index('def parallel_checks(')
+          end=s.index('\ndef smithay_checks(',start)
+          f=s[start:end]
+          old="""        qmp.execute('stop')
+        try:
+            registers = qmp.execute('human-monitor-command', {'command-line': 'info registers -a'})
+        finally:
+            qmp.execute('cont')
+"""
+          new="""        if time.monotonic() >= deadline:
+            raise TimeoutError('parallel observation deadline')
+        previous = getattr(qmp, 'deadline', None)
+        qmp.deadline = min(previous, deadline) if previous is not None else deadline
+        try:
+            qmp.execute('stop')
+            registers = qmp.execute('human-monitor-command', {'command-line': 'info registers -a'})
+        finally:
+            # A possibly completed stop requires a separately bounded resume.
+            qmp.deadline = time.monotonic() + 5
+            try:
+                qmp.execute('cont')
+            finally:
+                qmp.deadline = previous
+        if time.monotonic() >= deadline:
+            (output / 'parallel-last-registers.txt').write_text(registers)
+            raise TimeoutError('parallel observation deadline')
+"""
+          assert f.count(old)==1
+          f=f.replace(old,new)
+          old='        console.pump(); time.sleep(.005)'
+          assert f.count(old)==1
+          f=f.replace(old,'        console.pump(deadline=deadline); time.sleep(min(.005, max(0, deadline-time.monotonic())))')
+          p.write_text(s[:start]+f+s[end:])
+          p=Path('src/tools/run_qemu.py')
+          s=p.read_text()
+          old="  if self.deadline is not None and time.monotonic()>=deadline:raise TimeoutError('QMP response timeout')"
+          assert s.count(old)==1
+          s=s.replace(old,"  if time.monotonic()>=deadline:raise TimeoutError('QMP response timeout')")
+          old="""  if self.deadline is not None:
+   left=self.deadline-time.monotonic()
+   if left<=0:raise TimeoutError('QMP capture deadline')
+   self.sock.settimeout(min(5,left))
+"""
+          new="""  deadline=time.monotonic()+5
+  if self.deadline is not None:deadline=min(deadline,self.deadline)
+  left=deadline-time.monotonic()
+  if left<=0:raise TimeoutError('QMP capture deadline')
+  self.sock.settimeout(left)
+"""
+          assert s.count(old)==1
+          s=s.replace(old,new)
+          old="self.sock.sendall(json.dumps(msg).encode()+b'\\n');deadline=time.monotonic()+5"
+          assert s.count(old)==1
+          s=s.replace(old,"self.sock.sendall(json.dumps(msg).encode()+b'\\n')")
+          p.write_text(s)
+          PY
+          git -C src reset --quiet HEAD -- tools/os_smoke.py
+          git -C src diff --check
+          git -C src diff --binary > evidence/combined-patch.diff
+          git -C src add tools/os_smoke.py tools/run_qemu.py
+          git -C src write-tree | tee evidence/combined-tree.txt
+          sha256sum evidence/combined-patch.diff src/tools/os_smoke.py src/tools/run_qemu.py | tee evidence/combined.sha256
+          cat > evidence/parallel_deadline.py <<'PY'
+          import ast, pathlib, re, tempfile, types, unittest
+          source=pathlib.Path('src/tools/os_smoke.py').read_text()
+          tree=ast.parse(source)
+          nodes=[n for n in tree.body if isinstance(n,(ast.ClassDef,ast.FunctionDef)) and n.name in ('Console','parallel_checks')]
+          assert len(nodes)==2
+          class Clock:
+              now=0.0
+              def monotonic(self): return self.now
+              def sleep(self,t): self.now+=t
+          class Sock:
+              def __init__(self,clock,delay): self.clock=clock; self.delay=delay; self.calls=0
+              def setblocking(self,flag): pass
+              def recv(self,size):
+                  self.calls+=1
+                  if self.calls==1:
+                      self.clock.now+=self.delay
+                      return b'ordinary output'
+                  raise BlockingIOError()
+          def require(ok,msg):
+              if not ok: raise ValueError(msg)
+          def scenario(pump_delay,query_delay,initial_success):
+              clock=Clock()
+              env=dict(time=clock,re=re,pc=types.SimpleNamespace(require=require),
+                       boot_user_capacity=lambda c:{},reclaimed_processes=lambda *a,**k: {})
+              exec(compile(ast.Module(body=nodes,type_ignores=[]),'exact os_smoke.py','exec'),env)
+              class QMP:
+                  def __init__(self): self.queries=0
+                  def execute(self,command,args=None):
+                      if command=='human-monitor-command':
+                          self.queries+=1
+                          clock.now+=query_delay
+                          cpl=3 if initial_success or self.queries>1 else 0
+                          return ''.join(f'CPU#{i} CPL={cpl}\n' for i in (1,2,3))
+              with tempfile.TemporaryDirectory() as d:
+                  path=pathlib.Path(d)
+                  c=env['Console'](Sock(clock,pump_delay),types.SimpleNamespace(poll=lambda:None),path/'serial.raw')
+                  # Only process creation/cleanup is mocked; actual parallel_checks and pump run.
+                  c.command=lambda *a,**k:0
+                  c.until=lambda *a,**k:types.SimpleNamespace(group=lambda n:b'1')
+                  try:
+                      env['parallel_checks'](c,QMP(),path)
+                      accepted=True
+                  except TimeoutError:
+                      accepted=False
+                  print(dict(pump_delay=pump_delay,query_delay=query_delay,initial_success=initial_success,elapsed=clock.now,accepted=accepted))
+                  return accepted
+          class Deadline(unittest.TestCase):
+              def test_timely_control(self): self.assertTrue(scenario(0,0.1,True))
+              def test_late_qmp_result(self): self.assertFalse(scenario(0,6,True))
+              def test_pump_overrun_then_success(self): self.assertFalse(scenario(6,0,False))
+          if __name__=='__main__': unittest.main(verbosity=2)
+          PY
+          set +e
+          timeout --kill-after=5s 30 python3 -B evidence/parallel_deadline.py > evidence/diagnostic.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" | tee evidence/diagnostic.exit
+          cat evidence/diagnostic.log
+          # Direct Qmp late-response controls, with and without an outer deadline.
+          cat > evidence/qmp_deadline.py <<'PY'
+          import ast, pathlib, json, types, unittest, socket
+          source=pathlib.Path('src/tools/run_qemu.py').read_text()
+          nodes=[n for n in ast.parse(source).body if isinstance(n,ast.ClassDef) and n.name in ('JsonLines','Qmp')]
+          assert len(nodes)==2
+          class Clock:
+              now=0.0
+              def monotonic(self): return self.now
+          class Sock:
+              def __init__(self,c,send,recv): self.c=c;self.send=send;self.delay=recv;self.timeouts=[]
+              def settimeout(self,x): self.timeouts.append(x)
+              def sendall(self,b): self.c.now+=self.send
+              def recv(self,n): self.c.now+=self.delay;return b'{"id":1,"return":{}}\n'
+          class Test(unittest.TestCase):
+              def call(self,send,recv,outer,accept):
+                  c=Clock();s=Sock(c,send,recv)
+                  env=dict(time=c,json=json,socket=socket)
+                  exec(compile(ast.Module(body=nodes,type_ignores=[]),'run_qemu.py','exec'),env)
+                  q=env['Qmp'](s,deadline=outer)
+                  if accept: self.assertEqual(q.execute('query-status'),{})
+                  else:
+                      with self.assertRaises(TimeoutError): q.execute('query-status')
+              def test_timely(self): self.call(0,1,None,True)
+              def test_equal(self): self.call(0,5,None,False)
+              def test_late(self): self.call(0,6,None,False)
+              def test_send_counts(self): self.call(4,2,None,False)
+              def test_outer(self): self.call(0,2,1,False)
+          if __name__=='__main__':unittest.main(verbosity=2)
+          PY
+          set +e
+          timeout 30 python3 -B evidence/qmp_deadline.py > evidence/qmp.log 2>&1
+          qrc=$?
+          (cd src && PYTHONPATH=tools:tests/host:. timeout 120 python3 -B -m unittest -v tools.test_os_smoke tools.test_os_smoke_finalization tools.test_os_signal_restart tools.test_os_x86 tools.test_verify_v0302_x86) > evidence/adjacent.log 2>&1
+          arc=$?
+          set -e
+          printf 'parallel=%s\nqmp=%s\nadjacent=%s\n' "$rc" "$qrc" "$arc" | tee evidence/exits.txt
+          cat evidence/qmp.log evidence/adjacent.log
+          test "$rc" = 0 && test "$qrc" = 0 && test "$arc" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r241-parallel-deadline-green
+          path: evidence/
+          retention-days: 7
+  scm-marker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3a2e43672541c69023d0f2bff44b4ad457eed1de
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          path: source-checkout
+          persist-credentials: false
+      - name: Verify exact SCM request and all inputs
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git -C source-checkout rev-parse HEAD HEAD^{tree} | tee evidence/source.txt
+          test "$(git -C handoff rev-parse HEAD)" = 3a2e43672541c69023d0f2bff44b4ad457eed1de
+          test "$(git -C source-checkout rev-parse HEAD)" = a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          test "$(git -C source-checkout rev-parse HEAD^{tree})" = cf000a4cb4601f57aaa7611306e49225296849e6
+          python3 -V | tee evidence/python.txt
+          python3 -c 'import jsonschema' || python3 -m pip install --user jsonschema==4.23.0
+          python3 - <<'PY' | tee evidence/inputs.log
+          from pathlib import Path
+          import hashlib,json
+          from jsonschema import Draft202012Validator
+          p=Path('handoff/candidates/R241-IPC-SCM-STAGE-IDENTITY-EXACT-01')
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d:raise ValueError(k)
+                  d[k]=v
+              return d
+          req=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=unique)
+          schema=json.loads(Path('handoff/schema/validation-request-v1.json').read_bytes(),object_pairs_hook=unique)
+          Draft202012Validator(schema).validate(req)
+          paths=[x['path'] for x in req['inputs']]
+          assert len(paths)==len(set(paths))
+          assert sorted(str(x.relative_to(p)) for x in p.rglob('*') if x.is_file())==sorted(paths+['validation-request.json'])
+          assert not any(x.is_symlink() for x in p.rglob('*'))
+          assert [x['id'] for x in req['experiments']]==['SCM-STAGE-IDENTITY-EXACT']
+          for x in req['inputs']:
+              b=(p/x['path']).read_bytes()
+              assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']
+              print(x['path'],len(b),x['sha256'])
+          PY
+      - name: Execute exact original negative diagnostic
+        run: |
+          set -euo pipefail
+          set +e
+          timeout --kill-after=5s 30 python3 -B handoff/candidates/R241-IPC-SCM-STAGE-IDENTITY-EXACT-01/inputs/reconstruct_and_check.py source-checkout > evidence/diagnostic.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" | tee evidence/diagnostic.exit
+          cat evidence/diagnostic.log
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r241-scm-stage-identity
+          path: evidence/
+          retention-days: 7
