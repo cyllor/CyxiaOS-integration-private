@@ -1,0 +1,81 @@
+{
+  "round": "R221",
+  "original_run": 47958374844,
+  "attempt": 1,
+  "job": 147114049226,
+  "step": 4,
+  "source_commit": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "source_tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+  "guest_build": "success (log; ELF not preserved)",
+  "kernel_build_exit": 101,
+  "guest_run": "NOT_RUN",
+  "error": "v020-production requires the plain smp-selftest profile",
+  "source_guard": "kernel/src/arch/aarch64/smp.rs:90",
+  "artifact": {
+    "id": 16122631394,
+    "bytes": 3065,
+    "sha256": "77d918b1ee9b10ae3bb8de3b51b25ffc08000717e30cfb533668a07400ac88fb",
+    "verified": true
+  },
+  "correction": {
+    "workflow_commit": "c829f2ef3d868e28c9ddf4756836a76b613856d8",
+    "workflow_tree": "81e883f67048b220a96c037dce21d2258561452c",
+    "workflow_blob": "0b020b839fda8429085e619b0bea70d7c7fa7b13",
+    "scope": "isolated workflow only; explicit --no-default-features for kernel build and tree, preserve guest ELF before kernel build; no compile guard change",
+    "run": 47958871034,
+    "jobs": [
+      {
+        "id": 147115734616,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps": [
+          {
+            "number": 1,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "number": 5,
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "number": 6,
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "number": 7,
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "number": 14,
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
+  },
+  "local_evidence": {
+    "zip_bytes": 15479,
+    "zip_sha256": "9c409dfb39d09b5e2d590e622be8de5936d1f10b08a06416223e26f9d7ea8d8d"
+  },
+  "formal_verdict": false
+}
