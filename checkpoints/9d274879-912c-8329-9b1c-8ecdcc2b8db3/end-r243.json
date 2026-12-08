@@ -1,0 +1,150 @@
+{
+  "round": "R243",
+  "stage": "END",
+  "prior_checkpoint": "2d54e76fc7aa34aa64cb1fb5c2bd34bc34e826bc",
+  "design": {
+    "commit": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux_requested_commit": "681a26b97527348e60e53641caaa1c49514678b3",
+    "linux_read": "HTTP 422 No commit found for SHA",
+    "linux_status": "SOURCE_PENDING",
+    "formal": "G0 REVIEW_PENDING; G1 NOT_READY; G2/G3/G4-QEMU/G5-ARCH NOT_RUN"
+  },
+  "source": {
+    "L1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "ledger_blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0"
+  },
+  "recovered": [
+    {
+      "run": 48172468825,
+      "attempt": 1,
+      "job": 147853728004,
+      "steps": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_commit": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+      "source_tree": "f881eb61de2690944ef787faeeb2774177acc524",
+      "raw_log_chars": 361406,
+      "artifact": 16223896718,
+      "sha256": "91233d6f253fc841bea3cfad8930017c72a7597a3120f97fe5d3e6725164cde5",
+      "bytes": 1406820,
+      "members": 1069,
+      "scope": "CAPTURED_CHECKED; one Guest; 519 stable table frames, 262645 leaves, 1065 QMP pairs; epoch 0->3, ACK 0,0,0,0->3,3,3,3; target low and high AP aliases remain; 196608 4KiB leaves between 256MiB and 1GiB, not proof of RAM backing; no retirement, CPU generation, TLB stale-hit rejection proof",
+      "qemu_exit_producer": 0
+    },
+    {
+      "run": 48182870475,
+      "attempt": 1,
+      "job": 147890176098,
+      "steps": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "source_commit": "f5be6f1036f5e84fec1766994f09cae052dec847",
+      "tested_tree": "6c71bbe1adc4003b044efccb2158dc6b358d95a6",
+      "request_commit": "146181616ae2a5a4b81a4121a3e15ea453eaf855",
+      "raw_log_chars": 338101,
+      "artifact": 16228168879,
+      "sha256": "53f2b120898953ae7d5df552f7f2e7a77ca4c2e2e291b4e8d09dba84b03458a1",
+      "bytes": 1672802,
+      "members": 42,
+      "scope": "existing run found before current execution; no duplicate trigger; one socket cycle Guest, 10 stages, message units 202/202, reference units 203/203, 202 grant/release events each, cancelled=1 each; no full-os formal verdict",
+      "wrapper_exit": 0,
+      "qemu_exit_producer": 0
+    }
+  ],
+  "new_runs": [
+    {
+      "run": 48187158759,
+      "attempt": 1,
+      "workflow_head": "238850f1feaf3940a85a225073efcfd98ebfb6c3",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 147905162070,
+          "step": 6,
+          "request": "R244-F12-V302-SPAWN-MIXED-OFD-01",
+          "request_commit": "72d6abe540420f907728e49fb736dd24ee75580c",
+          "source": "f5be6f1036f5e84fec1766994f09cae052dec847",
+          "tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+          "raw_log_chars": 46678,
+          "artifact": 16230505271,
+          "sha256": "8fe31a3b180f95aabf2fc65fd168a090b1807e04869436ab836ab3bb7ce30475",
+          "members": 13,
+          "exit": 101,
+          "host_pass": 1,
+          "host_fail": 2,
+          "scope": "full-os x86_64-unknown-linux-gnu; mixed -2/-3 preflight succeeds incorrectly, commit Badf; live 3->4, refs 3->5 on both failures; no Guest claim"
+        },
+        {
+          "id": 147905162532,
+          "step": 6,
+          "request": "R244-F15-JOB-CONTROL-HOST-01",
+          "request_commit": "578709fae8748f3128ec19d6eb1de9b3449ca022",
+          "source": "ab662524a44e6f42d512c6fee2d716fa434e245e",
+          "tree": "092d9e72d5d05f3f2f6404928640c0dfa5803166",
+          "raw_log_chars": 49129,
+          "artifact": 16229308942,
+          "sha256": "767f6ff5e5d4cadaaa2636150a1f2a3ec36c75441c0c3e2330e28d672a4a7a57",
+          "members": 11,
+          "exit": 0,
+          "host_pass": 65,
+          "host_fail": 0,
+          "scope": "PR281 head only, five source-defined host test files; Linux compatibility Proposed, no integration approval"
+        }
+      ]
+    },
+    {
+      "run": 48187652610,
+      "attempt": 1,
+      "job": 147906846350,
+      "step": 6,
+      "workflow_head": "154ff4f0385965bc49dad46f9e56bea387cf964b",
+      "conclusion": "success",
+      "source": "f5be6f1036f5e84fec1766994f09cae052dec847",
+      "tested_tree": "eb1c9b27ed1b29329a564201ec7f88db9d5944d7",
+      "file": "crates/posix/src/spawn.rs",
+      "old_blob": "f3fed9c3412d96330bef939dab488428157ad7eb",
+      "new_blob": "2aa99af655d824191eb94e68d0b3740f1b24540b",
+      "patch_sha256": "8b2c608adf7fcb6d8f52c276b89624fe4c4d827f69e42c0a1d23b2a89339e4b8",
+      "raw_log_chars": 40113,
+      "artifact": 16230300934,
+      "sha256": "458c2817580dc0007f28f8f95081a178a784261025e348b9b3f22eb566af154a",
+      "members": 14,
+      "exit": 0,
+      "host_pass": 3,
+      "adjacent_pass": 2,
+      "scope": "one-file diagnostic repair in isolated private runner, distinct combined free_into scan; original fixture unchanged; no public source write or merge permission"
+    }
+  ],
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "latest_completed": 13,
+    "limitations": "some latest results truncated; complete queue age and all candidate bytes not verified"
+  },
+  "integration": {
+    "L1_new": 0,
+    "L2_new": 0,
+    "L3_new": 0,
+    "public_writes": 0,
+    "PRs": "274 old test tree; 250 current merge tree; 278->280->281 dependent stack; 278 and 280 modify spawn.rs/open_description.rs",
+    "rulesets": "L2 and V301 active, extra Single Writer disabled",
+    "direct_L1_protection": "HTTP 400 invalid repository path",
+    "local_audit": "2 scripts exit 0; 1149 ZIP members across 5 archives; no local Guest"
+  },
+  "resume": [
+    "Coordinate one-file OFD repair with #278/#280 and F12, rebind to current combined tree and perform required CI/Guest regression before L1 merge.",
+    "Implement actual boot mapping retirement in unique authorized package, ACK bound to cpu_generation and epoch exhaustion, missed ACK retention; validate exact #274/#250 applicable tree; separate RAM holes and page tables.",
+    "Keep IPC shared verification lifecycle and #278 conflict open; no duplicate socket cycle run.",
+    "Resolve Linux source identity without auto-approving Proposed capabilities; preserve formal gates."
+  ]
+}
