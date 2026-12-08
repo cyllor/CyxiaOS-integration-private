@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R236-IPC-R233-ARCHIVE-RECONCILIATION-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "head_sha": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+  "checkout_sha": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+  "source_tree_sha": "cf000a4cb4601f57aaa7611306e49225296849e6",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 8.5 reference/completion custody",
+    "F15 11.9 exact evidence identity and no false PASS"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/evidence.tar.xz",
+      "bytes": 7800,
+      "sha256": "0d59465bb64b6ffaae63a3ad5fa9f1d6da602d36e8e525764f7de50ce003685d"
+    },
+    {
+      "path": "inputs/manifest.json",
+      "bytes": 1756,
+      "sha256": "7ed2a115838b355b034d3382b6cf6c659b497c476a2a3bf839f3c520d5f143a3"
+    },
+    {
+      "path": "inputs/patch.diff",
+      "bytes": 22070,
+      "sha256": "8d18b5b31019eb78c2e6d8dea3fb93ed367e46ac439f292854b12c4ccc57eefd"
+    },
+    {
+      "path": "inputs/reconcile.py",
+      "bytes": 5019,
+      "sha256": "5e731e3754863a0ce85fab8a1b92898998149834415ee65c9eb633be93a61ae3"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "archive-copy-reconciliation",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/reconcile.py",
+        "source-checkout",
+        "inputs",
+        "corrected-evidence.tar.xz"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "offline-evidence-reconstruction",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 60,
+      "assertions": [
+        "Use a separate private staging directory with source-checkout at the exact historical checkout; never write tracked files. Only reconstruct the existing candidate evidence; do not repeat Host or Guest execution.",
+        "Check original immutable candidate archive, manifest and patch hashes, exact preimage blobs, two reconstructed output blobs and SHA-256, and preserve ten non-source archive members.",
+        "Replace only the stale runner copy and add the missing test source in a separate supplementary archive. Preserve the original immutable archive, patch and manifest. Compare the reconstructed runner against the existing Guest artifact 16175471497 producer; no new product result or authorization.",
+        "Expected 13 archive members. The local isolated reconstruction SHA-256 is c08d486caf429be020d05336abfca70173511071b1bc4e376d1d6f90b9f3cf3b; compare member identities even if compressor versions differ."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
