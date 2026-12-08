@@ -1,0 +1,79 @@
+{
+  "round": "R228",
+  "previous_checkpoint": "b6f1658f382b8df30766d321e239c893c21bfb0a",
+  "request": "R227-PHYS-FULLOS-HEAP-POOL-OFF-01",
+  "checkout": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+  "tree": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+  "first": {
+    "run": 48016158911,
+    "attempt": 1,
+    "job": 147305604089,
+    "workflow_commit": "a39151a313578d76f3f4cda822bd4e6da98baa04",
+    "workflow_tree": "6f43e9bea6120945b76b946ac5652c03f1594366",
+    "failed_step": 4,
+    "command": "python3 -B tools/build_sysroot.py build --arch x86_64 --fetch --jobs 4",
+    "exit": 1,
+    "error": "sysroot: <urlopen error _ssl.c:983: The handshake operation timed out>",
+    "failed_url": "UNKNOWN",
+    "artifact": {
+      "id": 16146643866,
+      "bytes": 1947,
+      "sha256": "d55022eea794cbb8d6687fb38dc85e96c315c544b508e7b15f554dd19ec73ca4",
+      "members": 6,
+      "crc": "verified",
+      "source": "verified"
+    },
+    "guest": "NOT_RUN"
+  },
+  "retry": {
+    "run": 48016867430,
+    "attempt": 1,
+    "job": 147307932804,
+    "workflow_commit": "9e01f63cc8698534964224c58a96f15a4dccd930",
+    "workflow_tree": "a4c990588b13ec597a8d74ed69c30e192d8e9a0f",
+    "workflow_blob": "fc349714999d42006cd992315df8c59c6a7bafdc",
+    "change": "bounded HTTPS curl, log package URL and exit, exact archive SHA256, existing desktop_ports offline cache verification; no product source or private fixture copied",
+    "status": "in_progress",
+    "step": 4,
+    "guest": "NOT_RUN",
+    "exit": "UNKNOWN",
+    "artifact": "not obtained"
+  },
+  "post_merge": {
+    "head": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+    "tree": "37967527508564cf8518fe499f5d938a19b52c24",
+    "run": 48015821775,
+    "attempt": 1,
+    "status": "in_progress",
+    "host": {
+      "job": 147304490339,
+      "conclusion": "success",
+      "rust_summaries": 283,
+      "passed": 3358,
+      "failed": 0,
+      "ignored": 1,
+      "python_batches": [
+        187,
+        47,
+        253
+      ],
+      "artifact": 16147084018,
+      "sha256": "4abdb119b0f8ac3467d2609199543bcd7dad2a0d8d222f9672c1cf0724594d15",
+      "crc_members": 14
+    },
+    "native": {
+      "job": 147304490680,
+      "conclusion": "success",
+      "artifact": 16148155169,
+      "sha256": "d3d05eb4574f30a3c20ae8028cb6b8db8b8a5c8591a4f13213dcabf89378f691",
+      "crc_members": 62
+    },
+    "reference": {
+      "job": 147305671233,
+      "step": 4,
+      "status": "in_progress",
+      "guest": "NOT_RUN in this push run at observation"
+    }
+  },
+  "next": "Read existing runs, no duplicate triggers. If acquisition fails preserve exact error; require matching verified cache or approved same-byte source. FS failed-seed request accepted pending secure private input delivery; IPC terminal and snapshot boundary separate work, no formal verdict."
+}
