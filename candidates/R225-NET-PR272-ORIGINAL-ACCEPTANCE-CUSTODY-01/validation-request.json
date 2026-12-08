@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R225-NET-PR272-ORIGINAL-ACCEPTANCE-CUSTODY-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+  "head_sha": "e0504e6708be489eabde65a1530e5ebf229835ee",
+  "checkout_sha": "35ebaba114375e730a1e0e01c7990895043629df",
+  "source_tree_sha": "c9fff9caf1094c778c26b252b5c0d372b9022540",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F07 2.4.1 and 2.4.5: existing candidate evidence custody and separation of native authentication, device completion and application completion only; no adoption of pending Linux design or approval of Proposed interfaces",
+    "F15 evidence binding: candidate-specific functional diagnostic, no formal gate, no current unified-pool claim"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "REPLAY-PR272-ORIGINAL-12-ONLY-IF-NEEDED",
+      "argv": [
+        "env",
+        "CARGO_NET_OFFLINE=true",
+        "RUSTUP_TOOLCHAIN=1.95.0",
+        "python3",
+        "-B",
+        "tools/verify_app_net.py",
+        "--qemu",
+        "qemu-system-aarch64",
+        "--out",
+        "artifacts/r225-app-net-candidate"
+      ],
+      "target": "aarch64-unknown-none-softfloat (kernel); aarch64-unknown-none (netconfig)",
+      "profile": "Existing isolated stock QEMU 10.2.2 functional candidate; virt-10.2 Cortex-A53 SMP4 1024 MiB; kernel debug, guest release, static/passive, corrupt, DHCP positive and isolated negative; original default feature closure retained; not v0302-candidate",
+      "features": [
+        "guest",
+        "v0303-app-net",
+        "v0303-app-net-passive-probe"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 10800,
+      "assertions": [
+        "RECOVERY FIRST: coordinator and original PR #272 owner must seek original artifacts/v0303-app-net-slice1/run-20261207T135924-vi75ml9p/ at report source 35ebaba1. If original bytes match report hashes and suffice, reuse; do not run this experiment. If equivalent run is queued/in progress or has valid evidence, do not duplicate. Execute only after coordinator confirms recovery insufficient and isolated replay is within existing approval.",
+        "Original report blob 1d7587f5cadd01fcc248bf48bdcd8182e5d10cac (candidate head e0504e67); exact original execution checkout 35ebaba1, not PR merge-test checkout fea0fce4. Remote comparison shows only acceptance JSON and implementation ledger changed afterward. No source edits or production enablement.",
+        "Verify clean exact checkout/tree before and after; original verifier blob bb477b91dc4a220c4c6f95fdf421f51f53b2e5b9; Rust/Cargo 1.95.0, locked dependency cache, CARGO_NET_OFFLINE=true inherited by all subprocesses; verify original cargo target, default/explicit feature closure and QEMU executable hash/version before execution. Do not silently change profile or default features.",
+        "Assertions 1-5,7,11: original static config, TCP echo and half close, unauthenticated refusal, quota and egress refusal, actual unsupported errno, expected EL0 exits and NIC reset. No assertion removal or skip.",
+        "Assertion 6: wrong-size 63-byte NetworkProfile build must fail for original precise size error, not unrelated compiler/dependency error. Assertion 8: corrupt magic continues boot without worker; rejection word and serial marker.",
+        "Assertions 9-10: DHCP assigned then echo; isolated no-server bounded failure and ENETUNREACH. Never use --skip-dhcp-negative.",
+        "Assertion 12: two loopback passive clients send 37 and 83 bytes; compare exact reverse response and EOF; original reclaim word 205 equals 6 only as handoff count, not physical slot release.",
+        "Report exact 12 assertion IDs and each result; exit 0 only if original predicate says PASS; retain build and actual Guest outcomes separately, failure/timeout/skips and source identity. Fresh run can differ in random payload and ephemeral ports; compare semantics, not fabricated identical historical hashes.",
+        "Archive all original generated files including netconfig.elf, static/corrupt/DHCP kernel ELF and profiles, short-build.log, decoded serial logs, evidence pages, QEMU argv/stderr, full summary, commands/exit status, toolchain hashes, actual QEMU executable hash, feature/lock metadata, job/attempt. Preserve failure artifacts too. Bound listener to loopback; no public service or secret material.",
+        "Verifier boot decodes UART but only writes decoded bytes (tools/verify_app_net.py lines 164-209), no persistent raw frames/QMP transcript/explicit per-boot process exit field. If approved separately, coordinator may capture these observational records without altering original verdict; otherwise explicitly label unavailable. Do not represent decoded serial as raw UART.",
+        "Scope remains isolated opt-in candidate, one-shot NIC excludes native authenticated Echo in same boot; no unified-pool authorization, per-connection device retirement proof, physical hardware, latency/PMU/IRQ-off, full LA-T14, or G0/G1/G4/G5/formal Verdict. Linux source remains pending. No production merge or new ABI approval."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
