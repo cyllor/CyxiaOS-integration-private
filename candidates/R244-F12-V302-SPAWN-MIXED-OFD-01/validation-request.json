@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R244-F12-V302-SPAWN-MIXED-OFD-01",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "head_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "checkout_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "source_tree_sha": "eef0f5348c58661125833406f286b457bdbf5b7e",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F12 3.6-3.7",
+    "F12 7.5.1-7.5.3"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/run.py",
+      "bytes": 1754,
+      "sha256": "0edce3569cb73e4cee9a3f2ec2918f4b847a5e15f60f636eb9d9de864430db67"
+    },
+    {
+      "path": "inputs/spawn_mixed.rs",
+      "bytes": 2576,
+      "sha256": "58e1fd044d307239138ab6da9133d0fdc315d003553288d0730e277f26549071"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "SPAWN-MIXED-OFD-ATOMICITY",
+      "argv": [
+        "python3",
+        "-B",
+        "candidates/R244-F12-V302-SPAWN-MIXED-OFD-01/inputs/run.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Cargo test; full-os; Rust/Cargo 1.95.0; RUST_MIN_STACK=16777216; isolated checkout",
+      "features": [
+        "full-os"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 660,
+      "assertions": [
+        "Main coordinator deduplicates with existing spawn/FD tests and in-flight requests. Run from exact source root with absolute request script path outside checkout. No production patch or authority change.",
+        "With adequate capacity, mixed shared parent FD, independent null and console mappings succeed, add two OFDs and three references, and close returns the entire snapshot to baseline. Homogeneous null-only and console-only controls must pass.",
+        "With only one free OFD, mixed two-new-OFD preflight and commit reject Mfile before any reference/slot change. Preserve observed before/after snapshots and actual cargo exit; do not infer a Guest failure from host evidence."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
