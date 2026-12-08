@@ -1,0 +1,152 @@
+{
+  "kind": "SYNTHETIC_AUXILIARY_UNIT_TEST",
+  "formal_verdict": false,
+  "new_guest": false,
+  "cases": [
+    {
+      "case": "valid",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "exit_code": 0,
+      "reason": null,
+      "sha256": "132436ae401ed4afb28198967dd883b796e99be7a8f556b702674149c19e4ffb",
+      "matched": true
+    },
+    {
+      "case": "valid_partial_prompt",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "exit_code": 0,
+      "reason": null,
+      "sha256": "10c23a71cd23ec98b220c8c0adf9dcdf1da0198c071f7b45538ee90f9d2a6ef2",
+      "matched": true
+    },
+    {
+      "case": "valid_no_prompt",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "exit_code": 0,
+      "reason": null,
+      "sha256": "7a20cf0ae678fdc4229e2a16728e41569ecb4aaacee5e2c5ce8369e777182f4e",
+      "matched": true
+    },
+    {
+      "case": "valid_info",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "exit_code": 0,
+      "reason": null,
+      "sha256": "9acfaff9a40c705c589c674e045136bf7926539c856dfd9f6daeb9132e9a83f2",
+      "matched": true
+    },
+    {
+      "case": "malformed_duplicate",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "unexpected, malformed, missing or misordered terminal record",
+      "sha256": "3df747a52078101ad5075897a228f41a642f35d10eb2b4755a75810400f576cb",
+      "matched": true
+    },
+    {
+      "case": "extra_kill",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "unexpected, malformed, missing or misordered terminal record",
+      "sha256": "84fd2b4bf316d2124f898a3b7d126b21861d951fccd472b68284813597fda339",
+      "matched": true
+    },
+    {
+      "case": "contradictory_control",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "expected exactly one complete cold OFF control record",
+      "sha256": "793dc35a3beee5aeb9398a5c4ee6226559406e38469440a4808d76a3e7ef3ee9",
+      "matched": true
+    },
+    {
+      "case": "duplicate_control",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "expected exactly one complete cold OFF control record",
+      "sha256": "bfdd1996af76b91a5032e6dafde5658a7f7f6a306770058ecbd22a687ac636b4",
+      "matched": true
+    },
+    {
+      "case": "missing_control",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "expected exactly one complete cold OFF control record",
+      "sha256": "a35b6c69e433155f0041db0f5ea92a40d9bf7c9eacf3bff6d75ec1b45ae18666",
+      "matched": true
+    },
+    {
+      "case": "duplicate_terminal",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "unexpected, malformed, missing or misordered terminal record",
+      "sha256": "c7f5e539e4a15c69757550fb0c94b938661698113f33ff7b4a37c9158d4c97b7",
+      "matched": true
+    },
+    {
+      "case": "missing_terminal",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "unexpected, malformed, missing or misordered terminal record",
+      "sha256": "ea7466dc379ded9ad466d837f8d920489cb70b9b6aec4b38c78f39446b84dbce",
+      "matched": true
+    },
+    {
+      "case": "wrong_order",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "unexpected, malformed, missing or misordered terminal record",
+      "sha256": "c9ff6b61ebdbfef50c93ccab8be96bd8e2ea1390cf8f381a5ab2b44e18420fe3",
+      "matched": true
+    },
+    {
+      "case": "truncated_terminal_tail",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "unterminated non-prompt UART record",
+      "sha256": "a69c5ba3a18c2985eb96253c358a615de0ebf997343ad0f16fab87e2e533d96e",
+      "matched": true
+    },
+    {
+      "case": "leading_space_extra",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "unexpected, malformed, missing or misordered terminal record",
+      "sha256": "8e27f1019dde6732ed188c29ada50509c994ead52e57eaa55e3b05a6ec60efd9",
+      "matched": true
+    },
+    {
+      "case": "wrong_exit_fault",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "unexpected, malformed, missing or misordered terminal record",
+      "sha256": "a3f6c65a74bfe8337baa489de7773918e48e994f6a1047f2dc3324fe0412696d",
+      "matched": true
+    },
+    {
+      "case": "digest_mismatch",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "exit_code": 1,
+      "reason": "UART digest mismatch",
+      "matched": true
+    }
+  ],
+  "matched": 16,
+  "total": 16
+}

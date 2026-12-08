@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R238-SVC-R220-TERMINAL-CENSUS-01",
+  "task_id": "Automation_ed2d4ae10c3481918f7078ff6564c189",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "checkout_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "source_tree_sha": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F14 section 8.14 D14: attributable EL0 fault",
+    "F14 section 10: preserve unaffected legal business and safe reuse"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/check_terminal_guard.py",
+      "bytes": 1992,
+      "sha256": "c97b1babf7d210a3206da26102d0aea8d4e7d1901cbcef23f771d26c98a82ec2"
+    },
+    {
+      "path": "inputs/test_guard.py",
+      "bytes": 2714,
+      "sha256": "0428f0d3ab46f8ac806ed4f51a10a6543f44777a762aea2a202126b5d6c5807b"
+    },
+    {
+      "path": "inputs/review.json",
+      "bytes": 4712,
+      "sha256": "0bc1e0de825f8a0d309bca70cf6e6984943f5e2d25c37013c70348d736c56536"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "r220-terminal-census-same-uart",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; python3 -B \"$CYXIA_VALIDATION_INPUTS/check_terminal_guard.py\" \"$CYXIA_R220_UART\" \"$CYXIA_R220_UART_SHA256\""
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "dev",
+      "features": [
+        "os-runtime",
+        "v0302-candidate"
+      ],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 30,
+      "assertions": [
+        "Supplement existing R220 and R222 only; no new Guest, no repeated trigger, no change to original requests. Execute alongside R222 on the exact same independently bound real R220 UART, never before it exists.",
+        "Require original R220/R222 and upstream cleanup and identity checks separately; this guard cannot replace them or approve a product.",
+        "Reject malformed or extra terminal records, duplicate or conflicting control state and incomplete non-prompt UART tail; exact three-process terminal order and one cold OFF record.",
+        "Synthetic review.json records local guard unit tests only; not a real Guest or formal verdict. Preserve original R237 RED and all unresolved obligations.",
+        "Coordinator reviews actual producer grammar and confirms applicability before running; if unmatched or no raw UART, retain NOT_RUN. Do not publish private inputs or evidence."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
