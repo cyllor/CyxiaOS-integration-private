@@ -1,0 +1,99 @@
+{
+  "round": "R223",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "pending_design": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "actual_error": "HTTP 422 No commit found for SHA"
+  },
+  "source_heads": {
+    "l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "history": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "88430e66832838374be9ec350ca856a421182410",
+    "packages": 90,
+    "edges": 68,
+    "new_effective_dispatch": 0
+  },
+  "ap": {
+    "pr": 274,
+    "head": "3e831443872b157a1cd8528700bafd598c1fe670",
+    "checkout": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+    "tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+    "workflow_commit": "6191a5b6d5918b132188a1a8c7ae32c57ca8573a",
+    "workflow_tree": "409e75018c766572eccb84468fb24de1fb3c9fae",
+    "workflow_blob": "921cc21ac973557f6d49f36f231a0dea27b14662",
+    "run": 47974676480,
+    "attempt": 1,
+    "job": 147169032186,
+    "status": "in_progress",
+    "last_success": "Build isolated diagnostic image",
+    "current_step": "Build pinned PC QEMU",
+    "guest": "NOT_RUN as last observed",
+    "scope": "scratch runtime boot instrumentation only; set_direct_permissions unmodified; actual instrumented tree and ELF identity require artifact readback; not uninstrumented candidate, process roots or TLB proof"
+  },
+  "ipc": {
+    "request": "R223-IPC-RIGHTS-RECEIPT-NEGATIVE-01",
+    "request_commit": "3a6b314c13561cc33d9511c52b909b8152dbb919",
+    "request_blob": "db62c90681b8f8dd3c5a631abc9b52212a8e469e",
+    "input_bytes": 2176,
+    "input_sha256": "b34d421922d3f9fc6e2df91fd517a7ea180cb6e1ac36c20bbff7834c01a37ba5",
+    "source_bytes": 7994,
+    "source_blob": "d91ff74b6b5afce060acf809be2bd374f40ca557",
+    "source_tree": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+    "source_checkout": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+    "source_blob_equal_l1": true,
+    "candidate_blob": "bec8429ab727ca685fd3ca27b12e94bc2abc5cfb",
+    "patch_commit": "be27b27abb10108e5ea013a777dd3b0f0495030c",
+    "patch_blob": "71ed6d28ae2c27da46bb05921950cff7c2a58471",
+    "patch_bytes": 966,
+    "patch_sha256": "33a236bac992647a8ac2ba183efe2f8328f768798e27300675ac7253aeeee7a3",
+    "red": {
+      "exit": 1,
+      "sha256": "09de614a0812bcce2d97b204b80cd05543cac9dbc0b49136c04b2fdca35fba1a",
+      "stdout": "valid: expected=True observed=True OK\nconflicting_duplicate: expected=False observed=True MISMATCH\nequal_duplicate: expected=False observed=True MISMATCH\nnumeric_suffix: expected=False observed=True MISMATCH\nembedded_key: expected=False observed=True MISMATCH\nmissing: expected=False observed=False OK\nduplicate_row: expected=False observed=False OK\nnegative: expected=False observed=False OK\nassertion_mismatches=4/8\n"
+    },
+    "green": {
+      "exit": 0,
+      "sha256": "3cdf6e0f2558d3a85d9f92c51e7d6bf35acb209c360d63e8c381969deea60bd0",
+      "stdout": "valid: expected=True observed=True OK\nconflicting_duplicate: expected=False observed=False OK\nequal_duplicate: expected=False observed=False OK\nnumeric_suffix: expected=False observed=False OK\nembedded_key: expected=False observed=False OK\nmissing: expected=False observed=False OK\nduplicate_row: expected=False observed=False OK\nnegative: expected=False observed=False OK\nassertion_mismatches=0/8\n"
+    },
+    "extra": {
+      "exit": 0,
+      "sha256": "c895ba7adcbed99538338080148b38d655a22307b3c2637cfc3804964542e587",
+      "stdout": "test_duplicate_domain_counter (__main__.Test.test_duplicate_domain_counter) ... ok\ntest_duplicate_optional_field (__main__.Test.test_duplicate_optional_field) ... ok\ntest_full_producer_shape (__main__.Test.test_full_producer_shape) ... ok\ntest_non_ascii_key (__main__.Test.test_non_ascii_key) ... ok\ntest_non_field (__main__.Test.test_non_field) ... ok\ntest_trailing_junk (__main__.Test.test_trailing_junk) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+    },
+    "scope": "local auxiliary AST test; mock Console; original fixture preserved; green fixture changed only expected blob; no product defect or Guest evidence asserted; private diagnostic only, not integrable or authorized production patch"
+  },
+  "pending_requests": [
+    {
+      "id": "R222-SVC-V303-R220-PROVENANCE-REPLAY-01",
+      "blob": "68acb23a9fc7f5ef17b9f740b6663442d3d44303",
+      "status": "await original R220 matching raw UART and complete private input review"
+    },
+    {
+      "id": "R221-F14-PR250-HOST-COST-DIAGNOSTIC-01",
+      "blob": "8f25e18be89facba9c49f87767827b303d78582c",
+      "status": "read manifest; exact host counters not verified; diagnostic only, no formal paired measurement"
+    },
+    {
+      "id": "R220-FS-PR271-STORAGE-SKIPPED-VALIDATION-01",
+      "status": "historical exact checkout request; no run triggered; verify source and dedup"
+    }
+  ],
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "formal_verdict": false,
+  "limits": [
+    "12/14 latest specialist runs completed, 2 in progress, F12 and F15 result truncated; prior results read separately",
+    "Full schema validation and pending request inputs not complete",
+    "Direct branch protection API 403; rulesets read",
+    "No production dispatch, no merge",
+    "No new formal verdict",
+    "No full private mirroring of local test fixture or archive"
+  ],
+  "next": "Read run 47974676480, raw instrumented patch and exact image/artifact; independently verify runtime rejection, then process roots/TLB obligations separately; parser proposal requires full test scope and current authorization before integration; prioritize remaining independent requests."
+}
