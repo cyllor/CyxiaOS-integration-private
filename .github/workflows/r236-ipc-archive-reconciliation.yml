@@ -1,0 +1,79 @@
+name: R236 private IPC archive reconciliation
+on:
+  push:
+    branches: ['validation/r236-ipc-archive-reconciliation']
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e90f81f18bf69c80e5eaabbfd5bd58d4630739c6
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          path: source-checkout
+          persist-credentials: false
+      - name: Verify immutable inputs and schema
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          git -C handoff rev-parse HEAD HEAD^{tree} > result/handoff.txt
+          git -C source-checkout rev-parse HEAD HEAD^{tree} > result/source.txt
+          test "$(git -C handoff rev-parse HEAD)" = e90f81f18bf69c80e5eaabbfd5bd58d4630739c6
+          test "$(git -C source-checkout rev-parse HEAD)" = a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          test "$(git -C source-checkout rev-parse HEAD^{tree})" = cf000a4cb4601f57aaa7611306e49225296849e6
+          test -z "$(git -C source-checkout status --porcelain)"
+          /usr/bin/python3 -B - <<'PY' | tee result/input-check.log
+          import json, hashlib, pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path("handoff/candidates/R236-IPC-R233-ARCHIVE-RECONCILIATION-01")
+          def no_duplicates(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError("duplicate key: "+k)
+                  d[k]=v
+              return d
+          b=(root/"validation-request.json").read_bytes()
+          assert len(b)==2939 and hashlib.sha256(b).hexdigest()=="bf402b4bb5ffb41a995bbe9da6153f86db0dd6dd11c535be48ad93b057817589"
+          req=json.loads(b,object_pairs_hook=no_duplicates)
+          schema=json.loads(pathlib.Path("handoff/schema/validation-request-v1.json").read_text())
+          Draft202012Validator(schema).validate(req)
+          ids=[x["id"] for x in req["experiments"]]
+          assert len(ids)==len(set(ids))
+          assert len({x["path"] for x in req["inputs"]})==len(req["inputs"])==4
+          assert {str(p.relative_to(root)) for p in (root/"inputs").rglob("*") if p.is_file()}=={x["path"] for x in req["inputs"]}
+          for x in req["inputs"]:
+              p=root/x["path"]
+              assert p.is_file() and not p.is_symlink()
+              b=p.read_bytes()
+              assert (len(b),hashlib.sha256(b).hexdigest())==(x["bytes"],x["sha256"])
+              print(x["path"],len(b),hashlib.sha256(b).hexdigest())
+          Draft202012Validator(json.loads(pathlib.Path("handoff/schema/candidate-v2.json").read_text())).validate(json.loads((root/"inputs/manifest.json").read_bytes(),object_pairs_hook=no_duplicates))
+          print("request and candidate schema valid")
+          PY
+      - name: Reconstruct supplementary archive without product execution
+        run: |
+          set -euo pipefail
+          p=handoff/candidates/R236-IPC-R233-ARCHIVE-RECONCILIATION-01/inputs
+          set +e
+          timeout 60 python3 -B "$p/reconcile.py" source-checkout "$p" result/corrected-evidence.tar.xz > result/reconcile.json 2> result/reconcile.stderr
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > result/reconcile.exit
+          cat result/reconcile.json result/reconcile.stderr
+          test "$rc" = 0
+          test -z "$(git -C source-checkout status --porcelain)"
+          sha256sum result/corrected-evidence.tar.xz > result/supplement.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r236-private-ipc-archive-reconciliation
+          path: result/
+          retention-days: 7
