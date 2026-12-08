@@ -1,0 +1,193 @@
+name: R243 private socket rights cycle exact Guest
+on:
+  push:
+    branches: ['validation/r243-ipc-socket-cycle']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  socket-cycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 146181616ae2a5a4b81a4121a3e15ea453eaf855
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - name: Verify private handoff and reconstruct exact combination
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../prior
+          p="$GITHUB_WORKSPACE/handoff/candidates/R243-IPC-SOCKET-CYCLE-GUEST-01"
+          test "$(git -C ../handoff rev-parse HEAD)" = 146181616ae2a5a4b81a4121a3e15ea453eaf855
+          test "$(git -C ../handoff rev-parse HEAD^{tree})" = 5b6fb250ff0c68a68341e586e3b344ad3cef627a
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' f5be6f1036f5e84fec1766994f09cae052dec847 eef0f5348c58661125833406f286b457bdbf5b7e)"
+          printf '%s  %s\n' 551c3384cf51b07cf7e131b20bb4eb3a895923f44fd0a5dce20333bf158398da "$p/validation-request.json" 0eae1d525f57b6b19ae53c7a24df95b8d31fbf9389246bdee70a47095289e4b7 "$p/inputs/cycle_check.py" | sha256sum -c -
+          python3 -B ../handoff/schema/test_validation_request_v1.py
+          python3 -B - "$p" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path(sys.argv[1])
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          m=json.loads((p/'validation-request.json').read_text(),object_pairs_hook=unique)
+          schema=json.loads(Path('../handoff/schema/validation-request-v1.json').read_text(),object_pairs_hook=unique)
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(m)
+          assert m['related_package']=='R230-IPC-V302-SNAPSHOT-TERMINAL-01'
+          assert m['task_id']=='Automation_2200c0719acc8191a7c0e6e666e8a1e6'
+          assert m['base_sha']==m['head_sha']==m['checkout_sha']=='f5be6f1036f5e84fec1766994f09cae052dec847'
+          assert len({e['id'] for e in m['experiments']})==len(m['experiments'])
+          assert len({i['path'] for i in m['inputs']})==len(m['inputs'])==1
+          for i in m['inputs']:
+              f=p/i['path']; assert f.is_file() and not f.is_symlink()
+              b=f.read_bytes(); assert len(b)==i['bytes'] and hashlib.sha256(b).hexdigest()==i['sha256']
+          print('verified exact request and input bytes')
+          PY
+          timeout 120 gh api repos/cyllor/CyxiaOS-integration-private/actions/artifacts/16217287142/zip > ../prior/16217287142.zip
+          printf '%s  %s\n' a9b2860c1f8d1a91abede940acd8d2d46ddf0b1307ef0a58c260b501e1772393 ../prior/16217287142.zip | sha256sum -c -
+          timeout 120 python3 -B "$p/inputs/cycle_check.py" prepare . ../prior/16217287142.zip
+          mkdir -p artifacts/ipc-cycle
+          cp "$p/validation-request.json" "$p/inputs/cycle_check.py" artifacts/ipc-cycle/
+          git rev-parse HEAD HEAD^{tree} > artifacts/ipc-cycle/source.txt
+          git write-tree > artifacts/ipc-cycle/tested-tree.txt
+          git diff --cached --binary > artifacts/ipc-cycle/combined.patch
+          sha256sum artifacts/ipc-cycle/combined.patch
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none --component llvm-tools-preview
+          rustc -Vv > artifacts/ipc-cycle/rustc.txt
+          cargo -V > artifacts/ipc-cycle/cargo.txt
+          cargo fetch --locked 2>&1 | tee artifacts/ipc-cycle/cargo-fetch.log
+      - name: Build pinned target C library
+        run: |
+          set -euo pipefail
+          # Alternate HTTPS transport; keep the exact checked-in archive pins and existing cache verifier.
+          curl --version > artifacts/ipc-cycle/curl-version.txt
+          PYTHONPATH=tools python3 -B - <<'PY' 2>&1 | tee artifacts/ipc-cycle/source-acquisition.log
+          import hashlib, json, subprocess, tempfile
+          from pathlib import Path
+          import desktop_ports
+          packages = json.loads(Path("ports/libc/manifest.json").read_text())["packages"]
+          with tempfile.TemporaryDirectory() as tmp:
+              for package in packages:
+                  name = package["name"]
+                  url = package["source_url"]
+                  expected = package["expected_sha256"]
+                  print("acquire", name, url, "expected_sha256", expected, flush=True)
+                  path = Path(tmp) / (name + ".archive")
+                  command = ["curl", "--fail", "--location", "--proto", "=https",
+                             "--proto-redir", "=https", "--connect-timeout", "30",
+                             "--max-time", "180", "--retry", "2", "--retry-delay", "3",
+                             "--max-filesize", str(8*1024*1024), "--output", str(path), url]
+                  print("argv", json.dumps(command), flush=True)
+                  rc = subprocess.run(command).returncode
+                  print("curl_exit", name, rc, flush=True)
+                  if rc != 0:
+                      raise SystemExit(rc)
+                  assert path.stat().st_size <= 8*1024*1024
+                  actual = hashlib.sha256(path.read_bytes()).hexdigest()
+                  print("actual_sha256", name, actual, flush=True)
+                  if actual != expected:
+                      raise SystemExit("archive digest mismatch")
+                  print(json.dumps(desktop_ports.fetch(package, desktop_ports.DEFAULT_CACHE,
+                        offline_file=path, max_bytes=8*1024*1024), sort_keys=True), flush=True)
+          PY
+          python3 -B tools/build_sysroot.py build --arch x86_64 --jobs 4 2>&1 | tee artifacts/ipc-cycle/sysroot.log
+      - name: Link existing socket probe in isolated catalog
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/handoff/candidates/R243-IPC-SOCKET-CYCLE-GUEST-01"
+          timeout 180 python3 -B "$p/inputs/cycle_check.py" link . artifacts/sysroot/x86_64-musl artifacts/ipc-cycle/catalog
+          sha256sum artifacts/ipc-cycle/catalog/socket-rights-probe.elf
+      - name: Build full-os x86 OFF image
+        run: |
+          set -euo pipefail
+          python3 -B tools/os_x86.py build --profile release --graphics --ported --feature full-os --feature v0302-candidate --sysroot artifacts/ipc-cycle/catalog --output artifacts/ipc-cycle/build
+          sha256sum artifacts/ipc-cycle/build/{boot.bin,kernel.elf,build-manifest.json} > artifacts/ipc-cycle/image.sha256
+          test "$(git write-tree)" = 6c71bbe1adc4003b044efccb2158dc6b358d95a6
+          git diff --exit-code
+      - name: Build pinned x86 QEMU and verify firmware
+        id: emulator
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > artifacts/ipc-cycle/qemu-source.txt
+          (
+            cd "$qsrc"
+            ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/ipc-cycle/configure.log"
+            ninja -C build qemu-system-x86_64 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/ipc-cycle/qemu-build.log"
+          )
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/ipc-cycle/qemu.sha256
+          "$qsrc/build/qemu-system-x86_64" --version > artifacts/ipc-cycle/qemu-version.txt
+      - name: Execute actual socket cycle Guest
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/ipc-cycle/{image,qemu}.sha256
+          export PATH="$RUNNER_TEMP/qemu-source/build:$PATH"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          PYTHONPATH=tools python3 -B -c 'import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)'
+          set +e
+          PYTHONPATH=tools timeout --kill-after=5s 300 python3 -B - <<'PY' > artifacts/ipc-cycle/guest.log 2>&1
+          import json,runpy,sys
+          from pathlib import Path
+          out=Path("artifacts/ipc-cycle")
+          def audit(event,args):
+              if event=="subprocess.Popen" and "qemu-system-x86_64" in str(args[0]):
+                  with (out/"qemu-launch.jsonl").open("a") as f:
+                      f.write(json.dumps({"executable":args[0],"argv":args[1]})+"\n")
+          sys.addaudithook(audit)
+          sys.argv=["tools/os_socket_rights_probe.py","--build",str(out/"build"),"--output",str(out/"guest")]
+          runpy.run_path(sys.argv[0],run_name="__main__")
+          PY
+          rc=$?
+          printf '%s\n' "$rc" > artifacts/ipc-cycle/guest.exit
+          cat artifacts/ipc-cycle/guest.log
+          exit "$rc"
+      - name: Independent UART and resource adjudication
+        if: always()
+        run: |
+          set -euo pipefail
+          if ! test -f artifacts/ipc-cycle/guest.exit; then echo 'NOT_RUN: no Guest exit evidence'; exit 0; fi
+          p="$GITHUB_WORKSPACE/handoff/candidates/R243-IPC-SOCKET-CYCLE-GUEST-01"
+          set +e
+          timeout 60 python3 -B "$p/inputs/cycle_check.py" audit . artifacts/ipc-cycle > artifacts/ipc-cycle/independent-audit.log 2>&1
+          rc=$?
+          printf '%s\n' "$rc" > artifacts/ipc-cycle/independent-audit.exit
+          cat artifacts/ipc-cycle/independent-audit.log
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r243-private-socket-cycle
+          path: |
+            src/artifacts/ipc-cycle/
+            src/artifacts/sysroot/x86_64-musl/*report.json
+            src/artifacts/sysroot/x86_64-musl/*layout.json
+            src/artifacts/sysroot/x86_64-musl/sysroot/usr/lib/libc.a
+            src/artifacts/sysroot/x86_64-musl/sysroot/usr/lib/crt*.o
+            src/artifacts/sysroot/x86_64-musl/bin/x86_64-linux-musl-cc
+          retention-days: 7
