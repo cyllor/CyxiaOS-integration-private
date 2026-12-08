@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R223-IPC-RIGHTS-RECEIPT-NEGATIVE-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+  "head_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "checkout_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "source_tree_sha": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 8.5 IPC and synchronous D05: no duplicate or dangling references",
+    "F15 11.9: no false PASS; auxiliary evidence only"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/receipt_fixture.py",
+      "bytes": 2176,
+      "sha256": "b34d421922d3f9fc6e2df91fd517a7ea180cb6e1ac36c20bbff7834c01a37ba5"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "rights-snapshot-negative",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/receipt_fixture.py",
+        "tools/os_signal_restart.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "isolated-python-parser",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 30,
+      "assertions": [
+        "Stage verified input under inputs/ in an isolated exact checkout; do not alter tracked files. Verify HEAD and tree before run.",
+        "Actual source blob must match d91ff74b6b5afce060acf809be2bd374f40ca557; AST-extract only rights_snapshot; mock console and require.",
+        "Accept one valid fixture; reject conflicting and equal duplicate fields, numeric suffix, embedded key, missing field, duplicate row and negative required value.",
+        "Preserve raw stdout and actual exit code; a nonzero exit is a negative assertion failure, not product leakage or Guest evidence. Coordinator deduplicates before running; no production change."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
