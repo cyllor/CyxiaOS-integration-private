@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R231-F14-L1-CDCF-HOST-COST-ENV-01",
+  "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "head_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "checkout_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "source_tree_sha": "37967527508564cf8518fe499f5d938a19b52c24",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F14 10.8-10.9",
+    "F15 11.6.1",
+    "V302-CP11"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "preflight",
+      "argv": [
+        "bash",
+        "-c",
+        "set -eu; o=artifacts/f14-r231; n=artifacts/v0302-native; h=3695bc6166a199e0e6812805681ec20dfeba9b0f; t=37967527508564cf8518fe499f5d938a19b52c24; test \"$(git rev-parse HEAD)\" = \"$h\"; test \"$(git rev-parse 'HEAD^{tree}')\" = \"$t\"; test \"$(sed -n '1p' \"$n/source.txt\")\" = \"$h\"; test \"$(sed -n '2p' \"$n/source.txt\")\" = \"$t\"; export PATH=\"$RUNNER_TEMP/qemu-source/build:$PATH\"; sha256sum -c artifacts/v0302-registers/qemu.sha256; mkdir \"$o\"; sha256sum \"$(command -v qemu-system-aarch64)\" > \"$o/qemu.sha256\"; qemu-system-aarch64 --version > \"$o/qemu-version.txt\"; rustc -vV > \"$o/rustc.txt\"; cargo --version > \"$o/cargo.txt\"; /usr/bin/time --version > \"$o/time-version.txt\"; lscpu > \"$o/lscpu.txt\"; cat /proc/self/cgroup /proc/self/status > \"$o/process.txt\"; for d in native-off native-on linux-off linux-on port-off port-on; do (cd \"$n/cdcf/$d\"; sha256sum -c SHA256SUMS); done"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "release",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 60,
+      "assertions": [
+        "Single runner job for all four subsequent experiments, same pinned QEMU executable and verified native builds. Reuse exact L1 artifact 16148155169 only if all source, compiler and receipt identities match; otherwise coordinator builds at exact checkout with locked Rust/Cargo 1.95.0 and existing release workflow commands. QEMU source v10.2.2 commit f8ed81651e61d9c2166df6121ce2af0f44f06b3e, verify source and binary; record actual digest, not assume old binary. No fixed dedicated control CPU.",
+        "Before scheduling, deduplicate against existing and in-flight host cost/runner evidence; do not rerun equivalent inputs. This request is for new host cost instrumentation, not another uninstrumented benchmark. Separate from R221 x86.",
+        "Use current runner path and exact preflight identity, no product edits. Preserve logs and all failed/partial runs, and do not continue on identity mismatch."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "linux-off",
+      "argv": [
+        "bash",
+        "-c",
+        "set -eu; o=artifacts/f14-r231; d=\"$o/linux-off\"; n=artifacts/v0302-native/cdcf; export PATH=\"$RUNNER_TEMP/qemu-source/build:$PATH\"; sha256sum -c \"$o/qemu.sha256\"; digest=\"$(cut -d' ' -f1 \"$o/qemu.sha256\")\"; mkdir \"$d\"; snap(){ cat /proc/stat /proc/loadavg /proc/pressure/cpu /proc/pressure/memory /proc/self/cgroup /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current /sys/fs/cgroup/cpuset.cpus.effective; }; snap > \"$d/before.txt\" 2>&1 || true; rc=0; /usr/bin/time -v -o \"$d/host-time.txt\" timeout --kill-after=10s 210s python3 -B tools/benchmark_cdcf_rng.py --native \"$n/native-off\" --compat \"$n/linux-off\" --qemu-sha256 \"$digest\" --rounds 2 --output \"$d/run\" > \"$d/stdout.txt\" 2> \"$d/stderr.txt\" || rc=$?; printf '%s\\n' \"$rc\" > \"$d/exit.txt\"; snap > \"$d/after.txt\" 2>&1 || true; sha256sum -c \"$o/qemu.sha256\"; exit \"$rc\""
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "release",
+      "features": [
+        "v0302-cdcf-bench-selftest",
+        "v0302-cdcf-ring-selftest"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 250,
+      "assertions": [
+        "Execute serially in registered order linux-off, linux-on, port-on, port-off, on one runner job with same preflight identity. Each uses existing verifier, two alternating driver rounds, 4 vCPU, 64 reads of 256 B per Guest, TCG; no changes to safety budget or random entropy source.",
+        "Preserve actual command, exit code, stdout/stderr, raw UART, MMIO, queue/DMA terminal receipts, full raw samples and all anomalies. Failed/timeouts never discarded. Collect pre/post host proc and cgroup observations; root cgroup path may not represent actual job scope, report scope/unknowns rather than invent. GNU time is waited process-tree cost including verifier, QEMU and timeout wrapper; not entire system CPU, peak simultaneous memory, calibrated Guest CPU or physical performance.",
+        "Configuration on/off is diagnostic only; neither actual ATTACHED-SHADOW nor complete cold DETACHED established. No formal pair, speedup, regression threshold or acceptance claim; R163-F14-CP-PAIR-03, V302-CP11 and ARCH_A53 remain NOT_RUN."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "linux-on",
+      "argv": [
+        "bash",
+        "-c",
+        "set -eu; o=artifacts/f14-r231; d=\"$o/linux-on\"; n=artifacts/v0302-native/cdcf; export PATH=\"$RUNNER_TEMP/qemu-source/build:$PATH\"; sha256sum -c \"$o/qemu.sha256\"; digest=\"$(cut -d' ' -f1 \"$o/qemu.sha256\")\"; mkdir \"$d\"; snap(){ cat /proc/stat /proc/loadavg /proc/pressure/cpu /proc/pressure/memory /proc/self/cgroup /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current /sys/fs/cgroup/cpuset.cpus.effective; }; snap > \"$d/before.txt\" 2>&1 || true; rc=0; /usr/bin/time -v -o \"$d/host-time.txt\" timeout --kill-after=10s 210s python3 -B tools/benchmark_cdcf_rng.py --native \"$n/native-on\" --compat \"$n/linux-on\" --qemu-sha256 \"$digest\" --rounds 2 --output \"$d/run\" > \"$d/stdout.txt\" 2> \"$d/stderr.txt\" || rc=$?; printf '%s\\n' \"$rc\" > \"$d/exit.txt\"; snap > \"$d/after.txt\" 2>&1 || true; sha256sum -c \"$o/qemu.sha256\"; exit \"$rc\""
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "release",
+      "features": [
+        "v0302-cdcf-bench-selftest",
+        "v0302-cdcf-ring-selftest"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 250,
+      "assertions": [
+        "Execute serially in registered order linux-off, linux-on, port-on, port-off, on one runner job with same preflight identity. Each uses existing verifier, two alternating driver rounds, 4 vCPU, 64 reads of 256 B per Guest, TCG; no changes to safety budget or random entropy source.",
+        "Preserve actual command, exit code, stdout/stderr, raw UART, MMIO, queue/DMA terminal receipts, full raw samples and all anomalies. Failed/timeouts never discarded. Collect pre/post host proc and cgroup observations; root cgroup path may not represent actual job scope, report scope/unknowns rather than invent. GNU time is waited process-tree cost including verifier, QEMU and timeout wrapper; not entire system CPU, peak simultaneous memory, calibrated Guest CPU or physical performance.",
+        "Configuration on/off is diagnostic only; neither actual ATTACHED-SHADOW nor complete cold DETACHED established. No formal pair, speedup, regression threshold or acceptance claim; R163-F14-CP-PAIR-03, V302-CP11 and ARCH_A53 remain NOT_RUN."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "port-on",
+      "argv": [
+        "bash",
+        "-c",
+        "set -eu; o=artifacts/f14-r231; d=\"$o/port-on\"; n=artifacts/v0302-native/cdcf; export PATH=\"$RUNNER_TEMP/qemu-source/build:$PATH\"; sha256sum -c \"$o/qemu.sha256\"; digest=\"$(cut -d' ' -f1 \"$o/qemu.sha256\")\"; mkdir \"$d\"; snap(){ cat /proc/stat /proc/loadavg /proc/pressure/cpu /proc/pressure/memory /proc/self/cgroup /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current /sys/fs/cgroup/cpuset.cpus.effective; }; snap > \"$d/before.txt\" 2>&1 || true; rc=0; /usr/bin/time -v -o \"$d/host-time.txt\" timeout --kill-after=10s 210s python3 -B tools/benchmark_cdcf_rng.py --native \"$n/native-on\" --port \"$n/port-on\" --qemu-sha256 \"$digest\" --rounds 2 --output \"$d/run\" > \"$d/stdout.txt\" 2> \"$d/stderr.txt\" || rc=$?; printf '%s\\n' \"$rc\" > \"$d/exit.txt\"; snap > \"$d/after.txt\" 2>&1 || true; sha256sum -c \"$o/qemu.sha256\"; exit \"$rc\""
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "release",
+      "features": [
+        "v0302-cdcf-bench-selftest",
+        "v0302-cdcf-port-rng-selftest"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 250,
+      "assertions": [
+        "Execute serially in registered order linux-off, linux-on, port-on, port-off, on one runner job with same preflight identity. Each uses existing verifier, two alternating driver rounds, 4 vCPU, 64 reads of 256 B per Guest, TCG; no changes to safety budget or random entropy source.",
+        "Preserve actual command, exit code, stdout/stderr, raw UART, MMIO, queue/DMA terminal receipts, full raw samples and all anomalies. Failed/timeouts never discarded. Collect pre/post host proc and cgroup observations; root cgroup path may not represent actual job scope, report scope/unknowns rather than invent. GNU time is waited process-tree cost including verifier, QEMU and timeout wrapper; not entire system CPU, peak simultaneous memory, calibrated Guest CPU or physical performance.",
+        "Configuration on/off is diagnostic only; neither actual ATTACHED-SHADOW nor complete cold DETACHED established. No formal pair, speedup, regression threshold or acceptance claim; R163-F14-CP-PAIR-03, V302-CP11 and ARCH_A53 remain NOT_RUN."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "port-off",
+      "argv": [
+        "bash",
+        "-c",
+        "set -eu; o=artifacts/f14-r231; d=\"$o/port-off\"; n=artifacts/v0302-native/cdcf; export PATH=\"$RUNNER_TEMP/qemu-source/build:$PATH\"; sha256sum -c \"$o/qemu.sha256\"; digest=\"$(cut -d' ' -f1 \"$o/qemu.sha256\")\"; mkdir \"$d\"; snap(){ cat /proc/stat /proc/loadavg /proc/pressure/cpu /proc/pressure/memory /proc/self/cgroup /sys/fs/cgroup/cpu.max /sys/fs/cgroup/cpu.stat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current /sys/fs/cgroup/cpuset.cpus.effective; }; snap > \"$d/before.txt\" 2>&1 || true; rc=0; /usr/bin/time -v -o \"$d/host-time.txt\" timeout --kill-after=10s 210s python3 -B tools/benchmark_cdcf_rng.py --native \"$n/native-off\" --port \"$n/port-off\" --qemu-sha256 \"$digest\" --rounds 2 --output \"$d/run\" > \"$d/stdout.txt\" 2> \"$d/stderr.txt\" || rc=$?; printf '%s\\n' \"$rc\" > \"$d/exit.txt\"; snap > \"$d/after.txt\" 2>&1 || true; sha256sum -c \"$o/qemu.sha256\"; exit \"$rc\""
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "release",
+      "features": [
+        "v0302-cdcf-bench-selftest",
+        "v0302-cdcf-port-rng-selftest"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 250,
+      "assertions": [
+        "Execute serially in registered order linux-off, linux-on, port-on, port-off, on one runner job with same preflight identity. Each uses existing verifier, two alternating driver rounds, 4 vCPU, 64 reads of 256 B per Guest, TCG; no changes to safety budget or random entropy source.",
+        "Preserve actual command, exit code, stdout/stderr, raw UART, MMIO, queue/DMA terminal receipts, full raw samples and all anomalies. Failed/timeouts never discarded. Collect pre/post host proc and cgroup observations; root cgroup path may not represent actual job scope, report scope/unknowns rather than invent. GNU time is waited process-tree cost including verifier, QEMU and timeout wrapper; not entire system CPU, peak simultaneous memory, calibrated Guest CPU or physical performance.",
+        "Configuration on/off is diagnostic only; neither actual ATTACHED-SHADOW nor complete cold DETACHED established. No formal pair, speedup, regression threshold or acceptance claim; R163-F14-CP-PAIR-03, V302-CP11 and ARCH_A53 remain NOT_RUN."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
