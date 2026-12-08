@@ -1,0 +1,114 @@
+name: R241 private SCM stage identity repair
+on:
+  push:
+    branches: ['validation/r241-scm-marker-repair']
+permissions:
+  contents: read
+jobs:
+  scm-marker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3a2e43672541c69023d0f2bff44b4ad457eed1de
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          path: source-checkout
+          persist-credentials: false
+      - name: Verify exact SCM request and all inputs
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git -C source-checkout rev-parse HEAD HEAD^{tree} | tee evidence/source.txt
+          test "$(git -C handoff rev-parse HEAD)" = 3a2e43672541c69023d0f2bff44b4ad457eed1de
+          test "$(git -C source-checkout rev-parse HEAD)" = a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          test "$(git -C source-checkout rev-parse HEAD^{tree})" = cf000a4cb4601f57aaa7611306e49225296849e6
+          python3 -V | tee evidence/python.txt
+          python3 -c 'import jsonschema' || python3 -m pip install --user jsonschema==4.23.0
+          python3 - <<'PY' | tee evidence/inputs.log
+          from pathlib import Path
+          import hashlib,json
+          from jsonschema import Draft202012Validator
+          p=Path('handoff/candidates/R241-IPC-SCM-STAGE-IDENTITY-EXACT-01')
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d:raise ValueError(k)
+                  d[k]=v
+              return d
+          req=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=unique)
+          schema=json.loads(Path('handoff/schema/validation-request-v1.json').read_bytes(),object_pairs_hook=unique)
+          Draft202012Validator(schema).validate(req)
+          paths=[x['path'] for x in req['inputs']]
+          assert len(paths)==len(set(paths))
+          assert sorted(str(x.relative_to(p)) for x in p.rglob('*') if x.is_file())==sorted(paths+['validation-request.json'])
+          assert not any(x.is_symlink() for x in p.rglob('*'))
+          assert [x['id'] for x in req['experiments']]==['SCM-STAGE-IDENTITY-EXACT']
+          for x in req['inputs']:
+              b=(p/x['path']).read_bytes()
+              assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']
+              print(x['path'],len(b),x['sha256'])
+          PY
+      - name: Reconstruct original candidate and apply scoped marker repair
+        run: |
+          set -euo pipefail
+          p="$PWD/handoff/candidates/R241-IPC-SCM-STAGE-IDENTITY-EXACT-01"
+          git -C source-checkout apply --check "$p/inputs/r233.patch"
+          git -C source-checkout apply "$p/inputs/r233.patch"
+          git -C source-checkout add tools/os_signal_restart.py tools/test_os_signal_restart.py
+          test "$(git -C source-checkout write-tree)" = a996cfcf4c6f7530c7d82e3c025e77742d30d6de
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('source-checkout/tools/os_signal_restart.py')
+          s=p.read_text()
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='89f427d8ffa9c9b7f612a0442c6ad842f1bced745840945cabf14fc88f69c3ac'
+          anchor='def run_probe(build, output, program, marker, checks, *, producer_entry=None, end_pattern=None,'
+          helper="def validate_scm_stages(raw, checks):\n    expected = [('SCM_PROBE ' + name + ' PASS').encode() for name in checks]\n    expected.append(b'SCM_PROBE PASS')\n    rows = [line for line in bytes(raw).splitlines() if line.startswith(b'SCM_PROBE ')]\n    pc.require(rows == expected, 'SCM stage identity, order or multiplicity mismatch')\n\n\n"
+          assert s.count(anchor)==1
+          s=s.replace(anchor,helper+anchor)
+          before="                for name in checks:\n                    pc.require((marker + ' ' + name + ' PASS').encode() in console.raw[at:],\n                               'missing actual guest check: ' + name)\n"
+          after="                if marker == 'SCM_PROBE':\n                    validate_scm_stages(console.raw[at:], checks)\n                else:\n                    for name in checks:\n                        pc.require((marker + ' ' + name + ' PASS').encode() in console.raw[at:],\n                                   'missing actual guest check: ' + name)\n"
+          assert s.count(before)==1
+          s=s.replace(before,after)
+          anchor="                    pc.write_json(output / 'commands.json', console.commands)"
+          new="                    if checks_passed and marker == 'SCM_PROBE':\n                        try:\n                            validate_scm_stages(console.raw[at:], checks)\n                        except ValueError as error:\n                            terminal_errors.append('final SCM stage identity: ' + str(error))\n"
+          assert s.count(anchor)==1
+          s=s.replace(anchor,new+anchor)
+          p.write_text(s)
+          f=Path('handoff/candidates/R241-IPC-SCM-STAGE-IDENTITY-EXACT-01/inputs/marker_fixture.py').read_bytes()
+          old=b'89f427d8ffa9c9b7f612a0442c6ad842f1bced745840945cabf14fc88f69c3ac'
+          assert f.count(old)==1
+          new=hashlib.sha256(p.read_bytes()).hexdigest().encode()
+          Path('evidence/marker_fixture_bound.py').write_bytes(f.replace(old,new))
+          Path('evidence/applied-os_signal_restart.py').write_bytes(p.read_bytes())
+          Path('evidence/applied-test_os_signal_restart.py').write_bytes(Path('source-checkout/tools/test_os_signal_restart.py').read_bytes())
+          PY
+          git -C source-checkout diff --check
+          git -C source-checkout diff --binary > evidence/scm-stage-delta.diff
+          git -C source-checkout add tools/os_signal_restart.py
+          git -C source-checkout write-tree | tee evidence/candidate-tree.txt
+          sha256sum evidence/scm-stage-delta.diff evidence/applied-*.py evidence/marker_fixture_bound.py | tee evidence/candidate.sha256
+      - name: Run exact six cases and unchanged adjacent tests
+        run: |
+          set -euo pipefail
+          set +e
+          timeout --kill-after=5s 30 python3 -B evidence/marker_fixture_bound.py evidence > evidence/diagnostic.log 2>&1
+          rc=$?
+          (cd source-checkout && PYTHONPATH=tools:tests/host:. timeout 120 python3 -B -m unittest -v tools.test_os_signal_restart tools.test_os_smoke tools.test_os_smoke_finalization tools.test_os_x86 tools.test_verify_v0302_x86) > evidence/adjacent.log 2>&1
+          arc=$?
+          set -e
+          printf 'marker=%s\nadjacent=%s\n' "$rc" "$arc" | tee evidence/exits.txt
+          cat evidence/diagnostic.log evidence/adjacent.log
+          test "$rc" = 0 && test "$arc" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r241-scm-stage-identity-green
+          path: evidence/
+          retention-days: 7
