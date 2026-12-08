@@ -1,0 +1,164 @@
+{
+  "round": "R234",
+  "date": "2026-12-08",
+  "run": "f8ea76cb-8738-8328-aa7b-5422b02198fa",
+  "previous": "f7ab0e9c-0bdc-8331-9bc7-9fa338a53036",
+  "stage": "END",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "error": "HTTP 422 No commit found"
+  },
+  "branches": {
+    "L1": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+    "L1_tree": "cf000a4cb4601f57aaa7611306e49225296849e6",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "tasks": {
+    "enabled": 15,
+    "specialists_read": 14,
+    "latest_completed": 13,
+    "ledger_packages": 92,
+    "edges": 69
+  },
+  "merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "ipc": {
+    "package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+    "private_commit": "ab536ac4d2fa63733d511af5c843f32bd4d12c49",
+    "manifest_sha256": "7ed2a115838b355b034d3382b6cf6c659b497c476a2a3bf839f3c520d5f143a3",
+    "patch_sha256": "8d18b5b31019eb78c2e6d8dea3fb93ed367e46ac439f292854b12c4ccc57eefd",
+    "patch_bytes": 22070,
+    "evidence_sha256": "0d59465bb64b6ffaae63a3ad5fa9f1d6da602d36e8e525764f7de50ce003685d",
+    "evidence_bytes": 7800,
+    "preimage_hunks_verified": 7,
+    "host": {
+      "run": 48076373408,
+      "attempt": 1,
+      "job": 147512358607,
+      "workflow_commit": "b75e3b8e648bb9a5cea242e46af71ab4ee35646c",
+      "red_tree": "236b0dd18ca8fe613a29053e141162f9452dbf21",
+      "red_tests": 37,
+      "red_failures": 21,
+      "red_exit": 1,
+      "green_tree": "a996cfcf4c6f7530c7d82e3c025e77742d30d6de",
+      "green_tests": 67,
+      "green_exit": 0,
+      "artifact": 16174227724,
+      "sha256": "775bc744c61adcd4846c6ee96f6991b435ab63334b47db34c323772d9aebcd25"
+    },
+    "guest": {
+      "run": 48077131568,
+      "attempt": 1,
+      "job": 147514984737,
+      "workflow_commit": "32f82236047ae2da24b0b10fb6e0868f089bafe9",
+      "last_step": 7,
+      "status": "QEMU_BUILD_IN_PROGRESS",
+      "formal": "NOT_RUN"
+    },
+    "hold": [
+      "PR 278 shared tools/os_signal_restart.py",
+      "archived candidate/os_signal_restart.py differs from final applied patch; reconcile original evidence identity",
+      "shared console boundedness concerns require separate authority review"
+    ]
+  },
+  "network": {
+    "red": {
+      "run": 48076082320,
+      "job": 147511341439,
+      "attempt": 1,
+      "driver_exit": 1,
+      "tcp_exit": 0,
+      "errors": "E0432/E0433 missing cyxia_contracts",
+      "artifact": 16173653709,
+      "sha256": "784c11c54be9d6c89d1ad4c2f68fd7f5da4f3bc9801dfc6bd0a9995e1ce6ab40"
+    },
+    "green": {
+      "run": 48076567868,
+      "job": 147513015073,
+      "attempt": 1,
+      "driver_exit": 0,
+      "tree": "6e1492992d8add3771791eb5ce3d453b49031b77",
+      "artifact": 16174597338,
+      "sha256": "c00491d4b62505258519b875534bc576c5d1e258faa3efefed0eb8676314e421"
+    },
+    "pr": 279,
+    "head": "70d650fea32baaf9e591aacbd63ff2afa38b1962",
+    "combined": "fdfa0ace6d0047105432d052b0cae51a5f6c0f9a",
+    "tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "ci": {
+      "run": 48077557728,
+      "attempt": 1,
+      "host": 147516461719,
+      "native": 147516462175,
+      "reference": 147518043369,
+      "status": "IN_PROGRESS"
+    }
+  },
+  "hal": {
+    "source": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+    "tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+    "original": {
+      "run": 48055462270,
+      "attempt": 1,
+      "job": 147439688004,
+      "step": 7,
+      "exit": 1,
+      "error": "ValueError: OS compiler toolchain mismatch",
+      "guest": "NOT_RUN",
+      "artifact": 16164969116,
+      "sha256": "04245c49ff93f9c40986be45e26d0f349ed398871ca9b25fc5de81cc5be86c1b"
+    },
+    "retry": {
+      "run": 48076765898,
+      "attempt": 1,
+      "job": 147513715564,
+      "workflow_commit": "03f67ce6da054853740ee134338b23bd73655220",
+      "status": "QEMU_BUILD_IN_PROGRESS",
+      "formal": "NOT_RUN"
+    }
+  },
+  "other": {
+    "pr274": {
+      "tree": "efe65f06fcf1a2592e7a7c227d102970a945e65d",
+      "mapping_retirement_tlb": "NOT_RUN"
+    },
+    "pr250": {
+      "tree": "d7cf6b0d8b5ef974f0dab96fc9edf8b8f7408b3d",
+      "stale_base": true
+    },
+    "fs_request": {
+      "id": "R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01",
+      "commit": "4332370cb721d836120965f7a5b2def6e91fa6c7",
+      "status": "READ_PENDING_DIGEST_AND_PRIVATE_ARTIFACT_STAGING"
+    }
+  },
+  "counts": {
+    "new_actions": 6,
+    "completed": 3,
+    "in_progress": 3,
+    "verified_new_guest": 0,
+    "local_archive_members_crc": 53,
+    "local_internal_sha": 49
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "No full independent candidate schema suite this round",
+    "Full candidate queue age and DOCX review not completed",
+    "Raw new in-flight logs and artifact proofs pending",
+    "No physical hardware execution",
+    "No task setting changes"
+  ]
+}
