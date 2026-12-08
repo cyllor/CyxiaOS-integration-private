@@ -1,0 +1,18 @@
+--- a/tools/os_signal_restart.py
++++ b/tools/os_signal_restart.py
+@@ -27,7 +27,14 @@
+     def row(prefix, required):
+         rows = re.findall(rb'^' + re.escape(prefix) + rb' ([^\r\n]+)\r?$', output, re.MULTILINE)
+         pc.require(len(rows) == 1, 'missing or ambiguous guest receipt: ' + repr(prefix))
+-        values = {key.decode(): int(value) for key, value in re.findall(rb'(\w+)=(\d+)', rows[0])}
++        values = {}
++        for token in rows[0].split():
++            field = re.fullmatch(rb'([A-Za-z_][A-Za-z0-9_]*)=([0-9]+)', token)
++            pc.require(field is not None, 'malformed guest receipt field: ' + repr(token))
++            key, value = field.groups()
++            name = key.decode('ascii')
++            pc.require(name not in values, 'duplicate guest receipt field: ' + name)
++            values[name] = int(value)
+         pc.require(set(required) <= values.keys(), 'incomplete guest receipt: ' + repr(prefix))
+         return values
+ 
