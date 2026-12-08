@@ -1,0 +1,74 @@
+{
+  "round": "R224",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_heads": {
+    "l1": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ap_probe": {
+    "run": 47974676480,
+    "attempt": 1,
+    "job": 147169032186,
+    "step": 6,
+    "conclusion": "success",
+    "source_commit": "6a5d74d5877caaba7731b51dbe1fdcdadf95556c",
+    "source_tree": "58b8e6bd23b877db26577218b3b406ea438904c8",
+    "instrumented_tree": "b51571acac03b6664a0f67609c600597052f81b8",
+    "artifact": 16129313225,
+    "bytes": 1379629,
+    "sha256": "442c6fecf4fca04fcc7ce5636eed4aca09a4b3a77c6b802a7c1db7610272ef66",
+    "elf_sha256": "a3aad99f30a8b42b2feee1a60ddddcff6dcc2c4c4b50a51ea2897bc6da75d25b",
+    "audit_sha256": "57217edb2eedbd835ed55eb4b0c4436ec5021ab6fb9fd37719ed5b7cb2eb4726",
+    "audit_script_sha256": "094472f7e2cfd407589cb5c2d48ee753e8ef6871d449457ce6bbea5d8b224bb5",
+    "audit_exit": 0,
+    "zip_members": 1062,
+    "qmp_requests": 1057,
+    "page_pairs": 519,
+    "changed_entries": 10,
+    "only_accessed_bit_changed": true,
+    "actual_guest_ram_mib": 256,
+    "build_manifest_ram_mib": 1024,
+    "scope": "BSP instrumented two request rejection assertions before AP launch; later paused four CPU active roots. Not uninstrumented runtime API or cross-core retirement/TLB proof."
+  },
+  "ipc": {
+    "request_commit": "3a6b314c13561cc33d9511c52b909b8152dbb919",
+    "request_blob": "db62c90681b8f8dd3c5a631abc9b52212a8e469e",
+    "fixture_blob": "d8cef2ef16831f3e24c581c8f410a4d6bb2f0652",
+    "patch_blob": "71ed6d28ae2c27da46bb05921950cff7c2a58471",
+    "patch_sha256": "33a236bac992647a8ac2ba183efe2f8328f768798e27300675ac7253aeeee7a3",
+    "prior_tests_not_recounted": true,
+    "dispatch_pr": 275,
+    "dispatch_head": "d9a0d132849b06337669483582195baa31b9aded",
+    "dispatch_tree": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+    "proposed_ledger_blob": "499ee8a633766727c39aec276ea52616c56419ae",
+    "merge_test_commit": "d9136039ea32a12a46e112c795e953d9ab8b2f92",
+    "run": 47983424078,
+    "run_status": "in_progress",
+    "effective": false,
+    "prior_packages_unchanged": 90,
+    "proposed_packages": 91,
+    "dependency_edges": 68
+  },
+  "specialists": {
+    "read": 14,
+    "latest_completed": 13,
+    "static_in_progress": true,
+    "full_private_inputs_not_all_verified": true
+  },
+  "new_closures": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "limits": [
+    "Linux requested SHA HTTP 422",
+    "branch protection endpoint HTTP 403",
+    "no production merge",
+    "no new formal verdict",
+    "artifact audit script not mirrored to private repository",
+    "not all private requests or design DOCX independently read",
+    "new dispatch workflow test results pending"
+  ],
+  "next": "Read PR275 exact merge test CI and activate only after standard merge and preimage/ownership recheck; recover R223 patch without duplicating; maintain #274 retirement/TLB and #250 deterministic scheduling, billing as separate obligations."
+}
