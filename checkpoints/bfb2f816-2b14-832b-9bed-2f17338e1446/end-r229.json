@@ -1,0 +1,99 @@
+{
+  "round": "R229",
+  "date": "2026-12-08",
+  "run_id": "bfb2f816-2b14-832b-9bed-2f17338e1446",
+  "prior_run_id": "fe672bba-0780-8320-b683-1cedfdf071c3",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "source_pending": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "http": 422
+  },
+  "heads": {
+    "L1": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "postmerge": {
+    "run_id": 48015821775,
+    "attempt": 1,
+    "job_id": 147305671233,
+    "steps": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "status": "success",
+    "artifact_id": 16147727094,
+    "sha256": "bb4b40907b45b524615b7bf9ebf9aefc42b98f07f07783df5b3d14c3ad65eea4",
+    "archive_members": 347,
+    "storage_evidence_hashes_verified": 86,
+    "formal_A06": "NOT_RUN"
+  },
+  "heap": {
+    "request": "R227-PHYS-FULLOS-HEAP-POOL-OFF-01",
+    "run_id": 48016867430,
+    "attempt": 1,
+    "job_id": 147307932804,
+    "checkout": "e6873b84ef82dc94a2bcba70446f7dce3aca1f3a",
+    "tree": "f40e3b79145559356c70b7f0e96d6bdc937599e9",
+    "workflow_commit": "9e01f63cc8698534964224c58a96f15a4dccd930",
+    "status": "OS_HEAP-POOL_PASS",
+    "artifact_id": 16148587326,
+    "sha256": "fc2c9266665be599dfe85dc15d54c538d3e15cd06953de1c5ddc30ceb8cb1e18",
+    "archive_members": 41,
+    "guest_exit": 0,
+    "runner_exit": 0,
+    "commands": 31,
+    "frames": 9,
+    "capacity": 65536,
+    "peak": 65504,
+    "final_allocated": 0,
+    "final_free_ledger": 0,
+    "final_quarantined": 65536,
+    "grant_units": 119788,
+    "release_units": 119788,
+    "full_os_verified": false,
+    "formal_verdict": "NOT_RUN",
+    "local_audit": {
+      "exit": 0,
+      "script_sha256": "5c42bbb8fa482925386bb43173fdfb5e1ce637d74842cc3e3185320901aedd8a",
+      "result_sha256": "f9e795b32745edd6177df26cd0c6d34d4e75b53011ce52ad2cdcae3ba23e724c"
+    },
+    "prior_failed_run": 48016158911
+  },
+  "scm": {
+    "request": "R229-F15-SCM-NATIVE-RECLAMATION-01",
+    "private_commit": "467b10c272c4e1bd8483995fe1aabda7c164be26",
+    "request_blob": "79e5bed2727669868e90bce19d8a26b5b53fa2d1",
+    "request_bytes": 5924,
+    "inputs": 0,
+    "structure": "custom schema check, no official suite",
+    "workflow_commit": "3f83c5c9665d5837e82f42c19a4dc9111ea6e070",
+    "workflow_blob": "55f8a1388b3df29c51ff47164e1b66effea8e363",
+    "run_id": 48024241521,
+    "job_id": 147332740009,
+    "last_step": 4,
+    "status": "in_progress",
+    "artifact": null,
+    "verdict": "NOT_RUN",
+    "scope": "existing public fixture, independent raw receipt and terminal validation required; no production changes"
+  },
+  "limitations": [
+    "no full private queue age or all input original bytes reviewed",
+    "ruleset full detail not available via discovered connector actions",
+    "no physical zeroing/generation/TLB proof",
+    "no new formal Verdict",
+    "QEMU/firmware binary digest listed by runner, binary bytes not included in artifacts"
+  ],
+  "next": [
+    "read SCM run without retrigger; strict framing/terminal evidence",
+    "initial seed failure private fixture custody",
+    "serial IPC boundary and terminal defects; keep scope and authorization"
+  ]
+}
