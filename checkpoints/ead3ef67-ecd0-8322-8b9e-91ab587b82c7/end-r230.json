@@ -1,0 +1,158 @@
+{
+  "round": "R230",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "observed_error": "HTTP 422 No commit found for SHA"
+  },
+  "heads": {
+    "L1": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "L1_tree": "37967527508564cf8518fe499f5d938a19b52c24",
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "SCM": {
+    "request": "R229-F15-SCM-NATIVE-RECLAMATION-01",
+    "request_blob": "79e5bed2727669868e90bce19d8a26b5b53fa2d1",
+    "run": 48024241521,
+    "job": 147332740009,
+    "attempt": "not returned by connector",
+    "workflow_commit": "3f83c5c9665d5837e82f42c19a4dc9111ea6e070",
+    "logs_chars": 329374,
+    "job_conclusion": "success",
+    "artifact": 16152001630,
+    "bytes": 1661709,
+    "sha256": "21f36a46a767e1ee53f9795001fe68341281c9cc621245360e14f7caaa326ca5",
+    "zip_members": 37,
+    "verified_file_digests": 7,
+    "serial_bytes": 18417,
+    "serial_sha256": "7c130ca8fd5df83851e028ab0c926b0597958667d23f5e720fbc1fbddc0d8234",
+    "command_offsets": [
+      1681,
+      9565,
+      10401,
+      18417
+    ],
+    "actual_marker_count": 10,
+    "user_exit_zero_count": 2,
+    "units": {
+      "ancillary_messages": [
+        26,
+        26
+      ],
+      "ancillary_references": [
+        32,
+        32
+      ],
+      "process": [
+        16,
+        16
+      ],
+      "elf": [
+        1046,
+        1046
+      ],
+      "spawn_receipt": [
+        1,
+        1
+      ]
+    },
+    "guest_runner_exit": 0,
+    "qemu_exit_reported": 0,
+    "qmp_raw": "not present",
+    "full_formal_verdict": false,
+    "off_AI_DIRECT_observed": true,
+    "execution_billing": "unconnected",
+    "audit": {
+      "command": "python -B /mnt/data/R230/audit_scm.py /mnt/data/R230-scm.zip",
+      "first_exit": 1,
+      "first_error": "audit regex matched FAILURE_ATOMICITY as FAIL; corrected to exact terminal FAIL token",
+      "final_exit": 0,
+      "script_sha256": "f73efe4d69193d1e0d4b5ba00c0c35dd99ddb43f8f18f5cb1d56dea86532871e",
+      "result_sha256": "f0c8b70579b556aa960de08e704a082b468c597da9d727f3c5f3cca2875197fc"
+    }
+  },
+  "HAL": {
+    "request": "R229-HAL-A06-SVC-TUPLE-REPLAY-01",
+    "request_blob": "132a2d8b8cc4a84be7a4617f6e2e89005cecc623",
+    "fixture_sha256": "47ef06e6d2fc7df703c8b8f9b4bcd4e05fd180c70af5333dbc163ceb708a5c3e",
+    "artifact": 16147727094,
+    "artifact_sha256": "bb4b40907b45b524615b7bf9ebf9aefc42b98f07f07783df5b3d14c3ad65eea4",
+    "local_exit": 0,
+    "valid_svc": 24,
+    "rejected_mutations": 240,
+    "raw_sha256": "a3553dcf0ae9a12205a562886bca23555f4257b1787238b56ad2be1e0bb9327d",
+    "new_guest_runs": 0,
+    "formal_verdict": false
+  },
+  "IPC": {
+    "request": "R230-IPC-SNAPSHOT-END-BOUNDARY-01",
+    "request_blob": "749be3c7c02f0bf0ea13d7e5bf3681f684e6a35f",
+    "fixture_sha256": "ae0aa215b46dd3830d2b4fcf930b5dba02e72dbf2a877d8d051849fb8429e0a0",
+    "source_blob": "e870ae90a049f4c1578fa98881fecd6c99309466",
+    "source_sha256": "a9248f5a198f384b2c7c24a5657991033ef97626f55a608417535f666aded49d",
+    "local_exit": 1,
+    "assertion_mismatches": 4,
+    "assertion_count": 8,
+    "wrong_accepts": [
+      "objects_after_end",
+      "messages_after_end",
+      "references_after_end",
+      "all_rows_after_end"
+    ],
+    "scope": "AUXILIARY; specific boundary controls on known defect, no new product defect count",
+    "red_log_sha256": "fdd4bfae1704e96ec239757d45da96d99252474628eb6d1f8869d03e1021e3c5"
+  },
+  "dispatch": {
+    "pr": 277,
+    "head": "77ccf14c59aea202390cb312501882e5682ccf3a",
+    "observed_merge_ref": "dd32529dcb26aded3a072e177786360cf6d36ece",
+    "candidate_ledger_blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "live_ledger_blob": "499ee8a633766727c39aec276ea52616c56419ae",
+    "candidate_packages": 92,
+    "live_packages": 91,
+    "candidate_edges": 69,
+    "live_edges": 68,
+    "new_package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+    "effective": false,
+    "run": 48035190607,
+    "jobs": [
+      {
+        "id": 147370058165,
+        "status": "in_progress",
+        "step": 4
+      },
+      {
+        "id": 147370058661,
+        "status": "in_progress",
+        "step": 7
+      }
+    ],
+    "artifacts": [],
+    "candidate_tree": "unknown; connector commit response has no tree",
+    "mergeable": "false at initial creation, merge ref subsequently available, no merge attempted"
+  },
+  "specialists": {
+    "read": 14,
+    "latest_completed": 13,
+    "in_progress": 1,
+    "enabled_project_tasks": 15
+  },
+  "limits": [
+    "No new formal verdict, full schema test suite or full candidate queue age verification",
+    "No complete current branch ruleset/protection read through available connector",
+    "QEMU and firmware digests recorded by runner but binary bytes not in ZIP",
+    "Private raw artifacts not mirrored; checkpoint references originals",
+    "No new guest run beyond SCM prior-trigger completion; PR CI running"
+  ],
+  "next": [
+    "Read PR277 CI raw logs/artifacts and checkout tree before activation",
+    "Continue #274 retirement and TLB, #250 deterministic accounting, physical quarantine, and failed seed custody requests"
+  ]
+}
