@@ -1,0 +1,124 @@
+{
+  "round": "R237",
+  "date": "2026-12-08",
+  "run_id": "634a8e54-50e4-8321-ae9b-209211c2e04f",
+  "previous_run": "f8cd5171-0e84-832a-856c-a92d371bed45",
+  "design": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "linux_source": {
+    "sha": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "error": "GitHub API 422 No commit found for SHA"
+  },
+  "branches": {
+    "L1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "L1_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "ledger": {
+    "blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "packages": 92,
+    "edges": 69
+  },
+  "cold_reopen": {
+    "request": "R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01",
+    "run": 48101120047,
+    "attempt": 1,
+    "job": 147600400208,
+    "step": 8,
+    "source": "943c29337be7d78a7760ff3a17453ac4988bd771",
+    "tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+    "artifact": 16185134460,
+    "sha256": "901b856f011d6e1015e3bab2847f57afcc2b90518a2365634a88b02d6a7f850d",
+    "raw_log_chars": 300645,
+    "original_flush": "UNKNOWN",
+    "reuse_exit": 1,
+    "reuse_error": "unsupported OS verification claim",
+    "rebuild_identical": true,
+    "guest_exit": 0,
+    "wrapper_exit": 0,
+    "observed": "STORAGE_EMPTY; cat /cdcf-state NotFound; both QMP samples rd=2 wr=0 flush=0; identical 2097152 bytes to both prior media",
+    "formal": false
+  },
+  "new_validation": {
+    "run": 48112784001,
+    "attempt": 1,
+    "commit": "e78fa213dacdcd78b9ee400cf432f76e0ac9155c",
+    "tree": "d8e649d96e55484ceb787dfa1321a99c42e17f97",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "clock",
+        "job": 147642091846,
+        "step": 6,
+        "request": "R236-CPU-X86-CLOCK-IMMEDIATE-FAILURE-01",
+        "source": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+        "instrumented_tree": "e9543deb413c709e43ae4aacbd9ba909d19db69d",
+        "artifact": 16190834681,
+        "sha256": "10f38de7fa4ae90230e7ddfcde227a23d5234d1c44bf0735d49ab051dfd9fec2",
+        "raw_log_chars": 32812,
+        "wrapper_exit": 0,
+        "qemu_exit": 33,
+        "frames": 10,
+        "result": "limited immediate capability rejection PASS"
+      },
+      {
+        "name": "f12",
+        "job": 147642092258,
+        "step": 5,
+        "request": "R237-F12-V302-COMBINED-SNAPSHOT-DIAGNOSTIC-01",
+        "artifact": 16191322108,
+        "sha256": "96b880d3087b2371ae001473f4e5c19936136d171bbca12c6957c94d82640892",
+        "raw_log_chars": 65027,
+        "build_exit": 0,
+        "fixture_compile_exit": 1,
+        "error": "E0463 can't find crate for cyxia_kernel_core",
+        "fixture_test": "NOT_RUN"
+      },
+      {
+        "name": "network",
+        "job": 147642092351,
+        "step": 5,
+        "request": "R237-NET-R157-RETIREMENT-CAUSE-UNKNOWN-PROBE-01",
+        "artifact": 16192085601,
+        "sha256": "0abe04118f6f62afedc87a2c4dad58c18067a0f9a387da356559def66015bb8c",
+        "raw_log_chars": 53129,
+        "exit": 101,
+        "pass": 1,
+        "fail": 3,
+        "scope": "host synthetic TX witness only; direct API behavior confirmed, resident reachability and actual DMA not proved"
+      }
+    ]
+  },
+  "f12_retry": {
+    "run": 48113182949,
+    "attempt": 1,
+    "job": 147643452328,
+    "commit": "69509b9c75e03948082093b2d9a4396bda4ef024",
+    "tree": "34ded316b05fdf371cdb4f8d63f59a307c890d3d",
+    "step": 5,
+    "status": "in_progress",
+    "logs": "404 BlobNotFound",
+    "artifact": "none at read",
+    "change": "unchanged fixture staged in disposable checkout, Cargo-managed integration test instead of manual rustc extern linkage"
+  },
+  "remaining": {
+    "pr274": "current combo efe65f06fcf1a2592e7a7c227d102970a945e65d lacks latest L1 parent; R219 request historical 58b8e6bd23b877db26577218b3b406ea438904c8 requires review supersession, no retirement/TLB evidence",
+    "pr250": "combo f881eb61de2690944ef787faeeb2774177acc524 includes latest L1; old CI cannot prove new combination, shared AP files",
+    "ipc": "two holds: #278 shared runner and Console bounds",
+    "gates": "G0 REVIEW_PENDING G1 NOT_READY G2 G3 G4-QEMU G5-ARCH NOT_RUN"
+  },
+  "limits": [
+    "all fourteen specialist peek calls executed; some reports truncated and full queue not verified",
+    "no public writes",
+    "no formal verdict or automation configuration changes",
+    "L1 protection detail endpoint HTTP400",
+    "no complete DOCX or schema fixture suite"
+  ],
+  "audit": "two local independent archive audits exit 0; no local Guest rerun"
+}
