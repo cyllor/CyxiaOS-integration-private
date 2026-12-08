@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R241-IPC-SCM-STAGE-IDENTITY-EXACT-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "head_sha": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+  "checkout_sha": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+  "source_tree_sha": "cf000a4cb4601f57aaa7611306e49225296849e6",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 §8.5 IPC completion custody (auxiliary evidence only)",
+    "F15 §11.9 exact evidence identity; no false PASS"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/marker_fixture.py",
+      "bytes": 3143,
+      "sha256": "5365c9bf202f18bc6d5ad58e9d15f7045d1c5b83d1b3044691054ac673ff5931"
+    },
+    {
+      "path": "inputs/r233.patch",
+      "bytes": 22070,
+      "sha256": "8d18b5b31019eb78c2e6d8dea3fb93ed367e46ac439f292854b12c4ccc57eefd"
+    },
+    {
+      "path": "inputs/r240-original.log",
+      "bytes": 3494,
+      "sha256": "ac832c0030229142ef247d0ee0a6c7423e9ca077d1fe55258f51bcf4836ef664"
+    },
+    {
+      "path": "inputs/reconstruct_and_check.py",
+      "bytes": 2259,
+      "sha256": "14c29057015acfbeafba96da3c45f70cdee54217a99612ab29acc92cc5e51610"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "SCM-STAGE-IDENTITY-EXACT",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/reconstruct_and_check.py",
+        "source-checkout"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "isolated-python-synthetic-serial",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 30,
+      "assertions": [
+        "Deduplicate against existing or in-flight negative marker validation; R240 original log is historical; R239 combined positive Guest run is not this negative test.",
+        "Use exact checkout and immutable R233 patch only in temporary directory; expected applied blobs match the runner and test in R239 combined candidate; validate SCM CHECKS from original entry.",
+        "Exact complete unique ordered records accepted; missing, PASSING suffix, duplicated, reordered and NOT_SCM_PROBE prefix rejected.",
+        "Fixed SCM probe diagnostic only; no generic order contract, product failure or formal verdict. Preserve stdout and actual exit; no Guest or production patch."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
