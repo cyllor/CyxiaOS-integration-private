@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R238-IPC-CONSOLE-BOUND-EXACT-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "head_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "checkout_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "source_tree_sha": "eef0f5348c58661125833406f286b457bdbf5b7e",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 §8.5 IPC completion and bounded waiting (auxiliary evidence dependency only)",
+    "F15 §11.9 exact evidence identity; no false PASS"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/console_bound_exact.py",
+      "bytes": 3714,
+      "sha256": "80c4bd721b37669eeef0447c8f8c062dcd44b7cad1f0aca1b4961a3c36d93155"
+    },
+    {
+      "path": "inputs/r234-original.log",
+      "bytes": 1255,
+      "sha256": "83ab776363f7ad64fc72dc556f45cd27b7582c40842925b5b311fdc5deacde9f"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "CONSOLE-BOUND-EXACT",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/console_bound_exact.py",
+        "source-checkout"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "isolated-python-finite-synthetic-console",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 30,
+      "assertions": [
+        "Coordinator: deduplicate against existing/in-flight Console bounds verification; this request is the R234 diagnostic on the exact full-source baseline, not a production patch. Prior R234 log is historical only.",
+        "Verify checkout HEAD/tree, full source Git blobs and fixture digest before execution; source mismatch is not a product FAIL.",
+        "Normal small capture is accepted; 80 finite 64 KiB chunks must be rejected without either capture file or buffer exceeding 4 MiB.",
+        "READY observed before the synthetic 1 s deadline is accepted; READY completed at 1.2 s and missing READY at 1.2 s must time out.",
+        "Strict capture ceiling and deadline are proposed diagnostic assertions, not approved product thresholds. Preserve actual stdout and exit code; do not label as Guest or formal verdict. No shared file edits or workflow trigger by specialist."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}

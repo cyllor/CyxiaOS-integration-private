@@ -1,0 +1,7 @@
+{"python": "3.13.5", "source_excerpt_sha256": "025c93844737f4cfeb3f17e97a1d2f510038525f045462204657ad6ed516987a"}
+{"assertion": "PASS", "buffer_bytes": 3, "capture_bytes": 3, "case": "small_capture_positive", "expected_max_capture_bytes": 4194304, "expected_outcome": "ACCEPT", "outcome": "ACCEPT", "recv_calls": 2, "synthetic_clock_s": 0}
+{"assertion": "FAIL", "buffer_bytes": 5242880, "capture_bytes": 5242880, "case": "finite_5MiB_continuous_capture", "expected_max_capture_bytes": 4194304, "expected_outcome": "ValueError", "outcome": "ValueError", "recv_calls": 81, "synthetic_clock_s": 0}
+{"assertion": "PASS", "buffer_bytes": 6, "capture_bytes": 6, "case": "ready_before_deadline", "deadline_s": 1, "expected_outcome": "ACCEPT", "outcome": "ACCEPT", "recv_calls": 2, "synthetic_clock_s": 0.25}
+{"assertion": "FAIL", "buffer_bytes": 6, "capture_bytes": 6, "case": "ready_after_deadline", "deadline_s": 1, "expected_outcome": "TimeoutError", "outcome": "ACCEPT", "recv_calls": 3, "synthetic_clock_s": 1.2}
+{"assertion": "PASS", "buffer_bytes": 6, "capture_bytes": 6, "case": "no_ready_after_deadline", "deadline_s": 1, "expected_outcome": "TimeoutError", "outcome": "TimeoutError", "recv_calls": 2, "synthetic_clock_s": 1.2}
+assertion_mismatches=2/5
