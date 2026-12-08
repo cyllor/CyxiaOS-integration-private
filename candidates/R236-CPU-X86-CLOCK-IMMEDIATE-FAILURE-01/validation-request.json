@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R236-CPU-X86-CLOCK-IMMEDIATE-FAILURE-01",
+  "task_id": "Automation_c08a1f7cf6ac81919737534f13fc72cd",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+  "head_sha": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+  "checkout_sha": "a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140",
+  "source_tree_sha": "cf000a4cb4601f57aaa7611306e49225296849e6",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F02 lines 157-167: measured execution, no debit from wall-clock or unverified source",
+    "F09: execution clock separate from deadline clock; failure must not create execution credit",
+    "F15: limited QEMU diagnostic evidence, not formal acceptance"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/run_immediate_failure.py",
+      "bytes": 5368,
+      "sha256": "96185ad74e45355e2858f5e658c53f8fffc0564dfade12ac944e66220303cc33"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "immediate-injected-clock-capability-rejection",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "python3 -B \"$CYX_INPUT_DIR/run_immediate_failure.py\" --backend \"$R232_ARCHIVE\" --guest \"$R233_ARCHIVE\" --firmware-dir \"$QEMU_FIRMWARE_DIR\" --output \"$OUT\" --native-lock artifacts/v016-focus-a03-a10-20261109-r9/native-session.lock"
+      ],
+      "target": "x86_64-unknown-none / GitHub Actions runner / QEMU 10.2.2",
+      "profile": "Existing R233 BSP diagnostic release, 1 vCPU, 256 MiB, MTTCG; R232 exact backend; immediate threshold 0, no rebuild",
+      "features": [
+        "selftest"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Coordinator deduplicate exact inputs including historical and in-flight runs before scheduling; reuse artifact 16165775988 (run 48054568191 attempt 1) and artifact 16168354521 (run 48064786114 attempt 1). Supply local archive paths, reviewed script directory, fresh output, and pinned firmware directory from upstream f8ed81651e61d9c2166df6121ce2af0f44f06b3e; do not expose private inputs or credentials publicly. HOLD if any immutable input unavailable.",
+        "Runner checkout remains exact R233 base a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140/tree cf000a4cb4601f57aaa7611306e49225296849e6; existing diagnostic image was built at instrumented tree e9543deb413c709e43ae4aacbd9ba909d19db69d. No new patch, no production enablement.",
+        "Reuse the verified boot and QEMU binary, original launch except relocated paths and CPU property cyxia-exec-fail-after-ns=0; require original firmware hash and shared native lease. Expect exact ten complete CRC-valid frames, one capability rejection, no clock samples, QEMU debug exit 33 and empty stderr.",
+        "Preserve full original stdout/stderr, QEMU argv, exit and timeout states, identity receipt and input digests even on failure. Immediate refusal is not proof of a late RDMSR fault, production fencing, SMP isolation, CPU debit or G4/G5/complete acceptance."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
