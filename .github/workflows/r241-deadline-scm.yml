@@ -101,30 +101,8 @@ jobs:
           start=s.index('def parallel_checks(')
           end=s.index('\ndef smithay_checks(',start)
           f=s[start:end]
-          old="""        qmp.execute('stop')
-        try:
-            registers = qmp.execute('human-monitor-command', {'command-line': 'info registers -a'})
-        finally:
-            qmp.execute('cont')
-"""
-          new="""        if time.monotonic() >= deadline:
-            raise TimeoutError('parallel observation deadline')
-        previous = getattr(qmp, 'deadline', None)
-        qmp.deadline = min(previous, deadline) if previous is not None else deadline
-        try:
-            qmp.execute('stop')
-            registers = qmp.execute('human-monitor-command', {'command-line': 'info registers -a'})
-        finally:
-            # A possibly completed stop requires a separately bounded resume.
-            qmp.deadline = time.monotonic() + 5
-            try:
-                qmp.execute('cont')
-            finally:
-                qmp.deadline = previous
-        if time.monotonic() >= deadline:
-            (output / 'parallel-last-registers.txt').write_text(registers)
-            raise TimeoutError('parallel observation deadline')
-"""
+          old="        qmp.execute('stop')\n        try:\n            registers = qmp.execute('human-monitor-command', {'command-line': 'info registers -a'})\n        finally:\n            qmp.execute('cont')\n"
+          new="        if time.monotonic() >= deadline:\n            raise TimeoutError('parallel observation deadline')\n        previous = getattr(qmp, 'deadline', None)\n        qmp.deadline = min(previous, deadline) if previous is not None else deadline\n        try:\n            qmp.execute('stop')\n            registers = qmp.execute('human-monitor-command', {'command-line': 'info registers -a'})\n        finally:\n            # A possibly completed stop requires a separately bounded resume.\n            qmp.deadline = time.monotonic() + 5\n            try:\n                qmp.execute('cont')\n            finally:\n                qmp.deadline = previous\n        if time.monotonic() >= deadline:\n            (output / 'parallel-last-registers.txt').write_text(registers)\n            raise TimeoutError('parallel observation deadline')\n"
           assert f.count(old)==1
           f=f.replace(old,new)
           old='        console.pump(); time.sleep(.005)'
@@ -136,17 +114,8 @@ jobs:
           old="  if self.deadline is not None and time.monotonic()>=deadline:raise TimeoutError('QMP response timeout')"
           assert s.count(old)==1
           s=s.replace(old,"  if time.monotonic()>=deadline:raise TimeoutError('QMP response timeout')")
-          old="""  if self.deadline is not None:
-   left=self.deadline-time.monotonic()
-   if left<=0:raise TimeoutError('QMP capture deadline')
-   self.sock.settimeout(min(5,left))
-"""
-          new="""  deadline=time.monotonic()+5
-  if self.deadline is not None:deadline=min(deadline,self.deadline)
-  left=deadline-time.monotonic()
-  if left<=0:raise TimeoutError('QMP capture deadline')
-  self.sock.settimeout(left)
-"""
+          old="  if self.deadline is not None:\n   left=self.deadline-time.monotonic()\n   if left<=0:raise TimeoutError('QMP capture deadline')\n   self.sock.settimeout(min(5,left))\n"
+          new="  deadline=time.monotonic()+5\n  if self.deadline is not None:deadline=min(deadline,self.deadline)\n  left=deadline-time.monotonic()\n  if left<=0:raise TimeoutError('QMP capture deadline')\n  self.sock.settimeout(left)\n"
           assert s.count(old)==1
           s=s.replace(old,new)
           old="self.sock.sendall(json.dumps(msg).encode()+b'\\n');deadline=time.monotonic()+5"
