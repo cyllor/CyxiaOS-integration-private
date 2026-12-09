@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R260-CPU-FUTEX-OPTIN-DIAGNOSTICS-01",
+  "task_id": "Automation_c08a1f7cf6ac81919737534f13fc72cd",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8baf0ff42aee59aa2594652dda023546937c295a",
+  "head_sha": "cadbc662ec3982f4d369f2379088a3c6668abc23",
+  "checkout_sha": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+  "source_tree_sha": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F02 unified CPU scheduling, unique owner and exit obligations",
+    "Linux compatibility proposal 0.3 section 8.4 and LA-T05 (Proposed)",
+    "F15 evidence separation; candidate host only"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/futex_diagnostics.rs",
+      "bytes": 1482,
+      "sha256": "64c9e827552fff3ac06e5bc22a0b203cda67c5732610e7b40b320fee3a458dd2"
+    },
+    {
+      "path": "inputs/run_futex_diagnostics.py",
+      "bytes": 1392,
+      "sha256": "28c491bd33ac10e04a9497c267cf406a54fd5ad9280f7feb69c415f40f716ab4"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "futex-discovery",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-posix",
+        "--features",
+        "futex-candidate",
+        "--lib",
+        "futex::tests::",
+        "--",
+        "--list"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test",
+      "features": [
+        "futex-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Exact historical PR merge checkout; do not substitute current main HEAD or candidate HEAD.",
+        "Record actual rustc/cargo 1.95.0, host target, source tree, command, exit status and full output.",
+        "Discover the 29 distinct futex module tests in the source blob 37cb403aef003ee9f2ef2cf49c9b60478efd0dda; do not count discovery as executed tests."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "futex-existing-tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-posix",
+        "--features",
+        "futex-candidate",
+        "--lib",
+        "futex::tests::"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test",
+      "features": [
+        "futex-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Execute the 29 discovered tests and report each actual result, ignored count, exit status and original log; preserve failures.",
+        "No Linux production dispatch enablement, Guest or formal verdict; do not inherit PR description's reported local success."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "futex-exit-address-generation-diagnostics",
+      "argv": [
+        "bash",
+        "-euo",
+        "pipefail",
+        "-c",
+        "python3 -B \"$CYX_INPUT_DIR/run_futex_diagnostics.py\""
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test",
+      "features": [
+        "futex-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Run only after coordinator verifies scope, exact input bytes, isolated clean checkout, and approves the diagnostic assertions; existing source remains unmodified after execution.",
+        "Old clear_child_tid obligation must not write or wake a replacement mapping merely by reusing the numeric key (candidate safety hypothesis, not a frozen ABI decision).",
+        "clear_child_tid wake of the second WAITV link must report index 1 per candidate Completion contract.",
+        "Record actual independent results and assertion failures; this is host candidate evidence only, not a production defect verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
