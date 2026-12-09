@@ -1,0 +1,73 @@
+name: R255 R71 immutable archive review
+on:
+  push:
+    branches: ['validation/r255-f12-r71-archive-review']
+permissions:
+  contents: read
+jobs:
+  archive-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9cefce7a0e59197719c781460fe9bc7069119ebb
+          path: archive-input
+          persist-credentials: false
+      - name: Bind historical source and inspect full archive without executing candidates
+        run: |
+          set -euo pipefail
+          test "$(git -C archive-input rev-parse HEAD)" = 9cefce7a0e59197719c781460fe9bc7069119ebb
+          mkdir -p review/members
+          python3 -B - <<'PY'
+          import hashlib, json, tarfile, io, subprocess
+          from pathlib import Path, PurePosixPath
+          src=Path('archive-input/evidence/R59-F12-CREDIT-SNAPSHOT-VERSION-01/r71')
+          out=Path('review')
+          digest=lambda b: hashlib.sha256(b).hexdigest()
+          raw_index=(src/'recheck-index.json').read_bytes()
+          index=json.loads(raw_index)
+          assert index['package_id']=='R59-F12-CREDIT-SNAPSHOT-VERSION-01'
+          assert index['revision_id']=='R71-F12-RECOVERY-HEADROOM-01'
+          assert index['archive_sha256']=='f3ff4f5947cee8580e8acfc5a5bf1e1864d8537f2c7fc22112fc513dc2057639'
+          assert index['archive_bytes']==20208 and len(index['parts'])==7
+          data=[]
+          for i,part in enumerate(index['parts']):
+              assert part['path']==f'primary.tar.xz.part-{i:02}'
+              p=src/part['path']
+              assert p.is_file() and not p.is_symlink()
+              b=p.read_bytes()
+              assert len(b)==part['bytes'] and digest(b)==part['sha256']
+              assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()==part['blob']
+              data.append(b)
+          archive=b''.join(data)
+          assert len(archive)==20208 and digest(archive)==index['archive_sha256']
+          (out/'primary.tar.xz').write_bytes(archive)
+          (out/'recheck-index.json').write_bytes(raw_index)
+          rows=[]; seen=set(); total=0
+          with tarfile.open(fileobj=io.BytesIO(archive),mode='r:xz') as tar:
+              for m in tar:
+                  name=PurePosixPath(m.name)
+                  assert not name.is_absolute() and '..' not in name.parts
+                  if m.isdir(): continue
+                  assert m.isfile() and name.parts and str(name) not in seen
+                  seen.add(str(name)); total+=m.size
+                  assert len(seen)<=100 and total<=64*1024*1024
+                  b=tar.extractfile(m).read()
+                  assert len(b)==m.size
+                  dest=out/'members'/name
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  with dest.open('xb') as f: f.write(b)
+                  rows.append({'path':str(name),'bytes':len(b),'sha256':digest(b)})
+          assert rows
+          receipt={'status':'ARCHIVE_INSPECTED_NOT_EXECUTED','archive_source':'9cefce7a0e59197719c781460fe9bc7069119ebb','archive_tree':subprocess.check_output(['git','-C','archive-input','rev-parse','HEAD^{tree}'],text=True).strip(),'index_sha256':digest(raw_index),'archive_sha256':digest(archive),'base_sha':index['base_sha'],'candidate_tree':index['candidate_tree'],'members':rows,'total_uncompressed_bytes':total,'product_tests':'NOT_RUN','formal_verdict':False}
+          (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r255-r71-archive-review
+          path: review/
+          if-no-files-found: error
+          retention-days: 14
