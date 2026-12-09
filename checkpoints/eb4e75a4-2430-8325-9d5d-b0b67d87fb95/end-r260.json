@@ -1,0 +1,152 @@
+{
+  "round": "R260",
+  "date": "2026-12-09",
+  "run_id": "eb4e75a4-2430-8325-9d5d-b0b67d87fb95",
+  "prior_run": "b2473174-a4c8-832e-a5ae-c675075c9ed0",
+  "last_stage": "remote readback; candidate exact checkout completed; validation running",
+  "design": {
+    "source": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "revision": "browser-port-integration-r1",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e"
+  },
+  "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+  "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+  "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+  "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+  "ledger": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "f12": {
+    "package": "R255-F12-V303-RECOVERY-HEADROOM-01",
+    "status": "activation conditions verified; private candidate only",
+    "preimages_match": 6,
+    "predecessor": "b5f44e7c3ad27dc683a58734e2fcdb0290e47087",
+    "predecessor_compare": "ahead 366 behind 0",
+    "ci": 48318158109,
+    "required_checks": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ],
+    "notes": "Only existing isolated candidate quota and root transfer scope. No public writes by specialist; no product acceptance."
+  },
+  "production_ci": {
+    "id": 48318158109,
+    "attempt": 1,
+    "jobs": [
+      148353112706,
+      148353112116,
+      148354497802,
+      148353112685
+    ],
+    "status": "success",
+    "rust": [
+      3747,
+      0,
+      1
+    ],
+    "workspace": [
+      3231,
+      0,
+      1
+    ],
+    "network_assertions": 12,
+    "network_guests": 4,
+    "network_exit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "internal_hashes": 21,
+    "qmp_pairs": 62,
+    "crc_frames": 72,
+    "artifacts": [
+      {
+        "id": 16293951846,
+        "sha256": "cadb8c98b3fed22302c47417c67ffdcd9b62427cacd005c0e9c00141ba41b3c3"
+      },
+      {
+        "id": 16293876194,
+        "sha256": "0c437f16eda85a061a532e520c2bbbac2ba4c2f08d70979bb43a9b8208567ce2"
+      },
+      {
+        "id": 16293802201,
+        "sha256": "f0ab05824caaf0701df025b08a1f5d032f5af50aadca8ba6d7b3aa1d9801c988"
+      },
+      {
+        "id": 16293272526,
+        "sha256": "aab1d1976eb1b332f5d366be03ed790917f875e41f1977ce731052e241e4adb3"
+      }
+    ],
+    "a06": "NOT_RUN formal"
+  },
+  "ipc": {
+    "package": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+    "handoff": "0bdf32b9226b0c9777906e8ac448f77c1399026d",
+    "patch_sha256": "6a377da4877a71ec0c8f48a86ea801db1a8d9ddb2c05880c2753fccfb6696d41",
+    "patch_bytes": 29940,
+    "evidence_sha256": "1e061b17474cb0a7f91cb44850c16103bd249d448c7b03e42413c3798adce07e",
+    "candidate": "c19cd7f26bfe56fd0fb3489c6a7d1a26e0c79fd0",
+    "tree": "7886c62363c54c69ded0830b208d2670a125dd24",
+    "workflow_commit": "11196ed97dd280c91aa299fb18fbcf6257b53b8f",
+    "run": 48331760782,
+    "attempt": 1,
+    "job": 148401891035,
+    "step4": "success",
+    "step5": "in_progress",
+    "step6_8": "pending",
+    "status": "ACCEPTED_PENDING_VALIDATION; not mergeable",
+    "pending": "shared object catalog notifications-peer-probe, all cross-caller checks, latest tree rebind; no complete Guest evidence yet"
+  },
+  "pr293": {
+    "head": "cadbc662ec3982f4d369f2379088a3c6668abc23",
+    "test_commit": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+    "red": [
+      {
+        "run": 48317203999,
+        "job": 148349698644,
+        "step": 4,
+        "error": "browser_self_test_failed: tracking_control: browser_historical_evidence_rebound"
+      },
+      {
+        "run": 48317203989,
+        "job": 148349699154,
+        "step": 3,
+        "error": "Native reference changed: crates/kernel-core/src/security/linux_vm.rs (3 errors)"
+      }
+    ],
+    "development_ci": 48317204766,
+    "status": "HOLD"
+  },
+  "historical_failures_retained": [
+    "UART 14.636672 ms >10 ms; root cause UNKNOWN",
+    "R164",
+    "R246"
+  ],
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "full 14 specialist candidate consumption incomplete, reports partly truncated",
+    "full design Word not read",
+    "R141 historical base and H03 revision still open",
+    "no new Guest completed, no formal proof upgrade",
+    "START checkpoint not persisted separately",
+    "IPC old authorized base exact validation, current head revalidation needed"
+  ],
+  "next": [
+    "follow 48331760782 without duplicate trigger",
+    "review IPC raw results and shared-object/native caller regression",
+    "F12 receive exact current RED/GREEN",
+    "review PR293 historical design binding without weakening guards",
+    "AP dynamic retirement, generation ACK, #250 execution accounting"
+  ]
+}
