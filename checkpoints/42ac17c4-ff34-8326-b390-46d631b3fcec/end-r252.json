@@ -1,0 +1,133 @@
+{
+  "round": "R252",
+  "run_id": "42ac17c4-ff34-8326-b390-46d631b3fcec",
+  "previous_result": "4eb5bc5b-14fc-832f-9116-01ec66ff23d8",
+  "status": "PARTIAL_END",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "tree": "80a7a2a7e7244629b60f6aaa2961f32a234bcd38",
+    "design_tree": "61dd90dafb32bdd79c43da9cbba892b0d0625c3d",
+    "revision": "browser-port-integration-r1",
+    "manifest_sha256": "85f475c1ed95706119d6729567303cb7c750b97a8e246ed72d86ceb474eaf457",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "dispatch": {
+    "old_blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "pr": 286,
+    "head": "864ed3a8184556fdf51121f3a714b695d9b765e6",
+    "blob": "0b2a3542a4a84cbe19c53d7095f3ac0a9ec828b9",
+    "test_commit": "f3a0c119c36f8a6c3eb97f5638dbd0c6a86ef9ec",
+    "test_tree": "49ea64bd80c2c0e0c099af6fe9f52dbd8bb213ec",
+    "prior_packages": 92,
+    "prior_edges": 69,
+    "candidate_packages": 93,
+    "candidate_edges": 70,
+    "old_active_parked": 5,
+    "successor": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+    "activation": "NOT_EFFECTIVE; pending standard CI and merged public ledger and effective private versioned schema and dependency/authority checks",
+    "ci": {
+      "run": 48256500736,
+      "attempt": 1,
+      "status": "in_progress",
+      "native_job": 148139448267,
+      "native_artifact": 16261750538,
+      "host_job": 148139448259,
+      "reference_job": 148140429996,
+      "app_net_job": 148139447782
+    }
+  },
+  "private_schema": {
+    "pr": 4,
+    "head": "2c5fd00a86e83dc6e2b73cdc0e54a4e2393ab4d3",
+    "tree": "90b0800ca14e7ae3b825188544ef9de09aae9f36",
+    "status": "DRAFT_NOT_EFFECTIVE",
+    "local_structural_cases": 30,
+    "local_exit": 0
+  },
+  "existing_ci": {
+    "run": 48251982206,
+    "attempt": 1,
+    "status": "success",
+    "host_job": 148124341057,
+    "rust_pass": 3674,
+    "rust_fail": 0,
+    "rust_ignored": 1,
+    "native_job": 148124340702,
+    "app_net_job": 148124341261,
+    "reference_job": 148125449224,
+    "app_net_reported_assertions": 12,
+    "app_net_guest_scenarios": 4,
+    "guest_related_assertions": 11,
+    "build_rejection_assertions": 1
+  },
+  "chromium": {
+    "run": 48251982348,
+    "attempt": 1,
+    "status": "failure",
+    "job": 148124340926,
+    "step": 3,
+    "exit": 1,
+    "tests": 102,
+    "errors": 3,
+    "error": "LayoutError: Native reference changed: kernel/Cargo.toml",
+    "remaining_steps": "4–12 skipped; native-window and native-build jobs success; no digest bypass"
+  },
+  "artifacts": [
+    {
+      "id": 16259063813,
+      "sha256": "3067c81ad8de5a36323eff3b65a2c12ac994b0ed18c33b98ec5722a5f40ef5d2"
+    },
+    {
+      "id": 16259891776,
+      "sha256": "4500e7d0d3910f6991d1e88b6e94933cf9cd3f83fe0d3a773eff5c11ae7b8e5d"
+    },
+    {
+      "id": 16259196481,
+      "sha256": "fbf094c02e88ba795c0b45e03fd7d8cfe70def9adc0e3146caeffae661184ef1"
+    },
+    {
+      "id": 16258667910,
+      "sha256": "235eec9d87658b2719a86aa168ed77c67241b92a091a914d8a588d4078b73f26"
+    },
+    {
+      "id": 16261750538,
+      "sha256": "3789db79daba98419b2b8643ce7dfbe714772674c5b5d3239db4d14af7e2541a"
+    }
+  ],
+  "local_audit": {
+    "exit": 0,
+    "zip_count": 5,
+    "zip_members": 178,
+    "app_net_internal_hashes": 21
+  },
+  "formal": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "full design package and Word not independently reviewed",
+    "specialist reports queried; full private candidate bytes and queue age incomplete",
+    "public branch protection detail HTTP 403; private rulesets HTTP 403",
+    "START checkpoint not persisted",
+    "reference and Chromium native-window/build artifacts not independently downloaded",
+    "no new production patch or Guest claim",
+    "no #274 migration or retirement implementation"
+  ],
+  "next": [
+    "consume PR286 actual current CI, recheck base and private schema before activation",
+    "review Chromium exact reference dependencies and required source rebinding; do not bypass hash check",
+    "migrate #274 against V303 independently after shared workflow ownership review; no inherited verdict",
+    "verify IPC current candidate and full adjacent cases",
+    "rebind R164/R157 after authority/dependency closure"
+  ]
+}
