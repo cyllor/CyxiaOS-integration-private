@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R243-PHYS-ANON-SLOT-CUSTODY-EXACT-HOST-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "head_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "checkout_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "source_tree_sha": "eef0f5348c58661125833406f286b457bdbf5b7e",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F03 section 9.1 and SEC-M14: exact original physical custody; UNKNOWN must not become free",
+    "F03 sections 9.1C/9.1D: separate access-stop evidence, reference retirement and physical reuse",
+    "F15 section 11.9: distinguish host component diagnosis from native/physical proof"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R164-PHYS-V302-ANON-REVOKE-CUSTODY-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/probe.py",
+      "bytes": 6907,
+      "sha256": "672dc10cdb76fcb2eb62672bc8287bb47a5abdc57256199b38f668db605bdb3c"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "anon-slot-custody-exact-host",
+      "argv": [
+        "python3",
+        "-B",
+        "../handoff/candidates/R243-PHYS-ANON-SLOT-CUSTODY-EXACT-HOST-01/inputs/probe.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Cargo test; full-os; Rust/Cargo 1.95.0; single test thread; RUST_MIN_STACK=8388608; host only",
+      "features": [
+        "full-os"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 360,
+      "assertions": [
+        "Coordinator review and deduplicate before execution; direct checkout base/head/checkout and tree must equal request; locked 1.95.0 and locked cached dependencies; no source or workflow modifications by this specialist.",
+        "Run unchanged existing probe in an isolated clean product checkout, with handoff mounted at ../handoff. Preserve exact probe bytes, generated fixture digest, actual Cargo argv, full output and exit code, and final tracked/untracked state. Fixture creates and removes a single untracked integration test; no product patch.",
+        "Successful release control must leave VM used=0, one mock grant receipt, no held mock frame and no allocation record. Pre-effect check failure must preserve 3 VM slots and original handles with zero receipts.",
+        "Inject release failure at each of 3 positions. Preserve allocation record, no false receipt, and reachability of all still-held original mock handles after direct next-stage allocation. Log each position, VM use, retry result, old/new VA and missing identities; retain any real assertion failure.",
+        "Real Vm plus exact extracted Heap::unmap_slot_with_revoke and HeapBacking::stage bodies; pool, frame handles, PTE, revoke, grant and AI are test doubles. Direct next_stage is not proof of normal production entry reachability; no begin/zero/finish phase-specific injection, teardown, DMA, real TLB, physical PFN or hardware proof. No activation of R164, G1 or formal acceptance."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
