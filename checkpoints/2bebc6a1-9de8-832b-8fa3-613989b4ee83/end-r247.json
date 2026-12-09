@@ -1,0 +1,200 @@
+{
+  "round": "R247",
+  "run_id": "2bebc6a1-9de8-832b-8fa3-613989b4ee83",
+  "previous_run": "02fe8b3c-1fb8-8320-b6f9-4781fa28ce59",
+  "stage": "END",
+  "last_verified_remote_completion": "2026-12-09T03:05:52Z",
+  "design": {
+    "active": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "pending": "681a26b97527348e60e53641caaa1c49514678b3",
+    "pending_error": "HTTP 422 no commit found",
+    "read_markdown": [
+      "F07",
+      "F13",
+      "F15"
+    ],
+    "docx_complete": false
+  },
+  "heads": {
+    "L1": "531181e1eae15bb516cb6cf35646daeb602aec76",
+    "L1_tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "packages": 92,
+    "dag_edges": 69,
+    "updated": false
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_total": 15,
+    "latest_completed": 13,
+    "latest_in_progress": 1,
+    "full_candidate_review": false
+  },
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "new_runs": [
+    {
+      "id": 48217885835,
+      "attempt": 1,
+      "workflow": "948651044f98de37c8640caa752ced9b97b1884d",
+      "job": 148010299530,
+      "step": 6,
+      "source": "fea0fce4838f15a4d2968e1014ee5c92605f7069",
+      "tree": "ef9038c54775a3311b259189a4bf4c2c02fe4b90",
+      "overlay": "689b0c53c3fd21d9d6ff749c1fcaf89b43f28b06",
+      "request": "R246-NET-PR272-ACCEPTED-RESET-COMPLETION-PROBE-01",
+      "request_commit": "7875ea51eabbdbd752565fa831a5e1d59457c3da",
+      "request_blob": "3945b89e815354c348bb477e62ab7bf8dfa6955f",
+      "fixture_sha256": "c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750",
+      "command": "timeout --kill-after=5s 600 env RUSTUP_TOOLCHAIN=1.95.0 CARGO_NET_OFFLINE=true cargo test --locked --offline -p cyxia-net-transport --features tls --test r246_app_net_completion_probe -- r246_ --nocapture --test-threads=1",
+      "exit": 101,
+      "passed": 1,
+      "failed": 1,
+      "artifact": 16243658973,
+      "sha256": "6daba17fa6e1308bf4aaf2c732bfab89f9ee55641da46ceeb67c173d5b19b1d2",
+      "raw_log_chars": 53692,
+      "observation": "hold=true accepted_resets=1 pending_resets=1 queries=0 before=Free admission=Ok(ConnId(256)) after=Listening",
+      "proof_class": "HOST_DIAGNOSTIC",
+      "formal_verdict": false,
+      "current_pr272": {
+        "head": "e0504e6708be489eabde65a1530e5ebf229835ee",
+        "merge": "3b8101cbdfd5d92bdfb25858e36f702ad19dad2b",
+        "tree": "61ae9d10485f08df4e494e638ef71a9becd9c1d7",
+        "tcp_set_blob": "8880216bc059459cff47371d76d4285cf59dfe10",
+        "backend_blob": "113d505f7997ae8d4b6bc8e46f00d0ab330ca351",
+        "same_direct_preimages": true,
+        "new_tree_run": "NOT_RUN"
+      },
+      "next": "Coordinate exact current candidate, device completion ownership and release proof; no merge or global tx gate assumption."
+    },
+    {
+      "id": 48218114765,
+      "attempt": 1,
+      "workflow": "73fd4d51dbf6145bd6b67cef9d9e75ba4fbfb60f",
+      "request": "F13-R54-6C3899FC-AUDIT-CUSTODY-HOST-01",
+      "request_commit": "006e4278699d8f7b40ae4dceebbc1b27ffdf57e7",
+      "command": "PYTHONPATH=tools timeout --kill-after=5s 1800 python3 -B -m unittest -v tools.test_v0301_volatile_audit_custody",
+      "jobs": [
+        {
+          "id": 148011058415,
+          "step": 6,
+          "source": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+          "tree": "04ede22f0c69dce07ea69b1fbb858858ecb50cd1",
+          "exit": 0,
+          "passed": 4,
+          "artifact": 16244391551,
+          "sha256": "7ed66b95bd704df386cd21c5e76532d471f552727f2ed7014d1595ff1241f36f"
+        },
+        {
+          "id": 148011058082,
+          "step": 6,
+          "source": "531181e1eae15bb516cb6cf35646daeb602aec76",
+          "tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+          "exit": 0,
+          "passed": 4,
+          "artifact": 16244401525,
+          "sha256": "99f4f6c053f7236816b872af31dde8b729f59b9efb75bff23cefae3e764be35c"
+        }
+      ],
+      "scope": "HOST_TEST; four unique tests across two trees, six ACK permutations each; no native consumer takeover claim"
+    }
+  ],
+  "completed_prior_runs": [
+    {
+      "id": 48209499813,
+      "attempt": 1,
+      "source": "531181e1eae15bb516cb6cf35646daeb602aec76",
+      "tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+      "jobs": [
+        {
+          "id": 147981811028,
+          "artifact": 16240387224,
+          "sha256": "20b40bf6f073c20ceebebe7b2458d3b4442f381f0207a50f91a7fcb254b8c0e9"
+        },
+        {
+          "id": 147981811405,
+          "artifact": 16239593914,
+          "sha256": "463c52517f8d62bca1b457b0513d47aa66421734f64336080b53630ffb545bb9"
+        },
+        {
+          "id": 147982871226,
+          "artifact": 16239254074,
+          "sha256": "5de6147b49a0ad1617d14f3822b7464407ca5f23d752cbb01350e607dffe83bd"
+        }
+      ],
+      "rust_passed": 3359,
+      "rust_ignored": 1,
+      "python_passed": 489,
+      "workspace_subset": 2847,
+      "elf_matches": 9,
+      "a06_manifest_matches": 1709,
+      "storage_digest_matches": 86,
+      "a06_formal": false
+    },
+    {
+      "id": 48209216665,
+      "attempt": 1,
+      "job": 147980854737,
+      "step": 9,
+      "source": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+      "tree": "f881eb61de2690944ef787faeeb2774177acc524",
+      "artifact": 16239229431,
+      "sha256": "6e697ff7f2af247e952be7c3c843ff1197050f1e9c4c6805ae06a25ec64d5268",
+      "exit": 0,
+      "qemu_exit": 0,
+      "image_reused": true,
+      "guest_boots": 1,
+      "phases": 3,
+      "int80": 58,
+      "user_return_attempts": 63,
+      "qmp_pairs": 29,
+      "address_multiset_matches": 56,
+      "scope": "Diagnostic QEMU DEBUG_PCALL; not production retirement or full native acceptance"
+    }
+  ],
+  "local": {
+    "scripts": [
+      "audit.py",
+      "audit_host.py"
+    ],
+    "exit": [
+      0,
+      0
+    ],
+    "qemu_restarted": false,
+    "archives_checked": 8,
+    "members_checked": 501
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "No public changes this round",
+    "No new Guest triggered; prior HAL and postmerge CI completed; #274 dynamic retirement and CPU generation ACK still NOT_RUN",
+    "L1 branch protection read HTTP400 invalid path; rulesets read",
+    "START checkpoint not persisted at start",
+    "All specialist candidate bytes, queue ages and DOCX not fully checked",
+    "R164/#260/#278 authority conflict remains",
+    "F13 R54 run evidence retained; shared persistent workflow integration not yet done"
+  ],
+  "next": [
+    "R54 permanent standard CI coverage after review",
+    "PR272 current-tree completion custody correction under exact authority",
+    "PR274 current combination retirement and generation-bound TLB proof",
+    "PR278 current combined tree and IPC coordination",
+    "R164/#260 custody repair with valid dispatch",
+    "PR250 unique execution accounting"
+  ]
+}
