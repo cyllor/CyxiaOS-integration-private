@@ -1,0 +1,194 @@
+{
+  "round": "R258",
+  "stage": "END",
+  "run_id": "26418880-5e54-8323-8b11-41a2d7ac5292",
+  "prior_run_id": "0beaa583-c338-832c-ad5f-bff99ee2bcb9",
+  "date_utc": "2026-12-09",
+  "main": {
+    "before": "6b5929c0ede2c573b70de3efd02846cd51f2a0b2",
+    "head": "8baf0ff42aee59aa2594652dda023546937c295a",
+    "tree": "c66315afebe84436323cea5242f4bef5cd59d23f",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "design_revision": "browser-port-integration-r1",
+    "ledger_blob": "b9a30a5754b8bc0bf6ef88e2ff02cdd1a4f8c05e",
+    "packages": 93,
+    "edges": 70
+  },
+  "historical": {
+    "V302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "L1_new": 1,
+  "L2_new": 0,
+  "L3_new": 0,
+  "pr292": {
+    "state": "MERGED",
+    "head": "29a4c3bbda012a860693ef9212d92c443f3caad1",
+    "tested_merge": "a56e0d5447f7a3d0e82d66a38b514f82ddf49148",
+    "tree": "c66315afebe84436323cea5242f4bef5cd59d23f",
+    "merge": "8baf0ff42aee59aa2594652dda023546937c295a",
+    "run": 48297411499,
+    "attempt": 1,
+    "jobs": [
+      148280377608,
+      148280377906,
+      148281766725,
+      148280377856
+    ],
+    "required_contexts": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ],
+    "appnet": "12/12; 4 guest; prior evidence",
+    "artifacts": [
+      {
+        "id": 16280312657,
+        "sha256": "ee8116da3b3bcec536187df0301ad0bc915f858da7e14f9aad204faeacbe7342"
+      },
+      {
+        "id": 16280274076,
+        "sha256": "77856cdd06337310edd68271a46b4d2a2262162e9decd62d2f2d10b2599afac0"
+      },
+      {
+        "id": 16282425586,
+        "sha256": "9b5deb5fc500dbc511c321627cdeb939658a807ea7ce06ab38ecef0f73cff357"
+      },
+      {
+        "id": 16280564380,
+        "sha256": "3f831cffdfec3f19009d6536d520b6af1a09cb1ac76faca1efe34dc60dd242ce"
+      }
+    ],
+    "postmerge_run": 48309005575,
+    "postmerge_status": "IN_PROGRESS; native-builds SUCCESS",
+    "scope": "test and workflow only; Chromium path filter not applicable, historic UART FAIL remains"
+  },
+  "uart": {
+    "prior_pass": {
+      "run": 48296019124,
+      "job": 148275498682,
+      "artifact": 16281710344,
+      "sha256": "eef10cc8ca6262051883724a6d9254cba01c2de3ca615d12eba5d404068fb043",
+      "ms": 0.420288
+    },
+    "prior_fail": {
+      "run": 48297370872,
+      "job": 148280229931,
+      "step": 5,
+      "exit": 1,
+      "artifact": 16281931114,
+      "sha256": "ea178970d38816bcdb77fcb9927c3c58b23bd3059d8fa45be7a1c02e475b2cb2",
+      "ms": 14.636672,
+      "bytes_written": 0,
+      "status": "FAIL retained"
+    },
+    "identical_elfs": 7,
+    "prior_common_tree": "7d1463ba8f76483a7a5e7cbec92f0dccf044a60f",
+    "elf_sha256": "bdbf9745091010f7c37ba3dd1b272b2eabab709c90cdd598e4b95bc02546d9b9",
+    "new": {
+      "run": 48308043337,
+      "attempt": 1,
+      "job": 148317517402,
+      "step": 5,
+      "workflow": "b69865b715c1124a62209214d9d3830039926c75",
+      "artifact": 16285843359,
+      "sha256": "1654d92f35573dabaf68a9a3d815d3743e16aabd5561cfd39ff5c580c6025cdd",
+      "qemu_source": "f8ed81651e61d9c2166df6121ce2af0f44f06b3e",
+      "qemu_sha256": "5b6d9aff37641c12a7cf556ce7182e045785fa81057a5a4635a5031703c61be1",
+      "arms": [
+        [
+          "A1",
+          0,
+          0.411168
+        ],
+        [
+          "B1",
+          100.079816,
+          0.431536
+        ],
+        [
+          "B2",
+          100.077222,
+          0.412976
+        ],
+        [
+          "A2",
+          0,
+          0.418544
+        ]
+      ],
+      "all_four_guest_exit": 0,
+      "all_written": 55,
+      "step_exit": 0,
+      "formal_verdict": false
+    },
+    "root_cause": "UNKNOWN; controlled contrast does not reproduce failure; no threshold change"
+  },
+  "r232": {
+    "request": "R232-FS-PR271-FAILED-SEED-COLD-REOPEN-VALIDATION-01",
+    "request_commit": "4332370cb721d836120965f7a5b2def6e91fa6c7",
+    "request_input_sha256": "620ddcdc94078e7178be7244c92994d9121691f4d4be362f98b3bae291e4c75d",
+    "checkout": "943c29337be7d78a7760ff3a17453ac4988bd771",
+    "tree": "8cca3fbd714098187b797f539c7858ec807e60f1",
+    "prior_run": 48101120047,
+    "attempt": 1,
+    "job": 147600400208,
+    "step": 8,
+    "artifact": 16185134460,
+    "sha256": "901b856f011d6e1015e3bab2847f57afcc2b90518a2365634a88b02d6a7f850d",
+    "seed_artifact": 16166441324,
+    "seed_sha256": "bcc42e24bcc5ca12c4808791bb0470e2de9129450aa8d92d648fadead6555964",
+    "media_sha256": "07ada2fa58d2728a52e6da02607df23f71bee2cd81136f1029f16941dbc0b6e7",
+    "reuse_exit": 1,
+    "rebuild_byte_identical": true,
+    "guest_exit": 0,
+    "raw_observation": "STORAGE_EMPTY BOOTSTRAP; cat /cdcf-state error: NotFound; two reads, zero writes/flush/failures; identical media",
+    "status": "historical request observed PASS, no new launch; original two producer FAIL and FLUSH UNKNOWN retained",
+    "formal_verdict": false
+  },
+  "pr290": {
+    "state": "PROPOSED_NOT_MERGED",
+    "prior_head": "585bfa521ace241ed316a80ce587f8a6f71e9ffe",
+    "prior_failed_run": 48288473103,
+    "head": "ca3c5839b29ddc0d292b90588ee5464cf43b4994",
+    "base": "8baf0ff42aee59aa2594652dda023546937c295a",
+    "tested_merge": "1b77b0796f78025b5e2eec1f503fb611691443a6",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "run": 48309865645,
+    "attempt": 1,
+    "ci": "IN_PROGRESS",
+    "package": "R255-F12-V303-RECOVERY-HEADROOM-01",
+    "new_authority": false,
+    "scope": "existing three-file gated headroom; #291 PageRequestLedger and exact completion identity preserved; additional read-only atomic_admission regression; current RED required before repair"
+  },
+  "specialists": {
+    "queried": 14,
+    "completed": 13,
+    "static_in_progress": true,
+    "full_candidate_bytes_all": false
+  },
+  "limitations": [
+    "branch protection detail HTTP403; actual branch summary contexts read",
+    "no formal upgrade, no full DOCX or full candidate queue age",
+    "START persistent checkpoint not written",
+    "no local product Rust/QEMU run",
+    "prior audit typo corrected before final exit0"
+  ],
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "next": [
+    "finish postmerge #292 run 48309005575",
+    "finish #290 CI and review before activation",
+    "UART keep historical FAIL; separate clock/host scheduling/FIFO diagnosis",
+    "IPC exact candidate bytes and current run",
+    "AP dynamic retirement and CPU generation ACK remain NOT_RUN"
+  ]
+}
