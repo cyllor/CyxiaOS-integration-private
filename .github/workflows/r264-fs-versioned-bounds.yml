@@ -1,0 +1,165 @@
+name: R264 versioned snapshot capacity independent host diagnostic
+on:
+  push:
+    branches: ['validation/r264-fs-versioned-bounds']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  RUST_MIN_STACK: '16777216'
+jobs:
+  versioned-bound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e4b3e6fe4312ca62be312966eca81dadcffadf99
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and inject test-only independent wire vectors
+        run: |
+          set -euo pipefail
+          o=../evidence
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = e4b3e6fe4312ca62be312966eca81dadcffadf99
+          test "$(git rev-parse HEAD^{tree})" = b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d
+          p=crates/ai-fs/src/checkpoint.rs
+          test "$(git hash-object "$p")" = 0977cb47b9e8e7e9768cd076e8b0d6fee55cc255
+          test -z "$(git status --porcelain)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          cat > "$o/fixture.rs" <<'RS'
+          #[cfg(all(test, feature = "full-os"))]
+          mod r264_versioned_bound {
+              use super::*;
+              extern crate std;
+              use self::std::vec;
+              use self::std::vec::Vec;
+              // Independent wire-format constants, not derived from MAX_BYTES.
+              fn image(version: u32, oversize: bool) -> Vec<u8> {
+                  let (header, record) = if version == 3 { (48, 120) } else { (32, 112) };
+                  let count = if oversize { 33usize } else { 128usize };
+                  let mut data = vec![0u8; header];
+                  data[..8].copy_from_slice(b"CYXRAM01");
+                  data[8..12].copy_from_slice(&version.to_le_bytes());
+                  data[12..16].copy_from_slice(&(count as u32).to_le_bytes());
+                  data[16..24].copy_from_slice(&(count as u64).to_le_bytes());
+                  if version == 3 {
+                      data[24..28].copy_from_slice(&1u32.to_le_bytes());
+                      data[28..32].copy_from_slice(&2u32.to_le_bytes());
+                      data[32..34].copy_from_slice(&0o750u16.to_le_bytes());
+                  }
+                  for i in 0..count {
+                      let at = data.len();
+                      let symlink = !oversize && version == 2 && i == 0;
+                      let len = if oversize { 8192usize } else if symlink { 2 } else if version == 2 && i == 1 { 4094 } else { 2048 };
+                      data.resize(at + record + len, 0);
+                      data[at] = if symlink { 3 } else { 1 };
+                      data[at + 1] = 3;
+                      let mode = if symlink { 0o777u16 } else { 0o600u16 };
+                      data[at + 2..at + 4].copy_from_slice(&mode.to_le_bytes());
+                      data[at + 4..at + 12].copy_from_slice(&(i as u64 + 1).to_le_bytes());
+                      data[at + 12..at + 16].copy_from_slice(&(len as u32).to_le_bytes());
+                      data[at + 16..at + 19].copy_from_slice(&[b'/', b'a' + (i / 26) as u8, b'a' + (i % 26) as u8]);
+                      if version == 3 {
+                          data[at + 112..at + 116].copy_from_slice(&1u32.to_le_bytes());
+                          data[at + 116..at + 120].copy_from_slice(&2u32.to_le_bytes());
+                      }
+                      if symlink { data[at + record..].copy_from_slice(b"/x"); }
+                      else { data[at + record..].fill(0x5a); }
+                  }
+                  data
+              }
+              fn valid(version: u32, expected: usize) {
+                  assert_eq!((NODES, FILE_BYTES, RETAINED_BYTES), (128, 8192, 262144));
+                  assert_eq!((HEADER, RECORD, OWNED_HEADER, OWNED_RECORD), (32, 112, 48, 120));
+                  assert_eq!(MAX_BYTES, 277552);
+                  assert!(expected <= 392704);
+                  let bytes = image(version, false);
+                  assert_eq!(bytes.len(), expected);
+                  let mut fs = FileSystem::new();
+                  fs.restore_snapshot(&bytes).unwrap();
+                  assert_eq!(fs.status().nodes, 128);
+                  assert_eq!(fs.status().bytes, 262144);
+                  let mut short = vec![0xa5; expected - 1];
+                  assert_eq!(fs.write_snapshot(&mut short), Err(Error::TooLarge));
+                  assert!(short.iter().all(|b| *b == 0xa5));
+                  let mut out = vec![0xa5; expected + 1];
+                  assert_eq!(fs.write_snapshot(&mut out), Ok(expected));
+                  assert_eq!(&out[..expected], bytes.as_slice());
+                  assert_eq!(out[expected], 0xa5);
+              }
+              fn invalid(version: u32) {
+                  let bytes = image(version, true);
+                  assert!(bytes.len() < MAX_BYTES);
+                  assert_eq!(33 * 8192, 270336);
+                  let mut fs = FileSystem::new();
+                  assert_eq!(fs.restore_snapshot(&bytes), Err(Error::InvalidPath));
+                  assert_eq!(fs.status().nodes, 0);
+                  assert_eq!(fs.status().bytes, 0);
+                  assert_eq!(fs.status().revision, 1);
+                  assert_eq!(fs.change_sequence(), 0);
+                  assert_eq!(fs.snapshot_generation(), None);
+                  assert_eq!((fs.root_uid, fs.root_gid, fs.root_mode), (0, 0, 0o755));
+              }
+              #[test] fn r264_v1_exact() { valid(1, 276512); }
+              #[test] fn r264_v2_exact() { valid(2, 276512); }
+              #[test] fn r264_v3_exact() { valid(3, 277552); }
+              #[test] fn r264_v1_aggregate_reject() { invalid(1); }
+              #[test] fn r264_v2_aggregate_reject() { invalid(2); }
+              #[test] fn r264_v3_aggregate_reject() { invalid(3); }
+          }
+          RS
+          cat "$o/fixture.rs" >> "$p"
+          git diff -- "$p" > "$o/fixture.patch"
+          git add "$p"
+          git write-tree > "$o/test-tree.txt"
+          git hash-object "$p" > "$o/test-blob.txt"
+          (cd "$o" && sha256sum fixture.rs fixture.patch > inputs.sha256)
+      - name: Prepare pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Execute versioned bounds separately from retained historical RED
+        run: |
+          set -euo pipefail
+          o=../evidence
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r264-fs-target"
+          cmd=(cargo +1.95.0 test --locked --offline -p cyxia-ai-fs --features full-os --target x86_64-unknown-linux-gnu --lib r264_versioned_bound::)
+          printf '%q ' "${cmd[@]}" -- --nocapture --test-threads=1 > "$o/command.txt"
+          printf '\nRUST_MIN_STACK=%s\n' "$RUST_MIN_STACK" >> "$o/command.txt"
+          set +e
+          "${cmd[@]}" -- --list > "$o/discovery.log" 2>&1
+          d=$?
+          printf '%s\n' "$d" > "$o/discovery.exit"
+          cat "$o/discovery.log"
+          if [ "$d" = 0 ] && [ "$(grep -Ec ': test$' "$o/discovery.log")" = 6 ]; then
+            "${cmd[@]}" -- --nocapture --test-threads=1 > "$o/tests.log" 2>&1
+            rc=$?
+            printf '%s\n' "$rc" > "$o/tests.exit"
+            cat "$o/tests.log"
+          else
+            rc=1
+            echo NOT_RUN > "$o/tests.status"
+          fi
+          set -e
+          git restore --staged --worktree crates/ai-fs/src/checkpoint.rs
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          test -z "$(git status --porcelain)"
+          (cd "$o" && sha256sum *.txt *.log *.exit > results.sha256)
+          test "$rc" = 0
+          grep -Fq 'test result: ok. 6 passed; 0 failed; 0 ignored;' "$o/tests.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r264-fs-versioned-bounds
+          path: evidence/
+          retention-days: 7
