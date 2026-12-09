@@ -1,0 +1,294 @@
+name: R255 PR289 AP direct-permission denial
+
+on:
+  push:
+    branches: ['validation/r255-pr289-ap-mutator']
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  active-roots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e2202fc4ae656f86f2e23890b1c029b1dba6010d
+          persist-credentials: false
+      - name: Bind exact candidate and prepare pinned toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e2202fc4ae656f86f2e23890b1c029b1dba6010d
+          test "$(git rev-parse HEAD^{tree})" = 271984c6be3964b57aea100e35772de823605197
+          mkdir -p artifacts/v0302-registers
+          git rev-parse HEAD HEAD^{tree} > artifacts/v0302-registers/source.txt
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustup target add x86_64-unknown-none
+          rustc -vV > artifacts/v0302-registers/rustc.txt
+          cargo -V > artifacts/v0302-registers/cargo.txt
+          cargo fetch --locked
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+      - name: Prepare isolated boot-time mutator denial probe (one fixture file)
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('kernel/src/arch/x86_64/runtime.rs')
+          raw=p.read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='69148c202a2ab1e5177282d0fc4eccfad19074da'
+          anchor=b'    .expect("high kernel tables");\n'
+          fixture=b'    assert!(matches!(unsafe { arch::kernel_space::set_direct_permissions(ap_low, true) }, Err(Error::Address)), "AP direct alias RW mutation must be denied");\n    assert!(matches!(unsafe { arch::kernel_space::set_direct_permissions(ap_low, false) }, Err(Error::Address)), "AP direct alias RO mutation must be denied");\n    log(b"R255_AP_MUTATOR_DENIED_RW_RO\\n");\n'
+          assert raw.count(anchor)==1
+          p.write_bytes(raw.replace(anchor,anchor+fixture))
+          PY
+          git add -- kernel/src/arch/x86_64/runtime.rs
+          test "$(git diff --cached --name-only)" = kernel/src/arch/x86_64/runtime.rs
+          git diff --cached --check
+          git diff --cached --binary > artifacts/v0302-registers/probe.diff
+          git write-tree > artifacts/v0302-registers/test-tree.txt
+          sha256sum artifacts/v0302-registers/probe.diff kernel/src/arch/x86_64/runtime.rs > artifacts/v0302-registers/probe.sha256
+      - name: Build exact OFF x86 candidate image
+        run: |
+          set -euo pipefail
+          out=artifacts/v0302-registers/cdcf/x86-off
+          mkdir -p "$out"
+          CYXIA_CONTROL_PLANE=off python3 -B tools/os_x86.py build --graphics --profile release --output "$out/build"
+          sha256sum "$out/build/"{boot.bin,kernel.elf,build-manifest.json} > artifacts/v0302-registers/image.sha256
+      - name: Build and bind pinned stock x86 QEMU
+        run: |
+          set -euo pipefail
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > artifacts/v0302-registers/qemu-source.txt
+          (
+            cd "$qsrc"
+            ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$GITHUB_WORKSPACE/artifacts/v0302-registers/configure.log"
+            ninja -C build qemu-system-x86_64 2>&1 | tee "$GITHUB_WORKSPACE/artifacts/v0302-registers/qemu-build.log"
+          )
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/v0302-registers/qemu-x86.sha256
+          "$qsrc/build/qemu-system-x86_64" --version > artifacts/v0302-registers/qemu-version.txt
+      - name: Collect paused x86 AP paging structures at 1024 MiB (development evidence)
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e2202fc4ae656f86f2e23890b1c029b1dba6010d
+          test "$(git rev-parse HEAD^{tree})" = 271984c6be3964b57aea100e35772de823605197
+          sha256sum -c artifacts/v0302-registers/qemu-x86.sha256
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          PYTHONPATH=tools timeout --kill-after=10s 300 python3 -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import struct
+          import subprocess
+          import time
+
+          import os_x86
+          original_launch = os_x86.launch_argv
+          def launch_1024(*args, **kwargs):
+              assert kwargs.pop('ram_mib') == 256
+              return original_launch(*args, ram_mib=1024, **kwargs)
+          os_x86.launch_argv = launch_1024
+          import x86_64 as pc
+          from native_session import DEFAULT_NATIVE_LOCK, idle_native_host, native_lease
+          from storage import create_disk
+          from verify_cdcf_pci_recovery import guest, require_pinned_qemu_version
+
+          # This is a public, disposable reference guest with a new blank test disk.
+          # Capture only paging structures, not arbitrary process or device buffers.
+          # CAPTURED is not a safety verdict or proof of TLB/retirement.
+          out = Path("artifacts/v0302-registers/ap-alias-capture").resolve()
+          out.mkdir(exist_ok=False)
+          build = Path("artifacts/v0302-registers/cdcf/x86-off/build").resolve()
+          qemu = Path(os.environ["RUNNER_TEMP"]) / "qemu-source/build/qemu-system-x86_64"
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def write(name, value):
+              (out / name).write_text(json.dumps(value, indent=2) + "\n")
+          receipt = dict(status="UNKNOWN", formal_verdict=False,
+                         scope="isolated boot-time direct mutator denial plus paused active roots",
+                         fixture_test_tree=Path("artifacts/v0302-registers/test-tree.txt").read_text().strip(),
+                         fixture_diff_sha256=sha(Path("artifacts/v0302-registers/probe.diff")),
+                         source_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                         source_tree=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+                         design_commit="a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+                         run_id=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                         migration_base="c357d85bed6d46bc6652d16e637b8cddef3627a0", historical_pr_head="3e831443872b157a1cd8528700bafd598c1fe670", dynamic_retirement="NOT_RUN", cpu_generation_ack="NOT_RUN", expected_cpus=4, ram_bytes=1024*1024*1024, max_tables=2048,
+                         max_visits=8192, capture_seconds=180)
+          mask = ((1 << 52) - 1) & ~4095
+          pages = {}
+          try:
+              manifest = os_x86.validate_build(build)
+              receipt.update(build_manifest_sha256=sha(build/"build-manifest.json"),
+                             boot_sha256=sha(build/"boot.bin"), elf_sha256=sha(build/"kernel.elf"),
+                             qemu=pc.qemu_identity(str(qemu)), qemu_sha256=sha(qemu),
+                             control_plane=manifest["control_plane"], features=manifest["features"])
+              require_pinned_qemu_version(receipt["qemu"]["version"])
+              assert receipt["control_plane"] == "off" and "graphics" in receipt["features"]
+              with native_lease(DEFAULT_NATIVE_LOCK):
+                  idle_native_host()
+                  disk = create_disk(out/"blank.raw")
+                  with guest(out/"guest", build, disk, str(qemu)) as (console, qmp):
+                      assert re.search(rb"SYSTEM_CAPACITY[^\r\n]*\bcpus=4\s+dispatch_aps=3\b", console.raw)
+                      qmp.execute("stop")
+                      qmp.deadline = time.monotonic() + receipt["capture_seconds"]
+                      try:
+                          def observe():
+                              state = qmp.execute("query-status")
+                              assert state["status"] == "paused" and state["running"] is False
+                              inv = sorted(qmp.execute("query-cpus-fast"),key=lambda x:x["cpu-index"])
+                              assert [x["cpu-index"] for x in inv] == [0,1,2,3]
+                              assert len({x["qom-path"] for x in inv}) == 4
+                              regs = []
+                              for item in inv:
+                                  idx = item["cpu-index"]
+                                  raw = qmp.execute("human-monitor-command",{"command-line":"info registers","cpu-index":idx})
+                                  row = {"cpu_index":idx,"raw":raw}
+                                  for k in ("CR0","CR3","CR4","EFER"):
+                                      values = re.findall(r"(?<!\w)"+k+r"\s*=\s*([0-9a-fA-F]{1,16})(?!\w)",raw)
+                                      assert len(values)==1, "missing/ambiguous "+k
+                                      row[k.lower()] = int(values[0],16)
+                                  assert row["cr0"] & (1<<31) and row["cr4"] & (1<<5)
+                                  assert not row["cr4"] & (1<<12) and row["efer"] & (1<<10)
+                                  regs.append(row)
+                              return {"state":state,"inventory":inv,"registers":regs}
+                          before=observe()
+                          write("before.json",before)
+                          # Record what QEMU exposes. Missing or zero phys-bits does
+                          # not authorize assuming an effective CPUID address width.
+                          widths=[]
+                          for item in before["inventory"]:
+                              try:
+                                  widths.append({"cpu_index":item["cpu-index"],"value":qmp.execute("qom-get",{"path":item["qom-path"],"property":"phys-bits"})})
+                              except RuntimeError as exc:
+                                  widths.append({"cpu_index":item["cpu-index"],"error":str(exc)})
+                          write("physical-width-observations.json",widths)
+                          def dump(pa,prefix):
+                              assert 0 < pa <= receipt["ram_bytes"]-4096 and pa%4096==0
+                              dest=out/f"{prefix}-{pa:016x}.bin"
+                              assert not dest.exists()
+                              qmp.execute("pmemsave",{"val":pa,"size":4096,"filename":str(dest)})
+                              assert dest.is_file() and dest.stat().st_size==4096
+                              return dest.read_bytes()
+                          visited=set()
+                          active=set()
+                          def walk(pa,level):
+                              assert (pa,level) not in active, "recursive table"
+                              if (pa,level) in visited:
+                                  return
+                              assert len(visited)<receipt["max_visits"]
+                              visited.add((pa,level)); active.add((pa,level))
+                              if pa not in pages:
+                                  assert len(pages)<receipt["max_tables"]
+                                  raw=dump(pa,"table")
+                                  pages[pa]=hashlib.sha256(raw).hexdigest()
+                              else:
+                                  raw=(out/f"table-{pa:016x}.bin").read_bytes()
+                              if level>1:
+                                  for entry in struct.unpack("<512Q",raw):
+                                      if not entry&1:
+                                          continue
+                                      assert level!=4 or not entry&128, "invalid root PS"
+                                      if level in (2,3) and entry&128:
+                                          continue
+                                      walk(entry&mask,level-1)
+                              active.remove((pa,level))
+                          for row in before["registers"]:
+                              walk(row["cr3"]&mask,4)
+                          for pa,digest in pages.items():
+                              assert hashlib.sha256(dump(pa,"recheck")).hexdigest()==digest, "changed page"
+                          after=observe()
+                          write("after.json",after)
+                          # Require identical parsed registers and full register text.
+                          assert before==after, "CPU state changed during capture"
+                          receipt["status"]="CAPTURED"
+                      finally:
+                          qmp.deadline=None
+              receipt["qemu_returncode"]=console.process.returncode
+              assert receipt["qemu_returncode"] == 0, "QEMU did not exit normally"
+          except Exception as exc:
+              receipt["status"]="UNKNOWN"
+              receipt["error"]=repr(exc)
+              raise
+          finally:
+              receipt["page_sha256"]={hex(pa):digest for pa,digest in pages.items()}
+              write("capture-receipt.json",receipt)
+              print(json.dumps(receipt,indent=2))
+          PY
+      - name: Check actual RAM, complete active roots and AP alias permissions
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY' | tee artifacts/v0302-registers/ap1024-audit.json
+          import json, struct, hashlib
+          from pathlib import Path
+          out=Path('artifacts/v0302-registers/ap-alias-capture')
+          def load(name): return json.loads((out/name).read_text())
+          r=load('capture-receipt.json'); b=load('before.json'); a=load('after.json')
+          assert r['status']=='CAPTURED' and r['ram_bytes']==1024*1024*1024 and r['formal_verdict'] is False
+          argv=load('guest/argv.json'); assert argv[argv.index('-m')+1]=='1024M'
+          assert b==a and b['state']['status']=='paused' and b['state']['running'] is False
+          assert sorted(x['cpu_index'] for x in b['registers'])==list(range(4))
+          width=load('physical-width-observations.json')
+          assert sorted(x['cpu_index'] for x in width)==list(range(4)) and all(x['value']==40 for x in width)
+          serial=(out/'guest/serial.raw').read_bytes()
+          assert b'CYXIA_CONTROL_PLANE enabled=false attachment=absent' in serial
+          assert serial.count(b"R255_AP_MUTATOR_DENIED_RW_RO")==1, "missing or repeated actual mutator denial probe"
+          mask=((1<<40)-1)&~4095
+          tables={}
+          for k,digest in r['page_sha256'].items():
+           pa=int(k,16); t=(out/f'table-{pa:016x}.bin').read_bytes()
+           assert len(t)==4096
+           assert t==(out/f'recheck-{pa:016x}.bin').read_bytes() and hashlib.sha256(t).hexdigest()==digest
+           tables[pa]=struct.unpack('<512Q',t)
+          roots=set()
+          for c in b['registers']:
+           assert c['cr0']&(1<<31) and c['cr0']&(1<<16) and c['cr4']&(1<<5) and not c['cr4']&(1<<12) and c['efer']&(1<<10) and c['efer']&(1<<11)
+           roots.add(c['cr3']&mask)
+          from bisect import bisect_left
+          seen=set(); aliases=set(); visits=0; table_targets=sorted(tables); table_writable=set(); table_user=set(); table_exec=set()
+          def walk(root,pa,level,va,rw,us,nx,path):
+           global visits
+           assert pa in tables and pa not in path
+           seen.add(pa); visits+=1; assert visits<=8192
+           for i,e in enumerate(tables[pa]):
+            if not e&1: continue
+            assert not e&(((1<<52)-1)^((1<<40)-1))
+            shift=12+9*(level-1); v=va+(i<<shift); w=rw and bool(e&2); u=us and bool(e&4); n=nx or bool(e>>63); ps=bool(e&128)
+            assert not(level==4 and ps)
+            if level==1 or (level in (2,3) and ps):
+             size=1<<shift; phys=e&mask
+             if level>1:
+              assert not (phys & (size-1) & ~4096); phys &= ~(size-1)
+             for target in table_targets[bisect_left(table_targets,phys):bisect_left(table_targets,phys+size)]:
+              if w: table_writable.add(target)
+              if u: table_user.add(target)
+              if not n: table_exec.add(target)
+             for target in (0x7000,0x8000):
+              if phys<=target<phys+size:
+               addr=v+target-phys; addr=addr|0xffff000000000000 if addr&(1<<47) else addr
+               aliases.add((root,target,addr,w,u,not n,size))
+            else: walk(root,e&mask,level-1,v,w,u,n,path+(pa,))
+          for root in sorted(roots): walk(root,root,4,0,True,True,False,())
+          assert seen==set(tables)
+          expected={(root,t,v,w,False,x,4096) for root in roots for t,v,w,x in [(0x7000,0x7000,False,True),(0x7000,0xffff800000007000,False,False),(0x8000,0x8000,True,False),(0x8000,0xffff800000008000,True,False)]}
+          assert aliases==expected
+          print(json.dumps({'scope':'1024 MiB paused active roots only','roots':sorted(roots),'table_pages':len(tables),'aliases':sorted(aliases),'table_writable_count':len(table_writable),'table_user_count':len(table_user),'table_executable_count':len(table_exec),'qemu_returncode':r['qemu_returncode'],'dynamic_retirement':'NOT_RUN','formal_verdict':False},indent=2))
+          
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r255-pr289-ap-mutator
+          path: artifacts/v0302-registers/
+          retention-days: 7
