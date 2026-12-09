@@ -1,0 +1,129 @@
+{
+  "round": "R251",
+  "stage": "END",
+  "previous": "88cb4d65-7774-8324-a5d0-24871f772b0c",
+  "design": {
+    "baseline": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux_candidate": "681a26b97527348e60e53641caaa1c49514678b3",
+    "source": "SOURCE_PENDING: actual HTTP 422"
+  },
+  "heads": {
+    "L1": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "L1_tree": "3012f87cec9977c88d71b3546a5a29290ab9ce4e",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger_blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+  "specialists": {
+    "queried": 14,
+    "complete_candidates": "partial",
+    "new_authorizations": 0
+  },
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "postmerge": {
+    "run": 48239939023,
+    "attempt": 1,
+    "jobs": [
+      148084242635,
+      148084243229,
+      148085168448
+    ],
+    "status": "SUCCESS",
+    "rust": {
+      "pass": 3363,
+      "fail": 0,
+      "ignored": 1
+    },
+    "R54": "4/4; six internal permutations",
+    "artifacts": [
+      {
+        "id": 16254472804,
+        "sha256": "b7fd21cada5ccd5f6805212aa930a2b6805d9f7c7e88abb31917ee4b71004738"
+      },
+      {
+        "id": 16254312397,
+        "sha256": "1252c22aca8d39907b8caee84867f0b192ba9f842caedad613620e1ef12508f6"
+      },
+      {
+        "id": 16253638390,
+        "sha256": "8bb72c7ce5746231ba016f9967a29f0654e8ab0846024712e3267e9b26fa2694"
+      }
+    ]
+  },
+  "ap": {
+    "run": 48240331298,
+    "attempt": 1,
+    "job": 148085540406,
+    "checkout": "0bb1374dc9e65e7847ae81e55f6464c50ca03423",
+    "tree": "8b7b779b362d5e81efaf8f3a94061e745df10d35",
+    "status": "CAPTURED",
+    "artifact": 16254543125,
+    "sha256": "55420f69b934f2793c032bcce6eed6454b561e371cfa42d6185852c360387ef1",
+    "ram_mib": 1024,
+    "cpus": 4,
+    "stable_pages": 519,
+    "leaves": 262645,
+    "writable_table_aliases": 519,
+    "qmp_pairs": 1057,
+    "pmemsave": 1038,
+    "exit": "UNKNOWN numeric QEMU process exit; QMP quit observed",
+    "scope": "static paused CPL0; not dynamic retirement or negative permission execution"
+  },
+  "ipc": {
+    "run": 48249018283,
+    "attempt": 1,
+    "job": 148114501882,
+    "workflow_commit": "ce8d430204b10128ca3f3368c90e6f42b017de33",
+    "archived_base": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "archived_tree": "6c71bbe1adc4003b044efccb2158dc6b358d95a6",
+    "command": "timeout --kill-after=5s 30 python3 -B evidence/compat_matrix.py evidence/archived-green.zip",
+    "exit": 0,
+    "assertions": 12,
+    "artifact": 16258056032,
+    "sha256": "4541d5a862d30eccce48c361b391c520de572b224c534a80a3f045b69999f62d",
+    "status": "auxiliary controls only; original adjacent 34/37 remains HOLD; no production checkout or Guest"
+  },
+  "new_branch": {
+    "ref": "work/v0303-unified-integration",
+    "head_observed": "bd1f31da642e812c0cc11099572b44fdf55ec2a2",
+    "tree": "43dfc0a2375d68fdbff8713071110c9e852ee4f4",
+    "governance": "candidate read-only; latest explicit automation authority remains V302; ledger unchanged",
+    "previous_run": {
+      "id": 48246706736,
+      "host": "fmt exit1",
+      "appnet": "slirp disabled; QEMU exited before handshake; raw stderr not uploaded"
+    },
+    "current_run": {
+      "id": 48248426976,
+      "job": 148112549964,
+      "step": 8,
+      "error": "No machine specified, and there is no default",
+      "exit": 1,
+      "artifact": 16258346715,
+      "artifact_registered_sha256": "b4e03fe58506ae40d85cb7e4631ed39c6d2af483b754da4f359518722ea10f1d",
+      "step9": "SKIPPED",
+      "host": "SUCCESS",
+      "native": "SUCCESS",
+      "reference": "in_progress when checked"
+    }
+  },
+  "gates": "G0 REVIEW_PENDING; G1 NOT_READY; G2/G3/G4-QEMU/G5-ARCH NOT_RUN",
+  "limitations": [
+    "no START checkpoint",
+    "candidate bytes and queue age incomplete",
+    "branch protection detail HTTP400",
+    "full design DOCX not re-read",
+    "no production changes or new Guest initiation"
+  ],
+  "next": [
+    "reconcile branch governance before migrating authority",
+    "AP dynamic retirement / generation ACK",
+    "IPC fixture contract and exact tree regression",
+    "R164 and #272 known RED",
+    "track appnet existing run; correct machine preflight and artifact output scope with authorized owner"
+  ]
+}
