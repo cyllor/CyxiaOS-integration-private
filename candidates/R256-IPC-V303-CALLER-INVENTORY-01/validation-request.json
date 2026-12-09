@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R256-IPC-V303-CALLER-INVENTORY-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e1cbdb2843ed7cf0a03a886b81b754fc4e51416d",
+  "head_sha": "5d9b42e37c1ea6905565c9d02de050fe43da53b8",
+  "checkout_sha": "5d9b42e37c1ea6905565c9d02de050fe43da53b8",
+  "source_tree_sha": "271984c6be3964b57aea100e35772de823605197",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F04 8.5",
+    "F15 11.9"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "exact-checkout-caller-inventory",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-I",
+        "-E",
+        "os_signal_restart|rights_snapshot|(^|[^[:alnum:]_])run_probe([^[:alnum:]_]|$)",
+        "HEAD",
+        "--"
+      ],
+      "target": "host source checkout only",
+      "profile": "read-only tracked-text reference inventory; no product build or Guest",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Verify actual HEAD and tree match checkout_sha and source_tree_sha before execution. Preserve command, complete stdout/stderr, exit status, git version and source identities.",
+        "No source modification or workflow wiring by specialist. Main may use an existing lawful exact checkout; do not trigger duplicate experiments.",
+        "Review every matching executable reference, distinguish independent run_probe names from imports and aliases of tools/os_signal_restart.py, record exact caller blob identities, review dynamic and transitive imports and explicitly note any incomplete inventory.",
+        "Compare current callers' terminal, snapshot, prepare, timeout, end_pattern, observe_exit and reclamation contracts with the R252 two-file scope. Explicitly include os_smoke.ported_checks, native_pipe_probe, SCM, socket-rights, shared-object, signal-restart and generic probes. Hold if changes outside the whitelist are required.",
+        "This request inventories current source only. It carries no patch, no new candidate HEAD and no Guest or formal verdict. Existing R255 local draft and historical proof stay separate. Do not infer correctness from grep exit code alone."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
