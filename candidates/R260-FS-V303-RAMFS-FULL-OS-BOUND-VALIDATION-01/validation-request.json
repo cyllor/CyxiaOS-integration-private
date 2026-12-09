@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R260-FS-V303-RAMFS-FULL-OS-BOUND-VALIDATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "head_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "checkout_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "source_tree_sha": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F05 section 9.12 local file continuity; F06 sections 9.8–9.10 snapshot and recovery bounds; F15 sections 7.2 and 11.9 evidence classification"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "ramfs-full-os-existing-snapshot-bound",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = e4b3e6fe4312ca62be312966eca81dadcffadf99; test \"$(git rev-parse HEAD^{tree})\" = b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d; test -z \"$(git status --porcelain --untracked-files=no)\"; rustc +1.95.0 --version; cargo +1.95.0 --version; cargo +1.95.0 test --locked --offline -p cyxia-ai-fs --features full-os --target x86_64-unknown-linux-gnu checkpoint::tests::snapshot_aggregate_bound_fits_existing_slot_and_rejects_oversized_payload -- --exact --list | tee /tmp/cyxia-r260-fs-test-list.txt; test \"$(grep -Fxc 'checkpoint::tests::snapshot_aggregate_bound_fits_existing_slot_and_rejects_oversized_payload: test' /tmp/cyxia-r260-fs-test-list.txt)\" = 1; cargo +1.95.0 test --locked --offline -p cyxia-ai-fs --features full-os --target x86_64-unknown-linux-gnu checkpoint::tests::snapshot_aggregate_bound_fits_existing_slot_and_rejects_oversized_payload -- --exact --nocapture"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test (default Cargo test profile)",
+      "features": [
+        "full-os"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Coordinator first deduplicates against all current/in-flight exact source/profile/test runs. This is an existing repository test, no fixture or production patch. Confirm the exact test discovery lists one test and actual execution runs exactly one test, preserve exit and raw output.",
+        "Observed source arithmetic: OWNED_HEADER=48, OWNED_RECORD=16+96+8=120, NODES=128, RETAINED_BYTES=262144; predicted MAX_BYTES=277552, while existing full-os test asserts 276512. Preserve a real mismatch if observed; do not edit the assertion or infer failure without executing. Record actual resolved features and the actual left/right values if present.",
+        "If the test passes or fails differently, preserve actual evidence and reassess the static prediction. No schema/media changes, no expanded R91 permissions, no native or formal acceptance claims. Preserve ordinary cold-OFF evidence and all UNKNOWN obligations."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
