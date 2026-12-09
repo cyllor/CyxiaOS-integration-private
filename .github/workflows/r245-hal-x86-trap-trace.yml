@@ -135,6 +135,7 @@ jobs:
           set -euo pipefail
           sha256sum -c artifacts/v0302-registers/qemu-x86.sha256
           sha256sum -c artifacts/v0302-registers/image.sha256
+          PYTHONPATH=tools python3 -B -c 'from native_session import DEFAULT_NATIVE_LOCK; from x86_64 import prepare_native_lock; print(prepare_native_lock(DEFAULT_NATIVE_LOCK))'
           p="$GITHUB_WORKSPACE/handoff/candidates/R244-HAL-X86-TRAP-TRACE-01/inputs/trace.py"
           set +e
           timeout --kill-after=10s 300 python3 -B "$p" --build artifacts/v0302-registers/cdcf/x86-off/build --output artifacts/v0302-registers/r244-x86-trap-trace 2>&1 | tee artifacts/v0302-registers/trap.log
