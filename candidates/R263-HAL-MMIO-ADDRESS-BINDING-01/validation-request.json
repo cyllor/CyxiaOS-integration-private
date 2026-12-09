@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R263-HAL-MMIO-ADDRESS-BINDING-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "head_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "checkout_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "source_tree_sha": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F08 lines 142, 165: identity, device status and queue reset evidence; UNKNOWN retains pins.",
+    "F15 lines 72, 188, 191, 290: source-specific raw evidence, no inferred PASS."
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/probe.py",
+      "bytes": 4412,
+      "sha256": "0e8efd167371e425645ceabe22d29211e5c2ae7f073062ad7e4bb057598b2d61"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "MMIO-ADDRESS-BINDING-HOST-CHARACTERIZATION",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/probe.py"
+      ],
+      "target": "Host Python 3; AArch64 QEMU HMP text parser, synthetic responses only",
+      "profile": "Exact V303 direct checkout; no Rust, no QEMU, no source writes",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 60,
+      "assertions": [
+        "Coordinator deduplicates and stages input separately; resolve script to absolute path and run from exact checkout root. Verify head/tree/blob and worktree preimage before AST extraction.",
+        "Two valid address controls and malformed/wrong-value controls; characterize two wrong-address cases across all three simulated device identities. Existing parser is expected to accept wrong printed addresses; exit zero means reproduction, not safety PASS.",
+        "Retain full synthetic request/response traces and stdout/exit. Do not interpret mock replies as real QEMU evidence or modify the production parser, budgets or workflow. No Guest rerun is requested.",
+        "If source changed, hold and rebind instead of silently substituting. Main coordinates any future validator repair and tests of durable PAN files, QMP transcript and exit status."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
