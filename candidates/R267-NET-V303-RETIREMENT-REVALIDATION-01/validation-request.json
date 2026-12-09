@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R267-NET-V303-RETIREMENT-REVALIDATION-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "head_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "checkout_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "source_tree_sha": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F07 2.4.1 reference TCP TIME_WAIT, bounded slots and retained device obligations; current profile applicability must be independently reviewed.",
+    "F07 2.4.5 cross-layer evidence, V303-ARCH-106 remains NOT_RUN; synthetic witnesses are not physical device completion.",
+    "F15 exact-source diagnostic only; preserve R237/R246 historical FAIL separately. R157 remains PARKED_PENDING_V303_REVIEW; no implementation authority."
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/r237_retirement_probe.rs",
+      "bytes": 3533,
+      "sha256": "874240a86080d46dd4204b7bbcd9cea3b70987ecc6052c60c50ba55c5c312ce7"
+    },
+    {
+      "path": "inputs/r246_app_net_completion_probe.rs",
+      "bytes": 6419,
+      "sha256": "c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "R267-R237-CURRENT-TREE-HOST",
+      "argv": [
+        "env",
+        "RUSTUP_TOOLCHAIN=1.95.0",
+        "CARGO_NET_OFFLINE=true",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-net-transport",
+        "--features",
+        "tls",
+        "--test",
+        "r237_retirement_probe",
+        "--",
+        "r237_",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Host debug, existing tcp_contract in-memory Ethernet fixture, TLS feature closure; explicit synthetic TX quiescence witness; not a native NetworkProfile or physical DMA proof.",
+      "features": [
+        "tls"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Coordinator must independently deduplicate exact current source/tree/fixture/argv and existing or in-flight work before scheduling. No production edits or activation; this request does not activate R157. Preserve historical request R237-NET-R157-RETIREMENT-CAUSE-UNKNOWN-PROBE-01 at private commit b54f7405697db80eea2b284935fd86e70294e066, old run and results separately.",
+        "Bind clean direct checkout e4b3e6fe4312ca62be312966eca81dadcffadf99, tree b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d, and the current design a4912279823f4cdd7adffb6f390ebd62eb13ee20; verify fixture digest, stage only crates/net-transport/tests/r237_retirement_probe.rs in a disposable checkout after checking absence, record actual overlay tree and remove overlay. Original locked Cargo.lock blob 446b501726f62d157e4c790ec96c7c3908adb448; net-transport/Cargo.toml 9aabe1410f1309182c461edf4151a3e7b71138b8. No Cargo or workflow edits.",
+        "Use original Rust/Cargo 1.95.0, host x86_64-unknown-linux-gnu debug/test, locked/offline, synthetic port witness only. Retain original command, versions, exact source/overlay identity, raw stdout/stderr, each result, exit code, run/job/step/attempt and artifact digest. Fixture/compile/setup failure leaves product assertions NOT_RUN; compare historical RED without inheriting it. No Guest, physical DMA, G1 freeze or formal verdict.",
+        "Current tcp.rs blob 1124b12c2d87fd142cc36ba34f2992baa4e94394, local_echo_tcp.rs d2113e82e116fd59c67d26604a9ae6ae0252a209, tcp_contract.rs d76a662fd5c3e96da1b92536ee84dd412a15e331. Verify exact preimages.",
+        "Fresh Closed with synthetic settled TX and no recorded rejection: rejection-specific relisten returns Ok(false) and stays Closed. Positive and negative rejection-specific relisten controls remain unchanged.",
+        "After actual in-memory connection and abort_rejected, Closed and remote absent but old TX unsettled: direct connect and listen diagnostic hypotheses require rejection and preservation of Closed. Verify contract applicability and normal resident reachability separately; not native bypass proof."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "R267-R246-CURRENT-TREE-HOST",
+      "argv": [
+        "env",
+        "RUSTUP_TOOLCHAIN=1.95.0",
+        "CARGO_NET_OFFLINE=true",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-net-transport",
+        "--features",
+        "tls",
+        "--test",
+        "r246_app_net_completion_probe",
+        "--",
+        "r246_",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Existing candidate test profile; static in-memory Ethernet; pending_limit=1, unchanged reference-derived candidate fields; no physical or reference-profile certification",
+      "features": [
+        "tls"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Coordinator must independently deduplicate exact current source/tree/fixture/argv and existing or in-flight work before scheduling. No production edits or activation; this request does not activate R157. Preserve historical request R246-NET-PR272-ACCEPTED-RESET-COMPLETION-PROBE-01 at private commit 7875ea51eabbdbd752565fa831a5e1d59457c3da, old run and results separately.",
+        "Bind clean direct checkout e4b3e6fe4312ca62be312966eca81dadcffadf99, tree b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d, and the current design a4912279823f4cdd7adffb6f390ebd62eb13ee20; verify fixture digest, stage only crates/net-transport/tests/r246_app_net_completion_probe.rs in a disposable checkout after checking absence, record actual overlay tree and remove overlay. Original locked Cargo.lock blob 446b501726f62d157e4c790ec96c7c3908adb448; net-transport/Cargo.toml 9aabe1410f1309182c461edf4151a3e7b71138b8. No Cargo or workflow edits.",
+        "Use original Rust/Cargo 1.95.0, host x86_64-unknown-linux-gnu debug/test, locked/offline, synthetic port witness only. Retain original command, versions, exact source/overlay identity, raw stdout/stderr, each result, exit code, run/job/step/attempt and artifact digest. Fixture/compile/setup failure leaves product assertions NOT_RUN; compare historical RED without inheriting it. No Guest, physical DMA, G1 freeze or formal verdict.",
+        "Current app_net_pending.rs b15685d75870bc277f12af37273b9f8316da39cc; tcp_set.rs d00e236b2f30109a6d46adb7aeb5402a5a8337e5 (changed from historical 8880216bc059459cff47371d76d4285cf59dfe10); net_app_backend.rs 113d505f7997ae8d4b6bc8e46f00d0ab330ca351; device.rs 7ab2daa1953b7c651cfaea7a04d6edbbc5ae894d. Recheck preimages and changed poll/listen paths; do not alter fixture.",
+        "Actual original connection, staging backpressure, outstanding protocol work and accepted original server RESET must be established. Completed-reset control must free old slot and allow second handshake and exact five-byte ready payload.",
+        "Held-reset diagnostic hypothesis: absent proven independent custody transfer, the original slot must not become Free or Listening while its synthetic completion remains UNKNOWN. Observe actual pending reset count and completion queries; unrelated slots may continue legitimate work. Only after synthetic completion should original-slot reuse and legal recovery be allowed. Report which assertions actually executed; do not claim recovery after early assertion failure.",
+        "This is an in-memory transport/backend host observation, not real DMA loss or reference 30s/16-slot, TLS Guest or V303-ARCH-106 proof. W_RECLAIM is closure accounting, not completed retirement."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
