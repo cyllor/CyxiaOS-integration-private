@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R261-F12-V303-ROUTE-HEADROOM-VALIDATION-01",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8baf0ff42aee59aa2594652dda023546937c295a",
+  "head_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "checkout_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "source_tree_sha": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F12 section 3.7 progress reserves, bounded obligations and UNKNOWN custody",
+    "F12 sections 7.5.2 and 7.5.6 root transfer and local delegated custody",
+    "F15 proof boundaries"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R255-F12-V303-RECOVERY-HEADROOM-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/route_probe.py",
+      "bytes": 5848,
+      "sha256": "20a20be371c526d6418109e769853b8f99c9bed7f78711767d15558db9511a02"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "root-route-headroom-current-tree",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/route_probe.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Cargo test (optimized + debuginfo)",
+      "features": [
+        "v0301-candidate",
+        "v0302-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 1500,
+      "assertions": [
+        "Review the test-only fixture and exact source identity; run only in disposable checkout. Two new names, do not rerun the four R260 cases on unchanged baseline.",
+        "Root-origin outgoing UNKNOWN must retain a cancellation route even after unrelated inbound IMPORT. Early rejection of new export or unrelated import is acceptable if failure atomic and retained obligations can settle.",
+        "Proposed positive control: after successful export/import/ACK with no outstanding root obligation, remaining two local versions should permit reserve/reclaim; review the availability contract before treating a failure as a product defect.",
+        "Capture exact injected blob/tree, raw host log, exit and restored source; no native/QEMU claim, no production patch. Current expected one assertion failure and one positive control; NOT_RUN until actual execution."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
