@@ -1,0 +1,36 @@
+name: Private handoff schema checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'schema/**'
+      - '.github/workflows/handoff-schema.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'schema/**'
+      - '.github/workflows/handoff-schema.yml'
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Bind exact tree and validate historical and V303 structural fixtures
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}'
+          if ! /usr/bin/python3 -c 'import jsonschema'; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends python3-jsonschema
+          fi
+          /usr/bin/python3 -c 'import importlib.metadata as m; print("jsonschema", m.version("jsonschema"))'
+          sha256sum schema/candidate-v2.json schema/candidate-v3.json schema/validation-request-v1.json schema/validation-request-v2.json schema/test_v303_handoff.py
+          /usr/bin/python3 -B schema/test_candidate_v2.py
+          /usr/bin/python3 -B schema/test_validation_request_v1.py
+          /usr/bin/python3 -B schema/test_v303_handoff.py
