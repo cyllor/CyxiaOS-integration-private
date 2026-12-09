@@ -1,0 +1,180 @@
+{
+  "round": "R261",
+  "run_id": "db716579-9d40-8330-9966-0d00355873c2",
+  "previous_run_id": "eb4e75a4-2430-8325-9d5d-b0b67d87fb95",
+  "stage": "END",
+  "last_successful_stage": "current remote refs and exact input verification, new F12 HOST_TEST RED execution, IPC completed run raw evidence audit, current preimage reread",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "history_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "history_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "revision": "browser-port-integration-r1",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "required_checks": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ]
+  },
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 14,
+    "last_completed": 13,
+    "last_in_progress": 1,
+    "full_candidate_inventory_complete": false
+  },
+  "f12": {
+    "package": "R255-F12-V303-RECOVERY-HEADROOM-01",
+    "request": "R260-F12-V303-HEADROOM-VALIDATION-01",
+    "handoff": "8d34958b2c838edc7f831f75ffeabc39d753c9d3",
+    "request_blob": "c5c4180c1cc298fdc1df4bb128e4757ded8d1ece",
+    "request_bytes": 3009,
+    "request_sha256": "641647c29a51bfb1669b9cf5454bdcef901b3804c1e642cb37917e0ea095d514",
+    "input_bytes": 6151,
+    "input_sha256": "5584086caca06d5886a4ff75a2be6c1fa7842587c63c011eb4dedbfe3b47b28b",
+    "workflow_commit": "d3e64606215a6df2fa03fedf246167b0078da5e3",
+    "run_id": 48342794341,
+    "attempt": 1,
+    "job_id": 148441594855,
+    "step": 6,
+    "fixture_blob": "b3939f43f16ac3b090ea667df80a803bf00a5823",
+    "fixture_tree": "f5191cb466d15cb3f23e8a56a055d953143de98f",
+    "classification": "HOST_TEST",
+    "actual_profile": "optimized + debuginfo",
+    "target": "x86_64-unknown-linux-gnu",
+    "features": [
+      "v0301-candidate",
+      "v0302-candidate"
+    ],
+    "actual_argv": [
+      "cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "cyxia-kernel-core",
+      "--features",
+      "v0301-candidate,v0302-candidate",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "--lib",
+      "r260_headroom_",
+      "--",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 101,
+    "pass": 2,
+    "fail": 2,
+    "filtered": 940,
+    "failures": [
+      "r260_headroom_local_reserve_must_keep_reclaim_version: left None right Some(Exhausted)",
+      "r260_headroom_root_reject_before_stranding_ack: left None right Some(Exhausted)"
+    ],
+    "artifact": 16305385388,
+    "artifact_bytes": 6439,
+    "artifact_sha256": "aac8057a74a2b4e351045b67a9d732cd4ec0aab9e7f25a871aa05a172e8e057c",
+    "host_log_sha256": "939bbdabd4a7aedb95b8b5beea322428877bd8426a2ea3353503f000546b1fa6",
+    "original_source_restored": true,
+    "production_fix": "NOT_RUN",
+    "next": "F12 specialist may develop scoped correction; preserve #291 and all old obligations, no production feature enablement. Main schedules exact RED/GREEN and atomic admission/adjacent regressions."
+  },
+  "ipc": {
+    "package": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+    "handoff": "0bdf32b9226b0c9777906e8ac448f77c1399026d",
+    "candidate": "c19cd7f26bfe56fd0fb3489c6a7d1a26e0c79fd0",
+    "tree": "7886c62363c54c69ded0830b208d2670a125dd24",
+    "workflow_commit": "11196ed97dd280c91aa299fb18fbcf6257b53b8f",
+    "run_id": 48331760782,
+    "attempt": 1,
+    "job_id": 148401891035,
+    "steps": "4-9 success",
+    "artifact": 16299019176,
+    "artifact_bytes": 1315807,
+    "artifact_sha256": "d0ff23b1dc7f5e40bd848c5662926715394d546c55132b6b241fb8185e3a5020",
+    "workspace_pass": 3221,
+    "workspace_fail": 0,
+    "workspace_ignored": 1,
+    "python_pass": 65,
+    "native_build": 1,
+    "guest_boots": 2,
+    "guest_stage_pass": 20,
+    "qemu_exit": [
+      0,
+      0
+    ],
+    "image_sha256": "7dc83a2b07f525e5e6856dfb63485916a15265849d6d777464c2eecafe93247b",
+    "qemu_sha256": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+    "profile": "release",
+    "target": "x86_64-unknown-none",
+    "features": [
+      "os-runtime",
+      "graphics",
+      "ported",
+      "full-os",
+      "v0302-candidate"
+    ],
+    "control_plane": "off",
+    "cpu": 4,
+    "ram_mib": 1024,
+    "current_two_file_preimages_match": true,
+    "status": "HOLD",
+    "reason": "Service specialist reports four SCM lifecycle acceptance counterexamples. Main reconstructed patch and independently confirmed stage-only validator omits process lifetime binding; predicate-only raw serial mutations before start, after exit, duplicate start accepted. Complete run_probe counterexamples not independently replayed by main this round; shared object probe not run. Rework within original two-file boundary, validate full run_probe negative cases, current combined tree, and missing applicable callers; no public merge."
+  },
+  "ai": {
+    "classification": "source and raw historical candidate runtime evidence",
+    "source_current_matches_candidate_base": true,
+    "raw_cold_off": true,
+    "scm_ai_messages": 25,
+    "scm_ai_refs": 25,
+    "socket_ai_messages": 201,
+    "socket_ai_refs": 201,
+    "last_model": 8193,
+    "source": "kernel/src/desktop/user/unix.rs write_rights -> user_memory_policy -> model::memory; result gates admission",
+    "status": "design mismatch observed, formal V302-CP01/CP04 remains NOT_RUN; no new product grant"
+  },
+  "pr293": {
+    "state": "open",
+    "head": "cadbc662ec3982f4d369f2379088a3c6668abc23",
+    "base": "8baf0ff42aee59aa2594652dda023546937c295a",
+    "test_commit": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+    "known_historical_fail_runs": [
+      48317203999,
+      48317203989
+    ],
+    "status": "HOLD"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "remaining": [
+    "F15 inherited 127+32+12 CP, R3 8 DB and 20 CDCF candidate IDs; no change to approved formal denominator or proof class without registry/approval",
+    "AP dynamic retirement and cpu generation TLB ACK NOT_RUN",
+    "UART historical FAIL retained",
+    "No full design Word review, all candidate bytes, queue age, or separate START checkpoint this round"
+  ],
+  "local_audit": {
+    "archives": 2,
+    "zip_members": 48,
+    "exit": 0,
+    "new_rust_or_qemu": 0
+  },
+  "public_writes": 0,
+  "formal_release": false
+}
