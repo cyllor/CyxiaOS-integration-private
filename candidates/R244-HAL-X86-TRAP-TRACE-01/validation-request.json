@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R244-HAL-X86-TRAP-TRACE-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "head_sha": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+  "checkout_sha": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+  "source_tree_sha": "f881eb61de2690944ef787faeeb2774177acc524",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F01 lines 59,87,150,191: exception attribution, entry/return and per-platform proof; x86 development diagnostic only, not AArch64 ABI",
+    "F15 lines 32,84,170,178 and 11.9: limited QEMU evidence, not complete A06 or formal verdict"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/trace.py",
+      "bytes": 7848,
+      "sha256": "8553d9f38e731420dbb44fa18ac9c9e485e826b4c84314b86e14563a6e3f6922"
+    },
+    {
+      "path": "inputs/local-selftest.log",
+      "bytes": 97,
+      "sha256": "6187d3b174b147f033cf794cd1d5c2bb7d5c71138ecfb5ff025cf3aefaf7e108"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "TRACE-PARSER-HOST-SELFTEST",
+      "argv": ["python3", "-B", "inputs/trace.py", "--self-test"],
+      "target": "host Python 3",
+      "profile": "synthetic trace only",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 30,
+      "assertions": ["Two synthetic accepts and six synthetic rejects; not a QEMU run. Keep original log; no new remote run solely for this control."],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "X86-OFF-EXACT-TRAP-TRACE",
+      "argv": ["env", "RUSTUP_TOOLCHAIN=1.95.0", "timeout", "--kill-after=10s", "300", "python3", "-B", "inputs/trace.py", "--build", "artifacts/v0302-registers/cdcf/x86-off/build", "--output", "artifacts/r244-x86-trap-trace"],
+      "target": "x86_64-unknown-none",
+      "profile": "release OFF; pc-i440fx-10.2 qemu64 TCG multi 4 vCPU 256 MiB; new blank disposable disk",
+      "features": ["os-runtime", "graphics", "v0302-candidate"],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Main coordinates dedup and stages immutable inputs separately; invoke trace.py from exact source root with resolved input path. Reuse exact verified R242 build if validate_build accepts; otherwise CYXIA_CONTROL_PLANE=off RUSTUP_TOOLCHAIN=1.95.0 python3 -B tools/os_x86.py build --graphics --profile release --feature v0302-candidate --output artifacts/v0302-registers/cdcf/x86-off/build. No production patch or ABI change.",
+        "Use stock QEMU 10.2.2 source f8ed81651e61d9c2166df6121ce2af0f44f06b3e, runner pinned firmware; verify binary and firmware hashes against reviewed build records. Default QEMU source path RUNNER_TEMP/qemu-source; optional --qemu-source. Capture source, actual binary, boot image, ELF, build manifest, argv, QMP, raw serial, raw int/pcall trace and actual process exits; preserve partial evidence on failure.",
+        "Cold OFF, four online CPUs. Trace only three bounded phases: posix run demo (marker and same PID exit 0), posix run fault (same PID Fault 139), posix run preempt (register marker and same PID exit 0). HMP logfile/log int,pcall/log none at paused boundaries; no guest memory writes or injection. Each output file bounded to 32 MiB; outer timeout 300 seconds.",
+        "Demo and recovery traces each contain at least two native CPL3 INT80 records (i=1, CS=23, SS=1b) and a QEMU user IRET return-attempt record (lret new 0023, s=2). Fault trace contains CPL3 null write PF (v=0e, e=0006, CR2=0). Reject observed CPL0 DF/GP/PF in any phase. Missing trace or parser rejection is diagnostic failure/UNKNOWN as appropriate, not automatically product FAIL.",
+        "Global multi-thread TCG log does not prove per-CPU exact tuple pairing or return completion; user progress and terminal records complement it. No claim of full exception stack switch, full GPR/FP restore, TLB retirement, A06, Linux signal ABI or physical ARCH_A53; formal NOT_RUN."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
