@@ -1,0 +1,197 @@
+{
+  "round": "R244",
+  "previous_checkpoint": "cf20d6d4b6b73e4e4e600e07aa62b651c8f571e7",
+  "design": {
+    "approved": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux_requested": "681a26b97527348e60e53641caaa1c49514678b3",
+    "linux_status": "SOURCE_PENDING HTTP 422",
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY"
+  },
+  "branches": {
+    "L1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "L1_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "packages": 92,
+    "dependency_edges": 69
+  },
+  "specialists": {
+    "queried": 14,
+    "all_enabled": 15,
+    "limitations": "some results truncated; no complete candidate queue age calculation"
+  },
+  "private_workflow": {
+    "commit": "f30713cb2140eae3b11408503f9b1b7ee88749fd",
+    "blob": "8748f12df6a4eaffb37d2e4c15e94abae80bafac",
+    "run": 48192029725,
+    "attempt": 1,
+    "conclusion": "failure (physical diagnostic RED; three OFD jobs succeed)",
+    "cargo": "1.95.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "features": "full-os",
+    "jobs": [
+      {
+        "pr": 278,
+        "job": 147922074443,
+        "source": "4ed50561e3ec085c50decf7e9a381b4dbf2656ec",
+        "tree": "f56c61fae2cc7d9968e5e5e00a0719de46d7e80c",
+        "tested_tree": "d60210d8f94f73ed8951c0283719e8193e7d8b3c",
+        "artifact": 16232306276,
+        "sha256": "52d8c7820e48fa77932037f5774fc4068a7b0ffe5cf3e2ef188102581048e47c",
+        "red_exit": 101,
+        "green_exit": 0,
+        "red": [
+          1,
+          2
+        ],
+        "green": [
+          3,
+          0
+        ],
+        "adjacent": [
+          7,
+          0
+        ]
+      },
+      {
+        "pr": 280,
+        "job": 147922074261,
+        "source": "23635f48ec62005f89384d35c1617b2a721b3726",
+        "tree": "4c7c3e5b83e22fac34c84017f69b163a2bd7ba29",
+        "tested_tree": "bdae0aa2306b8cc0bcb70dbcd1ab48dac5a1e7e3",
+        "artifact": 16230968841,
+        "sha256": "f20cf54af39fd8c9868a324528073107bb7374b922841749dc7e45d15dc6f8d8",
+        "red_exit": 101,
+        "green_exit": 0,
+        "red": [
+          1,
+          2
+        ],
+        "green": [
+          3,
+          0
+        ],
+        "adjacent": [
+          7,
+          0
+        ]
+      },
+      {
+        "pr": 281,
+        "job": 147922074464,
+        "source": "418002b8cdab7ad78d8800a8da4723813e0a75c4",
+        "tree": "092d9e72d5d05f3f2f6404928640c0dfa5803166",
+        "tested_tree": "4758b115bda2a59941a9fd72da6b26a02a06fd16",
+        "artifact": 16230763554,
+        "sha256": "9d0e8a56dad4444951969f102f04bd6575a9f70a3abefa52697cfbc97df174fb",
+        "red_exit": 101,
+        "green_exit": 0,
+        "red": [
+          1,
+          2
+        ],
+        "green": [
+          3,
+          0
+        ],
+        "adjacent": [
+          7,
+          0
+        ]
+      },
+      {
+        "package": "R164-PHYS-V302-ANON-REVOKE-CUSTODY-01",
+        "job": 147922073902,
+        "step": 5,
+        "artifact": 16230199413,
+        "sha256": "3794825e71f17ebbff404b81e4fac816f62e467d20791809c3a59731e64ee039",
+        "source": "f5be6f1036f5e84fec1766994f09cae052dec847",
+        "tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+        "exit": 101,
+        "pass": 2,
+        "fail": 1,
+        "subcases": [
+          3,
+          2,
+          1
+        ],
+        "input_commit": "17748f4b9273c825441f8a1f3de656e6825b4ace",
+        "input_blob": "dc84d86deeaa7f3a2dc3fde635660afa581df0a2",
+        "input_sha256": "672dc10cdb76fcb2eb62672bc8287bb47a5abdc57256199b38f668db605bdb3c",
+        "limitation": "missing specialist manifest; independently reviewed main diagnostic of real Vm/extracted exact Heap bodies, mocked frame/PTE/grant/AI; not Guest or physical evidence; no repair yet"
+      }
+    ]
+  },
+  "public_pr": {
+    "number": 282,
+    "head": "3660e4ae33232dba51163dccd663af224b357494",
+    "merge_test": "605f1dc9e8ebac394a609da6716f0e830e04d1f8",
+    "tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+    "file_blob": "e2fa3cabc005c5a5a99435c10604c755c6c4f413",
+    "base": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "old_run": 48192517456,
+    "old_head": "5d825893fa715b41e24a6fe2ef9c24e4e56a3676",
+    "old_host_job": 147923747348,
+    "old_host_exit": 1,
+    "old_host_cause": "rustfmt line wrap; tests skipped; actual one-line formatting fix",
+    "old_native_job": 147923748152,
+    "old_reference_job": 147925017302,
+    "run": 48192657696,
+    "attempt": 1,
+    "host_job": 147924211250,
+    "host_step4": "success step status only; full log not yet readable HTTP404",
+    "native_job": 147924211027,
+    "native_status": "success original log retrieved",
+    "native_artifact": 16232675484,
+    "native_artifact_sha256": "5b75ad0dccc5e2b1dcf15fde285f385bbaf2dd12d2545925994b39f749f2c936",
+    "reference_job": 147925646991,
+    "reference_status": "in progress",
+    "merged": false
+  },
+  "historical_reaudit": {
+    "run": 48172468825,
+    "job": 147853728004,
+    "artifact": 16223896718,
+    "source": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+    "tree": "f881eb61de2690944ef787faeeb2774177acc524",
+    "page_table_frames": 519,
+    "writable_supervisor_direct_alias": 519,
+    "user_alias": 0,
+    "executable_alias": 0,
+    "global_alias": 0,
+    "scope": "new offline audit of historical raw capture; not new guest, not unauthorized write or retirement proof"
+  },
+  "local": {
+    "host_zip_members": 51,
+    "native_zip_members": 62,
+    "host_audit_exit": 0,
+    "table_alias_audit_exit": 0,
+    "new_local_guest": 0
+  },
+  "formal": {
+    "L1_new": 0,
+    "L2_new": 0,
+    "L3_new": 0,
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "next": [
+    "Finish exact #282 CI, no repeat or cancel in-flight; add directed real mixed OFD Guest proof, keep merge gate",
+    "Sequence #282 as narrow prerequisite before reconciling #278/280/281; new exact trees need verification; Proposed Linux scope unchanged",
+    "Rebind R164-PHYS-V302-ANON-REVOKE-CUSTODY-01 current preimages and existing owner, retain failed/unknown custody; fix and verify release failure at every index, no false receipt",
+    "HAL/CPU/physical/F13: #274 actual boot mapping retirement with CPU generation ACK, page-table controlled write alias, RAM boundary and stale refs",
+    "Continue formal acceptance and 14 specialists; no configuration changes"
+  ],
+  "limitations": [
+    "No full candidate queue age or complete DOCX audit",
+    "Direct L1 branch protection endpoint 403; rulesets read, no changes",
+    "No new directed Guest subcase yet; standard reference QEMU building",
+    "No START checkpoint this round"
+  ]
+}
