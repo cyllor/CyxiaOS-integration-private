@@ -1,0 +1,118 @@
+name: R266 exact PR295 NBD cut observer differential
+on:
+  push:
+    branches: ['validation/r266-nbd-observer']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e09e22dc86d214b3ac490a94077ac6537672605b
+          path: src
+          persist-credentials: false
+      - name: Bind exact candidate and install locked prerequisites
+        run: |
+          set -euo pipefail
+          o=artifacts/r266-nbd
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = e09e22dc86d214b3ac490a94077ac6537672605b
+          test "$(git rev-parse HEAD^{tree})" = 5475541bbbb432df3b3e1f10bda7acd09a441207
+          test "$(git hash-object tools/verify_cdcf_media_cut.py)" = 7105282b1456a72e3c7ca59716a1ab786efac20e
+          test "$(git hash-object tools/verify_cdcf_pci_recovery.py)" = d97efccba857894c620d67ac759d44b4a22eb9ac
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          cargo fetch --locked
+          rustc -vV > "$o/rust.txt"
+      - name: Build exact stock QEMU and native image
+        run: |
+          set -euo pipefail
+          o="$PWD/artifacts/r266-nbd"
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > "$o/qemu-source.txt"
+          (cd "$qsrc"; ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$o/configure.log"; ninja -C build qemu-system-x86_64 2>&1 | tee "$o/qemu-build.log")
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > "$o/qemu.sha256"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
+          python3 -B tools/os_x86.py build --graphics --profile release --output "$o/build" 2>&1 | tee "$o/native-build.log"
+          sha256sum "$o/build/kernel.elf" "$o/build/boot.bin" > "$o/native.sha256"
+      - name: Observe UART while waiting for original cut deadline
+        run: |
+          set -euo pipefail
+          o="$PWD/artifacts/r266-nbd"
+          qsrc="$RUNNER_TEMP/qemu-source"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
+          sha256sum -c "$o/qemu.sha256"
+          cat > "$o/observer.py" <<'PY'
+          import ast, hashlib, json, sys, time
+          from pathlib import Path
+          root=Path.cwd()
+          sys.path.insert(0,str(root/'tools'))
+          import verify_cdcf_media_cut as m
+          out=Path(sys.argv[1])
+          original=(root/'tools/verify_cdcf_media_cut.py').read_text()
+          node=next(n for n in ast.parse(original).body if isinstance(n,ast.FunctionDef) and n.name=='capture_nbd')
+          source=ast.get_source_segment(original,node)
+          assert source.count('backend.cut_event.wait(10)')==1
+          source=source.replace('backend.cut_event.wait(10)','observe_cut(backend, console, directory)')
+          (out/'capture_nbd-observer.py').write_text(source+'\n')
+          def observe_cut(backend, console, directory):
+              begin=time.monotonic_ns()
+              deadline=begin+10_000_000_000
+              received=0
+              polls=0
+              events=[]
+              while True:
+                  if backend.cut_event.is_set(): result=True; break
+                  now=time.monotonic_ns()
+                  if now>=deadline: result=False; break
+                  try:
+                      chunk=console.sock.recv(65536)
+                  except BlockingIOError:
+                      chunk=None
+                  polls+=1
+                  if chunk:
+                      received+=len(chunk)
+                      if received>1024*1024: raise RuntimeError('bounded observer exceeds one MiB')
+                      console.raw.extend(chunk)
+                      with console.capture_path.open('ab') as f: f.write(chunk)
+                      events.append({'ns':time.monotonic_ns(),'bytes':len(chunk),'sha256':hashlib.sha256(chunk).hexdigest()})
+                  elif chunk==b'':
+                      result=False; break
+                  backend.cut_event.wait(min(0.002,max(0,(deadline-time.monotonic_ns())/1e9)))
+              (directory/'observer.json').write_text(json.dumps(dict(begin_ns=begin,deadline_ns=deadline,end_ns=time.monotonic_ns(),cut_observed=result,polls=polls,received=received,reads=events),indent=2)+'\n')
+              return result
+          m.observe_cut=observe_cut
+          exec(compile(source,'capture_nbd-observer.py','exec'),m.__dict__)
+          # No source file change, no assertion relaxation, no deadline extension.
+          print(m.run(out/'build',out/'media-cut',sys.argv[2])['status'])
+          PY
+          set +e
+          timeout --kill-after=10s 600 python3 -B "$o/observer.py" "$o" "$qsrc/build/qemu-system-x86_64" 2>&1 | tee "$o/observer.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" > "$o/exit.txt"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r266-nbd-observer
+          path: src/artifacts/r266-nbd/
+          if-no-files-found: error
