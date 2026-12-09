@@ -11,6 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: 1c09d75d038df58f83525cb5a6d4a1e54a9c03ce
           path: handoff
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -24,8 +25,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/workflow-sha.txt
           p=handoff/candidates/R263-HAL-MMIO-ADDRESS-BINDING-01
-          test "$(git -C handoff rev-parse HEAD^)" = 1c09d75d038df58f83525cb5a6d4a1e54a9c03ce
+          test "$(git -C handoff rev-parse HEAD)" = 1c09d75d038df58f83525cb5a6d4a1e54a9c03ce
           test "$(git -C src rev-parse HEAD)" = e4b3e6fe4312ca62be312966eca81dadcffadf99
           test "$(git -C src rev-parse HEAD^{tree})" = b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d
           test -z "$(git -C src status --porcelain)"
