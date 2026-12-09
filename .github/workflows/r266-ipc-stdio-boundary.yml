@@ -1,0 +1,100 @@
+name: R266 IPC exact stdio terminal synthetic replay
+on:
+  push:
+    branches: ['validation/r266-ipc-stdio-boundary']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 78b164a48ea3510922839c48531fefdfa34539ef
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 3991085fcf256259ca4c4f7d80d4f0823df5160a
+          path: src
+          persist-credentials: false
+      - name: Validate exact source and immutable request
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/stdio inputs
+          p=handoff/candidates/R265-IPC-STDIO-BOUNDARY-01
+          test "$(git -C handoff rev-parse HEAD)" = 78b164a48ea3510922839c48531fefdfa34539ef
+          test "$(git -C src rev-parse HEAD)" = 3991085fcf256259ca4c4f7d80d4f0823df5160a
+          test "$(git -C src rev-parse HEAD^{tree})" = 6839c2f1b03960aa7f222accb87a67f4058279a8
+          test "$(git -C src hash-object tools/native_pipe_probe.py)" = 5c2ab20c942dc067ced3daddaf683db3c8877092
+          test "$(git -C src hash-object tools/os_smoke.py)" = 6965ce3db8853c20f1269f882eb3d3929dd4462a
+          test "$(git -C src hash-object tools/os_signal_restart.py)" = 13c5254c63a941f7eb5567d6ac35c1f199500aa5
+          test "$(git -C handoff hash-object schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          test "$(git hash-object "$p/validation-request.json")" = 803c4866e5e3c86124fbbe505c61fa369d9c337a
+          test "$(wc -c < "$p/inputs/stdio-diagnostics.zip")" = 5226
+          echo "9cca593334174fa64b26844c38c904fa2ca240e1a60325587aead44b784583c9  $p/inputs/stdio-diagnostics.zip" | sha256sum -c -
+          cp "$p/validation-request.json" evidence/
+          git -C src rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          printf '%s\n' "$GITHUB_SHA" > evidence/workflow-sha.txt
+          python3 --version > evidence/python.txt
+          python3 -B - "$p" <<'PY'
+          import json, sys, zipfile
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          def read(p): return json.loads(p.read_text(),object_pairs_hook=unique)
+          p=Path(sys.argv[1]); r=read(p/'validation-request.json')
+          Draft202012Validator(read(Path('handoff/schema/validation-request-v2.json'))).validate(r)
+          assert r['request_id']=='R265-IPC-STDIO-BOUNDARY-01'
+          assert r['checkout_sha']=='3991085fcf256259ca4c4f7d80d4f0823df5160a'
+          assert r['source_tree_sha']=='6839c2f1b03960aa7f222accb87a67f4058279a8'
+          assert len(r['inputs'])==len(r['experiments'])==1
+          assert not (p/'inputs/stdio-diagnostics.zip').is_symlink()
+          assert set(x.name for x in (p/'inputs').iterdir())=={'stdio-diagnostics.zip'}
+          with zipfile.ZipFile(p/'inputs/stdio-diagnostics.zip') as z:
+              assert z.namelist()==['pipe_boundary.py','pipe-observations.json']
+              assert all(x.file_size < 100000 and not x.is_dir() for x in z.infolist())
+              assert z.testzip() is None
+              z.extractall('evidence/stdio')
+          PY
+      - name: Acquire original private artifacts without publishing them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for id in 16280532043 16307989787 16310917543; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/github-actions-artifact-$id.zip"
+          done
+          (
+            cd inputs
+            printf '%s  %s\n' 0614bb64e9287beef6ae0b692e6cd1ff854310c2b9ce281d45c8873dba49e173 github-actions-artifact-16280532043.zip 2026c3c312d5e7d7d81b33c6ebf638662a0b16c2ae9094253d4ea346bf20d4e9 github-actions-artifact-16307989787.zip 6d35dd3a20ec52dfb4f785c8efdf3d34ff45f845a4728957e3e23572f59c8ee2 github-actions-artifact-16310917543.zip | sha256sum -c -
+            sha256sum *.zip > ../evidence/input-sha256.txt
+          )
+      - name: Execute reviewed exact synthetic stdio characterization
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          (cd src && timeout --kill-after=5s 120 python3 -B ../evidence/stdio/pipe_boundary.py --artifacts "$GITHUB_WORKSPACE/inputs") > evidence/stdio-replay.json 2> evidence/stderr.txt
+          rc=$?
+          set -e
+          echo "$rc" > evidence/exit.txt
+          cat evidence/stdio-replay.json evidence/stderr.txt
+          test -z "$(git -C src status --porcelain)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r266-ipc-stdio-boundary
+          path: evidence/
+          if-no-files-found: error
