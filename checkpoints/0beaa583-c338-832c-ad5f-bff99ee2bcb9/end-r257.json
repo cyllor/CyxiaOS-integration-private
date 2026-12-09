@@ -1,0 +1,119 @@
+{
+  "round": "R257",
+  "date": "2026-12-09",
+  "status": "PARTIAL",
+  "main_start": "5d9b42e37c1ea6905565c9d02de050fe43da53b8",
+  "main_end": "6b5929c0ede2c573b70de3efd02846cd51f2a0b2",
+  "main_tree": "7d1463ba8f76483a7a5e7cbec92f0dccf044a60f",
+  "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_tree": "61dd90dafb32bdd79c43da9cbba892b0d0625c3d",
+  "ledger": "b9a30a5754b8bc0bf6ef88e2ff02cdd1a4f8c05e",
+  "observed_external_merge": {
+    "pr": 291,
+    "prior_ci": 48296019194,
+    "appnet": "FAIL 11/12",
+    "postmerge_dev": 48297370900,
+    "dev": "success",
+    "postmerge_chromium": 48297370872,
+    "window": "FAIL maintenance-fault-1cpu",
+    "window_artifact": 16281931114,
+    "window_sha256": "ea178970d38816bcdb77fcb9927c3c58b23bd3059d8fa45be7a1c02e475b2cb2",
+    "uart_ticks": 914792,
+    "frequency_hz": 62500000,
+    "elapsed_ns": 14636672,
+    "uart_status": 4,
+    "written_bytes": 0,
+    "threshold_ticks": 625000,
+    "window_cases_passed": 12,
+    "remaining_window": "NOT_RUN 3",
+    "retirement": "NOT_RUN 15"
+  },
+  "controlled_dhcp": {
+    "run": 48291584113,
+    "job": 148260147172,
+    "attempt": 1,
+    "source": "74fd0d514f80a4a3543c1e331634bf618d572f02",
+    "tree": "d4dd1b2d919ebb54acc536c1e601656ca245f946",
+    "fixture_tree": "50e4668426faa8f7e6dab6e3c25db8dc8027cdae",
+    "artifact": 16279887099,
+    "sha256": "95c679f66d2a5b3d33c0d296f82cf3c2a0a0a0951d0b73b5057001a3a861c283",
+    "pass": 12,
+    "guest_cases": 4,
+    "exit": "UNKNOWN numeric QEMU",
+    "qmp_pairs": 62,
+    "crc_frames": 72
+  },
+  "pr292": {
+    "head": "29a4c3bbda012a860693ef9212d92c443f3caad1",
+    "test_commit": "a56e0d5447f7a3d0e82d66a38b514f82ddf49148",
+    "test_tree": "c66315afebe84436323cea5242f4bef5cd59d23f",
+    "run": 48297411499,
+    "attempt": 1,
+    "dev": "success",
+    "host_rust": [
+      3747,
+      0,
+      1
+    ],
+    "appnet_assertions": 12,
+    "oracle_methods": 4,
+    "appnet_job": 148280377856,
+    "guest_cases": 4,
+    "qemu_exits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "qmp_pairs": 62,
+    "crc_frames": 72,
+    "appnet_artifact": 16280564380,
+    "sha256": "3f831cffdfec3f19009d6536d520b6af1a09cb1ac76faca1efe34dc60dd242ce",
+    "host_artifact": 16280312657,
+    "native_artifact": 16280274076,
+    "reference_artifact": 16282425586,
+    "decision": "HOLD pending independent review of postmerge Chromium failure and current gate applicability; no merge"
+  },
+  "ipc": {
+    "request": "R256-IPC-V303-CALLER-INVENTORY-01",
+    "commit": "9c96926ac37a47e6e30a0934e9bce727e7963bf8",
+    "request_blob": "e938c9f3cf6d89bcec6e3f5538b451b0a6555218",
+    "run": 48297851061,
+    "job": 148281895548,
+    "attempt": 1,
+    "artifact": 16280532043,
+    "sha256": "0614bb64e9287beef6ae0b692e6cd1ff854310c2b9ce281d45c8873dba49e173",
+    "grep_lines": 88,
+    "matched_files": 21,
+    "python_verified": 18,
+    "direct_calls": 17,
+    "exit": 0,
+    "remaining": "candidate bytes and dynamic/transitive review and applicable Guest"
+  },
+  "f12": {
+    "pr": 290,
+    "status": "HOLD",
+    "reason": "original FAIL and two changed preimages quota.rs/page_transfer.rs plus admission/reclaim interface changes after #291; no grant"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 14,
+    "completed": 13,
+    "static_in_progress": 1
+  },
+  "counts": {
+    "own_new_runs": 2,
+    "own_l1_merges": 0,
+    "external_observed_l1_merge": 1,
+    "l2": 0,
+    "l3": 0
+  },
+  "limits": [
+    "V303 branch protection details HTTP403; no changes",
+    "No full START checkpoint or full design Word review",
+    "Incomplete specialist candidate bytes, queue age and dynamic references",
+    "No local Rust or QEMU, only original artifact audits",
+    "G0 REVIEW_PENDING G1 NOT_READY G2/G3/G4/G5 NOT_RUN",
+    "No formal release or task configuration changes"
+  ]
+}
