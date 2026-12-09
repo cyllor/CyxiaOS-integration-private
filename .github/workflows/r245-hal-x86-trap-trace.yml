@@ -87,8 +87,8 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          name: r242-pr250-active-roots-tlb
-          run-id: 48172468825
+          name: r245-hal-x86-trap-trace
+          run-id: 48200925443
           github-token: ${{ github.token }}
           path: historical
       - name: Validate and reuse exact build or rebuild without weakening guards
@@ -102,7 +102,7 @@ jobs:
             cp -a ../historical/cdcf/x86-off/build/. "$out/build/"
             if (
               cd "$out/build"
-              printf '%s\n' 'e0d08a071773699eaeaff21fdbf5c997f4039dfae4f26de67260f8036b82f115  boot.bin' 'e812cd4e03b29ece9e498de6e0605c5056553d9a85e589348f0c2a25bae8f32a  kernel.elf' '70ce03ed027ffa624d7b2c3b93eb6a272a1844e63b001736094b817c7aa0d0ff  build-manifest.json' | sha256sum -c -
+              printf '%s\n' 'e0d08a071773699eaeaff21fdbf5c997f4039dfae4f26de67260f8036b82f115  boot.bin' 'e812cd4e03b29ece9e498de6e0605c5056553d9a85e589348f0c2a25bae8f32a  kernel.elf' '5987e9ddf97f85d34569d3434769f6555301144390258b771b6595d8d2716991  build-manifest.json' | sha256sum -c -
             ) && PYTHONPATH=tools python3 -B -c 'import os_x86, pathlib; os_x86.validate_build(pathlib.Path("artifacts/v0302-registers/cdcf/x86-off/build").resolve())' > artifacts/v0302-registers/reuse.log 2>&1; then
               reused=yes
             else
@@ -115,7 +115,7 @@ jobs:
             CYXIA_CONTROL_PLANE=off python3 -B tools/os_x86.py build --graphics --profile release --feature v0302-candidate --output "$out/build"
           fi
           sha256sum "$out/build/"{boot.bin,kernel.elf,build-manifest.json} > artifacts/v0302-registers/image.sha256
-      - name: Build and bind pinned stock x86 QEMU
+      - name: Build pinned x86 QEMU with upstream DEBUG_PCALL diagnostics enabled
         run: |
           set -euo pipefail
           qsrc="$RUNNER_TEMP/qemu-source"
@@ -124,9 +124,10 @@ jobs:
           git -C "$qsrc" rev-parse HEAD > artifacts/v0302-registers/qemu-source.txt
           (
             cd "$qsrc"
-            ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/v0302-registers/configure.log"
+            ./configure --extra-cflags=-DDEBUG_PCALL --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/v0302-registers/configure.log"
             ninja -C build qemu-system-x86_64 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/v0302-registers/qemu-build.log"
           )
+          printf '%s\n' 'QEMU source unchanged; compile-time upstream DEBUG_PCALL enabled; diagnostic only' > artifacts/v0302-registers/qemu-instrumentation.txt
           sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/v0302-registers/qemu-x86.sha256
           "$qsrc/build/qemu-system-x86_64" --version > artifacts/v0302-registers/qemu-version.txt
       - name: Run exact trap diagnostic and retain exit status
