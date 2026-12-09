@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R260-F12-V303-HEADROOM-VALIDATION-01",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8baf0ff42aee59aa2594652dda023546937c295a",
+  "head_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "checkout_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "source_tree_sha": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F12 section 3.7 progress reserves, bounded obligations and UNKNOWN custody",
+    "F12 sections 7.5.2 and 7.5.6 root transfer and local delegated custody",
+    "F15 proof boundaries"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R255-F12-V303-RECOVERY-HEADROOM-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/headroom_probe.py",
+      "bytes": 6151,
+      "sha256": "5584086caca06d5886a4ff75a2be6c1fa7842587c63c011eb4dedbfe3b47b28b"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "root-local-headroom-current-tree",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/headroom_probe.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Cargo test (unoptimized + debuginfo)",
+      "features": [
+        "v0301-candidate",
+        "v0302-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 1500,
+      "assertions": [
+        "Stage the immutable input at inputs/headroom_probe.py in a clean disposable checkout of the exact head/tree; review before execution; install pinned 1.95.0 and fetch --locked dependencies through main's runner. Script temporarily injects only cfg(test) fixtures, records test-only blob, and restores the original bytes; no production patch.",
+        "Require four named tests to compile and execute. Current baseline predicted two failing assertions and two positive controls; prediction is not evidence. Record original stdout, stderr, exit and exact failing assertions; compilation or setup failure is not RED.",
+        "With existing unacked Imported record and two root versions left, a second EXPORT must be rejected before mutation; preserve high-water and free inventory and allow old ACK.",
+        "At exactly five remaining root versions, existing terminal ACK plus new EXPORT/UNKNOWN/reconcile/ACK finish, failed callback keeps custody and duplicate callback does not execute.",
+        "One remaining local pool version must reject a new reserve without mutation, while two versions allow reserve and verified reclaim to reach MAX without wrap.",
+        "No new native or QEMU proof, no stable-ID promotion; preserve #291 existing request identity and completion authority. Existing workspace regression already executed; do not rerun it solely for this request."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
