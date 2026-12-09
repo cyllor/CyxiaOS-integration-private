@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "F13-R260-70184F38-LAC-FEATURE-HOST-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8baf0ff42aee59aa2594652dda023546937c295a",
+  "head_sha": "cadbc662ec3982f4d369f2379088a3c6668abc23",
+  "checkout_sha": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+  "source_tree_sha": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F13 section 2.5.1: deterministic family gate and revocation",
+    "F13 Linux credential/native authority intersection; UID 0 is not native ADMIN",
+    "LAC section 12.1; candidate anchors LA-T08 and LA-T10, not frozen requirements"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "LAC-LINUX-CAPABILITY-VIEW-HOST",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-posix",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--features",
+        "linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate",
+        "--lib",
+        "seccomp::capability_view::tests::",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "dev/test",
+      "features": [
+        "linux-elf",
+        "futex-candidate",
+        "fd-ofd-candidate",
+        "lac-gap3-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Bind actual checkout and tree to this request before executing; stop on any identity change. Use the existing tests in capability_view.rs, blob bca9b7e6df9159da4b9730eb8ce94659e4103262, with the four candidate features actually enabled.",
+        "Require exactly seven named tests executed, all ok, no ignored tests, zero failures, and actual exit code zero; zero matched tests is not success.",
+        "Verify capget/live UID base, reduction-only capset and atomic rejection, forged version/out-of-range bits, effective subset of permitted, UID drop and stale view rejection, honest unsupported results, and invalid capability indices.",
+        "This is a Linux-local capability view HOST_TEST only. It proves neither native ADMIN nor native intersection, cross-core revocation, saved-UID recovery/refresh ordering, or formal gates."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "LAC-SCM-LINEAGE-HOST",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-posix",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--features",
+        "linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate",
+        "--lib",
+        "rights_record_source_and_permission_lineage_without_widening_access",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "dev/test",
+      "features": [
+        "linux-elf",
+        "futex-candidate",
+        "fd-ofd-candidate",
+        "lac-gap3-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Bind actual checkout and tree to this request before executing; stop on any identity change. Use the existing ancillary.rs test, blob 04fa027e0ff1af1bdfc7aed3ff850925be9f0279, with fd-ofd-candidate actually enabled.",
+        "Require exactly one named test executed and ok, no ignored tests, zero failures and actual exit code zero; zero matched tests is not success.",
+        "Verify sender identity 11, original backend owner retained, read-write and read-only access modes preserved, read-only write rejected with Badf, and live OFD count returns to zero.",
+        "This is a HOST_TEST of component lineage only; no claim of the native SCM receive/revoke common gate, concurrency, or formal acceptance."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
