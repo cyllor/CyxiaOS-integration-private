@@ -1,0 +1,102 @@
+{
+  "round": "R268",
+  "date": "2026-12-10",
+  "phase": "END",
+  "previous": {
+    "commit": "a1aee10bc5969ab58b182ebfe3b7cc3a42f937c9",
+    "round": "R267"
+  },
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457"
+  },
+  "net": {
+    "request": "R267-NET-V303-RETIREMENT-REVALIDATION-01",
+    "handoff_commit": "8dd3ed11b04cb312ad3bb4cce33217d6e87a7a85",
+    "request_blob": "c3022331144cf82acf0caee1596fe015464c98c5",
+    "workflow_commit": "c7b14dfa0f57345e3e3dbb2a8f70eaba95e70a82",
+    "run": 48425688457,
+    "attempt": 1,
+    "proof_class": "HOST_TEST",
+    "jobs": [
+      {
+        "id": 148738563933,
+        "step": 6,
+        "fixture": "r237_retirement_probe",
+        "fixture_tree": "b8b09a3c4fcaf4be449ccdc5a68cd394b1cbec12",
+        "pass": 1,
+        "fail": 3,
+        "exit": 101,
+        "artifact": 16344815797,
+        "sha256": "f21b4f65154f73eb338f2f90eac410309eebe08ee51cc5c09e386925edd89b91"
+      },
+      {
+        "id": 148738564306,
+        "step": 6,
+        "fixture": "r246_app_net_completion_probe",
+        "fixture_tree": "fafd2d6e51a7dbd98d93bec648619f1d8998df6e",
+        "pass": 1,
+        "fail": 1,
+        "exit": 101,
+        "artifact": 16345470444,
+        "sha256": "c0e236015629a1e0d7eb425143aa5ce39e4608b862f3fec968ba29d6f9e5616c"
+      }
+    ],
+    "observed": [
+      "fresh Closed relisten Ok(true)",
+      "unsettled direct connect Ok(()) SynSent",
+      "unsettled direct listen Ok(()) Listen",
+      "held RESET pending=1 queries=0 Free then Listening"
+    ],
+    "scope": "in-memory synthetic completion witness only; no native DMA or formal V303-ARCH-106 claim; R157 parked"
+  },
+  "pr293": {
+    "head": "869f8d95077bc20ce61e455b55dcf0f1518732a2",
+    "merge": "fd7dac79dd5358c04600d035ea352576dcc94678",
+    "tree": "f3a5fb859fa5060fec322c82c658fe0c280ae7f7",
+    "runs": [
+      48423120704,
+      48423120743,
+      48423120684
+    ],
+    "status": "workflow success metadata; 3 raw logs reviewed; previous futex.rs and linux_vm.rs blob identities unchanged; hold targeted security counterexamples; full artifact and 54+ file review incomplete"
+  },
+  "nbd": {
+    "proof_class": "AUXILIARY_SYNTHETIC_REPLAY",
+    "local_exit": 0,
+    "reference_records": 6,
+    "mutation_rejections": 18,
+    "guard_sha256": "bf119347653f2f0f0264c855dd807b5677e5853977aa7ab41d1839b8f0be556b",
+    "result_sha256": "6c4e572bcc2c53fc50742f45fcca816eab92579f1ee68fb818203ac519403607",
+    "scope": "diagnostic guard, not integrated; 3 observer-window cases passed; historic failed cut wrong mutation and arm-relative deadline; exact historic observer begin unknown; conservative deadline proposal, no formal gate"
+  },
+  "ipc": {
+    "request": "R267-IPC-STDIO-DRAIN-BACKPRESSURE-01",
+    "commit": "1043982548b347e15ba1ef3949cf2846dba5d53d",
+    "status": "request read; binary fixture and referenced archives not yet reviewed; not executed"
+  },
+  "counts": {
+    "new_workflows": 1,
+    "host_pass": 2,
+    "host_fail": 4,
+    "new_guest": 0,
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "remaining": [
+    "R157 dispatch rebind with transport and device authority review",
+    "IPC full input review",
+    "PR295 bounded observer integration and exact CI",
+    "PR293 targeted futex/COW repairs",
+    "F12 shared recovery contract",
+    "274 dynamic retirement",
+    "250 unique scheduling accounting",
+    "memfd pinned dependency"
+  ],
+  "limits": "No new public writes, no change in task settings, no full Word review, full candidate backlog age unknown; no independent START checkpoint."
+}
