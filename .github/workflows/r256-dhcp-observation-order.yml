@@ -1,0 +1,176 @@
+name: R256 DHCP observation order controlled diagnostic
+on:
+  push:
+    branches: ['validation/r256-dhcp-observation-order']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  app-net-optin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 74fd0d514f80a4a3543c1e331634bf618d572f02
+          persist-credentials: false
+      - name: Guard the opt-in feature presence
+        id: feature
+        run: |
+          set -euo pipefail
+          if grep -q '^v0303-app-net = ' kernel/Cargo.toml; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            echo 'v0303-app-net feature absent on this branch; opt-in coverage not applicable.'
+          fi
+      - name: Install the pinned toolchain and fetch locked dependencies
+        if: steps.feature.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update \
+            --target aarch64-unknown-none-softfloat --target aarch64-unknown-none
+          if ! command -v clang >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends clang
+          fi
+          cargo fetch --locked
+      - name: Build the netconfig guest and check the opt-in kernel
+        if: steps.feature.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/v0303-app-net
+          test "$(git rev-parse HEAD)" = 74fd0d514f80a4a3543c1e331634bf618d572f02
+          test "$(git rev-parse HEAD^{tree})" = d4dd1b2d919ebb54acc536c1e601656ca245f946
+          git rev-parse HEAD HEAD^{tree} > artifacts/v0303-app-net/source.txt
+          rustc -vV > artifacts/v0303-app-net/toolchain.txt
+          cargo build --locked --release -p cyxia-net-user --features guest \
+            --target aarch64-unknown-none 2>&1 | tee artifacts/v0303-app-net/guest-build.log
+          python3 tools/net_profile.py --ip 10.0.2.15 --prefix 24 --gateway 10.0.2.2 \
+            --egress-ip 10.0.2.2 --egress-port 7 \
+            --out artifacts/v0303-app-net/net-profile.bin
+          CYXIA_NET_PROFILE_FILE="$PWD/artifacts/v0303-app-net/net-profile.bin" \
+            cargo check --locked -p cyxia-kernel \
+            --target aarch64-unknown-none-softfloat --features v0303-app-net \
+            2>&1 | tee artifacts/v0303-app-net/optin-check.log
+      - name: Build exact QEMU 10.2.2 when the cache is unavailable
+        if: steps.feature.outputs.present == 'true'
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev ninja-build python3-venv
+          git clone --depth=1 --branch v10.2.2 --single-branch https://github.com/qemu/qemu.git "$RUNNER_TEMP/qemu-source"
+          test "$(git -C "$RUNNER_TEMP/qemu-source" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          mkdir "$RUNNER_TEMP/qemu-build"
+          cd "$RUNNER_TEMP/qemu-build"
+          # Mirror build-cyxia-qemu.yml: default devices keep virtio-net-device
+          # and slirp user networking, which the app-net functional suite needs.
+          # The lean --without-default-features build (ai-control-native) lacks
+          # both and QEMU exits before the QMP handshake.
+          "$RUNNER_TEMP/qemu-source/configure" --prefix="$RUNNER_TEMP/qemu-tools" --target-list=aarch64-softmmu --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror
+          make -j4
+          make install
+          mkdir -p "$RUNNER_TEMP/qemu-tools/lib"
+          cp -L /usr/lib/x86_64-linux-gnu/libfdt.so.1 "$RUNNER_TEMP/qemu-tools/lib/"
+          "$RUNNER_TEMP/qemu-tools/bin/qemu-system-aarch64" --version
+          "$RUNNER_TEMP/qemu-tools/bin/qemu-system-aarch64" -machine virt -device help | grep -q virtio-net-device
+          "$RUNNER_TEMP/qemu-tools/bin/qemu-system-aarch64" -machine virt -netdev help | grep -q user
+          echo "$RUNNER_TEMP/qemu-tools/bin" >> "$GITHUB_PATH"
+      - name: Bind controlled DHCP observation fixture, without changing any assertion
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          p = Path("tools/verify_app_net.py")
+          old = p.read_bytes()
+          blob = hashlib.sha1(b"blob "+str(len(old)).encode()+b"\0"+old).hexdigest()
+          assert blob == "756a919df7f371d41899152255e3d74c51098447", blob
+          text = old.decode()
+          def change(a,b):
+              global text
+              assert text.count(a)==1, a
+              text=text.replace(a,b,1)
+          change('        args = qemu_args(binary, path, elf, netdev)\n',
+                 '        args = qemu_args(binary, path, elf, netdev)\n'
+                 '        controlled = name == "dhcp"\n'
+                 '        released = False\n'
+                 '        if controlled:\n'
+                 '            args[args.index("-device")+1] += ",id=appnet-dhcp-nic"\n'
+                 '            args.append("-S")\n')
+          change('            qmp.execute("qmp_capabilities")\n            while',
+                 '            qmp.execute("qmp_capabilities")\n'
+                 '            if controlled:\n'
+                 '                qmp.execute("set_link", {"name": "appnet-dhcp-nic", "up": False})\n'
+                 '                qmp.execute("cont")\n'
+                 '            while')
+          change('                if passive and not result.passive',
+                 '                if controlled and not released:\n'
+                 '                    pending = b"netconfig: mode=dhcp dhcp=pending ipv4=0.0.0.0/0 gateway=0.0.0.0"\n'
+                 '                    if pending in decoded.splitlines() and b"V0303_APP_NET_RUN a=1 b=0 c=0" in decoded.splitlines():\n'
+                 '                        qmp.execute("set_link", {"name": "appnet-dhcp-nic", "up": True})\n'
+                 '                        released = True\n'
+                 '                if passive and not result.passive')
+          change('            if result.completed:\n                location',
+                 '            if controlled and not released:\n'
+                 '                raise RuntimeError("controlled DHCP pending observation was not obtained")\n'
+                 '            if result.completed:\n                location')
+          change('            if qmp is not None:\n                qmp.sock.close()',
+                 '            if qmp is not None:\n'
+                 '                if controlled:\n'
+                 '                    (out / "dhcp-gate-qmp.json").write_text(json.dumps(qmp.transcript, indent=2)+"\\n")\n'
+                 '                qmp.sock.close()')
+          p.write_text(text)
+          compile(text, str(p), "exec")
+          PY
+          git diff --check
+          git diff -- tools/verify_app_net.py > artifacts/v0303-app-net/fixture.patch
+          git add tools/verify_app_net.py
+          git write-tree > artifacts/v0303-app-net/fixture-tree.txt
+          sha256sum tools/verify_app_net.py artifacts/v0303-app-net/fixture.patch > artifacts/v0303-app-net/fixture.sha256
+          sha256sum "$(command -v qemu-system-aarch64)" > artifacts/v0303-app-net/qemu.sha256
+      - name: Run the 12-check stock-QEMU functional acceptance
+        if: steps.feature.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          qemu-system-aarch64 --version | tee artifacts/v0303-app-net/qemu-version.txt
+          python3 tools/verify_app_net.py 2>&1 | tee artifacts/v0303-app-net/qemu-functional.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.feature.outputs.present == 'true'
+        with:
+          name: r256-dhcp-controlled-observation
+          path: |
+            artifacts/v0303-app-net/
+            artifacts/v0303-app-net-slice1/
+          retention-days: 7
+  ipc-callers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 5d9b42e37c1ea6905565c9d02de050fe43da53b8
+          persist-credentials: false
+      - name: Inventory exact shared IPC probe callers read-only
+        run: |
+          set -euo pipefail
+          mkdir -p caller-audit/files
+          git rev-parse HEAD HEAD^{tree} > caller-audit/source.txt
+          test "$(git rev-parse HEAD^{tree})" = 271984c6be3964b57aea100e35772de823605197
+          git grep -n -E 'run_probe|os_signal_restart' -- '*.py' > caller-audit/callers.txt
+          git grep -l -E 'run_probe|os_signal_restart' -- '*.py' | while IFS= read -r p; do
+            mkdir -p "caller-audit/files/$(dirname "$p")"
+            cp "$p" "caller-audit/files/$p"
+          done
+          (cd caller-audit/files && find . -type f -print0 | sort -z | xargs -0 sha256sum) > caller-audit/sha256.txt
+          cat caller-audit/callers.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r256-ipc-caller-inventory
+          path: caller-audit/
+          retention-days: 14
