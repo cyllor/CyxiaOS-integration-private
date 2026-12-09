@@ -1,0 +1,151 @@
+{
+  "round": "R245",
+  "date": "2026-12-09",
+  "run_id": "2da951c4-fa9c-8329-be0b-1e31a463d13c",
+  "previous_run_id": "4539492e-2264-8320-ba43-11c84ab6ab0a",
+  "stage": "END",
+  "design": {
+    "approved": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux_candidate": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "actual_error": "HTTP 422 No commit found"
+  },
+  "heads": {
+    "l1": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "l1_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "integrations": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "ledger": {
+    "blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "packages": 92,
+    "dependency_edges": 69,
+    "mutated": false
+  },
+  "pr282": {
+    "head": "3660e4ae33232dba51163dccd663af224b357494",
+    "checkout": "605f1dc9e8ebac394a609da6716f0e830e04d1f8",
+    "tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+    "run": 48192657696,
+    "attempt": 1,
+    "conclusion": "success",
+    "jobs": {
+      "host": 147924211250,
+      "native": 147924211027,
+      "reference": 147925646991
+    },
+    "rust": {
+      "pass_occurrences": 3359,
+      "fail": 0,
+      "ignored": 1
+    },
+    "python_pass": 489,
+    "artifacts": [
+      {
+        "id": 16231409162,
+        "sha256": "138f286d6ee201b8a5b4f3fc02a3137fa0414af3a2cd3de727286c9d00f73d7f"
+      },
+      {
+        "id": 16232675484,
+        "sha256": "5b75ad0dccc5e2b1dcf15fde285f385bbaf2dd12d2545925994b39f749f2c936"
+      },
+      {
+        "id": 16233200353,
+        "sha256": "068da704dbef25c85555a5a339fa5e9fcb4fd9b0037f5fc6bb0089bedb30aeea"
+      }
+    ],
+    "reference": {
+      "a06_contexts": 6,
+      "svc": 24,
+      "timer": 24,
+      "full_a06_verified": false,
+      "recovery_digests": 86
+    },
+    "merge": "HOLD_TARGETED_GUEST_PENDING"
+  },
+  "new_runs": [
+    {
+      "run": 48200925443,
+      "attempt": 1,
+      "job": 147952757278,
+      "workflow_commit": "0ca9fc832374c9888b7b56db2442722b7ec4c26f",
+      "checkout": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+      "tree": "f881eb61de2690944ef787faeeb2774177acc524",
+      "step": 9,
+      "exit": 1,
+      "artifact": 16237265904,
+      "sha256": "845189d2de9f61be8ae90e5a539ed7134f0713a6f0d8eb2e57cf7f876e7fb03d",
+      "raw": {
+        "bytes": 88715,
+        "int80": 56,
+        "return_attempt_records": 0,
+        "cpl0_df_gp_pf": 0,
+        "guest_demo_exit": 0,
+        "qemu_exit": "UNKNOWN",
+        "fault": "NOT_RUN",
+        "preempt": "NOT_RUN"
+      },
+      "cause": "stock QEMU seg_helper.h leaves DEBUG_PCALL undefined; LOG_PCALL no-op; do not weaken trace assertions",
+      "formal": "NOT_RUN"
+    },
+    {
+      "run": 48202087206,
+      "attempt": 1,
+      "job": 147956686379,
+      "workflow_commit": "a85ede645ebcfd813d8b435e01dac2af4a99f411",
+      "step": 8,
+      "state": "in_progress",
+      "change": "same upstream source, --extra-cflags=-DDEBUG_PCALL; diagnostic build, not stock binary; unchanged request and assertions",
+      "logs": "404 BlobNotFound",
+      "artifacts": [],
+      "exit": null
+    },
+    {
+      "run": 48201229543,
+      "attempt": 1,
+      "job": 147953758896,
+      "workflow_commit": "f243bbda47e84fe7405d0eb0a36391fc545daef2",
+      "step": 6,
+      "state": "in_progress",
+      "fixture": "user/ported/spawn_probe.c test-only; original product spawn.rs unchanged",
+      "logs": "404 BlobNotFound",
+      "artifacts": [],
+      "exit": null
+    }
+  ],
+  "physical": {
+    "request": "R243-PHYS-ANON-SLOT-CUSTODY-EXACT-HOST-01",
+    "handoff": "4cff1e1194dd682e2cdd37061612e573b39ed508",
+    "input_sha256": "672dc10cdb76fcb2eb62672bc8287bb47a5abdc57256199b38f668db605bdb3c",
+    "prior_run": 48192029725,
+    "prior_job": 147922073902,
+    "prior_exit": 101,
+    "repeat": false,
+    "package": "R164-PHYS-V302-ANON-REVOKE-CUSTODY-01",
+    "rebind_required": [
+      "kernel/src/desktop/user.rs",
+      "kernel/src/desktop/user/linux.rs"
+    ],
+    "related_pr": 260,
+    "full_schema_review_pending": true
+  },
+  "limits": [
+    "14 specialist status reads, not all complete candidate bytes verified",
+    "design DOCX not fully audited",
+    "L1 protection API HTTP 403",
+    "new runs raw evidence pending except failed HAL",
+    "no production merge or permissions changed",
+    "formal G0 REVIEW_PENDING G1 NOT_READY G2/G3/G4-QEMU/G5-ARCH NOT_RUN"
+  ],
+  "next": [
+    "read exact mixed-OFD Guest logs/artifact and evaluate PR282 merge",
+    "consume HAL debug-config trace without inheriting stock PASS",
+    "coordinate #274 retirement and #250 billing",
+    "rebind R164 with owner and #260 PTE progress boundaries"
+  ]
+}
