@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R260-HAL-SIGNAL-PROFILE-BOUNDARY-01",
+  "task_id": "Automation_6a41cedaa3ac819182d01eff740f8d9b",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8baf0ff42aee59aa2594652dda023546937c295a",
+  "head_sha": "cadbc662ec3982f4d369f2379088a3c6668abc23",
+  "checkout_sha": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+  "source_tree_sha": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F01 lines 85-86, 140-141, 174: 39-bit reference backend, page granule, checked user return, architecture evidence.",
+    "F15: source/target/profile-specific proof; no G1 or runtime verdict. PR293 proposed design is not adopted. Compare exact historical PR merge test tree under currently bound design; current main base has advanced."
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/probe.py",
+      "bytes": 4500,
+      "sha256": "e1ae2e04aee7d62524cc5847c422a0a9ae4cf7c0972f4c8ea1d2df584c83de75"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "AARCH64-SIGRETURN-PROFILE-HOST-CHARACTERIZATION",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/probe.py"
+      ],
+      "target": "host Rust/Cargo 1.95.0; AArch64 ABI pure semantics",
+      "profile": "Cargo test default dev/test; no optional features; exact historical PR293 merge tree; no Guest",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Main deduplicates and stages immutable input separately. Resolve inputs/probe.py to its absolute path, run from exact public source checkout root. Historical merge base differs from latest main; do not rebase silently. Request only this source identity, not new design approval.",
+        "Script verifies checkout/tree and five source blobs; uses a disposable git archive and adds only a test fixture there. No production patch, no workflow changes, no actual vDSO map.",
+        "Characterize six out-of-reference-range numeric predicate cases and valid controls using actual public Rust APIs. Existing 48-bit predicates are expected to accept them; this is a boundary contract gap if used as a reference-profile admission authority, not a proven production vulnerability.",
+        "Characterize outer sigreturn after modeled inner nonlocal exit and repeated unretired frame entry, then run existing signal_unwind regression. Preserve actual stdout, commands, exit codes; a fixture compile failure is not evidence of intended rejection.",
+        "No actual libc execution, hardware translation, TLB, exception return or x86 ABI proof. Runtime_QEMU, ARCH_A53 and all formal gates remain NOT_RUN. Do not repeat already successful 17 unit tests except as independently justified regression."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
