@@ -1,0 +1,100 @@
+name: R262 PR293 COW and signal profile host characterization
+on:
+  push:
+    branches: ['validation/r262-pr293-cow-signal-host']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 869e266c7f75fe9c07f1f0bac377465d3091b36f
+          path: phys
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6e92500c5f0a72ebf6a844a25fa4cc9b6bf1dd53
+          path: hal
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 70184f3824e7130fca632f3a38eb2eab2a24e643
+          path: src
+          persist-credentials: false
+      - name: Validate immutable source and both reviewed requests
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence/{phys,hal}
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 70184f3824e7130fca632f3a38eb2eab2a24e643 ab947bf29a013f0c42e5daa6f06a9960418cc0c7)"
+          git rev-parse HEAD HEAD^{tree} > ../evidence/source.txt
+          test "$(git -C ../phys rev-parse HEAD)" = 869e266c7f75fe9c07f1f0bac377465d3091b36f
+          test "$(git -C ../hal rev-parse HEAD)" = 6e92500c5f0a72ebf6a844a25fa4cc9b6bf1dd53
+          for x in phys hal; do
+            test "$(git hash-object ../$x/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          done
+          test "$(git hash-object ../phys/candidates/R260-PHYS-PR293-COW-HOST-01/validation-request.json)" = 836ac7725d79cce8da705f841584fdd34f68bf16
+          test "$(git hash-object ../hal/candidates/R260-HAL-SIGNAL-PROFILE-BOUNDARY-01/validation-request.json)" = 199c35e3c49974f82d9db8c80cd89475d422ce51
+          python3 -B - <<'PY'
+          import json,hashlib,shutil
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          for folder,rid,file,size,sha in [
+              ('phys','R260-PHYS-PR293-COW-HOST-01','cow_probe.py',4030,'6fb0cc0b00d7da5ca41a7b185802f2933e039a7e538569cbba39c42c85d25563'),
+              ('hal','R260-HAL-SIGNAL-PROFILE-BOUNDARY-01','probe.py',4500,'e1ae2e04aee7d62524cc5847c422a0a9ae4cf7c0972f4c8ea1d2df584c83de75')]:
+              root=Path('..')/folder; p=root/'candidates'/rid
+              m=json.loads((p/'validation-request.json').read_text())
+              Draft202012Validator(json.loads((root/'schema/validation-request-v2.json').read_text())).validate(m)
+              assert m['request_id']==rid and m['checkout_sha']=='70184f3824e7130fca632f3a38eb2eab2a24e643' and m['source_tree_sha']=='ab947bf29a013f0c42e5daa6f06a9960418cc0c7'
+              f=p/'inputs'/file; raw=f.read_bytes()
+              assert f.is_file() and not f.is_symlink() and len(raw)==size and hashlib.sha256(raw).hexdigest()==sha
+              assert m['inputs']==[dict(path='inputs/'+file,bytes=size,sha256=sha)]
+              dest=Path('../evidence')/folder
+              shutil.copyfile(f,dest/file)
+              shutil.copyfile(p/'validation-request.json',dest/'validation-request.json')
+          PY
+          git diff --exit-code
+      - name: Pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Execute both COW arithmetic profiles and HAL host characterization
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          set +e
+          timeout --kill-after=5s 300 python3 -B "$o/phys/cow_probe.py" . on > "$o/phys/on.log" 2>&1
+          a=$?
+          timeout --kill-after=5s 300 python3 -B "$o/phys/cow_probe.py" . off > "$o/phys/off.log" 2>&1
+          b=$?
+          timeout --kill-after=5s 600 python3 -B "$o/hal/probe.py" > "$o/hal/host.log" 2>&1
+          c=$?
+          set -e
+          printf '%s\n' "$a" > "$o/phys/on.exit"
+          printf '%s\n' "$b" > "$o/phys/off.exit"
+          printf '%s\n' "$c" > "$o/hal/host.exit"
+          cat "$o/phys/"*.log "$o/hal/host.log"
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+          (cd "$o"; sha256sum phys/*.log phys/*.exit hal/*.log hal/*.exit > results.sha256)
+          test "$a" = 0 && test "$b" = 0 && test "$c" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r262-cow-signal-host
+          path: evidence/
+          retention-days: 7
