@@ -1,0 +1,155 @@
+{
+  "round": "R248",
+  "run_id": "86a68f42-b1dc-8322-9d61-a31fe5082296",
+  "previous_run": "2bebc6a1-9de8-832b-8fa3-613989b4ee83",
+  "stage": "END",
+  "design": {
+    "active": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "index_blob": "99614a5b44b1268b9cfe0cc6ac9cffe48f625051",
+    "pending": "681a26b97527348e60e53641caaa1c49514678b3",
+    "pending_error": "HTTP 422 No commit found",
+    "full_design_reread": false
+  },
+  "heads": {
+    "L1": "531181e1eae15bb516cb6cf35646daeb602aec76",
+    "L1_tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "packages": 92,
+    "dag_edges": 69,
+    "updated": false
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 14,
+    "latest_completed": 13,
+    "latest_in_progress": 1,
+    "full_candidate_review": false
+  },
+  "new_merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "reviewed_run": {
+    "id": 48216530460,
+    "attempt": 1,
+    "source": "ac0c4c22cb9b52054fabb54a6a53ab00ed2121c1",
+    "tree": "ea06d465051158655828e391eb2253821d8ba7db",
+    "head": "bba1b224fa0d241b567e97601d2aa2396d1e9e77",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "id": 148005683173,
+        "step": 12,
+        "exit": 1,
+        "error": "KeyError: 'with_task_services'",
+        "steps_13_14": "skipped"
+      },
+      {
+        "id": 148005683153,
+        "conclusion": "success",
+        "step8": 546
+      },
+      {
+        "id": 148005682817,
+        "conclusion": "success",
+        "steps": [
+          5,
+          6
+        ],
+        "window_runs": 16,
+        "retirement_runs": 15
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16244360263,
+        "sha256": "872b6fa65349dd712edf68d0dab7756889f302faefb5a5220a599c7603751506",
+        "bytes": 12942818,
+        "members": 112
+      },
+      {
+        "id": 16242124620,
+        "sha256": "04ed87c53c4a5f9464ae82be564a4d610d6db5c79a7309bda730cdd79806540d",
+        "bytes": 785058,
+        "members": 141
+      },
+      {
+        "id": 16242079906,
+        "sha256": "17e681e36f79e4e41c20205dbd3a206273482bae59412ca9a588bb4d545dcbf8",
+        "bytes": 15807713,
+        "members": 1074
+      }
+    ],
+    "local_audit": {
+      "exit": 0,
+      "command": "python -B /mnt/data/R248/audit.py",
+      "guard_original": "KeyError",
+      "guard_receipt": "accepted",
+      "negative_controls": 6,
+      "stable_binary_pairs": 318,
+      "retirement_artifact_digests": 615,
+      "reclaimed_observations": 12,
+      "retained_observations": 48,
+      "formal_verdict": false
+    }
+  },
+  "change": {
+    "pr": 283,
+    "scope": "existing isolated candidate workflow only; no product code, no ABI, no boot authority",
+    "commit": "d7bd4ac33bfc93d9f8cca6f396b553ac2fe1e0c4",
+    "blob": "d03919712f81e0f27b3bbf219495802950380742",
+    "file": ".github/workflows/chromium-port-foundation.yml",
+    "old": "artifacts/chromium-native/file-owner-fixture.json",
+    "new": "artifacts/chromium-native/file-owner-fixture/receipt.json",
+    "merge": "124556406b87c4813662af7d49c426d5fdef87cb",
+    "tree": "dd545200db81ece7d6ae3eff3142259e6c739c82"
+  },
+  "new_run": {
+    "id": 48225043655,
+    "attempt": 1,
+    "status": "in_progress",
+    "event": "pull_request",
+    "jobs": [
+      {
+        "id": 148034559802,
+        "stage": "9 in_progress; 12,13 pending"
+      },
+      {
+        "id": 148034560101,
+        "stage": "7 in_progress"
+      },
+      {
+        "id": 148034560160,
+        "stage": "native-window in_progress"
+      }
+    ],
+    "artifacts": [],
+    "exit": null
+  },
+  "holds": [
+    "#274 new exact tree 8b7b779b362d5e81efaf8f3a94061e745df10d35 dynamic retirement and generation-bound TLB ACK not run",
+    "#250 unique execution billing not closed",
+    "#272 RESET completion custody RED retained",
+    "R164 and #260 and #278 shared ownership unresolved",
+    "Linux SOURCE_PENDING; Proposed remains disabled"
+  ],
+  "limitations": [
+    "no complete current handoff review",
+    "no full design DOCX",
+    "no start checkpoint",
+    "no new completed Guest or new formal acceptance",
+    "L1 branch REST encoded path HTTP400; ref fallback successful; detailed branch protection not obtained",
+    "all prior RED retained"
+  ],
+  "next": [
+    "read run 48225043655 actual logs and artifacts; no duplicate trigger",
+    "review exact IPC four-file overlay and #278 overlap",
+    "bind #274 and #250 proof and implementation",
+    "coordinate R164 and #272 and F13 persistent CI"
+  ]
+}
