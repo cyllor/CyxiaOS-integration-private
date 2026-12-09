@@ -1,0 +1,107 @@
+name: R247 exact PR272 reset completion custody
+on:
+  push:
+    branches: ['validation/r247-pr272-reset-completion']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+  CARGO_TERM_COLOR: never
+jobs:
+  reset-completion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7875ea51eabbdbd752565fa831a5e1d59457c3da
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: fea0fce4838f15a4d2968e1014ee5c92605f7069
+          path: src
+          persist-credentials: false
+      - name: Verify complete immutable request and candidate preimages
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = fea0fce4838f15a4d2968e1014ee5c92605f7069
+          test "$(git rev-parse HEAD^{tree})" = ef9038c54775a3311b259189a4bf4c2c02fe4b90
+          test "$(git -C ../handoff rev-parse HEAD)" = 7875ea51eabbdbd752565fa831a5e1d59457c3da
+          p=../handoff/candidates/R246-NET-PR272-ACCEPTED-RESET-COMPLETION-PROBE-01
+          test "$(git hash-object "$p/validation-request.json")" = 3945b89e815354c348bb477e62ab7bf8dfa6955f
+          test "$(git hash-object ../handoff/schema/validation-request-v1.json)" = ba97086f379b50bb0d939e4ce0de524729b1b92c
+          test "$(git hash-object "$p/inputs/r246_app_net_completion_probe.rs")" = 41cc626d4a8b03f199269c054d82938b8c2efd7a
+          test "$(git hash-object crates/net-transport/tests/app_net_pending.rs)" = b15685d75870bc277f12af37273b9f8316da39cc
+          test "$(git hash-object crates/net-transport/src/tcp_set.rs)" = 8880216bc059459cff47371d76d4285cf59dfe10
+          test "$(git hash-object kernel/src/arch/aarch64/production/net_app_backend.rs)" = 113d505f7997ae8d4b6bc8e46f00d0ab330ca351
+          test "$(git hash-object crates/net-transport/src/device.rs)" = 7ab2daa1953b7c651cfaea7a04d6edbbc5ae894d
+          test "$(git hash-object crates/net-transport/Cargo.toml)" = 9aabe1410f1309182c461edf4151a3e7b71138b8
+          python3 -B - "$p" <<'PY'
+          import hashlib,json,pathlib,sys,jsonschema
+          p=pathlib.Path(sys.argv[1])
+          def pairs(items):
+              d={}
+              for k,v in items:
+                  assert k not in d, k
+                  d[k]=v
+              return d
+          req=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=pairs)
+          schema=json.loads(pathlib.Path('../handoff/schema/validation-request-v1.json').read_bytes(),object_pairs_hook=pairs)
+          jsonschema.Draft202012Validator(schema).validate(req)
+          assert req['inputs']==[{'path':'inputs/r246_app_net_completion_probe.rs','bytes':6419,'sha256':'c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750'}]
+          assert len(req['experiments'])==1
+          assert req['checkout_sha']=='fea0fce4838f15a4d2968e1014ee5c92605f7069'
+          assert req['source_tree_sha']=='ef9038c54775a3311b259189a4bf4c2c02fe4b90'
+          assert not any(x.is_symlink() for x in p.rglob('*'))
+          assert {str(x.relative_to(p)) for x in p.rglob('*') if x.is_file()}=={'validation-request.json','inputs/r246_app_net_completion_probe.rs'}
+          for i in req['inputs']:
+              data=(p/i['path']).read_bytes()
+              assert len(data)==i['bytes'] and hashlib.sha256(data).hexdigest()==i['sha256']
+          print('Exact request, unique paths and complete input verified')
+          PY
+          git rev-parse HEAD HEAD^{tree} | tee ../result/source.txt
+          sha256sum Cargo.lock > ../result/lock.sha256
+          cp "$p/validation-request.json" "$p/inputs/r246_app_net_completion_probe.rs" ../result/
+          sha256sum ../result/validation-request.json ../result/r246_app_net_completion_probe.rs | tee ../result/input.sha256
+      - name: Prepare locked Rust and cached dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          test "$(rustc -Vv | sed -n 's/^host: //p')" = x86_64-unknown-linux-gnu
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+      - name: Run original accepted RESET completion diagnostic
+        run: |
+          set -euo pipefail
+          f=crates/net-transport/tests/r246_app_net_completion_probe.rs
+          test ! -e "$f"
+          cp ../result/r246_app_net_completion_probe.rs "$f"
+          trap 'rm -f "$f"' EXIT
+          printf '%s  %s\n' c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750 "$f" | sha256sum -c -
+          git add "$f"
+          git write-tree | tee ../result/overlay-tree.txt
+          git reset -- "$f"
+          set +e
+          timeout --kill-after=5s 600 env RUSTUP_TOOLCHAIN=1.95.0 CARGO_NET_OFFLINE=true cargo test --locked --offline -p cyxia-net-transport --features tls --test r246_app_net_completion_probe -- r246_ --nocapture --test-threads=1 > ../result/probe.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/probe.log
+          rm "$f"
+          sha256sum -c ../result/lock.sha256
+          git diff --exit-code
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r247-pr272-reset-completion
+          path: result/
+          retention-days: 7
