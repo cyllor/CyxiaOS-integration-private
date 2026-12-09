@@ -1,0 +1,179 @@
+{
+  "round": "R246",
+  "date": "2026-12-09",
+  "run_id": "02fe8b3c-1fb8-8320-b6f9-4781fa28ce59",
+  "previous_run_id": "2da951c4-fa9c-8329-be0b-1e31a463d13c",
+  "stage": "END",
+  "design": {
+    "approved": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux_candidate": "681a26b97527348e60e53641caaa1c49514678b3",
+    "status": "SOURCE_PENDING",
+    "actual_error": "HTTP 422 No commit found"
+  },
+  "heads": {
+    "l1_before": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "l1": "531181e1eae15bb516cb6cf35646daeb602aec76",
+    "l1_tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+    "historical": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "integrations": {
+    "l1": 1,
+    "l2": 0,
+    "l3": 0
+  },
+  "ledger": {
+    "blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "packages": 92,
+    "dependency_edges": 69,
+    "mutated": false
+  },
+  "pr282": {
+    "head": "3660e4ae33232dba51163dccd663af224b357494",
+    "checkout": "605f1dc9e8ebac394a609da6716f0e830e04d1f8",
+    "tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+    "ci_run": 48192657696,
+    "ci_attempt": 1,
+    "checks": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ],
+    "merge_sha": "531181e1eae15bb516cb6cf35646daeb602aec76",
+    "merged_at": "2026-12-09T02:00:23Z",
+    "merge_expected_head": true,
+    "readback_tree_matches": true,
+    "post_merge": {
+      "run": 48209499813,
+      "state": "in_progress",
+      "jobs": {
+        "host": 147981811028,
+        "native": 147981811405
+      },
+      "artifacts": []
+    }
+  },
+  "completed_runs": [
+    {
+      "run": 48201229543,
+      "attempt": 1,
+      "job": 147953758896,
+      "step": 7,
+      "workflow_commit": "f243bbda47e84fe7405d0eb0a36391fc545daef2",
+      "checkout": "605f1dc9e8ebac394a609da6716f0e830e04d1f8",
+      "tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+      "test_tree": "255fa12ca3a6708452b291f3aee211682b1d7ccd",
+      "test_only": "user/ported/spawn_probe.c",
+      "spawn_blob": "e2fa3cabc005c5a5a99435c10604c755c6c4f413",
+      "spawn_sha256": "18f5e5012af896ede64c5e44ed5cc6530d67d3e937674b897ef3a14757da6014",
+      "log_chars": 330356,
+      "artifact": 16237272035,
+      "sha256": "2ea715450c100bb44f96d4a6e74cbc1ae6305398238e05836d7f05e2634957b8",
+      "bytes": 1658222,
+      "zip_members": 40,
+      "exit": 0,
+      "qemu_exit": 0,
+      "guest_count": 1,
+      "subchecks": [
+        "MIXED_SUCCESS",
+        "REJECT_ATOMIC"
+      ],
+      "uart_bytes": 10353,
+      "child_pids": [
+        2,
+        3
+      ],
+      "child_exit": 37,
+      "parent_exit": 0,
+      "final_grant_pages": 64,
+      "final_ofd_live": 0,
+      "final_ofd_refs": 0,
+      "formal_verdict": false
+    },
+    {
+      "run": 48202087206,
+      "attempt": 1,
+      "job": 147956686379,
+      "step": 9,
+      "checkout": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+      "tree": "f881eb61de2690944ef787faeeb2774177acc524",
+      "workflow_commit": "a85ede645ebcfd813d8b435e01dac2af4a99f411",
+      "log_chars": 305044,
+      "exit": 1,
+      "guest_count": 0,
+      "error": "ValueError: native lock parent/target",
+      "build_reused": true,
+      "artifact": 16237451948,
+      "sha256": "78db5018861b88316b192aaf59252fc716f685f7cd283f6f17a1aac067cd866f",
+      "bytes": 543766,
+      "zip_members": 22,
+      "phases": {},
+      "formal": "NOT_RUN"
+    }
+  ],
+  "new_runs": [
+    {
+      "run": 48209216665,
+      "job": 147980854737,
+      "attempt": 1,
+      "workflow_commit": "c88f86e45688f3865c439a45e988f55ebede98ae",
+      "workflow_blob": "8294c5d2aca71a8c882f8d63aae1659528ecf2b5",
+      "checkout": "ca4754fd7df4011a58ecf17a7e44ba687fe12993",
+      "tree": "f881eb61de2690944ef787faeeb2774177acc524",
+      "change": "call existing x86_64.prepare_native_lock(DEFAULT_NATIVE_LOCK) after hash guards; retain native_lease, input trace, assertions, DEBUG_PCALL",
+      "step": 8,
+      "state": "in_progress",
+      "exit": null,
+      "artifacts": []
+    },
+    {
+      "run": 48209499813,
+      "trigger": "standard merge push",
+      "checkout": "531181e1eae15bb516cb6cf35646daeb602aec76",
+      "tree": "5bc65613ec8a7612d59eb6569710f051f629023f",
+      "state": "in_progress",
+      "exit": null
+    }
+  ],
+  "local_audit": {
+    "exit": 0,
+    "zip_members": 62,
+    "verified_image_sdk_hashes": 7,
+    "hal_image_hashes": 3,
+    "guest_restarts": 0
+  },
+  "coordination": {
+    "specialists_read": 14,
+    "enabled": 15,
+    "latest_status_in_progress": [
+      "network",
+      "static"
+    ],
+    "r164": {
+      "state": "preimage_rebind_and_conflict_review",
+      "overlap_pr278": [
+        "kernel/src/desktop/memory/user_heap.rs",
+        "kernel/src/desktop/memory/user_heap/transaction.rs",
+        "crates/posix/src/vm.rs",
+        "kernel/src/desktop/user.rs",
+        "kernel/src/desktop/user/linux.rs"
+      ],
+      "related_pr": 260
+    },
+    "remaining": "all candidate bytes and age not exhaustively read; reports may truncate"
+  },
+  "limits": [
+    "branch protection detail HTTP 403; standard server merge succeeded",
+    "no new formal acceptance",
+    "no production ABI or permissions changed",
+    "new HAL run historical #250 exact checkout, not latest L1",
+    "G0 REVIEW_PENDING G1 NOT_READY G2/G3/G4-QEMU/G5-ARCH NOT_RUN"
+  ],
+  "next": [
+    "read post-merge #48209499813 complete evidence",
+    "read #48209216665 full trace and phase exits",
+    "coordinate #278/#280/#281 with merged OFD fix and separate Proposed admission",
+    "R164 and #260 partial-revoke custody and #278 overlap",
+    "actual #274 retirement and generation-bound TLB; #250 deterministic scheduling and billing"
+  ]
+}
