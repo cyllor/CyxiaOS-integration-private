@@ -1,0 +1,129 @@
+{
+  "round": "R264",
+  "date": "2026-12-09",
+  "stage": "END",
+  "branch": "work/v0303-unified-integration",
+  "source": {
+    "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "dispatch_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457"
+  },
+  "integrated": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "ipc": {
+    "package": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+    "pr": 294,
+    "head": "59a2076a7da50718538780b4ad22ed8f1c75ee9f",
+    "test_commit": "3991085fcf256259ca4c4f7d80d4f0823df5160a",
+    "tree": "6839c2f1b03960aa7f222accb87a67f4058279a8",
+    "ci_run": 48368415563,
+    "attempt": 1,
+    "jobs": [
+      148533638091,
+      148533638619,
+      148533638808,
+      148535816782
+    ],
+    "ci": "4/4 SUCCESS",
+    "artifacts": [
+      16317680676,
+      16316581338,
+      16316321625,
+      16315539164
+    ],
+    "disposition": "HOLD_SNAPSHOT_DELIVERY_BOUNDARY",
+    "source_blobs": {
+      "os_signal_restart": "13c5254c63a941f7eb5567d6ac35c1f199500aa5",
+      "os_smoke": "6965ce3db8853c20f1269f882eb3d3929dd4462a"
+    },
+    "historical_raw": {
+      "run": 48355843222,
+      "artifact": 16310917543
+    },
+    "local_auxiliary": {
+      "frames": 5,
+      "tests": 25,
+      "prompt_end": 46,
+      "header_start": 48,
+      "frame_lengths": [
+        8147,
+        8279,
+        8147,
+        8323,
+        8251
+      ],
+      "outcomes": [
+        "valid_whole ACCEPT",
+        "valid_split_prompt ACCEPT",
+        "duplicate_immediate REJECT",
+        "same duplicate_delayed ACCEPT",
+        "duplicate_inside REJECT"
+      ],
+      "paired_final_bytes_equal": true,
+      "script_sha256": "800378346af78f4ab6c5576e4b9747ec2f595915cf12db9c8c8726711a7db8a8",
+      "result_sha256": "3fd5534dbdb5f14105539110b68c68ed2555d745758689768c7a64864f5edf73",
+      "classification": "AUXILIARY_SYNTHETIC_REPLAY; no new Guest"
+    },
+    "next": "Retain END-bound frame offsets and reconcile all relevant rows across completed transcript windows through EOF. Prompt precedes header in real queued command, not a terminal delimiter. Reject duplicate rows independent of receive batching. Coordinate all direct snapshot callers, preserve current public helper signatures unless separately approved."
+  },
+  "fs": {
+    "historical_red": "48368172303/job/148532750414 remains FAIL",
+    "validation_branch": "validation/r264-fs-versioned-bounds",
+    "workflow_commit": "1148cb12211c43ca36ce509a873592149b91ab80",
+    "run": 48380177850,
+    "attempt": 1,
+    "job": 148575738615,
+    "source_blob": "0977cb47b9e8e7e9768cd076e8b0d6fee55cc255",
+    "test_tree": "7cc5ca3eae408672ac0f1e3bec5bb2b024577654",
+    "test_blob": "d28e97fe96901a22aa6cdd89dc4bd8bd92a6b183",
+    "command": "cargo +1.95.0 test --locked --offline -p cyxia-ai-fs --features full-os --target x86_64-unknown-linux-gnu --lib r264_versioned_bound:: -- --nocapture --test-threads=1",
+    "rust_min_stack": 16777216,
+    "exit": 0,
+    "pass": 6,
+    "filtered": 38,
+    "artifact": 16322008483,
+    "sha256": "b78b70b012272104589a3ce00e936b4681d4f9c04fcbb675bf73a2feee961234",
+    "bytes": 6097,
+    "max_serialized": {
+      "v1": 276512,
+      "v2": 276512,
+      "v3": 277552,
+      "slot": 392704
+    },
+    "payload": 262144,
+    "oversize": 270336,
+    "scope": "test-only independent vectors; short-output unchanged; aggregate oversize rejected atomically; no product code or media changes; source restored",
+    "next": "Preserve historical RED and replace obsolete unversioned expectation with explicit V1/V2/V3 regression in test-only candidate, add exact full-os CI path after ownership review."
+  },
+  "f12": {
+    "state": "HOLD_SHARED_RECOVERY_CONTRACT",
+    "red": 3,
+    "reported_model": "183355 states, 1048638 transitions, 65132 ROOT capacity checks; specialist report only, not independently rerun; closed inventory assumption"
+  },
+  "other": {
+    "pr293": "HOLD previous actual FAIL",
+    "ap_dynamic_retirement": "NOT_RUN",
+    "unique_cpu_billing": "unclosed",
+    "cold_off_model_dependency": "unclosed"
+  },
+  "checks": {
+    "archive_count": 5,
+    "zip_members": 482,
+    "crc_sha256": "PASS",
+    "audit_sha256": "f37107c1f206962e3cc03269e06c4ab94239a4aadc4e15825c5152d5a2afe12d",
+    "specialists_read": 14,
+    "enabled": 15
+  },
+  "limitations": [
+    "full design Word and all historical candidate bytes not consumed",
+    "queue oldest age incomplete",
+    "no separate durable START before experiment",
+    "no product repair or new Guest in this round",
+    "no acceptance promotion"
+  ]
+}
