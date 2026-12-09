@@ -1,0 +1,99 @@
+name: R249 R236 exact x86 clock immediate refusal
+on:
+  push:
+    branches: ['validation/r249-r236-clock-immediate']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  immediate-refusal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5b1c4678d75aa5ee396a3c1c05cb44ab98c5e19f
+          path: handoff
+          persist-credentials: false
+      - name: Bind source, schema and exact private input
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140
+          test "$(git rev-parse HEAD^{tree})" = cf000a4cb4601f57aaa7611306e49225296849e6
+          test "$(git -C ../handoff rev-parse HEAD)" = 5b1c4678d75aa5ee396a3c1c05cb44ab98c5e19f
+          mkdir -p artifacts/r249-r236
+          git rev-parse HEAD HEAD^{tree} > artifacts/r249-r236/source.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-jsonschema libglib2.0-0t64 libpixman-1-0
+          python3 -B - <<'PY'
+          import hashlib,json,pathlib,shutil,jsonschema
+          root=pathlib.Path('../handoff')
+          p=root/'candidates/R236-CPU-X86-CLOCK-IMMEDIATE-FAILURE-01'
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate key '+k)
+                  d[k]=v
+              return d
+          req=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=unique)
+          jsonschema.Draft202012Validator(json.loads((root/'schema/validation-request-v1.json').read_bytes(),object_pairs_hook=unique)).validate(req)
+          assert req['request_id']=='R236-CPU-X86-CLOCK-IMMEDIATE-FAILURE-01'
+          assert req['checkout_sha']=='a3d6c639cb2181c21a8cefc6c6ab1c60f5c9d140'
+          assert req['source_tree_sha']=='cf000a4cb4601f57aaa7611306e49225296849e6'
+          assert req['design_sha']=='82081bf009310850100be8c6bddaa1b64631dc67'
+          assert req['production_patch'] is None and req['integrable'] is False
+          assert len(req['experiments'])==1 and req['experiments'][0]['result']=='NOT_RUN'
+          assert len(req['inputs'])==1
+          i=req['inputs'][0]
+          assert i=={'path':'inputs/run_immediate_failure.py','bytes':5368,'sha256':'96185ad74e45355e2858f5e658c53f8fffc0564dfade12ac944e66220303cc33'}
+          assert {str(x.relative_to(p)) for x in p.rglob('*') if x.is_file()}=={'inputs/run_immediate_failure.py','validation-request.json'}
+          f=p/i['path'];assert not f.is_symlink() and not f.parent.is_symlink()
+          b=f.read_bytes();assert len(b)==i['bytes'] and hashlib.sha256(b).hexdigest()==i['sha256']
+          out=pathlib.Path('artifacts/r249-r236')
+          shutil.copyfile(p/'validation-request.json',out/'validation-request.json')
+          shutil.copyfile(f,out/'run_immediate_failure.py')
+          print('exact request and input bound')
+          PY
+      - name: Reuse immutable public artifacts and upstream firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          o=artifacts/r249-r236
+          for id in 16165775988 16168354521; do
+            curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 180 --max-filesize 33554432 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' --output "$o/$id.zip" "https://api.github.com/repos/cyllor/CyxiaOS/actions/artifacts/$id/zip"
+          done
+          printf '%s\n' '799c265a12103a2aec1b2884f6bf080a6b742d01dbe0aa5ceb94336080842676  artifacts/r249-r236/16165775988.zip' 'aace4f9092124458aa0fb94e3219b303d0c0ffa4b0e54f7c872eba6168ca2662  artifacts/r249-r236/16168354521.zip' | sha256sum -c -
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          printf '%s  %s\n' ae6f6aa973aaccc143f57aa960fb035fd9de4daee4ad0cd713322f8c259e7650 "$qsrc/pc-bios/bios-256k.bin" | sha256sum -c -
+          sha256sum "$o/"*.zip "$qsrc/pc-bios/bios-256k.bin" > "$o/input.sha256"
+          python3 -B "$o/run_immediate_failure.py" --backend "$o/16165775988.zip" --guest "$o/16168354521.zip" --preflight-only
+      - name: Execute actual immediate refusal using exact reused binaries
+        run: |
+          set -euo pipefail
+          o=artifacts/r249-r236
+          qsrc="$RUNNER_TEMP/qemu-source"
+          sha256sum -c "$o/input.sha256"
+          set +e
+          timeout --kill-after=10s 120 python3 -B "$o/run_immediate_failure.py" --backend "$o/16165775988.zip" --guest "$o/16168354521.zip" --firmware-dir "$qsrc/pc-bios" --output "$o/run" --native-lock artifacts/v016-focus-a03-a10-20261109-r9/native-session.lock 2>&1 | tee "$o/runner.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$o/runner-exit.txt"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r249-r236-clock-immediate
+          path: src/artifacts/r249-r236/
+          retention-days: 7
