@@ -1,0 +1,127 @@
+name: R268 exact V303 network retirement host revalidation
+on:
+  push:
+    branches: ['validation/r268-net-retirement']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  retirement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [r237_retirement_probe, r246_app_net_completion_probe]
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8dd3ed11b04cb312ad3bb4cce33217d6e87a7a85
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e4b3e6fe4312ca62be312966eca81dadcffadf99
+          path: src
+          persist-credentials: false
+      - name: Verify exact source, handoff and immutable fixtures
+        env:
+          FIXTURE: ${{ matrix.fixture }}
+        run: |
+          set -euo pipefail
+          o=../evidence
+          mkdir -p "$o"
+          p=../handoff/candidates/R267-NET-V303-RETIREMENT-REVALIDATION-01
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' e4b3e6fe4312ca62be312966eca81dadcffadf99 b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git hash-object "$p/validation-request.json")" = c3022331144cf82acf0caee1596fe015464c98c5
+          test "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          cat > "$o/preimages.expected" <<'EOF'
+          446b501726f62d157e4c790ec96c7c3908adb448 Cargo.lock
+          9aabe1410f1309182c461edf4151a3e7b71138b8 crates/net-transport/Cargo.toml
+          1124b12c2d87fd142cc36ba34f2992baa4e94394 crates/net-transport/src/tcp.rs
+          d2113e82e116fd59c67d26604a9ae6ae0252a209 crates/net-transport/src/local_echo_tcp.rs
+          d76a662fd5c3e96da1b92536ee84dd412a15e331 crates/net-transport/tests/tcp_contract.rs
+          b15685d75870bc277f12af37273b9f8316da39cc crates/net-transport/tests/app_net_pending.rs
+          d00e236b2f30109a6d46adb7aeb5402a5a8337e5 crates/net-transport/src/tcp_set.rs
+          113d505f7997ae8d4b6bc8e46f00d0ab330ca351 kernel/src/arch/aarch64/production/net_app_backend.rs
+          7ab2daa1953b7c651cfaea7a04d6edbbc5ae894d crates/net-transport/src/device.rs
+          EOF
+          while read -r expected path; do
+            actual=$(git hash-object "$path")
+            test "$actual" = "$expected"
+            printf '%s %s\n' "$actual" "$path"
+          done < "$o/preimages.expected" > "$o/preimages.actual"
+          python3 -B - "$p" <<'PY'
+          import json, hashlib, sys
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path(sys.argv[1]); m=json.loads((p/'validation-request.json').read_text())
+          Draft202012Validator(json.loads(Path('../handoff/schema/validation-request-v2.json').read_text())).validate(m)
+          assert m['request_id']=='R267-NET-V303-RETIREMENT-REVALIDATION-01'
+          assert m['checkout_sha']=='e4b3e6fe4312ca62be312966eca81dadcffadf99'
+          assert m['source_tree_sha']=='b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d'
+          assert m['integrable'] is False and m['production_patch'] is None
+          expected=[dict(path='inputs/r237_retirement_probe.rs',bytes=3533,sha256='874240a86080d46dd4204b7bbcd9cea3b70987ecc6052c60c50ba55c5c312ce7'),dict(path='inputs/r246_app_net_completion_probe.rs',bytes=6419,sha256='c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750')]
+          assert m['inputs']==expected
+          for item in expected:
+              f=p/item['path']; b=f.read_bytes()
+              assert f.is_file() and not f.is_symlink() and len(b)==item['bytes'] and hashlib.sha256(b).hexdigest()==item['sha256']
+          PY
+          cp "$p/validation-request.json" "$p/inputs/"*.rs "$o/"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test ! -e "crates/net-transport/tests/$FIXTURE.rs"
+          (
+            export GIT_INDEX_FILE="$RUNNER_TEMP/net-index"
+            git read-tree HEAD
+            blob="$(git hash-object -w "$o/$FIXTURE.rs")"
+            git update-index --add --cacheinfo 100644,"$blob","crates/net-transport/tests/$FIXTURE.rs"
+            printf 'fixture blob: %s\nfixture tree: %s\n' "$blob" "$(git write-tree)"
+          ) > "$o/fixture-tree.txt"
+      - name: Prepare pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Execute exact requested host test
+        env:
+          FIXTURE: ${{ matrix.fixture }}
+        run: |
+          set -euo pipefail
+          o=../evidence
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/net-target"
+          export CARGO_NET_OFFLINE=true
+          test ! -e "crates/net-transport/tests/$FIXTURE.rs"
+          cp "$o/$FIXTURE.rs" "crates/net-transport/tests/$FIXTURE.rs"
+          trap 'rm -f "crates/net-transport/tests/$FIXTURE.rs"' EXIT
+          filter="${FIXTURE%%_*}_"
+          cmd=(cargo test --locked --offline -p cyxia-net-transport --features tls --test "$FIXTURE" -- "$filter" --nocapture --test-threads=1)
+          printf '%q ' "${cmd[@]}" > "$o/command.txt"
+          set +e
+          timeout --kill-after=5s 600 "${cmd[@]}" > "$o/test.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/test.exit"
+          cat "$o/test.log"
+          rm "crates/net-transport/tests/$FIXTURE.rs"
+          trap - EXIT
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+          (cd "$o"; sha256sum *.txt *.rs *.json *.log *.exit preimages.* > results.sha256)
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r268-net-${{ matrix.fixture }}
+          path: evidence/
+          retention-days: 90
