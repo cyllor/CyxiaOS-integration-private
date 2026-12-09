@@ -1,0 +1,147 @@
+{
+  "round": "R250",
+  "run_id": "88cb4d65-7774-8324-a5d0-24871f772b0c",
+  "previous_run": "e19ba2f2-fdb0-832d-819f-dae24d7df3a3",
+  "stage": "END",
+  "observed_at_utc": "2026-12-09T06:05:17Z",
+  "design": {
+    "baseline": "82081bf009310850100be8c6bddaa1b64631dc67",
+    "linux_candidate": "681a26b97527348e60e53641caaa1c49514678b3",
+    "source_status": "SOURCE_PENDING HTTP 422"
+  },
+  "heads": {
+    "L1": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "L1_tree": "3012f87cec9977c88d71b3546a5a29290ab9ce4e",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ledger": {
+    "blob": "838a16fa858a0893a2c69c1e773321db28a4a9e0",
+    "packages": 92,
+    "edges": 69
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "candidate_bytes": "partial; IPC R250 verified remotely; R219 manifest read"
+  },
+  "merge": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0,
+    "pr": 284,
+    "expected_head": "85465ed19dcb3abaa8e44e44eaf46cd346f1389d",
+    "tested_commit": "8c9fb8088fc90ec847fb392b5ae6d5a322b612db",
+    "merge": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "tree": "3012f87cec9977c88d71b3546a5a29290ab9ce4e",
+    "run": 48231941554,
+    "attempt": 1,
+    "jobs": [
+      148057672429,
+      148057672808,
+      148058587884
+    ],
+    "results": "3 success; 3363 Rust pass, 0 fail, 1 ignored; R54 4/4 and 6 permutations; A06 scoped 197 turns, 24 SVC, 24 timer, exit 0 not formal; 86 storage hashes and 6 cold recovery records",
+    "artifacts": [
+      {
+        "id": 16249104929,
+        "sha256": "de9578335d0769bb26bec3e53bf89d958a9b0b7fca3d9577bb9dac13f0c10816"
+      },
+      {
+        "id": 16250557624,
+        "sha256": "06c71bbbcdd7cce0e1afa6804e2d5811960800842512c5594cf576608dac86a3"
+      },
+      {
+        "id": 16250641408,
+        "sha256": "444a79073fd8fdc4a0c7457b13c3e1deeebbd0346c615375b217b5f80ac79980"
+      }
+    ],
+    "postmerge": {
+      "run": 48239939023,
+      "attempt": 1,
+      "status": "in_progress",
+      "native_job": 148084243229,
+      "reference_job": 148085168448,
+      "host_job": 148084242635
+    }
+  },
+  "ipc": {
+    "request": "R250-IPC-SOCKET-STAGE-IDENTITY-EXACT-01",
+    "handoff": "12c20502e808fbdece5cc345a5bf1636f3c3a2d3",
+    "base_checkout": "f5be6f1036f5e84fec1766994f09cae052dec847",
+    "base_tree": "eef0f5348c58661125833406f286b457bdbf5b7e",
+    "archive_overlay_tree": "6c71bbe1adc4003b044efccb2158dc6b358d95a6",
+    "red": {
+      "workflow": "231443ecd1337ead5ef648a227462b86537219b6",
+      "run": 48240087084,
+      "attempt": 1,
+      "job": 148084741394,
+      "step": 6,
+      "command": "python3 -B inputs/socket_marker_diagnostic.py prior",
+      "exit": 1,
+      "correct": 2,
+      "incorrect": 6,
+      "artifact": 16253722401,
+      "sha256": "8643415d8627c57b28d498f1e2c7ad7647621e3bd3e378862323be96cf04fb1c"
+    },
+    "green": {
+      "workflow": "318da8a2270d6b08b75da22979077247173b4df9",
+      "run": 48240678814,
+      "attempt": 1,
+      "job": 148086676624,
+      "step": 7,
+      "command": "python3 -B diagnostic-repair.py prior",
+      "exit": 0,
+      "correct": 8,
+      "incorrect": 0,
+      "artifact": 16253454390,
+      "sha256": "b88ade2f5a4316a85647051a9deed958e43a9e3392bd035c21d33f306b9bdd2e",
+      "patch_sha256": "06e5e9cceefb09d17931086f38906d816883231cd487dec8c828170e3a4538bd",
+      "runner_sha256": "99f49d29735673c42eed235c13a0a791ca16e73903a8d0d40c6fa3f4fa53070f"
+    },
+    "local": {
+      "eight_case_exit": 0,
+      "adjacent_tests": 37,
+      "adjacent_failures": 3,
+      "adjacent_exit": 1,
+      "failed_tests": [
+        "test_clean",
+        "test_clean_without_reclamation",
+        "test_eof_nonfailure_prefix"
+      ]
+    },
+    "status": "HOLD: auxiliary repair; adjacent tests fail; no production or new Guest evidence"
+  },
+  "ap274": {
+    "old_request": "R219-PHYS-AP-1024-ACTIVE-ROOT-01",
+    "old_status": "HOLD superseded source",
+    "new_workflow": "a4b54922cef7f42aaa324f687f0cb253c8fc03ee",
+    "run": 48240331298,
+    "attempt": 1,
+    "job": 148085540406,
+    "checkout": "0bb1374dc9e65e7847ae81e55f6464c50ca03423",
+    "tree": "8b7b779b362d5e81efaf8f3a94061e745df10d35",
+    "status": "in_progress step 5; step 4 success metadata only; Guest NOT_RUN",
+    "profile": "x86_64 release graphics OFF 4 vCPU 1024 MiB, pinned stock QEMU 10.2.2",
+    "scope": "independently rebound exact current PR274 merge tree, prior L1, not new workflow-only #284; not dynamic retirement"
+  },
+  "holds": [
+    "#285 metadata only",
+    "R164 and #272 prior RED",
+    "G0 REVIEW_PENDING; G1 NOT_READY; G2/G3/G4-QEMU/G5-ARCH NOT_RUN"
+  ],
+  "limitations": [
+    "branch protection URL HTTP 400; rulesets read",
+    "candidate queue ages and complete candidates partial",
+    "DOCX and START persistent checkpoint incomplete",
+    "AP workflow initial extraction index corrected before commit",
+    "postmerge and AP final artifacts not yet read"
+  ],
+  "next": [
+    "finish postmerge CI and AP1024 artifacts",
+    "fix adjacent socket compatibility without weakening generic error semantics; exact production candidate and Guest",
+    "dynamic retirement and CPU generation ACK",
+    "R164/#260 and #272 completion custody",
+    "#250 unique CPU accounting"
+  ]
+}
