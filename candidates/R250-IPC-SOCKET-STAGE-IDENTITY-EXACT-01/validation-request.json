@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R250-IPC-SOCKET-STAGE-IDENTITY-EXACT-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+  "head_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "checkout_sha": "f5be6f1036f5e84fec1766994f09cae052dec847",
+  "source_tree_sha": "eef0f5348c58661125833406f286b457bdbf5b7e",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F04 8.5",
+    "F15 11.9",
+    "R230 auxiliary terminal adjudication; no product or formal verdict authority"
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": "R230-IPC-V302-SNAPSHOT-TERMINAL-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/socket_marker_diagnostic.py",
+      "bytes": 4850,
+      "sha256": "2e61024452a7893c553b6fec4497fc85ece6d8496a88ab01f10991e53556367a"
+    },
+    {
+      "path": "inputs/r249-original.log",
+      "bytes": 5901,
+      "sha256": "4f957bddec588b2d8e85a5febf9c3e539134eb536e3ca71c45286422ccfe18cd"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "socket-stage-identity-archived-red",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/socket_marker_diagnostic.py",
+        "prior"
+      ],
+      "target": "host Python synthetic IO (no Guest)",
+      "profile": "auxiliary archived exact runner",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 30,
+      "assertions": [
+        "Coordinator deduplicates and stages complete private Actions ZIPs under prior/ with original names github-actions-artifact-16213804021.zip and github-actions-artifact-16228168879.zip; if unavailable HOLD, not substitute hashes. SHA-256 checked by fixture.",
+        "Historical overlay tested tree 6c71bbe1adc4003b044efccb2158dc6b358d95a6; runner blob 3beb7ae5cbd50bd8b433f7cd622e83f6cb5d6ee4; harness blob 0114b11b761e53a89116324721d3a843d8ac81a7. No new production candidate.",
+        "Exact valid sequence accepted; missing first stage rejected; PASSING suffix, duplicate, reordered, NOT_ prefix, missing START, and post-quit duplicate all must be rejected.",
+        "Prior local original log exit 1 with six mismatches; independent remote reproduction may return RED. Preserve full actual log and actual exit; do not convert expected failure into PASS.",
+        "Historical UART remains a separate finite diagnostic; no new Guest run or formal verdict. Any repair and new tree binding is coordinator-owned. Preserve distinct SCM and SOCKET_RIGHTS contracts."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
