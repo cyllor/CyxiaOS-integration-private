@@ -1,0 +1,152 @@
+{
+  "round": "R259",
+  "stage": "END",
+  "date_utc": "2026-12-09",
+  "run_id": "b2473174-a4c8-832e-a5ae-c675075c9ed0",
+  "prior_run_id": "26418880-5e54-8323-8b11-41a2d7ac5292",
+  "main": {
+    "before": "8baf0ff42aee59aa2594652dda023546937c295a",
+    "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "revision": "browser-port-integration-r1",
+    "ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "packages": 94,
+    "edges": 71
+  },
+  "historical": {
+    "V302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "L1_new": 1,
+  "L2_new": 0,
+  "L3_new": 0,
+  "pr290": {
+    "state": "MERGED",
+    "head": "ca3c5839b29ddc0d292b90588ee5464cf43b4994",
+    "tested_checkout": "1b77b0796f78025b5e2eec1f503fb611691443a6",
+    "tested_tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "merge": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "merged_at": "2026-12-09T13:57:42Z",
+    "run": 48309865645,
+    "attempt": 1,
+    "jobs": [
+      148323854441,
+      148323855412,
+      148325438430,
+      148323854965
+    ],
+    "postmerge_run": 48318158109,
+    "postmerge_status": "IN_PROGRESS",
+    "scope": "ledger only; new F12 grant conditional on applicable postmerge CI; 93 old packages and 70 edges preserved; 6 exact product/read-only preimages matched after merge; old #246 and #250 overlap historical not active grants, coordinate migration before writes",
+    "required_checks": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ],
+    "private_schema_blob": "5ab84b8220d392fa59e4e88ae3429c5cfbea9caa",
+    "rust_pass": 3747,
+    "failed": 0,
+    "ignored": 1,
+    "appnet": "12/12; 4 actual Guest exits 0; 61 QMP pairs, 72 CRC frames, 21 internal hashes"
+  },
+  "pr292_postmerge": {
+    "run": 48309005575,
+    "attempt": 1,
+    "head": "8baf0ff42aee59aa2594652dda023546937c295a",
+    "jobs": [
+      148320857216,
+      148320857153,
+      148322652741,
+      148320856870
+    ],
+    "status": "SUCCESS",
+    "rust_pass": 3747,
+    "failed": 0,
+    "ignored": 1,
+    "appnet": "12/12; 4 actual Guest exits 0; 62 QMP pairs, 72 CRC frames, 21 internal hashes"
+  },
+  "artifacts": [
+    {
+      "id": 16289170341,
+      "sha256": "97d6bfca91484236b9f1e0d03dc1ff965c4943c9319d060f6c17c24c13adeb54",
+      "independent_zip_hash_match": true
+    },
+    {
+      "id": 16288437134,
+      "sha256": "f7606fbab799d341500ba0b2ebd47dc73f20081c3bb4d6a1df1434bf5fa4ab53",
+      "independent_zip_hash_match": true
+    },
+    {
+      "id": 16288321858,
+      "sha256": "700226b0b51b6ec4d45a319203203e472f778d41a97e9c2787d84d80b5911d2d",
+      "independent_zip_hash_match": true
+    },
+    {
+      "id": 16286158130,
+      "sha256": "4f4fe8cd73ce085e9565588aa292c0ad69bc909172e03770d48aa8730622659d",
+      "independent_zip_hash_match": true
+    },
+    {
+      "id": 16289435703,
+      "sha256": "abdbe607147241abedbf4d7bde155b87e220857695e9f59778ef66217f241745",
+      "independent_zip_hash_match": true
+    },
+    {
+      "id": 16289055897,
+      "sha256": "f12553f8e1ed4a3f7ab1a167d2c03633bd977630c5522f47acd271f4bcc4a593",
+      "independent_zip_hash_match": true
+    },
+    {
+      "id": 16288501870,
+      "sha256": "2a0d01af0f03f83e9d4a3c56df69bce1fdcc613d01782fc8b93d9953f24338a2",
+      "independent_zip_hash_match": true
+    },
+    {
+      "id": 16288293362,
+      "sha256": "a8f0e5fe46d640361c13254cfdb1342f9b7681598553df77e17bee021d46dae1",
+      "independent_zip_hash_match": true
+    }
+  ],
+  "H03": {
+    "package": "R141-SINGLE-H03-LOCAL-CUSTODY-TEST-01",
+    "private_commit": "02cb342eefe6a1bc7c880ad34a4bd250a1d9b489",
+    "manifest_blob": "4440494a327a5ab039aa16e54bfc07092d7fafaa",
+    "patch_bytes": 12804,
+    "patch_sha256": "684346af39728989efa166e6a6f75009246e36aebf5f7f370a1a78aa69ce4e9f",
+    "evidence_bytes": 16092,
+    "evidence_sha256": "80dd426a8386c28ed21b5b8211a076c9f54cffaf75e3f395468eddd8661dca72",
+    "manifest_base": "8307648fa4aa34a3108e39bad9522118107ff9d0",
+    "ledger_historical_base": "edcb2d7658b28616b45d77fd3a9bd186ae7e8bc1",
+    "state": "HOLD historical identity differs, current F15 H03 unified CPU vs acceptance_coverage fixed core; archive digest verified but contents not unpacked; no new grant or execution"
+  },
+  "uart": {
+    "run": 48297370872,
+    "job": 148280229931,
+    "ms": 14.636672,
+    "limit_ms": 10,
+    "state": "FAIL retained; root cause UNKNOWN; no repeat of ABBA"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 14,
+    "latest_completed": 13,
+    "ipc": "43 auxiliary tests reported; no complete private candidate",
+    "static": "in_progress"
+  },
+  "gates": "G0 REVIEW_PENDING; G1 NOT_READY; G2/G3/G4-QEMU/G5-ARCH NOT_RUN; proposed LAC/browser unchanged",
+  "limits": [
+    "no fresh targeted QEMU this round; previous two standard CI runs completed and new postmerge run triggered automatically",
+    "full reference member assertions not all independently decoded",
+    "full specialist candidate bytes not all available; oldest age unknown",
+    "detailed branch protection encoded URL returned 400; unencoded branch summary gave 3 required checks; rulesets read",
+    "START checkpoint not written"
+  ],
+  "next": [
+    "read 48318158109 exact postmerge CI and activate F12 only after conditions",
+    "H03 historical base/semantic mapping and complete archive member review, no fixed CPU assumption",
+    "IPC full candidate custody, no duplicate CI",
+    "UART root cause, AP dynamic retirement and CPU generation ACK, #250 unique billing"
+  ]
+}
