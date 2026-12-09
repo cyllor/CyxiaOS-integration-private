@@ -1,0 +1,119 @@
+name: R262 F12 exact cross-pool route headroom
+on:
+  push:
+    branches: ['validation/r262-f12-route-headroom']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  headroom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4c47983548e698628db30e3a1f73bf7586acd5bc
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e4b3e6fe4312ca62be312966eca81dadcffadf99
+          path: src
+          persist-credentials: false
+      - name: Verify exact reviewed handoff and source identity
+        run: |
+          set -euo pipefail
+          o=artifacts/r262
+          mkdir -p "$o" inputs
+          p=../handoff/candidates/R261-F12-V303-ROUTE-HEADROOM-VALIDATION-01
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' e4b3e6fe4312ca62be312966eca81dadcffadf99 b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git -C ../handoff rev-parse HEAD)" = 4c47983548e698628db30e3a1f73bf7586acd5bc
+          test "$(git hash-object "$p/validation-request.json")" = da040f96702f5c978a1507fd015267d0843d2376
+          test "$(git hash-object "$p/inputs/route_probe.py")" = f047d4769ec5f02be843689e53e49752b6809f76
+          test "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          test "$(git hash-object docs/implementation/v0301-parallel-work.json)" = 4882794bebb6fa1901e7531d7fc3cf0279309457
+          python3 -B - "$p" <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          p=Path(sys.argv[1])
+          def read(f): return json.loads(f.read_text(),object_pairs_hook=unique)
+          m=read(p/'validation-request.json')
+          Draft202012Validator(read(Path('../handoff/schema/validation-request-v2.json'))).validate(m)
+          assert m['request_id']=='R261-F12-V303-ROUTE-HEADROOM-VALIDATION-01'
+          assert m['checkout_sha']=='e4b3e6fe4312ca62be312966eca81dadcffadf99'
+          assert m['source_tree_sha']=='b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d'
+          assert len(m['inputs'])==1 and len(m['experiments'])==1
+          f=p/'inputs/route_probe.py'
+          assert f.is_file() and not f.is_symlink()
+          raw=f.read_bytes()
+          assert len(raw)==5848 and hashlib.sha256(raw).hexdigest()=='20a20be371c526d6418109e769853b8f99c9bed7f78711767d15558db9511a02'
+          assert m['inputs'][0]==dict(path='inputs/route_probe.py',bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+          assert m['experiments'][0]['argv']==['python3','-B','inputs/route_probe.py']
+          Path('inputs/route_probe.py').write_bytes(raw)
+          print('exact reviewed request, fixture and schema verified')
+          PY
+          cp "$p/validation-request.json" "$o/"
+          cp inputs/route_probe.py "$o/"
+          sha256sum "$o/validation-request.json" "$o/route_probe.py" > "$o/input.sha256"
+          git diff --exit-code
+      - name: Prepare pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > artifacts/r262/rustc.txt
+          cargo -V > artifacts/r262/cargo.txt
+          cargo fetch --locked
+      - name: Record test-only tree and run two new reviewed host cases
+        run: |
+          set -euo pipefail
+          o=artifacts/r262
+          python3 -B - <<'PY' | tee "$o/fixture-tree.txt"
+          import importlib.util, subprocess, tempfile, os
+          from pathlib import Path
+          s=importlib.util.spec_from_file_location('reviewed_probe','inputs/route_probe.py')
+          m=importlib.util.module_from_spec(s)
+          s.loader.exec_module(m)
+          raw=m.PATH.read_bytes()
+          assert raw.count(m.ANCHOR)==1
+          changed=raw.replace(m.ANCHOR,m.TESTS+m.ANCHOR,1)
+          blob=subprocess.check_output(['git','hash-object','-w','--stdin'],input=changed).decode().strip()
+          with tempfile.TemporaryDirectory() as td:
+              env=dict(os.environ,GIT_INDEX_FILE=td+'/index')
+              subprocess.run(['git','read-tree','HEAD'],env=env,check=True)
+              mode=subprocess.check_output(['git','ls-files','-s',str(m.PATH)],text=True).split()[0]
+              subprocess.run(['git','update-index','--cacheinfo',mode,blob,str(m.PATH)],env=env,check=True)
+              print('test-only blob:',blob)
+              print('test-only tree:',subprocess.check_output(['git','write-tree'],env=env,text=True).strip())
+          PY
+          set +e
+          timeout --kill-after=10s 1500 python3 -B inputs/route_probe.py > "$o/host.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/host.exit"
+          cat "$o/host.log"
+          git diff --exit-code
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          test "$(git hash-object crates/kernel-core/src/v0301_candidate/page_transfer.rs)" = e8e0b37b857409d3db89e4a6b68288ba8c105c8d
+          sha256sum "$o/host.log" "$o/host.exit" "$o/fixture-tree.txt" > "$o/result.sha256"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r262-f12-route-headroom
+          path: src/artifacts/r262/
+          retention-days: 7
