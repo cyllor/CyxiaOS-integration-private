@@ -1,0 +1,141 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R264-PHYS-MEMFD-ALIAS-REFERENCE-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "head_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "checkout_sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "source_tree_sha": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F03 shared page single physical charge, native custody and retirement, lines 38, 182, 198-200",
+    "F15 exact proof binding, no formal verdict from reference profile"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "sysroot-build",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/build_sysroot.py",
+        "build",
+        "--arch",
+        "aarch64",
+        "--jobs",
+        "2"
+      ],
+      "target": "aarch64-linux-musl",
+      "profile": "locked source archives; verified cache only",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Coordinator first deduplicates exact existing runs and validates pinned cache and toolchain; clean scratch checkout; no fake ELF or unchecked dependency.",
+        "Preserve build report, source archive hashes, tool identities and exit; if prerequisites unavailable record actual stage failure."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "memfd-probe-build",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/build_sysroot.py",
+        "probes",
+        "--arch",
+        "aarch64",
+        "--probe",
+        "memfd-probe",
+        "--jobs",
+        "2"
+      ],
+      "target": "aarch64-linux-musl",
+      "profile": "existing original probe, fresh sysroot",
+      "features": [],
+      "proof_class": "BUILD",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Build only exact checked-in memfd_probe.c after successful sysroot build; preserve layout JSON, ELF, libc, source and compiler digests."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "reference-kernel-build",
+      "argv": [
+        "env",
+        "CYXIA_CONTROL_PLANE=on",
+        "CARGO_TARGET_DIR=target/r264-phys-memfd",
+        "cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-kernel",
+        "--target",
+        "aarch64-unknown-none-softfloat",
+        "--no-default-features",
+        "--features",
+        "ported,large-memory",
+        "--release"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "release; historical legacy-desktop reference only; control-plane on; 512 MiB",
+      "features": [
+        "ported",
+        "large-memory"
+      ],
+      "proof_class": "BUILD",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Freeze exact current checkout and clean sysroot containing actual probe.elf and memfd-probe.elf; record embedded ELF identity and feature closure, compiler and build outputs.",
+        "Do not enable V0.30.3 Proposed features, use default v020-production, substitute an old binary or claim unified-scheduler or cold-OFF evidence."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "memfd-reference-guest",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/verify_shared_objects.py",
+        "--elf",
+        "target/r264-phys-memfd/aarch64-unknown-none-softfloat/release/cyxia-kernel",
+        "--output",
+        "artifacts/r264-phys-memfd",
+        "--probe",
+        "memfd-probe",
+        "--iterations",
+        "3"
+      ],
+      "target": "aarch64-unknown-none-softfloat",
+      "profile": "release; historical reference, control-plane on; Cortex-A53 TCG 1 vCPU 512 MiB",
+      "features": [
+        "ported",
+        "large-memory"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 600,
+      "assertions": [
+        "QEMU 10.2.2 exact checked binary; record actual argv, ELF and verifier digests, all raw serial, QMP if captured, exit states, before/after counters. Preserve any failure, do not retry to green.",
+        "All 10 original stages pass per iteration including CROSS_PROCESS_ALIASES, SCM_CREATOR_EXIT, PTE_PERMISSIONS, RECLAIM_ZERO (20 iterations), CROSS_PROCESS_WRITE_SEAL, SEALED_PRIVATE_SNAPSHOT; verify final shared pool/ref/credit counters and expected permission fault.",
+        "Raw guest evidence must show actual shared mapping requests and nonzero grants/releases; reject a zero-mapping capacity-only result.",
+        "This is spawn-based legacy reference only; not fork inheritance, per-PFN/TLBI/DMA stop, fault-injected release recovery, hardware, OFF, or formal V303 acceptance."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
