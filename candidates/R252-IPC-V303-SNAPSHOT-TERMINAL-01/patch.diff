@@ -1,0 +1,520 @@
+diff --git a/tools/os_signal_restart.py b/tools/os_signal_restart.py
+index 2a03b5c..bf5dedb 100644
+--- a/tools/os_signal_restart.py
++++ b/tools/os_signal_restart.py
+@@ -4,6 +4,7 @@ import argparse
+ import json
+ from pathlib import Path
+ import re
++import socket
+ import subprocess
+ import tempfile
+ import time
+@@ -21,16 +22,32 @@ CHECKS = ('REGISTRATION', 'READ_RESTART', 'READ_EINTR', 'POLL_EINTR', 'SLEEP_EIN
+ 
+ def rights_snapshot(console):
+     at = console.command('ai system')
+-    console.until(rb'AI_SYSTEM_END\r?\n', at)
++    console.until(rb'^AI_SYSTEM_END\r?\n', at)
+     output = bytes(console.raw[at:])
++    # The command window may contain a prompt or an unrelated asynchronous
++    # suffix. It must not supply rows from outside the one complete frame.
++    headers = list(re.finditer(rb'^AI_SYSTEM(?=[ \t]|\r?$)[^\r\n]*\r?$',
++                               output, re.MULTILINE))
++    ends = list(re.finditer(rb'^AI_SYSTEM_END[^\r\n]*\r?$', output, re.MULTILINE))
++    pc.require(len(headers) == len(ends) == 1, 'missing or ambiguous snapshot frame')
++    header, end = headers[0], ends[0]
++    pc.require(re.fullmatch(rb'AI_SYSTEM schema=1(?: [A-Za-z_][A-Za-z0-9_]*=[^ \t\r\n]+)*\r?',
++                            header.group()) is not None
++               and len(re.findall(rb'(?:^| )schema=', header.group())) == 1,
++               'malformed snapshot header')
++    pc.require(end.group().rstrip(b'\r') == b'AI_SYSTEM_END'
++               and header.end() < end.start(), 'malformed snapshot end')
+ 
+     def row(prefix, required):
+-        rows = re.findall(rb'^' + re.escape(prefix) + rb'(?=[ \t]|\r?$)([^\r\n]*)\r?$',
+-                          output, re.MULTILINE)
++        rows = list(re.finditer(rb'^' + re.escape(prefix) + rb'(?=[ \t]|\r?$)([^\r\n]*)\r?$',
++                                output, re.MULTILINE))
+         pc.require(len(rows) == 1, 'missing or ambiguous guest receipt: ' + repr(prefix))
+-        pc.require(rows[0].startswith(b' '), 'malformed guest receipt: ' + repr(prefix))
++        pc.require(header.end() < rows[0].start() and rows[0].end() <= end.start(),
++                   'guest receipt outside snapshot frame: ' + repr(prefix))
++        fields = rows[0].group(1)
++        pc.require(fields.startswith(b' '), 'malformed guest receipt: ' + repr(prefix))
+         values = {}
+-        for token in rows[0][1:].split(b' '):
++        for token in fields[1:].split(b' '):
+             field = re.fullmatch(rb'([A-Za-z_][A-Za-z0-9_]*)=([0-9]+)', token)
+             pc.require(field is not None, 'malformed guest receipt field: ' + repr(token))
+             key = field.group(1).decode('ascii')
+@@ -53,6 +70,35 @@ def run_probe(build, output, program, marker, checks, *, producer_entry=None, en
+               prepare=None, probe_timeout=20):
+     pc.require(isinstance(probe_timeout, (int, float)) and 0 < probe_timeout <= 120,
+                'probe timeout must be bounded to 120 seconds')
++    def validate_scm_stages(raw, checks):
++        expected = [('SCM_PROBE ' + name + ' PASS').encode() for name in checks]
++        expected.append(b'SCM_PROBE PASS')
++        rows = [line for line in bytes(raw).splitlines() if line.startswith(b'SCM_PROBE ')]
++        pc.require(rows == expected, 'SCM stage identity, order or multiplicity mismatch')
++    def validate_terminal_receipt(raw, pid):
++        # A word boundary after 0 also admits 0.5 and 0-1. Match the
++        # exact status token and reject contradictory duplicate code fields.
++        prefix = rb'USER pid=' + pid + rb' Exited code='
++        rows = [line for line in bytes(raw).splitlines()
++                if re.match(prefix, line)]
++        pc.require(len(rows) == 1, 'missing or ambiguous probe terminal receipt')
++        pc.require(re.fullmatch(prefix + rb'0(?: [A-Za-z_][A-Za-z0-9_]*=[^ \t\r\n]+)*', rows[0])
++                   is not None and len(re.findall(rb' code=', rows[0])) == 1,
++                   'malformed or contradictory probe terminal receipt')
++    def validate_socket_stages(raw, checks, pid):
++        lines = bytes(raw).splitlines()
++        expected = [b'SOCKET_RIGHTS_PROBE START']
++        expected.extend(('SOCKET_RIGHTS_PROBE ' + name + ' PASS').encode() for name in checks)
++        expected.append(b'SOCKET_RIGHTS_PROBE PASS')
++        positions = [i for i, line in enumerate(lines) if b'SOCKET_RIGHTS_PROBE ' in line]
++        pc.require([lines[i] for i in positions] == expected,
++                   'socket stage identity, order or multiplicity mismatch')
++        starts = [i for i, line in enumerate(lines) if re.match(rb'ELF pid=' + pid + rb' started;', line)]
++        exits = [i for i, line in enumerate(lines) if re.match(rb'USER pid=' + pid + rb' Exited code=', line)]
++        pc.require(len(starts) == len(exits) == 1 and
++                   re.match(rb'USER pid=' + pid + rb' Exited code=0\b', lines[exits[0]]) and
++                   starts[0] < positions[0] <= positions[-1] < exits[0],
++                   'socket stage outside the matched process lifetime')
+     output.mkdir(parents=True, exist_ok=False)
+     manifest = pc.read_json(build / 'build-manifest.json')
+     image = build / 'boot.bin'
+@@ -61,6 +107,9 @@ def run_probe(build, output, program, marker, checks, *, producer_entry=None, en
+     result = dict(status='FAIL', program=program, image_sha256=pc.sha(image), full_os_verified=False,
+                   producers=os_x86.producer_sources(producer_entry or __file__))
+     process = qmp = console = None
++    checks_passed = False
++    terminal_errors = []
++    clean_shutdown = False
+     with native_lease(DEFAULT_NATIVE_LOCK), tempfile.TemporaryDirectory(prefix='cyx-signal-') as temporary:
+         idle_native_host()
+         control = Path(temporary).resolve()
+@@ -96,9 +145,16 @@ def run_probe(build, output, program, marker, checks, *, producer_entry=None, en
+                 console.until(rb'USER pid=' + pid + rb' Exited code=0\b', at, timeout=10)
+                 if observe_exit is not None:
+                     result['exit_receipts'] = observe_exit(console)
+-                for name in checks:
+-                    pc.require((marker + ' ' + name + ' PASS').encode() in console.raw[at:],
+-                               'missing actual guest check: ' + name)
++                if marker in ('SCM_PROBE', 'SOCKET_RIGHTS_PROBE'):
++                    validate_terminal_receipt(console.raw[at:], pid)
++                if marker == 'SCM_PROBE':
++                    validate_scm_stages(console.raw[at:], checks)
++                elif marker == 'SOCKET_RIGHTS_PROBE':
++                    validate_socket_stages(console.raw[at:], checks, pid)
++                else:
++                    for name in checks:
++                        pc.require((marker + ' ' + name + ' PASS').encode() in console.raw[at:],
++                                   'missing actual guest check: ' + name)
+                 for fragment in required_fragments:
+                     pc.require(fragment in console.raw[at:], 'missing actual guest result: ' + repr(fragment))
+                 elapsed = round(time.monotonic() - started, 3)
+@@ -114,39 +170,100 @@ def run_probe(build, output, program, marker, checks, *, producer_entry=None, en
+                         released_units = counters['release_units'] - initial['release_units']
+                         pc.require(grants == releases and grants > 0 and units == released_units
+                                    and units > 0, 'unbalanced guest rights receipts: ' + name)
+-                    result['reclamation']['status'] = 'PASS'
+-                result.update(status='PASS', checks=list(checks),
+-                              probe_seconds=elapsed)
++                checks_passed = True
++                result.update(checks=list(checks), probe_seconds=elapsed)
+             except Exception as error:
+                 result['error'] = str(error)
+             finally:
+                 if console is not None:
+-                    # A failure token may arrive before the end of its line.
++                    # Preserve the first failure even if further reads succeed.
++                    # Drain before quit, and again after the actual process exit.
+                     for _ in range(10):
+                         try:
+                             console.pump(require_running=False)
+-                        except (ValueError, OSError):
+-                            pass  # Already recorded; still drain the real line.
++                        except (ValueError, OSError) as error:
++                            terminal_errors.append('pre-quit serial: ' + str(error))
+                         time.sleep(.01)
+-                    pc.write_json(output / 'commands.json', console.commands)
+-                    result['serial_sha256'] = pc.sha(output / 'serial.raw')
+-                if qmp is not None and process.poll() is None:
++                if process is not None:
+                     try:
+-                        qmp.execute('quit')
+-                        process.wait(timeout=10)
+-                        result['qemu_exit_code'] = process.returncode
+-                        if process.returncode != 0:
+-                            result['status'] = 'FAIL'
++                        if process.poll() is not None:
++                            terminal_errors.append('QEMU exited before requested shutdown')
++                        elif qmp is None:
++                            terminal_errors.append('QMP unavailable for shutdown')
++                        else:
++                            qmp.execute('quit')
++                            process.wait(timeout=10)
++                            clean_shutdown = process.poll() == 0
++                            if not clean_shutdown:
++                                terminal_errors.append('QEMU shutdown nonzero or unknown')
+                     except Exception as error:
+                         result['shutdown_error'] = str(error)
+-                        result['status'] = 'FAIL'
+-                if process is not None and process.poll() is None:
+-                    process.terminate()
+-                    try:
+-                        process.wait(timeout=5)
+-                    except subprocess.TimeoutExpired:
+-                        process.kill()
+-                        process.wait(timeout=5)
++                        terminal_errors.append('QEMU shutdown: ' + str(error))
++                    finally:
++                        # Record the observed terminal code before any forced cleanup.
++                        result['qemu_exit_code'] = process.poll()
++                        if process.poll() is None:
++                            terminal_errors.append('QEMU required forced cleanup')
++                            try:
++                                process.terminate()
++                                try:
++                                    process.wait(timeout=5)
++                                except subprocess.TimeoutExpired:
++                                    process.kill()
++                                    process.wait(timeout=5)
++                            except Exception as error:
++                                terminal_errors.append('QEMU cleanup: ' + str(error))
++                            result['cleanup_exit_code'] = process.poll()
++                if console is not None:
++                    # Console.pump drains pending bytes but does not distinguish
++                    # EAGAIN from EOF. Require EOF on the existing nonblocking
++                    # socket after shutdown and retain any late failure/error.
++                    serial_eof = False
++                    for _ in range(10):
++                        try:
++                            console.pump(require_running=False)
++                        except (ValueError, OSError) as error:
++                            terminal_errors.append('post-quit serial: ' + str(error))
++                        try:
++                            if console.sock.recv(1, socket.MSG_PEEK) == b'':
++                                serial_eof = True
++                                break
++                        except BlockingIOError:
++                            pass
++                        except OSError as error:
++                            terminal_errors.append('serial EOF check: ' + str(error))
++                            break
++                        time.sleep(.01)
++                    result['serial_eof'] = serial_eof
++                    if not serial_eof:
++                        terminal_errors.append('serial EOF not observed')
++                    elif re.search(rb'_PROBE (?:RESULT )?FAIL\Z', console.raw):
++                        # At confirmed EOF a failure token cannot acquire a delimiter
++                        # or become a longer non-failure token on a subsequent read.
++                        terminal_errors.append('guest failure at serial EOF')
++                    if checks_passed and marker in ('SCM_PROBE', 'SOCKET_RIGHTS_PROBE'):
++                        try:
++                            validate_terminal_receipt(console.raw[at:], pid)
++                        except ValueError as error:
++                            terminal_errors.append('final probe terminal receipt: ' + str(error))
++                    if checks_passed and marker == 'SCM_PROBE':
++                        try:
++                            validate_scm_stages(console.raw[at:], checks)
++                        except ValueError as error:
++                            terminal_errors.append('final SCM stage identity: ' + str(error))
++                    if checks_passed and marker == 'SOCKET_RIGHTS_PROBE':
++                        try:
++                            validate_socket_stages(console.raw[at:], checks, pid)
++                        except ValueError as error:
++                            terminal_errors.append('final socket stage identity: ' + str(error))
++                    pc.write_json(output / 'commands.json', console.commands)
++                    result['serial_sha256'] = pc.sha(output / 'serial.raw')
++                if terminal_errors:
++                    result['terminal_errors'] = terminal_errors
++                if checks_passed and clean_shutdown and not terminal_errors:
++                    result['status'] = 'PASS'
++                    if verify_reclamation:
++                        result['reclamation']['status'] = 'PASS'
+     pc.write_json(output / 'result.json', result)
+     print(json.dumps(result, indent=2))
+     return int(result['status'] != 'PASS')
+diff --git a/tools/test_os_signal_restart.py b/tools/test_os_signal_restart.py
+index cc280d0..c4b409d 100644
+--- a/tools/test_os_signal_restart.py
++++ b/tools/test_os_signal_restart.py
+@@ -1,5 +1,11 @@
+-"""Isolated regression of the actual rights_snapshot parser (no Guest/IO)."""
++"""Isolated regressions of actual snapshot and runner functions (no Guest/IO)."""
+ import ast
++import contextlib
++import hashlib
++import io
++import json
++import tempfile
++import socket
+ from pathlib import Path
+ import re
+ from types import SimpleNamespace
+@@ -36,8 +42,10 @@ class Console:
+         return self.at
+ 
+     def until(self, pattern, at):
+-        if not re.search(pattern, self.raw[at:]):
+-            raise AssertionError('fixture must contain a complete snapshot')
++        match = re.search(pattern, self.raw[at:], re.MULTILINE)
++        if match is None:
++            raise TimeoutError('fixture missing expected boundary')
++        return match
+ 
+ 
+ class RightsSnapshotTests(unittest.TestCase):
+@@ -137,5 +145,250 @@ class RightsSnapshotTests(unittest.TestCase):
+         self.assertEqual(result['domains']['ancillary_messages']['granted'], 2)
+ 
+ 
++
++
++    def framed(self, *rows):
++        return self.snapshot(Console(b'\r\n'.join((*rows, b''))))
++
++    def test_frame_prompt_suffix(self):
++        result = self.framed(b'AI_SYSTEM schema=1 architecture=x86_64 cpus=4',
++                             MESSAGES, REFERENCES, OBJECTS, b'AI_SYSTEM_END', b'cyxia:/> ')
++        self.assertEqual(result['objects']['live'], 0)
++
++    def test_frame_missing_header(self):
++        with self.assertRaises(ValueError):
++            self.framed(MESSAGES, REFERENCES, OBJECTS, b'AI_SYSTEM_END')
++
++    def test_frame_wrong_schema(self):
++        with self.assertRaises(ValueError):
++            self.framed(b'AI_SYSTEM schema=2', MESSAGES, REFERENCES, OBJECTS, b'AI_SYSTEM_END')
++
++    def test_frame_schema_suffix(self):
++        with self.assertRaises(ValueError):
++            self.framed(b'AI_SYSTEM schema=10', MESSAGES, REFERENCES, OBJECTS, b'AI_SYSTEM_END')
++
++    def test_frame_duplicate_schema(self):
++        with self.assertRaises(ValueError):
++            self.framed(b'AI_SYSTEM schema=1 schema=2', MESSAGES, REFERENCES, OBJECTS, b'AI_SYSTEM_END')
++
++    def test_frame_duplicate_header(self):
++        with self.assertRaises(ValueError):
++            self.framed(b'AI_SYSTEM schema=1', b'AI_SYSTEM schema=1',
++                        MESSAGES, REFERENCES, OBJECTS, b'AI_SYSTEM_END')
++
++    def test_frame_duplicate_end(self):
++        with self.assertRaises(ValueError):
++            self.framed(b'AI_SYSTEM schema=1', MESSAGES, REFERENCES, OBJECTS,
++                        b'AI_SYSTEM_END', b'AI_SYSTEM_END')
++
++    def test_frame_malformed_end(self):
++        with self.assertRaises((ValueError, TimeoutError)):
++            self.framed(b'AI_SYSTEM schema=1', MESSAGES, REFERENCES, OBJECTS, b'AI_SYSTEM_END junk')
++
++    def test_frame_unanchored_end(self):
++        with self.assertRaises((ValueError, TimeoutError)):
++            self.framed(b'AI_SYSTEM schema=1', MESSAGES, REFERENCES, OBJECTS, b'junk AI_SYSTEM_END')
++
++    def test_frame_missing_end(self):
++        with self.assertRaises((ValueError, TimeoutError)):
++            self.framed(b'AI_SYSTEM schema=1', MESSAGES, REFERENCES, OBJECTS)
++
++    def test_frame_rows_after_end(self):
++        for row in (OBJECTS, MESSAGES, REFERENCES):
++            with self.subTest(row=row), self.assertRaises(ValueError):
++                self.framed(b'AI_SYSTEM schema=1', *(r for r in (OBJECTS, MESSAGES, REFERENCES) if r != row),
++                            b'AI_SYSTEM_END', row)
++
++    def test_frame_all_rows_after_end(self):
++        with self.assertRaises(ValueError):
++            self.framed(b'AI_SYSTEM schema=1', b'AI_SYSTEM_END', MESSAGES, REFERENCES, OBJECTS)
++
++    def test_frame_rows_before_header(self):
++        with self.assertRaises(ValueError):
++            self.framed(OBJECTS, b'AI_SYSTEM schema=1', MESSAGES, REFERENCES, b'AI_SYSTEM_END')
++
++    def test_frame_duplicate_row_outside(self):
++        with self.assertRaises(ValueError):
++            self.framed(b'AI_SYSTEM schema=1', MESSAGES, REFERENCES, OBJECTS,
++                        b'AI_SYSTEM_END', OBJECTS)
++
++
++class TerminalTests(unittest.TestCase):
++    def exercise(self, scenario, verify_reclamation=True, marker='SOCKET_RIGHTS_PROBE', prepare=None, probe_timeout=20, terminal_record=b'USER pid=7 Exited code=0'):
++        """Independent synthetic process/console, not a QEMU or Guest execution."""
++        class Process:
++            returncode = None
++            def poll(self): return self.returncode
++            def wait(self, timeout):
++                if scenario == 'timeout' and self.returncode is None:
++                    raise TimeoutError('synthetic shutdown timeout')
++                return self.returncode
++            def terminate(self): self.returncode = -15
++            def kill(self): self.returncode = -9
++        process = Process()
++        class Console:
++            def __init__(self, sock, process, capture_path):
++                self.raw = bytearray(); self.commands = []; self.capture_path = capture_path
++                capture_path.write_bytes(b''); self.drained = False; self.after_quit = False
++                self.sock = self
++            def recv(self, size, flags=0):
++                if scenario == 'missing_eof': raise BlockingIOError()
++                return b''
++            def append(self, raw):
++                self.raw.extend(raw)
++                with self.capture_path.open('ab') as stream: stream.write(raw)
++            def command(self, command):
++                at = len(self.raw); self.commands.append({'command':command, 'serial_offset':at})
++                prefix = marker.encode()
++                start = prefix + b' START\n' if marker == 'SOCKET_RIGHTS_PROBE' else b''
++                if scenario == 'missing_start': start = b''
++                self.append(b'ELF pid=7 started;\n' + start + prefix + b' SELF_CYCLE PASS\n'
++                            + prefix + b' PASS\n' + terminal_record + b'\n')
++                return at
++            def until(self, pattern, start=0, timeout=30):
++                if pattern == b'PROMPT': return re.search(b'PROMPT', b'PROMPT')
++                if scenario == 'early_failure' and b'Exited' in pattern: raise ValueError('guest failure')
++                match = re.search(pattern, self.raw[start:], re.MULTILINE)
++                if not match: raise TimeoutError(repr(pattern))
++                return match
++            def pump(self, *, require_running=True):
++                if not self.drained:
++                    self.drained = True
++                    if scenario == 'late_failure': self.append(b'SOCKET_RIGHTS_PROBE FAIL: late failure\n')
++                    if scenario == 'late_io_error': raise OSError('synthetic serial error')
++                    if scenario == 'premature_nonzero': process.returncode = 7
++                    if scenario == 'premature_zero': process.returncode = 0
++                if process.returncode == 0 and not self.after_quit:
++                    self.after_quit = True
++                    if scenario == 'post_quit_failure': self.append(b'SOCKET_RIGHTS_PROBE FAIL: after quit\n')
++                    if scenario == 'post_quit_bare_fail': self.append(b'SOCKET_RIGHTS_PROBE FAIL')
++                    if scenario == 'post_quit_bare_result_fail': self.append(b'SOCKET_RIGHTS_PROBE RESULT FAIL')
++                    if scenario == 'post_quit_failure_atomicity': self.append(marker.encode() + b' FAILURE_ATOMICITY')
++                    if scenario == 'post_quit_duplicate_terminal': self.append(terminal_record + b'\n')
++                    if scenario == 'post_quit_io': raise OSError('synthetic post-quit error')
++                if re.search(rb'_PROBE (?:RESULT )?FAIL[\s:]', self.raw):
++                    raise ValueError('guest failure')
++        class Qmp:
++            def __init__(self, sock): pass
++            def receive(self, deadline): pass
++            def execute(self, cmd):
++                if cmd == 'quit' and scenario not in ('timeout', 'unknown_exit'):
++                    process.returncode = 7 if scenario == 'shutdown_nonzero' else 0
++        def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
++        def write_json(path, obj): path.write_text(json.dumps(obj, indent=2)+'\n')
++        def snapshot(console):
++            n = len(console.commands)
++            return dict(objects=dict(capacity=128, live=0), domains={
++                k:dict(granted=n, released=n, grant_units=n, release_units=n, cancelled=0)
++                for k in ('ancillary_messages', 'ancillary_references')})
++        path = Path(__file__).with_name('os_signal_restart.py')
++        env = dict(__file__=str(path), Path=Path, json=json, re=re, socket=socket,
++            pc=SimpleNamespace(require=require, sha=digest, read_json=lambda p:json.loads(p.read_text()),
++                               write_json=write_json, executable=lambda x:x, env=lambda:{},
++                               qemu_identity=lambda x:{'synthetic':x}),
++            os_x86=SimpleNamespace(producer_sources=lambda x:{'synthetic':True},
++                                   launch_argv=lambda *a,**k:['qemu','-serial','dummy']),
++            os_smoke=SimpleNamespace(Console=Console, connect=lambda *a:None, PROMPT=b'PROMPT'),
++            Qmp=Qmp, subprocess=SimpleNamespace(Popen=lambda *a,**k:process, DEVNULL=-3,
++                                               TimeoutExpired=TimeoutError),
++            time=SimpleNamespace(monotonic=lambda:0.,sleep=lambda x:None), tempfile=tempfile,
++            native_lease=lambda *a:contextlib.nullcontext(), DEFAULT_NATIVE_LOCK=None,
++            idle_native_host=lambda:None, create_disk=lambda p:p, rights_snapshot=snapshot)
++        function = next(node for node in ast.parse(path.read_bytes()).body
++                        if isinstance(node, ast.FunctionDef) and node.name == 'run_probe')
++        exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), 'exec'), env)
++        with tempfile.TemporaryDirectory() as tmp:
++            root = Path(tmp); build = root/'build'; build.mkdir()
++            (build/'boot.bin').write_bytes(b'SYNTHETIC NOT AN IMAGE')
++            write_json(build/'build-manifest.json',dict(status='BUILT_NOT_RUN', artifacts={'boot.bin':digest(build/'boot.bin')}))
++            output=root/'run'
++            with contextlib.redirect_stdout(io.StringIO()):
++                rc = env['run_probe'](build,output,'socket-rights-probe',marker,
++                                      ('SELF_CYCLE',), verify_reclamation=verify_reclamation,
++                                      prepare=prepare, probe_timeout=probe_timeout)
++            result=json.loads((output/'result.json').read_text())
++            raw=(output/'serial.raw').read_bytes()
++            return rc,result,raw,process.returncode
++
++    def test_clean(self):
++        rc,result,raw,actual=self.exercise('clean')
++        self.assertEqual((rc,result['status'],actual,result.get('qemu_exit_code')),(0,'PASS',0,0))
++        self.assertEqual(result['serial_sha256'],hashlib.sha256(raw).hexdigest())
++
++    def test_eof_bare_failure_token(self):
++        for scenario in ('post_quit_bare_fail', 'post_quit_bare_result_fail'):
++            with self.subTest(scenario=scenario):
++                rc,result,raw,actual=self.exercise(scenario)
++                print(scenario, 'rc=',rc,'status=',result['status'],'qemu_exit=',actual,'eof=',result.get('serial_eof'),'tail=',repr(raw[-45:]))
++                self.assertEqual((rc,result['status']),(1,'FAIL'))
++
++    def test_eof_nonfailure_prefix(self):
++        rc,result,raw,actual=self.exercise('post_quit_failure_atomicity', marker='GENERIC_PROBE')
++        print('prefix_control',rc,result['status'],repr(raw[-45:]))
++        self.assertEqual((rc,result['status']),(0,'PASS'))
++
++    def test_strict_socket_eof_nonfailure_same_family(self):
++        rc,result,_,_=self.exercise('post_quit_failure_atomicity')
++        self.assertEqual((rc,result['status']),(1,'FAIL'))
++
++    def test_strict_socket_missing_start(self):
++        rc,result,_,_=self.exercise('missing_start')
++        self.assertEqual((rc,result['status']),(1,'FAIL'))
++
++    def test_prepare_and_timeout_interface(self):
++        calls=[]
++        def prepare(console):
++            calls.append(len(console.commands))
++        rc,result,_,_=self.exercise('clean', prepare=prepare, probe_timeout=60)
++        self.assertEqual((rc,result['status'],calls),(0,'PASS',[0]))
++        self.assertEqual(result['qemu'],{'synthetic':'qemu'})
++
++    def test_strict_probe_terminal_receipt_identity(self):
++        cases = ((b'USER pid=7 Exited code=0', 0),
++                 (b'USER pid=7 Exited code=0 free_pages=64 fault=0x0 far=0x0', 0),
++                 (b'USER pid=8 Exited code=0', 1),
++                 (b'USER pid=7 Exited code=7', 1),
++                 (b'USER pid=7 Exited code=0x', 1),
++                 (b'USER pid=7 Exited code=0.5', 1),
++                 (b'USER pid=7 Exited code=0-1', 1),
++                 (b'USER pid=7 Exited code=0 code=7', 1))
++        for marker in ('SCM_PROBE', 'SOCKET_RIGHTS_PROBE'):
++            for record, expected in cases:
++                with self.subTest(marker=marker, record=record):
++                    rc, result, raw, _ = self.exercise('clean', marker=marker, terminal_record=record)
++                    self.assertEqual(rc, expected)
++                    self.assertEqual(result['serial_sha256'], hashlib.sha256(raw).hexdigest())
++
++    def test_strict_probe_late_duplicate_terminal_receipt(self):
++        for marker in ('SCM_PROBE', 'SOCKET_RIGHTS_PROBE'):
++            with self.subTest(marker=marker):
++                rc, result, raw, _ = self.exercise('post_quit_duplicate_terminal', marker=marker)
++                self.assertEqual(rc, 1)
++                self.assertTrue(result['serial_eof'])
++                self.assertEqual(raw.count(b'USER pid=7 Exited code=0'), 2)
++                self.assertEqual(result['serial_sha256'], hashlib.sha256(raw).hexdigest())
++
++    def test_timeout_invalid(self):
++        for timeout in (0,121):
++            with self.subTest(timeout=timeout), self.assertRaises(ValueError):
++                self.exercise('clean', probe_timeout=timeout)
++
++    def test_clean_without_reclamation(self):
++        rc,result,_,_=self.exercise('clean',False)
++        self.assertEqual((rc,result['status']),(0,'PASS'))
++
++    def test_terminal_negative_controls(self):
++        for scenario in ('early_failure','late_failure','late_io_error','premature_nonzero',
++                         'premature_zero','shutdown_nonzero','timeout','unknown_exit',
++                         'post_quit_failure','post_quit_io','missing_eof'):
++            with self.subTest(scenario=scenario):
++                rc,result,raw,actual=self.exercise(scenario)
++                self.assertEqual((rc,result['status']),(1,'FAIL'))
++                self.assertIsNotNone(actual)  # synthetic cleanup was completed
++                if scenario in ('late_failure','post_quit_failure'):
++                    self.assertIn(b'_PROBE FAIL:',raw)
++                self.assertEqual(result['serial_sha256'],hashlib.sha256(raw).hexdigest())
++
++
+ if __name__ == '__main__':
+     unittest.main()

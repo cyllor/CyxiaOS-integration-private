@@ -1,0 +1,83 @@
+{
+  "package_id": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "state": "CANDIDATE_CUSTODY_HOLD_FULL_CHECKOUT_AND_SHARED_REVIEW",
+  "integrable_now": false,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e1cbdb2843ed7cf0a03a886b81b754fc4e51416d",
+  "base_tree": "0f219d0fdc63ae8b8b1871921517fc7541349f5a",
+  "candidate_head": "c19cd7f26bfe56fd0fb3489c6a7d1a26e0c79fd0",
+  "candidate_tree": "7886c62363c54c69ded0830b208d2670a125dd24",
+  "head_kind": "actual local thin Git commit object; unchanged blobs and parent are not in local object store; no full checkout tested; reconstruct via exact base + patch and hash-object -t commit -w candidate.commit; fixed author/time are reproducibility constants",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F04 §8.5",
+    "F15 §11.9"
+  ],
+  "live_ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+  "live_head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+  "live_tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+  "authority": "existing auxiliary rights snapshot framing and run_probe terminal evidence only; no product IPC or formal verdict authority",
+  "depends_on": [
+    "R224-IPC-V302-RIGHTS-RECEIPT-PARSER-01"
+  ],
+  "preimages": {
+    "tools/os_signal_restart.py": "2a03b5ce29e532c39458e94492590463a3c1565a",
+    "tools/test_os_signal_restart.py": "cc280d0a6ec83ce73525de74a44fc1f36e8dc0fa"
+  },
+  "candidate_blobs": {
+    "tools/os_signal_restart.py": "bf5dedb917c9f047521c144f06827190d9cf8411",
+    "tools/test_os_signal_restart.py": "c4b409da2f866bfd925b3f6ccd5eebd5497d8034"
+  },
+  "patch": {
+    "path": "candidates/R252-IPC-V303-SNAPSHOT-TERMINAL-01/patch.diff",
+    "bytes": 29940,
+    "sha256": "6a377da4877a71ec0c8f48a86ea801db1a8d9ddb2c05880c2753fccfb6696d41",
+    "blob": "1bbc91fe5bbba350185f1b2a11ac313f39f1871b"
+  },
+  "evidence": {
+    "path": "evidence/R252-IPC-V303-SNAPSHOT-TERMINAL-01/evidence.json",
+    "bytes": 46288,
+    "sha256": "1e061b17474cb0a7f91cb44850c16103bd249d448c7b03e42413c3798adce07e",
+    "blob": "e6469d8c5bdce7c1a7e6be499fd618451500bdb8",
+    "format": "UTF-8 JSON with exact raw text files and zlib-compressed JSON of replay logs and scripts; use base64.b64decode then zlib.decompress; check local-manifest.json member hashes; no raw source design or credentials"
+  },
+  "candidate_commit_file": {
+    "path": "candidates/R252-IPC-V303-SNAPSHOT-TERMINAL-01/candidate.commit",
+    "sha256": "0069f2b593196cd4db6e796935889db1c9eb0ffd7cb6749c5e77590addbf33a3",
+    "blob": "f7b46834f69046df354f68852492d7f51e171dfe"
+  },
+  "historical_local_evidence": [
+    "R258 16 synthetic inputs, 6 assertion mismatches exit 1; 43-method RED 7 failed subtests exit 1; GREEN 43/43 exit 0 on exact two-file bytes; 8/8 and 12/12 frozen input replays exit 0; actual prior UART replays 20 stages, 4 snapshots, 2 terminal receipts. These are original R258 partial-snapshot logs, not executions on full reconstructed tree.",
+    "R257 exact inventory run 48297851061 artifact 16280532043; 20 direct argument bindings, not runtime semantics."
+  ],
+  "source_reconstruction": "Root tree from exact authorized Git API; tools subtree from R257 recursive inventory with four remote-verified base preimages reverted; git mktree --missing matches original base and tools tree; only two candidate blobs replaced. Commit object is real locally, not a public branch.",
+  "runner_plan": {
+    "status": "NOT_RUN",
+    "target": "x86_64-unknown-none",
+    "profile": "release",
+    "features": [
+      "os-runtime",
+      "graphics",
+      "ported",
+      "full-os",
+      "v0302-candidate"
+    ],
+    "control_plane": "off",
+    "toolchain": "Rust/Cargo 1.95.0; QEMU 10.2.2",
+    "fixture": "Main must reconstruct compatible catalog from exact candidate source using original SCM/socket recipe and verify app ELF/catalog identities, no automatic reuse of historical binaries. See runs 48161741229 / 48182870475 and artifacts 16217287142 / 16228168879, historical 8/12 replay archives 16213804021 / 16253454390 / 16258056032. Environment variables PATCH, CATALOG, BUILD, SCM_OUT, SOCKET_OUT, SHARED_OUT are coordinator-supplied absolute isolated paths; outputs must not preexist. Commands are proposed, not executed.",
+    "assertions": [
+      "exact candidate HEAD/tree and two-file scope",
+      "43 auxiliary tests and complete adjacent host regressions; retain prior RED and UNKNOWN",
+      "SCM and Socket: all 10 exact stages each, one valid process terminal receipt and EOF, clean QEMU exit 0, balanced before/after snapshots, no late failure; real UART and all result/manifest/command logs",
+      "shared object observe_exit and generic caller paths preserve actual callbacks, resource windows and terminal semantics; coordinator determines remaining cross-caller builds including OpenSSH AArch64 and native pipe, no waiver",
+      "QMP bound remains shared main coordination; no out-of-allowlist edit"
+    ]
+  },
+  "pending": [
+    "independent full checkout apply/CI and actual runtime, shared run_probe/rights_snapshot semantic review and QMP deadline; no public merge permission",
+    "Original auxiliary repair_terminal.py and audit.py are not separately in this custody bundle; full patch, test source, primary diagnostic, 8/12 replay scripts, raw original RED/GREEN and replay logs and observations are included; original local full draft retains the remaining scripts",
+    "concurrent receive/exit, full four-core IPC, finite continuation and original operation key/nested signals, R82 logs, formal gates remain open"
+  ]
+}
