@@ -1,0 +1,180 @@
+{
+  "round": "R253",
+  "date": "2026-12-09",
+  "run_id": "4903890f-c078-8331-bfa1-012b3fd5f4a3",
+  "previous_run_id": "42ac17c4-ff34-8326-b390-46d631b3fcec",
+  "last_phase": "post-merge readback, exact dispatch rebind and historical candidate custody",
+  "start_checkpoint": "NOT_WRITTEN",
+  "mainline": "work/v0303-unified-integration",
+  "start_head": "cccfbbd6c1d9bc77162e1b1cbdd55c3ed12e1fe2",
+  "start_tree": "a70a96e4ffc1864c9fff249ce5dfa2b20ad3b21a",
+  "end_head": "e1cbdb2843ed7cf0a03a886b81b754fc4e51416d",
+  "end_tree": "0f219d0fdc63ae8b8b1871921517fc7541349f5a",
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "tree": "61dd90dafb32bdd79c43da9cbba892b0d0625c3d",
+    "revision": "browser-port-integration-r1",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "status": "DRAFT; no formal gate change"
+  },
+  "merges": {
+    "L1": 1,
+    "L2": 0,
+    "L3": 0,
+    "private_schema": {
+      "pr": 4,
+      "head": "73ae7cc6bba9d0ddff787a523107df201e9b2689",
+      "commit": "340ecd4caa9f59f7f120fca3c417d18e7801a919",
+      "tree": "1f28271088e4da18d8762cb58787dc748f44c5f4",
+      "test_run": 48266154827,
+      "job": 148172019773,
+      "post_merge_run": 48266940158,
+      "post_merge_job": 148174662913,
+      "structural": "30/30 V303, 23/23 historical request; candidate-v2 test also succeeded; no grant"
+    }
+  },
+  "pr287": {
+    "failure_run": 48264042377,
+    "failure_job": 148164807648,
+    "step": 13,
+    "exit": 1,
+    "reason": "WP-05 added fourth base mutant but aggregator expected old 3/9 count",
+    "head": "a81f26122de18fb9abd7b1c994b77a3631fe87cc",
+    "test_commit": "4d0123ee65c70b0a19aa888d4bea7bca3c72fe65",
+    "test_tree": "0f219d0fdc63ae8b8b1871921517fc7541349f5a",
+    "chromium_run": 48266078501,
+    "development_run": 48266078761,
+    "linked_job": 148171750168,
+    "linked_step": 13,
+    "linked_exit": 0,
+    "linked_profiles": 7,
+    "mutant_bytes_independently_verified": 40,
+    "merged": true,
+    "post_merge_runs": [
+      48267433311,
+      48267433091
+    ],
+    "post_merge_status": "in_progress"
+  },
+  "dispatch": {
+    "pr": 286,
+    "old_run": 48256500736,
+    "old_success_test_tree": "49ea64bd80c2c0e0c099af6fe9f52dbd8bb213ec",
+    "first_rebind": "908e60fb023c03c1f397bdc5c23799387f907b52",
+    "first_rebind_runs": [
+      48265869551,
+      48265863351
+    ],
+    "first_rebind_outcomes": [
+      "success",
+      "failure"
+    ],
+    "final_head": "f6cda8fc392c40692dce9b267848a51199aba7f4",
+    "final_test_commit": "0b05e1cfac32afadb36d8426b09c6ae806d8044b",
+    "final_test_tree": "2b7e955056756cebf46f42c012ac1db1a1924ab2",
+    "ledger_blob": "b9a30a5754b8bc0bf6ef88e2ff02cdd1a4f8c05e",
+    "old_grants_parked": 5,
+    "reviewed_path_refs": 25,
+    "changed_preimages": 0,
+    "packages": 93,
+    "edges": 70,
+    "runs": [
+      48267578850,
+      48267569117
+    ],
+    "status": "in_progress; not merged; no new grant"
+  },
+  "existing_evidence": {
+    "development": 48264042414,
+    "rust_pass": 3737,
+    "ignored": 1,
+    "net_checks": 12,
+    "net_guest_cases": 4,
+    "chromium": 48264042377,
+    "isolated_window": 16,
+    "isolated_retirement": 15,
+    "individual_qemu_process_exit": "UNKNOWN",
+    "offline_archive_audit": "exit 0"
+  },
+  "artifacts": [
+    {
+      "id": 16264298154,
+      "sha256": "53c86caa16ee200840d0c5b91565dcbc3a951c41c36b9fcf0ed08d1edaf12b48"
+    },
+    {
+      "id": 16264748158,
+      "sha256": "0c5de89aebcc4085862f38734d79ab307fa969e2a1f19a34161990a49c495061"
+    },
+    {
+      "id": 16265260515,
+      "sha256": "76ab4fe637a2dda6371d0ef2ac7286ce4e59a0559b36cb94d68ecd543bc1c0f5"
+    },
+    {
+      "id": 16265640146,
+      "sha256": "5f7d1857f20bdc2d0c0e25cffb2a49f32b184395fe1f3174132ea8e3796a45fe"
+    },
+    {
+      "id": 16260579565,
+      "sha256": "28e415c3a4cb6ccbe846c617514456f3bb39a692192506556a55a6185a352496"
+    },
+    {
+      "id": 16263514883,
+      "sha256": "14050100376eba0ee24d3877b52566723691ee4d529adfcc5a37eda68e3e63fc"
+    }
+  ],
+  "specialists": {
+    "queried": 14,
+    "enabled": 14,
+    "latest_completed": 12,
+    "in_progress": 2,
+    "full_candidate_review": "incomplete",
+    "R71": {
+      "parts": 7,
+      "bytes": 20208,
+      "sha256": "f3ff4f5947cee8580e8acfc5a5bf1e1864d8537f2c7fc22112fc513dc2057639",
+      "status": "all parts and concatenated archive verified in memory; not decompressed"
+    },
+    "R243_phys": {
+      "input_bytes": 6907,
+      "sha256": "672dc10cdb76fcb2eb62672bc8287bb47a5abdc57256199b38f668db605bdb3c",
+      "status": "historical input verified, rebind required"
+    },
+    "R232_fs": {
+      "input_bytes": 6193,
+      "sha256": "620ddcdc94078e7178be7244c92994d9121691f4d4be362f98b3bae291e4c75d",
+      "status": "historical input verified, verify seed/build and deduplicate before cold restart"
+    }
+  },
+  "ap274": {
+    "head": "3e831443872b157a1cd8528700bafd598c1fe670",
+    "base": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "preimages": [
+      "c6ac4ba7d3708bb22360ecad50d4771cb0fe56b3",
+      "55104bc5bd514e80d00041c2feb79f6369fdf9c1"
+    ],
+    "current_preimages_equal": true,
+    "workflow_drift": true,
+    "status": "two product paths transplantable by preimage; shared workflow requires independent reconciliation; dynamic retirement and CPU-generation ACK NOT_RUN"
+  },
+  "limits": [
+    "all Word/design content not reverified",
+    "not all specialist handoffs consumed",
+    "some successful workflow artifacts metadata/logs only",
+    "no physical proof",
+    "no local Rust build or QEMU launch",
+    "V303 direct protection query HTTP 400; private rulesets HTTP 403; server standard merge accepted",
+    "no START checkpoint"
+  ],
+  "next": [
+    "read exact #286 and #287 post-merge results; merge only after gate closure",
+    "activate narrow IPC only after merged ledger and actual dependency/preimage checks",
+    "migrate #274 safely, implement dynamic retire separately, then actual guest evidence",
+    "R71 unpack/review; R164/FS inputs, preserve historical failures",
+    "unique CPU accounting"
+  ]
+}
