@@ -1,0 +1,162 @@
+{
+  "round": "R255",
+  "date": "2026-12-09",
+  "run_id": "aff03524-a0b8-8321-930f-0b322b6c9a07",
+  "previous_run_id": "bd2ac5a1-e6e4-8328-bd0e-e62d06bdd6a8",
+  "previous_checkpoint_blob": "5bc3637149efc703a2819efc0566901195262acc",
+  "start_head": "b94aa734cdd3015f2283402daf090a3e99844927",
+  "start_tree": "2b7e955056756cebf46f42c012ac1db1a1924ab2",
+  "end_head": "5d9b42e37c1ea6905565c9d02de050fe43da53b8",
+  "end_tree": "271984c6be3964b57aea100e35772de823605197",
+  "historical": {
+    "V302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "revision": "browser-port-integration-r1"
+  },
+  "merged": [
+    {
+      "pr": 288,
+      "head": "2403af175bb3fbd619b0db8f2fdad67fc534392e",
+      "test_commit": "5afa885232deda466b3ab96990d16918aa38db08",
+      "merge": "c357d85bed6d46bc6652d16e637b8cddef3627a0",
+      "tree": "3b1b239b1891983ace666c9400223320c15f01fc",
+      "premerge_runs": [
+        48278492101,
+        48278492026
+      ],
+      "postmerge_runs": [
+        48286024304,
+        48286024523
+      ],
+      "conclusion": "success all 7 jobs before and after; both 31-case PAN archives independently audited 62/62 each; historical 47 missing not recovered",
+      "scope": "evidence custody only",
+      "pan_artifacts": [
+        {
+          "id": 16269709123,
+          "sha256": "c8e8dac9e4d915096d5aeea767e27660b2c38d409105488574a5874d732e5fc8"
+        },
+        {
+          "id": 16273658848,
+          "sha256": "375f9b41844d1c959220283fb3f02d5f72bcffd43f3eeda9ac05778ed5680643"
+        }
+      ]
+    },
+    {
+      "pr": 289,
+      "historical_pr": 274,
+      "head": "4c3ebd22463bbb52dfb22a73de9c3462826ec1b8",
+      "test_commit": "e2202fc4ae656f86f2e23890b1c029b1dba6010d",
+      "merge": "5d9b42e37c1ea6905565c9d02de050fe43da53b8",
+      "tree": "271984c6be3964b57aea100e35772de823605197",
+      "premerge_run": 48286381207,
+      "premerge_conclusion": "success 4 jobs; all raw logs read; artifact metadata only",
+      "postmerge_run": 48288244886,
+      "postmerge_status": "in_progress",
+      "scope": "two public static AP files only; preserve old #274",
+      "directed": {
+        "workflow_commit": "aac93cb5c4dabd7fd388b118f1021bddd90ff0cc",
+        "run": 48286908777,
+        "attempt": 1,
+        "job": 148243956417,
+        "artifact": 16273744561,
+        "archive_sha256": "53d26766f857c7ab79e9f5ca60a74b1933e6e1e7e86ed3767e8eeae20ba358e5",
+        "fixture_tree": "9613cbed384794167eeaf32717f79b13a8847355",
+        "fixture_diff_sha256": "94de7cd4dbf079dc7974c41d14887657cb7d300f307019a2a94e4ac60197101b",
+        "elf_sha256": "7815ddafb4df6d5d5fb70a97f85636ef75998ad06a02b7bb631306d8daf0a188",
+        "qemu_sha256": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+        "qemu_returncode": 0,
+        "tools": "Rust/Cargo 1.95.0; stock QEMU 10.2.2",
+        "profile": "x86_64-unknown-none release os-runtime graphics OFF 4 vCPU 1024 MiB",
+        "pages": 519,
+        "leaves": 262645,
+        "qmp_pairs": 1057,
+        "reads": 1038,
+        "wx": 0,
+        "table_writable": 519,
+        "mutator_denial_rw_ro": true,
+        "formal_verdict": false
+      },
+      "dynamic_retirement": "NOT_RUN",
+      "generation_ack": "NOT_RUN"
+    }
+  ],
+  "r71": {
+    "workflow_commit": "4be9fb15c8312b03bb50f51c6824d07d35fbf169",
+    "run": 48286613462,
+    "attempt": 1,
+    "job": 148242924820,
+    "artifact": 16274611038,
+    "zip_sha256": "2ea92ba883bb9fd1b01dbaa6f784dbc589ceff2952a4a34173a2b780c2bad86a",
+    "archive_commit": "9cefce7a0e59197719c781460fe9bc7069119ebb",
+    "archive_tree": "f87b601bbc2e71fe9d78e7469c429e40d834af0f",
+    "archive_sha256": "f3ff4f5947cee8580e8acfc5a5bf1e1864d8537f2c7fc22112fc513dc2057639",
+    "parts": 7,
+    "bytes": 20208,
+    "inner_members": 15,
+    "inner_bytes": 136513,
+    "patch_bytes": 81048,
+    "patch_sha256": "2b161ffa58bc6c3bfc69d149d1ab7f17a2ee797cf39c4d56bca9dd107f48525a",
+    "historical_base": "628a30a65b4d00a45ff3a6ed9a7ee52967c989f3",
+    "historical_tree": "69e3ffb60da393263352b172b30098c435562af2",
+    "historical_red_exit": 101,
+    "historical_green_exit": 0,
+    "new_product_tests": "NOT_RUN",
+    "hold": "CPU index in ShardVersion matches_index conflicts with F12 logical shard identity; not all historical logs present; no whole patch migration"
+  },
+  "dispatch": {
+    "pr": 290,
+    "head": "585bfa521ace241ed316a80ce587f8a6f71e9ffe",
+    "test_commit": "74fd0d514f80a4a3543c1e331634bf618d572f02",
+    "test_tree": "d4dd1b2d919ebb54acc536c1e601656ca245f946",
+    "ledger_blob": "9cdf84947cd4318c5d723eb091503a91e26342be",
+    "previous_blob": "b9a30a5754b8bc0bf6ef88e2ff02cdd1a4f8c05e",
+    "package": "R255-F12-V303-RECOVERY-HEADROOM-01",
+    "run": 48288473103,
+    "status": "in_progress; not effective",
+    "candidate_packages": 94,
+    "candidate_edges": 71,
+    "active_packages": 93,
+    "active_edges": 70
+  },
+  "specialists": {
+    "read": 14,
+    "enabled": 15,
+    "completed_latest": 12,
+    "in_progress": [
+      "AI",
+      "IPC"
+    ],
+    "all_candidate_bytes_consumed": false
+  },
+  "local": {
+    "zip_count": 10,
+    "members": 4101,
+    "pan_audits_exit": 0,
+    "ap_audit_exit": 0,
+    "rust_build": "NOT_RUN",
+    "qemu": "NOT_RUN"
+  },
+  "L1": 2,
+  "L2": 0,
+  "L3": 0,
+  "formal_gates": "unchanged",
+  "limits": [
+    "No START checkpoint persisted; previous completed checkpoint was read",
+    "Detailed branch protection encoded path HTTP400; no rules/permissions changed",
+    "Not all Word originals, candidate bytes or queue ages recovered; specialist results truncated",
+    "Postmerge #288 all job logs read, PAN archive independently audited; other postmerge artifact bodies not all downloaded",
+    "PR289 new combined static proof only; general writable page-table aliases, dynamic retirement, generation-bound TLB ACK and physical retirement not closed",
+    "R71 historical additional coverage and verbose logs not all recovered; no new product execution"
+  ],
+  "next": [
+    "Read #289 postmerge #48288244886 and #290 #48288473103, exact source/tree and artifacts; merge ledger only after conditions",
+    "Rebind F12 limited successor after actual ledger merge; receive exact R252 IPC candidate",
+    "Dynamic AP mapping retirement and CPU-generation ACK; coordinate HAL/physical ownership",
+    "Rebind R164/R157/#250 as scope/dependency closed; preserve historic RED"
+  ]
+}
