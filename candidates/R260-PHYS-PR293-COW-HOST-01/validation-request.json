@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "kind": "validation_request",
+  "request_id": "R260-PHYS-PR293-COW-HOST-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "8baf0ff42aee59aa2594652dda023546937c295a",
+  "head_sha": "cadbc662ec3982f4d369f2379088a3c6668abc23",
+  "checkout_sha": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+  "source_tree_sha": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+  "design_sha": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+  "design_refs": [
+    "F03 main 9.1 exact physical commitment and shared page accounting",
+    "F03 SEC-M14 overflow and exhaustion rejection",
+    "F15 11.9 precise runtime evidence; LAC candidate remains Proposed"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/cow_probe.py",
+      "bytes": 4030,
+      "sha256": "6fb0cc0b00d7da5ca41a7b185802f2933e039a7e538569cbba39c42c85d25563"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "cow-overflow-on",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/cow_probe.py",
+        ".",
+        "on"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "standalone rustc test; overflow-checks=on; opt-level=0",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Original exact source bytes and test checkout must match recorded identities; compile and test exits recorded separately.",
+        "Denied conflicting existing child fork must leave the complete ledger unchanged.",
+        "share, promise and fork overflow must reject without panic, wrapping or mutation.",
+        "Fresh child at exact quota boundary succeeds with one physical charge; next child denied without mutation.",
+        "HOST_TEST only: standalone original module, no Cargo integration or Guest; no physical lifecycle or formal verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "cow-overflow-off",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/cow_probe.py",
+        ".",
+        "off"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "standalone rustc test; overflow-checks=off; opt-level=3",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Original exact source bytes and test checkout must match recorded identities; compile and test exits recorded separately.",
+        "Denied conflicting existing child fork must leave the complete ledger unchanged.",
+        "share, promise and fork overflow must reject without panic, wrapping or mutation.",
+        "Fresh child at exact quota boundary succeeds with one physical charge; next child denied without mutation.",
+        "HOST_TEST only: standalone original module, no Cargo integration or Guest; no physical lifecycle or formal verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
