@@ -1,0 +1,198 @@
+{
+  "round": "R263",
+  "date": "2026-12-09",
+  "run_id": "e5a83de8-6024-8332-a740-6c6ff2b63815",
+  "previous": {
+    "run_id": "371816c1-0bb8-8327-9ac7-fd148229b732",
+    "commit": "7de80e0f52f8ae964cf39eba75fbf7da8b3f19c5",
+    "path": "checkpoints/371816c1-0bb8-8327-9ac7-fd148229b732/end-r262.json"
+  },
+  "stage": "END snapshot after candidate PR creation, native and host evidence recheck; PR CI incomplete",
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "revision": "browser-port-integration-r1",
+    "manifest": "9e715305243721681f1c927d3479723aa676129e",
+    "ledger": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "required": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ]
+  },
+  "ipc": {
+    "package": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+    "handoff": "0bdf32b9226b0c9777906e8ac448f77c1399026d",
+    "revision_handoff": "69c1e527d64dfe435ab34f4babfc5ea4a9317074",
+    "native": {
+      "run": 48355843222,
+      "job": 148488707133,
+      "attempt": 1,
+      "workflow": "55c90208ae67f3274b1f1283e0a29e68a13ea294",
+      "checkout": "a41462a0145d31ac91936dc4dfb1629ecb0a3f6f",
+      "tree": "6839c2f1b03960aa7f222accb87a67f4058279a8",
+      "status": "success",
+      "artifact": 16310917543,
+      "sha256": "6d35dd3a20ec52dfb4f785c8efdf3d34ff45f845a4728957e3e23572f59c8ee2",
+      "bytes": 1314296,
+      "combined_patch_sha256": "b0cad8348010e2b156598baf041e02c0c3b16a44eaa5c7910242c8dfce5ca7b1",
+      "auxiliary": 44,
+      "adjacent": 22,
+      "guest_exits": [
+        0,
+        0,
+        0
+      ],
+      "guest_cases": [
+        10,
+        10,
+        5
+      ],
+      "target": "x86_64 release OFF, 4 vCPU 1024 MiB TCG multi",
+      "rust": "1.95.0",
+      "qemu": "10.2.2",
+      "qemu_sha256_receipt": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+      "boot_sha256": "ed303d3f671fcc107519d79cf3d86a4c0b844a2840f8e36c76dc496f78e13558",
+      "cpu_enters": [
+        [
+          281,
+          2,
+          0,
+          0
+        ],
+        [
+          1083,
+          2,
+          0,
+          0
+        ],
+        [
+          106,
+          0,
+          0,
+          0
+        ]
+      ],
+      "resource_snapshot_count": 5,
+      "limits": "Shared object probe not complete notification service; existing cold-OFF model counters and cpu_billing=false; no all-core or L2/L3 proof"
+    },
+    "pr": {
+      "number": 294,
+      "head": "59a2076a7da50718538780b4ad22ed8f1c75ee9f",
+      "base": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+      "merge_test": "3991085fcf256259ca4c4f7d80d4f0823df5160a",
+      "tree": "6839c2f1b03960aa7f222accb87a67f4058279a8",
+      "files": {
+        "tools/os_signal_restart.py": "13c5254c63a941f7eb5567d6ac35c1f199500aa5",
+        "tools/test_os_signal_restart.py": "7be3afc6300ed0499cbf74423bb3a056e2f1c2db"
+      },
+      "state": "open non-draft not merged",
+      "run": 48368415563,
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 148533638091,
+          "name": "native-builds",
+          "status": "success",
+          "artifact": 16315539164,
+          "digest": "c6c3c7a1a62e42867efa3ca857b0eada5d8676df1d4fee29986b137870cb36de"
+        },
+        {
+          "id": 148533638619,
+          "name": "app-net-optin",
+          "status": "success 12/12 log checked",
+          "artifact": 16316581338,
+          "digest": "9aefb9516948be5f03600bb1ba8b00a3fb9c2491314f6b520be7931a4155ca15"
+        },
+        {
+          "id": 148533638808,
+          "name": "host",
+          "status": "in_progress step6"
+        },
+        {
+          "id": 148535816782,
+          "name": "reference-registers",
+          "status": "in_progress step4"
+        }
+      ],
+      "artifact_note": "public artifact metadata and two completed jobs raw logs read; public ZIP bytes not yet independently audited"
+    }
+  },
+  "new_host": {
+    "run": 48368172303,
+    "attempt": 1,
+    "workflow": "0df9eac621fca4d434aa5246363496449bdf0760",
+    "f13": {
+      "request": "F13-R260-70184F38-LAC-FEATURE-HOST-01",
+      "handoff": "1bc9f7089b64145493a9eb52008ac72985ec576d",
+      "request_sha256": "66e72e9fb486989f60fa3327d7b6b1d5e52d81bb76a24b44446140110a1bbf16",
+      "job": 148532751193,
+      "step": 6,
+      "checkout": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+      "tree": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+      "features": "linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate",
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "optimized + debuginfo",
+      "result": "7 capability_view +1 SCM lineage PASS, exit0; component only",
+      "artifact": 16316480831,
+      "sha256": "278f472d7625865e9678d17f557f19d5fb51681095a5b31699abc6002b1e5e39",
+      "bytes": 6967
+    },
+    "fs": {
+      "request": "R260-FS-V303-RAMFS-FULL-OS-BOUND-VALIDATION-01",
+      "handoff": "9b8ac0ffb66e142bae2a0111b3a86713d4e59db2",
+      "request_sha256": "3865c99e796d310784397955504923d60e34fb3e9d56125934d2db1869b8dde0",
+      "job": 148532750414,
+      "step": 6,
+      "checkout": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+      "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+      "features": "full-os",
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "optimized + debuginfo",
+      "result": "1 discovered, 1 FAIL cargo101 wrapper1, checkpoint.rs:484 left277552 right276512; subsequent assertions not reached",
+      "artifact": 16315745897,
+      "sha256": "7dd895989b60601d0eea83adb0f98f52d7478b264c87505ba58cd8dbcca3068c",
+      "bytes": 4809,
+      "analysis": "v1/v2 32+128*112+262144=276512; v3 48+128*120+262144=277552. Both below 392704 slot. Do not change media layout; review version-aware test and execute positive and atomic oversized negatives independently."
+    }
+  },
+  "f12": {
+    "state": "HOLD_SHARED_RECOVERY_CONTRACT",
+    "prior_red_count": 3,
+    "proposed_not_frozen": "Root Custody is sole source of nonterminal recovery obligations. Require exact existing gate/linearization and boot/table/pool/transfer identity, checked bounded derivation of per-pool recovery headroom; include completed transfer availability positive control. No second ledger, permanent conservative pin, or untrusted numeric obligation count. Inventory callers and explicitly rebind ledger before shared signature changes."
+  },
+  "ap274": {
+    "state": "dynamic retirement NOT_RUN",
+    "source": "kernel_space.rs d2f9a1880598d4f5ac3030d4ec3055d45ed457af installs low aliases 0x7000 RX and 0x8000 RW NX; generic mutation rejects trampoline. Reference smp.rs 2cc110a280b5c2026bbb455a68cc8c3d3c4aa05f command-round ACK does not prove actual TLB invalidation or CPU instance generation; no dynamic claim."
+  },
+  "pr293": {
+    "state": "OPEN HOLD",
+    "head": "cadbc662ec3982f4d369f2379088a3c6668abc23",
+    "old_failures": "design/source binding and Futex/COW remain; F13 positives do not cancel these"
+  },
+  "counts": {
+    "new_workflows": 2,
+    "new_completed_workflows": 1,
+    "new_host_pass": 8,
+    "new_host_fail": 1,
+    "previous_inflight_guest_completed": 3,
+    "previous_inflight_guest_subcases": 25,
+    "previous_inflight_auxiliary_pass": 66,
+    "public_native_job_success": 1,
+    "public_app_net_checks_pass": 12,
+    "local_rust": 0,
+    "local_qemu": 0,
+    "local_zip_audit_exit": 0,
+    "archives": 3,
+    "archive_members": 78,
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "limits": "14 specialist peeks and main lookup succeeded (initial prefixed main lookup failed; listed exact unprefixed ID then succeeded). 15 enabled, no configuration change. No early independent START checkpoint; incomplete queue ages/all historical handoff bytes/design Word review. No formal gate upgrades. No private handoff or raw evidence published in public PR. No duplicate trigger."
+}
