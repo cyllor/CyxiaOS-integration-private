@@ -1,0 +1,152 @@
+{
+  "round": "R266",
+  "previous_checkpoint": "1a084627f4cbd3f5b75b0d4611dd16c420d11f14",
+  "last_stage": "raw artifact audit and new runner dispatch; observer in progress",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "merged": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "pr295": {
+    "head": "1fa5c1035ff812a7c8cd45b6fe47eb23fe0e1886",
+    "checkout": "e09e22dc86d214b3ac490a94077ac6537672605b",
+    "tree": "5475541bbbb432df3b3e1f10bda7acd09a441207",
+    "run": 48392546257,
+    "attempt": 1,
+    "host": {
+      "job": 148620072199,
+      "full_os_pass": 2,
+      "fail": 0
+    },
+    "native": {
+      "job": 148620071550,
+      "status": "success"
+    },
+    "app_net": {
+      "job": 148620072311,
+      "status": "success",
+      "assertions": 12
+    },
+    "reference": {
+      "job": 148622091725,
+      "step": 6,
+      "status": "failure",
+      "exit": 1,
+      "error": "selected NBD mutation never reached",
+      "initial_run": 48392056462,
+      "initial_reference_job": 148619855527,
+      "initial_artifact": 16329981875,
+      "failed_artifact": 16328329640,
+      "raw_requests_verified": [
+        10,
+        13
+      ],
+      "evidence_hashes_verified": [
+        70,
+        55
+      ],
+      "cut_after_arm_ns": [
+        27707493,
+        10001273408
+      ],
+      "same_recorded_kernel_sha256": "6b4c2a3f04f78828ae4b8cf66054e0ec38f4dadbd088020d80e9c4ea18179ba4",
+      "same_recorded_qemu_sha256": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+      "failed_header_zero": true,
+      "failed_reboot": "NOT_RUN",
+      "root_cause": "UNKNOWN"
+    },
+    "decision": "HOLD required CI failure"
+  },
+  "pr294": {
+    "head": "59a2076a7da50718538780b4ad22ed8f1c75ee9f",
+    "checkout": "3991085fcf256259ca4c4f7d80d4f0823df5160a",
+    "tree": "6839c2f1b03960aa7f222accb87a67f4058279a8",
+    "decision": "HOLD_SNAPSHOT_DELIVERY_BOUNDARY; stdio false accepts confirmed"
+  },
+  "new_runs": [
+    {
+      "request": "R265-IPC-STDIO-BOUNDARY-01",
+      "handoff": "78b164a48ea3510922839c48531fefdfa34539ef",
+      "workflow_commit": "619230c347228067083b1c6ac2e611ac7c568a14",
+      "run": 48405288932,
+      "job": 148665749367,
+      "attempt": 1,
+      "step": 6,
+      "status": "success",
+      "exit": 0,
+      "classification": "AUXILIARY synthetic",
+      "cases": 14,
+      "false_accept": 8,
+      "correct": 6,
+      "artifact": 16334632648,
+      "sha256": "0ebcae4c2a8f32cdf79ef3ae6da5bdc114a6ee3d4a95174bdc106bf207e1b523"
+    },
+    {
+      "request": "R264-PHYS-MEMFD-ALIAS-REFERENCE-01",
+      "handoff": "8d35d0b636051f394bd3f248f9dcc488b5d9eb53",
+      "workflow_commit": "2bda3ba9275efd14566deb6ae3d725e21bee5341",
+      "run": 48405581607,
+      "job": 148666804569,
+      "attempt": 1,
+      "step": 6,
+      "status": "failure",
+      "exit": 1,
+      "error": "urlopen SSL handshake timeout",
+      "guest": "NOT_RUN",
+      "artifact": 16336436504,
+      "sha256": "53369bfe2f61d01910f0ba9ae6e8f02c9c723998de4630b9143963592aef39ce",
+      "next": "verify locked archive cache or lawful alternate source matching digest; no blind retry"
+    },
+    {
+      "workflow_commit": "bb685aa9a07a3a3399233db61d017e82ae93b88d",
+      "run": 48405831266,
+      "job": 148667698011,
+      "attempt": 1,
+      "step": 4,
+      "status": "in_progress",
+      "guest": "NOT_RUN at last read",
+      "change": "private bounded UART observer while preserving 10 second deadline and original assertions; no production patch"
+    }
+  ],
+  "archive_audit": {
+    "files": 7,
+    "members": 776,
+    "all_sha256_and_zip_crc_match": true,
+    "reference_wire_requests": 23,
+    "reference_inner_hashes": 125,
+    "local_audit_exit": 0
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "latest_completed": 13,
+    "one_in_progress": true,
+    "full_queue_age": "UNKNOWN"
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "No new production patch, merge, guest completion or formal verdict.",
+    "Separate START not persisted at start.",
+    "Complete Word sources and full queue age not obtained.",
+    "No proven NBD root cause; no physical evidence.",
+    "Prior F12 RED, #293 HOLD, #274 dynamic retirement, #250 unique billing and cold OFF issues remain open."
+  ]
+}
