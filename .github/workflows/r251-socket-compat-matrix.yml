@@ -1,0 +1,92 @@
+name: R251 socket generic versus strict compatibility matrix
+on:
+  push:
+    branches: ['validation/r251-socket-compat-matrix']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Retrieve exact archived GREEN and preserve identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 120 --max-filesize 16777216 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' --output evidence/archived-green.zip https://api.github.com/repos/cyllor/CyxiaOS-integration-private/actions/artifacts/16253454390/zip
+          printf '%s\n' 'b88ade2f5a4316a85647051a9deed958e43a9e3392bd035c21d33f306b9bdd2e  evidence/archived-green.zip' | sha256sum -c -
+      - name: New compatibility and lifetime controls, unchanged archived runner
+        run: |
+          set -euo pipefail
+          cat > evidence/compat_matrix.py <<'PY'
+          #!/usr/bin/env python3
+          # Separate strict Socket records from generic terminal error semantics.
+          # Original archived runner and fixture remain byte-for-byte unchanged.
+          import ast, hashlib, io, json, pathlib, tempfile, zipfile, sys
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          p=pathlib.Path(sys.argv[1]); assert sha(p.read_bytes())=='b88ade2f5a4316a85647051a9deed958e43a9e3392bd035c21d33f306b9bdd2e'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              runner=z.read('repair-runner.py')
+              with zipfile.ZipFile(io.BytesIO(z.read('prior/github-actions-artifact-16213804021.zip'))) as a:
+                  assert a.testzip() is None
+                  fixture=a.read('applied-test_os_signal_restart.py')
+          assert sha(runner)=='99f49d29735673c42eed235c13a0a791ca16e73903a8d0d40c6fa3f4fa53070f'
+          base=b'ELF pid=7 started;\nSOCKET_RIGHTS_PROBE SELF_CYCLE PASS\nSOCKET_RIGHTS_PROBE PASS\nUSER pid=7 Exited code=0\n'
+          valid=base.replace(b'ELF pid=7 started;\n',b'ELF pid=7 started;\nSOCKET_RIGHTS_PROBE START\n')
+          start=b'ELF pid=7 started;\n'; end=b'USER pid=7 Exited code=0\n'
+          class Variant(ast.NodeTransformer):
+              def __init__(self,payload,generic): self.payload=payload; self.generic=generic; self.n=0
+              def visit_Constant(self,node):
+                  v=node.value
+                  if v==base: self.n+=1;v=self.payload
+                  if self.generic:
+                      if isinstance(v,bytes): v=v.replace(b'SOCKET_RIGHTS_PROBE',b'GENERIC_PROBE')
+                      elif isinstance(v,str): v=v.replace('SOCKET_RIGHTS_PROBE','GENERIC_PROBE').replace('socket-rights-probe','generic-probe')
+                  return ast.copy_location(ast.Constant(v),node)
+          cases=[
+           ('strict_clean',valid,False,'clean',True,True),
+           ('strict_clean_no_reclamation',valid,False,'clean',False,True),
+           ('strict_original_missing_start',base,False,'clean',True,False),
+           ('strict_late_nonfailure_record',valid,False,'post_quit_failure_atomicity',True,False),
+           ('generic_clean',base,True,'clean',False,True),
+           ('generic_late_nonfailure_prefix',base,True,'post_quit_failure_atomicity',False,True),
+           ('generic_eof_bare_fail',base,True,'post_quit_bare_fail',False,False),
+           ('generic_eof_bare_result_fail',base,True,'post_quit_bare_result_fail',False,False),
+           ('strict_stage_before_process',valid.replace(start,b'').replace(b'SOCKET_RIGHTS_PROBE START\n',b'SOCKET_RIGHTS_PROBE START\n'+start),False,'clean',True,False),
+           ('strict_exit_before_final',valid.replace(end,b'').replace(b'SOCKET_RIGHTS_PROBE PASS\n',end+b'SOCKET_RIGHTS_PROBE PASS\n'),False,'clean',True,False),
+           ('strict_duplicate_process_start',valid.replace(start,start+start),False,'clean',True,False),
+           ('strict_duplicate_process_exit',valid+end,False,'clean',True,False),
+          ]
+          print(json.dumps({'runner_sha256':sha(runner),'fixture_sha256':sha(fixture),'scope':'AUXILIARY_SYNTHETIC; no production or Guest execution'}))
+          failed=0
+          with tempfile.TemporaryDirectory() as tmp:
+              path=pathlib.Path(tmp)/'os_signal_restart.py';path.write_bytes(runner)
+              for name,payload,generic,scenario,reclaim,expected in cases:
+                  t=Variant(payload,generic); tree=t.visit(ast.parse(fixture));assert t.n==1
+                  env={'__file__':str(path.with_name('test_os_signal_restart.py')),'__name__':'synthetic_harness'}
+                  exec(compile(ast.fix_missing_locations(tree),'new-compat-fixture','exec'),env)
+                  rc,result,raw,actual=env['TerminalTests']().exercise(scenario,reclaim)
+                  assert actual==0 and result['serial_sha256']==sha(raw)
+                  accepted=rc==0 and result['status']=='PASS';ok=accepted==expected;failed+=not ok
+                  print(json.dumps({'case':name,'expected_accept':expected,'actual':result['status'],'rc':rc,'assertion':'PASS' if ok else 'FAIL','raw':raw.decode(),'serial_sha256':sha(raw),'error':result.get('error'),'terminal_errors':result.get('terminal_errors',[])}))
+          print(f'assertion_mismatches={failed}/{len(cases)}')
+          raise SystemExit(bool(failed))
+          PY
+          printf '%s\n' 'eb98580a9f6e6564c0be9942fd797c8ea2cae827416ab43a1a635ccd43d3b1e8  evidence/compat_matrix.py' | sha256sum -c -
+          python3 -V > evidence/python.txt
+          set +e
+          timeout --kill-after=5s 30 python3 -B evidence/compat_matrix.py evidence/archived-green.zip 2>&1 | tee evidence/matrix.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > evidence/matrix.exit
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r251-socket-compat-matrix
+          path: evidence/
+          retention-days: 7
