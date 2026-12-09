@@ -1,0 +1,104 @@
+name: R247 R54 exact and current production audit custody
+on:
+  push:
+    branches: ['validation/r247-r54-audit-custody']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+  CARGO_TERM_COLOR: never
+jobs:
+  audit-custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: original-request
+            ref: 6c3899fc0e9536d385507f19fbfa556a02b74888
+            tree: 04ede22f0c69dce07ea69b1fbb858858ecb50cd1
+          - name: production-followup
+            ref: 531181e1eae15bb516cb6cf35646daeb602aec76
+            tree: 5bc65613ec8a7612d59eb6569710f051f629023f
+    env:
+      EXPECTED_HEAD: ${{ matrix.ref }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      SCOPE: ${{ matrix.name }}
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 006e4278699d8f7b40ae4dceebbc1b27ffdf57e7
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: ${{ matrix.ref }}
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and original immutable handoff
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test "$(git -C ../handoff rev-parse HEAD)" = 006e4278699d8f7b40ae4dceebbc1b27ffdf57e7
+          p=../handoff/candidates/F13-R54-6C3899FC-AUDIT-CUSTODY-HOST-01
+          test "$(git hash-object "$p/validation-request.json")" = 45354927afc8d1416c61e8d80240be47fb3c1ec5
+          python3 -B - "$p" <<'PY'
+          import json,jsonschema,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          def pairs(items):
+              d={}
+              for k,v in items:
+                  assert k not in d
+                  d[k]=v
+              return d
+          req=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=pairs)
+          jsonschema.Draft202012Validator(json.load(open('../handoff/schema/validation-request-v1.json'))).validate(req)
+          assert req['inputs']==[] and len(req['experiments'])==1
+          assert not any(x.is_symlink() for x in p.rglob('*'))
+          assert {str(x.relative_to(p)) for x in p.rglob('*') if x.is_file()}=={'validation-request.json'}
+          assert req['checkout_sha']=='6c3899fc0e9536d385507f19fbfa556a02b74888'
+          assert req['source_tree_sha']=='04ede22f0c69dce07ea69b1fbb858858ecb50cd1'
+          PY
+          test "$(git hash-object tools/test_v0301_volatile_audit_custody.py)" = 16c00f3489b7962f1782ce2bce9c682f2515031a
+          test "$(git hash-object tools/v0301_volatile_audit_custody_probe.rs)" = 65440b0c99b0104bb7a4e2fe3eb02491ca279fd0
+          test "$(git hash-object kernel/src/arch/aarch64/production/observations/audit_record.rs)" = 783d7d93203a35b6b016a4cad2c9adb3991768b7
+          test "$(git hash-object user/v0199-control/audit.rs)" = b0448c100836940db5a8b28aa1c92a80984b938a
+          git rev-parse HEAD HEAD^{tree} | tee ../result/source.txt
+          printf '%s\n' "$SCOPE" > ../result/scope.txt
+          sha256sum Cargo.lock Cargo.toml crates/kernel-core/Cargo.toml > ../result/lock.sha256
+          cp "$p/validation-request.json" ../result/
+          cp tools/test_v0301_volatile_audit_custody.py tools/v0301_volatile_audit_custody_probe.rs ../result/
+      - name: Locked Rust setup
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          test "$(rustc -Vv | sed -n 's/^host: //p')" = x86_64-unknown-linux-gnu
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+      - name: Execute unchanged dedicated audit custody regression
+        run: |
+          set -euo pipefail
+          set +e
+          PYTHONPATH=tools timeout --kill-after=5s 1800 python3 -B -m unittest -v tools.test_v0301_volatile_audit_custody > ../result/probe.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/probe.log
+          sha256sum -c ../result/lock.sha256
+          git diff --exit-code
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r247-r54-${{ matrix.name }}
+          path: result/
+          retention-days: 7
