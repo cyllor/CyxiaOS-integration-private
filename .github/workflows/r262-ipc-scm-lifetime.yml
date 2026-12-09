@@ -1,0 +1,140 @@
+name: R262 IPC SCM lifetime RED GREEN
+on:
+  push:
+    branches: ['validation/r262-ipc-scm-lifetime']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  ipc-exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0bdf32b9226b0c9777906e8ac448f77c1399026d
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e1cbdb2843ed7cf0a03a886b81b754fc4e51416d
+          path: src
+          persist-credentials: false
+      - name: Verify immutable handoff and reconstruct full exact candidate
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r262
+          p="$GITHUB_WORKSPACE/handoff/candidates/R252-IPC-V303-SNAPSHOT-TERMINAL-01"
+          e="$GITHUB_WORKSPACE/handoff/evidence/R252-IPC-V303-SNAPSHOT-TERMINAL-01"
+          test "$(git -C ../handoff rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 0bdf32b9226b0c9777906e8ac448f77c1399026d 0281042940f3a11a3b897e6bc91252a3018b10de)"
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' e1cbdb2843ed7cf0a03a886b81b754fc4e51416d 0f219d0fdc63ae8b8b1871921517fc7541349f5a)"
+          printf '%s  %s\n' 6a377da4877a71ec0c8f48a86ea801db1a8d9ddb2c05880c2753fccfb6696d41 "$p/patch.diff" 1e061b17474cb0a7f91cb44850c16103bd249d448c7b03e42413c3798adce07e "$e/evidence.json" 528e6811cfda9ff26aff4f11b63b77b0ffa8df05c15ead0394e055a69a26029e "$p/manifest.json" 0069f2b593196cd4db6e796935889db1c9eb0ffd7cb6749c5e77590addbf33a3 "$p/candidate.commit" a5899fbc6433dbc0dab143d4dde204c4f120114dacdf4903abbfa4048cb5211a ../handoff/schema/candidate-v3.json | sha256sum -c -
+          python3 -B - "$p" "$e" <<'PY'
+          import base64, json, sys, zlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p,e=map(Path,sys.argv[1:])
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          def read(f): return json.loads(f.read_text(),object_pairs_hook=unique)
+          m=read(p/'manifest.json')
+          Draft202012Validator(read(Path('../handoff/schema/candidate-v3.json'))).validate(m)
+          assert m['package_id']=='R252-IPC-V303-SNAPSHOT-TERMINAL-01'
+          assert m['base_sha']=='e1cbdb2843ed7cf0a03a886b81b754fc4e51416d'
+          assert m['files']==['tools/os_signal_restart.py','tools/test_os_signal_restart.py']
+          assert all(t['result']=='NOT_RUN' and t['exit_code'] is None for t in m['tests'])
+          assert (p/'patch.diff').stat().st_size==29940 and (e/'evidence.json').stat().st_size==46288
+          data=read(e/'evidence.json')
+          packed=base64.b64decode(data['replay_logs_and_scripts_zlib_base64'],validate=True)
+          assert packed==(e/'replay-logs-and-scripts.zlib').read_bytes()
+          dec=zlib.decompressobj()
+          raw=dec.decompress(packed,4*1024*1024)
+          assert dec.eof and not dec.unused_data and not dec.unconsumed_tail
+          replay=json.loads(raw,object_pairs_hook=unique)
+          print('verified manifest and original packed evidence; member keys',list(data['files']),list(replay))
+          PY
+          git apply --check "$p/patch.diff"
+          git apply --index "$p/patch.diff"
+          test "$(git diff --cached --name-only)" = "$(printf '%s\n' tools/os_signal_restart.py tools/test_os_signal_restart.py)"
+          test "$(git write-tree)" = 7886c62363c54c69ded0830b208d2670a125dd24
+          test "$(git hash-object tools/os_signal_restart.py)" = bf5dedb917c9f047521c144f06827190d9cf8411
+          test "$(git hash-object tools/test_os_signal_restart.py)" = c4b409da2f866bfd925b3f6ccd5eebd5497d8034
+          test "$(git hash-object -t commit -w "$p/candidate.commit")" = c19cd7f26bfe56fd0fb3489c6a7d1a26e0c79fd0
+          git checkout --detach c19cd7f26bfe56fd0fb3489c6a7d1a26e0c79fd0
+          git rev-parse HEAD HEAD^{tree} > artifacts/r262/source.txt
+          git diff --exit-code
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 69c1e527d64dfe435ab34f4babfc5ea4a9317074
+          path: request
+          persist-credentials: false
+      - name: Verify new request and run reviewed isolated lifetime experiment
+        run: |
+          set -euo pipefail
+          o="$PWD/artifacts/r262"
+          p="$GITHUB_WORKSPACE/request/candidates/R261-IPC-SCM-LIFETIME-VALIDATION-02"
+          test "$(git -C ../request rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 69c1e527d64dfe435ab34f4babfc5ea4a9317074 71d8795c15142394b7929d15a04f861412dbcc7b)"
+          test "$(git hash-object "$p/validation-request.json")" = 7d599108a999573ba58cdce3c23da9bd085c98fc
+          test "$(git hash-object ../request/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          python3 -B - "$p" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path(sys.argv[1]); m=json.loads((p/'validation-request.json').read_text())
+          Draft202012Validator(json.loads(Path('../request/schema/validation-request-v2.json').read_text())).validate(m)
+          assert m['request_id']=='R261-IPC-SCM-LIFETIME-VALIDATION-02'
+          assert m['checkout_sha']=='c19cd7f26bfe56fd0fb3489c6a7d1a26e0c79fd0'
+          assert m['source_tree_sha']=='7886c62363c54c69ded0830b208d2670a125dd24'
+          f=p/'inputs/extend.py'; raw=f.read_bytes()
+          assert f.is_file() and not f.is_symlink()
+          assert len(raw)==4200 and hashlib.sha256(raw).hexdigest()=='7d97c25503025d26a50aff59fcfa2f5c64e1e8a3aaeb3748d2b53e5200b0a8c0'
+          assert m['inputs']==[dict(path='inputs/extend.py',bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())]
+          PY
+          cp "$p/validation-request.json" "$p/inputs/extend.py" "$o/"
+          test "$(git hash-object tools/os_signal_restart.py)" = bf5dedb917c9f047521c144f06827190d9cf8411
+          test "$(git hash-object tools/test_os_signal_restart.py)" = c4b409da2f866bfd925b3f6ccd5eebd5497d8034
+          mkdir -p "$o/red/tools" "$o/green/tools"
+          cp tools/{os_signal_restart,test_os_signal_restart}.py "$o/red/tools/"
+          cp tools/{os_signal_restart,test_os_signal_restart}.py "$o/green/tools/"
+          cd "$o"
+          python3 -B extend.py
+          test "$(git hash-object green/tools/os_signal_restart.py)" = 13c5254c63a941f7eb5567d6ac35c1f199500aa5
+          test "$(git hash-object green/tools/test_os_signal_restart.py)" = 7be3afc6300ed0499cbf74423bb3a056e2f1c2db
+          rc=0; timeout --kill-after=5s 120 python3 -B red/tools/test_os_signal_restart.py -v >red.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" >red.exit
+          rc=0; timeout --kill-after=5s 120 python3 -B green/tools/test_os_signal_restart.py -v >green.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" >green.exit
+          cat red.log green.log
+          sha256sum red.log green.log red.exit green.exit > result.sha256
+          test "$(cat red.exit)" = 1
+          test "$(cat green.exit)" = 0
+          python3 -B - <<'PY'
+          import re
+          from pathlib import Path
+          red,green=(Path(n+'.log').read_text() for n in ('red','green'))
+          assert re.search(r'Ran 44 tests',red) and 'FAILED (failures=5)' in red
+          assert re.search(r'Ran 44 tests',green) and re.search(r'^OK$',green,re.M)
+          def inputs(t):
+              return [(m[1],m[2],m[3]) for m in re.finditer(r'^(SCM_PROBE|SOCKET_RIGHTS_PROBE) (\w+) .*? raw= (.*)$',t,re.M)]
+          a,b=inputs(red),inputs(green)
+          assert len(a)==len(b)==14 and a==b,(len(a),len(b))
+          print('five RED subtests; 44 GREEN methods; 14 identical raw synthetic inputs')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r262-ipc-lifetime
+          path: src/artifacts/r262/
+          retention-days: 7
