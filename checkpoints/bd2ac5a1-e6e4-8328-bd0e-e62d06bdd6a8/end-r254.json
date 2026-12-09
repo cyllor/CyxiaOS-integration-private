@@ -1,0 +1,239 @@
+{
+  "round": "R254",
+  "date": "2026-12-09",
+  "run_id": "bd2ac5a1-e6e4-8328-bd0e-e62d06bdd6a8",
+  "previous_run_id": "4903890f-c078-8331-bfa1-012b3fd5f4a3",
+  "previous_checkpoint_blob": "79d719d9724da04d8220a4f6c32fb315c1cad94b",
+  "last_phase": "END: live mainline readback; #286 merged and postmerge CI checked; #274 migrated static capture checked; #288 CI in progress",
+  "start_checkpoint": "NOT_PERSISTED",
+  "mainline": "work/v0303-unified-integration",
+  "start_head": "e1cbdb2843ed7cf0a03a886b81b754fc4e51416d",
+  "start_tree": "0f219d0fdc63ae8b8b1871921517fc7541349f5a",
+  "end_head": "b94aa734cdd3015f2283402daf090a3e99844927",
+  "end_tree": "2b7e955056756cebf46f42c012ac1db1a1924ab2",
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "subtree": "61dd90dafb32bdd79c43da9cbba892b0d0625c3d",
+    "revision": "browser-port-integration-r1",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "manifest_sha256": "85f475c1ed95706119d6729567303cb7c750b97a8e246ed72d86ceb474eaf457",
+    "formal_gates": "unchanged; G0 REVIEW_PENDING, G1 NOT_READY, G2/G3/G4-QEMU/G5-ARCH NOT_RUN; new compat/browser Proposed"
+  },
+  "merges": {
+    "l1": 1,
+    "l2": 0,
+    "l3": 0
+  },
+  "pr286": {
+    "head": "f6cda8fc392c40692dce9b267848a51199aba7f4",
+    "base": "e1cbdb2843ed7cf0a03a886b81b754fc4e51416d",
+    "tested_merge": "0b05e1cfac32afadb36d8426b09c6ae806d8044b",
+    "tested_tree": "2b7e955056756cebf46f42c012ac1db1a1924ab2",
+    "merged_at": "2026-12-09T10:01:12Z",
+    "actual_merge": "b94aa734cdd3015f2283402daf090a3e99844927",
+    "ci": [
+      {
+        "run": 48267578850,
+        "attempt": 1,
+        "checkout": "0b05e1cfac32afadb36d8426b09c6ae806d8044b",
+        "jobs": [
+          148176823046,
+          148176823498,
+          148176823620,
+          148178283334
+        ],
+        "status": "success"
+      },
+      {
+        "run": 48267569117,
+        "attempt": 1,
+        "checkout": "f6cda8fc392c40692dce9b267848a51199aba7f4",
+        "jobs": [
+          148176787838,
+          148176788139,
+          148176788496
+        ],
+        "status": "success"
+      },
+      {
+        "run": 48276759607,
+        "attempt": 1,
+        "checkout": "b94aa734cdd3015f2283402daf090a3e99844927",
+        "jobs": [
+          148208431302,
+          148208431755,
+          148208431795,
+          148209858498
+        ],
+        "status": "success"
+      }
+    ],
+    "raw_logs_read": true,
+    "standard_host_pass": 3737,
+    "standard_host_ignored": 1,
+    "workspace_pass": 3221,
+    "chromium_host_pass": 1197,
+    "chromium_host_ignored": 1,
+    "limited_guest_runs": 31,
+    "net_checks": 12
+  },
+  "pr287_postmerge": {
+    "runs": [
+      48267433311,
+      48267433091
+    ],
+    "status": "success",
+    "raw_jobs_read": 7,
+    "artifacts": "metadata only this round"
+  },
+  "dispatch": {
+    "ledger_blob": "b9a30a5754b8bc0bf6ef88e2ff02cdd1a4f8c05e",
+    "packages": 93,
+    "edges": 70,
+    "parked_historical": 5,
+    "new_package": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+    "state": "activation conditions verified for auxiliary private candidate only; no product authority, public writes, shared ABI, formal verdict or scope expansion",
+    "schema_merge": "340ecd4caa9f59f7f120fca3c417d18e7801a919",
+    "predecessor": "R224-IPC-V302-RIGHTS-RECEIPT-PARSER-01",
+    "predecessor_merge": "3695bc6166a199e0e6812805681ec20dfeba9b0f",
+    "predecessor_postmerge_run": 48015821775,
+    "predecessor_status": "ancestor, historical postmerge success metadata, current parser and all 18 field cases in current successful host suite",
+    "observed_blobs": {
+      "tools/os_signal_restart.py": "2a03b5ce29e532c39458e94492590463a3c1565a",
+      "tools/test_os_signal_restart.py": "cc280d0a6ec83ce73525de74a44fc1f36e8dc0fa"
+    },
+    "authority": "no competing active package identified on these two paths, #288 unrelated; recheck latest before any write",
+    "native_candidate_tests": "NOT_RUN"
+  },
+  "ap274": {
+    "historical_head": "3e831443872b157a1cd8528700bafd598c1fe670",
+    "new_validation_branch": "validation/r254-pr274-v303-static",
+    "candidate": "4c3ebd22463bbb52dfb22a73de9c3462826ec1b8",
+    "tree": "f53b7b339e996251ff6649ec77cdaaecda34a56a",
+    "base": "b94aa734cdd3015f2283402daf090a3e99844927",
+    "private_workflow_commit": "6b782f908ae41c2ccb7cd097ec73aa9f6e5a2be5",
+    "workflow_blob": "84ad5014cf61eb1bab8f2ba2c200dc83de31ba4f",
+    "run": 48277194555,
+    "attempt": 1,
+    "job": 148209943333,
+    "steps": "3 source; 4 native build; 5 pinned QEMU; 6 capture; 7 independent runner audit",
+    "command": "CYXIA_CONTROL_PLANE=off python3 -B tools/os_x86.py build --graphics --profile release --output \"$out/build\"",
+    "target": "x86_64-unknown-none",
+    "features": [
+      "os-runtime",
+      "graphics"
+    ],
+    "profile": "release",
+    "rust": "1.95.0",
+    "qemu": "10.2.2",
+    "qemu_returncode": 0,
+    "qemu_sha256": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+    "elf_sha256": "7e258fc6a3895c6b3b55e352d41851cd2bff35f6b55e272db4c307bf0dbe10e2",
+    "ram_mib": 1024,
+    "cpus": 4,
+    "root": "0x9cf000",
+    "table_pages": 519,
+    "leaf_mappings": 262645,
+    "qmp_pairs": 1057,
+    "pmemsave": 1038,
+    "wx_leaf_mappings": 0,
+    "table_writable": 519,
+    "table_user": 0,
+    "table_executable": 0,
+    "status": "CAPTURED independently checked; static alias subcase only; no L1 integration",
+    "dynamic_retirement": "NOT_RUN",
+    "cpu_generation_ack": "NOT_RUN",
+    "artifact": 16271490460
+  },
+  "pan288": {
+    "gap": {
+      "window_missing": 32,
+      "retirement_overwritten": 15,
+      "source_artifact": 16265772650
+    },
+    "candidate": "2403af175bb3fbd619b0db8f2fdad67fc534392e",
+    "tree": "3b1b239b1891983ace666c9400223320c15f01fc",
+    "merge_checkout": "5afa885232deda466b3ab96990d16918aa38db08",
+    "pr": 288,
+    "changed_files": [
+      "tools/verify_v020_panic_stop.py",
+      "tools/verify_chromium_window_native.py",
+      "tools/verify_chromium_retirement_native.py",
+      "tools/test_verify_chromium_window_native.py"
+    ],
+    "host_tests_added": 5,
+    "ci": [
+      {
+        "run": 48278492101,
+        "attempt": 1,
+        "status": "in_progress",
+        "jobs": [
+          148214456098,
+          148214456454,
+          148214456510
+        ]
+      },
+      {
+        "run": 48278492026,
+        "attempt": 1,
+        "status": "in_progress",
+        "jobs": [
+          148214456088,
+          148214456580,
+          148214456584
+        ]
+      }
+    ],
+    "new_guest": "NOT_RUN evidence pending"
+  },
+  "artifacts": {
+    "16266191662": "ef3274f0bfa14709d358ebe647c2295af5a261aaf5488c0d115c2d0efb813c50",
+    "16264599277": "3ddfde1a98302ee040757ce5d4b113ea81a4c76cafb0853ead161f43447a4d9c",
+    "16266996069": "bd4665f71b7e22b34aee09d41fec8344a92f33e760d26f73f1935e2a1e52e7c4",
+    "16266765576": "0cff423ce99d5b449b933affe28fb6ec32de898ee6a857c09a344a02ce353a17",
+    "16266476314": "d8202836cc28708b6991424c9faee624e8b5a2c49b86f6286c0164a651bf3161",
+    "16265772650": "5f0b6cb31a1edf341a732ed327bd19b2fc5c4c559eb515d0b17795377e11c373",
+    "16265023597": "12e9b0753c263f800b52596c200f9a4015da4ba9950682e8f44dfc39f063d28c",
+    "16270856827": "88b47de96029346b8d16cd5ee7e7c2e8d7a112b9e7754b744bdb2db14d1eda20",
+    "16270299824": "c079e63a2bbea5c69d295aa668881787eb20fcd404baf02eb2c0d631e8d62285",
+    "16270126629": "80a6b2f87c85d0f3a97f4453167eef9188eff3a93e23493f0372851877fc7783",
+    "16269782812": "9b613b4a3b79a0d319d833e1a05133300c1305cda5e8846abc3f63092acf407b",
+    "16271490460": "965598bb8919f761552cb8a0fd18b5b918561d605fe84e947eddf011a83ddea1"
+  },
+  "local": {
+    "audit_commands": [
+      "python -B /mnt/data/R254/audit.py",
+      "python -B /mnt/data/R254/audit_postmerge_ap.py"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "local_qemu": "NOT_RUN",
+    "local_rust_build": "NOT_RUN"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_total": 15,
+    "complete_candidates_all_consumed": false
+  },
+  "limits": [
+    "V303 protection direct read returned HTTP403; rulesets read, no permission changes",
+    "not all specialist full bytes/queue ages or design Word originals consumed",
+    "START checkpoint not persisted",
+    "reference artifact source bound by raw checkout log and source native artifact, no source.txt in reference archive",
+    "31 QEMU numeric process exit codes unavailable; wrapper exit 0 only",
+    "R71 inner evidence, R164, R246 remain open; no formal gate changes"
+  ],
+  "next": [
+    "#288 exact CI, 62 PAN raw files and hashes; keep older 47 gaps historical; actual failures retained",
+    "#274 coordinate static migration PR only after reviewing direct-alias writer scope and current HEAD; dynamic AP retirement and generation ACK separate",
+    "consume new IPC private candidate within authorized two files and recover old R71 inner evidence; staged source and dependency rebind for physical/network/AI",
+    "continue #250 unique billing and owner migration; L2/L3 unchanged"
+  ]
+}
