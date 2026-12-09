@@ -1,0 +1,189 @@
+name: R244 exact OFD stack and anonymous custody diagnostics
+on:
+  push:
+    branches: ['validation/r244-custody-stack']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+  CARGO_TERM_COLOR: never
+jobs:
+  ofd-stack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: pr278
+            ref: '4ed50561e3ec085c50decf7e9a381b4dbf2656ec'
+            tree: 'f56c61fae2cc7d9968e5e5e00a0719de46d7e80c'
+            spawn: '928ea67fccd9153813ea1321da453bae57953ceb'
+            ofd: '43a751f388da2f3d85f03a00676aa32a0a0d6e60'
+          - name: pr280
+            ref: '23635f48ec62005f89384d35c1617b2a721b3726'
+            tree: '4c7c3e5b83e22fac34c84017f69b163a2bd7ba29'
+            spawn: 'ccd63742c5929cf8eb1589dd67119cdf2a5b411d'
+            ofd: '8ff6e4362db84ba0b8e155167b149e0aa6613547'
+          - name: pr281
+            ref: '418002b8cdab7ad78d8800a8da4723813e0a75c4'
+            tree: '092d9e72d5d05f3f2f6404928640c0dfa5803166'
+            spawn: 'ccd63742c5929cf8eb1589dd67119cdf2a5b411d'
+            ofd: '8ff6e4362db84ba0b8e155167b149e0aa6613547'
+    env:
+      EXPECTED_HEAD: ${{ matrix.ref }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      EXPECTED_SPAWN: ${{ matrix.spawn }}
+      EXPECTED_OFD: ${{ matrix.ofd }}
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 72d6abe540420f907728e49fb736dd24ee75580c
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: ${{ matrix.ref }}
+          path: src
+          persist-credentials: false
+      - name: Exact inputs and source identity
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test "$(git hash-object crates/posix/src/spawn.rs)" = "$EXPECTED_SPAWN"
+          test "$(git hash-object crates/posix/src/open_description.rs)" = "$EXPECTED_OFD"
+          test "$(git -C ../handoff rev-parse HEAD)" = 72d6abe540420f907728e49fb736dd24ee75580c
+          p=../handoff/candidates/R244-F12-V302-SPAWN-MIXED-OFD-01
+          printf '%s  %s\n' 92a2896b53fd933364ebf3e357ba58034236cc5615c11fe265983d24755e504a "$p/validation-request.json" 58e1fd044d307239138ab6da9133d0fdc315d003553288d0730e277f26549071 "$p/inputs/spawn_mixed.rs" 0edce3569cb73e4cee9a3f2ec2918f4b847a5e15f60f636eb9d9de864430db67 "$p/inputs/run.py" | sha256sum -c -
+          python3 -B -c 'import json,jsonschema,sys; jsonschema.Draft202012Validator(json.load(open(sys.argv[1]))).validate(json.load(open(sys.argv[2])))' ../handoff/schema/validation-request-v1.json "$p/validation-request.json"
+          git rev-parse HEAD HEAD^{tree} | tee ../result/source.txt
+          sha256sum Cargo.lock > ../result/lock.sha256
+          cp "$p/inputs/spawn_mixed.rs" "$p/validation-request.json" ../result/
+      - name: Pinned toolchain and dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+      - name: Original exact candidate RED control
+        run: |
+          set -euo pipefail
+          test ! -e crates/posix/tests/r244_spawn_mixed.rs
+          cp ../result/spawn_mixed.rs crates/posix/tests/r244_spawn_mixed.rs
+          set +e
+          timeout --kill-after=5s 600 cargo +1.95.0 test --locked --offline -p cyxia-posix --features full-os --target x86_64-unknown-linux-gnu --test r244_spawn_mixed -- --nocapture --test-threads=1 > ../result/red.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" | tee ../result/red.exit
+          cat ../result/red.log
+          rm crates/posix/tests/r244_spawn_mixed.rs
+          sha256sum -c ../result/lock.sha256
+          git diff --exit-code
+      - name: Apply previously proven minimal correction to exact preimage
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          from pathlib import Path
+          p=Path('crates/posix/src/spawn.rs')
+          s=p.read_bytes()
+          old=b"""        self.objects.free_into(&mut prepared.nulls[..null_count])?;
+              self.objects
+                  .free_into(&mut prepared.consoles[..console_count])?;"""
+          # Use exact indentation; no global substitution.
+          old=b'        self.objects.free_into(&mut prepared.nulls[..null_count])?;\n        self.objects\n            .free_into(&mut prepared.consoles[..console_count])?;'
+          new=b'        // Select distinct free generations for both kinds in one inventory scan.\n        let total = null_count + console_count;\n        self.objects.free_into(&mut prepared.nulls[..total])?;\n        prepared.consoles[..console_count]\n            .copy_from_slice(&prepared.nulls[null_count..total]);'
+          assert s.count(old)==1
+          p.write_bytes(s.replace(old,new))
+          PY
+          git add crates/posix/src/spawn.rs
+          test "$(git diff --cached --name-only)" = crates/posix/src/spawn.rs
+          git write-tree | tee ../result/tested-tree.txt
+          git diff --cached --binary > ../result/patch.diff
+          sha256sum ../result/patch.diff
+      - name: Green and adjacent spawn controls
+        run: |
+          set -euo pipefail
+          test ! -e crates/posix/tests/r244_spawn_mixed.rs
+          cp ../result/spawn_mixed.rs crates/posix/tests/r244_spawn_mixed.rs
+          set +e
+          timeout --kill-after=5s 600 cargo +1.95.0 test --locked --offline -p cyxia-posix --features full-os --target x86_64-unknown-linux-gnu --test r244_spawn_mixed -- --nocapture --test-threads=1 > ../result/green.log 2>&1
+          green=$?
+          timeout --kill-after=5s 600 cargo +1.95.0 test --locked --offline -p cyxia-posix --features full-os --target x86_64-unknown-linux-gnu --lib spawn::tests -- --test-threads=1 > ../result/adjacent.log 2>&1
+          adjacent=$?
+          set -e
+          printf 'green=%s\nadjacent=%s\n' "$green" "$adjacent" | tee ../result/exit.txt
+          cat ../result/{green,adjacent}.log
+          rm crates/posix/tests/r244_spawn_mixed.rs
+          sha256sum -c ../result/lock.sha256
+          git diff --exit-code
+          test "$(git write-tree)" = "$(cat ../result/tested-tree.txt)"
+          test "$green" = 0 && test "$adjacent" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r244-ofd-${{ matrix.name }}
+          path: result/
+          retention-days: 7
+  anon-custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 17748f4b9273c825441f8a1f3de656e6825b4ace
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - name: Coordinator reviewed independent fixture (manifest missing, not an accepted handoff)
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = f5be6f1036f5e84fec1766994f09cae052dec847
+          test "$(git rev-parse HEAD^{tree})" = eef0f5348c58661125833406f286b457bdbf5b7e
+          test "$(git -C ../handoff rev-parse HEAD)" = 17748f4b9273c825441f8a1f3de656e6825b4ace
+          p=../handoff/candidates/R243-PHYS-ANON-SLOT-CUSTODY-EXACT-HOST-01/inputs/probe.py
+          test "$(git hash-object "$p")" = dc84d86deeaa7f3a2dc3fde635660afa581df0a2
+          cp "$p" ../result/probe.py
+          sha256sum "$p" | tee ../result/input.sha256
+          git rev-parse HEAD HEAD^{tree} | tee ../result/source.txt
+          sha256sum Cargo.lock > ../result/lock.sha256
+          test "$(git hash-object kernel/src/desktop/memory/user_heap.rs)" = a4eb77548af2bddf5ce70959444f9c21ed7e7fc5
+          test "$(git hash-object crates/posix/src/vm.rs)" = 7e4536f36d441dddfb9033cc2360c7a19db6527e
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+      - name: Exact method bodies with mocked release failures (HOST only)
+        run: |
+          set -euo pipefail
+          set +e
+          timeout --kill-after=5s 360 python3 -B ../result/probe.py > ../result/probe.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" | tee ../result/exit.txt
+          cat ../result/probe.log
+          sha256sum -c ../result/lock.sha256
+          git diff --exit-code
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r244-anon-custody
+          path: result/
+          retention-days: 7
