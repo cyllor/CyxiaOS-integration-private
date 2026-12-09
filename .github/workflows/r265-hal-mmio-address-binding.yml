@@ -1,0 +1,54 @@
+name: R265 HAL exact MMIO address binding characterization
+on:
+  push:
+    branches: ['validation/r265-hal-mmio-address-binding']
+permissions:
+  contents: read
+jobs:
+  characterize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e4b3e6fe4312ca62be312966eca81dadcffadf99
+          path: src
+          persist-credentials: false
+      - name: Verify immutable request and execute reviewed synthetic probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          p=handoff/candidates/R263-HAL-MMIO-ADDRESS-BINDING-01
+          test "$(git -C handoff rev-parse HEAD^)" = 1c09d75d038df58f83525cb5a6d4a1e54a9c03ce
+          test "$(git -C src rev-parse HEAD)" = e4b3e6fe4312ca62be312966eca81dadcffadf99
+          test "$(git -C src rev-parse HEAD^{tree})" = b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d
+          test -z "$(git -C src status --porcelain)"
+          test "$(git -C src hash-object tools/verify_v020_panic_stop.py)" = 7bff7b5824209e749705c387c0db6c3a63409c6b
+          test "$(wc -c < "$p/validation-request.json")" = 2443
+          test "$(wc -c < "$p/inputs/probe.py")" = 4412
+          printf '%s  %s\n' 8ff975cea4ff17811f7fa1cc5167b6472fcb0a6d95cdcbd42e6a765f884cc3d0 "$p/validation-request.json" 0e8efd167371e425645ceabe22d29211e5c2ae7f073062ad7e4bb057598b2d61 "$p/inputs/probe.py" | sha256sum -c -
+          cp "$p/validation-request.json" "$p/inputs/probe.py" evidence/
+          cp src/tools/verify_v020_panic_stop.py evidence/
+          git -C src rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          python3 --version > evidence/python.txt
+          set +e
+          (cd src && timeout --kill-after=5s 60 python3 -B ../evidence/probe.py) > evidence/result.json 2> evidence/stderr.txt
+          rc=$?
+          set -e
+          echo "$rc" > evidence/exit.txt
+          cat evidence/result.json evidence/stderr.txt
+          test -z "$(git -C src status --porcelain)"
+          (cd evidence && sha256sum * > SHA256SUMS)
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r265-hal-mmio-address-binding
+          path: evidence/
+          if-no-files-found: error
