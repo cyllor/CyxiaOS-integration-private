@@ -1,0 +1,238 @@
+name: R245 PR282 real mixed OFD Guest
+on:
+  push:
+    branches: ['validation/r245-pr282-mixed-ofd-guest']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  mixed-ofd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 605f1dc9e8ebac394a609da6716f0e830e04d1f8
+          path: src
+          persist-credentials: false
+      - name: Bind exact PR merge tree and stage only diagnostic ELF source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 605f1dc9e8ebac394a609da6716f0e830e04d1f8
+          test "$(git rev-parse HEAD^{tree})" = 5bc65613ec8a7612d59eb6569710f051f629023f
+          test -z "$(git status --porcelain)"
+          test "$(git hash-object crates/posix/src/spawn.rs)" = e2fa3cabc005c5a5a99435c10604c755c6c4f413
+          test "$(git hash-object user/ported/spawn_probe.c)" = 89b9bde386e2519d532422c35164189d51e72d38
+          out=artifacts/mixed-ofd-diagnostic
+          mkdir -p "$out"
+          git rev-parse HEAD HEAD^{tree} > "$out/source.txt"
+          cat > user/ported/spawn_probe.c <<'C'
+          #define _GNU_SOURCE
+          #include <errno.h>
+          #include <fcntl.h>
+          #include <stdint.h>
+          #include <stdio.h>
+          #include <string.h>
+          #include <sys/syscall.h>
+          #include <sys/wait.h>
+          #include <unistd.h>
+          #define SYS_CYXIA_SPAWN 0x43595810
+          struct mapping { int32_t source, target; };
+          struct spawn_request {
+              uint32_t size, flags;
+              const char *path;
+              char *const *argv, *const *envp;
+              const char *cwd;
+              const struct mapping *mappings;
+              uint32_t mapping_count, reserved;
+              uint64_t reserved2;
+          };
+          _Static_assert(sizeof(struct spawn_request)==64,"existing native spawn layout");
+          static int fail(const char *why) {
+              printf("MIXED_OFD_PROBE FAIL %s errno=%d\n",why,errno);
+              return 1;
+          }
+          static pid_t launch(struct mapping *maps, unsigned n) {
+              char *args[]={"/bin/spawn-probe","mixed-child",NULL};
+              char *env[]={NULL};
+              struct spawn_request req={64,0,"/bin/spawn-probe",args,env,NULL,maps,n,0,0};
+              return syscall(SYS_CYXIA_SPAWN,&req);
+          }
+          int main(int argc,char **argv) {
+              setvbuf(stdout,NULL,_IONBF,0);
+              if(argc==2 && !strcmp(argv[1],"mixed-child")) {
+                  int n=fcntl(0,F_GETFL), c=fcntl(1,F_GETFL), inherited=fcntl(2,F_GETFL);
+                  char byte=0;
+                  if(n<0 || c<0 || inherited<0 || (n&O_ACCMODE)!=O_RDWR ||
+                     (c&O_ACCMODE)!=O_WRONLY || read(0,&byte,1)!=0 || write(0,"x",1)!=1)
+                      return 81;
+                  if(fcntl(0,F_SETFL,n|O_NONBLOCK) || !(fcntl(0,F_GETFL)&O_NONBLOCK) ||
+                     fcntl(1,F_GETFL)!=c || fcntl(2,F_GETFL)!=inherited)
+                      return 82;
+                  puts("MIXED_OFD_CHILD PASS");
+                  return 37;
+              }
+              int parent=fcntl(2,F_GETFL),status;
+              if(parent<0) return fail("parent-fd");
+              struct mapping mixed[]={{-2,0},{-3,1},{2,2}};
+              for(int i=0;i<2;i++) {
+                  pid_t child=launch(mixed,3);
+                  if(child<=0) return fail("mixed-spawn");
+                  if(waitpid(child,&status,0)!=child || !WIFEXITED(status) || WEXITSTATUS(status)!=37)
+                      return fail("mixed-child-exit");
+                  if(fcntl(2,F_GETFL)!=parent) return fail("parent-mutated");
+                  printf("MIXED_OFD_WAIT child=%d status=%d\n",child,WEXITSTATUS(status));
+              }
+              puts("MIXED_OFD_PROBE MIXED_SUCCESS PASS");
+              struct mapping duplicate[]={{-2,1},{-3,1}};
+              errno=0;
+              if(launch(duplicate,2)!=-1 || errno!=EINVAL) return fail("duplicate-target");
+              errno=0;
+              if(waitpid(-1,&status,WNOHANG)!=-1 || errno!=ECHILD) return fail("unexpected-child");
+              if(fcntl(2,F_GETFL)!=parent) return fail("parent-after-reject");
+              puts("MIXED_OFD_PROBE REJECT_ATOMIC PASS");
+              puts("MIXED_OFD_PROBE PASS");
+              return 0;
+          }
+          C
+          cp user/ported/spawn_probe.c "$out/probe.c"
+          git add user/ported/spawn_probe.c
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = user/ported/spawn_probe.c
+          git write-tree > "$out/tested-tree.txt"
+          git diff --cached --binary > "$out/fixture.patch"
+          sha256sum user/ported/spawn_probe.c crates/posix/src/spawn.rs > "$out/input.sha256"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none --component llvm-tools-preview
+          rustc -Vv > "$out/rustc.txt"
+          cargo -V > "$out/cargo.txt"
+          clang --version > "$out/clang.txt"
+          cargo fetch --locked 2>&1 | tee "$out/cargo-fetch.log"
+      - name: Build pinned target C library and probe
+        run: |
+          set -euo pipefail
+          # Alternate HTTPS transport; keep the exact checked-in archive pins and existing cache verifier.
+          curl --version > artifacts/mixed-ofd-diagnostic/curl-version.txt
+          PYTHONPATH=tools python3 -B - <<'PY' 2>&1 | tee artifacts/mixed-ofd-diagnostic/source-acquisition.log
+          import hashlib, json, subprocess, tempfile
+          from pathlib import Path
+          import desktop_ports
+          packages = json.loads(Path("ports/libc/manifest.json").read_text())["packages"]
+          with tempfile.TemporaryDirectory() as tmp:
+              for package in packages:
+                  name = package["name"]
+                  url = package["source_url"]
+                  expected = package["expected_sha256"]
+                  print("acquire", name, url, "expected_sha256", expected, flush=True)
+                  path = Path(tmp) / (name + ".archive")
+                  command = ["curl", "--fail", "--location", "--proto", "=https",
+                             "--proto-redir", "=https", "--connect-timeout", "30",
+                             "--max-time", "180", "--retry", "2", "--retry-delay", "3",
+                             "--max-filesize", str(8*1024*1024), "--output", str(path), url]
+                  print("argv", json.dumps(command), flush=True)
+                  rc = subprocess.run(command).returncode
+                  print("curl_exit", name, rc, flush=True)
+                  if rc != 0:
+                      raise SystemExit(rc)
+                  assert path.stat().st_size <= 8*1024*1024
+                  actual = hashlib.sha256(path.read_bytes()).hexdigest()
+                  print("actual_sha256", name, actual, flush=True)
+                  if actual != expected:
+                      raise SystemExit("archive digest mismatch")
+                  print(json.dumps(desktop_ports.fetch(package, desktop_ports.DEFAULT_CACHE,
+                        offline_file=path, max_bytes=8*1024*1024), sort_keys=True), flush=True)
+          PY
+          python3 -B tools/build_sysroot.py build --arch x86_64 --jobs 4 2>&1 | tee artifacts/mixed-ofd-diagnostic/sysroot.log
+          python3 -B tools/build_sysroot.py probes --arch x86_64 --probe spawn-probe --jobs 4 2>&1 | tee artifacts/mixed-ofd-diagnostic/probe.log
+          sdk=artifacts/sysroot/x86_64-musl
+          test -s "$sdk/spawn-probe.elf"
+          sha256sum "$sdk/probe.elf" "$sdk/spawn-probe.elf" "$sdk/sysroot/usr/lib/libc.a" "$sdk/bin/x86_64-linux-musl-cc" > artifacts/mixed-ofd-diagnostic/sdk.sha256
+      - name: Build full-os x86 image with optional control plane off
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/mixed-ofd-diagnostic/sdk.sha256
+          python3 -B tools/os_x86.py build --profile release --graphics --ported --feature full-os --feature v0302-candidate --sysroot artifacts/sysroot/x86_64-musl --output artifacts/mixed-ofd-diagnostic/build
+          sha256sum artifacts/mixed-ofd-diagnostic/build/{boot.bin,kernel.elf,build-manifest.json} > artifacts/mixed-ofd-diagnostic/image.sha256
+          git diff --exit-code
+      - name: Build pinned x86 QEMU and verify firmware
+        id: emulator
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > artifacts/mixed-ofd-diagnostic/qemu-source.txt
+          (
+            cd "$qsrc"
+            ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/mixed-ofd-diagnostic/configure.log"
+            ninja -C build qemu-system-x86_64 2>&1 | tee "$GITHUB_WORKSPACE/src/artifacts/mixed-ofd-diagnostic/qemu-build.log"
+          )
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/mixed-ofd-diagnostic/qemu.sha256
+          "$qsrc/build/qemu-system-x86_64" --version > artifacts/mixed-ofd-diagnostic/qemu-version.txt
+      - name: Actual mixed descriptor spawn and independent raw verification
+        run: |
+          set -euo pipefail
+          out=artifacts/mixed-ofd-diagnostic
+          sha256sum -c "$out/sdk.sha256"
+          sha256sum -c "$out/image.sha256"
+          sha256sum -c "$out/qemu.sha256"
+          export PATH="$RUNNER_TEMP/qemu-source/build:$PATH"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          PYTHONPATH=tools python3 -B -c 'import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)'
+          set +e
+          PYTHONPATH=tools timeout --kill-after=10s 300 python3 -B - <<'PY' 2>&1 | tee "$out/guest.log"
+          import json,re,sys
+          from pathlib import Path
+          from os_signal_restart import run_probe,rights_snapshot
+          out=Path('artifacts/mixed-ofd-diagnostic')
+          def audit(event,args):
+              if event=='subprocess.Popen' and 'qemu-system-x86_64' in str(args[0]):
+                  with (out/'qemu-launch.jsonl').open('a') as f:
+                      f.write(json.dumps({'executable':args[0],'argv':args[1]})+'\n')
+          sys.addaudithook(audit)
+          def after(console):
+              s=rights_snapshot(console)
+              assert s['objects']['capacity']>0
+              assert all(v==0 for k,v in s['objects'].items() if k!='capacity'),s
+              return s
+          rc=run_probe(out/'build',out/'guest','spawn-probe','MIXED_OFD_PROBE',
+              ('MIXED_SUCCESS','REJECT_ATOMIC'),observe_exit=after)
+          if rc: raise SystemExit(rc)
+          raw=(out/'guest/serial.raw').read_bytes()
+          for token,n in [(b'MIXED_OFD_CHILD PASS',2),(b'MIXED_OFD_PROBE MIXED_SUCCESS PASS',1),
+              (b'MIXED_OFD_PROBE REJECT_ATOMIC PASS',1),(b'MIXED_OFD_PROBE PASS',1)]:
+              assert len(re.findall(rb'(?m)^'+re.escape(token)+rb'\r?$',raw))==n,token
+          waits=re.findall(rb'(?m)^MIXED_OFD_WAIT child=(\d+) status=37\r?$',raw)
+          assert len(waits)==2 and len(set(waits))==2,waits
+          assert b'MIXED_OFD_PROBE FAIL' not in raw
+          result=json.loads((out/'guest/result.json').read_text())
+          assert result['qemu_exit_code']==0
+          assert (out/'build/kernel.elf').read_bytes().count(Path('artifacts/sysroot/x86_64-musl/spawn-probe.elf').read_bytes())==1
+          print(json.dumps({'scope':'exact PR282 product tree plus test-only guest app','mixed_child_waits':[int(p) for p in waits],'formal_verdict':False}))
+          PY
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$out/guest.exit"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r245-pr282-mixed-ofd-guest
+          path: |
+            src/artifacts/mixed-ofd-diagnostic/
+            src/artifacts/sysroot/x86_64-musl/*report.json
+            src/artifacts/sysroot/x86_64-musl/*layout.json
+            src/artifacts/sysroot/x86_64-musl/probe.elf
+            src/artifacts/sysroot/x86_64-musl/spawn-probe.elf
+            src/artifacts/sysroot/x86_64-musl/sysroot/usr/lib/libc.a
+            src/artifacts/sysroot/x86_64-musl/bin/x86_64-linux-musl-cc
+          retention-days: 7
