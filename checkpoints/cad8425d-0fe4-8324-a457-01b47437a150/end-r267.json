@@ -1,0 +1,122 @@
+{
+  "round": "R267",
+  "previous_checkpoint": "43850d9ce851b238ed1b0c1295c8c1e76f3b6c1b",
+  "last_stage": "R266 exact NBD observer evidence consumed; CPU robust-exit request executed and archived",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "merged": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "pr295": {
+    "head": "1fa5c1035ff812a7c8cd45b6fe47eb23fe0e1886",
+    "checkout": "e09e22dc86d214b3ac490a94077ac6537672605b",
+    "tree": "5475541bbbb432df3b3e1f10bda7acd09a441207",
+    "decision": "HOLD required original reference failure; bounded observer PASS is distinct input; no root cause confirmed",
+    "observer": {
+      "workflow_commit": "bb685aa9a07a3a3399233db61d017e82ae93b88d",
+      "run": 48405831266,
+      "job": 148667698011,
+      "attempt": 1,
+      "step": 5,
+      "exit": 0,
+      "artifact": 16335218315,
+      "bytes": 609616,
+      "sha256": "48bf98e0f7f04f9ade0c049f829da3188fcb00a59d5ec1aeb7da8526d21ab342",
+      "members": 98,
+      "inner_hashes": 73,
+      "wire_requests": 41,
+      "independent_disk_reconstructions": 6,
+      "cold_generations": {
+        "before-payload-flush": 1,
+        "before-header-flush": 1,
+        "after-header-flush-ack": 2,
+        "torn-header": 1,
+        "torn-payload": 1
+      },
+      "all_seven_media_match_initial_success": true,
+      "uart_bytes_per_cut": 302,
+      "cut_after_arm_ms": [
+        11.521484,
+        19.815939,
+        24.947648
+      ],
+      "failed_payload_flush_ack_host_ms": 267.796414,
+      "observer_payload_flush_ack_host_ms": 9.485458,
+      "initial_payload_flush_ack_host_ms": 1.486846,
+      "kernel_sha256": "6b4c2a3f04f78828ae4b8cf66054e0ec38f4dadbd088020d80e9c4ea18179ba4",
+      "boot_sha256": "c727912e7e180ff3c9bf1b258c58e8e252b3b251c78b4061fca419e795932939",
+      "qemu_sha256": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+      "formal_verdict": false,
+      "physical_power_loss_verified": false,
+      "root_cause": "UNKNOWN",
+      "limitations": "host ACK timing is not guest timer; private observer changes scheduling; historic failure not waived"
+    }
+  },
+  "cpu": {
+    "request": "R265-CPU-FUTEX-ROBUST-EXIT-DIAGNOSTICS-01",
+    "handoff": "11a6248c55827277c263837c96bf3d61148d22aa",
+    "request_blob": "192aded27c7ac4dc135efe43fe7562f32d443eab",
+    "input_sha256": "b0d699028c27a7731e57b13010b4a96e0834f159dda928c8002b3e4c2dce7055",
+    "input_bytes": 4096,
+    "schema": "c772c586adda494ea52cb38de8fc55009ff8d27d",
+    "source_head": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+    "source_tree": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+    "fixture_tree": "72ca7090d48db1adb0c2bedb9a8e180c93842bf0",
+    "workflow_commit": "9122a341a46a028b38784d4fa616280b9e74c6fb",
+    "run": 48415096340,
+    "job": 148700902157,
+    "attempt": 1,
+    "step": 6,
+    "exit": 101,
+    "artifact": 16339549078,
+    "sha256": "791273e04ba0d6efa6891c3a2e8e3080da79c00f8c4091a4c41270c74963202c",
+    "members": 11,
+    "internal_hashes": 10,
+    "classification": "HOST_TEST Proposed historical PR293",
+    "pass_characterization": 1,
+    "fail": 1,
+    "owner_died_waitv_index": {
+      "expected": 1,
+      "actual": 0
+    },
+    "bad_pending_exit": "first Err(Fault), thread and waiters retained; second succeeds with robust_processed=0; characterization, not approved contract",
+    "decision": "retain all prior PR293 failures; no product patch or formal verdict"
+  },
+  "pr294": {
+    "decision": "HOLD_SNAPSHOT_DELIVERY_BOUNDARY; new specialist real pipe 4/6 reported RED; full handoff not yet independently consumed"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "latest_completed": 13,
+    "static_in_progress": true,
+    "full_queue_age": "UNKNOWN"
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "remaining": [
+    "PR295: bounded capture proposal with independent strict deadline/EOF/budget validation; do not erase original timeout or raise thresholds; distinguish guest timeout from host ACK",
+    "CPU: robust owner-death matching index and bad-pending exit obligations; PR293 remains Proposed",
+    "IPC shared terminal framing/real pipe remediation",
+    "memfd locked archive alternate source not obtained",
+    "F12 shared recovery contract; #274 dynamic retirement and CPU generation ACK; #250 unique accounting; cold OFF model dependency",
+    "complete Word sources, full handoff queue, separate START checkpoint not completed"
+  ]
+}
