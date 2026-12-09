@@ -1,0 +1,141 @@
+{
+  "round": "R265",
+  "date": "2026-12-09",
+  "stage": "END",
+  "prior": {
+    "commit": "2b270a14027098479b648db32806c79947022fb9",
+    "blob": "74181f0f969fda14791957f10d23e2c1a0bd50fe"
+  },
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "dispatch_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "historical_heads": [
+      "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+      "457fe3f2ac32dcaa4c194e4d40426284def83d39"
+    ],
+    "l2_head": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "integrated": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "hal": {
+    "request": "R263-HAL-MMIO-ADDRESS-BINDING-01",
+    "handoff_commit": "1c09d75d038df58f83525cb5a6d4a1e54a9c03ce",
+    "request_bytes": 2443,
+    "request_sha256": "8ff975cea4ff17811f7fa1cc5167b6472fcb0a6d95cdcbd42e6a765f884cc3d0",
+    "probe_bytes": 4412,
+    "probe_sha256": "0e8efd167371e425645ceabe22d29211e5c2ae7f073062ad7e4bb057598b2d61",
+    "source_blob": "7bff7b5824209e749705c387c0db6c3a63409c6b",
+    "workflow_branch": "validation/r265-hal-mmio-address-binding",
+    "first": {
+      "commit": "2b50419caa77aee83e5117821c2908b23f57381f",
+      "run": 48391356161,
+      "attempt": 1,
+      "job": 148615773076,
+      "step": 4,
+      "exit": 1,
+      "reason": "shallow checkout HEAD^ unknown; probe NOT_RUN, artifact absent"
+    },
+    "second": {
+      "commit": "00a3b33a4f45e83e3dce2ccf711becfefa01297b",
+      "run": 48391566562,
+      "attempt": 1,
+      "job": 148616528503,
+      "step": 4,
+      "exit": 0,
+      "python": "3.12.3",
+      "log_chars": 43389,
+      "artifact": 16329293348,
+      "bytes": 13975,
+      "sha256": "675e7dd14f6e83f3380fda5b9da6b79bd3f0d63309b3be4364e8a3ef0e0e54ce",
+      "members": 10,
+      "internal_sha256_verified": 9,
+      "cases": 6,
+      "wrong_address_cases": 2,
+      "wrong_responses_accepted": 18,
+      "trace_count": 40,
+      "classification": "HOST_SYNTHETIC_CHARACTERIZATION, exact Git source; exit 0 reproduces defect, not safety PASS"
+    },
+    "local": {
+      "class": "AUXILIARY_SYNTHETIC_LOCAL_REPLAY",
+      "red_cases": 6,
+      "green_cases": 6,
+      "green_correct": 6,
+      "patch_sha256": "7d6dba102b6205cf45de129ef953cfa51d4070897f96fd893efb43d18e9f9daa",
+      "audit_sha256": "c76aee04f1f968d11b8edb2e48f2333e77a6aabd1b87f6a40257f667b2822cac",
+      "patch_status": "LOCAL_PROPOSAL_ONLY",
+      "patch": "--- a/tools/verify_v020_panic_stop.py\n+++ b/tools/verify_v020_panic_stop.py\n@@ -182,9 +182,10 @@\n \n def read_mmio32(qmp, address):\n     reply = qmp.execute(\"human-monitor-command\", {\"command-line\": f\"xp /1wx {address:#x}\"})\n-    value = re.fullmatch(r\"[0-9a-f]+:\\s+0x([0-9a-f]{8})\\s*\", reply, re.IGNORECASE)\n+    value = re.fullmatch(r\"([0-9a-f]+):\\s+0x([0-9a-f]{8})\\s*\", reply, re.IGNORECASE)\n     require(value is not None, f\"failed to observe device MMIO register at {address:#x}\")\n-    return int(value[1], 16)\n+    require(int(value[1], 16) == address, f\"MMIO response address mismatch at {address:#x}\")\n+    return int(value[2], 16)\n \n \n def validate_device_registers(qmp, stop, rows):\n"
+    },
+    "next": "Check all consumers, preserve raw QMP/PAN custody, real device stop and per-queue proof. No Guest rerun for synthetic request."
+  },
+  "fs": {
+    "pr": 295,
+    "branch": "work/r265-ramfs-versioned-bound-tests",
+    "scope": [
+      "crates/ai-fs/src/checkpoint.rs (test-only)",
+      ".github/workflows/v0302-development.yml (host full-os regression)"
+    ],
+    "initial": {
+      "head": "152ad38cb3b70fdf82cc9ebd581275219c2184af",
+      "merge": "399923537df171c83b142f8a798e7256d166b9df",
+      "tree": "bfbbc8f01a4075cb2aa9dfab595a0931ce126a23",
+      "run": 48392056462,
+      "attempt": 1,
+      "host_job": 148618310758,
+      "step": 3,
+      "exit": 1,
+      "reason": "cargo fmt --all -- --check: tuple layout; full-os tests skipped",
+      "native_job": 148618310636,
+      "native_status": "SUCCESS",
+      "native_artifact": 16327958378,
+      "artifact_bytes": 835348,
+      "artifact_sha256": "d32cea4a831d7ddca6b68662c735f285ed12055adfe6493214ac98cbd191753d",
+      "artifact_members": 62,
+      "appnet_job": 148618310161,
+      "reference_job": 148619855527,
+      "other_jobs": "in_progress; no cancellation"
+    },
+    "corrected": {
+      "head": "1fa5c1035ff812a7c8cd45b6fe47eb23fe0e1886",
+      "merge": "e09e22dc86d214b3ac490a94077ac6537672605b",
+      "tree": "5475541bbbb432df3b3e1f10bda7acd09a441207",
+      "checkpoint_blob": "ea5ee56a2af5e484db0455844b5aa0e177b431d2",
+      "workflow_blob": "8fd8e8f021b0045f6254d4ee6fa67445c6969123",
+      "run": 48392546257,
+      "attempt": 1,
+      "host_job": 148620072199,
+      "native_job": 148620071550,
+      "appnet_job": 148620072311,
+      "status": "IN_PROGRESS; formatter passed, targeted full-os execution not yet observed"
+    },
+    "historical_fail": "48368172303 FS job 148532750414 exit 101 remains",
+    "next": "Read actual corrected exact test tree, full-os tests, all required CI and applicable evidence before merge."
+  },
+  "ipc": {
+    "pr": 294,
+    "head": "59a2076a7da50718538780b4ad22ed8f1c75ee9f",
+    "disposition": "HOLD_SNAPSHOT_DELIVERY_BOUNDARY",
+    "f15_result": "1425545c-e230-8321-8993-4dcdf42473a0",
+    "f15_report": "16 full run_probe synthetic trials; reported, not independently consumed; IPC latest run in progress; do not compete"
+  },
+  "f12": {
+    "state": "HOLD_SHARED_RECOVERY_CONTRACT",
+    "new_report": "d7994b8c-8544-8328-bf55-6a544c4c7b2b",
+    "reported": "three root registration operations also consume versions; ROOT cancellation and subject quota pairing differ; model arithmetic report not independently executed"
+  },
+  "other": {
+    "pr293": "HOLD historical FAIL",
+    "pr274": "dynamic retirement NOT_RUN",
+    "pr250": "not closed",
+    "gates": "G0 REVIEW_PENDING; G1 NOT_READY; G2/G3/G4-QEMU/G5-ARCH NOT_RUN",
+    "specialist_queries": 14,
+    "enabled_tasks": 15,
+    "limitations": "Some reports truncated, full design Word and all historical candidate bytes and backlog age not verified; no separate START checkpoint; no new Guest execution completed."
+  }
+}
