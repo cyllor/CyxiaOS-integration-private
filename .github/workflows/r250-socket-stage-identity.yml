@@ -1,0 +1,89 @@
+name: R250 exact archived socket stage identity
+on:
+  push:
+    branches: ['validation/r250-socket-stage-identity']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archived-red:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 12c20502e808fbdece5cc345a5bf1636f3c3a2d3
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: f5be6f1036f5e84fec1766994f09cae052dec847
+          path: src
+          persist-credentials: false
+      - name: Bind source, private schema and complete inputs
+        run: |
+          set -euo pipefail
+          test "$(git -C src rev-parse HEAD)" = f5be6f1036f5e84fec1766994f09cae052dec847
+          test "$(git -C src rev-parse HEAD^{tree})" = eef0f5348c58661125833406f286b457bdbf5b7e
+          test "$(git -C handoff rev-parse HEAD)" = 12c20502e808fbdece5cc345a5bf1636f3c3a2d3
+          mkdir -p evidence/inputs evidence/prior
+          git -C src rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-jsonschema
+          python3 -B - <<'PY'
+          import hashlib, json, pathlib, shutil, jsonschema
+          root=pathlib.Path('handoff')
+          p=root/'candidates/R250-IPC-SOCKET-STAGE-IDENTITY-EXACT-01'
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate key '+k)
+                  d[k]=v
+              return d
+          req=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=unique)
+          jsonschema.Draft202012Validator(json.loads((root/'schema/validation-request-v1.json').read_bytes(),object_pairs_hook=unique)).validate(req)
+          assert req['request_id']=='R250-IPC-SOCKET-STAGE-IDENTITY-EXACT-01'
+          assert req['checkout_sha']=='f5be6f1036f5e84fec1766994f09cae052dec847'
+          assert req['source_tree_sha']=='eef0f5348c58661125833406f286b457bdbf5b7e'
+          assert req['design_sha']=='82081bf009310850100be8c6bddaa1b64631dc67'
+          assert req['related_package']=='R230-IPC-V302-SNAPSHOT-TERMINAL-01'
+          assert req['production_patch'] is None and req['integrable'] is False
+          assert len(req['experiments'])==1 and req['experiments'][0]['result']=='NOT_RUN'
+          assert req['experiments'][0]['argv']==['python3','-B','inputs/socket_marker_diagnostic.py','prior']
+          expected={'inputs/socket_marker_diagnostic.py':(4850,'2e61024452a7893c553b6fec4497fc85ece6d8496a88ab01f10991e53556367a'),'inputs/r249-original.log':(5901,'4f957bddec588b2d8e85a5febf9c3e539134eb536e3ca71c45286422ccfe18cd')}
+          assert len(req['inputs'])==2 and {i['path']:(i['bytes'],i['sha256']) for i in req['inputs']}==expected
+          assert {str(x.relative_to(p)) for x in p.rglob('*') if x.is_file()}==set(expected)|{'validation-request.json'}
+          for i in req['inputs']:
+              f=p/i['path']; assert not f.is_symlink() and not f.parent.is_symlink()
+              b=f.read_bytes(); assert len(b)==i['bytes'] and hashlib.sha256(b).hexdigest()==i['sha256']
+              shutil.copyfile(f,pathlib.Path('evidence')/i['path'])
+          shutil.copyfile(p/'validation-request.json','evidence/validation-request.json')
+          print('exact request, schema, inputs and source bound')
+          PY
+      - name: Retrieve exact immutable private archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 16213804021 16228168879; do
+            curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 120 --max-filesize 16777216 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' --output "evidence/prior/github-actions-artifact-$id.zip" "https://api.github.com/repos/cyllor/CyxiaOS-integration-private/actions/artifacts/$id/zip"
+          done
+          printf '%s\n' '4f60d4692abd2e8eaf8c61035934de1a4b452f5d5d300ce68cbb4cbfad505f2b  evidence/prior/github-actions-artifact-16213804021.zip' '53f2b120898953ae7d5df552f7f2e7a77ca4c2e2e291b4e8d09dba84b03458a1  evidence/prior/github-actions-artifact-16228168879.zip' | sha256sum -c -
+      - name: Run unchanged archived auxiliary diagnostic
+        working-directory: evidence
+        run: |
+          set -euo pipefail
+          python3 --version > python-version.txt
+          set +e
+          timeout --kill-after=5s 30 python3 -B inputs/socket_marker_diagnostic.py prior 2>&1 | tee runner.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > runner-exit.txt
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r250-socket-stage-identity
+          path: evidence/
+          retention-days: 7
