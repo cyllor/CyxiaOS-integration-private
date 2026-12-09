@@ -1,0 +1,129 @@
+{
+  "round": "R262",
+  "phase": "END",
+  "date": "2026-12-09",
+  "observed_at_utc": "2026-12-09T17:04:00Z (approximate final observation)",
+  "previous_checkpoint": "4039a5aeb8313a111afbda64811ab8603e2d8e2d",
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "sha": "e4b3e6fe4312ca62be312966eca81dadcffadf99",
+    "tree": "b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "revision": "browser-port-integration-r1",
+    "ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "l1_new": 0,
+    "l2_new": 0,
+    "l3_closed": 0
+  },
+  "requests": [
+    {
+      "id": "R261-F12-V303-ROUTE-HEADROOM-VALIDATION-01",
+      "private": "4c47983548e698628db30e3a1f73bf7586acd5bc",
+      "run": 48354861407,
+      "workflow": "9a92e9e0c159c0631a2f6539ff54325ade765670",
+      "job": 148485146713,
+      "attempt": 1,
+      "step": 6,
+      "result": "1 PASS / 1 FAIL",
+      "exit": 101,
+      "fixture_tree": "1624224cc64df7f88caa531373becba55598e626",
+      "artifact": 16311110338,
+      "sha256": "64948bd11f5cf0b1725eb58447b643631eabec3efb9d818a97903a7a5eed1d39",
+      "finding": "unrelated IMPORT consumed the only ROOT cancellation version; existing completion route must be preserved; successful transfer must not leave permanent source debt; no new ledger",
+      "next": "F12 same authorized package; coordinate shared scope if needed; retain all three RED"
+    },
+    {
+      "id": "R261-IPC-SCM-LIFETIME-VALIDATION-02",
+      "private": "69c1e527d64dfe435ab34f4babfc5ea4a9317074",
+      "run": 48355028620,
+      "workflow": "83e0d88fd93e5788d401adea205d1eaa5b8b653d",
+      "job": 148485754442,
+      "attempt": 1,
+      "step": 6,
+      "checkout": "c19cd7f26bfe56fd0fb3489c6a7d1a26e0c79fd0",
+      "tree": "7886c62363c54c69ded0830b208d2670a125dd24",
+      "result": "RED 5 failing subtests exit1; GREEN 44 methods exit0; 14 equal synthetic inputs",
+      "artifact": 16307989787,
+      "sha256": "2026c3c312d5e7d7d81b33c6ebf638662a0b16c2ae9094253d4ea346bf20d4e9",
+      "revised_blobs": [
+        "13c5254c63a941f7eb5567d6ac35c1f199500aa5",
+        "7be3afc6300ed0499cbf74423bb3a056e2f1c2db"
+      ],
+      "classification": "AUXILIARY_SYNTHETIC",
+      "next": "full revised candidate on latest base, raw actual native runs, remaining caller review before PR"
+    },
+    {
+      "id": "R260-CPU-FUTEX-OPTIN-DIAGNOSTICS-01",
+      "private": "bbeb5e4b72bcd03ad592f7f1e56fcdc4cffd6c14",
+      "run": 48355202576,
+      "workflow": "ac4f804e0691ee61b32c259c1a2442212045b182",
+      "job": 148486367700,
+      "attempt": 1,
+      "step": 6,
+      "checkout": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+      "tree": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+      "fixture_tree": "9bf28235c1faec9e91d9564d60fd0efbf2784ea1",
+      "result": "29 existing passed; 2 new failed; discovery0 existing0 diagnostics101; old obligation tid_cleared unexpectedly true; WAITV index actual0 expected1",
+      "artifact": 16311305246,
+      "sha256": "59364242486bcc3a109549e59d20aee5fe40d9b35c032899b6df63cb3adb546f",
+      "classification": "HOST_TEST historical PR293 Proposed only"
+    },
+    {
+      "id": "R260-PHYS-PR293-COW-HOST-01 + R260-HAL-SIGNAL-PROFILE-BOUNDARY-01",
+      "private": [
+        "869e266c7f75fe9c07f1f0bac377465d3091b36f",
+        "6e92500c5f0a72ebf6a844a25fa4cc9b6bf1dd53"
+      ],
+      "run": 48356389320,
+      "workflow": "50fbf0d2b5544bd89dc7b797ea48cafa04e1ca5f",
+      "job": 148490650436,
+      "attempt": 1,
+      "step": 7,
+      "checkout": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+      "tree": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+      "result": "COW both profiles compile0, each 1 pass 4 fail exit101; conflict mutates prefix, 3 overflow panics with checks on / accepts with off; HAL 2 characterization +2 adjacent pass exit0, not conformance proof",
+      "artifact": 16309767375,
+      "sha256": "55724f9413ffdc72653f760242f4874d474cc95d1db107c122ae419c5cc6b260",
+      "classification": "HOST_TEST historical PR293 Proposed only"
+    },
+    {
+      "id": "IPC latest revised native",
+      "run": 48355843222,
+      "workflow": "55c90208ae67f3274b1f1283e0a29e68a13ea294",
+      "job": 148488707133,
+      "attempt": 1,
+      "status": "in_progress",
+      "step8": "success; new combined commit/tree raw log not available",
+      "step9": "success",
+      "step10": "in_progress",
+      "step11": "pending",
+      "artifact": null,
+      "raw_log_error": "HTTP 404 BlobNotFound while running",
+      "next": "consume exact combined tree and three Guest outcomes; do not duplicate"
+    }
+  ],
+  "counts": {
+    "new_actions": 5,
+    "completed": 4,
+    "in_progress": 1,
+    "host_rust_pass": 36,
+    "host_rust_fail": 11,
+    "aux_green_methods": 44,
+    "aux_red_subtests": 5,
+    "new_guest_completed": 0,
+    "artifact_members": 53,
+    "internal_digest_checks": 22,
+    "formal_acceptance_new": 0
+  },
+  "remaining": [
+    "#293 hold old design and source binding failures plus six newly demonstrated candidate defects (2 futex,4 COW across 2 configurations); HAL characterization not actual vulnerability",
+    "#274 dynamic retire, CPU generation ACK and TLB NOT_RUN",
+    "#250 overlapping F12 authority, no blind migration",
+    "AI cold OFF synchronous model decisions retain issue; R164 parked, rebind before changes",
+    "complete all candidate raw files and queue ages, design Word and START checkpoint pending"
+  ],
+  "limits": "14 specialist peeks performed, truncated reports remain; 15 tasks enabled, no configuration changes; no public write; no local Rust/QEMU; no independent START checkpoint. Formal gates unchanged."
+}
