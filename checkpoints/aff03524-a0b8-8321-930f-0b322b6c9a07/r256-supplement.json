@@ -1,0 +1,157 @@
+{
+  "round": "R256 supplemental continuation",
+  "date": "2026-12-09",
+  "prior_checkpoint": "9312ac27f7da3add26be54117236d6c678a6d8b6",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "commit": "5d9b42e37c1ea6905565c9d02de050fe43da53b8",
+    "tree": "271984c6be3964b57aea100e35772de823605197",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "design_tree": "61dd90dafb32bdd79c43da9cbba892b0d0625c3d",
+    "revision": "browser-port-integration-r1",
+    "ledger_blob": "b9a30a5754b8bc0bf6ef88e2ff02cdd1a4f8c05e",
+    "packages": 93,
+    "edges": 70
+  },
+  "historical": {
+    "V302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "V301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "prior_recorded_merges": [
+    288,
+    289
+  ],
+  "new_merges_in_supplement": 0,
+  "L2_new": 0,
+  "L3_new": 0,
+  "postmerge289": {
+    "run": 48288244886,
+    "attempt": 1,
+    "status": "SUCCESS",
+    "jobs": [
+      148248553005,
+      148248553582,
+      148248553593,
+      148250203529
+    ],
+    "rust": [
+      3737,
+      0,
+      1
+    ],
+    "workspace": [
+      3221,
+      0,
+      1
+    ],
+    "net_assertions": 12,
+    "artifacts": [
+      16276192130,
+      16275740751,
+      16275528293,
+      16275382031
+    ],
+    "full_A06": "NOT_RUN"
+  },
+  "pan": {
+    "premerge_run": 48278492026,
+    "postmerge_run": 48286024523,
+    "artifacts": [
+      16269709123,
+      16273658848
+    ],
+    "artifact_hashes": [
+      "c8e8dac9e4d915096d5aeea767e27660b2c38d409105488574a5874d732e5fc8",
+      "375f9b41844d1c959220283fb3f02d5f72bcffd43f3eeda9ac05778ed5680643"
+    ],
+    "prior_guest_runs_rechecked": 62,
+    "raw_pan_files": 124,
+    "original_missing": 47,
+    "formal_verdict": false
+  },
+  "ap": {
+    "run": 48286908777,
+    "attempt": 1,
+    "job": 148243956417,
+    "artifact": 16273744561,
+    "sha256": "53d26766f857c7ab79e9f5ca60a74b1933e6e1e7e86ed3767e8eeae20ba358e5",
+    "source": "e2202fc4ae656f86f2e23890b1c029b1dba6010d",
+    "fixture_tree": "9613cbed384794167eeaf32717f79b13a8847355",
+    "table_pages": 519,
+    "leaf_count": 262645,
+    "qmp_pairs": 1057,
+    "qemu_exit": 0,
+    "writable_table_aliases": 519,
+    "dynamic_retirement": "NOT_RUN",
+    "generation_ack": "NOT_RUN"
+  },
+  "pr290": {
+    "head": "585bfa521ace241ed316a80ce587f8a6f71e9ffe",
+    "test_commit": "74fd0d514f80a4a3543c1e331634bf618d572f02",
+    "test_tree": "d4dd1b2d919ebb54acc536c1e601656ca245f946",
+    "run": 48288473103,
+    "attempt": 1,
+    "conclusion": "FAILURE",
+    "failed_job": 148249341348,
+    "step": 9,
+    "exit": 1,
+    "artifact": 16274458688,
+    "sha256": "0f325b54d87fc1dad7de9e87ba9bdf3fbc19b0eab7546dd19e116f1dab692b22",
+    "checks": "11/12; #9 first netconfig already assigned; later assigned, W_DHCP=2,W_RECLAIM=3,echo true, 3 connections, completion true; full original assertion remains FAIL",
+    "root_cause_hypothesis": "asynchronous progression at first GETCONFIG polls backend before reading; timing not yet experimentally isolated",
+    "state": "HOLD_NOT_MERGED",
+    "activation": false
+  },
+  "r71": {
+    "run": 48286613462,
+    "artifact": 16274611038,
+    "sha256": "2ea92ba883bb9fd1b01dbaa6f784dbc589ceff2952a4a34173a2b780c2bad86a",
+    "archive_sha256": "f3ff4f5947cee8580e8acfc5a5bf1e1864d8537f2c7fc22112fc513dc2057639",
+    "inner_members": 15,
+    "patch_bytes": 81048,
+    "patch_hunks": 63,
+    "historical_red": 101,
+    "historical_green": 0,
+    "hold": "whole patch incompatible with logical shard identity; successor #290 not active"
+  },
+  "new_validation": {
+    "branch": "validation/r256-dhcp-observation-order",
+    "workflow_commit": "9636d11fa6fcdc04ca5af9ba706bb74603800166",
+    "workflow_blob": "a5318db8a297d87747d0194f72e63c17140e4dc6",
+    "run": 48291584113,
+    "attempt": 1,
+    "network_job": 148260147172,
+    "last_step": 6,
+    "last_status": "in_progress building pinned QEMU; fixture execution and guest NOT_RUN; no new product claims",
+    "diagnostic": "isolated runner patch only tools/verify_app_net.py: QMP -S, controlled link down then up after actual first pending and successful command. Keep all original assertions; archive patch, test tree, QMP transcript. Product tree unchanged.",
+    "ipc_job": 148260147688,
+    "ipc_status": "SUCCESS",
+    "ipc_artifact": 16277636354,
+    "ipc_artifact_sha256": "6a8c7b5eafdc192baab5a841f5bc082f89e947cce737ae7e54e8e7d1b51684a7",
+    "ipc_files": 22,
+    "direct_run_probe_calls": 11,
+    "direct_rights_snapshot_calls": 6,
+    "ipc_scope": "static grep/AST inventory only, not product or candidate proof"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_project": 15,
+    "completed": 11,
+    "in_progress": 3,
+    "ipc_candidate": "local draft only; immutable private bytes not obtained; no candidate executed or rejected on lack of runner results"
+  },
+  "limits": [
+    "No public writes or new production merges in supplement; existing #288 #289 recorded earlier.",
+    "Detailed V303 protection query HTTP400; rulesets read; no settings modified.",
+    "Some specialist reports truncated; complete candidate bytes, all design DOCX and queue age not available.",
+    "Separate QEMU numerical exit codes for AArch64 PAN not all archived; no hardware proof.",
+    "No new local Rust build or QEMU; Python artifact audits only."
+  ],
+  "next": [
+    "Read run 48291584113 actual QMP, patch, tree, log, artifact; do not rerun blindly.",
+    "If controlled evidence confirms hypothesis, review deterministic test fixture in normal standard CI without weakening #9, preserve prior FAIL. Keep #290 held until full exact applicable CI.",
+    "R252 receive private complete candidate, cross-check 11 direct run_probe and six rights_snapshot calls and adjacent regressions.",
+    "Dynamic AP retirement, old TLB reference custody and generation-bound ACK; narrow dispatch and runner proof separately."
+  ]
+}
