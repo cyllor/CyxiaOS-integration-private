@@ -1,0 +1,131 @@
+name: R258 UART observer differential
+on:
+  push:
+    branches: ['validation/r258-uart-observer-differential']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observer-differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 6b5929c0ede2c573b70de3efd02846cd51f2a0b2
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and original fixture ELF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          o=artifacts/r258-uart
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 6b5929c0ede2c573b70de3efd02846cd51f2a0b2
+          test "$(git rev-parse HEAD^{tree})" = 7d1463ba8f76483a7a5e7cbec92f0dccf044a60f
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 180 --max-filesize 33554432 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' --output "$o/premerge.zip" https://api.github.com/repos/cyllor/CyxiaOS/actions/artifacts/16281710344/zip
+          printf '%s  %s\n' eef10cc8ca6262051883724a6d9254cba01c2de3ca615d12eba5d404068fb043 "$o/premerge.zip" | sha256sum -c -
+          python3 -B - <<'PY'
+          import hashlib, pathlib, zipfile, json
+          o=pathlib.Path("artifacts/r258-uart")
+          with zipfile.ZipFile(o/"premerge.zip") as z:
+              assert z.testzip() is None
+              assert z.read("chromium-window-native-tools/source.txt").decode().split()==["21a1df965af8fc2c0e89bfb89307b7c96899eeef","7d1463ba8f76483a7a5e7cbec92f0dccf044a60f"]
+              elf=z.read("chromium-window-native/maintenance-fault.elf")
+              assert hashlib.sha256(elf).hexdigest()=="bdbf9745091010f7c37ba3dd1b272b2eabab709c90cdd598e4b95bc02546d9b9"
+              (o/"maintenance-fault.elf").write_bytes(elf)
+              (o/"original-receipt.json").write_bytes(z.read("chromium-window-native/maintenance-fault-1cpu/summary.json"))
+          assert hashlib.sha256(pathlib.Path("tools/verify_chromium_window_native.py").read_bytes()).hexdigest()=="fa183459bdaed885884821da502283a371e171323801c2d86e9954ce993c6b54"
+          PY
+      - name: Build the exact upstream QEMU source
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          qsrc="$RUNNER_TEMP/r258-qemu"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          o="$PWD/artifacts/r258-uart"
+          git -C "$qsrc" rev-parse HEAD > "$o/qemu-source.txt"
+          (cd "$qsrc"; ./configure --target-list=aarch64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$o/configure.log"; ninja -C build qemu-system-aarch64 2>&1 | tee "$o/build.log")
+          "$qsrc/build/qemu-system-aarch64" --version > "$o/qemu.txt"
+          sha256sum "$qsrc/build/qemu-system-aarch64" > "$o/qemu.sha256"
+      - name: Predeclared ABBA observer timing contrast, preserve all outcomes
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/r258-qemu/build:$PATH"
+          o=artifacts/r258-uart
+          sha256sum -c "$o/qemu.sha256"
+          export PYTHONPATH=tools
+          cat > "$o/observer.py" <<'PY'
+          import hashlib,json,os,pathlib,struct,time
+          import verify_chromium_window_native as native
+          from run_qemu import Qmp
+          o=pathlib.Path("artifacts/r258-uart").resolve()
+          elf=o/"maintenance-fault.elf"
+          digest=(o/"qemu.sha256").read_text().split()[0]
+          original_execute=Qmp.execute
+          original_shutdown=native.shutdown
+          plan=[("A1",0),("B1",100),("B2",100),("A2",0)]
+          (o/"plan.json").write_text(json.dumps({"arms":plan,"delay_point":"before first ringbuf-read only; no QMP stop or guest changes","threshold_ms":10,"formal_verdict":False,"scope":"observer-interference diagnostic, not physical timing"},indent=2))
+          (o/"host-start.json").write_text(json.dumps({"affinity":sorted(os.sched_getaffinity(0)),"cpu_count":os.cpu_count(),"loadavg":os.getloadavg(),"proc_stat":pathlib.Path("/proc/stat").read_text(),"pressure_cpu":pathlib.Path("/proc/pressure/cpu").read_text()},indent=2))
+          rows=[]
+          for label,delay_ms in plan:
+              events=[]; shutdowns=[]; first=True
+              def execute(self,command,args=None):
+                  global first
+                  if command=="ringbuf-read" and first:
+                      first=False
+                      if delay_ms:
+                          began=time.monotonic_ns()
+                          time.sleep(delay_ms/1000)
+                          events.append({"delay_requested_ms":delay_ms,"start_ns":began,"end_ns":time.monotonic_ns()})
+                  began=time.monotonic_ns()
+                  try:
+                      return original_execute(self,command,args)
+                  finally:
+                      events.append({"command":command,"id":self.seq,"start_ns":began,"end_ns":time.monotonic_ns()})
+              def shutdown(proc,qmp):
+                  before={}
+                  try:
+                      for p in pathlib.Path(f"/proc/{proc.pid}/task").glob("*/schedstat"):
+                          try: before[str(p.parent.name)]=p.read_text()
+                          except OSError: pass
+                  except OSError: pass
+                  try: return original_shutdown(proc,qmp)
+                  finally: shutdowns.append({"pid":proc.pid,"returncode":proc.poll(),"schedstat_before":before,"host_monotonic_ns":time.monotonic_ns()})
+              Qmp.execute=execute; native.shutdown=shutdown
+              result={}
+              try:
+                  result=native.verify(elf,o/label,digest,30,1,qmp_stdio=True)
+              except Exception as e:
+                  result={"status":"ERROR","error":repr(e)}
+              finally:
+                  Qmp.execute=original_execute; native.shutdown=original_shutdown
+                  (o/(label+"-observer.json")).write_text(json.dumps({"qmp_timing":events,"shutdown":shutdowns},indent=2))
+              row={"arm":label,"delay_ms":delay_ms,"status":result.get("status"),"error":result.get("error"),"verifier_exit":0 if result.get("status")=="PASS" else 1}
+              p=o/label/"cpu-stop.bin"
+              if p.is_file() and len(p.read_bytes())==4096:
+                  b=p.read_bytes()
+                  began,ended,seq,written,status=struct.unpack_from("<5Q",b,280)
+                  row.update(uart_started_ticks=began,uart_finished_ticks=ended,uart_sequence=seq,uart_written=written,uart_status=status,stable=(o/label/"cpu-stop-stable.bin").is_file() and (o/label/"cpu-stop-stable.bin").read_bytes()==b)
+              rows.append(row)
+              print(json.dumps(row),flush=True)
+          (o/"results.json").write_text(json.dumps(rows,indent=2))
+          (o/"host-end.json").write_text(json.dumps({"loadavg":os.getloadavg(),"proc_stat":pathlib.Path("/proc/stat").read_text(),"pressure_cpu":pathlib.Path("/proc/pressure/cpu").read_text()},indent=2))
+          assert hashlib.sha256(elf.read_bytes()).hexdigest()=="bdbf9745091010f7c37ba3dd1b272b2eabab709c90cdd598e4b95bc02546d9b9"
+          raise SystemExit(int(any(r["status"]!="PASS" for r in rows)))
+          PY
+          timeout --kill-after=10s 180 python3 -B "$o/observer.py" 2>&1 | tee "$o/observer.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r258-uart-observer-differential
+          path: src/artifacts/r258-uart/
+          retention-days: 14
