@@ -1,0 +1,81 @@
+name: R257 exact IPC tracked reference inventory
+on:
+  push:
+    branches: ['validation/r257-ipc-exact-inventory']
+permissions:
+  contents: read
+jobs:
+  exact-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 5d9b42e37c1ea6905565c9d02de050fe43da53b8
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9c96926ac37a47e6e30a0934e9bce727e7963bf8
+          path: handoff
+          persist-credentials: false
+      - name: Validate exact request and inventory every tracked text reference
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cp handoff/candidates/R256-IPC-V303-CALLER-INVENTORY-01/validation-request.json evidence/request.json
+          cp handoff/schema/validation-request-v2.json evidence/schema.json
+          sha256sum evidence/request.json evidence/schema.json > evidence/input.sha256
+          python3 -B - <<'PY'
+          import json, pathlib
+          from jsonschema import Draft202012Validator
+          p=pathlib.Path('evidence')
+          s=json.loads((p/'schema.json').read_text())
+          r=json.loads((p/'request.json').read_text())
+          Draft202012Validator.check_schema(s)
+          Draft202012Validator(s).validate(r)
+          assert r['checkout_sha']=='5d9b42e37c1ea6905565c9d02de050fe43da53b8'
+          assert r['source_tree_sha']=='271984c6be3964b57aea100e35772de823605197'
+          assert r['production_patch'] is None and r['integrable'] is False and not r['inputs']
+          assert r['experiments'][0]['argv']==['git','grep','-n','-I','-E','os_signal_restart|rights_snapshot|(^|[^[:alnum:]_])run_probe([^[:alnum:]_]|$)','HEAD','--']
+          PY
+          cd source
+          test "$(git rev-parse HEAD)" = 5d9b42e37c1ea6905565c9d02de050fe43da53b8
+          test "$(git rev-parse HEAD^{tree})" = 271984c6be3964b57aea100e35772de823605197
+          git rev-parse HEAD HEAD^{tree} > ../evidence/source.txt
+          git --version > ../evidence/git-version.txt
+          pattern='os_signal_restart|rights_snapshot|(^|[^[:alnum:]_])run_probe([^[:alnum:]_]|$)'
+          printf '%s\n' "git grep -n -I -E '$pattern' HEAD --" > ../evidence/command.txt
+          set +e
+          timeout --kill-after=5s 120 git grep -n -I -E "$pattern" HEAD -- > ../evidence/all-references.txt 2> ../evidence/stderr.txt
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > ../evidence/exit-code.txt
+          test "$rc" = 0
+          git grep -l -I -E "$pattern" HEAD -- > ../evidence/matching-files.txt
+          git ls-tree -r HEAD > ../evidence/tree-entries.txt
+          wc -l ../evidence/all-references.txt ../evidence/matching-files.txt
+          # Capture source identities; review dynamic/transitive references separately.
+          python3 -B - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          out=pathlib.Path('../evidence')
+          files=[]
+          for line in (out/'matching-files.txt').read_text().splitlines():
+              assert line.startswith('HEAD:')
+              name=line[5:]
+              data=subprocess.check_output(['git','show','HEAD:'+name])
+              blob=subprocess.check_output(['git','rev-parse','HEAD:'+name],text=True).strip()
+              files.append({'path':name,'blob':blob,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+              if name.endswith('.py'):
+                  dest=out/'python'/name
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(data)
+          (out/'file-identities.json').write_text(json.dumps(files,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r257-ipc-exact-inventory
+          path: evidence/
+          retention-days: 14
