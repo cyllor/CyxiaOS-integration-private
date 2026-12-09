@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "validation_request",
+  "request_id": "R246-NET-PR272-ACCEPTED-RESET-COMPLETION-PROBE-01",
+  "task_id": "Automation_75d530b4eaa88191a23e3b3fd85629f4",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "f5c88d21ec9c4563c9ce266540fbc3496486d16a",
+  "head_sha": "e0504e6708be489eabde65a1530e5ebf229835ee",
+  "checkout_sha": "fea0fce4838f15a4d2968e1014ee5c92605f7069",
+  "source_tree_sha": "ef9038c54775a3311b259189a4bf4c2c02fe4b90",
+  "design_sha": "82081bf009310850100be8c6bddaa1b64631dc67",
+  "design_refs": [
+    "F07 2.4.1, 2.4.5 and security 4: retain real completion obligations independently of protocol closure; candidate diagnostic only, no reference profile or new Linux ABI approval.",
+    "F15: exact-source host diagnostic, no formal gate, no current unified-pool claim."
+  ],
+  "target_branch": "work/v0302-unified-cpu-refactor",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/r246_app_net_completion_probe.rs",
+      "bytes": 6419,
+      "sha256": "c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "PR272-ACCEPTED-RESET-COMPLETION",
+      "argv": [
+        "env",
+        "RUSTUP_TOOLCHAIN=1.95.0",
+        "CARGO_NET_OFFLINE=true",
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-net-transport",
+        "--features",
+        "tls",
+        "--test",
+        "r246_app_net_completion_probe",
+        "--",
+        "r246_",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Existing candidate test profile; static in-memory Ethernet; pending_limit=1, unchanged reference-derived candidate fields; no physical or reference-profile certification",
+      "features": [
+        "tls"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Coordinator must check scope, source identity, existing/in-flight equivalent diagnostics and exact hashes before running. R225 original 12-case QEMU recovery/replay is separate and must not be duplicated. No production edits or enablement.",
+        "Bind exact old PR merge checkout fea0fce4 and tree ef9038c5 to host Artifact 16034238468/source.txt, not the current merge object a8aad050. Verify candidate source preimages: app_net_pending.rs b15685d75870bc277f12af37273b9f8316da39cc; tcp_set.rs 8880216bc059459cff47371d76d4285cf59dfe10; net_app_backend.rs 113d505f7997ae8d4b6bc8e46f00d0ab330ca351; device.rs 7ab2daa1953b7c651cfaea7a04d6edbbc5ae894d; net-transport/Cargo.toml 9aabe1410f1309182c461edf4151a3e7b71138b8.",
+        "In isolated exact checkout only, place complete input at crates/net-transport/tests/r246_app_net_completion_probe.rs after confirming absence. Verify overlay hash, locked toolchain/cache and exact Cargo.lock; preserve original files, remove overlay after use. No workflow or manifest changes.",
+        "Fixture control: establish original connection, force TX staging backpressure and timeout, preserve outstanding protocol work, reject re-listen while reset cannot be sent, then accept at least one identifiable original server TCP RESET. If setup, compile, reset identification or witness assertions fail, product diagnostic remains NOT_RUN.",
+        "Completed-reset control must free the old slot and allow legitimate listener, second handshake and exact new five-byte payload delivery.",
+        "Held-reset test: accepted RESET remains synthetic UNKNOWN. Observe old slot state before and after listener admission, pending reset count and completion queries. Diagnostic hypothesis: without proven independent custody transfer, old slot must not become Free or be rearmed while its old reset completion is UNKNOWN. Do not require unrelated slots to stop admitting legal work. After synthetic completion allow legitimate service recovery and exact new data.",
+        "Retain full stdout/stderr, exit status, fixture setup and both test results, exact command, target/profile/features, toolchain and lock digest, source and overlay identities, job/step/attempt. A failed guard is a candidate host observation, not proof of actual DMA loss, native authentication bypass, or formal F07 violation without applicable authority/profile review. No QEMU/ARCH_A53 or formal Verdict."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
