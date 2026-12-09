@@ -1,0 +1,211 @@
+name: R263 F13 capability and FS full-os exact host verification
+on:
+  push:
+    branches: ['validation/r263-f13-fs-host']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  f13:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1bc9f7089b64145493a9eb52008ac72985ec576d
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 70184f3824e7130fca632f3a38eb2eab2a24e643
+          path: src
+          persist-credentials: false
+      - name: Verify reviewed request and exact source
+        run: |
+          set -euo pipefail
+          o=../evidence
+          p=../handoff/candidates/F13-R260-70184F38-LAC-FEATURE-HOST-01/validation-request.json
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 70184f3824e7130fca632f3a38eb2eab2a24e643 ab947bf29a013f0c42e5daa6f06a9960418cc0c7)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test -z "$(git status --porcelain)"
+          test "$(git hash-object "$p")" = 051e361642b71a64a38c88e5fc63cd51ff32282a
+          test "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          test "$(git hash-object crates/posix/src/seccomp/capability_view.rs)" = bca9b7e6df9159da4b9730eb8ce94659e4103262
+          test "$(git hash-object crates/posix/src/ancillary.rs)" = 04fa027e0ff1af1bdfc7aed3ff850925be9f0279
+          python3 -B - "$p" <<'PY'
+          import json,sys
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          m=json.loads(Path(sys.argv[1]).read_text(),object_pairs_hook=unique)
+          Draft202012Validator(json.loads(Path('../handoff/schema/validation-request-v2.json').read_text())).validate(m)
+          assert m['request_id']=='F13-R260-70184F38-LAC-FEATURE-HOST-01' and m['checkout_sha']=='70184f3824e7130fca632f3a38eb2eab2a24e643' and m['source_tree_sha']=='ab947bf29a013f0c42e5daa6f06a9960418cc0c7'
+          assert m['inputs']==[] and m['production_patch'] is None and m['integrable'] is False
+          assert len({x['id'] for x in m['experiments']})==len(m['experiments'])
+          PY
+          cp "$p" "$o/request.json"
+          sha256sum "$o/request.json" > "$o/request.sha256"
+      - name: Prepare pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Discover and execute reviewed host tests
+        run: |
+          set -euo pipefail
+          o=../evidence
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r263-f13-target"
+          failed=0
+          printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate --lib seccomp::capability_view::tests:: -- --nocapture --test-threads=1' > "$o/capability-view.command"
+          set +e
+          timeout --kill-after=5s 900 cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate --lib seccomp::capability_view::tests:: -- --list > "$o/capability-view.discovery.log" 2>&1
+          d=$?
+          set -e
+          printf '%s\n' "$d" > "$o/capability-view.discovery.exit"
+          cat "$o/capability-view.discovery.log"
+          if [ "$d" = 0 ] && [ "$(grep -Ec ': test$' "$o/capability-view.discovery.log")" = 7 ]; then
+            set +e
+            timeout --kill-after=5s 900 cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate --lib seccomp::capability_view::tests:: -- --nocapture --test-threads=1 > "$o/capability-view.log" 2>&1
+            c=$?
+            set -e
+            printf '%s\n' "$c" > "$o/capability-view.exit"
+            cat "$o/capability-view.log"
+            if [ "$c" != 0 ] || ! grep -Fq 'test result: ok. 7 passed; 0 failed; 0 ignored;' "$o/capability-view.log"; then failed=1; fi
+          else
+            printf '%s\n' NOT_RUN > "$o/capability-view.status"
+            failed=1
+          fi
+          printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate --lib rights_record_source_and_permission_lineage_without_widening_access -- --nocapture --test-threads=1' > "$o/scm-lineage.command"
+          set +e
+          timeout --kill-after=5s 900 cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate --lib rights_record_source_and_permission_lineage_without_widening_access -- --list > "$o/scm-lineage.discovery.log" 2>&1
+          d=$?
+          set -e
+          printf '%s\n' "$d" > "$o/scm-lineage.discovery.exit"
+          cat "$o/scm-lineage.discovery.log"
+          if [ "$d" = 0 ] && [ "$(grep -Ec ': test$' "$o/scm-lineage.discovery.log")" = 1 ]; then
+            set +e
+            timeout --kill-after=5s 900 cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features linux-elf,futex-candidate,fd-ofd-candidate,lac-gap3-candidate --lib rights_record_source_and_permission_lineage_without_widening_access -- --nocapture --test-threads=1 > "$o/scm-lineage.log" 2>&1
+            c=$?
+            set -e
+            printf '%s\n' "$c" > "$o/scm-lineage.exit"
+            cat "$o/scm-lineage.log"
+            if [ "$c" != 0 ] || ! grep -Fq 'test result: ok. 1 passed; 0 failed; 0 ignored;' "$o/scm-lineage.log"; then failed=1; fi
+          else
+            printf '%s\n' NOT_RUN > "$o/scm-lineage.status"
+            failed=1
+          fi
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          test -z "$(git status --porcelain)"
+          (cd "$o" && sha256sum *.txt *.json *.log *.exit *.command > results.sha256)
+          exit "$failed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r263-f13-host
+          path: evidence/
+          retention-days: 7
+  fs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9b8ac0ffb66e142bae2a0111b3a86713d4e59db2
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e4b3e6fe4312ca62be312966eca81dadcffadf99
+          path: src
+          persist-credentials: false
+      - name: Verify reviewed request and exact source
+        run: |
+          set -euo pipefail
+          o=../evidence
+          p=../handoff/candidates/R260-FS-V303-RAMFS-FULL-OS-BOUND-VALIDATION-01/validation-request.json
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' e4b3e6fe4312ca62be312966eca81dadcffadf99 b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test -z "$(git status --porcelain)"
+          test "$(git hash-object "$p")" = 0dd77529e954b9cc28caed768fa09c3562df704c
+          test "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          
+          python3 -B - "$p" <<'PY'
+          import json,sys
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          m=json.loads(Path(sys.argv[1]).read_text(),object_pairs_hook=unique)
+          Draft202012Validator(json.loads(Path('../handoff/schema/validation-request-v2.json').read_text())).validate(m)
+          assert m['request_id']=='R260-FS-V303-RAMFS-FULL-OS-BOUND-VALIDATION-01' and m['checkout_sha']=='e4b3e6fe4312ca62be312966eca81dadcffadf99' and m['source_tree_sha']=='b8d7f5dca136b12c97fd28b9b6aa493e8ba5fe2d'
+          assert m['inputs']==[] and m['production_patch'] is None and m['integrable'] is False
+          assert len({x['id'] for x in m['experiments']})==len(m['experiments'])
+          PY
+          cp "$p" "$o/request.json"
+          sha256sum "$o/request.json" > "$o/request.sha256"
+      - name: Prepare pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Discover and execute reviewed host tests
+        run: |
+          set -euo pipefail
+          o=../evidence
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r263-fs-target"
+          failed=0
+          printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-ai-fs --features full-os --target x86_64-unknown-linux-gnu checkpoint::tests::snapshot_aggregate_bound_fits_existing_slot_and_rejects_oversized_payload -- --exact --nocapture' > "$o/snapshot-bound.command"
+          set +e
+          timeout --kill-after=5s 900 cargo +1.95.0 test --locked --offline -p cyxia-ai-fs --features full-os --target x86_64-unknown-linux-gnu checkpoint::tests::snapshot_aggregate_bound_fits_existing_slot_and_rejects_oversized_payload -- --exact --list > "$o/snapshot-bound.discovery.log" 2>&1
+          d=$?
+          set -e
+          printf '%s\n' "$d" > "$o/snapshot-bound.discovery.exit"
+          cat "$o/snapshot-bound.discovery.log"
+          if [ "$d" = 0 ] && [ "$(grep -Ec ': test$' "$o/snapshot-bound.discovery.log")" = 1 ]; then
+            set +e
+            timeout --kill-after=5s 900 cargo +1.95.0 test --locked --offline -p cyxia-ai-fs --features full-os --target x86_64-unknown-linux-gnu checkpoint::tests::snapshot_aggregate_bound_fits_existing_slot_and_rejects_oversized_payload -- --exact --nocapture > "$o/snapshot-bound.log" 2>&1
+            c=$?
+            set -e
+            printf '%s\n' "$c" > "$o/snapshot-bound.exit"
+            cat "$o/snapshot-bound.log"
+            if [ "$c" != 0 ] || ! grep -Fq 'test result: ok. 1 passed; 0 failed; 0 ignored;' "$o/snapshot-bound.log"; then failed=1; fi
+          else
+            printf '%s\n' NOT_RUN > "$o/snapshot-bound.status"
+            failed=1
+          fi
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          test -z "$(git status --porcelain)"
+          (cd "$o" && sha256sum *.txt *.json *.log *.exit *.command > results.sha256)
+          exit "$failed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r263-fs-host
+          path: evidence/
+          retention-days: 7
