@@ -1,0 +1,101 @@
+name: R262 CPU Futex candidate host diagnostics
+on:
+  push:
+    branches: ['validation/r262-cpu-futex-optin']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  futex:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: bbeb5e4b72bcd03ad592f7f1e56fcdc4cffd6c14
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 70184f3824e7130fca632f3a38eb2eab2a24e643
+          path: src
+          persist-credentials: false
+      - name: Verify exact candidate and reviewed test-only inputs
+        run: |
+          set -euo pipefail
+          o=../evidence
+          mkdir -p "$o"
+          p=../handoff/candidates/R260-CPU-FUTEX-OPTIN-DIAGNOSTICS-01
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 70184f3824e7130fca632f3a38eb2eab2a24e643 ab947bf29a013f0c42e5daa6f06a9960418cc0c7)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git hash-object crates/posix/src/futex.rs)" = 37cb403aef003ee9f2ef2cf49c9b60478efd0dda
+          test "$(git hash-object "$p/validation-request.json")" = 0597fc25c81c367dde2aae41921b8006c0c8a6a6
+          test "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          python3 -B - "$p" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path(sys.argv[1]); m=json.loads((p/'validation-request.json').read_text())
+          Draft202012Validator(json.loads(Path('../handoff/schema/validation-request-v2.json').read_text())).validate(m)
+          assert m['request_id']=='R260-CPU-FUTEX-OPTIN-DIAGNOSTICS-01'
+          assert m['checkout_sha']=='70184f3824e7130fca632f3a38eb2eab2a24e643'
+          assert m['source_tree_sha']=='ab947bf29a013f0c42e5daa6f06a9960418cc0c7'
+          expected=[('inputs/futex_diagnostics.rs',1482,'64c9e827552fff3ac06e5bc22a0b203cda67c5732610e7b40b320fee3a458dd2'),('inputs/run_futex_diagnostics.py',1392,'28c491bd33ac10e04a9497c267cf406a54fd5ad9280f7feb69c415f40f716ab4')]
+          assert m['inputs']==[dict(path=n,bytes=b,sha256=h) for n,b,h in expected]
+          for n,b,h in expected:
+              f=p/n; raw=f.read_bytes()
+              assert f.is_file() and not f.is_symlink() and len(raw)==b and hashlib.sha256(raw).hexdigest()==h
+          PY
+          cp "$p/validation-request.json" "$p/inputs/"* "$o/"
+          test -z "$(git status --porcelain)"
+      - name: Prepare pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Discover and execute existing cases and two new diagnostics
+        run: |
+          set -euo pipefail
+          o=../evidence
+          p="$GITHUB_WORKSPACE/handoff/candidates/R260-CPU-FUTEX-OPTIN-DIAGNOSTICS-01/inputs"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/futex-target"
+          (
+            set -e
+            export GIT_INDEX_FILE="$RUNNER_TEMP/futex-index"
+            git read-tree HEAD
+            blob="$(git hash-object -w "$p/futex_diagnostics.rs")"
+            git update-index --add --cacheinfo 100644,"$blob",crates/posix/tests/r260_futex_diagnostics.rs
+            printf 'fixture blob: %s\nfixture tree: %s\n' "$blob" "$(git write-tree)"
+          ) > "$o/fixture-tree.txt"
+          set +e
+          timeout --kill-after=5s 600 cargo test --locked --offline -p cyxia-posix --features futex-candidate --lib futex::tests:: -- --list > "$o/discovery.log" 2>&1
+          a=$?
+          timeout --kill-after=5s 600 cargo test --locked --offline -p cyxia-posix --features futex-candidate --lib futex::tests:: > "$o/existing.log" 2>&1
+          b=$?
+          timeout --kill-after=5s 600 python3 -B "$p/run_futex_diagnostics.py" > "$o/diagnostics.log" 2>&1
+          c=$?
+          set -e
+          printf '%s\n' "$a" > "$o/discovery.exit"
+          printf '%s\n' "$b" > "$o/existing.exit"
+          printf '%s\n' "$c" > "$o/diagnostics.exit"
+          cat "$o/"*.log
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+          sha256sum "$o/"*.log "$o/"*.exit "$o/fixture-tree.txt" > "$o/results.sha256"
+          test "$a" = 0 && test "$b" = 0 && test "$c" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r262-futex-optin
+          path: evidence/
+          retention-days: 7
