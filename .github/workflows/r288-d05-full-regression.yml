@@ -1,0 +1,114 @@
+name: R288 D05 strict attribution remaining full host regression
+on:
+  push:
+    branches: ['validation/r288-d05-full-regression']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  remaining-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - name: Verify original diagnostic evidence and locked inputs
+        working-directory: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o" "$GITHUB_WORKSPACE/prior"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" 48610686935 16436331341 > "$o/parent-run.txt"
+          a="$GITHUB_WORKSPACE/prior/strict.zip"
+          curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cyllor/CyxiaOS-integration-private/actions/artifacts/16436331341/zip" -o "$a"
+          printf '%s  %s\n' efd379eb5061b69c8eb67c6d6563cfec2fffb24df2ac3ad6cf1ab5ac0359e9e4 "$a" | sha256sum -c
+          python3 -B - <<'PY'
+          import hashlib,json,zipfile,pathlib,os
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          a=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'prior/strict.zip'
+          with zipfile.ZipFile(a) as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              assert z.read('raw/green.tree').strip()==b'b6677d6aebe5fecf5d61af99d598c4545fcdaeba'
+              assert z.read('raw/green.exit').strip()==b'0'
+              assert z.read('raw/red.exit').strip()==b'101'
+              p=z.read('raw/green.actual.diff')
+              assert hashlib.sha256(p).hexdigest()=='3008acb54961c12b3d5cbae7db9254b36f6ad2fc601bda8e030a85685e75c930'
+              (o/'green.diff').write_bytes(p)
+              (o/'original-request.json').write_bytes(z.read('request/validation-request.json'))
+          PY
+      - name: Apply verified isolated diagnostic and prepare offline dependencies
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          git apply --check --index "$o/green.diff"
+          git apply --index "$o/green.diff"
+          git diff --cached --check
+          test "$(git write-tree)" = b6677d6aebe5fecf5d61af99d598c4545fcdaeba
+          test -z "$(git diff --name-only)"
+          git write-tree > "$o/test-tree.txt"
+          git diff --cached --name-only > "$o/paths.txt"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc +1.95.0 -vV > "$o/rust.txt"
+          cargo +1.95.0 -V > "$o/cargo.txt"
+          cargo +1.95.0 fetch --locked
+      - name: Run remaining D05 tests without changing old assertions
+        working-directory: src
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          run_case() {
+            local name="$1"; shift
+            local rc
+            printf '%q ' "$@" > "$o/$name.command"
+            printf '\n' >> "$o/$name.command"
+            set +e
+            "$@" > "$o/$name.log" 2>&1
+            rc=$?
+            set -e
+            printf '%s\n' "$rc" > "$o/$name.exit"
+            tail -n 40 "$o/$name.log"
+          }
+          common=(timeout --kill-after=10s 480 cargo +1.95.0 test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate)
+          run_case ipc "${common[@]}" --test v0301_ipc_notify -- --nocapture --test-threads=1
+          run_case transition "${common[@]}" --test d05_transition_effect -- --skip strict_attribution_ --nocapture --test-threads=1
+          run_case owner "${common[@]}" --lib control_plane::d05_owner_v0199:: -- --nocapture --test-threads=1
+          test "$(git write-tree)" = b6677d6aebe5fecf5d61af99d598c4545fcdaeba
+          test -z "$(git diff --name-only)"
+          python3 -B - <<'PY'
+          import json,os,re,pathlib
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          r={}
+          for name in ('ipc','transition','owner'):
+              s=(o/(name+'.log')).read_text(errors='replace')
+              rc=int((o/(name+'.exit')).read_text())
+              rows=re.findall(r'test result: (?:ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored',s)
+              r[name]={'exit':rc,'counts':rows,'executed':bool(rows)}
+          (o/'summary.json').write_text(json.dumps(r,indent=2)+'\n')
+          assert all(x['executed'] and x['exit'] in (0,101) for x in r.values()),r
+          # A failing test is retained as a real product diagnostic failure.
+          if any(x['exit']!=0 for x in r.values()):
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r288-d05-remaining-regression
+          path: evidence/
+          if-no-files-found: error
