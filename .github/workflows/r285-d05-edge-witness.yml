@@ -1,0 +1,120 @@
+name: R285 D05 independent lease and send-witness diagnostics
+on:
+  push:
+    branches: ['validation/r285-d05-edge-witness']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  exact-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: lease
+            ref: 5258cfefcb48171308c0eff9a87af5b845613121
+            request: R281-IPC-D05-LEASE-EDGE-DIAGNOSTIC-01
+            tree: 2f52652cda27069d568b5cb297ee4efeaa01aa51
+          - name: witness
+            ref: c654292013b2d6cd760e94337fe68786ef1bf3a2
+            request: R283-IPC-D05-SEND-WITNESS-DIAGNOSTIC-01
+            tree: d7d8a3e6253df240558a6aaa13aa1c4c29fdab6f
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.ref }}
+          path: handoff
+          persist-credentials: false
+      - name: Verify immutable request and input bytes
+        working-directory: src
+        env:
+          PACKAGE: ${{ matrix.request }}
+          HANDOFF_SHA: ${{ matrix.ref }}
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o" "$GITHUB_WORKSPACE/prior"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git -C ../handoff rev-parse HEAD)" = "$HANDOFF_SHA"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" "$HANDOFF_SHA" > "$o/workflow-handoff.txt"
+          cp -r "../handoff/candidates/$PACKAGE" "$o/request"
+          cp ../handoff/schema/validation-request-v3.json "$o/schema.json"
+          test "$(git hash-object "$o/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6
+          python3 -B - <<'PY'
+          import json,jsonschema,hashlib,pathlib,os
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          p=o/'request'
+          def strict(path):
+              def pairs(items):
+                  d={}
+                  for k,v in items:
+                      assert k not in d,k
+                      d[k]=v
+                  return d
+              return json.loads(path.read_bytes(),object_pairs_hook=pairs)
+          r=strict(p/'validation-request.json')
+          jsonschema.Draft202012Validator(strict(o/'schema.json')).validate(r)
+          assert r['request_id']==os.environ['PACKAGE']
+          assert r['task_id']=='Automation_2200c0719acc8191a7c0e6e666e8a1e6'
+          assert r['related_package']=='R281-IPC-V303-D05-EFFECT-CUSTODY-01'
+          assert r['base_sha']==r['head_sha']==r['checkout_sha']=='9feb227e84c753ea39db4c03a7281b69288837a9'
+          assert r['source_tree_sha']=='758bbc700fe913e6c49f2cdd93e72592c895022b'
+          assert r['integrable'] is False and r['production_patch'] is None
+          for item in r['inputs']:
+              f=p/item['path']
+              assert f.is_file() and not f.is_symlink()
+              b=f.read_bytes()
+              assert len(b)==item['bytes'] and hashlib.sha256(b).hexdigest()==item['sha256'],item['path']
+          assert set(str(f.relative_to(p)) for f in (p/'inputs').rglob('*') if f.is_file())==set(x['path'] for x in r['inputs'])
+          PY
+      - name: Retrieve exact earlier artifact and locked dependencies
+        working-directory: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          a="$GITHUB_WORKSPACE/prior/github-actions-artifact-16388844928.zip"
+          curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cyllor/CyxiaOS-integration-private/actions/artifacts/16388844928/zip" -o "$a"
+          printf '%s  %s\n' f2b1151b51d6dea4f7fca57d89b0e3822e97d5365c228871eb19414ca578f9e6 "$a" | sha256sum -c
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo +1.95.0 fetch --locked
+      - name: Execute exact requested bounded host fixture
+        working-directory: src
+        env:
+          EXPECTED_TREE: ${{ matrix.tree }}
+          LIMIT: ${{ matrix.name == 'lease' && '1600' || '550' }}
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          set +e
+          timeout --kill-after=10s "$LIMIT" bash "$o/request/inputs/run.sh" "$o/request" "$GITHUB_WORKSPACE/prior" "$o/raw" 2>&1 | tee "$o/runner.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$o/exit.txt"
+          git rev-parse HEAD > "$o/final-head.txt"
+          git write-tree > "$o/final-tree.txt"
+          git diff --cached --full-index --binary > "$o/final-patch.diff"
+          test "$(cat "$o/final-tree.txt")" = "$EXPECTED_TREE"
+          test -z "$(git diff --name-only)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r285-d05-${{ matrix.name }}
+          path: evidence/
+          if-no-files-found: error
