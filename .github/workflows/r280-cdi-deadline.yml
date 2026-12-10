@@ -1,0 +1,78 @@
+name: R280 CDI deadline custody characterization
+on:
+  push:
+    branches: ['validation/r280-cdi-deadline']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  cdi-deadline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c68f7e75781466e57fdbda864bfd8a9f461742d2
+          path: handoff
+          persist-credentials: false
+      - name: Bind exact request, input and source
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          export REQUEST_DIR="$GITHUB_WORKSPACE/handoff/candidates/R276-FS-V303-CDI-DEADLINE-CUSTODY-VALIDATION-01"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test "$(git -C ../handoff rev-parse HEAD)" = c68f7e75781466e57fdbda864bfd8a9f461742d2
+          test "$(git hash-object "$REQUEST_DIR/validation-request.json")" = 77e38f0723b13ea3c86d5fa88347b1f6c9101a0b
+          test "$(git hash-object "$REQUEST_DIR/inputs/probe.py")" = d7ac8e42c10cd31a997a5099f0e603a29ee681b5
+          test "$(wc -c < "$REQUEST_DIR/inputs/probe.py")" = 9430
+          printf '%s  %s\n' 8e62009f9717c674ba9d4da350bdcaa499c102a07054e2e35b3812d094d0defa "$REQUEST_DIR/inputs/probe.py" | sha256sum -c -
+          test "$(git hash-object ../handoff/schema/validation-request-v3.json)" = bca8176320527ead5ecaac434df77e146c8490d6
+          cp "$REQUEST_DIR/validation-request.json" "$REQUEST_DIR/inputs/probe.py" ../handoff/schema/validation-request-v3.json "$o/"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
+          python3 - <<'PY'
+          import json, pathlib, os, ast
+          import jsonschema
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          req=json.loads((o/'validation-request.json').read_text())
+          schema=json.loads((o/'validation-request-v3.json').read_text())
+          jsonschema.Draft202012Validator(schema).validate(req)
+          assert req['checkout_sha']=='9feb227e84c753ea39db4c03a7281b69288837a9'
+          assert req['source_tree_sha']=='758bbc700fe913e6c49f2cdd93e72592c895022b'
+          assert req['design_sha']=='af39191ee6028e7fddd29835e881681ea7e6ca1f'
+          assert req['integrable'] is False and req['production_patch'] is None
+          ast.parse((o/'probe.py').read_text())
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo fetch --locked
+      - name: Run exact four-case host characterization
+        working-directory: src
+        run: |
+          set -euo pipefail
+          export REQUEST_DIR="$GITHUB_WORKSPACE/handoff/candidates/R276-FS-V303-CDI-DEADLINE-CUSTODY-VALIDATION-01"
+          export OUT="$GITHUB_WORKSPACE/evidence"
+          set +e
+          timeout --kill-after=10s 600 python3 -B "$REQUEST_DIR/inputs/probe.py" --source "$PWD" --output "$OUT/r276-cdi-deadline"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$OUT/outer-exit.txt"
+          cat "$OUT/r276-cdi-deadline/cargo.log" "$OUT/r276-cdi-deadline/result.json" || true
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r280-cdi-deadline-custody
+          path: evidence/
+          if-no-files-found: error
