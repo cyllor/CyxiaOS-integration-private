@@ -1,0 +1,105 @@
+name: R288 D05 strict effect attribution diagnostic
+on:
+  push:
+    branches: ['validation/r288-d05-strict-attribution']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  exact-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1e34b32798256aec611c69b9a4119ca029f36ea9
+          path: handoff
+          persist-credentials: false
+      - name: Verify exact request, source, schema and inputs
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o" "$GITHUB_WORKSPACE/prior"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git -C ../handoff rev-parse HEAD)" = 1e34b32798256aec611c69b9a4119ca029f36ea9
+          test "$(git -C ../handoff rev-parse HEAD^{tree})" = 6fe0713697177d6b5752ede95d57bfe28371a388
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" 1e34b32798256aec611c69b9a4119ca029f36ea9 > "$o/workflow-handoff.txt"
+          cp -r ../handoff/candidates/R285-IPC-D05-STRICT-ATTRIBUTION-01 "$o/request"
+          cp ../handoff/schema/validation-request-v3.json "$o/schema.json"
+          test "$(git hash-object "$o/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git hash-object "$o/request/validation-request.json")" = 54c1745fa8faf0b055627fa6b9d152c3302b2a79
+          test "$(git hash-object "$o/request/inputs/prepare_run.py")" = 5afb6eebe60d1132db6c031d89164758cedfdeee
+          test "$(git hash-object "$o/request/inputs/strict_attribution.rs")" = 29d865576ec2cce99629a1e18299423c9aab7510
+          python3 -B - <<'PY'
+          import json,jsonschema,hashlib,pathlib,os
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          p=o/'request'
+          def strict(path):
+              def pairs(items):
+                  d={}
+                  for k,v in items:
+                      assert k not in d,k
+                      d[k]=v
+                  return d
+              return json.loads(path.read_bytes(),object_pairs_hook=pairs)
+          r=strict(p/'validation-request.json')
+          jsonschema.Draft202012Validator(strict(o/'schema.json')).validate(r)
+          assert r['request_id']=='R285-IPC-D05-STRICT-ATTRIBUTION-01'
+          assert r['task_id']=='Automation_2200c0719acc8191a7c0e6e666e8a1e6'
+          assert r['related_package']=='R281-IPC-V303-D05-EFFECT-CUSTODY-01'
+          assert r['base_sha']==r['head_sha']==r['checkout_sha']=='9feb227e84c753ea39db4c03a7281b69288837a9'
+          assert r['source_tree_sha']=='758bbc700fe913e6c49f2cdd93e72592c895022b'
+          assert r['integrable'] is False and r['production_patch'] is None
+          for item in r['inputs']:
+              f=p/item['path']
+              assert f.is_file() and not f.is_symlink()
+              b=f.read_bytes()
+              assert len(b)==item['bytes'] and hashlib.sha256(b).hexdigest()==item['sha256'],item['path']
+          assert set(str(f.relative_to(p)) for f in (p/'inputs').rglob('*') if f.is_file())==set(x['path'] for x in r['inputs'])
+          PY
+      - name: Retrieve exact earlier artifact and locked dependencies
+        working-directory: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          a="$GITHUB_WORKSPACE/prior/github-actions-artifact-16419102207.zip"
+          curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cyllor/CyxiaOS-integration-private/actions/artifacts/16419102207/zip" -o "$a"
+          printf '%s  %s\n' 0bbefcdb2735aca2a4c8a029ace64f629d30a2b85710385444c0dfba9895e0e9 "$a" | sha256sum -c
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo +1.95.0 fetch --locked
+      - name: Execute exact bounded strict attribution RED and GREEN
+        working-directory: src
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          set +e
+          timeout --kill-after=10s 1100 python3 -B "$o/request/inputs/prepare_run.py" "$GITHUB_WORKSPACE/prior/github-actions-artifact-16419102207.zip" "$o/request/inputs/strict_attribution.rs" "$o/raw" 2>&1 | tee "$o/runner.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$o/exit.txt"
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test -z "$(git status --porcelain --untracked-files=all)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r288-d05-strict-attribution
+          path: evidence/
+          if-no-files-found: error
