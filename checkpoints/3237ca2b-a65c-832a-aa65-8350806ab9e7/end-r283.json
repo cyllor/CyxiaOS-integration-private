@@ -1,0 +1,183 @@
+{
+  "round": "R283",
+  "date": "2026-12-10",
+  "prior_checkpoint": "da7e5f3110428e1a726ec886398f240508fdc91c",
+  "last_stage": "post_merge_CI_independent_audit_exact_base_RED_complete_activation_review",
+  "mainline": {
+    "branch": "work/v0303-unified-integration",
+    "head": "76254672824e88a17ae4ade6b2568ef9d49b6945",
+    "tree": "a46e4dbbde688ed03681a6398f1206e910a73a88",
+    "ledger_blob": "f97b0fbe1b47fa955af40e2b45137e7a3c2bcd5e",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402"
+  },
+  "post_merge": {
+    "run_id": 48540192553,
+    "attempt": 1,
+    "jobs": {
+      "host": 149129992301,
+      "native": 149129991513,
+      "reference": 149131306881,
+      "app_net": 149129992078
+    },
+    "all_success": true,
+    "workspace": [
+      3357,
+      0,
+      1
+    ],
+    "reference_recovery": 6,
+    "a06_register_subcase": "PASS",
+    "full_a06": "NOT_RUN",
+    "artifacts": [
+      16402923086,
+      16402329306,
+      16402179359,
+      16401969278
+    ],
+    "prior_failure_preserved": {
+      "run": 48455906880,
+      "head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+      "root_cause": "UNKNOWN",
+      "same_elf_boot_manifest": true
+    }
+  },
+  "activation": {
+    "decision": "The merged ledger's existing conditional private-candidate grants are now satisfied on the compatible current mainline with exact successful post-merge standard CI. This records adjudication of existing conditions, not a new or competing grant, not L1 product approval, not release/enablement. Preserve original assigned base identities and previous FAIL; no shared contract writes. Recheck before consumption and on HEAD changes.",
+    "preimage_refs": 29,
+    "unique_files": 25,
+    "missing_new_file_confirmed": true,
+    "active_scope_overlap": 0,
+    "predecessor_ancestors_verified": true,
+    "candidate_schema_blob": "89cc8a9acad9a5d8a75c95b41e6387de2e602cc1",
+    "packages": [
+      {
+        "id": "R269-NET-V303-TCP-RETIREMENT-01",
+        "decision": "ACTIVE_PRIVATE_CANDIDATE_SCOPE_ONLY",
+        "red_run": 48531112819,
+        "red": [
+          1,
+          3
+        ],
+        "constraint": "HOLD any work requiring new shared connection/device completion contract; preserve original obligations."
+      },
+      {
+        "id": "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+        "decision": "ACTIVE_PRIVATE_CANDIDATE_SCOPE_ONLY",
+        "red_run": 48551057712,
+        "red_job": 149167877388,
+        "red": [
+          30,
+          3
+        ],
+        "constraint": "29 existing tests plus characterization; characterization not formal semantics."
+      },
+      {
+        "id": "R271-PHYS-V303-COW-ATOMIC-PROMISE-01",
+        "decision": "ACTIVE_PRIVATE_CANDIDATE_SCOPE_ONLY",
+        "red_run": 48551057712,
+        "red_job": 149167877660,
+        "red": [
+          2,
+          8
+        ],
+        "constraint": "Both overflow profiles; four distinct failures, eight failing executions; no new VM/FrameMeta authority."
+      },
+      {
+        "id": "R281-IPC-V303-D05-EFFECT-CUSTODY-01",
+        "decision": "ACTIVE_PRIVATE_CANDIDATE_SCOPE_ONLY",
+        "red_runs": [
+          48510490348,
+          48519918888
+        ],
+        "constraint": "R82 plus predecessor interval; corrected owner internal and cross-ISA/native evidence required. Historical #247 remains main-owned L2. R252/#294 auxiliary scope separate HOLD."
+      }
+    ],
+    "F12": "HOLD_SHARED_CONTRACT_R2_REBIND",
+    "public_changes": 0
+  },
+  "new_validation": {
+    "run_id": 48551057712,
+    "attempt": 1,
+    "workflow_commit": "c98a239982744166e0f2b43b5bf99f10b21e6446",
+    "workflow_blob": "032f21641beb7ce239a6ed813c4626c45ed94772",
+    "checkout": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+    "tree": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+    "futex": {
+      "handoff": "b0b1e1ed2bd4ca1af83cec460ee22dfbcd010c4e",
+      "artifact": 16407198773,
+      "sha256": "581c5e3b2184967e91cf0539329f4a0905d5386153539c1c271d15edac2397a4",
+      "trees": [
+        "64c43c19708b25327d335ac3013a2c40625be232",
+        "d6c885cdb4b22c60a9727a09f27e5f79fa4f12b2"
+      ],
+      "exit_codes": [
+        0,
+        101,
+        101
+      ]
+    },
+    "cow": {
+      "handoff": "627af0c285919a47b147a2b457c92bdc2e47e387",
+      "artifact": 16408034782,
+      "sha256": "cc88c5a2f62259eb3dab851a061c249cee1fb3bf665bc592845c64688b1792a2",
+      "compile_exit": [
+        0,
+        0
+      ],
+      "test_exit": [
+        101,
+        101
+      ]
+    },
+    "proof_class": "HOST_TEST",
+    "product_green": "NOT_RUN"
+  },
+  "pr298": {
+    "head": "8690ce65278720703730df5fcd8197e1c866c87e",
+    "tree": "d1ef155a7e5df82854a5f2b58953e14b0a61d434",
+    "run": 48549030026,
+    "guest_jobs": [
+      8,
+      1
+    ],
+    "independent_artifacts": [
+      16408308151,
+      16408033757,
+      16406988451
+    ],
+    "remaining_failure": "JIT tombstone SECURE_DEGRADED before_linux_retirement",
+    "draft": true,
+    "behind": true
+  },
+  "local_audit": {
+    "exit": [
+      0,
+      0
+    ],
+    "audit_json_sha256": "72aa1595205ba559fb89334b02129028316778ef55fb944e631c70c8bc5fa383",
+    "pr298_json_sha256": "300f8ae5f1792a415ba4726499895bc5d4c75db4eee95a829f505f371203aea0"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "partial_reports": true
+  },
+  "L1_new": 0,
+  "L2_new": 0,
+  "L3_new": 0,
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "No separate START checkpoint written; do not infer completed all historical candidate bytes or Word originals.",
+    "Current #298 results independently audited only changed three native cases, other six status summaries, no product or browser acceptance.",
+    "Latest standard CI successful but intermittent natural FLUSH cause and DMA retention unresolved.",
+    "No new product patch or public PR merge. Exact-base RED only; product GREEN/native checks pending."
+  ]
+}
