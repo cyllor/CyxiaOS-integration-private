@@ -1,0 +1,60 @@
+{
+  "classification": "AUXILIARY_HOST_CURRENT_HELPER_REGULAR_FILE_CUSTODY_NOT_QEMU",
+  "current_commit": "9feb227e84c753ea39db4c03a7281b69288837a9",
+  "current_tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+  "source_blobs": {
+    "native_pipe_probe.py": "5c2ab20c942dc067ced3daddaf683db3c8877092",
+    "os_smoke.py": "6965ce3db8853c20f1269f882eb3d3929dd4462a",
+    "os_signal_restart.py": "2a03b5ce29e532c39458e94492590463a3c1565a"
+  },
+  "historical_uart_identity": [
+    "3991085fcf256259ca4c4f7d80d4f0823df5160a",
+    "6839c2f1b03960aa7f222accb87a67f4058279a8"
+  ],
+  "input_sha256": {
+    "github-actions-artifact-16280532043.zip": "0614bb64e9287beef6ae0b692e6cd1ff854310c2b9ce281d45c8873dba49e173",
+    "github-actions-artifact-16361369047.zip": "7c4db8f8a7140948ace3655422d2e235802c7f4fc4a0cb606e07e88a064228a1"
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "cases": [
+    {
+      "case": "control",
+      "helper_status": "PASS",
+      "helper_exit": 0,
+      "child_exit": -15,
+      "lease_callback_events": [
+        "enter",
+        "exit"
+      ],
+      "stderr_bytes_at_return": 0,
+      "stderr_bytes_after_return": 0,
+      "stderr_sha256_at_return": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256_after_return": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "append_bytes": 0,
+      "result_json_unchanged": true,
+      "descendant_fd2_confirmed": false,
+      "serial_bytes": 18943,
+      "serial_sha256": "31ecfc7971b6bd7b05bf6d8a5806c4f27061a43152cf9242ea23948853cbcdd3"
+    },
+    {
+      "case": "inherited_regular_stderr",
+      "helper_status": "PASS",
+      "helper_exit": 0,
+      "child_exit": -15,
+      "lease_callback_events": [
+        "enter",
+        "exit"
+      ],
+      "stderr_bytes_at_return": 184,
+      "stderr_bytes_after_return": 231,
+      "stderr_sha256_at_return": "d6859a73a3675b54bca430e1cfbbdbbbcb24d43e680240672eb40d9f9b3c5ff3",
+      "stderr_sha256_after_return": "66901c907a3a5e1dd9ebffe20e712662dca7770b8a336379bc2fe18db53b7104",
+      "append_bytes": 47,
+      "result_json_unchanged": true,
+      "descendant_fd2_confirmed": true,
+      "serial_bytes": 18943,
+      "serial_sha256": "31ecfc7971b6bd7b05bf6d8a5806c4f27061a43152cf9242ea23948853cbcdd3"
+    }
+  ],
+  "limits": "Historical real UART replay. Current helper functions extracted from archive; current blob identities separately read from remote. Real pipes, file stderr, child, inherited FD; fake image, QEMU identity, lease callback and disk; test-owned process group and subreaper only. No actual product/QEMU descendant or real lease behavior proven. PASS here is existing helper output, not a formal verdict."
+}
