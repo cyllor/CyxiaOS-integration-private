@@ -1,0 +1,16 @@
+{
+  "round": "R293",
+  "phase": "START_RECOVERY_AFTER_INITIAL_READ",
+  "source_head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+  "source_tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+  "prior_checkpoint": "780e9ecb643c3d9a802e12a4d49f49a854687e40",
+  "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+  "prior_run": {
+    "id": 48658996209,
+    "job": 149554486550,
+    "conclusion": "success",
+    "artifact": 16461872307
+  },
+  "note": "Recovery observation only; no authorization, verdict, or production change."
+}
