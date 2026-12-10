@@ -1,0 +1,101 @@
+{
+  "round": "R292",
+  "phase": "END_BOUNDED_IN_PROGRESS",
+  "date": "2026-12-10 UTC / 2026-12-11 local",
+  "prior_checkpoint": "e2f378848d26fcb93e13f9d2983e4c8459693888",
+  "start_checkpoint": "7f1d4b1819dc9c0bc851658377d2ef4c7e1d8636",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "new_validation": {
+    "branch": "validation/r292-x86-dynamic-unmap",
+    "workflow_commit": "e2af1e8492fb250409681ee059eae3ea708c5f01",
+    "workflow_blob": "25145597ce270b74665ba134ea1cd18ccea3645d",
+    "run": 48658996209,
+    "attempt": 1,
+    "job": 149554486550,
+    "step3": "SUCCESS",
+    "step4": "SUCCESS",
+    "step5": "IN_PROGRESS",
+    "step6": "PENDING",
+    "step7": "PENDING",
+    "test_tree": null,
+    "artifact": null,
+    "exit_code": null,
+    "scope": "isolated BSP CPL3 positive read then unmap and #PF, 1 and 4 CPU exact TLB ACK and paused page-table captures; static pinned backing; no production allocator reclaim, cross-CPU user residency or missing ACK injection",
+    "full_retirement": "NOT_RUN"
+  },
+  "f13_correction": {
+    "historical_run": 48368172303,
+    "job": 148532751193,
+    "artifact": 16316480831,
+    "sha256": "278f472d7625865e9678d17f557f19d5fb51681095a5b31699abc6002b1e5e39",
+    "checkout": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+    "tree": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "pass": 8,
+    "fail": 0,
+    "scope": "historical HOST_TEST only, correction of R291 NOT_RUN, no new run"
+  },
+  "pr298": {
+    "head": "e8752ca323a67eb7bf2bf59b92f6eb5f048ceac9",
+    "base": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "test_commit": "742f175e72efe4b2532d5f4fe9cf4acf171c4f9e",
+    "tree": "ea3e49d26a6c4d21aa04a1ce89de9322c832a54c",
+    "push_run": 48654568771,
+    "pr_run": 48654578507,
+    "native_pass": 15,
+    "native_fail": 5,
+    "decision": "HOLD",
+    "arena_pair": {
+      "push": {
+        "artifact": 16460195697,
+        "sha256": "b6994cc6a5668fee8c6f394cdec1e3839aeaa29aac19633e43715cb3539f3b85",
+        "published": 3,
+        "retired": 0,
+        "terminal": "PANIC_STOP"
+      },
+      "pr": {
+        "artifact": 16459714534,
+        "sha256": "ea7e44375cc09a899031bb61d76f2c2996828df25e988f4133421e05be469d56",
+        "published": 3,
+        "retired": 3
+      },
+      "kernel_equal": true,
+      "qemu_equal": false
+    }
+  },
+  "coordination": {
+    "specialists_queried": 14,
+    "enabled": 15,
+    "full_candidate_queue_closed": false
+  },
+  "new_counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "host_tests": 0,
+    "native_build_job_steps_success": 1,
+    "guest_completed": 0,
+    "private_runs_triggered": 1
+  },
+  "remaining": [
+    "consume exact R292 diagnostic tree, commands, exits, raw pages, UART/QMP and judge from artifact; no duplicate trigger",
+    "#274 full dynamic backing retirement and #250 unique accounting NOT_RUN",
+    "Futex complete production candidate pending; D05 normative batch APPLIED HOLD; TCP shared custody and RX gate HOLD",
+    "Full Word and all candidate bytes and oldest backlog not verified"
+  ],
+  "audit": {
+    "archives": 3,
+    "members": 163,
+    "local_exit": 0
+  }
+}
