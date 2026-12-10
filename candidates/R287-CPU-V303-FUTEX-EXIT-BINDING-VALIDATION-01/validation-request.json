@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R287-CPU-V303-FUTEX-EXIT-BINDING-VALIDATION-01",
+  "task_id": "Automation_c08a1f7cf6ac81919737534f13fc72cd",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "head_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "checkout_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "source_tree_sha": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F02 task generation/exit/wake; F03 mapping generation; LAC 0.3 section 8.4 / LA-T05 (Proposed); F15 exact evidence",
+    "R271 single-file scope: internal mapping and waiter/exit custody only. Current main 474e9f83568b3282eb35ba51d0e1ec1b75082cdc tree 804d2ad261df5c28298a49b54888c6a564f48ce2 CI 48622348746 success. Preserve historical failure 48455906880 and activation HOLD.",
+    "R283 exact-base RED run 48551057712 artifact 16407198773 already covers original 3 failures and 29 existing tests. Do not duplicate that run. R286 four additional safety diagnostics are unexecuted."
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/r286_futex_exit_binding.rs",
+      "bytes": 3769,
+      "sha256": "c647615d191c3a369f41b6b257f6c2215b93211be9a82987a7ebff2ba22d0406"
+    },
+    {
+      "path": "inputs/run_diagnostic.py",
+      "bytes": 3446,
+      "sha256": "27065528e21234fb81cd6dd3f864bd25d25e9e7657f065475b083dc85230f0e7"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "r286-exact-base-exit-binding",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import os,runpy,sys; p=os.path.join(os.environ[\"CYX_INPUT_DIR\"],\"run_diagnostic.py\"); sys.argv=[p,os.getcwd()]; runpy.run_path(p,run_name=\"__main__\")"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test",
+      "features": [
+        "futex-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 660,
+      "assertions": [
+        "Coordinator verify exact base, all four preimages, input bytes, clean isolated checkout, absolute CYX_INPUT_DIR and pinned Rust/Cargo 1.95.0; deduplicate before execution.",
+        "Fixture-only expected test tree 6210b3bf3d18b0459bce572675d0fbfcb9c92e05 independently derived from four source tree objects. Compare actual tree printed by wrapper. No product modification.",
+        "Cross-slot same numeric generation: replacement word remains 77 and new waiter is still parked. Shared backing reuse: replacement word remains 10 and new waiter is still parked.",
+        "Unresolved pending must not acquire later mapping; immediate Fault or unresolved registration accepted for this limited safety check, not frozen errno/retirement semantics.",
+        "Partial robust exit: if first exit fails, retry must not mutate replacement A or complete its new waiter. A successful first exit bypasses retry assertion; this is not proof of full exit semantics.",
+        "Record all four actual test results and raw exit code; distinguish build failure, runtime assertion and timeout. Preserve output and actual tree; wrapper removes fixture; no automatic activation, product verdict or Guest evidence."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
