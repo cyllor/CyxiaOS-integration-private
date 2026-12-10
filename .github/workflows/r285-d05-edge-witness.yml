@@ -1,7 +1,7 @@
-name: R285 D05 independent lease and send-witness diagnostics
+name: R285 D05 adjacent target correction
 on:
   push:
-    branches: ['validation/r285-d05-edge-witness']
+    branches: ['validation/r285-d05-adjacent']
 permissions:
   contents: read
   actions: read
@@ -21,10 +21,6 @@ jobs:
             ref: 5258cfefcb48171308c0eff9a87af5b845613121
             request: R281-IPC-D05-LEASE-EDGE-DIAGNOSTIC-01
             tree: 2f52652cda27069d568b5cb297ee4efeaa01aa51
-          - name: witness
-            ref: c654292013b2d6cd760e94337fe68786ef1bf3a2
-            request: R283-IPC-D05-SEND-WITNESS-DIAGNOSTIC-01
-            tree: d7d8a3e6253df240558a6aaa13aa1c4c29fdab6f
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -93,28 +89,43 @@ jobs:
           printf '%s  %s\n' f2b1151b51d6dea4f7fca57d89b0e3822e97d5365c228871eb19414ca578f9e6 "$a" | sha256sum -c
           rustup toolchain install 1.95.0 --profile minimal --no-self-update
           cargo +1.95.0 fetch --locked
-      - name: Execute exact requested bounded host fixture
+      - name: Execute only previously unrun adjacent targets on exact overlay
         working-directory: src
         env:
           EXPECTED_TREE: ${{ matrix.tree }}
-          LIMIT: ${{ matrix.name == 'lease' && '1600' || '550' }}
         run: |
           set -euo pipefail
           o="$GITHUB_WORKSPACE/evidence"
-          set +e
-          timeout --kill-after=10s "$LIMIT" bash "$o/request/inputs/run.sh" "$o/request" "$GITHUB_WORKSPACE/prior" "$o/raw" 2>&1 | tee "$o/runner.log"
-          rc=${PIPESTATUS[0]}
-          set -e
-          printf '%s\n' "$rc" > "$o/exit.txt"
+          mkdir -p "$o/raw"
+          python3 -B "$o/request/inputs/prepare.py" "$GITHUB_WORKSPACE/prior/github-actions-artifact-16388844928.zip" "$o/request/inputs/lease_edges.rs" "$o/raw/overlay"
+          test "$(git write-tree)" = "$EXPECTED_TREE"
+          rustc +1.95.0 -vV > "$o/raw/rust.txt"
+          cargo +1.95.0 -V > "$o/raw/cargo.txt"
+          result=0
+          run_case() {
+            local name=$1 rc
+            shift
+            printf '%q ' timeout --kill-after=10s 480 "$@" > "$o/raw/$name.command"
+            printf '\n' >> "$o/raw/$name.command"
+            set +e
+            timeout --kill-after=10s 480 "$@" > "$o/raw/$name.log" 2>&1
+            rc=$?
+            set -e
+            printf '%s\n' "$rc" > "$o/raw/$name.exit"
+            cat "$o/raw/$name.log"
+            if [ "$rc" -ne 0 ]; then result=1; fi
+          }
+          run_case prototype cargo +1.95.0 test --locked --offline -p cyxia-prototype --test domain_ipc_grants --test domain_ipc_receive_v3 -- --nocapture --test-threads=1
+          run_case socket cargo +1.95.0 test --locked --offline -p cyxia-posix --features cyxia-kernel-core/v0301-candidate,cyxia-kernel-core/v0302-candidate --test socket_rights -- --nocapture --test-threads=1
           git rev-parse HEAD > "$o/final-head.txt"
           git write-tree > "$o/final-tree.txt"
           git diff --cached --full-index --binary > "$o/final-patch.diff"
           test "$(cat "$o/final-tree.txt")" = "$EXPECTED_TREE"
           test -z "$(git diff --name-only)"
-          exit "$rc"
+          exit "$result"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r285-d05-${{ matrix.name }}
+          name: r285-d05-adjacent-only
           path: evidence/
           if-no-files-found: error
