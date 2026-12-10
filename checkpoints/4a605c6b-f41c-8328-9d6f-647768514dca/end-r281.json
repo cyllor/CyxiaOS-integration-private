@@ -1,0 +1,148 @@
+{
+  "round": "R281",
+  "source": {
+    "repo": "cyllor/CyxiaOS",
+    "branch": "work/v0303-unified-integration",
+    "head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "4e6307f0f83869aa5dee7c31816c9f56186bc805"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "previous_checkpoint": "19cc1071259d2d994df5759fe1090a9d5df8660c",
+  "completed_evidence": [
+    {
+      "package": "R82/R157 D05 predecessor expiry",
+      "run": 48519918888,
+      "attempt": 1,
+      "job": 149059665083,
+      "steps": [
+        6,
+        7
+      ],
+      "workflow": "d9f3a1fc63a168f9ce36ab068c2ec4d993d94f51",
+      "artifact": 16388844928,
+      "bytes": 26128,
+      "sha256": "f2b1151b51d6dea4f7fca57d89b0e3822e97d5365c228871eb19414ca578f9e6",
+      "red_tree": "a22c0058745f51db86f6ac7ead9dae351d81bf79",
+      "guarded_tree": "6388ca84d7b008c82f2207b2fe2a480031faa896",
+      "red": {
+        "pass": 0,
+        "fail": 1,
+        "exit": 101
+      },
+      "green": {
+        "pass": 5,
+        "fail": 0,
+        "exit": 0
+      },
+      "regression": {
+        "pass": 30,
+        "fail": 0,
+        "exit": 0
+      },
+      "guarded_patch_sha256": "27fb39fd6ce7b11ab13f17b18c51b5f93cf7a3bac14716a2f9755be31c629096",
+      "remaining": "corrected Owner unit tests, native/cross-ISA, exact production handoff and activation"
+    },
+    {
+      "package": "R279-NET-R269-EXACT-RED-VALIDATION-01",
+      "handoff": "a005607bfb1d47b1c947bba6e0a81b4da66790e4",
+      "request_blob": "624cd5bc96526d92b0c42b68aa10668774d61e59",
+      "request_sha256": "6e6da30d4b635fe610efba04f99078138d3638e9b6103fbbaa132cd449c98469",
+      "fixture_sha256": "874240a86080d46dd4204b7bbcd9cea3b70987ecc6052c60c50ba55c5c312ce7",
+      "fixture_bytes": 3533,
+      "source": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+      "source_tree": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+      "overlay_tree": "2b22a1cb618286cbbf4c0e57e0d356264619c5c5",
+      "run": 48531112819,
+      "attempt": 1,
+      "job": 149098459333,
+      "step": 5,
+      "workflow": "497313662651f2cb86f1eabf612e89581d3c334f",
+      "artifact": 16398119478,
+      "bytes": 8513,
+      "sha256": "8dd05b9b0f8c042862f46211f897ed987a054c2a1c9cbbb5a62c873b8d1f3af5",
+      "pass": 1,
+      "fail": 3,
+      "exit": 101,
+      "proof": "HOST_TEST",
+      "remaining": "activation HOLD_POST_MERGE_CI; no GREEN; actual native reachability and physical DMA not proven"
+    },
+    {
+      "package": "PR298 SDK failure",
+      "run": 48523645098,
+      "attempt": 1,
+      "job": 149072587051,
+      "step": 4,
+      "source": "062611dd383a933006eb44dd4257f306aba9d2dc",
+      "tree": "0c02f4e670d893cba9be2772bd2f91a9f7d72472",
+      "artifact": 16393132537,
+      "bytes": 72598,
+      "sha256": "1cf6b1149a8c92df4cef0a52b99412712be3e45ca6e17654ef6c0d1c154b7b6a",
+      "tests": 114,
+      "failures": 2,
+      "errors": 7,
+      "first_mismatch": "crates/kernel-core/src/control_plane/pie_image_v0199.rs",
+      "remaining": "draft; full source authority rebind/review needed; do not blindly refresh digests"
+    }
+  ],
+  "dispatch": {
+    "package": "R281-IPC-V303-D05-EFFECT-CUSTODY-01",
+    "pr": 299,
+    "head": "ce4ffde828b6f1b186db1a0d97e8eaa9c6170c7d",
+    "candidate_ledger_blob": "f97b0fbe1b47fa955af40e2b45137e7a3c2bcd5e",
+    "test_commit": "a717496cd7b553dc129ce5829a291b55a880f8e1",
+    "test_tree": "a46e4dbbde688ed03681a6398f1206e910a73a88",
+    "ci_run": 48532129139,
+    "attempt": 1,
+    "status": "IN_PROGRESS_PROPOSED_NOT_ACTIVE",
+    "packages_before": 97,
+    "packages_after": 98,
+    "edges_before": 72,
+    "edges_after": 73,
+    "changed_files": 1,
+    "additions": 83,
+    "deletions": 0,
+    "preimages": 10
+  },
+  "standard_ci": {
+    "run": 48455906880,
+    "conclusion": "FAILURE",
+    "reference_job": 148844939380,
+    "failed_step": 6,
+    "skipped_step": 7
+  },
+  "counts": {
+    "new_remote_diagnostic_runs": 1,
+    "new_standard_pr_runs": 1,
+    "new_host_pass": 1,
+    "new_host_fail": 3,
+    "prior_run_host_pass_rechecked": 35,
+    "prior_run_host_fail_rechecked": 1,
+    "new_guest": 0,
+    "new_l1_merge": 0,
+    "new_l2_merge": 0,
+    "new_l3": 0
+  },
+  "audit": {
+    "local_exit": 0,
+    "script_sha256": "1367660e60387a89842075b27d8af1679503ae4a2503ad72900fa770f0b4a782",
+    "result_sha256": "fa0d4a1ecccd143d3f418f30ea1ac3f443d79ed03a42069340d8e523b281e1c5"
+  },
+  "coordination": {
+    "specialists_read": 14,
+    "enabled": 15,
+    "limitations": "several results truncated; full queue age, all candidate bytes and Word original review incomplete; independent START checkpoint not persisted"
+  },
+  "next": [
+    "read PR299 exact standard CI and maintain activation condition",
+    "R269 actual RED preserved, no production grant before activation",
+    "coordinate #298 exact source binding and all missing coverage; no digest-only bypass",
+    "consume actual storage completion and DMA custody, #274 dynamic retirement, #250 shared accounting, #294 terminal evidence"
+  ]
+}
