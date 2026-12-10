@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R270-PHYS-R271-EXACT-BASE-RED-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "head_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "checkout_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "source_tree_sha": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F03: mapping and COW, checked counts and atomic rejection",
+    "F12: single physical authority; no new native ledger",
+    "LAC LA-T03/LA-T06 Proposed; R270 historical RED run 48444430151 job 148804235548"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R271-PHYS-V303-COW-ATOMIC-PROMISE-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/cow_probe.py",
+      "bytes": 4030,
+      "sha256": "f81cd6fac08564a1ef73dd4ebeb7074f5f3cbdd0e5d6c090fd462841e201d8c1"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "exact-base-cow-on",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/cow_probe.py",
+        ".",
+        "on"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Rust 1.95.0; overflow-checks=on; opt-level=0; edition=2024; independent module",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Exact commit/tree/blob/SHA-256 verified by original wrapper; fixture unchanged from R270.",
+        "Denied fork must return Invalid and entire ledger unchanged.",
+        "share/promise/fork overflowing u64 capacity must return NoMemory without panic or mutation.",
+        "Fresh child exact quota boundary succeeds, unique shared physical occupancy and subsequent atomic rejection.",
+        "Record raw compile/test exit codes and full logs; expected historical baseline 1 pass/4 fail, not a claimed result."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    },
+    {
+      "id": "exact-base-cow-off",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/cow_probe.py",
+        ".",
+        "off"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Rust 1.95.0; overflow-checks=off; opt-level=3; edition=2024; independent module",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 300,
+      "assertions": [
+        "Exact commit/tree/blob/SHA-256 verified by original wrapper; fixture unchanged from R270.",
+        "Denied fork must return Invalid and entire ledger unchanged.",
+        "share/promise/fork overflowing u64 capacity must return NoMemory without panic or mutation.",
+        "Fresh child exact quota boundary succeeds, unique shared physical occupancy and subsequent atomic rejection.",
+        "Record raw compile/test exit codes and full logs; expected historical baseline 1 pass/4 fail, not a claimed result."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
