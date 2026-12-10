@@ -1,0 +1,116 @@
+{
+  "round": "R285",
+  "date": "2026-12-10",
+  "run_id": "474dd67d-3ff8-832c-9175-6befb8fd170b",
+  "phase": "END",
+  "previous_checkpoint": "b9feb886f8a671ff104c036308a9d5a5325add55",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "76254672824e88a17ae4ade6b2568ef9d49b6945",
+    "tree": "a46e4dbbde688ed03681a6398f1206e910a73a88",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "ledger_blob": "f97b0fbe1b47fa955af40e2b45137e7a3c2bcd5e"
+  },
+  "counts": {
+    "new_l1_merges": 0,
+    "new_l2_merges": 0,
+    "new_l3_closures": 0,
+    "new_public_pr": 1,
+    "new_private_workflows": 3,
+    "new_rust_host_pass_executions": 125,
+    "new_rust_assertion_failures": 0,
+    "invalid_cargo_target_invocations": 1,
+    "new_guest_completed_by_coordinator": 0
+  },
+  "cow": {
+    "package": "R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282",
+    "private_commit": "f89d1eb14597e4e7c67d5846dd35a3135dd625ad",
+    "patch_blob": "475b8a8739ca506701a822772f774b1c665911f4",
+    "patch_bytes": 7884,
+    "patch_sha256": "1c138c27290e1a715eb30a46d3be0522b5e67a1258a8de5c3d6b7b7166079be2",
+    "base": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+    "test_tree": "3e48516f71408545aa844898e2c2309502854cc0",
+    "run": 48573686319,
+    "job": 149248300787,
+    "workflow_commit": "2273b4af1bd94ac6bd03a1c118eee97016e71814",
+    "pass": [
+      42,
+      42
+    ],
+    "rustfmt_exit": 0,
+    "artifact": 16418787667,
+    "artifact_sha256": "6799537317d90d12d2f6559c2dac2ede059d46545cf16949303b2754178f6efe",
+    "pr": 300,
+    "public_head": "b35409f4980f830589df93d375e047572a69b6d7",
+    "public_blob": "3fd6d089fa512b283e1e270cf78a973b774075b9",
+    "pr_test_commit": "c93550299feba8d217b6be10d351fe6808f5628e",
+    "pr_test_tree": "e4a1a272a48de189c565fee675cf9b77b08b563c",
+    "standard_ci": 48574348067,
+    "native_builds": "SUCCESS",
+    "chromium_ci": 48574347970,
+    "chromium_failed_job": 149250692336,
+    "chromium_failure": "Native reference changed: crates/kernel-core/src/security/linux_vm.rs; 3 Python errors; source binding must be revalidated, not digest-only bypass",
+    "state": "OPEN_HOLD_SOURCE_BINDING_AND_CI"
+  },
+  "ipc": {
+    "related_package": "R281-IPC-V303-D05-EFFECT-CUSTODY-01",
+    "base": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "original_guarded_tree": "6388ca84d7b008c82f2207b2fe2a480031faa896",
+    "run": 48573902378,
+    "workflow_commit": "44644fe1a081d053ce16cfa454bea115f6303bd0",
+    "lease": {
+      "private_commit": "5258cfefcb48171308c0eff9a87af5b845613121",
+      "tree": "2f52652cda27069d568b5cb297ee4efeaa01aa51",
+      "job": 149249076910,
+      "pass": 5,
+      "adjacent_original_exit": 101,
+      "adjacent_original_error": "no test target named domain_ipc_grants in cyxia-kernel-core",
+      "artifact": 16419466146,
+      "sha256": "d800b2485c0a15838f457d78a08c9b58145f6a21160e5cbac90e2f1fc414b37a",
+      "observed": "BATCH_EFFECT_OBSERVED state=Applied completed_ns=200"
+    },
+    "witness": {
+      "private_commit": "c654292013b2d6cd760e94337fe68786ef1bf3a2",
+      "tree": "d7d8a3e6253df240558a6aaa13aa1c4c29fdab6f",
+      "job": 149249076186,
+      "pass": 2,
+      "artifact": 16419102207,
+      "sha256": "0bbefcdb2735aca2a4c8a029ace64f629d30a2b85710385444c0dfba9895e0e9",
+      "observed": "UNCHANGED_POLICY_RECEIVE_OBSERVED state=Applied completed_ns=23"
+    },
+    "adjacent_correction": {
+      "workflow_commit": "c2592dba459cf556aa951fcded0ee811d6fb7625",
+      "run": 48574763204,
+      "job": 149252177655,
+      "pass": [
+        14,
+        11,
+        9
+      ],
+      "artifact": 16419367326,
+      "sha256": "f476f7edf1726390075871c007eef8a5e374d8335659a82fc87a8d3af97eb726",
+      "state": "SUCCESS",
+      "commands": [
+        "cargo +1.95.0 test --locked --offline -p cyxia-prototype --test domain_ipc_grants --test domain_ipc_receive_v3 -- --nocapture --test-threads=1",
+        "cargo +1.95.0 test --locked --offline -p cyxia-posix --features cyxia-kernel-core/v0301-candidate,cyxia-kernel-core/v0302-candidate --test socket_rights -- --nocapture --test-threads=1"
+      ]
+    },
+    "state": "DIAGNOSTIC_ONLY; reconcile receive completion vs actual policy effect and expiry before production candidate"
+  },
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "no independent START checkpoint",
+    "no formal verdict promotion",
+    "no complete Word re-read or full historical queue age",
+    "PR300 not merged; preserve historical failures",
+    "IPC adjacent corrected job is new invocation, not a repeat of successful lease/witness/owner tests",
+    "no #274 dynamic retirement execution"
+  ]
+}
