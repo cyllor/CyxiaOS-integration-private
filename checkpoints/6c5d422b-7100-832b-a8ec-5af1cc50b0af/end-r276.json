@@ -1,0 +1,132 @@
+{
+  "schema": "cyxdev-run-checkpoint/v1",
+  "round": "R276",
+  "run_id": "6c5d422b-7100-832b-a8ec-5af1cc50b0af",
+  "started_at": "2026-12-10T05:53:46.122850Z",
+  "stage": "END",
+  "previous": {
+    "run_id": "5fc99e7b-9fdc-8320-9762-d5c888e0a381",
+    "commit": "07c0c5f9ff8cb7d91d9652cf9b13743fe60ded6e",
+    "blob": "0e6a46971a780788ceb6e800105ecb998d9e8879"
+  },
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "4e6307f0f83869aa5dee7c31816c9f56186bc805",
+    "work_packages": 97,
+    "dependency_edges": 72,
+    "required_checks": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ],
+    "final_head_unchanged": true
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "experiments": [
+    {
+      "run": 48475713528,
+      "job": 148910638026,
+      "attempt": 1,
+      "step": 5,
+      "workflow": "9fe0d7c37ef6e0cb8bb8e0486f840a2d809811a4",
+      "status": "SUCCESS",
+      "command": "timeout --kill-after=10s 240 python3 -B \"$o/seed_trace.py\" \"$o\" \"$qemu\"",
+      "exit": 0,
+      "artifact": {
+        "id": 16367607502,
+        "bytes": 588345,
+        "members": 35,
+        "sha256": "6200354ec97fc441075e124d81a272baac13a6596c3dcfe205f757d117d03397"
+      },
+      "audit": {
+        "cases": 2,
+        "queue_events": 166,
+        "target_events": 80,
+        "request_cycles": 12,
+        "per_case_pointer_reuse": 4,
+        "raw_qmp_pairs": 8,
+        "checkpoint_ns": [
+          15852825,
+          15550879
+        ],
+        "backend_flush_ns": [
+          1675283,
+          309112
+        ],
+        "old_failed_backend_flush_ns": 296016801,
+        "disk_sha256": "299f18feba04bbc10f4e3be30265359673a1fefe9dfa88e8c374cce8ae0604a0",
+        "old_failed_disk_sha256": "07ada2fa58d2728a52e6da02607df23f71bee2cd81136f1029f16941dbc0b6e7",
+        "old_failed_header_zero": true,
+        "old_failed_other_sectors_identical": true,
+        "kernel_sha256": "04fc48d0d23bd46b8268f82990ed328290789ad0651b0fd4c1774e8a0feb1056",
+        "boot_sha256": "04f670598a90d7412b775afab5f3ed6bdc8177fbb1bada6be32a84c0792ace44",
+        "kernel_boot_equal_old": true,
+        "flush_request_binding": "UNKNOWN",
+        "negative_controls": 18,
+        "old_weak_accept": 18,
+        "strict_reject": 18,
+        "scope": "one synchronous queue per actual case; auxiliary trace integrity, not formal device completion or guest clock proof"
+      }
+    },
+    {
+      "run": 48483594994,
+      "job": 148936936916,
+      "workflow": "1f4beb3fe84569296c982bcbf494f5cb6d79f18b",
+      "blob": "02639edaa962adf56806761c31301a9ac730972a",
+      "branch": "validation/r276-seed-delay",
+      "status": "IN_PROGRESS_STEP4",
+      "scope": "new bounded characterization: first armed NBD FLUSH persisted then delay before reply, 0 and 750ms host delay, preserve exact product source/deadline; guest clock relation UNKNOWN; delayed outcome observed not predetermined PASS; fail if UNKNOWN publishes header/durable within bounded observation; raw wire/ACK identity retained",
+      "guest": "NOT_RUN at last observation",
+      "exit": null
+    }
+  ],
+  "local": {
+    "command": "python /mnt/data/R276/audit.py /mnt/data",
+    "exit": 0,
+    "audit_sha256": "836678898b14bdb99a07fe3a3ca1d44f34b5e851b6d8b7d937ec84d005bec355",
+    "result_sha256": "95eed2a36d4458eec151edde9e2e598d9f86ce0e7f189eef13975d7035fd79ff"
+  },
+  "pr296": {
+    "merged": true,
+    "post_merge_run": 48455906880,
+    "conclusion": "failure",
+    "hold": "HOLD_POST_MERGE_CI",
+    "preimages_match": 17,
+    "preimages_total": 17
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "notes": "13 latest completed; static model latest run in progress, consume prior completed report only; IPC new regular-file stderr custody counterexample reported but full new input not independently obtained; R111 index read, fragments not reassembled. Some reports truncated."
+  },
+  "counts": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "new_runs": 1,
+    "new_product_host_tests": 0,
+    "completed_prior_guest_cases": 2,
+    "new_local_auxiliary_negative_controls": 18,
+    "new_activated_packages": 0
+  },
+  "limits": [
+    "not all Word originals or full specialist candidate queue obtained",
+    "no separate START persisted",
+    "new diagnostic not standard CI",
+    "no native dynamic x86 retirement or #250 unique accounting proof"
+  ],
+  "next": [
+    "consume 48483594994 raw NBD request/ack, UART and disk; separate host delay from guest timing",
+    "preserve 48455906880 failure and activation hold",
+    "coordinate IPC terminal evidence and R2 rebinding",
+    "continue #274 dynamic retirement and #250 budget custody"
+  ]
+}
