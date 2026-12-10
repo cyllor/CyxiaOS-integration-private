@@ -1,0 +1,117 @@
+{
+  "round": "R293",
+  "phase": "END_BOUNDED",
+  "date": "2026-12-11",
+  "prior_checkpoint": "780e9ecb643c3d9a802e12a4d49f49a854687e40",
+  "start_checkpoint": "6327133b61e97f2cccf4a35329252b5654edce1c",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "x86": {
+    "run": 48658996209,
+    "attempt": 1,
+    "job": 149554486550,
+    "workflow_commit": "e2af1e8492fb250409681ee059eae3ea708c5f01",
+    "test_tree": "10dec653c856a7a5736e44193002e608c521c075",
+    "artifact": 16461872307,
+    "sha256": "6d8395e616da284efe5a292802c54f574bfe5357480d17badc8e60b23884db4e",
+    "driver_exit": 0,
+    "qemu_exit": [
+      33,
+      33
+    ],
+    "guest_pass": 2,
+    "scope": "BSP CPL3 access then exact unmap, PTE 0, PF error 4, online ACK epoch 2, 1 and 4 CPUs; all CR3 kernel at captures; 4 changed bytes in target PTE only; pinned backing. No full multi-resident, missing ACK, DMA or allocator retirement proof.",
+    "full_retirement": "NOT_RUN"
+  },
+  "ipc": {
+    "request": "R291-IPC-D05-BATCH-CANCEL-CUSTODY-01",
+    "handoff": "a41357fd837444b36f9ef2e124c070961981796f",
+    "request_sha256": "df284e08ad69ce85a7b46fa66985ae1e3bc72f3f7eb518651939ad73792dfff0",
+    "preimages": "10/10 current match; new file absent",
+    "workflow_commit": "98aac34c29bddac4ba034e89478a89349df89c15",
+    "workflow_blob": "2eb007afb1e1a8b0083abf8f085b0f95aeb12e06",
+    "run": 48669062157,
+    "attempt": 1,
+    "job": 149589889407,
+    "step": 6,
+    "artifact": 16465867232,
+    "sha256": "2a5adb1dad4bbf9cd9df74b348d8f85477642e861fc94d06a9fc539dc5c2814f",
+    "base": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "base_tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "test_tree": "1b832e600fbc263b8a2660005ddbfc94c0bf1177",
+    "pass": 2,
+    "fail": 0,
+    "exit": 0,
+    "patch_sha256": "8ee8a9d3b5ea2e9a7b439d046d5e52d15d9f6e2babd4153ad757ce660cb6b613",
+    "decision": "HOST_CANCEL_CUSTODY_MOCK_PROOF_ONLY; normative batch APPLIED HOLD; original Owner FAIL retained; production no-effect authority NOT_RUN"
+  },
+  "pr298": {
+    "head": "f5bcb953cf839be670e2fd1212312876209a1231",
+    "merge_test_commit": "8065214010d577f500892433f2f34309f9b5e5c2",
+    "tree": "fafff579b3be4117c1891f51f6df4f85977654cd",
+    "push_run": 48665908326,
+    "pr_run": 48665915494,
+    "native_pass": 19,
+    "native_fail": 1,
+    "arena_pair": {
+      "push": {
+        "artifact": 16465417436,
+        "sha256": "c98e1b868847e3f640393c53f150fefccea8f0f25f00829847a38db1070361b4",
+        "published": 3,
+        "retired": 3
+      },
+      "pr": {
+        "artifact": 16466231025,
+        "sha256": "fe82b52c7462da5b6484bd56deccd3993bcf12dc87b7fd02c1ee23a7e834f6b9",
+        "published": 2,
+        "retired": 0,
+        "admission_stage": "arena_root_prepare",
+        "request_id": 3,
+        "error_domain": 4,
+        "raw_error": 5,
+        "terminal_capture": "QMP capture deadline",
+        "diagnostic_actual_ns": 2508827,
+        "reserved_ns": 2000000
+      },
+      "kernel_equal": true,
+      "catalog_equal": 18,
+      "qemu_equal": false
+    },
+    "decision": "HOLD"
+  },
+  "coordination": {
+    "specialists_queried": 14,
+    "enabled": 15,
+    "fs": "cold-start orphan payload new admission diagnostic local proposal only; no immutable handoff; eligible for review as bounded private non-integrable experiment on disposable disks once full bytes are handed off; no production authority change",
+    "futex": "seven RED; complete candidate absent from consumed reports",
+    "tcp": "shared contracts HOLD",
+    "f12": "HOLD"
+  },
+  "new_counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "private_runs_triggered": 1,
+    "host_tests": 2,
+    "host_pass": 2,
+    "guest_completed_from_prior_run": 2,
+    "guest_new_trigger": 0,
+    "archives_new": 4,
+    "archive_members": 213,
+    "local_audits_completed": 3
+  },
+  "remaining": [
+    "#274 multi-residency/missing ACK and FrameMeta actual reclaim NOT_RUN; #250 unified metering NOT_RUN",
+    "Full Word and full candidate queue, age not closed",
+    "Preserve all historical failure and original evidence; no formal gate change"
+  ]
+}
