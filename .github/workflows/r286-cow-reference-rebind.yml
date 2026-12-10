@@ -1,0 +1,189 @@
+name: R286 COW reference closure diagnostic
+on:
+  push:
+    branches: ['validation/r286-cow-reference-rebind']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  exact-rebind:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 76254672824e88a17ae4ade6b2568ef9d49b6945
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: c93550299feba8d217b6be10d351fe6808f5628e
+          path: src
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact source change and finite capacity before candidate-only rebind
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = c93550299feba8d217b6be10d351fe6808f5628e
+          test "$(git rev-parse HEAD^{tree})" = e4a1a272a48de189c565fee675cf9b77b08b563c
+          test "$(git -C ../base rev-parse HEAD)" = 76254672824e88a17ae4ade6b2568ef9d49b6945
+          test "$(git -C ../base rev-parse HEAD^{tree})" = a46e4dbbde688ed03681a6398f1206e910a73a88
+          test "$(git diff --name-only 76254672824e88a17ae4ade6b2568ef9d49b6945 HEAD)" = crates/kernel-core/src/security/linux_vm.rs
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
+          git diff --binary 76254672824e88a17ae4ade6b2568ef9d49b6945 HEAD > "$o/original-cow.diff"
+          PYTHONPATH=. python3 -B - <<'PY'
+          import copy, hashlib, json, os, pathlib, subprocess
+          from tools import chromium_va_layout as layout, chromium_port as port
+          root=pathlib.Path.cwd()
+          base=root.parent/'base'
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def read(p):
+              def pairs(items):
+                  out={}
+                  for k,v in items:
+                      assert k not in out,k
+                      out[k]=v
+                  return out
+              return json.loads(p.read_bytes(),object_pairs_hook=pairs)
+          def write(p,v): p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          cow='crates/kernel-core/src/security/linux_vm.rs'
+          profile='ports/chromium/sandbox_profiles.json'
+          lock='ports/chromium/upstream.lock.json'
+          bindings='ports/chromium/profile_binding_candidates.json'
+          cap='ports/chromium/vm_capacity.json'
+          paths=[profile,lock,bindings,cap]
+          for p in paths: assert (root/p).read_bytes()==(base/p).read_bytes(),p
+          original=read(root/profile)
+          new=copy.deepcopy(original)
+          refs=new['reference_backend']['source_evidence']
+          assert len(refs)==len(layout.REFERENCE_SOURCES)
+          assert {x['path'] for x in refs}==layout.REFERENCE_SOURCES
+          changed=[]
+          checks=[]
+          for x in refs:
+              p=x['path']
+              before,after=digest(base/p),digest(root/p)
+              assert before==x['sha256'],p
+              checks.append({'path':p,'base_sha256':before,'candidate_sha256':after})
+              if before!=after:
+                  assert p==cow
+                  changed.append(p)
+                  x['sha256']=after
+                  x['drift_reason']='R286 COW atomic admission and checked totals; isolated reference-closure candidate. Existing capacity limits, source configuration status and all runtime/formal gates unchanged.'
+          assert changed==[cow]
+          assert original['profiles']==new['profiles']
+          assert original['bounded_vm_capacity']==new['bounded_vm_capacity']
+          assert original['reference_backend']['current_backend']==new['reference_backend']['current_backend']
+          assert original['evidence_scope']==new['evidence_scope']
+          capacity=read(root/cap)
+          assert digest(root/cap)==original['bounded_vm_capacity']['sha256']
+          observed=layout.evaluate_capacity(capacity)
+          assert observed['status']=='BLOCKED_RUNTIME_BINDING' and not observed['native_ready']
+          assert observed['browser_workload_capacity']=='UNBOUND'
+          bounded=layout.evaluate_capacity(capacity,hardware_pool_pages=256,actual_metadata_bytes=48*1024)
+          assert bounded['status']=='BOUNDED_CAPACITY_VALID' and not bounded['native_ready']
+          assert bounded['ordinary_receipts']==48 and bounded['completion_receipts']==16
+          old_profile=digest(root/profile)
+          old_lock=digest(root/lock)
+          old_cow=digest(base/cow)
+          l=read(root/lock)
+          assert l['sandbox_profiles']['sha256']==old_profile
+          write(root/profile,new)
+          l['sandbox_profiles']['sha256']=digest(root/profile)
+          write(root/lock,l)
+          b=read(root/bindings)
+          updates=[]
+          def walk(x,path='$'):
+              if isinstance(x,dict):
+                  p=x.get('path')
+                  if isinstance(p,str) and p in (profile,lock):
+                      assert x.get('sha256')=={profile:old_profile,lock:old_lock}[p],path
+                      x['sha256']=digest(root/p)
+                      updates.append({'json_path':path,'path':p})
+                  for k,v in x.items(): walk(v,path+'.'+k)
+              elif isinstance(x,list):
+                  for i,v in enumerate(x): walk(v,path+'.'+str(i))
+          walk(b)
+          assert len(updates)==16,updates
+          write(root/bindings,b)
+          # Verify strict current source checks; never relax checker or change limits.
+          contract=port.load_contract()
+          verified=layout.load_profiles(contract)
+          assert verified==new
+          from tools import chromium_profile_bindings as pb
+          report=pb.build_report(root,root/bindings)
+          assert report['runtime_validation']=='NOT_RUN' and report['gate_claims']=='NONE'
+          # Negative source mutation must still be rejected; restore exact bytes.
+          p=root/cow
+          saved=p.read_bytes()
+          try:
+              p.write_bytes(saved+b'\n// R286 negative freshness control\n')
+              try:
+                  layout.load_profiles(contract)
+              except layout.LayoutError as e:
+                  assert str(e)=='Native reference changed: '+cow,str(e)
+              else:
+                  raise AssertionError('source freshness check accepted mutated bytes')
+          finally:
+              p.write_bytes(saved)
+          assert layout.load_profiles(contract)==new
+          stale={}
+          for name,sha in [('cow',old_cow),('profile',old_profile),('lock',old_lock)]:
+              r=subprocess.run(['git','grep','-l','-F',sha],capture_output=True,text=True)
+              assert r.returncode in (0,1)
+              stale[name]=r.stdout.splitlines()
+          (o/'reference-audit.json').write_text(json.dumps({'reference_checks':checks,'changed':changed,'updated_structured_refs':updates,'old_digests':{'cow':old_cow,'profile':old_profile,'lock':old_lock},'new_digests':{p:digest(root/p) for p in [cow,profile,lock,bindings]},'remaining_old_digest_paths':stale,'unbound_capacity':observed,'bounded_fixture_capacity':bounded,'profile_report':report,'negative_freshness_rejected':True},indent=2))
+          PY
+          git add ports/chromium/sandbox_profiles.json ports/chromium/upstream.lock.json ports/chromium/profile_binding_candidates.json
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+          git diff --cached --check
+          git diff --cached --binary > "$o/rebind-candidate.diff"
+          git write-tree > "$o/test-tree.txt"
+      - name: Run exact host capacity and source closure tests
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --component rustfmt
+          rustc -vV > "$o/rustc.txt"
+          export RUSTC="$(rustup which rustc)"
+          export PYTHONPATH=tools:tests/host:.
+          python3 -B - <<'PY'
+          import json, os, pathlib, subprocess
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          groups={
+            'source':['tests.host.test_chromium_port','tests.host.test_chromium_va_layout','tests.host.test_chromium_compile_receipt','tools.test_v19_native_security_source'],
+            'bindings':['tests.host.test_chromium_binding_freshness','tests.host.test_chromium_profile_bindings'],
+            'capacity':['tests.host.test_chromium_browser_vm','tests.host.test_chromium_linux_vm','tests.host.test_chromium_vm_capacity','tests.host.test_process_vm_owner','tests.host.test_mapped_backing','tests.host.test_mapped_backing_native','tests.host.test_mapped_backing_linux'],
+            'native-host-seams':['tests.host.test_chromium_native_vm','tests.host.test_chromium_page_tables','tests.host.test_chromium_window_maintenance']
+          }
+          rows=[]
+          for name,mods in groups.items():
+              argv=['python3','-B','-m','unittest','-v',*mods]
+              with (o/(name+'.log')).open('wb') as log:
+                  try: rc=subprocess.run(argv,stdout=log,stderr=subprocess.STDOUT,timeout=240).returncode
+                  except subprocess.TimeoutExpired: rc=None
+              print(name,rc,flush=True)
+              print((o/(name+'.log')).read_text(errors='replace')[-7000:],flush=True)
+              rows.append({'group':name,'argv':argv,'exit_code':rc})
+              (o/'results.json').write_text(json.dumps(rows,indent=2))
+          assert all(x['exit_code']==0 for x in rows)
+          PY
+          test "$(git write-tree)" = "$(cat "$o/test-tree.txt")"
+          test -z "$(git diff --name-only)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r286-cow-reference-closure
+          path: evidence/
+          if-no-files-found: error
