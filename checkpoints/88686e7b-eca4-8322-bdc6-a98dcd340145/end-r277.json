@@ -1,0 +1,115 @@
+{
+  "round": "R277",
+  "date": "2026-12-10",
+  "run_id": "88686e7b-eca4-8322-bdc6-a98dcd340145",
+  "previous_run": "6c5d422b-7100-832b-a8ec-5af1cc50b0af",
+  "stage": "END",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "4e6307f0f83869aa5dee7c31816c9f56186bc805",
+    "workflow_blob": "e3da660283f117fbef278949583a991041f85023"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "partial_truncation": true
+  },
+  "evidence": [
+    {
+      "run": 48483594994,
+      "attempt": 1,
+      "job": 148936936916,
+      "step": 5,
+      "exit": 1,
+      "workflow": "1f4beb3fe84569296c982bcbf494f5cb6d79f18b",
+      "artifact": 16371227432,
+      "bytes": 563614,
+      "sha256": "fb9681b8497f0e0b8dc52d0605a63fedea424f8ff6737bc83982c64f19a33fa4",
+      "classification": "RUNTIME_QEMU diagnostic only",
+      "control": "DURABLE",
+      "delay": "UNKNOWN_STOP_TIMEOUT; no header; post-terminal observation incomplete",
+      "persist_to_reply_ns": 750102831,
+      "request_to_ack_ns": 750577303,
+      "requests": 18,
+      "acks": 16,
+      "reconstructed_disks": 2,
+      "internal_hashes": 22,
+      "old_disk_exact_match": "R273-reference-failure.zip:cdcf/x86-off/media-cut/committed.raw",
+      "guest_clock_relation": "UNKNOWN",
+      "dma_retirement": "NOT_PROVEN"
+    },
+    {
+      "run": 48491564741,
+      "job": 148963464187,
+      "step": 6,
+      "exit": 0,
+      "workflow": "0718dd5d0ee9b64122b337c0b00bb22e8f459039",
+      "artifact": 16375605481,
+      "bytes": 29703,
+      "sha256": "654ea678617b06be6528309f388d06b2fd6fe3cae209f801fec2f2508250a515",
+      "request": "R275-IPC-REGULAR-STDERR-CUSTODY-01",
+      "handoff": "7ec86867755e82721beb05442a5d72350ab5bb78",
+      "classification": "AUXILIARY_HOST_CURRENT_HELPER_REGULAR_FILE_CUSTODY_NOT_QEMU",
+      "control_append": 0,
+      "descendant_append": 47,
+      "helper_exit": 0,
+      "child_exit": -15,
+      "result_unchanged": true,
+      "verdict": "counterexample confirmed; #294 HOLD"
+    }
+  ],
+  "inflight": {
+    "run": 48491429979,
+    "job": 148963008886,
+    "workflow": "eb74eb77bcbe236e4be5232ccb024dacd4898915",
+    "blob": "3ff07c8539cead0602a122146a500299a52097eb",
+    "status": "in_progress",
+    "step": 4,
+    "guest": "NOT_RUN at last observation",
+    "scope": "distinct observer; no production timeout changes"
+  },
+  "activation": {
+    "standard_run": 48455906880,
+    "reference_job": 148844939380,
+    "status": "FAILURE",
+    "packages": [
+      "R269-NET-V303-TCP-RETIREMENT-01",
+      "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+      "R271-PHYS-V303-COW-ATOMIC-PROMISE-01"
+    ],
+    "decision": "HOLD_POST_MERGE_CI"
+  },
+  "counts": {
+    "new_l1": 0,
+    "new_l2": 0,
+    "new_l3": 0,
+    "new_actions": 2,
+    "completed_new_auxiliary_cases": 2,
+    "completed_previous_guest_cases": 2,
+    "new_product_rust": 0,
+    "new_guest_completed": 0
+  },
+  "limitations": [
+    "No complete design Word or full candidate queue age audit",
+    "No separate START checkpoint",
+    "No direct guest clock or DMA retirement evidence",
+    "New observer self-test not yet executed at last observation",
+    "No formal gate updates"
+  ],
+  "next": [
+    "consume run 48491429979 without duplicate trigger",
+    "separate storage stop-timeout vs read-only rebind; bind guest time and DMA custody",
+    "resolve standard CI failure before package activation",
+    "integrate IPC terminal custody correction after proper rebind",
+    "continue #274 dynamic and #250 accounting work"
+  ]
+}
