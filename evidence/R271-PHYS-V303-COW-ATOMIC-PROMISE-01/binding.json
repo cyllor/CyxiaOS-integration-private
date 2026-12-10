@@ -1,0 +1,79 @@
+{
+  "package_id": "R271-PHYS-V303-COW-ATOMIC-PROMISE-01",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "checkpoint": "55c9d966af9a3816c14044a27efb32b7d8a942ca",
+  "base_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "base_tree": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+  "current_head": "76254672824e88a17ae4ade6b2568ef9d49b6945",
+  "current_tree": "a46e4dbbde688ed03681a6398f1206e910a73a88",
+  "candidate_commit": null,
+  "candidate_tree": "a05569a34f94ccf2e7ea8f01b7e782ef63817a0f",
+  "candidate_blob": "3651680e65765ce5af354d6b9e577274c4c558e2",
+  "candidate_source_sha256": "7e8fc196e6726fa9d4f8779a73a0e6670b25e6fd181b3c411d5955d8e2fc522a",
+  "tree_reconstruction": [
+    {
+      "segment": "linux_vm.rs",
+      "old": "30baae18cb6a46f879040b6760c3d920f890400f",
+      "new": "e41bd7bcbc566f80a4527cfbc6287e7b916b2064"
+    },
+    {
+      "segment": "security",
+      "old": "31d73306991b6f0419cc83a72eed6a6b00025f99",
+      "new": "76b97095c4da380782c8a2cc41680d350669a4aa"
+    },
+    {
+      "segment": "src",
+      "old": "f3deb60e6ea7129f54a954273631ef1c27f7b209",
+      "new": "52f557a2becb0f375f4db046d54ce6baa6e117d3"
+    },
+    {
+      "segment": "kernel-core",
+      "old": "f1e0b8d2d773633a3a347a06ae894f7c643b7e4a",
+      "new": "380d79c474028ad14f259e065f94ef3a37a79559"
+    },
+    {
+      "segment": "crates",
+      "old": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+      "new": "a05569a34f94ccf2e7ea8f01b7e782ef63817a0f"
+    }
+  ],
+  "design_refs": "F03 shared unique physical accounting, checked counts, F12 unique authority, LAC LA-T03/LA-T06 Proposed; existing CowPromises only.",
+  "patch_bytes": 7765,
+  "patch_sha256": "1030fd34ecbbd1af6ea132febde50189e9698568c4e2e8a8cac3ee85f5fe7f76",
+  "evidence": {
+    "run_id": 48551057712,
+    "job_id": 149167877660,
+    "attempt": 1,
+    "step": 5,
+    "artifact_id": 16408034782,
+    "artifact_sha256": "cc88c5a2f62259eb3dab851a061c249cee1fb3bf665bc592845c64688b1792a2",
+    "raw_job_log_bytes": 45629,
+    "raw_job_log_sha256": "17ec56f764e3424845fc58ff78c97875d10a1ab44314a09fd8716901707e925b",
+    "compile_exit": [
+      0,
+      0
+    ],
+    "test_exit": [
+      101,
+      101
+    ],
+    "tests_passed": 2,
+    "tests_failed": 8
+  },
+  "candidate_test_state": "NOT_RUN",
+  "commands": [
+    "git checkout --detach 91d2883bf7551dc92e82d233546441c47eed5c8e",
+    "git apply --index /absolute/path/patch.diff",
+    "git write-tree",
+    "python3 -B evidence/R271-PHYS-V303-COW-ATOMIC-PROMISE-01/green_probe.py CHECKOUT on",
+    "python3 -B evidence/R271-PHYS-V303-COW-ATOMIC-PROMISE-01/green_probe.py CHECKOUT off"
+  ],
+  "target": "x86_64-unknown-linux-gnu",
+  "profiles": [
+    "overflow-checks=on opt-level=0",
+    "overflow-checks=off opt-level=3"
+  ],
+  "expected": "Original five r260 assertions and 32 existing module tests plus five new tests: 42 passed per profile, no failed. Verify normal workspace and native builds separately with main coordinator.",
+  "native_guest_hardware": "NOT_RUN",
+  "decision": "Identical existing child promises are idempotent and consume no additional quota or slot; differing child promise is rejected. All mutations staged, whole table published after quota and slot check. No new VM/FrameMeta/ABI authority. #298 draft touches Cargo dependency, recheck if merged."
+}
