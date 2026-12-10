@@ -1,0 +1,160 @@
+{
+  "schema": "cyxdev-run-checkpoint/v1",
+  "round": "R275",
+  "run_id": "5fc99e7b-9fdc-8320-9762-d5c888e0a381",
+  "started_at": "2026-12-10T04:53:06.111694Z",
+  "stage": "END",
+  "previous": {
+    "run_id": "bb5bef07-d160-8329-97c2-20de79ed5e2a",
+    "commit": "ffaab260c2bfcbb8c44a8de2b0f615526d53ddef",
+    "blob": "59320f19037184ff519623246793bd5aab2b9824"
+  },
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "4e6307f0f83869aa5dee7c31816c9f56186bc805",
+    "work_packages": 97,
+    "required_checks": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ]
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "experiments": [
+    {
+      "run": 48468558473,
+      "job": 148886715187,
+      "attempt": 1,
+      "step": 5,
+      "workflow": "c69ff9dd92f82738a85400e85998dff427a5f081",
+      "status": "CAPTURED",
+      "artifact": {
+        "id": 16364652024,
+        "bytes": 1391520,
+        "members": 1061,
+        "sha256": "5f81dbd48af79319b908691198f733bbad6b877b445177d3fcfb78717dff87a8"
+      },
+      "audit": {
+        "pages": 519,
+        "bytes": 2125824,
+        "stable_readbacks": 519,
+        "roots": [
+          "0x9cf000"
+        ],
+        "cpus": 4,
+        "qmp_pairs": 1057,
+        "leaves": 262645,
+        "writable_executable_leaves": 0,
+        "user_leaves": 0,
+        "table_permission_exceptions": 0,
+        "low_aliases": [
+          "0x7000 RO/X and high RO/NX",
+          "0x8000 RW/NX low and high"
+        ],
+        "dynamic_retirement": "NOT_RUN",
+        "scope": "one paused reference guest, active roots only, not TLB or dynamic retirement proof"
+      }
+    },
+    {
+      "run": 48468358504,
+      "job": 148886036191,
+      "attempt": 1,
+      "step": 5,
+      "status": "PREFLIGHT_FAIL",
+      "exit": 1,
+      "reason": "IndentationError line 60, both planned Guest NOT_RUN; build success",
+      "artifact": {
+        "id": 16365241081,
+        "bytes": 571023,
+        "members": 20,
+        "sha256": "098ad2eac17618b62fb5ac03ffe1e23cc39dfafbfa689370d8ec99b236582283"
+      }
+    },
+    {
+      "run": 48475713528,
+      "job": 148910638026,
+      "workflow": "9fe0d7c37ef6e0cb8bb8e0486f840a2d809811a4",
+      "blob": "d701d7efcbddbd1667e03e8319d98568f75ce13b",
+      "status": "IN_PROGRESS_STEP4",
+      "scope": "fix indentation; require exactly two results and QEMU exit 0 in final aggregate; AST preflight; preserve deadlines and device semantics",
+      "local_syntax": "PASS",
+      "aggregate_controls": 7,
+      "guest": "NOT_RUN at last observation"
+    },
+    {
+      "run": 48368172303,
+      "job": 148532751193,
+      "attempt": 1,
+      "step": 6,
+      "status": "HISTORICAL_HOST_PASS",
+      "request": "F13-R260-70184F38-LAC-FEATURE-HOST-01",
+      "request_blob": "051e361642b71a64a38c88e5fc63cd51ff32282a",
+      "checkout": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+      "tree": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+      "passed": 8,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "artifact": {
+        "id": 16316480831,
+        "bytes": 6967,
+        "members": 17,
+        "sha256": "278f472d7625865e9678d17f557f19d5fb51681095a5b31699abc6002b1e5e39"
+      },
+      "current_tree_pass": false,
+      "scope": "historical request executed; four direct files match current blobs; no native authority/revocation proof"
+    }
+  ],
+  "local": {
+    "audit_sha256": "62f8399449e3b5a390305367c7dbd1c013a77c6dceaa2b283994d93bd36cbd5f",
+    "result_sha256": "ce5f6a48ac16482dc018b5d0b7fdaa3a10393691476cdcb7b229a59a79eebaed",
+    "fixed_script_sha256": "35f1b4231d0764e4f94726f2b937b90c3192afe111eeb23478b9572267046643",
+    "exit": 0
+  },
+  "pr296": {
+    "merged": true,
+    "post_merge_run": 48455906880,
+    "conclusion": "failure",
+    "hold": "HOLD_POST_MERGE_CI"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "all_latest_completed": true,
+    "notes": "IPC reports new stdout/stderr inherited-FD custody defects; network reports device-token propagation gap; not independently reproduced in this round. Some reports truncated."
+  },
+  "counts": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "new_actions": 1,
+    "new_guest_completed": 0,
+    "prior_guest_capture_reverified": 1,
+    "historical_host_pass_recovered": 8,
+    "postmerge_activation": 0
+  },
+  "remaining": [
+    "consume 48475713528 actual trace, no duplicate trigger",
+    "restore F13 historical receipt mapping, require current exact-tree tests if claiming current PASS",
+    "x86 dynamic AP revoke, stale TLB, generation ACK, final reclaim remain NOT_RUN",
+    "IPC terminal drain and F12 shared contracts; #250, #294, #295 still open",
+    "full candidate queue, Word design originals and standalone START checkpoint incomplete"
+  ],
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  }
+}
