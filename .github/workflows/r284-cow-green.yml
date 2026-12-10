@@ -1,7 +1,7 @@
-name: R284 COW exact candidate GREEN
+name: R285 COW formatting successor exact GREEN
 on:
   push:
-    branches: ['validation/r284-cow-green']
+    branches: ['validation/r285-cow-format']
 permissions:
   contents: read
 env:
@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 1e3ae8518032a90efe49f836e08a6024724968d2
+          ref: f89d1eb14597e4e7c67d5846dd35a3135dd625ad
           path: handoff
           persist-credentials: false
       - name: Verify exact manifest, full bytes, authority preimages and staged tree
@@ -33,12 +33,12 @@ jobs:
           test "$(git rev-parse HEAD)" = 91d2883bf7551dc92e82d233546441c47eed5c8e
           test "$(git rev-parse HEAD^{tree})" = 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44
           test -z "$(git status --porcelain --untracked-files=all)"
-          test "$(git -C ../handoff rev-parse HEAD)" = 1e3ae8518032a90efe49f836e08a6024724968d2
+          test "$(git -C ../handoff rev-parse HEAD)" = f89d1eb14597e4e7c67d5846dd35a3135dd625ad
           git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
           printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
-          pkg=R271-PHYS-V303-COW-ATOMIC-PROMISE-01
+          pkg=R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282
           cp "../handoff/candidates/$pkg/"{manifest.json,patch.diff} "$o/"
-          cp "../handoff/evidence/$pkg/"{binding.json,cow_probe.py,green_probe.py,red-job.log} "$o/"
+          cp "../handoff/evidence/$pkg/"{binding.json,cow_probe.py,green_probe.py,red-job.log,r284-job.log} "$o/"
           cp ../handoff/schema/candidate-v4.json "$o/schema.json"
           python3 -B - <<'PY'
           import json, pathlib, hashlib, os, subprocess, jsonschema
@@ -54,16 +54,16 @@ jobs:
           m=strict(o/'manifest.json')
           b=strict(o/'binding.json')
           jsonschema.Draft202012Validator(strict(o/'schema.json')).validate(m)
-          assert m['package_id']=='R271-PHYS-V303-COW-ATOMIC-PROMISE-01'
+          assert m['package_id']=='R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282'
           assert m['base_sha']==b['base_sha']=='91d2883bf7551dc92e82d233546441c47eed5c8e'
           assert m['files']==['crates/kernel-core/src/security/linux_vm.rs']
           assert b['task_id']=='Automation_cfbfd23e5914819188ef9a2d75fc62e3'
-          assert b['candidate_tree']=='a05569a34f94ccf2e7ea8f01b7e782ef63817a0f'
-          blobs={'manifest.json':'fa88c7f83c1aca2d4133d0ade391b61bbb396c12','patch.diff':'bd7dfc6a8476af62dcbafc43014c94e72b55d919','binding.json':'b37c80ccd26a30271a89c290536d2615eb85b59e','cow_probe.py':'cf8752ac42bafaf3ab5614faaa09af67c7c16887','green_probe.py':'327981f648fb846cd9daf6bd7a722f81b79f2383','red-job.log':'e4b067b1d86ac76ceb4494253e1bd057bf352dc8','schema.json':'89cc8a9acad9a5d8a75c95b41e6387de2e602cc1'}
+          assert b['candidate_tree']=='3e48516f71408545aa844898e2c2309502854cc0'
+          blobs={'manifest.json':'efb06045692d4350be5dd81c4a3b0309277a2084','patch.diff':'475b8a8739ca506701a822772f774b1c665911f4','binding.json':'58312f8c89d736abd156d1b7ecb6e7f6bc91427c','cow_probe.py':'cf8752ac42bafaf3ab5614faaa09af67c7c16887','green_probe.py':'df036e8ad46d89e0e02c1a74e51810be29f9059c','red-job.log':'e4b067b1d86ac76ceb4494253e1bd057bf352dc8','r284-job.log':'e1d687f863347b33de71f813299c78e11c8981ee','schema.json':'89cc8a9acad9a5d8a75c95b41e6387de2e602cc1'}
           for name,sha in blobs.items():
               assert not (o/name).is_symlink()
               assert subprocess.check_output(['git','hash-object',str(o/name)],text=True).strip()==sha,name
-          for name,n,sha in [('patch.diff',7765,m['patch_sha256']),('red-job.log',45629,m['evidence_sha256'])]:
+          for name,n,sha in [('patch.diff',7884,m['patch_sha256']),('red-job.log',45629,m['evidence_sha256'])]:
               data=(o/name).read_bytes()
               assert len(data)==n and hashlib.sha256(data).hexdigest()==sha,name
           pre={'crates/kernel-core/src/security/linux_vm.rs':'7a3eac3bc9eb219964ac12225321ef644d80dce7','crates/kernel-core/src/security/mod.rs':'7c4f725eda685733cf51cb700b545678f0fe7d63','crates/kernel-core/src/lib.rs':'c5a429d4d4a1e2d6ee196b66900fb6792798b8c1','crates/kernel-core/Cargo.toml':'d74369f6bd8e22a817ec8fd482a107de7cd11053','Cargo.lock':'446b501726f62d157e4c790ec96c7c3908adb448'}
@@ -75,7 +75,7 @@ jobs:
           git apply --index "$o/patch.diff"
           test "$(git diff --cached --name-only)" = crates/kernel-core/src/security/linux_vm.rs
           git diff --cached --check
-          test "$(git write-tree)" = a05569a34f94ccf2e7ea8f01b7e782ef63817a0f
+          test "$(git write-tree)" = 3e48516f71408545aa844898e2c2309502854cc0
           git write-tree > "$o/candidate-tree.txt"
           rustup toolchain install 1.95.0 --profile minimal --no-self-update --component rustfmt
           rustc -vV > "$o/rust.txt"
@@ -97,7 +97,7 @@ jobs:
               matches=re.findall(r'test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored',log)
               results.append({'profile':mode,'argv':argv,'exit_code':rc,'test_summaries':matches})
               (o/'results.json').write_text(json.dumps(results,indent=2))
-              assert subprocess.check_output(['git','write-tree'],text=True).strip()=='a05569a34f94ccf2e7ea8f01b7e782ef63817a0f'
+              assert subprocess.check_output(['git','write-tree'],text=True).strip()=='3e48516f71408545aa844898e2c2309502854cc0'
               assert not subprocess.check_output(['git','diff','--name-only']).strip()
           raise SystemExit(0 if all(r['exit_code']==0 and r['test_summaries']==[('ok','42','0','0')] for r in results) else 1)
           PY
@@ -110,6 +110,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r284-cow-exact-green
+          name: r285-cow-format-exact-green
           path: evidence/
           if-no-files-found: error
