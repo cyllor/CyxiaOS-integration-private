@@ -1,4 +1,4 @@
-name: R273 exact V303 seed FLUSH trace differential
+name: R274 exact V303 seed stock queue trace differential
 on:
   push:
     branches: ['validation/r273-seed-flush-trace']
@@ -64,9 +64,101 @@ jobs:
           python3 - "$o" <<'PY'
           import pathlib,re,sys
           o=pathlib.Path(sys.argv[1])
-          names=set(re.findall(r'(?m)^(virtio_blk_[A-Za-z0-9_]+)\b', (o/'trace-help.txt').read_text()))
-          selected=sorted(n for n in names if any(x in n for x in ('flush','complete','handle','rw','submit')))
-          assert any('flush' in n for n in selected) and any('complete' in n for n in selected), selected
+          names=set(re.findall(r'(?m)^([A-Za-z_][A-Za-z0-9_]*)\s*
+          (o/'trace-events.txt').write_text('\n'.join(selected)+'\n')
+          PY
+          grep -E '^(virtio_blk_(handle_read|handle_write|req_complete|rw_complete)|virtqueue_(pop|fill|flush)|virtio_(queue_notify|notify))\(' "$qsrc/hw/block/trace-events" "$qsrc/hw/virtio/trace-events" > "$o/trace-definitions.txt"
+          cat > "$o/seed_trace.py" <<'PY'
+          import hashlib,json,sys,time
+          from pathlib import Path
+          sys.path.insert(0,str(Path.cwd()/'tools'))
+          import os_smoke, os_x86
+          import verify_cdcf_pci_recovery as p
+          import verify_cdcf_media_cut as m
+          from storage import create_disk
+          from native_session import DEFAULT_NATIVE_LOCK, idle_native_host, native_lease
+          out=Path(sys.argv[1]).resolve()
+          qemu=p.pc.executable(sys.argv[2])
+          build=out/'build'
+          manifest=os_x86.validate_build(build)
+          p.require_pinned_qemu_version(p.pc.qemu_identity(qemu)['version'])
+          original=os_x86.launch_argv
+          def traced(*args,**kwargs):
+              return original(*args,**kwargs)+['-trace','events='+str(out/'trace-events.txt')]
+          results=[]
+          with native_lease(DEFAULT_NATIVE_LOCK):
+              for case,readback in [('original_seed_trace',False),('readback_before_seed_trace',True)]:
+                  idle_native_host()
+                  directory=out/case
+                  directory.mkdir()
+                  disk=create_disk(directory/'committed.raw')
+                  record=dict(case=case,readback=readback,status='FAIL',formal_verdict=False,flush_request_binding='UNKNOWN',trace_scope='stock queue and request completion only')
+                  console=None
+                  start=time.monotonic_ns()
+                  os_x86.launch_argv=traced
+                  try:
+                      with p.guest(directory/'seed',build,disk,qemu) as (console,qmp):
+                          console.until(rb'STORAGE_EMPTY BOOTSTRAP')
+                          console.command('write /cdcf-state '+p.OLD)
+                          if readback: p.show_file(console,p.OLD)
+                          m.observe_seed_stats(qmp,record,'before_checkpoint')
+                          record['checkpoint_start_ns']=time.monotonic_ns()
+                          stage='after_failure'
+                          try:
+                              receipt=os_smoke.storage_checkpoint(console)
+                              record['receipt']=receipt
+                              p.pc.require(receipt==dict(generation=1,flushes=2,reused=False),'seed not durable')
+                              stage='after_success'
+                          finally:
+                              record['checkpoint_end_ns']=time.monotonic_ns()
+                              m.observe_seed_stats(qmp,record,stage)
+                          stats=record['seed_blockstats']['after_success']['counters']
+                          p.pc.require(stats['flush_operations']==2 and stats['failed_flush_operations']==0,'seed backend flushes')
+                      record['snapshot']=p.snapshot(disk,1,0)
+                      record['status']='PASS'
+                  except Exception as error:
+                      record['error']=f'{type(error).__name__}: {error}'
+                  finally:
+                      os_x86.launch_argv=original
+                      record['elapsed_ns']=time.monotonic_ns()-start
+                      record['qemu_returncode']=console.process.returncode if console else None
+                      m.observe_seed_image(disk,record)
+              trace=directory/'seed'/'qemu-stderr.log'
+              trace_raw=trace.read_bytes() if trace.is_file() else b''
+              record['trace_bytes']=len(trace_raw)
+              record['trace_event_observed']={name:trace_raw.count(name.encode()) for name in (out/'trace-events.txt').read_text().splitlines()}
+              record['trace_capture_ok']=all(record['trace_event_observed'].get(name,0)>0 for name in ('virtio_blk_req_complete','virtqueue_fill','virtqueue_flush'))
+                      record['evidence_sha256']={str(f.relative_to(directory)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(directory.rglob('*')) if f.is_file()}
+                      (directory/'result.json').write_text(json.dumps(record,indent=2)+'\n')
+                      results.append(record)
+          (out/'results.json').write_text(json.dumps(results,indent=2)+'\n')
+          print(json.dumps(results,indent=2))
+          sys.exit(0 if all(r['status']=='PASS' and r.get('trace_capture_ok') is True for r in results) else 1)
+          PY
+          set +e
+          timeout --kill-after=10s 240 python3 -B "$o/seed_trace.py" "$o" "$qemu" > "$o/seed-trace.log" 2>&1
+          rc=$?
+          set -e
+          cat "$o/seed-trace.log"
+          printf '%s\n' "$rc" > "$o/exit.txt"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r274-seed-stock-queue-trace
+          path: src/artifacts/r273-seed/
+          if-no-files-found: error
+, (o/'trace-help.txt').read_text()))
+          # Stock v10.2.2 has no dedicated virtio-blk FLUSH tracepoint.
+          # virtqueue_flush publishes used entries, NOT a disk FLUSH.
+          selected=['virtio_blk_handle_read','virtio_blk_handle_write',
+                    'virtio_blk_req_complete','virtio_blk_rw_complete',
+                    'virtqueue_pop','virtqueue_fill','virtqueue_flush',
+                    'virtio_queue_notify','virtio_notify']
+          missing=set(selected)-names
+          assert not missing, sorted(missing)
+          (o/'trace-scope.txt').write_text('stock queue/request completion and QMP accounting only; no unique FLUSH request binding\n')
           (o/'trace-events.txt').write_text('\n'.join(selected)+'\n')
           PY
           cat > "$o/seed_trace.py" <<'PY'
