@@ -1,0 +1,146 @@
+name: R283 exact-base Futex and COW RED
+on:
+  push:
+    branches: ['validation/r283-exact-base-red']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  exact-red:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kind: futex
+            handoff: b0b1e1ed2bd4ca1af83cec460ee22dfbcd010c4e
+            package: R280-CPU-V303-FUTEX-EXACT-BASE-RED-01
+            request_blob: 2e69facc128eb568f6cbf82ee1ae6af508b37a67
+          - kind: cow
+            handoff: 627af0c285919a47b147a2b457c92bdc2e47e387
+            package: R270-PHYS-R271-EXACT-BASE-RED-01
+            request_blob: c6f238f1ea7ad7213950fb41a3b7db11fce29935
+    name: exact-red (${{ matrix.kind }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 91d2883bf7551dc92e82d233546441c47eed5c8e
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.handoff }}
+          path: handoff
+          persist-credentials: false
+      - name: Exact source, schema, input bytes and toolchain
+        working-directory: src
+        env:
+          KIND: ${{ matrix.kind }}
+          HANDOFF: ${{ matrix.handoff }}
+          PACKAGE: ${{ matrix.package }}
+          REQUEST_BLOB: ${{ matrix.request_blob }}
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 91d2883bf7551dc92e82d233546441c47eed5c8e
+          test "$(git rev-parse HEAD^{tree})" = 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
+          test "$(git -C ../handoff rev-parse HEAD)" = "$HANDOFF"
+          cp -r "../handoff/candidates/$PACKAGE/" "$o/request"
+          cp ../handoff/schema/validation-request-v3.json "$o/schema.json"
+          test "$(git hash-object "$o/request/validation-request.json")" = "$REQUEST_BLOB"
+          test "$(git hash-object "$o/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6
+          python3 -B - <<'PY'
+          import os, pathlib, json, hashlib, subprocess, jsonschema, ast, tempfile
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          req=json.loads((o/'request/validation-request.json').read_text())
+          jsonschema.Draft202012Validator(json.loads((o/'schema.json').read_text())).validate(req)
+          assert req['request_id']==os.environ['PACKAGE']
+          assert req['base_sha']==req['head_sha']==req['checkout_sha']=='91d2883bf7551dc92e82d233546441c47eed5c8e'
+          assert req['source_tree_sha']=='5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44'
+          for f in req['inputs']:
+              p=o/'request'/f['path']; b=p.read_bytes()
+              assert len(b)==f['bytes'] and hashlib.sha256(b).hexdigest()==f['sha256']
+          blobs = {
+              'Cargo.lock':'446b501726f62d157e4c790ec96c7c3908adb448'
+          }
+          if os.environ['KIND']=='futex':
+              assert req['related_package']=='R271-CPU-V303-FUTEX-EXIT-CUSTODY-01'
+              assert req['task_id']=='Automation_c08a1f7cf6ac81919737534f13fc72cd'
+              blobs.update({'crates/posix/src/futex.rs':'37cb403aef003ee9f2ef2cf49c9b60478efd0dda','crates/posix/src/lib.rs':'e4f12b50ccec5ff26fbc2c0729003ef35f82899e','crates/posix/Cargo.toml':'c429079e5fbb2223718c3f944c47809e833c58d5'})
+              inputs=o/'request/inputs'
+              fixture=(inputs/'futex_diagnostics.rs').read_bytes()
+              robust=next(ast.literal_eval(n.value) for n in ast.parse((inputs/'run_robust_diagnostics.py').read_text()).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FIXTURE' for t in n.targets)).encode()
+              assert hashlib.sha256(robust).hexdigest()=='cc53c4b18c16ee3b6e52f38de7243ab610055940f0df202fc5e1d1f2075b5352'
+              for name,data,expected in [('r260_futex_diagnostics.rs',fixture,'64c43c19708b25327d335ac3013a2c40625be232'),('r265_robust_diagnostics.rs',robust,'d6c885cdb4b22c60a9727a09f27e5f79fa4f12b2')]:
+                  with tempfile.TemporaryDirectory() as tmp:
+                      env={**os.environ,'GIT_INDEX_FILE':tmp+'/index'}
+                      def git(*a,input=None): return subprocess.check_output(['git',*a],env=env,input=input).decode().strip()
+                      git('read-tree','HEAD')
+                      blob=git('hash-object','-w','--stdin',input=data)
+                      path='crates/posix/tests/'+name
+                      assert not pathlib.Path(path).exists()
+                      git('update-index','--add','--cacheinfo','100644,'+blob+','+path)
+                      tree=git('write-tree')
+                      assert tree==expected,(tree,expected)
+                      (o/(name+'.tree')).write_text(tree+'\n')
+          else:
+              assert req['related_package']=='R271-PHYS-V303-COW-ATOMIC-PROMISE-01'
+              assert req['task_id']=='Automation_cfbfd23e5914819188ef9a2d75fc62e3'
+              blobs.update({'crates/kernel-core/src/security/linux_vm.rs':'7a3eac3bc9eb219964ac12225321ef644d80dce7','crates/kernel-core/src/security/mod.rs':'7c4f725eda685733cf51cb700b545678f0fe7d63','crates/kernel-core/src/lib.rs':'c5a429d4d4a1e2d6ee196b66900fb6792798b8c1','crates/kernel-core/Cargo.toml':'d74369f6bd8e22a817ec8fd482a107de7cd11053'})
+          for p,b in blobs.items():
+              assert subprocess.check_output(['git','hash-object',p],text=True).strip()==b,p
+          (o/'preimages.json').write_text(json.dumps(blobs,indent=2))
+          print('Schema and all input and source preimages verified',flush=True)
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -vV > "$o/rust.txt"
+          cargo -V > "$o/cargo.txt"
+          if [ "$KIND" = futex ]; then cargo fetch --locked; fi
+      - name: Run every exact pre-registered experiment and retain original exits
+        working-directory: src
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import pathlib, os, json, subprocess, shutil, re
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          req=json.loads((o/'request/validation-request.json').read_text())
+          env={**os.environ,'CYX_INPUT_DIR':str(o/'request/inputs'),'CARGO_TARGET_DIR':str(o.parent/'isolated-target'),'CARGO_NET_OFFLINE':'true'}
+          # COW argv refers to a relative inputs path, replace only that path by its exact archived absolute path.
+          results=[]
+          for exp in req['experiments']:
+              argv=list(exp['argv'])
+              if argv[0]=='python3' and argv[2]=='inputs/cow_probe.py':
+                  argv[2]=str(o/'request'/argv[2])
+              ident=exp['id']
+              (o/(ident+'.argv.json')).write_text(json.dumps(argv))
+              with (o/(ident+'.log')).open('wb') as out:
+                  try:
+                      rc=subprocess.run(argv,env=env,stdout=out,stderr=subprocess.STDOUT,timeout=exp['timeout_seconds']).returncode
+                  except subprocess.TimeoutExpired:
+                      rc=None
+              log=(o/(ident+'.log')).read_text(errors='replace')
+              print(ident,rc,log,flush=True)
+              matches=re.findall(r'test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored',log)
+              results.append({'id':ident,'exit_code':rc,'test_summaries':matches})
+              (o/'results.json').write_text(json.dumps(results,indent=2))
+              subprocess.run(['git','rev-parse','HEAD','HEAD^{tree}'],check=True)
+              assert not subprocess.check_output(['git','status','--porcelain','--untracked-files=all']).strip()
+          # Keep actual failures as failures; reject missing test execution.
+          assert all(r['test_summaries'] for r in results), 'experiment did not reach a test summary'
+          raise SystemExit(0 if all(r['exit_code']==0 for r in results) else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r283-exact-red-${{ matrix.kind }}
+          path: evidence/
+          if-no-files-found: error
