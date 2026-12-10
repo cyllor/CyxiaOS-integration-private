@@ -1,0 +1,120 @@
+name: R290 D05 historical fixture migration
+on:
+  push:
+    branches: ['validation/r290-d05-fixture-migration']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  migration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6c24ccba0df7db586eacf3cb4c022567ca9d7a88
+          path: handoff
+          persist-credentials: false
+      - name: Verify exact source, complete request and historical artifact
+        working-directory: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o" "$GITHUB_WORKSPACE/prior"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" 48611722613 16436507063 > "$o/parent-run.txt"
+          test "$(git -C ../handoff rev-parse HEAD)" = 6c24ccba0df7db586eacf3cb4c022567ca9d7a88
+          test "$(git -C ../handoff rev-parse HEAD^{tree})" = c4cc4ccb9d83976e7ca3524e57bcd1ff494c2ebc
+          cp -r ../handoff/candidates/R288-IPC-D05-HISTORICAL-FIXTURE-MIGRATION-01 "$o/request"
+          cp ../handoff/schema/validation-request-v3.json "$o/schema.json"
+          test "$(git hash-object "$o/request/validation-request.json")" = 86f238e324c9b9cbc25248a9d1e1078d0ad93ccd
+          test "$(git hash-object "$o/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6
+          python3 -B - <<'PY'
+          import os,pathlib,json,hashlib,subprocess,jsonschema
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          def pairs(items):
+              d={}
+              for k,v in items:
+                  if k in d: raise ValueError('duplicate key')
+                  d[k]=v
+              return d
+          req=json.loads((o/'request/validation-request.json').read_text(),object_pairs_hook=pairs)
+          jsonschema.Draft202012Validator(json.loads((o/'schema.json').read_text(),object_pairs_hook=pairs)).validate(req)
+          assert req['request_id']=='R288-IPC-D05-HISTORICAL-FIXTURE-MIGRATION-01'
+          assert req['task_id']=='Automation_2200c0719acc8191a7c0e6e666e8a1e6'
+          assert req['related_package']=='R281-IPC-V303-D05-EFFECT-CUSTODY-01'
+          assert req['base_sha']==req['head_sha']==req['checkout_sha']=='9feb227e84c753ea39db4c03a7281b69288837a9'
+          assert req['source_tree_sha']=='758bbc700fe913e6c49f2cdd93e72592c895022b'
+          assert len(req['experiments'])==1 and req['experiments'][0]['id']=='historical-fixture-migration'
+          assert req['experiments'][0]['timeout_seconds']==1100 and req['experiments'][0]['proof_class']=='HOST_TEST'
+          expected={'inputs/migrate.py':(10089,'6bb9fd2d869ef1cc09ea7443925580cc45045295e6515a810f395c6d4020f2ab'),'inputs/prepare_run.py':(3658,'b618a8bbdc2185ead28c16bd23c3739014f7ac2e78cb8c6590ca4ad954b73d99')}
+          assert len(req['inputs'])==2
+          assert {x['path']:(x['bytes'],x['sha256']) for x in req['inputs']}==expected
+          assert not any(p.is_symlink() for p in (o/'request').rglob('*'))
+          assert {p.relative_to(o/'request').as_posix() for p in (o/'request').rglob('*') if p.is_file()}==set(expected)|{'validation-request.json'}
+          for p,(n,h) in expected.items():
+              b=(o/'request'/p).read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==h
+          blobs={'crates/kernel-core/src/control_plane/d05_owner_v0199.rs':'a429b658993be5e8ac6ae9d6d2498b8e875ef58c','crates/kernel-core/tests/v0301_ipc_notify.rs':'61de8b1863f10ff20fc4a66f2989d10a4e4a5bfa','crates/kernel-core/src/security/ipc_receive_v3.rs':'c13148f64aa058bfd09b774c455fc73ddd2db509','crates/kernel-core/src/control_plane/mod.rs':'e45fcc4d84e9c08d2189c2e48bc6b4619a33eb6b','crates/kernel-core/src/control_plane/control_rpc_v1.rs':'3dce99f3e8b1e8992e27666413c17e14eca99c6e','crates/kernel-core/src/control_plane/action_schema_v2.rs':'9e62110c80926c0ed636a9069c2fde272581a05b','crates/kernel-core/src/control_plane/apply_report_v1.rs':'b5878cd26f26319a2c84ce71d9278946c2c8d9d8','crates/kernel-core/src/control_plane/apply_work_v1.rs':'1ad19da684b23f94adaa50efebfecc82448a8988','crates/kernel-core/Cargo.toml':'d74369f6bd8e22a817ec8fd482a107de7cd11053','Cargo.lock':'446b501726f62d157e4c790ec96c7c3908adb448'}
+          for p,b in blobs.items():
+              assert subprocess.check_output(['git','hash-object',p],text=True).strip()==b,p
+          assert not pathlib.Path('crates/kernel-core/tests/d05_transition_effect.rs').exists()
+          (o/'preimages.json').write_text(json.dumps(blobs,indent=2))
+          PY
+          a="$GITHUB_WORKSPACE/prior/github-actions-artifact-16436507063.zip"
+          curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cyllor/CyxiaOS-integration-private/actions/artifacts/16436507063/zip" -o "$a"
+          printf '%s  %s\n' 37905a19150687b622e2dd65a65332e0f0212ab109c41773b82644e093b4503b "$a" | sha256sum -c
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo +1.95.0 fetch --locked
+      - name: Reconstruct exact migration tree and run both complete suites
+        working-directory: src
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          export CARGO_TARGET_DIR="$GITHUB_WORKSPACE/isolated-target"
+          set +e
+          timeout --kill-after=10s 1100 python3 -B "$o/request/inputs/prepare_run.py" "$GITHUB_WORKSPACE/prior/github-actions-artifact-16436507063.zip" "$o/request/inputs/migrate.py" "$o/raw" > "$o/wrapper.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/wrapper.exit"
+          cat "$o/wrapper.log"
+          for n in v0301_ipc_notify d05_transition_effect; do
+            if [ -f "$o/raw/$n.log" ]; then tail -n 60 "$o/raw/$n.log"; fi
+          done
+          python3 -B - <<'PY'
+          import os,pathlib,json,re
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          assert (o/'raw/test-tree.txt').read_text().strip()=='9cd9c5cf8422dd3675c62ae7abdf2a3478c707ef'
+          r={}
+          for n,count in [('v0301_ipc_notify',30),('d05_transition_effect',10)]:
+              s=(o/'raw'/(n+'.log')).read_text(errors='replace')
+              rows=re.findall(r'test result: (?:ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored',s)
+              r[n]={'exit':int((o/'raw'/(n+'.exit')).read_text()),'counts':rows}
+              assert rows and sum(map(int,rows[-1]))==count
+          (o/'results.json').write_text(json.dumps(r,indent=2))
+          PY
+          test -z "$(git status --porcelain --untracked-files=all)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r290-d05-fixture-migration
+          path: evidence/
+          if-no-files-found: error
