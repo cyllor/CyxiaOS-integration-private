@@ -1,0 +1,139 @@
+{
+  "round": "R288",
+  "stage": "END",
+  "observed_at_utc": "2026-12-10T18:04:53Z",
+  "previous_checkpoint": {
+    "commit": "e821f65335ba7c23b086aabac73dfaa12006ddea",
+    "blob": "28669038eaa97b01c893e9819d9aa436e7df2a95"
+  },
+  "source": {
+    "repo": "cyllor/CyxiaOS",
+    "branch": "work/v0303-unified-integration",
+    "head": "540b5d4304ad23741e660174193814eb8b946522",
+    "tree": "2fdba015859f19a833bed0254514d188abf1f75f",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "f97b0fbe1b47fa955af40e2b45137e7a3c2bcd5e",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "post_merge": {
+    "pr": 300,
+    "run": 48598675587,
+    "attempt": 1,
+    "jobs": [
+      149338421645,
+      149338421895,
+      149338422230,
+      149340615371
+    ],
+    "result": "SUCCESS",
+    "other_runs": [
+      48598675546,
+      48598675354,
+      48598675910
+    ],
+    "host": [
+      3362,
+      0,
+      1
+    ],
+    "storage_cases": 6,
+    "internal_hashes": 86,
+    "a06": "register subcase PASS; formal NOT_RUN",
+    "artifacts": {
+      "16431485297": "cc1d08aef1a9ffff270a9ffe65c3202c1d334bf9bc03b29c3f109723b9796c94",
+      "16431017689": "8a3913e6250d5846463c9cf735509357fab7184400c5f498448a79df0853755c",
+      "16428974246": "0fa3fe091185c3dc987828a64d88a050af5e37edaf5b12cebd4c18bea7b22305",
+      "16431471420": "a9a16611d5e711cf65b58b37a8aac36f8259a9fe6aa0de41ddbec126fc66e59b"
+    }
+  },
+  "ledger_pr": {
+    "pr": 301,
+    "head": "87d53ca93fa589f5034ddad9af3024f4602dc2cd",
+    "test_commit": "dfbf38ef542a0aac2b1f62b7ea645426d83e737e",
+    "test_tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "candidate_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "run": 48611224122,
+    "state": "OPEN_CI_IN_PROGRESS",
+    "package": "R271-PHYS-V303-COW-ATOMIC-PROMISE-01",
+    "preserved_other_packages": 97,
+    "preserved_dag_edges": 73,
+    "new_authority": 0
+  },
+  "d05": {
+    "request": "R285-IPC-D05-STRICT-ATTRIBUTION-01",
+    "handoff_commit": "1e34b32798256aec611c69b9a4119ca029f36ea9",
+    "handoff_tree": "6fe0713697177d6b5752ede95d57bfe28371a388",
+    "workflow_commit": "2255d9d778e7744a2a8e72d76b9f55c3412a9beb",
+    "workflow_blob": "229bebf672eecb30721e2a83fbf804bc86110e92",
+    "run": 48610686935,
+    "attempt": 1,
+    "job": 149381926507,
+    "artifact": 16436331341,
+    "artifact_bytes": 36440,
+    "sha256": "efd379eb5061b69c8eb67c6d6563cfec2fffb24df2ac3ad6cf1ab5ac0359e9e4",
+    "red": {
+      "tree": "717f4061e18b05b33487781dd34b4d176da76b92",
+      "exit": 101,
+      "pass": 1,
+      "fail": 2
+    },
+    "green": {
+      "tree": "b6677d6aebe5fecf5d61af99d598c4545fcdaeba",
+      "exit": 0,
+      "pass": 3,
+      "fail": 0
+    },
+    "full_remaining": {
+      "workflow_commit": "acb57bc3a030314d41d43259b8e1ae01afd7475f",
+      "workflow_blob": "71a1ff949498faeb74f53945904efa8c6eb69369",
+      "run": 48611722613,
+      "job": 149385569709,
+      "step": 5,
+      "state": "IN_PROGRESS",
+      "no_new_result": "UNKNOWN"
+    },
+    "production": "NON_INTEGRABLE_DIAGNOSTIC_ONLY",
+    "remaining": "21 historical test dependency conflicts are static observations until full run; batch-only contract and native attribution evidence remain open; no old obligations cancelled"
+  },
+  "migration": {
+    "pr274": "Both ap_entry.S and kernel_space.rs exact blobs match main; historical workflow differs. No blind migration. Dynamic revoke/old access/ACK/physical reclaim NOT_RUN.",
+    "pr260": "Both production files differ from current; review partial publication and original backing custody before any migration.",
+    "pr298": "DRAFT, 1211 changed files, overlaps 3 Chromium reference binding files; earlier 8 guest failures preserved, not mergeable."
+  },
+  "audit": {
+    "commands": [
+      "python -B /mnt/data/R288/audit.py",
+      "python -B /mnt/data/R288/audit_d05.py"
+    ],
+    "exits": [
+      0,
+      0
+    ],
+    "json_sha256": [
+      "23f4871be926302b82d28b3578828c9a3934b52d1d389d9af8c04d7969469e38",
+      "5832dfa0de53d95c56422d9f97cb0a14bbbc3a95882f6fbca6247a96a63c8631"
+    ]
+  },
+  "counts": {
+    "L1_new": 0,
+    "L2_new": 0,
+    "L3_new": 0,
+    "private_runs_new": 2,
+    "private_completed": 1,
+    "host_executions_new": 6,
+    "host_pass": 4,
+    "host_fail": 2,
+    "new_guest_completed": 0,
+    "queried_specialists": 14
+  },
+  "limits": [
+    "START checkpoint not separately written",
+    "Full Word design and all historical candidate bytes/oldest age not closed",
+    "No new #274/#250 dynamic experiment; no formal gate upgrades",
+    "Task ID queries initially missed Automation_ prefix and branch URLs initially used invalid encoding; corrected by actual list and branch path.",
+    "No task settings changed"
+  ]
+}
