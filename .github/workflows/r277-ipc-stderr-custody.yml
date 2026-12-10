@@ -1,0 +1,109 @@
+name: R277 IPC regular stderr custody on exact R2 source
+on:
+  push:
+    branches: ['validation/r277-ipc-stderr-custody']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7ec86867755e82721beb05442a5d72350ab5bb78
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - name: Verify immutable R2 request and all input bytes
+        run: |
+          set -euo pipefail
+          mkdir -p evidence inputs
+          p=handoff/candidates/R275-IPC-REGULAR-STDERR-CUSTODY-01
+          test "$(git -C handoff rev-parse HEAD)" = 7ec86867755e82721beb05442a5d72350ab5bb78
+          test "$(git -C src rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git -C src rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test "$(git -C handoff hash-object schema/validation-request-v3.json)" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git hash-object "$p/validation-request.json")" = bc8d51b28b376d08b32fe7899ee8f062d4a0171e
+          echo "cb14f648396fea7d5ad02fd62fa2fca42f73757a72ebbe0314f74c9a118195c2  $p/validation-request.json" | sha256sum -c -
+          cp "$p/validation-request.json" evidence/
+          git -C src rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          printf '%s\n' "$GITHUB_SHA" > evidence/workflow-sha.txt
+          python3 --version > evidence/python.txt
+          python3 -B - "$p" <<'PY'
+          import json, sys, hashlib, ast
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  assert k not in d
+                  d[k]=v
+              return d
+          def read(p): return json.loads(p.read_text(),object_pairs_hook=unique)
+          p=Path(sys.argv[1]); r=read(p/'validation-request.json')
+          schema=read(Path('handoff/schema/validation-request-v3.json'))
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(r)
+          assert r['request_id']=='R275-IPC-REGULAR-STDERR-CUSTODY-01'
+          assert r['integrable'] is False and r['production_patch'] is None
+          assert r['checkout_sha']=='9feb227e84c753ea39db4c03a7281b69288837a9'
+          assert r['source_tree_sha']=='758bbc700fe913e6c49f2cdd93e72592c895022b'
+          assert len(r['inputs'])==2 and len(r['experiments'])==1
+          assert set(x['path'] for x in r['inputs'])=={'inputs/stderr_custody.py','inputs/r274-local-observations.json'}
+          for x in r['inputs']:
+              f=p/x['path']; assert not f.is_symlink()
+              b=f.read_bytes(); assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']
+          ast.parse((p/'inputs/stderr_custody.py').read_text())
+          print('request schema and complete inputs verified')
+          PY
+      - name: Acquire exact private archive inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 16280532043 16361369047; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "inputs/github-actions-artifact-$id.zip"
+          done
+          (
+            cd inputs
+            printf '%s  %s\n' 0614bb64e9287beef6ae0b692e6cd1ff854310c2b9ce281d45c8873dba49e173 github-actions-artifact-16280532043.zip 7c4db8f8a7140948ace3655422d2e235802c7f4fc4a0cb606e07e88a064228a1 github-actions-artifact-16361369047.zip | sha256sum -c -
+            sha256sum *.zip > ../evidence/input-sha256.txt
+          )
+      - name: Execute exact pre-registered host-only diagnostic
+        run: |
+          set -euo pipefail
+          export REQUEST_DIR="$GITHUB_WORKSPACE/handoff/candidates/R275-IPC-REGULAR-STDERR-CUSTODY-01"
+          export ARTIFACT_DIR="$GITHUB_WORKSPACE/inputs"
+          export OUT="$GITHUB_WORKSPACE/evidence/experiment"
+          cd src
+          python3 -B - <<'PY'
+          import os, json, subprocess
+          from pathlib import Path
+          r=json.loads((Path(os.environ['REQUEST_DIR'])/'validation-request.json').read_text())
+          out=Path(os.environ['OUT']);out.mkdir()
+          argv=r['experiments'][0]['argv']
+          (out/'argv.json').write_text(json.dumps(argv)+'\n')
+          try:
+              p=subprocess.run(argv,timeout=45)
+              rc=p.returncode
+          except subprocess.TimeoutExpired:
+              rc=124
+          (out/'exit.txt').write_text(str(rc)+'\n')
+          if (out/'observations.json').exists(): print((out/'observations.json').read_text())
+          if (out/'stderr.txt').exists(): print((out/'stderr.txt').read_text())
+          raise SystemExit(rc)
+          PY
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r277-ipc-stderr-custody
+          path: evidence/
+          if-no-files-found: error
