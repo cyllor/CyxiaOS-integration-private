@@ -1,0 +1,120 @@
+name: R280 D05 predecessor lease boundary comparison
+on:
+  push:
+    branches: ['validation/r280-d05-predecessor']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  predecessor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3a5ced165358a3bbb3607421932f85521a13e4e3
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 8742e737a3a9f3cbb04cb6d81d90016ce5137855
+          path: prior247
+          persist-credentials: false
+      - name: Bind exact R82 and PR247 independent historical test
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
+          test "$(git -C ../handoff rev-parse HEAD)" = 3a5ced165358a3bbb3607421932f85521a13e4e3
+          test "$(git -C ../prior247 rev-parse HEAD)" = 8742e737a3a9f3cbb04cb6d81d90016ce5137855
+          git -C ../prior247 rev-parse HEAD HEAD^{tree} > "$o/pr247-source.txt"
+          cp ../handoff/candidates/R82-IPC-D05-TRANSITION-EFFECT-01/patch.diff "$o/patch.diff"
+          test "$(git hash-object "$o/patch.diff")" = 661f2c8f53b1a11fc25d544fd5db9aed15253c23
+          printf '%s  %s\n' 070ed21f3f348207fbcc2e802d923facfc5ccf8d6b209384aafef760fd04ecbb "$o/patch.diff" | sha256sum -c -
+          test "$(git hash-object crates/kernel-core/src/control_plane/d05_owner_v0199.rs)" = a429b658993be5e8ac6ae9d6d2498b8e875ef58c
+          test "$(git hash-object crates/kernel-core/src/security/ipc_receive_v3.rs)" = c13148f64aa058bfd09b774c455fc73ddd2db509
+          git apply --check --index "$o/patch.diff"
+          git apply --index "$o/patch.diff"
+          test "$(git write-tree)" = cab6f279946bdd2d6dc7b032b8d2ddf699746a4b
+          test ! -e crates/kernel-core/tests/d05_transition_effect.rs
+          cp ../prior247/crates/kernel-core/tests/d05_transition_effect.rs crates/kernel-core/tests/d05_transition_effect.rs
+          test "$(git hash-object crates/kernel-core/tests/d05_transition_effect.rs)" = 6c672056fc7d27311085e4ebfeff13268d1d88a5
+          cp crates/kernel-core/tests/d05_transition_effect.rs "$o/pr247-test.rs"
+          git add crates/kernel-core/tests/d05_transition_effect.rs
+          git write-tree > "$o/red-tree.txt"
+          git diff --cached --binary > "$o/red.diff"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo fetch --locked
+          rustc -vV > "$o/rust.txt"
+      - name: Test predecessor expiry on exact recovered R82 implementation
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          printf '%s\n' 'cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test d05_transition_effect -- predecessor_custody_is_bound_to_its_effective_interval --nocapture --test-threads=1' > "$o/red-command.txt"
+          set +e
+          timeout --kill-after=10s 480 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test d05_transition_effect -- predecessor_custody_is_bound_to_its_effective_interval --nocapture --test-threads=1 > "$o/red.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/red-exit.txt"
+          cat "$o/red.log"
+      - name: Isolated minimal predecessor interval guard comparison (not production)
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('crates/kernel-core/src/control_plane/d05_owner_v0199.rs')
+          s=p.read_text()
+          def one(a,b):
+              global s
+              assert s.count(a)==1, repr(a)
+              s=s.replace(a,b,1)
+          one('    previous_budget: u16,\n','    previous_budget: u16,\n    previous_until: Option<u64>,\n')
+          one('        verify_live()?;\n        let (b, n, _) = self.current(now);','        verify_live()?;\n        let (b, n, previous_version) = self.current(now);\n        let previous_until = (previous_version != 0).then_some(self.until);')
+          one('            previous_budget: b,\n','            previous_budget: b,\n            previous_until,\n')
+          one('            && now < w.until\n            && ((result.is_ok()','            && now < w.until\n            && w.previous_until.is_none_or(|until| now < until)\n            && ((result.is_ok()')
+          p.write_text(s)
+          PY
+          git add crates/kernel-core/src/control_plane/d05_owner_v0199.rs
+          git write-tree > "$o/guarded-tree.txt"
+          git diff --cached --binary > "$o/guarded.diff"
+          printf '%s\n' 'cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test d05_transition_effect -- --nocapture --test-threads=1' > "$o/guarded-command.txt"
+          printf '%s\n' 'cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_ipc_notify -- --nocapture --test-threads=1' > "$o/regression-command.txt"
+          set +e
+          timeout --kill-after=10s 480 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test d05_transition_effect -- --nocapture --test-threads=1 > "$o/guarded.log" 2>&1
+          rc=$?
+          timeout --kill-after=10s 480 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_ipc_notify -- --nocapture --test-threads=1 > "$o/regression.log" 2>&1
+          rg=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/guarded-exit.txt"
+          printf '%s\n' "$rg" > "$o/regression-exit.txt"
+          cat "$o/guarded.log" "$o/regression.log"
+          git rev-parse HEAD HEAD^{tree} > "$o/final-source.txt"
+          test "$(cat "$o/red-exit.txt")" = 101
+          grep -E 'test result: FAILED.*1 failed' "$o/red.log"
+          test "$rc" = 0
+          test "$rg" = 0
+          grep -E 'test result: ok.*[1-9][0-9]* passed' "$o/guarded.log"
+          grep -E 'test result: ok.*30 passed' "$o/regression.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r280-d05-predecessor-lease
+          path: evidence/
+          if-no-files-found: error
