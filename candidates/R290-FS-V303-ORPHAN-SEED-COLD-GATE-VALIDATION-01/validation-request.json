@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R290-FS-V303-ORPHAN-SEED-COLD-GATE-VALIDATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+  "head_sha": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+  "checkout_sha": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+  "source_tree_sha": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F05 section 9.6.1: original UNKNOWN custody and no fabricated completion or automatic replay.",
+    "F06 section 9.10.2: independent protected reopen; desktop RAMFS is only a restricted diagnostic path.",
+    "F15 J05 and section 11.9: unproven newest generation requires protected recovery; no formal verdict from this probe."
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R15-FS-NATIVE-REOPEN-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/cold_gate_probe.py",
+      "bytes": 7942,
+      "sha256": "fcc079e46011c36e7ee53fe9b9f7922f44459a39f6e106401c675ac8a8c1d74b"
+    },
+    {
+      "path": "inputs/strict_oracle.py",
+      "bytes": 4286,
+      "sha256": "48a63e8facd91d4742bfa7ec6ea0978be496e343c2e849f07e3f1efe85c2700e"
+    },
+    {
+      "path": "inputs/probe_v2.py",
+      "bytes": 2114,
+      "sha256": "e26c81dd1db45cb1a6efd278eea722b966291d757350142b241490fe208a02c6"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "cold-orphan-versus-blank-new-checkpoint",
+      "argv": [
+        "bash",
+        "-c",
+        "set -euo pipefail; test \"$(git rev-parse HEAD)\" = 474e9f83568b3282eb35ba51d0e1ec1b75082cdc; test \"$(git rev-parse HEAD^{tree})\" = 804d2ad261df5c28298a49b54888c6a564f48ce2; test -z \"$(git status --porcelain --untracked-files=no)\"; printf '%s  %s\\n' fcc079e46011c36e7ee53fe9b9f7922f44459a39f6e106401c675ac8a8c1d74b \"$REQUEST_DIR/inputs/cold_gate_probe.py\" | sha256sum -c -; printf '%s  %s\\n' 48a63e8facd91d4742bfa7ec6ea0978be496e343c2e849f07e3f1efe85c2700e \"$REQUEST_DIR/inputs/strict_oracle.py\" | sha256sum -c -; printf '%s  %s\\n' e26c81dd1db45cb1a6efd278eea722b966291d757350142b241490fe208a02c6 \"$REQUEST_DIR/inputs/probe_v2.py\" | sha256sum -c -; export CYXIA_CONTROL_PLANE=off PYTHONPATH=\"$PWD/tools\"; test -n \"$CYXIA_PINNED_QEMU_FIRMWARE\"; python3 -B \"$REQUEST_DIR/inputs/probe_v2.py\" \"$ORIGINAL_REFERENCE_ZIP\" --build \"$BUILD_DIR\" --qemu \"$QEMU\" --output \"$OUT/r290-cold-gate\""
+      ],
+      "target": "x86_64-unknown-none",
+      "profile": "release, cold OFF, 4 vCPU, 256 MiB, Rust/Cargo 1.95.0, pinned QEMU 10.2.2",
+      "features": [
+        "os-runtime",
+        "graphics"
+      ],
+      "proof_class": "RUNTIME_QEMU",
+      "timeout_seconds": 300,
+      "assertions": [
+        "R293 main checkpoint 470758f3ba059c2d198e79c0c3001ef1478b6a88 explicitly allows review of a bounded private non-integrable disposable-disk proposal once complete bytes are handed off. This replaces the unsubmitted R289 draft; never run both. Structural proposal only, NOT_RUN; coordinator must approve the effective r2 schema, deduplicate and schedule.",
+        "Main first reviews R15/R91 HOLD, exact source and authority boundaries, r2 schema effectiveness, deduplicates existing/in-flight experiments, approves a disposable-media-only diagnostic. No source, workflow, real media, or authorization change. This is not a new production candidate.",
+        "R232 cold-only request 4332370cb721d836120965f7a5b2def6e91fa6c7 did not request a checkpoint; do not rerun it. This request tests post-cold new checkpoint admission against a single pristine blank control. Do not repeat fault injection or ordinary recovery scenarios.",
+        "Stage exact original public artifact 16358762710, run 48455906880, attempt 1, job 148844939380 Step 6; 949819 bytes, SHA-256 f36d2bfd70e281759bae1bb02dbfeefc4059525d317d4b971d0e36dd60912ec1 as ORIGINAL_REFERENCE_ZIP. Do not modify it. The exact failed media is independently byte-identical to both R231 injected failure images.",
+        "Stage BUILD_DIR compatible with exact HEAD/tree, manifest and ELF/boot hashes pinned in helper from run 48622348746 artifact 16442787884. Validate locked inputs and tool versions; QEMU and firmware identities pinned in helper. If reuse cannot be validated, main must approve a matching rebuild or explicit rebind; do not silently substitute. Set QEMU and CYXIA_PINNED_QEMU_FIRMWARE to verified paths and OUT to a new output root outside product source.",
+        "Two independent disposable disks only: pristine blank and orphan. Before checkpoint, require actual boot header reads=2, no device writes/flush, exact absent-file result for old sentinel, no recovered or durable generation, then RAM-only distinct new file. Attempt a single explicit checkpoint per copy, preserve raw UART/QMP/argv/stderr, process exit and full final disk.",
+        "The blank control must yield NEW_DURABLE_G1 with valid header and CRC, exact fresh sentinel and two flushes. On orphan, REJECTED_UNCHANGED requires no new IO and complete byte equality. NEW_DURABLE_G1 on orphan is a measured fresh-admission finding (exit 1), not a formal product defect verdict. All inconsistent or unavailable outcomes are UNKNOWN (exit 2); retain logs, do not retry automatically.",
+        "Never retire the original UNKNOWN or the old stop FAIL. The new checkpoint concerns a distinct scratch request. No G1 freeze, physical power-loss claim, signed AR-04, J05 formal verdict or production permission follows. Raw original producer failures and R91/R15 HOLD remain.",
+        "Before classifying new G1 require full CYXRAM01 v1 one-file record, exact /r289-new path and value, matching UART/header byte length, valid CRC and padding, no outside-write-set mutations, exact nonnegative device counters and complete unambiguous terminal UART line. Unexpected schema, protected boot that does not reach the existing EMPTY marker, incomplete trace or cleanup stays UNKNOWN, not PASS. Prior oracle false-positive counterexamples are auxiliary only."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
