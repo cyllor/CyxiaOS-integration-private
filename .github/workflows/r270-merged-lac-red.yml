@@ -1,0 +1,279 @@
+name: R270 revalidate merged LAC candidate RED on exact V303 r2 tree
+on:
+  push:
+    branches: ['validation/r270-merged-lac-red']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  futex:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: bbeb5e4b72bcd03ad592f7f1e56fcdc4cffd6c14
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: af39191ee6028e7fddd29835e881681ea7e6ca1f
+          path: src
+          persist-credentials: false
+      - name: Verify exact candidate and reviewed test-only inputs
+        run: |
+          set -euo pipefail
+          o=../evidence
+          mkdir -p "$o"
+          p=../handoff/candidates/R260-CPU-FUTEX-OPTIN-DIAGNOSTICS-01
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' af39191ee6028e7fddd29835e881681ea7e6ca1f 49f53d83117c9abc40eb1863e724b3a758d56299)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git hash-object docs/design/v0.30.3/包清单.json)" = 4af343225e6174daeebd22ea4327a6ec8458a402
+          test "$(git hash-object crates/posix/src/futex.rs)" = 37cb403aef003ee9f2ef2cf49c9b60478efd0dda
+          test "$(git hash-object "$p/validation-request.json")" = 0597fc25c81c367dde2aae41921b8006c0c8a6a6
+          test "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          python3 -B - "$p" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path(sys.argv[1]); m=json.loads((p/'validation-request.json').read_text())
+          Draft202012Validator(json.loads(Path('../handoff/schema/validation-request-v2.json').read_text())).validate(m)
+          assert m['request_id']=='R260-CPU-FUTEX-OPTIN-DIAGNOSTICS-01'
+          assert m['checkout_sha']=='70184f3824e7130fca632f3a38eb2eab2a24e643'
+          assert m['source_tree_sha']=='ab947bf29a013f0c42e5daa6f06a9960418cc0c7'
+          expected=[('inputs/futex_diagnostics.rs',1482,'64c9e827552fff3ac06e5bc22a0b203cda67c5732610e7b40b320fee3a458dd2'),('inputs/run_futex_diagnostics.py',1392,'28c491bd33ac10e04a9497c267cf406a54fd5ad9280f7feb69c415f40f716ab4')]
+          assert m['inputs']==[dict(path=n,bytes=b,sha256=h) for n,b,h in expected]
+          for n,b,h in expected:
+              f=p/n; raw=f.read_bytes()
+              assert f.is_file() and not f.is_symlink() and len(raw)==b and hashlib.sha256(raw).hexdigest()==h
+          PY
+          cp "$p/validation-request.json" "$p/inputs/"* "$o/"
+          test -z "$(git status --porcelain)"
+      - name: Prepare pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Discover and execute existing cases and two new diagnostics
+        run: |
+          set -euo pipefail
+          o=../evidence
+          p="$GITHUB_WORKSPACE/handoff/candidates/R260-CPU-FUTEX-OPTIN-DIAGNOSTICS-01/inputs"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/futex-target"
+          (
+            set -e
+            export GIT_INDEX_FILE="$RUNNER_TEMP/futex-index"
+            git read-tree HEAD
+            blob="$(git hash-object -w "$p/futex_diagnostics.rs")"
+            git update-index --add --cacheinfo 100644,"$blob",crates/posix/tests/r260_futex_diagnostics.rs
+            printf 'fixture blob: %s\nfixture tree: %s\n' "$blob" "$(git write-tree)"
+          ) > "$o/fixture-tree.txt"
+          cp "$p/futex_diagnostics.rs" "$o/"
+          sed -e "s/70184f3824e7130fca632f3a38eb2eab2a24e643/af39191ee6028e7fddd29835e881681ea7e6ca1f/g" -e "s/ab947bf29a013f0c42e5daa6f06a9960418cc0c7/49f53d83117c9abc40eb1863e724b3a758d56299/g" "$p/run_futex_diagnostics.py" > "$o/rebound.py"
+          sha256sum "$o/rebound.py" > "$o/rebound.sha256"
+          set +e
+          timeout --kill-after=5s 600 cargo test --locked --offline -p cyxia-posix --features futex-candidate --lib futex::tests:: -- --list > "$o/discovery.log" 2>&1
+          a=$?
+          timeout --kill-after=5s 600 cargo test --locked --offline -p cyxia-posix --features futex-candidate --lib futex::tests:: > "$o/existing.log" 2>&1
+          b=$?
+          timeout --kill-after=5s 600 python3 -B "$o/rebound.py" > "$o/diagnostics.log" 2>&1
+          c=$?
+          set -e
+          printf '%s\n' "$a" > "$o/discovery.exit"
+          printf '%s\n' "$b" > "$o/existing.exit"
+          printf '%s\n' "$c" > "$o/diagnostics.exit"
+          cat "$o/"*.log
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+          sha256sum "$o/"*.log "$o/"*.exit "$o/fixture-tree.txt" > "$o/results.sha256"
+          test "$a" = 0 && test "$b" = 0 && test "$c" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r270-futex-optin
+          path: evidence/
+          retention-days: 7
+
+  robust-exit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 11a6248c55827277c263837c96bf3d61148d22aa
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: af39191ee6028e7fddd29835e881681ea7e6ca1f
+          path: src
+          persist-credentials: false
+      - name: Verify exact candidate and reviewed test-only inputs
+        run: |
+          set -euo pipefail
+          o=../evidence
+          mkdir -p "$o"
+          p=../handoff/candidates/R265-CPU-FUTEX-ROBUST-EXIT-DIAGNOSTICS-01
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' af39191ee6028e7fddd29835e881681ea7e6ca1f 49f53d83117c9abc40eb1863e724b3a758d56299)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git hash-object docs/design/v0.30.3/包清单.json)" = 4af343225e6174daeebd22ea4327a6ec8458a402
+          test "$(git hash-object crates/posix/src/futex.rs)" = 37cb403aef003ee9f2ef2cf49c9b60478efd0dda
+          test "$(git hash-object "$p/validation-request.json")" = 192aded27c7ac4dc135efe43fe7562f32d443eab
+          test "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          python3 -B - "$p" <<'PY'
+          import ast,json,sys,hashlib
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path(sys.argv[1]); m=json.loads((p/'validation-request.json').read_text())
+          Draft202012Validator(json.loads(Path('../handoff/schema/validation-request-v2.json').read_text())).validate(m)
+          assert m['request_id']=='R265-CPU-FUTEX-ROBUST-EXIT-DIAGNOSTICS-01'
+          assert m['checkout_sha']=='70184f3824e7130fca632f3a38eb2eab2a24e643'
+          assert m['source_tree_sha']=='ab947bf29a013f0c42e5daa6f06a9960418cc0c7'
+          assert m['integrable'] is False and m['production_patch'] is None
+          n='inputs/run_robust_diagnostics.py'
+          h='b0d699028c27a7731e57b13010b4a96e0834f159dda928c8002b3e4c2dce7055'
+          assert m['inputs']==[dict(path=n,bytes=4096,sha256=h)]
+          f=p/n; raw=f.read_bytes()
+          assert f.is_file() and not f.is_symlink() and len(raw)==4096 and hashlib.sha256(raw).hexdigest()==h
+          node=next(n for n in ast.parse(raw).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FIXTURE' for t in n.targets))
+          Path('../evidence/r265_robust_diagnostics.rs').write_bytes(ast.literal_eval(node.value).encode())
+          PY
+          cp "$p/validation-request.json" "$p/inputs/run_robust_diagnostics.py" "$o/"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          (
+            export GIT_INDEX_FILE="$RUNNER_TEMP/robust-index"
+            git read-tree HEAD
+            blob="$(git hash-object -w "$o/r265_robust_diagnostics.rs")"
+            git update-index --add --cacheinfo 100644,"$blob",crates/posix/tests/r265_robust_diagnostics.rs
+            printf 'fixture blob: %s\nfixture tree: %s\n' "$blob" "$(git write-tree)"
+          ) > "$o/fixture-tree.txt"
+      - name: Prepare pinned Rust and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Execute only two robust exit diagnostics
+        run: |
+          set -euo pipefail
+          o=../evidence
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/robust-target"
+          sed -e "s/70184f3824e7130fca632f3a38eb2eab2a24e643/af39191ee6028e7fddd29835e881681ea7e6ca1f/g" -e "s/ab947bf29a013f0c42e5daa6f06a9960418cc0c7/49f53d83117c9abc40eb1863e724b3a758d56299/g" "$o/run_robust_diagnostics.py" > "$o/rebound.py"
+          sha256sum "$o/rebound.py" > "$o/rebound.sha256"
+          set +e
+          timeout --kill-after=5s 600 python3 -B "$o/rebound.py" > "$o/diagnostics.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/diagnostics.exit"
+          cat "$o/diagnostics.log"
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+          (cd "$o"; sha256sum *.log *.exit *.txt *.rs *.py *.json > results.sha256)
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r270-robust-exit
+          path: evidence/
+          retention-days: 90
+
+  cow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 869e266c7f75fe9c07f1f0bac377465d3091b36f
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: af39191ee6028e7fddd29835e881681ea7e6ca1f
+          path: src
+          persist-credentials: false
+      - name: Verify historical request and current source; rebind only identity constants
+        run: |
+          set -euo pipefail
+          o=../evidence
+          mkdir -p "$o"
+          p=../handoff/candidates/R260-PHYS-PR293-COW-HOST-01
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' af39191ee6028e7fddd29835e881681ea7e6ca1f 49f53d83117c9abc40eb1863e724b3a758d56299)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git hash-object docs/design/v0.30.3/包清单.json)" = 4af343225e6174daeebd22ea4327a6ec8458a402
+          test "$(git hash-object crates/kernel-core/src/security/linux_vm.rs)" = 7a3eac3bc9eb219964ac12225321ef644d80dce7
+          test "$(git hash-object "$p/validation-request.json")" = 836ac7725d79cce8da705f841584fdd34f68bf16
+          test "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d
+          python3 -B - "$p" <<'PY'
+          import ast,hashlib,json,sys
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path(sys.argv[1]); o=Path('../evidence')
+          m=json.loads((p/'validation-request.json').read_text())
+          Draft202012Validator(json.loads(Path('../handoff/schema/validation-request-v2.json').read_text())).validate(m)
+          assert m['checkout_sha']=='70184f3824e7130fca632f3a38eb2eab2a24e643' and m['source_tree_sha']=='ab947bf29a013f0c42e5daa6f06a9960418cc0c7'
+          assert m['integrable'] is False and m['production_patch'] is None
+          raw=(p/'inputs/cow_probe.py').read_bytes()
+          assert len(raw)==4030 and hashlib.sha256(raw).hexdigest()=='6fb0cc0b00d7da5ca41a7b185802f2933e039a7e538569cbba39c42c85d25563'
+          assert m['inputs']==[dict(path='inputs/cow_probe.py',bytes=4030,sha256=hashlib.sha256(raw).hexdigest())]
+          src=Path('crates/kernel-core/src/security/linux_vm.rs')
+          s=raw.decode()
+          for old,new in [('70184f3824e7130fca632f3a38eb2eab2a24e643','af39191ee6028e7fddd29835e881681ea7e6ca1f'),('ab947bf29a013f0c42e5daa6f06a9960418cc0c7','49f53d83117c9abc40eb1863e724b3a758d56299'),('e61ba5af59a734f8969d85743a39986d357f87e0','7a3eac3bc9eb219964ac12225321ef644d80dce7'),('2cf59f38f4d3c7b3bcc0272b742774c21b5a0802e135c410eff9f73fbae964ca',hashlib.sha256(src.read_bytes()).hexdigest())]:
+              assert s.count(old)==1
+              s=s.replace(old,new)
+          def tests(x):
+              return next(ast.literal_eval(n.value) for n in ast.parse(x).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='TESTS' for t in n.targets))
+          assert tests(raw)==tests(s)
+          (o/'original.py').write_bytes(raw)
+          (o/'rebound.py').write_text(s)
+          (o/'validation-request.json').write_bytes((p/'validation-request.json').read_bytes())
+          (o/'fixture.rs').write_text(tests(s))
+          PY
+          git diff --exit-code
+      - name: Install pinned Rust
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+      - name: Execute both exact COW arithmetic profiles
+        run: |
+          set -euo pipefail
+          o=../evidence
+          set +e
+          timeout --kill-after=5s 300 python3 -B "$o/rebound.py" . on > "$o/on.log" 2>&1
+          a=$?
+          timeout --kill-after=5s 300 python3 -B "$o/rebound.py" . off > "$o/off.log" 2>&1
+          b=$?
+          set -e
+          printf '%s\n' "$a" > "$o/on.exit"
+          printf '%s\n' "$b" > "$o/off.exit"
+          cat "$o/"*.log
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+          (cd "$o"; sha256sum *.log *.exit *.txt *.py *.rs *.json > results.sha256)
+          test "$a" = 0 && test "$b" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r270-cow
+          path: evidence/
+          retention-days: 90
