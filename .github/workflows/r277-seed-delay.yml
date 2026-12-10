@@ -1,4 +1,4 @@
-name: R277 exact V303 first FLUSH delayed ACK characterization
+name: R278 F14 exact seed observer scope validation
 on:
   push:
     branches: ['validation/r277-seed-delay']
@@ -37,7 +37,7 @@ jobs:
           git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
           printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv python3-jsonschema
           rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
           cargo fetch --locked
           rustc -vV > "$o/rust.txt"
@@ -62,7 +62,8 @@ jobs:
           qemu="$qsrc/build/qemu-system-x86_64"
           export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
           sha256sum -c "$o/qemu.sha256"
-          cat > "$o/seed_delay.py" <<'PY'
+          mkdir -p "$o/request/inputs"
+          cat > "$o/request/inputs/seed_delay.py" <<'F14_INPUT'
           import hashlib,json,re,struct,sys,tempfile,time
           from pathlib import Path
           sys.path.insert(0,str(Path.cwd()/'tools'))
@@ -154,30 +155,30 @@ jobs:
                               console.command('write /cdcf-state '+p.OLD)
                               b.arm()
                               start=len(console.raw)
-                          console.commands.append(dict(command='storage checkpoint',serial_offset=start))
-                          console.sock.sendall(b'storage checkpoint\r')
-                          record['command_offset']=start
-                          deadline=time.monotonic()+30
-                          outcome=None
-                          while time.monotonic()<deadline:
-                              capture(console,deadline)
-                              outcome=classify(console.raw[start:],delay_ms!=0)
-                              if outcome: break
-                              time.sleep(.005)
-                          req(outcome is not None and time.monotonic()<=deadline,'terminal observation deadline')
-                          req(b'STORAGE_REQUEST queued' in console.raw[start:],'checkpoint request not queued')
-                          record['terminal_observed_ns']=time.monotonic_ns()
-                          record['terminal']=outcome
-                          end=time.monotonic()+1.5
-                          # Keep the original observation duration; no additional Guest commands.
-                          while time.monotonic()<end:
-                              capture(console,end+.05)
-                              req(classify(console.raw[start:],delay_ms!=0)==outcome,'terminal changed')
-                              time.sleep(.005)
-                          record['observation_end_ns']=time.monotonic_ns()
-                          record['blockstats']=p.stats(qmp)
-                          record['durable_seen']=b'STORAGE_DURABLE generation=1 ' in console.raw[start:]
-                          record['unknown_seen']=outcome!='DURABLE'
+                              console.commands.append(dict(command='storage checkpoint',serial_offset=start))
+                              console.sock.sendall(b'storage checkpoint\r')
+                              record['command_offset']=start
+                              deadline=time.monotonic()+30
+                              outcome=None
+                              while time.monotonic()<deadline:
+                                  capture(console,deadline)
+                                  outcome=classify(console.raw[start:],delay_ms!=0)
+                                  if outcome: break
+                                  time.sleep(.005)
+                              req(outcome is not None and time.monotonic()<=deadline,'terminal observation deadline')
+                              req(b'STORAGE_REQUEST queued' in console.raw[start:],'checkpoint request not queued')
+                              record['terminal_observed_ns']=time.monotonic_ns()
+                              record['terminal']=outcome
+                              end=time.monotonic()+1.5
+                              # Keep the original observation duration; no additional Guest commands.
+                              while time.monotonic()<end:
+                                  capture(console,end+.05)
+                                  req(classify(console.raw[start:],delay_ms!=0)==outcome,'terminal changed')
+                                  time.sleep(.005)
+                              record['observation_end_ns']=time.monotonic_ns()
+                              record['blockstats']=p.stats(qmp)
+                              record['durable_seen']=b'STORAGE_DURABLE generation=1 ' in console.raw[start:]
+                              record['unknown_seen']=outcome!='DURABLE'
                       finally:
                           s.close()
                       req(s.error is None,'NBD server error: '+str(s.error))
@@ -238,17 +239,354 @@ jobs:
           (out/'results.json').write_text(json.dumps(results,indent=2)+'\n')
           print(json.dumps(results,indent=2))
           sys.exit(0 if len(results)==2 and all(r['status']=='DIAGNOSTIC_COMPLETE' for r in results) else 1)
-          PY
+          F14_INPUT
+          cat > "$o/request/validation-request.json" <<'F14_REQUEST'
+          {
+            "schema_version": 3,
+            "kind": "validation_request",
+            "request_id": "R276-F14-V303-SEED-OBSERVER-SCOPE-01",
+            "task_id": "Automation_ad9c6b0a2e388191a9adc6e3a6d34784",
+            "run_id": null,
+            "source_repo": "cyllor/CyxiaOS",
+            "base_sha": "9feb227e84c753ea39db4c03a7281b69288837a9",
+            "head_sha": "9feb227e84c753ea39db4c03a7281b69288837a9",
+            "checkout_sha": "9feb227e84c753ea39db4c03a7281b69288837a9",
+            "source_tree_sha": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+            "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+            "design_refs": [
+              "F14 10.8-10.9: device stop and recovery custody",
+              "F15 11.6.1 and V302-CP11: evidence identity and total cost; not a control-plane pair",
+              "R277 run 48491429979 job 148963008886 step 5; generated observer artifact 16374299016; original SHA256 775289e78945d892b17b033bd0e4fb8d24526109bc09c87afbbbb6f3602982e7; change only indentation lines 92-115"
+            ],
+            "target_branch": "work/v0303-unified-integration",
+            "related_package": null,
+            "integrable": false,
+            "production_patch": null,
+            "status": "REQUESTED_NOT_RUN",
+            "inputs": [
+              {
+                "path": "inputs/seed_delay.py",
+                "bytes": 10522,
+                "sha256": "194d9f24ce8f766915e46bc4730c2984225224a76a68a3937dde02beeaf0443e"
+              }
+            ],
+            "experiments": [
+              {
+                "id": "R276-SEED-OBSERVER-PREFLIGHT",
+                "argv": [
+                  "bash",
+                  "-c",
+                  "set -eu; python3 -B -c 'import ast,pathlib,sys\nf=next(x for x in ast.parse(pathlib.Path(sys.argv[1]).read_text()).body if isinstance(x,ast.FunctionDef) and x.name==\"run_case\")\nw=next(x for x in ast.walk(f) if isinstance(x,ast.With) and any(ast.unparse(y.context_expr).startswith(\"p.guest(\") for y in x.items))\nassert {\"console.sock.sendall\",\"capture\",\"p.stats\"} <= {ast.unparse(x.func) for x in ast.walk(w) if isinstance(x,ast.Call)}\nprint(\"observer guest scope: 3/3\")' \"$REQUEST_DIR/inputs/seed_delay.py\"; python3 -B \"$REQUEST_DIR/inputs/seed_delay.py\" --self-test"
+                ],
+                "target": "x86_64-linux-gnu host",
+                "profile": "Python; exact source cwd and immutable request inputs",
+                "features": [],
+                "proof_class": "AUXILIARY",
+                "timeout_seconds": 30,
+                "assertions": [
+                  "Coordinator verifies source, input bytes and absence of equivalent in-flight work before executing either entry.",
+                  "AST check must show sendall, capture and stats inside p.guest; original eight observer controls must pass."
+                ],
+                "result": "NOT_RUN",
+                "exit_code": null
+              },
+              {
+                "id": "R276-SEED-OBSERVER-SCOPE",
+                "argv": [
+                  "bash",
+                  "-c",
+                  "set -eu; test \"$(git rev-parse HEAD)\" = 9feb227e84c753ea39db4c03a7281b69288837a9; test \"$(git rev-parse HEAD^{tree})\" = 758bbc700fe913e6c49f2cdd93e72592c895022b; test -n \"$REQUEST_DIR\"; test -n \"$OUT\"; test -n \"$QEMU\"; test ! -e \"$OUT/control_0ms\"; test ! -e \"$OUT/delay_750ms\"; printf '%s  %s\\n' 194d9f24ce8f766915e46bc4730c2984225224a76a68a3937dde02beeaf0443e \"$REQUEST_DIR/inputs/seed_delay.py\" | sha256sum -c -; timeout --kill-after=10s 240 python3 -B \"$REQUEST_DIR/inputs/seed_delay.py\" \"$OUT\" \"$QEMU\""
+                ],
+                "target": "x86_64-unknown-none; qemu64, 4 vCPU, 256 MiB, MTTCG",
+                "profile": "release; locked Rust/Cargo 1.95.0 and QEMU 10.2.2; 0/750ms ACK delay; host monotonic clock",
+                "features": [
+                  "os-runtime",
+                  "graphics"
+                ],
+                "proof_class": "RUNTIME_QEMU",
+                "timeout_seconds": 270,
+                "assertions": [
+                  "Only after preflight, coordinator deduplication and preparation of verified exact OUT/build and QEMU; no budget or timeout change.",
+                  "Both actual checkpoint commands and queued markers observed; preserve all serial, NBD requests and ACKs, disk, post-terminal observations and exits. Empty FLUSH on host shutdown is not a checkpoint.",
+                  "Zero delay must establish durable header; delayed negative control must preserve UNKNOWN, no header write, and distinguish stop timeout from explicit valid read-only rebind. Unrecognized stop payload remains unclassified; do not broaden success matcher or infer DMA retirement.",
+                  "Retain failures and original evidence; no formal verdict, hardware timing or control-plane ON/OFF claim."
+                ],
+                "result": "NOT_RUN",
+                "exit_code": null
+              }
+            ]
+          }
+          F14_REQUEST
+          cat > "$o/request/schema.json" <<'F14_SCHEMA'
+          {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "CyxiaOS validation request v3 (V303 r2 non-integrable, no production patch)",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schema_version",
+              "kind",
+              "request_id",
+              "task_id",
+              "run_id",
+              "source_repo",
+              "base_sha",
+              "head_sha",
+              "checkout_sha",
+              "source_tree_sha",
+              "design_sha",
+              "design_refs",
+              "target_branch",
+              "related_package",
+              "integrable",
+              "production_patch",
+              "status",
+              "inputs",
+              "experiments"
+            ],
+            "properties": {
+              "schema_version": {
+                "const": 3
+              },
+              "kind": {
+                "const": "validation_request"
+              },
+              "request_id": {
+                "$ref": "#/$defs/id"
+              },
+              "task_id": {
+                "type": "string",
+                "pattern": "^(Automation_)?[0-9a-f]{32}(?![\\s\\S])"
+              },
+              "run_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_repo": {
+                "const": "cyllor/CyxiaOS"
+              },
+              "base_sha": {
+                "$ref": "#/$defs/git"
+              },
+              "head_sha": {
+                "$ref": "#/$defs/git"
+              },
+              "source_tree_sha": {
+                "$ref": "#/$defs/git"
+              },
+              "design_sha": {
+                "const": "af39191ee6028e7fddd29835e881681ea7e6ca1f"
+              },
+              "design_refs": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/short"
+                }
+              },
+              "target_branch": {
+                "const": "work/v0303-unified-integration"
+              },
+              "related_package": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "integrable": {
+                "const": false
+              },
+              "production_patch": {
+                "type": "null"
+              },
+              "status": {
+                "const": "REQUESTED_NOT_RUN"
+              },
+              "inputs": {
+                "type": "array",
+                "maxItems": 256,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/input"
+                }
+              },
+              "experiments": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 32,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/experiment"
+                }
+              },
+              "checkout_sha": {
+                "$ref": "#/$defs/git"
+              }
+            },
+            "$defs": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+              },
+              "git": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
+              },
+              "short": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "input": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^inputs/[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*(?![\\s\\S])"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 268435456
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+                  }
+                }
+              },
+              "experiment": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "argv",
+                  "target",
+                  "profile",
+                  "features",
+                  "proof_class",
+                  "timeout_seconds",
+                  "assertions",
+                  "result",
+                  "exit_code"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "argv": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 128,
+                    "items": {
+                      "$ref": "#/$defs/short"
+                    }
+                  },
+                  "target": {
+                    "$ref": "#/$defs/short"
+                  },
+                  "profile": {
+                    "$ref": "#/$defs/short"
+                  },
+                  "features": {
+                    "type": "array",
+                    "maxItems": 128,
+                    "uniqueItems": true,
+                    "items": {
+                      "$ref": "#/$defs/id"
+                    }
+                  },
+                  "proof_class": {
+                    "enum": [
+                      "HOST_TEST",
+                      "BUILD",
+                      "AUXILIARY",
+                      "STATIC_EL1",
+                      "MODEL_CHECK",
+                      "RUNTIME_QEMU",
+                      "ARCH_A53"
+                    ]
+                  },
+                  "timeout_seconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 21600
+                  },
+                  "assertions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 128,
+                    "uniqueItems": true,
+                    "items": {
+                      "$ref": "#/$defs/short"
+                    }
+                  },
+                  "result": {
+                    "const": "NOT_RUN"
+                  },
+                  "exit_code": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
+          F14_SCHEMA
+          test "$(git hash-object "$o/request/validation-request.json")" = 34b3f3679bff1b77734fc6281ec8173fb73d8870
+          test "$(git hash-object "$o/request/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(wc -c < "$o/request/inputs/seed_delay.py")" = 10522
+          printf '%s  %s\n' 194d9f24ce8f766915e46bc4730c2984225224a76a68a3937dde02beeaf0443e "$o/request/inputs/seed_delay.py" | sha256sum -c -
+          python3 -B -c 'import json,jsonschema,sys; jsonschema.validate(json.load(open(sys.argv[1])),json.load(open(sys.argv[2])))' "$o/request/validation-request.json" "$o/request/schema.json"
+          cp "$o/request/inputs/seed_delay.py" "$o/seed_delay.py"
+          python3 -B -c 'import ast,pathlib,sys; f=next(x for x in ast.parse(pathlib.Path(sys.argv[1]).read_text()).body if isinstance(x,ast.FunctionDef) and x.name=="run_case"); w=next(x for x in ast.walk(f) if isinstance(x,ast.With) and any(ast.unparse(y.context_expr).startswith("p.guest(") for y in x.items)); assert {"console.sock.sendall","capture","p.stats"} <= {ast.unparse(x.func) for x in ast.walk(w) if isinstance(x,ast.Call)}; print("observer guest scope: 3/3")' "$o/seed_delay.py" | tee "$o/scope-preflight.txt"
           python3 -B -c 'import ast,pathlib,sys;ast.parse(pathlib.Path(sys.argv[1]).read_text())' "$o/seed_delay.py"
           python3 -B "$o/seed_delay.py" --self-test > "$o/observer-self-test.txt"
           set +e
           timeout --kill-after=10s 240 python3 -B "$o/seed_delay.py" "$o" "$qemu" > "$o/seed-delay.log" 2>&1
           rc=$?
+          python3 -B - "$o" <<'POSTCHECK' > "$o/checkpoint-binding.txt"
+          import json, pathlib, sys
+          root=pathlib.Path(sys.argv[1])
+          for case in ("control_0ms","delay_750ms"):
+              p=root/case
+              result=json.loads((p/"result.json").read_text())
+              commands=json.loads((p/"guest/commands.json").read_text())
+              events=[json.loads(l) for l in (p/"nbd/events.jsonl").read_text().splitlines()]
+              delay=result["delay_records"][0]
+              requests=[e for e in events if e["event"]=="request" and e.get("scope")=="armed"]
+              selected=next(e for e in requests if e["id"]==delay["request_id"])
+              assert sum(c["command"]=="storage checkpoint" for c in commands)==1
+              assert b"STORAGE_REQUEST queued" in (p/"guest/serial.raw").read_bytes()
+              assert selected["kind"]==3
+              assert any(e["kind"]==1 and e["offset"]==512 and e["length"]==512 and e["id"]<selected["id"] for e in requests)
+              print(case, "checkpoint command and payload WRITE precede delayed FLUSH", selected["id"])
+          POSTCHECK
+          bind_rc=$?
           set -e
           cat "$o/seed-delay.log"
           printf '%s\n' "$rc" > "$o/exit.txt"
           test -z "$(git status --porcelain --untracked-files=no)"
-          exit "$rc"
+          printf '%s\n' "$bind_rc" > "$o/checkpoint-binding-exit.txt"
+          cat "$o/checkpoint-binding.txt"
+          test "$rc" = 0 && test "$bind_rc" = 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
