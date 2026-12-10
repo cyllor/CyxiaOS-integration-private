@@ -1,0 +1,115 @@
+name: R284 COW exact candidate GREEN
+on:
+  push:
+    branches: ['validation/r284-cow-green']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  exact-green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 91d2883bf7551dc92e82d233546441c47eed5c8e
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1e3ae8518032a90efe49f836e08a6024724968d2
+          path: handoff
+          persist-credentials: false
+      - name: Verify exact manifest, full bytes, authority preimages and staged tree
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 91d2883bf7551dc92e82d233546441c47eed5c8e
+          test "$(git rev-parse HEAD^{tree})" = 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git -C ../handoff rev-parse HEAD)" = 1e3ae8518032a90efe49f836e08a6024724968d2
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
+          pkg=R271-PHYS-V303-COW-ATOMIC-PROMISE-01
+          cp "../handoff/candidates/$pkg/"{manifest.json,patch.diff} "$o/"
+          cp "../handoff/evidence/$pkg/"{binding.json,cow_probe.py,green_probe.py,red-job.log} "$o/"
+          cp ../handoff/schema/candidate-v4.json "$o/schema.json"
+          python3 -B - <<'PY'
+          import json, pathlib, hashlib, os, subprocess, jsonschema
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          def strict(p):
+              def pairs(items):
+                  result={}
+                  for k,v in items:
+                      assert k not in result,k
+                      result[k]=v
+                  return result
+              return json.loads(p.read_bytes(),object_pairs_hook=pairs)
+          m=strict(o/'manifest.json')
+          b=strict(o/'binding.json')
+          jsonschema.Draft202012Validator(strict(o/'schema.json')).validate(m)
+          assert m['package_id']=='R271-PHYS-V303-COW-ATOMIC-PROMISE-01'
+          assert m['base_sha']==b['base_sha']=='91d2883bf7551dc92e82d233546441c47eed5c8e'
+          assert m['files']==['crates/kernel-core/src/security/linux_vm.rs']
+          assert b['task_id']=='Automation_cfbfd23e5914819188ef9a2d75fc62e3'
+          assert b['candidate_tree']=='a05569a34f94ccf2e7ea8f01b7e782ef63817a0f'
+          blobs={'manifest.json':'fa88c7f83c1aca2d4133d0ade391b61bbb396c12','patch.diff':'bd7dfc6a8476af62dcbafc43014c94e72b55d919','binding.json':'b37c80ccd26a30271a89c290536d2615eb85b59e','cow_probe.py':'cf8752ac42bafaf3ab5614faaa09af67c7c16887','green_probe.py':'327981f648fb846cd9daf6bd7a722f81b79f2383','red-job.log':'e4b067b1d86ac76ceb4494253e1bd057bf352dc8','schema.json':'89cc8a9acad9a5d8a75c95b41e6387de2e602cc1'}
+          for name,sha in blobs.items():
+              assert not (o/name).is_symlink()
+              assert subprocess.check_output(['git','hash-object',str(o/name)],text=True).strip()==sha,name
+          for name,n,sha in [('patch.diff',7765,m['patch_sha256']),('red-job.log',45629,m['evidence_sha256'])]:
+              data=(o/name).read_bytes()
+              assert len(data)==n and hashlib.sha256(data).hexdigest()==sha,name
+          pre={'crates/kernel-core/src/security/linux_vm.rs':'7a3eac3bc9eb219964ac12225321ef644d80dce7','crates/kernel-core/src/security/mod.rs':'7c4f725eda685733cf51cb700b545678f0fe7d63','crates/kernel-core/src/lib.rs':'c5a429d4d4a1e2d6ee196b66900fb6792798b8c1','crates/kernel-core/Cargo.toml':'d74369f6bd8e22a817ec8fd482a107de7cd11053','Cargo.lock':'446b501726f62d157e4c790ec96c7c3908adb448'}
+          for p,sha in pre.items():
+              assert subprocess.check_output(['git','hash-object',p],text=True).strip()==sha,p
+          (o/'preimages.json').write_text(json.dumps(pre,indent=2))
+          PY
+          git apply --check --index "$o/patch.diff"
+          git apply --index "$o/patch.diff"
+          test "$(git diff --cached --name-only)" = crates/kernel-core/src/security/linux_vm.rs
+          git diff --cached --check
+          test "$(git write-tree)" = a05569a34f94ccf2e7ea8f01b7e782ef63817a0f
+          git write-tree > "$o/candidate-tree.txt"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --component rustfmt
+          rustc -vV > "$o/rust.txt"
+      - name: Execute unchanged original fixture and all module tests under both profiles
+        working-directory: src
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import pathlib,os,subprocess,json,re
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          results=[]
+          for mode in ('on','off'):
+              argv=['python3','-B',str(o/'green_probe.py'),'.',mode]
+              with (o/(mode+'.log')).open('wb') as f:
+                  try: rc=subprocess.run(argv,stdout=f,stderr=subprocess.STDOUT,timeout=330).returncode
+                  except subprocess.TimeoutExpired: rc=None
+              log=(o/(mode+'.log')).read_text(errors='replace')
+              print(mode,rc,log,flush=True)
+              matches=re.findall(r'test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored',log)
+              results.append({'profile':mode,'argv':argv,'exit_code':rc,'test_summaries':matches})
+              (o/'results.json').write_text(json.dumps(results,indent=2))
+              assert subprocess.check_output(['git','write-tree'],text=True).strip()=='a05569a34f94ccf2e7ea8f01b7e782ef63817a0f'
+              assert not subprocess.check_output(['git','diff','--name-only']).strip()
+          raise SystemExit(0 if all(r['exit_code']==0 and r['test_summaries']==[('ok','42','0','0')] for r in results) else 1)
+          PY
+      - name: Formatting check on candidate source
+        if: always()
+        working-directory: src
+        run: |
+          set -o pipefail
+          rustfmt +1.95.0 --edition 2024 --check crates/kernel-core/src/security/linux_vm.rs 2>&1 | tee "$GITHUB_WORKSPACE/evidence/rustfmt.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r284-cow-exact-green
+          path: evidence/
+          if-no-files-found: error
