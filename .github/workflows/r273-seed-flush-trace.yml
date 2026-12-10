@@ -132,18 +132,19 @@ jobs:
                       record['elapsed_ns']=time.monotonic_ns()-start
                       record['qemu_returncode']=console.process.returncode if console else None
                       m.observe_seed_image(disk,record)
-              trace=directory/'seed'/'qemu-stderr.log'
-              trace_raw=trace.read_bytes() if trace.is_file() else b''
-              record['trace_bytes']=len(trace_raw)
-              record['trace_event_observed']={name:trace_raw.count(name.encode()) for name in (out/'trace-events.txt').read_text().splitlines()}
-              record['trace_capture_ok']=all(record['trace_event_observed'].get(name,0)>0 for name in ('virtio_blk_req_complete','virtqueue_fill','virtqueue_flush'))
-                      record['evidence_sha256']={str(f.relative_to(directory)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(directory.rglob('*')) if f.is_file()}
-                      (directory/'result.json').write_text(json.dumps(record,indent=2)+'\n')
-                      results.append(record)
+                  trace=directory/'seed'/'qemu-stderr.log'
+                  trace_raw=trace.read_bytes() if trace.is_file() else b''
+                  record['trace_bytes']=len(trace_raw)
+                  record['trace_event_observed']={name:trace_raw.count(name.encode()) for name in (out/'trace-events.txt').read_text().splitlines()}
+                  record['trace_capture_ok']=all(record['trace_event_observed'].get(name,0)>0 for name in ('virtio_blk_req_complete','virtqueue_fill','virtqueue_flush'))
+                  record['evidence_sha256']={str(f.relative_to(directory)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(directory.rglob('*')) if f.is_file()}
+                  (directory/'result.json').write_text(json.dumps(record,indent=2)+'\n')
+                  results.append(record)
           (out/'results.json').write_text(json.dumps(results,indent=2)+'\n')
           print(json.dumps(results,indent=2))
-          sys.exit(0 if all(r['status']=='PASS' and r.get('trace_capture_ok') is True for r in results) else 1)
+          sys.exit(0 if len(results)==2 and all(r['status']=='PASS' and r.get('trace_capture_ok') is True and r.get('qemu_returncode') == 0 for r in results) else 1)
           PY
+          python3 -B -c 'import ast, pathlib, sys; ast.parse(pathlib.Path(sys.argv[1]).read_text())' "$o/seed_trace.py"
           set +e
           timeout --kill-after=10s 240 python3 -B "$o/seed_trace.py" "$o" "$qemu" > "$o/seed-trace.log" 2>&1
           rc=$?
