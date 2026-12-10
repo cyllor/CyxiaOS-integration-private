@@ -1,0 +1,103 @@
+name: R279 historical D05 transition diagnostic
+on:
+  push:
+    branches: ['validation/r279-ipc-d05-transition']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  RUST_BACKTRACE: '0'
+jobs:
+  d05:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3a5ced165358a3bbb3607421932f85521a13e4e3
+          path: handoff
+          persist-credentials: false
+      - name: Bind historical diagnostic input and current source
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
+          test "$(git -C ../handoff rev-parse HEAD)" = 3a5ced165358a3bbb3607421932f85521a13e4e3
+          cp ../handoff/candidates/R82-IPC-D05-TRANSITION-EFFECT-01/patch.diff "$o/patch.diff"
+          test "$(wc -c < "$o/patch.diff")" = 18797
+          test "$(git hash-object "$o/patch.diff")" = 661f2c8f53b1a11fc25d544fd5db9aed15253c23
+          sha256sum "$o/patch.diff" > "$o/patch.sha256"
+          test "$(git hash-object crates/kernel-core/src/control_plane/d05_owner_v0199.rs)" = a429b658993be5e8ac6ae9d6d2498b8e875ef58c
+          test "$(git hash-object crates/kernel-core/tests/v0301_ipc_notify.rs)" = 61de8b1863f10ff20fc4a66f2989d10a4e4a5bfa
+          test "$(git hash-object crates/kernel-core/src/security/ipc_receive_v3.rs)" = c13148f64aa058bfd09b774c455fc73ddd2db509
+          test "$(git hash-object crates/kernel-core/Cargo.toml)" = d74369f6bd8e22a817ec8fd482a107de7cd11053
+          test "$(git hash-object Cargo.lock)" = 446b501726f62d157e4c790ec96c7c3908adb448
+          git apply --check --index "$o/patch.diff"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo fetch --locked
+          rustc -vV > "$o/rust.txt"
+      - name: RED test-only historical transition matrix on current component
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          git apply --index --include=crates/kernel-core/tests/v0301_ipc_notify.rs "$o/patch.diff"
+          git write-tree > "$o/red-tree.txt"
+          git diff --cached --name-only > "$o/red-files.txt"
+          test "$(cat "$o/red-files.txt")" = crates/kernel-core/tests/v0301_ipc_notify.rs
+          printf '%s\n' 'cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_ipc_notify -- d05_transition_ --nocapture --test-threads=1' > "$o/red-command.txt"
+          set +e
+          timeout --kill-after=10s 480 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_ipc_notify -- d05_transition_ --nocapture --test-threads=1 > "$o/red.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/red-exit.txt"
+          cat "$o/red.log"
+      - name: GREEN historical full patch on isolated test tree
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          git apply --index --include=crates/kernel-core/src/control_plane/d05_owner_v0199.rs "$o/patch.diff"
+          git write-tree > "$o/green-tree.txt"
+          git diff --cached --name-only > "$o/green-files.txt"
+          test "$(git hash-object crates/kernel-core/src/control_plane/d05_owner_v0199.rs)" = b542cc48988b2340a0c5e40a316b3d63765a3a13
+          test "$(git hash-object crates/kernel-core/tests/v0301_ipc_notify.rs)" = 0360b61e796dc27912a551f25859fc2c308ccbd9
+          test "$(wc -l < "$o/green-files.txt")" = 2
+          printf '%s\n' 'cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_ipc_notify -- --nocapture --test-threads=1' > "$o/green-command.txt"
+          printf '%s\n' 'cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --lib control_plane::d05_owner_v0199:: -- --nocapture --test-threads=1' > "$o/unit-command.txt"
+          set +e
+          timeout --kill-after=10s 480 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_ipc_notify -- --nocapture --test-threads=1 > "$o/green.log" 2>&1
+          rc=$?
+          timeout --kill-after=10s 480 cargo test --locked --offline -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --lib control_plane::d05_owner_v0199:: -- --nocapture --test-threads=1 > "$o/unit.log" 2>&1
+          urc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/green-exit.txt"
+          printf '%s\n' "$urc" > "$o/unit-exit.txt"
+          cat "$o/green.log" "$o/unit.log"
+          git diff --cached --binary > "$o/actual-patch.diff"
+          git rev-parse HEAD HEAD^{tree} > "$o/final-source.txt"
+          # A compiler failure is not a witnessed RED. Require executed test summary.
+          grep -E 'test result: FAILED.*[1-9][0-9]* failed' "$o/red.log"
+          test "$(cat "$o/red-exit.txt")" = 101
+          test "$rc" = 0
+          test "$urc" = 0
+          grep -E 'test result: ok.*[1-9][0-9]* passed' "$o/green.log"
+          grep -E 'test result: ok.*[1-9][0-9]* passed' "$o/unit.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r279-d05-diagnostic
+          path: evidence/
+          if-no-files-found: error
