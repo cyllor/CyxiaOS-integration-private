@@ -1,0 +1,147 @@
+{
+  "schema": "cyxdev-run-checkpoint/v1",
+  "round": "R274",
+  "run_id": "bb5bef07-d160-8329-97c2-20de79ed5e2a",
+  "started_at": "2026-12-10T03:55:08.280178Z",
+  "stage": "END",
+  "previous": {
+    "run_id": "51bd1594-8a24-8332-9408-1ba259f2ba72",
+    "commit": "9628993cd9b2f8f072b449b9b573a90e7a66f382",
+    "blob": "5bb9011cad304753b5b67d31aa2528c9922b02ab"
+  },
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "4e6307f0f83869aa5dee7c31816c9f56186bc805"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "pr296": {
+    "merged": true,
+    "post_merge_run": 48455906880,
+    "conclusion": "failure",
+    "hold": "HOLD_POST_MERGE_CI",
+    "packages": [
+      "R269-NET-V303-TCP-RETIREMENT-01",
+      "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+      "R271-PHYS-V303-COW-ATOMIC-PROMISE-01"
+    ]
+  },
+  "experiments": [
+    {
+      "run": 48461476507,
+      "job": 148862646715,
+      "step": 5,
+      "attempt": 1,
+      "workflow": "e0167980b2896c6fae59e9216e9a6a131a5ff0a8",
+      "status": "PREFLIGHT_FAIL",
+      "exit": 1,
+      "reason": "No stock virtio_blk_*flush* trace event; 5329 actual names, 12 old matches, 0 dedicated flush; no Guest started",
+      "artifact": {
+        "id": 16362365936,
+        "bytes": 568143,
+        "members": 14,
+        "sha256": "5f73507879316ac61323d4a073f02934c40daff98a0251015c716a123573f303"
+      }
+    },
+    {
+      "run": 48468245704,
+      "attempt": 1,
+      "workflow": "3dc56480654c9d0d792b1e554f193f8482a0d771",
+      "status": "FAIL_NO_JOBS",
+      "reason": "Generated YAML malformed due to JS replacement expansion; independently read back duplicated suffix. No job/artifact. Reconstructed from immutable prior workflow."
+    },
+    {
+      "run": 48468358504,
+      "job": 148886036191,
+      "attempt": 1,
+      "workflow": "3eb51f78ec1bcf6a1476864cb38ed0f62c08e5b7",
+      "blob": "17cbb606b2e79ba9dab8a013bc887e29cbb3465d",
+      "branch": "validation/r273-seed-flush-trace",
+      "status": "IN_PROGRESS_STEP4",
+      "scope": "9 stock trace events, require actual completion/fill/used-ring publication trace, QMP and original two seed cases; flush request binding UNKNOWN; no product timeout or predicate changes"
+    },
+    {
+      "run": 48468558473,
+      "job": 148886715187,
+      "attempt": 1,
+      "workflow": "c69ff9dd92f82738a85400e85998dff427a5f081",
+      "blob": "796cf80dd8e43f028238c517317ffcbe868dbf5d",
+      "branch": "validation/r274-ap-live-roots",
+      "status": "IN_PROGRESS_STEP4",
+      "scope": "reuse exact #274 paused-root capture with R2/actual source and separate workflow identity, bounded 4 CPU/256MiB, no dynamic retirement verdict"
+    }
+  ],
+  "offline": {
+    "command": "python /mnt/data/R274/audit.py",
+    "exit": 0,
+    "classification": "OFFLINE_ARTIFACT_AUDIT_ONLY",
+    "reference_failure": {
+      "artifact_id": 16358762710,
+      "sha256": "f36d2bfd70e281759bae1bb02dbfeefc4059525d317d4b971d0e36dd60912ec1",
+      "flush_operations": 1,
+      "flush_total_time_ns": 296016801,
+      "failed_flush_operations": 0
+    },
+    "same_job_pci_seed": {
+      "flush_operations": 2,
+      "flush_total_time_ns": 19889208
+    },
+    "kernel_sha256": "04fc48d0d23bd46b8268f82990ed328290789ad0651b0fd4c1774e8a0feb1056",
+    "trace_names": 5329,
+    "new_selection_present": 9
+  },
+  "specialists": {
+    "queried": 14,
+    "network_historical_index": {
+      "commit": "0daf6e934cd1ffcea4d7bbfc7b68061f90c66cd0",
+      "blob": "7235a762947cf4ac6e41b677d305766ba7e63580",
+      "patch_bytes": 29338,
+      "reported_sha256": "a38e34d5ed53cbc9e84721921124956b4deeb864698099ad03ee8afb21f5e7f7",
+      "status": "HOLD_DIAGNOSTIC_ONLY",
+      "remaining_failures": 11,
+      "full_patch_independently_read_this_run": false
+    }
+  },
+  "rules": {
+    "required": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ],
+    "single_writer": "disabled",
+    "protection_detail": "403 Resource not accessible by integration"
+  },
+  "counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "new_actions": 3,
+    "new_actions_no_jobs": 1,
+    "new_actions_in_progress": 2,
+    "new_guest_completed": 0,
+    "new_product_rust_tests": 0,
+    "activated_packages": 0
+  },
+  "remaining": [
+    "consume both exact in-progress runs; no duplicate trigger",
+    "do not activate #296 packages until applicable post-merge CI condition is closed",
+    "hold #294 and #295; #250 and #274 dynamic retirement unclosed",
+    "R111 original patch parts not independently reconstructed here; no authority expansion",
+    "full Word design and candidate queue age not completed; no separate START checkpoint"
+  ],
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  }
+}
