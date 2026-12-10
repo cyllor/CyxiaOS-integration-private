@@ -1,0 +1,185 @@
+name: R276 exact V303 first FLUSH delayed ACK characterization
+on:
+  push:
+    branches: ['validation/r276-seed-delay']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - name: Bind exact candidate and install locked prerequisites
+        run: |
+          set -euo pipefail
+          o=artifacts/r276-seed-delay
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test "$(git hash-object tools/verify_cdcf_media_cut.py)" = 7105282b1456a72e3c7ca59716a1ab786efac20e
+          test "$(git hash-object tools/verify_cdcf_pci_recovery.py)" = d97efccba857894c620d67ac759d44b4a22eb9ac
+          test "$(git hash-object tools/v13_fault_disk.py)" = c772f7a1a2a8e39f4cbe4fe789008d3f78a091da
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          cargo fetch --locked
+          rustc -vV > "$o/rust.txt"
+      - name: Build exact stock QEMU and native image
+        run: |
+          set -euo pipefail
+          o="$PWD/artifacts/r276-seed-delay"
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > "$o/qemu-source.txt"
+          (cd "$qsrc"; ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$o/configure.log"; ninja -C build qemu-system-x86_64 2>&1 | tee "$o/qemu-build.log")
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > "$o/qemu.sha256"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
+          python3 -B tools/os_x86.py build --graphics --profile release --output "$o/build" 2>&1 | tee "$o/native-build.log"
+          sha256sum "$o/build/kernel.elf" "$o/build/boot.bin" > "$o/native.sha256"
+      - name: Exercise first checkpoint with controlled NBD ACK delay
+        run: |
+          set -euo pipefail
+          o="$PWD/artifacts/r276-seed-delay"
+          qsrc="$RUNNER_TEMP/qemu-source"
+          qemu="$qsrc/build/qemu-system-x86_64"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
+          sha256sum -c "$o/qemu.sha256"
+          cat > "$o/seed_delay.py" <<'PY'
+          import hashlib,json,re,struct,sys,tempfile,time
+          from pathlib import Path
+          sys.path.insert(0,str(Path.cwd()/'tools'))
+          import os_smoke,os_x86
+          import verify_cdcf_pci_recovery as p
+          from storage import create_disk
+          from v13_fault_disk import Backend,Server
+          from native_session import DEFAULT_NATIVE_LOCK,idle_native_host,native_lease
+          
+          def req(ok,msg):
+              if not ok: raise ValueError(msg)
+          
+          class DelayBackend(Backend):
+              def __init__(self,*args,delay_ms,**kwargs):
+                  super().__init__(*args,**kwargs)
+                  self.delay_ms=delay_ms
+                  self.delays=[]
+              def apply(self,request,body):
+                  data=super().apply(request,body)
+                  if self.armed and request['kind']==3 and not self.delays:
+                      row=dict(request_id=request['id'],handle=request['handle'],mutation=request['mutation'],after_persist_ns=time.monotonic_ns(),delay_ms=self.delay_ms)
+                      self.delays.append(row)
+                      time.sleep(self.delay_ms/1000)
+                      row['before_reply_ns']=time.monotonic_ns()
+                  return data
+          
+          def run_case(case,delay_ms,out,build,qemu):
+              d=out/case;d.mkdir()
+              disk=create_disk(d/'disk.raw')
+              inputs=dict(delay_ms=delay_ms,scope='first post-arm FLUSH after persistence before NBD reply',initial_sha256=p.pc.sha(disk),source='9feb227e84c753ea39db4c03a7281b69288837a9',tree='758bbc700fe913e6c49f2cdd93e72592c895022b',formal_verdict=False)
+              f=d/'inputs.json';f.write_text(json.dumps(inputs,sort_keys=True)+'\n')
+              b=DelayBackend(disk,d/'nbd',delay_ms=delay_ms,event_clock='host-monotonic-ns-v1',arm_input_sha256=p.pc.sha(f))
+              record=dict(case=case,delay_ms=delay_ms,status='FAIL',formal_verdict=False,guest_clock_relation='UNKNOWN')
+              console=None
+              try:
+                  with tempfile.TemporaryDirectory(prefix='r276-nbd-') as temp:
+                      s=Server(b,Path(temp)/'b.sock')
+                      try:
+                          with p.guest(d/'guest',build,disk,qemu,nbd_socket=s.path) as (console,qmp):
+                              console.until(rb'STORAGE_EMPTY BOOTSTRAP')
+                              console.command('write /cdcf-state '+p.OLD)
+                              b.arm()
+                              start=console.command('storage checkpoint')
+                              record['command_offset']=start
+                              marker=console.until(rb'STORAGE_DURABLE generation=1 slot=0 bytes=164 flushes=2 MECHANISM\r?\n|STORAGE_RECOVERY operation=Flush result=unknown\r?\n',start,timeout=30)
+                              record['terminal_observed_ns']=time.monotonic_ns()
+                              record['terminal']=marker.group().decode().strip()
+                              unknown=record['terminal'].startswith('STORAGE_RECOVERY')
+                              if unknown:
+                                  console.until(rb'STORAGE_READ_ONLY prior_checkpoint=absent',start,timeout=5)
+                              # Observe late completion for a bounded additional window;
+                              # this does not extend the product deadline or retry the operation.
+                              end=time.monotonic()+1.5
+                              while time.monotonic()<end:
+                                  console.pump()
+                                  time.sleep(.005)
+                              record['observation_end_ns']=time.monotonic_ns()
+                              record['blockstats']=p.stats(qmp)
+                              record['durable_seen']=b'STORAGE_DURABLE generation=1 ' in console.raw[start:]
+                              record['unknown_seen']=unknown
+                      finally:
+                          s.close()
+                      req(s.error is None,'NBD server error: '+str(s.error))
+                  rows=[json.loads(x) for x in (d/'nbd'/'events.jsonl').read_text().splitlines()]
+                  req(len(b.delays)==1,'first FLUSH delay not executed exactly once')
+                  delay=b.delays[0];record['delay']=delay
+                  requests=[r for r in rows if r['event']=='request' and r.get('scope')=='armed']
+                  match=[r for r in requests if r['id']==delay['request_id']]
+                  ack=[r for r in rows if r['event']=='ack' and r['id']==delay['request_id']]
+                  req(len(match)==len(ack)==1 and match[0]['kind']==3 and match[0]['handle']==delay['handle'],'delayed FLUSH identity or ACK missing')
+                  req(delay['before_reply_ns']-delay['after_persist_ns']>=delay_ms*1000000,'delay not applied')
+                  req(ack[0]['monotonic_ns']>=delay['before_reply_ns'],'ACK preceded delay')
+                  record['first_flush_request']=match[0];record['first_flush_ack']=ack[0]
+                  record['armed_mutations']=[(r['id'],r['kind'],r['offset'],r['length']) for r in requests if r['kind'] in (1,3)]
+                  record['request_to_ack_ns']=ack[0]['monotonic_ns']-match[0]['monotonic_ns']
+                  raw=disk.read_bytes();record['disk_sha256']=hashlib.sha256(raw).hexdigest()
+                  if record['unknown_seen']:
+                      req(not record['durable_seen'] and raw[:512]==bytes(512),'unknown path published a durable header')
+                      req(not any(r['kind']==1 and r['offset']==0 for r in requests),'header WRITE after unknown')
+                      record['outcome']='UNKNOWN_READ_ONLY_NO_HEADER'
+                  else:
+                      req(record['durable_seen'],'no durable outcome')
+                      record['snapshot']=p.snapshot(disk,1,0)
+                      record['outcome']='DURABLE'
+                  req(delay_ms!=0 or record['outcome']=='DURABLE','zero-delay control did not establish checkpoint')
+                  req(console.process.returncode==0,'QEMU failed to exit normally')
+                  record['status']='DIAGNOSTIC_COMPLETE'
+              except Exception as exc:
+                  record['error']=f'{type(exc).__name__}: {exc}'
+              finally:
+                  record['qemu_returncode']=console.process.returncode if console else None
+                  record['delay_records']=b.delays
+                  record['evidence_sha256']={str(x.relative_to(d)):hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(d.rglob('*')) if x.is_file()}
+                  (d/'result.json').write_text(json.dumps(record,indent=2)+'\n')
+              return record
+          
+          out=Path(sys.argv[1]).resolve();qemu=p.pc.executable(sys.argv[2]);build=out/'build'
+          os_x86.validate_build(build);p.require_pinned_qemu_version(p.pc.qemu_identity(qemu)['version'])
+          results=[]
+          with native_lease(DEFAULT_NATIVE_LOCK):
+              for case,delay in [('control_0ms',0),('delay_750ms',750)]:
+                  idle_native_host();results.append(run_case(case,delay,out,build,qemu))
+          (out/'results.json').write_text(json.dumps(results,indent=2)+'\n')
+          print(json.dumps(results,indent=2))
+          sys.exit(0 if len(results)==2 and all(r['status']=='DIAGNOSTIC_COMPLETE' for r in results) else 1)
+          PY
+          python3 -B -c 'import ast,pathlib,sys;ast.parse(pathlib.Path(sys.argv[1]).read_text())' "$o/seed_delay.py"
+          set +e
+          timeout --kill-after=10s 240 python3 -B "$o/seed_delay.py" "$o" "$qemu" > "$o/seed-delay.log" 2>&1
+          rc=$?
+          set -e
+          cat "$o/seed-delay.log"
+          printf '%s\n' "$rc" > "$o/exit.txt"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r276-seed-delay
+          path: src/artifacts/r276-seed-delay/
+          if-no-files-found: error
