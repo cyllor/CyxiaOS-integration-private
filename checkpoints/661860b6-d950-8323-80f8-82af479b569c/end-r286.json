@@ -1,0 +1,153 @@
+{
+  "round": "R286",
+  "date": "2026-12-10",
+  "status": "END",
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "76254672824e88a17ae4ade6b2568ef9d49b6945",
+    "tree": "a46e4dbbde688ed03681a6398f1206e910a73a88",
+    "design_commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "design_manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "f97b0fbe1b47fa955af40e2b45137e7a3c2bcd5e",
+    "packages": 98,
+    "edges": 73,
+    "previous_run": "474dd67d-3ff8-832c-9175-6befb8fd170b"
+  },
+  "pr300": {
+    "old_head": "b35409f4980f830589df93d375e047572a69b6d7",
+    "old_merge": "c93550299feba8d217b6be10d351fe6808f5628e",
+    "old_tree": "e4a1a272a48de189c565fee675cf9b77b08b563c",
+    "old_development_run": 48574348067,
+    "old_foundation_run": 48574347970,
+    "old_source_errors": 3,
+    "head": "3d8ed4414c1970878a8327c9434182695ab390b9",
+    "merge": "e3daa132f592e0ee36bf70e7dda44f8ac6b4dcba",
+    "tree": "2fdba015859f19a833bed0254514d188abf1f75f",
+    "status": "OPEN_CI_IN_PROGRESS",
+    "runs": [
+      48588137606,
+      48588137701,
+      48588137684,
+      48588138436,
+      48588120832
+    ],
+    "shared_rebind_files": [
+      "ports/chromium/sandbox_profiles.json",
+      "ports/chromium/upstream.lock.json",
+      "ports/chromium/profile_binding_candidates.json"
+    ],
+    "patch_sha256": "d60a4ed5f874daa072194ad0d0b9e361a6f39a1529b9d3233c256bdb560d92ab",
+    "reference_count": 46,
+    "changed_source_count": 1,
+    "updated_structured_refs": 16,
+    "negative_freshness_rejected": true,
+    "profile_candidate": 9,
+    "profile_unbound": 29,
+    "capacity": "BLOCKED_RUNTIME_BINDING",
+    "native_ready": false
+  },
+  "validation": [
+    {
+      "run": 48586510980,
+      "job": 149294365735,
+      "attempt": 1,
+      "workflow_commit": "cebc0f4f5223af7d9011cf83cd3702ec8c7db830",
+      "artifact": 16424066889,
+      "sha256": "ed6b7d85038de2ba1d709222b97bbe0aa7efea30c7bfbc645b41b49c317d931f",
+      "status": "FAIL_SETUP_DEPENDENCIES",
+      "cases_passed": 209,
+      "setup_errors": 2
+    },
+    {
+      "run": 48586932517,
+      "job": 149295931278,
+      "attempt": 1,
+      "workflow_commit": "29f23e45eb26558aaac644cc8069a289c0f9f27e",
+      "artifact": 16425831140,
+      "sha256": "e00b0306ed365558e980abc8b50ba0234ad62c9d39fc96ee4bab15b64e854090",
+      "status": "SUCCESS",
+      "cases_passed": 20
+    }
+  ],
+  "prior_evidence": {
+    "host_pass": 3362,
+    "host_fail": 0,
+    "host_ignored": 1,
+    "host_groups": 258,
+    "old_artifacts": [
+      16419273067,
+      16418412461,
+      16420345704,
+      16419616200,
+      16419700138
+    ],
+    "storage_5_cut_and_pci": "PASS_COMPONENT_ONLY",
+    "a06": "REGISTER_SUBCASE_PASS_FULL_NOT_RUN"
+  },
+  "pr298": {
+    "audited_head": "f2e14256dc26d1779502cd2ebaa0d770ace7816c",
+    "audited_tree": "b1e824356a22c1c0609a1f2d76280640e5cfe69f",
+    "runs": [
+      48578325016,
+      48578343969
+    ],
+    "unsigned_build_fail": 16,
+    "guest_fail": 4,
+    "artifact_ids": [
+      16420089714,
+      16421431688,
+      16422137018,
+      16419594693
+    ],
+    "foundation_run": 48578343975,
+    "new_head": "cfc61b9f0404541f531ab6d998547149841b8a92",
+    "new_tree": "c7b9270cd2368d6da5b64f88cebf61216659d3c2",
+    "new_merge": "c3d9d83bcaa22af6a6ef83db81c463b5e3d23a9f",
+    "new_runs": [
+      48588342861,
+      48588342825,
+      48588342893,
+      48588342868,
+      48588343008
+    ],
+    "status": "DRAFT_HOLD_NEW_RUNS_QUEUED"
+  },
+  "existing_scope": {
+    "references_match": 29,
+    "unique_files": 25,
+    "packages": [
+      "R269 TCP",
+      "R271 Futex",
+      "R271 COW",
+      "R281 D05"
+    ],
+    "new_permissions": 0,
+    "notes": "Futex R283 activation conditions unchanged; TCP shared-token-dependent work HOLD; D05 preserve original receive/ACK custody and attribute APPLIED only to actual authorized fresh admission or quota-only denial in overlapping effective intervals."
+  },
+  "counts": {
+    "new_private_runs": 2,
+    "new_host_unittest_cases_passed": 229,
+    "new_guest": 0,
+    "L1_merge": 0,
+    "L2_merge": 0,
+    "L3": 0,
+    "archives_checked": 11,
+    "zip_members": 1048
+  },
+  "limits": [
+    "direct branch protection endpoint 403, branch summary exposes required contexts",
+    "first private workflow omitted locked fetch; second executed only two blocked classes",
+    "full Word and all private candidate bytes not rechecked",
+    "no new #274 or #250 execution; original identities retained",
+    "no independent START checkpoint this round",
+    "historical spontaneous FLUSH failure retained"
+  ],
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  }
+}
