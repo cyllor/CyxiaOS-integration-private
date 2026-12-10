@@ -1,0 +1,119 @@
+{
+  "schema": "coordinator-observation-r273",
+  "round": "R273",
+  "run_id": "51bd1594-8a24-8332-9408-1ba259f2ba72",
+  "previous_run": "c2bb6b09-a12c-8327-b6b5-2faf359cbdd3",
+  "phase": "END",
+  "observed_date": "2026-12-10",
+  "source": {
+    "repository": "cyllor/CyxiaOS",
+    "branch": "work/v0303-unified-integration",
+    "head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "revision": "browser-lac-candidate-integration-r2",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "4e6307f0f83869aa5dee7c31816c9f56186bc805",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "post_merge": {
+    "run": 48455906880,
+    "host_job": 148843794520,
+    "native_job": 148843795024,
+    "network_job": 148843795074,
+    "reference_job": 148844939380,
+    "reference_step": 6,
+    "exit": 1,
+    "step7": "SKIPPED",
+    "host_artifact": 16359641926,
+    "host_sha256": "6344ad9130e710156da1337eb0a77228c80e55e55099f9b08212854dde9b31a7",
+    "workspace": [
+      3357,
+      0,
+      1
+    ],
+    "reference_artifact": 16358762710,
+    "reference_sha256": "f36d2bfd70e281759bae1bb02dbfeefc4059525d317d4b971d0e36dd60912ec1",
+    "failure": "seed checkpoint FLUSH UNKNOWN; read-only prior_checkpoint=absent, zero header sector; later durability regex timed out. Media-cut cases empty; not the previous NBD mutation cut failure.",
+    "same_elf_boot_manifest_and_53_producer_inputs": true,
+    "activation": "HOLD_POST_MERGE_CI",
+    "preimages": "17/17 unique; 19 package references, no mismatch",
+    "packages": [
+      "R269-NET-V303-TCP-RETIREMENT-01",
+      "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+      "R271-PHYS-V303-COW-ATOMIC-PROMISE-01"
+    ]
+  },
+  "experiments": [
+    {
+      "run": 48461476507,
+      "job": 148862646715,
+      "workflow_commit": "e0167980b2896c6fae59e9216e9a6a131a5ff0a8",
+      "ref": "validation/r273-seed-flush-trace",
+      "status": "IN_PROGRESS",
+      "step": 4,
+      "command": "timeout --kill-after=10s 240 python3 -B seed_trace.py <output> <qemu>",
+      "scope": "two bounded seed checkpoint variants, QEMU virtio-blk trace, readback contrast, no production modification or deadline relaxation",
+      "guest_results": "NOT_RUN at last observation",
+      "attempt": "UNKNOWN unless confirmed"
+    },
+    {
+      "run": 48461670370,
+      "job": 148863287147,
+      "workflow_commit": "1fb731788e5edef4dd9776806637f7b3517b8dee",
+      "ref": "validation/r273-ipc-pipe-drain",
+      "request": "R267-IPC-STDIO-DRAIN-BACKPRESSURE-01",
+      "request_commit": "1043982548b347e15ba1ef3949cf2846dba5d53d",
+      "input_bytes": 5491,
+      "input_sha256": "c0088359d848bf93f452d2f9e43e07121c82d7de591e45156a1723d368faefdc",
+      "checkout": "3991085fcf256259ca4c4f7d80d4f0823df5160a",
+      "tree": "6839c2f1b03960aa7f222accb87a67f4058279a8",
+      "proof": "AUXILIARY_HOST_PIPE",
+      "step": 6,
+      "exit": [
+        0,
+        0
+      ],
+      "status": "SUCCESS",
+      "artifact": 16361369047,
+      "artifact_sha256": "7c4db8f8a7140948ace3655422d2e235802c7f4fc4a0cb606e07e88a064228a1",
+      "original": [
+        {
+          "tail": 26,
+          "captured": 18943,
+          "confirmed_written": 18969,
+          "exit": -15,
+          "verdict": "PASS despite missing bytes"
+        },
+        {
+          "tail": 851968,
+          "captured": 18943,
+          "confirmed_written": 84479,
+          "exit": -9,
+          "verdict": "FAIL, forced termination"
+        }
+      ],
+      "standalone_drain": "2/2 complete + 2/2 fail closed budget/deadline; not integrated, not QEMU",
+      "verified_internal_hashes": 41
+    }
+  ],
+  "coordination": {
+    "specialists_queried": 14,
+    "main_enabled": true,
+    "public_writes": 0,
+    "l1_new": 0,
+    "l2_new": 0,
+    "l3_new": 0,
+    "holds": [
+      "#294 IPC terminal capture",
+      " #295 original NBD CI failure and stale tree",
+      "#274 x86 dynamic retirement",
+      "#250 shared F12/CPU accounting",
+      "F12 and IPC R2 rebind"
+    ]
+  },
+  "limitations": "No new product Rust or QEMU completed; independent audit of new and historical archives; no full queue age, complete Word originals, rule-set refresh or separate START checkpoint. First workflow-construction attempt JS template error prior to writes; corrected. PR lookup wrong key corrected. Preserve all prior failures. No activation before post-merge CI as recorded.",
+  "next": "Consume actual traced seed evidence, coordinate smallest justified remedy, keep exact existing failures; integrate reviewed IPC bounded drain only after R2 assignment and final semantic capture tests, then standard CI. Do not restart existing run."
+}
