@@ -1,0 +1,40 @@
+name: R270 r2 private handoff structural fixtures
+on:
+  push:
+    branches: ['work/r270-r2-handoff-schema']
+permissions:
+  contents: read
+jobs:
+  handoff-schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: af39191ee6028e7fddd29835e881681ea7e6ca1f
+          path: public-source
+          persist-credentials: false
+      - name: Bind exact r2 manifest and historical schema fixtures
+        run: |
+          set -euo pipefail
+          test "$(git -C public-source rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' af39191ee6028e7fddd29835e881681ea7e6ca1f 49f53d83117c9abc40eb1863e724b3a758d56299)"
+          test "$(git -C public-source hash-object docs/design/v0.30.3/包清单.json)" = 4af343225e6174daeebd22ea4327a6ec8458a402
+          mkdir -p evidence
+          sha256sum public-source/docs/design/v0.30.3/包清单.json > evidence/manifest.sha256
+          git rev-parse HEAD HEAD^{tree} > evidence/private-source.txt
+          git -C public-source rev-parse HEAD HEAD^{tree} > evidence/public-source.txt
+          python3 -B schema/test_candidate_v2.py 2>&1 | tee evidence/candidate-v2.log
+          python3 -B schema/test_validation_request_v1.py 2>&1 | tee evidence/request-v1.log
+          python3 -B schema/test_v303_handoff.py 2>&1 | tee evidence/r1.log
+          python3 -B schema/test_v303_r2_handoff.py 2>&1 | tee evidence/r2.log
+          sha256sum schema/candidate-v3.json schema/candidate-v4.json schema/validation-request-v2.json schema/validation-request-v3.json schema/test_v303_r2_handoff.py > evidence/schema.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r270-r2-handoff-structural
+          path: evidence/
+          retention-days: 90
