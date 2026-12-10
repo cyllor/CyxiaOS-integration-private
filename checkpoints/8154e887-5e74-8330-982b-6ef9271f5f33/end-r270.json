@@ -1,0 +1,182 @@
+{
+  "round": "R270",
+  "prior_checkpoint": "d27f3c501fd83475d5bb7f15906d2b0b938af01d",
+  "last_stage": "exact remote source and all new targeted evidence verified; schema merge readback; public dispatch rebind PR in progress",
+  "source": {
+    "repo": "cyllor/CyxiaOS",
+    "branch": "work/v0303-unified-integration",
+    "head": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "tree": "49f53d83117c9abc40eb1863e724b3a758d56299",
+    "observed_merges": [
+      285,
+      293
+    ],
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "revision": "browser-lac-candidate-integration-r2",
+    "exact_source": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "manifest_sha256": "3cd24866b49fc03ef1fb58c7e29a83c5e61ee2c362c2ce53c5146933fc36e5d5",
+    "original_r1": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "identical_markdown": [
+      "F03",
+      "F04",
+      "F07",
+      "F08",
+      "F12",
+      "F15"
+    ],
+    "gates": {
+      "G0": "REVIEW_PENDING",
+      "G1": "NOT_READY",
+      "G2": "NOT_RUN",
+      "G3": "NOT_RUN",
+      "G4-QEMU": "NOT_RUN",
+      "G5-ARCH": "NOT_RUN"
+    }
+  },
+  "target_validation": {
+    "run": 48444430151,
+    "attempt": 1,
+    "workflow_commit": "32a4221f519178dacf9603eaf502542e97709868",
+    "status": "FAILURE",
+    "classification": "HOST_TEST only, one characterization pass; existing R1 test fixtures retained; wrapper identity constants rebound to R2, no product patch or new formal verdict",
+    "pass": 32,
+    "fail": 11,
+    "ignore": 0,
+    "distinct_red": 7,
+    "jobs": [
+      {
+        "id": 148804235990,
+        "step": 6,
+        "case": "Futex original two REDs",
+        "existing_pass": 29,
+        "red": 2,
+        "exit": 1,
+        "diagnostics_exit": 101,
+        "fixture_tree": "c55fc17320c7cd1f514d67ee7d81c829a461ae2d",
+        "artifact": 16352268936,
+        "sha256": "45dc40fea1a7348034365bbd94cfb4162992ac992c4b4d55b98cd4f65be101a4"
+      },
+      {
+        "id": 148804236074,
+        "step": 6,
+        "case": "robust owner-death WAITV",
+        "pass": 1,
+        "fail": 1,
+        "exit": 101,
+        "fixture_tree": "2cc0e878622fa5609baa6c5dcd2d3995b2c6e028",
+        "artifact": 16351584578,
+        "sha256": "87b3f13f5a81542d6681673ffa7f169d6138d8c622f7b35d9b67439993d9723c"
+      },
+      {
+        "id": 148804235548,
+        "step": 6,
+        "case": "COW atomic fork and share/promise/fork overflow on/off",
+        "pass": 2,
+        "fail": 8,
+        "compile_exits": [
+          0,
+          0
+        ],
+        "test_exits": [
+          101,
+          101
+        ],
+        "exit": 1,
+        "source_blob": "7a3eac3bc9eb219964ac12225321ef644d80dce7",
+        "source_sha256": "b7675730194f54384eb8e8483552b94a344bf06ecb2d9f68b05c3254faff0e1e",
+        "artifact": 16353876975,
+        "sha256": "42c38a3458c4186d73c6fabbbe9cfc404dc63c5d2a706c9f09ae42184682f1b6"
+      }
+    ],
+    "local_audit": {
+      "members": 42,
+      "inner_digests": 29,
+      "exit": 0,
+      "old_fixture_bytes_verified": true
+    },
+    "hold": "new merged opt-in candidate bugs reproduced on exact r2 main; no enablement, new repair packages needed; preserve historical failures"
+  },
+  "latest_main_ci": {
+    "runs": [
+      48437403808,
+      48437403871,
+      48437403754,
+      48437403967
+    ],
+    "jobs_success": 9,
+    "linux_guest": {
+      "run": 48437403871,
+      "job": 148779908620,
+      "artifact": 16350438324,
+      "sha256": "f1c361f330546ef24f3414d86ac18d285f8db6362f1a17883b95456f902b0871",
+      "status": "PASS",
+      "guest_exit": 0,
+      "syscalls": 27,
+      "faults": 12,
+      "pending_resumes": 12,
+      "vm_live_pages": 0,
+      "reservations": 0,
+      "uart_frames": 55,
+      "qmp_pairs": 371,
+      "local_audit_exit": 0,
+      "production_acceptance": false
+    }
+  },
+  "schema": {
+    "private_pr": 5,
+    "head": "cdc95fda9eaa71ef2967d1d9d6cd291b63d898fc",
+    "merged": "cc4a10de253063b4d37bc2ff46704e6160999ac5",
+    "tree": "d34949394d2ad28cfae51f493f1dd4503ac5fbd3",
+    "run": 48445118759,
+    "job": 148806604511,
+    "artifact": 16353053163,
+    "sha256": "7e669eb6e23b53fd3b531da85c5425209360b8c0c9a26c2dc8c5696d801742ff",
+    "r2_assertions": "30/30",
+    "candidate_v4_blob": "89cc8a9acad9a5d8a75c95b41e6387de2e602cc1",
+    "request_v3_blob": "bca8176320527ead5ecaac434df77e146c8490d6",
+    "historic_preserved": true,
+    "grant": false
+  },
+  "dispatch": {
+    "public_pr": 296,
+    "original_ci_run": 48435037048,
+    "original_ci": "4/4 success (stale R1 tree)",
+    "head": "feb80a42886b32fa4e20dd921e24e130f660e9cb",
+    "merge_test_commit": "5ce6c9ad7ca7b875bfbbe7f9c15b696163f02bca",
+    "merge_test_tree": "e1cac4d524dab7b89bda11d7720e2d1d869f2489",
+    "ledger_blob": "cfd0103839d83c56e04254c35391df37dda3abb7",
+    "run": 48445558073,
+    "status": "IN_PROGRESS / NOT_ACTIVE",
+    "network_package": "R269-NET-V303-TCP-RETIREMENT-01",
+    "preimages": "10/10",
+    "historical_packages_preserved": 94,
+    "edges_preserved": 71,
+    "old_top_level_r1_fields_preserved": true,
+    "explicit_r2_checkpoint": true,
+    "active_old_ipc_and_f12_preimages": "2/2 and 6/6, no automatic R2 grants"
+  },
+  "counts": {
+    "observed_new_L1_merges": 2,
+    "coordinator_public_merges": 0,
+    "L2": 0,
+    "L3": 0,
+    "private_structural_merge": 1,
+    "new_targeted_host_pass": 32,
+    "new_targeted_host_fail": 11,
+    "new_guest": 0,
+    "prior_guest_reaudit": 1,
+    "formal_acceptance": 0
+  },
+  "limitations": [
+    "private rulesets read 403, ordinary standard PR merge used without changing access control",
+    "full design Word, full historical candidate queue and oldest age incomplete",
+    "IPC #294 and file #295 still old tested trees; no implicit reuse",
+    "F12 shared recovery contract remains HOLD; #274 dynamic retirement and #250 unique accounting NOT_RUN/unfinished; no new native candidate run for those",
+    "independent START persisted checkpoint not created; end checkpoint isolated; main task and 14 specialties queried, no settings changed"
+  ]
+}
