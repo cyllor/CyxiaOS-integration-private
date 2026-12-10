@@ -1,0 +1,157 @@
+{
+  "round": "R291",
+  "date": "2026-12-10 UTC / 2026-12-11 local",
+  "phase": "END",
+  "prior_checkpoint": "95c19a105d60c420f8b508e6dcc770e4f90e88ac",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "verification": {
+    "run": 48646507071,
+    "attempt": 1,
+    "workflow_commit": "b150ee88d095dd41a4234295d7029a63b664483b",
+    "workflow_blob": "b65c34d5ee140a60bda8ba10e2f5ba7699336db9",
+    "workflow_tree": "31a3ff827be09b17bb44b1d2d783b13cbf8aef99",
+    "private_branch": "validation/r291-batch-rx",
+    "proof_class": "HOST_TEST",
+    "toolchain": "1.95.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "ipc": {
+      "request": "R289-IPC-D05-BATCH-CAUSALITY-OBSERVATION-01",
+      "private_commit": "6b659e472b25a85943b3666eae0eafd390fbe833",
+      "base": "9feb227e84c753ea39db4c03a7281b69288837a9",
+      "source_tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+      "prior_tree": "9cd9c5cf8422dd3675c62ae7abdf2a3478c707ef",
+      "test_tree": "71ee3d2f3c89fc4a7126517b8c90c8c7ed0ddeee",
+      "job": 149509984821,
+      "step": 6,
+      "exit": 0,
+      "pass": 2,
+      "fail": 0,
+      "artifact": 16454438831,
+      "sha256": "007025143a138cb883de6ff9575cf203f99c574447e47a6d870da604e65dd1c0",
+      "bytes": 31100,
+      "manifest_sha256": "6af6ea759e0b2299b2c09ce202f731f593c29ee175232140f3b4dfe96d76432e",
+      "observations": {
+        "depth6_default": [
+          4,
+          2
+        ],
+        "depth6_shrink": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "depth6_growth": [
+          6
+        ],
+        "depth6_unchanged": [
+          4,
+          2
+        ],
+        "depth1": [
+          1
+        ],
+        "batch_boundary_authorization_invoked": false
+      },
+      "decision": "HOST observation proves actual batch behavior and credit balance, not authorized quota denial or normative APPLIED. Existing Owner batch FAIL retained, production HOLD; F04 includes dequeue batch so coordinate exact attribution scope without widening ABI or dropping old duties."
+    },
+    "net": {
+      "request": "R289-NET-R269-RX-STAGING-PROBE-01",
+      "private_commit": "4cb49a32a5a8474d3f83f68dcdddf9c1f3042fc0",
+      "base": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+      "source_tree": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+      "test_tree": "338933df59f39b7a4f67bac47583675ffeca2694",
+      "job": 149509985357,
+      "step": 5,
+      "exit": 101,
+      "pass": 2,
+      "fail": 1,
+      "artifact": 16455972226,
+      "sha256": "852909c0e24b3bdb88d3f6b6ac434873874ea46cd5f3d5f1cb1b6c9127ab673e",
+      "bytes": 12052,
+      "manifest_sha256": "bfee9e5a5cafbd148f78f427302568e9389b1bfcbc28b34ef68f3e3e747a01af",
+      "observations": {
+        "fresh_allowed": [
+          "SynReceived",
+          1,
+          0
+        ],
+        "fresh_denied": [
+          "Listen",
+          0,
+          1
+        ],
+        "staged_denied": [
+          "SynReceived",
+          0,
+          0
+        ]
+      },
+      "decision": "New reached R289_ASSERTION with independent successful controls confirms cross-layer synthetic staging bypass; actual native Resident/real listener budget/DMA/TLS NOT_RUN. Preserve previous TCP three RED; shared token and RX admission contract HOLD, no write scope expansion."
+    }
+  },
+  "pr298": {
+    "head": "4661fd84a0cd8c0b74f1326825d428efc16138a7",
+    "base": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "merge": "af066b0dc4c796779f0c70fce4adc1bc64b4ba87",
+    "tree": "9ce927127d508cf0576d028837ebd21a32f929e7",
+    "mergeable": true,
+    "draft": true,
+    "pr_run": 48643458326,
+    "push_run": 48643447485,
+    "native_jobs_success": 16,
+    "native_jobs_failure": 4,
+    "failed_jobs": [
+      149499033231,
+      149499033764,
+      149499000131,
+      149499000376
+    ],
+    "decision": "Both arena retirement capture deadline; PR fork exit8, push fork-vm exit8. All four actual guest_execution=true; raw job logs read, no new artifacts locally audited. HOLD."
+  },
+  "preimages": {
+    "tcp": "10/10",
+    "futex": "4/4",
+    "ipc": "10/10 plus new file absent"
+  },
+  "other": {
+    "f13": "historical v2 request exact checkout/tree recovered, eight requested host tests not executed this round",
+    "x86": "274/250 old-line draft refs retained; current checks.rs, space.rs, trap.rs, runtime.rs, RUNTIME-API and verifier read. Existing verifier runs actual posix demo/pair only; lacks target mapping identity, dynamic old access negative and final backing evidence. No dynamic fixture or new QEMU run completed. NOT_RUN",
+    "futex": "prior activation maintained, seven known RED; no full patch obtained",
+    "cow": "L1_MERGED_NATIVE_DEBT",
+    "specialists": "14 queried; some results truncated, F12 in progress used completed prior result"
+  },
+  "counts": {
+    "new_private_workflows": 1,
+    "new_jobs": 2,
+    "host_pass": 4,
+    "host_fail": 1,
+    "new_native_build": 0,
+    "new_guest": 0,
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "local_archive_audit_exit": 0,
+    "archives": 2,
+    "members": 32
+  },
+  "limitations": [
+    "No separate START checkpoint",
+    "No complete Word originals or all candidate bytes/oldest queue age",
+    "No #274/#250 new dynamic Guest fixture or run",
+    "No formal gates changed",
+    "No automation settings changed"
+  ]
+}
