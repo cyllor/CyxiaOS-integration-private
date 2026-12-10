@@ -1,0 +1,140 @@
+{
+  "round": "R289",
+  "date": "2026-12-10",
+  "prior_checkpoint": "86ed02b2ce03179d787b88b1735013277cdf2962",
+  "last_stage": "PR301 exact ledger merge/readback; D05 full regression raw evidence audit; storage QMP pair audit",
+  "mainline": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402"
+  },
+  "other_branches": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "pr301": {
+    "base": "540b5d4304ad23741e660174193814eb8b946522",
+    "head": "87d53ca93fa589f5034ddad9af3024f4602dc2cd",
+    "test_commit": "dfbf38ef542a0aac2b1f62b7ea645426d83e737e",
+    "test_tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "merged": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "run": 48611224122,
+    "attempt": 1,
+    "jobs": [
+      149383803033,
+      149383803571,
+      149383803623,
+      149385887316
+    ],
+    "artifacts": [
+      16436763345,
+      16436626059,
+      16434609987,
+      16437196952
+    ],
+    "workspace": [
+      3362,
+      0,
+      1
+    ],
+    "a06_register_subcase": "PASS",
+    "full_a06": "NOT_RUN",
+    "storage_evidence_digests": 86,
+    "other_packages_unchanged": 97,
+    "edges_unchanged": 73,
+    "post_merge_run": 48622348746,
+    "post_merge_state": "IN_PROGRESS; native-builds SUCCESS; remaining jobs in progress at read",
+    "scope": "ledger only; COW prior L1 code merge recorded L1_MERGED_NATIVE_DEBT; no new authority or formal closure"
+  },
+  "d05": {
+    "run": 48611722613,
+    "attempt": 1,
+    "job": 149385569709,
+    "step": 5,
+    "source": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "source_tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "test_tree": "b6677d6aebe5fecf5d61af99d598c4545fcdaeba",
+    "artifact": 16436507063,
+    "sha256": "37905a19150687b622e2dd65a65332e0f0212ab109c41773b82644e093b4503b",
+    "results": {
+      "ipc": [
+        14,
+        16,
+        101
+      ],
+      "transition": [
+        3,
+        4,
+        101
+      ],
+      "owner": [
+        2,
+        1,
+        101
+      ]
+    },
+    "decision": "HOLD full candidate; all 21 failures unwrap NotReady; 15 IPC and 4 transition fail at common predecessor setup, separate retired ACK and Owner batch witness obligations. Retain original tests/evidence; corrected fresh admission/quota refusal setup with equivalent original assertions is required, separately resolve F04 dequeue batch effect vs scope restriction, no fabricated APPLIED. Strict 3/3 earlier does not override."
+  },
+  "storage": {
+    "artifacts": [
+      16431017689,
+      16437196952
+    ],
+    "same_kernel_qemu_build_manifest_seed": true,
+    "pci_flush_total_ns": [
+      1796078,
+      203812157
+    ],
+    "media_flush_total_ns": [
+      909290,
+      140380602
+    ],
+    "operations_each": 2,
+    "scope": "QMP block accounting; not per-request latency, physical performance, or proof of root cause; historical natural failure retained"
+  },
+  "activation_recheck": {
+    "prior": "55c9d966af9a3816c14044a27efb32b7d8a942ca",
+    "prior_blob": "15f4909f52b29428028dadf835602ca3ad6612d5",
+    "note": "R283 existing conditional private-candidate activation was recorded; latest 10/10 TCP, 4/4 Futex, 10/10 IPC preimages and absent new test file match, no active whitelist collision, 5/5 COW merged or read-only expected. CPU specialist reports HOLD despite prior R283 decision. Existing scope only, no new grant; no shared-contract or public writes. Do not claim #301 postmerge finished.",
+    "futex": "R286 additional four tests only draft, no immutable handoff found in report; exact slot+generation+original key/backing and partial progress requirements within existing scope",
+    "tcp": "HOLD new shared Token contract steps",
+    "d05": "HOLD product integration, continue existing private candidate scope"
+  },
+  "x86": {
+    "source_read": [
+      "kernel/src/arch/x86_64/checks.rs",
+      "crates/arch-x86_64/src/trap.rs",
+      "crates/arch-x86_64/src/space.rs",
+      "kernel/src/arch/x86_64/smp.rs",
+      "kernel/src/arch/x86_64/runtime/user_cpus.rs",
+      "tools/x86_smp.py"
+    ],
+    "decision": "Current x86 static protection checks, host TLB request generation test, and ARM-only native ASID fixture do not establish x86 dynamic retirement. Need isolated real Guest fixture binding active root, object generation, actual old access denial and per-CPU stop/invalidation acknowledgement to backing custody and final release. NOT_RUN; no new dynamic execution."
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "partial_reports": true
+  },
+  "L1_new": 1,
+  "L2_new": 0,
+  "L3_new": 0,
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "No independent new diagnostic runner launched this round; PR301 merge auto-triggered exact push workflow.",
+    "No separate START checkpoint; full Word originals and all specialist candidate bytes/oldest queue age incomplete.",
+    "Initial branch URL encoding 400 corrected using literal slash; F11 guessed name returned 404 corrected using design index.",
+    "No changes to task settings or formal gate, no L2 write."
+  ]
+}
