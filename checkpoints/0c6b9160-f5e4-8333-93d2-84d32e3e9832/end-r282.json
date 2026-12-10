@@ -1,0 +1,161 @@
+{
+  "round": "R282",
+  "run_id": "0c6b9160-f5e4-8333-93d2-84d32e3e9832",
+  "previous_checkpoint": {
+    "commit": "1926a317c428f9556bace410db7ed22484a740a0",
+    "blob": "24ef314679eb0ae57695d3f9ba4d74eba559e898"
+  },
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "start_head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "start_tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "end_head": "76254672824e88a17ae4ade6b2568ef9d49b6945",
+    "end_tree": "a46e4dbbde688ed03681a6398f1206e910a73a88",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "revision": "browser-lac-candidate-integration-r2",
+    "ledger_blob": "f97b0fbe1b47fa955af40e2b45137e7a3c2bcd5e",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target_l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "pr299": {
+    "base": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "head": "ce4ffde828b6f1b186db1a0d97e8eaa9c6170c7d",
+    "tested_commit": "a717496cd7b553dc129ce5829a291b55a880f8e1",
+    "tested_tree": "a46e4dbbde688ed03681a6398f1206e910a73a88",
+    "merge": "76254672824e88a17ae4ade6b2568ef9d49b6945",
+    "merged_at": "2026-12-10T11:54:55Z",
+    "scope": "ledger only, 83 insertions, zero deletions; 97/97 packages and 72/72 dependency edges unchanged; 98/73 after merge",
+    "pre_merge_run": 48532129139,
+    "attempt": 1,
+    "jobs": {
+      "host": 149101944549,
+      "native_builds": 149101944532,
+      "reference_registers": 149103732001,
+      "app_net": 149101944155
+    },
+    "result": "all success; 3357 workspace pass, 0 fail, 1 ignored; app-net 12/12; six recovery cold boots; A06 register subcase only",
+    "post_merge_run": 48540192553,
+    "post_merge_observed": {
+      "native_builds": "SUCCESS",
+      "host": "IN_PROGRESS",
+      "reference_registers": "IN_PROGRESS",
+      "app_net": "IN_PROGRESS"
+    },
+    "activation": "HOLD_POST_MERGE_CI; original failure run 48455906880 preserved; 29/29 package preimages, 25/25 distinct files, new test absent; not activation"
+  },
+  "pr298": {
+    "head": "c486ce3de453685d12f02146403ecee9e8440733",
+    "native_actual_tree": "36ee48365fcf7e6f697c0ece37bc3978a11cd860",
+    "prior_pr_merge_test": "f5fbeb0e05dce1b54a3f151efe3b668aa620f3df",
+    "status": "DRAFT OPEN behind; 4 workflows success, native-owner run 48534765006 failure, 6 of 9 native cases success, 3 fail",
+    "failed_jobs": [
+      {
+        "case": "runtime-parallel",
+        "job": 149111085243,
+        "artifact": 16400549284,
+        "exit": 1,
+        "process_state": 3,
+        "exit_code": 125,
+        "entered_mask": 12,
+        "returned_mask": 12,
+        "max_contexts": 2,
+        "overlaps": 3,
+        "panic": true,
+        "stop_confirmed": 15,
+        "pending_resumes": 9
+      },
+      {
+        "case": "runtime-fork-vm",
+        "job": 149111084946,
+        "artifact": 16399884951,
+        "exit": 1,
+        "process_state": 4,
+        "exit_code": 8,
+        "entered_mask": 12,
+        "returned_mask": 12,
+        "max_contexts": 1,
+        "overlaps": 0,
+        "pending_resumes": 3
+      },
+      {
+        "case": "jit-tombstone",
+        "job": 149111084969,
+        "artifact": 16400548960,
+        "exit": 1,
+        "process_state": 4,
+        "exit_code": 125,
+        "pending_resumes": 1
+      }
+    ],
+    "decision": "HOLD; no retry or merge. Raw report and five terminal file hashes per case checked. Neither QEMU rc0 nor zero recorded vm_live_pages/reservations replaces full retirement proof."
+  },
+  "artifacts": [
+    {
+      "id": 16400046770,
+      "sha256": "13d9f17d1d6e73c17fbdc67913b1343ae5bdf0cd563b15b44324354f6e0d44db"
+    },
+    {
+      "id": 16399925898,
+      "sha256": "311c4643ccb7bbe8dedc8e645068166545253380c2a88ea6a37da5d58473d7a4"
+    },
+    {
+      "id": 16399527093,
+      "sha256": "67c3970a8f9d3d54b70b2c16423e91e63443dd2af3ea4cff54fe09351c208651"
+    },
+    {
+      "id": 16398937221,
+      "sha256": "1d62c8597c82e0c884ffd76b1434001993809058e0f5f4613cc7a69f42ad196b"
+    },
+    {
+      "id": 16400549284,
+      "sha256": "018dbadb966721f195cbe98c5803249b0bf2b61b574a9561e0b7113ec25ceaf1"
+    },
+    {
+      "id": 16400548960,
+      "sha256": "233545a30831b5a67ed688a62d1a44de4028b226741e00515cdf12b13ee86a70"
+    },
+    {
+      "id": 16399884951,
+      "sha256": "f42301d6bce5a6c154d15f11f80dacb96fd6732a50d914f28a9039bedc4dbc59"
+    }
+  ],
+  "audit": {
+    "commands": [
+      "python /mnt/data/R282/audit.py",
+      "python /mnt/data/R282/audit_pr298.py"
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "result_sha256": "b778aa5bdf3f695fd59cfa75678c18e1496431918b2688c33f17b33c29d45eae",
+    "kernel_boot_build_manifest_byte_equal_to_R273": true
+  },
+  "coordination": {
+    "specialist_peek": 14,
+    "enabled": 15,
+    "formal_gates": "G0 REVIEW_PENDING; G1 NOT_READY; G2/G3/G4-QEMU/G5-ARCH NOT_RUN"
+  },
+  "counts": {
+    "L1_merged": 1,
+    "L2_merged": 0,
+    "L3_closed": 0,
+    "new_explicit_dispatch": 0,
+    "new_push_workflow": 1,
+    "new_native_build_job_completed": 1,
+    "new_guest_completed_current_push": 0,
+    "prior_runs_reviewed_not_new": 2
+  },
+  "next": [
+    "Consume 48540192553 exact post-merge raw evidence before activating four packages; preserve R273 natural failure and separate storage recovery work.",
+    "PR298 diagnose actual runtime-parallel PANIC_STOP, fork-vm exit 8, jit-tombstone exit 125; retest exact revised base when changed.",
+    "#274 dynamic retirement remains NOT_RUN; #250 unified accounting, #294 terminal custody, #295 storage fail remain open."
+  ],
+  "limitations": [
+    "No separate START checkpoint written.",
+    "Full Word and full private candidate queue/ages not independently exhausted; truncated specialist reports not treated as delivery.",
+    "No new product test or new explicit diagnostic workflow dispatched; standard post-merge push in progress."
+  ]
+}
