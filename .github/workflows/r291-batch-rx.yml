@@ -1,0 +1,199 @@
+name: R291 paired IPC batch and RX staging diagnostics
+on:
+  push:
+    branches: ['validation/r291-batch-rx']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  ipc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 9feb227e84c753ea39db4c03a7281b69288837a9
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6b659e472b25a85943b3666eae0eafd390fbe833
+          path: handoff
+          persist-credentials: false
+      - name: Bind source, schema and complete immutable inputs
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git -C ../handoff rev-parse HEAD)" = 6b659e472b25a85943b3666eae0eafd390fbe833
+          cp -r ../handoff/candidates/R289-IPC-D05-BATCH-CAUSALITY-OBSERVATION-01 "$o/request"
+          cp ../handoff/schema/validation-request-v3.json "$o/schema.json"
+          test "$(git hash-object "$o/request/validation-request.json")" = e89e1ca917fe7ee9b5c465f1f0c3a5767f641940
+          test "$(git hash-object "$o/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6
+          python3 -B - <<'PY'
+          import os,pathlib,json,hashlib,subprocess,jsonschema
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          def pairs(items):
+              d={}
+              for k,v in items:
+                  if k in d: raise ValueError('duplicate key')
+                  d[k]=v
+              return d
+          req=json.loads((o/'request/validation-request.json').read_text(),object_pairs_hook=pairs)
+          jsonschema.Draft202012Validator(json.loads((o/'schema.json').read_text(),object_pairs_hook=pairs)).validate(req)
+          assert req['request_id']=='R289-IPC-D05-BATCH-CAUSALITY-OBSERVATION-01' and req['related_package']=='R281-IPC-V303-D05-EFFECT-CUSTODY-01'
+          assert req['task_id']=='Automation_2200c0719acc8191a7c0e6e666e8a1e6'
+          assert req['base_sha']==req['head_sha']==req['checkout_sha']=='9feb227e84c753ea39db4c03a7281b69288837a9'
+          assert req['source_tree_sha']=='758bbc700fe913e6c49f2cdd93e72592c895022b'
+          expected=json.loads('{"inputs/batch_causality.rs":[4337,"bf04ce4afa1e697aef7881d0b5e0c62cd4266029945f8ef1cd36a4d571bf685e"],"inputs/prepare_run.py":[3198,"610f543eb485902e1272e791de631cbb6653a966aa0c3f3b8f76f2d1b5f38c67"]}')
+          assert len(req['inputs'])==len(expected)
+          assert {x['path']:[x['bytes'],x['sha256']] for x in req['inputs']}==expected
+          assert not any(p.is_symlink() for p in (o/'request').rglob('*'))
+          assert {p.relative_to(o/'request').as_posix() for p in (o/'request').rglob('*') if p.is_file()}==set(expected)|{'validation-request.json'}
+          for p,(n,h) in expected.items():
+              b=(o/'request'/p).read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==h
+          blobs=json.loads('{"crates/kernel-core/src/control_plane/d05_owner_v0199.rs":"a429b658993be5e8ac6ae9d6d2498b8e875ef58c","crates/kernel-core/tests/v0301_ipc_notify.rs":"61de8b1863f10ff20fc4a66f2989d10a4e4a5bfa","crates/kernel-core/src/security/ipc_receive_v3.rs":"c13148f64aa058bfd09b774c455fc73ddd2db509","crates/kernel-core/src/control_plane/mod.rs":"e45fcc4d84e9c08d2189c2e48bc6b4619a33eb6b","crates/kernel-core/src/control_plane/control_rpc_v1.rs":"3dce99f3e8b1e8992e27666413c17e14eca99c6e","crates/kernel-core/src/control_plane/action_schema_v2.rs":"9e62110c80926c0ed636a9069c2fde272581a05b","crates/kernel-core/src/control_plane/apply_report_v1.rs":"b5878cd26f26319a2c84ce71d9278946c2c8d9d8","crates/kernel-core/src/control_plane/apply_work_v1.rs":"1ad19da684b23f94adaa50efebfecc82448a8988","crates/kernel-core/Cargo.toml":"d74369f6bd8e22a817ec8fd482a107de7cd11053","Cargo.lock":"446b501726f62d157e4c790ec96c7c3908adb448"}')
+          for p,b in blobs.items():
+              assert subprocess.check_output(['git','hash-object',p],text=True).strip()==b,p
+          (o/'preimages.json').write_text(json.dumps(blobs,indent=2))
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo +1.95.0 fetch --locked
+          rustc +1.95.0 -vV > "$o/rust.txt"
+          cargo +1.95.0 -V > "$o/cargo.txt"
+      - name: Retrieve exact prior private artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p prior
+          curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cyllor/CyxiaOS-integration-private/actions/artifacts/16449972795/zip" -o prior/github-actions-artifact-16449972795.zip
+          printf '%s  %s\n' d7639d559d320159955b6eab4967ab9bf536e28424b48e607e33b970a09d9671 prior/github-actions-artifact-16449972795.zip | sha256sum -c
+      - name: Run only paired batch observations
+        working-directory: src
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          set +e
+          timeout --kill-after=10s 550 python3 -B "$o/request/inputs/prepare_run.py" "$GITHUB_WORKSPACE/prior/github-actions-artifact-16449972795.zip" "$o/request/inputs/batch_causality.rs" "$o/raw" > "$o/wrapper.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/wrapper.exit"
+          cat "$o/wrapper.log"
+          if [ -f "$o/raw/batch.log" ]; then tail -n 100 "$o/raw/batch.log"; fi
+          test "$(cat "$o/raw/test-tree.txt")" = 71ee3d2f3c89fc4a7126517b8c90c8c7ed0ddeee
+          test -z "$(git status --porcelain --untracked-files=all)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r291-ipc-diagnostic
+          path: evidence/
+          if-no-files-found: error
+  net:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 91d2883bf7551dc92e82d233546441c47eed5c8e
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4cb49a32a5a8474d3f83f68dcdddf9c1f3042fc0
+          path: handoff
+          persist-credentials: false
+      - name: Bind source, schema and complete immutable inputs
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 91d2883bf7551dc92e82d233546441c47eed5c8e
+          test "$(git rev-parse HEAD^{tree})" = 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git -C ../handoff rev-parse HEAD)" = 4cb49a32a5a8474d3f83f68dcdddf9c1f3042fc0
+          cp -r ../handoff/candidates/R289-NET-R269-RX-STAGING-PROBE-01 "$o/request"
+          cp ../handoff/schema/validation-request-v3.json "$o/schema.json"
+          test "$(git hash-object "$o/request/validation-request.json")" = 6818cadc1c7cf588d0ff914dd635daf0932beb6a
+          test "$(git hash-object "$o/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6
+          python3 -B - <<'PY'
+          import os,pathlib,json,hashlib,subprocess,jsonschema
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          def pairs(items):
+              d={}
+              for k,v in items:
+                  if k in d: raise ValueError('duplicate key')
+                  d[k]=v
+              return d
+          req=json.loads((o/'request/validation-request.json').read_text(),object_pairs_hook=pairs)
+          jsonschema.Draft202012Validator(json.loads((o/'schema.json').read_text(),object_pairs_hook=pairs)).validate(req)
+          assert req['request_id']=='R289-NET-R269-RX-STAGING-PROBE-01' and req['related_package']=='R269-NET-V303-TCP-RETIREMENT-01'
+          assert req['task_id']=='Automation_75d530b4eaa88191a23e3b3fd85629f4'
+          assert req['base_sha']==req['head_sha']==req['checkout_sha']=='91d2883bf7551dc92e82d233546441c47eed5c8e'
+          assert req['source_tree_sha']=='5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44'
+          expected=json.loads('{"inputs/r289_rx_staging_probe.rs":[6581,"bc7e65caa6b70d4b261ccb366da827ddd1b9024baedcaad30029c4ef3ed12ec8"]}')
+          assert len(req['inputs'])==len(expected)
+          assert {x['path']:[x['bytes'],x['sha256']] for x in req['inputs']}==expected
+          assert not any(p.is_symlink() for p in (o/'request').rglob('*'))
+          assert {p.relative_to(o/'request').as_posix() for p in (o/'request').rglob('*') if p.is_file()}==set(expected)|{'validation-request.json'}
+          for p,(n,h) in expected.items():
+              b=(o/'request'/p).read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==h
+          blobs=json.loads('{"crates/net-transport/src/tcp.rs":"1124b12c2d87fd142cc36ba34f2992baa4e94394","crates/net-transport/src/local_echo_tcp.rs":"d2113e82e116fd59c67d26604a9ae6ae0252a209","crates/net-transport/tests/tcp_contract.rs":"d76a662fd5c3e96da1b92536ee84dd412a15e331","crates/net-transport/src/device.rs":"7ab2daa1953b7c651cfaea7a04d6edbbc5ae894d","crates/net-transport/src/tcp/close_tests.rs":"fbe1817cd43216a4e80adc3a24b5fbd2c795eebc","crates/net-transport/src/tcp/observe.rs":"32e7138cf1030e43ec3dc4a7e0979274d041c54d","crates/net-transport/src/tcp_set.rs":"d00e236b2f30109a6d46adb7aeb5402a5a8337e5","crates/net-transport/src/lib.rs":"82544dd239dbbc0754efa7f4cb65e40cc9f7f118","crates/net-transport/Cargo.toml":"9aabe1410f1309182c461edf4151a3e7b71138b8","Cargo.lock":"446b501726f62d157e4c790ec96c7c3908adb448"}')
+          for p,b in blobs.items():
+              assert subprocess.check_output(['git','hash-object',p],text=True).strip()==b,p
+          (o/'preimages.json').write_text(json.dumps(blobs,indent=2))
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo +1.95.0 fetch --locked
+          rustc +1.95.0 -vV > "$o/rust.txt"
+          cargo +1.95.0 -V > "$o/cargo.txt"
+      - name: Run exact RX staging fixture
+        working-directory: src
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          f=crates/net-transport/tests/r289_rx_staging_probe.rs
+          test ! -e "$f"
+          cp "$o/request/inputs/r289_rx_staging_probe.rs" "$f"
+          git add "$f"
+          git write-tree > "$o/test-tree.txt"
+          test "$(cat "$o/test-tree.txt")" = 338933df59f39b7a4f67bac47583675ffeca2694
+          git diff --cached --full-index > "$o/actual.diff"
+          export CARGO_TARGET_DIR="$GITHUB_WORKSPACE/isolated-target"
+          cmd=(cargo +1.95.0 test --locked --offline -p cyxia-net-transport --features tls --test r289_rx_staging_probe -- r289_ --nocapture --test-threads=1)
+          printf '%s\n' "${cmd[*]}" > "$o/command.txt"
+          set +e
+          timeout --kill-after=10s 600 "${cmd[@]}" > "$o/raw.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/exit.txt"
+          tail -n 100 "$o/raw.log"
+          test "$(git write-tree)" = 338933df59f39b7a4f67bac47583675ffeca2694
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r291-net-diagnostic
+          path: evidence/
+          if-no-files-found: error
