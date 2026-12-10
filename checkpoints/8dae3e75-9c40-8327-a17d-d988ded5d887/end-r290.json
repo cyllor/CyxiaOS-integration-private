@@ -1,0 +1,138 @@
+{
+  "round": "R290",
+  "date": "2026-12-10 UTC",
+  "phase": "END",
+  "prior_checkpoint": "c9ff90907192b633484a414f257d3cbb2e8dbaf7",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "post_merge_ci": {
+    "pr": 301,
+    "run": 48622348746,
+    "attempt": 1,
+    "status": "success",
+    "jobs": [
+      149423748781,
+      149423748960,
+      149425434045,
+      149423748347
+    ],
+    "artifacts": [
+      16442617551,
+      16444300489,
+      16442787884,
+      16444016098
+    ],
+    "workspace": [
+      3362,
+      0,
+      1
+    ],
+    "all_host_job_summary_counts": [
+      3878,
+      0,
+      1
+    ],
+    "storage_evidence_hashes": 86,
+    "app_net": 12,
+    "full_A06": "NOT_RUN",
+    "note": "R288 COW closure checkpoint conditions now satisfied; COW remains L1_MERGED_NATIVE_DEBT, not full native/physical/formal acceptance."
+  },
+  "futex": {
+    "request": "R287-CPU-V303-FUTEX-EXIT-BINDING-VALIDATION-01",
+    "private_commit": "ce99f6d36cc65dcee59ea92af5b75d5e65fd139b",
+    "base": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+    "source_tree": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+    "test_tree": "6210b3bf3d18b0459bce572675d0fbfcb9c92e05",
+    "workflow_commit": "dedec2196add63cc9a393dfa42c197c87f379af4",
+    "workflow_blob": "7e447d0a1408d6a52d77539c0a3269ef816762e8",
+    "run": 48634291511,
+    "attempt": 1,
+    "job": 149466328036,
+    "step": 5,
+    "exit": 101,
+    "pass": 0,
+    "fail": 4,
+    "artifact": 16450723086,
+    "sha256": "62eb0f3ea24b68b110925cd1d7b47b6e56142e2c776f42f50b2b20f017558b17",
+    "preimages": "4/4 match",
+    "activation": "ACTIVE_PRIVATE_CANDIDATE_SCOPE_ONLY",
+    "decision": "Explicitly reaffirm R283/R289 activation for R271-CPU-V303-FUTEX-EXIT-CUSTODY-01. Latest compatible mainline post-merge CI completed; exact prior three RED and new four RED preserved, sole futex.rs owner. Historical standard failure remains unresolved; do not require unrelated storage root-cause resolution to start this isolated private component repair. Implement only original whitelist, bind slot+generation/full identity, robust/pending custody and exact WAITV index; all seven known failing test obligations and 29 existing tests plus suitable positives/partial retries. If shared contract/extra file needed HOLD that step. No public write or default enablement. No new authorization system or ledger mutation."
+  },
+  "d05": {
+    "request": "R288-IPC-D05-HISTORICAL-FIXTURE-MIGRATION-01",
+    "private_commit": "6c24ccba0df7db586eacf3cb4c022567ca9d7a88",
+    "base": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "source_tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "test_tree": "9cd9c5cf8422dd3675c62ae7abdf2a3478c707ef",
+    "workflow_commit": "bc6e47c04d5e1d7d786763d9798e0f1a46de07ea",
+    "workflow_blob": "b463eb320045244e06fe2069f398000eb40d47a7",
+    "run": 48635068794,
+    "attempt": 1,
+    "job": 149469077266,
+    "step": 5,
+    "exits": [
+      0,
+      0
+    ],
+    "pass": 40,
+    "fail": 0,
+    "artifact": 16449972795,
+    "sha256": "d7639d559d320159955b6eab4967ab9bf536e28424b48e607e33b970a09d9671",
+    "patch_sha256": "82475708d69ce2119eaf76b8767a0037e9ea1cf667f2173c4c474e3563a6b9bb",
+    "owner_diff_unchanged": true,
+    "preimages": "10/10",
+    "decision": "HOST_GREEN_DIAGNOSTIC_ONLY; 30+10 tests pass on changed fixtures. Original owner batch failure not rerun because owner unchanged; remains HOLD. Continue original private implementation scope only; independently adjudicate actual dequeue batch causality, preserve all historical assertions/receipt custody. No formal verdict or production integration."
+  },
+  "storage": {
+    "prior_artifact": 16437196952,
+    "current_artifact": 16442787884,
+    "pci_ns": [
+      203812157,
+      1683844
+    ],
+    "media_ns": [
+      140380602,
+      722048
+    ],
+    "matched": [
+      "kernel_sha256",
+      "build_manifest_sha256",
+      "seed_disk_sha256",
+      "qemu"
+    ],
+    "sample_count_each": 2,
+    "root_cause": "UNKNOWN",
+    "note": "Same tree; cumulative QMP not individual latency or physical measurement. No deadline change."
+  },
+  "counts": {
+    "new_remote_workflows": 2,
+    "completed": 2,
+    "host_pass": 40,
+    "host_fail": 4,
+    "new_guest": 0,
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "local_audits": 2
+  },
+  "specialists": "All 14 latest results queried, many truncated; consumed complete new Futex and IPC requests; 15 project tasks enabled at list time.",
+  "holds": [
+    "#274 x86 dynamic revoke/old access/operation-bound TLB ACK/backing retirement NOT_RUN; no new fixture wired this round",
+    "#250 unique accounting and recovery supply",
+    "#298 current draft conflict, actual earlier failures",
+    "#294 terminal custody",
+    "#295 storage historical failures",
+    "F12 independent rebind",
+    "TCP shared token custody"
+  ],
+  "limitations": "No full Word review, full private queue/age census, separate START checkpoint, new dynamic QEMU experiment, or product patch/PR. No formal status uplift."
+}
