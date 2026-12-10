@@ -1,0 +1,149 @@
+{
+  "round": "R269",
+  "date": "2026-12-10",
+  "phase": "END",
+  "previous": {
+    "round": "R268",
+    "commit": "e0402e8793491dfe54921f1da6b9e08a4ef86760"
+  },
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "89ba7bc03e613ef6604d8d69d8d9637fbeca34b0",
+    "tree": "ae5481e820d22c6f83fe31145355529a44ab1e2b",
+    "design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "manifest_blob": "9e715305243721681f1c927d3479723aa676129e",
+    "ledger_blob": "4882794bebb6fa1901e7531d7fc3cf0279309457",
+    "history_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "history_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "observed_merge": {
+    "pr": 283,
+    "files": 47,
+    "merged_at": "2026-12-09T23:13:42Z",
+    "postmerge_runs": [
+      48428378465,
+      48428378849,
+      48428378882
+    ]
+  },
+  "dispatch": {
+    "package": "R269-NET-V303-TCP-RETIREMENT-01",
+    "pr": 296,
+    "head": "be829b38283998dcb5232e9bda0fe02bc56eab45",
+    "test_commit": "b6800802aa1d89c601ac48ed39a73ab51b3fb3d7",
+    "test_tree": "afaa164ab919a7d4488575cd9761d3b0a5c9db05",
+    "ledger_blob": "aa2f2627609b961e6b77f87f4f8e9905eea281d7",
+    "packages": [
+      94,
+      95
+    ],
+    "edges": [
+      71,
+      72
+    ],
+    "run": 48435037048,
+    "attempt": 1,
+    "state": "PROPOSED_NOT_ACTIVE",
+    "jobs": {
+      "native_builds": "success",
+      "host": "in_progress",
+      "reference_registers": "in_progress",
+      "app_net_optin": "in_progress"
+    },
+    "scope": [
+      "crates/net-transport/src/tcp.rs",
+      "crates/net-transport/src/local_echo_tcp.rs",
+      "crates/net-transport/tests/tcp_contract.rs"
+    ],
+    "excludes": "R246 tcp_set RESET retirement, drivers, shared interfaces; historical #272 overlap"
+  },
+  "native_audit": {
+    "command": "python /mnt/data/R269/linux_audit.py",
+    "exit": 0,
+    "zip_members": 242,
+    "uart_crc_frames": 215,
+    "qmp_pairs": 1972,
+    "signatures_verified": 8,
+    "wrong_domain_rejections": 4,
+    "artifacts": [
+      {
+        "id": 16346915856,
+        "run": 48428378882,
+        "job": 148748042302,
+        "sha256": "076d84d74338da4c666ccb4b47b85c3426b28e999283aabf4214c112c25c2186",
+        "status": "PASS",
+        "guest_exit": 0,
+        "syscalls": 15,
+        "faults": 3,
+        "pending": 3
+      },
+      {
+        "id": 16348165992,
+        "run": 48432338943,
+        "job": 148762002198,
+        "sha256": "48262635ed16492d87ffcd94f7fb57da05f9e1e9587da7488c1343e6ba8d9e9c",
+        "status": "PASS",
+        "guest_exit": 0,
+        "syscalls": 27,
+        "faults": 11,
+        "pending": 5
+      },
+      {
+        "id": 16344537950,
+        "run": 48427001076,
+        "job": 148743168575,
+        "sha256": "a665c4347a91f36e726430b92615213147b726b9cefb9eff335f7325007c3b0d",
+        "status": "PASS",
+        "guest_exit": 0,
+        "syscalls": 27,
+        "faults": 11,
+        "pending": 5
+      },
+      {
+        "id": 16344652486,
+        "run": 48426992695,
+        "job": 148743139977,
+        "sha256": "d9fbb616df148fb4c6e312342f9b1fb7187458ce69995f1f1460d9cf33f9562b",
+        "status": "FAIL",
+        "guest_exit": 125,
+        "qemu_exit": 0,
+        "reserved_ns": 2000000,
+        "actual_ns": 2262751,
+        "settled": 2
+      }
+    ]
+  },
+  "holds": [
+    "#294 IPC terminal evidence pending complete backpressure archive review",
+    " #295 original NBD FAIL retained; rebind to new main",
+    " #293 known Futex/COW issues; exact current combination retest outstanding",
+    " #285 historical budget FAIL; single target unmap diagnostic non-authoritative",
+    " #274 dynamic retirement / TLB ACK NOT_RUN",
+    " #250 unique accounting not closed",
+    "F12 shared recovery contract"
+  ],
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "counts": {
+    "observed_L1_merge": 1,
+    "own_L1_merge": 0,
+    "L2": 0,
+    "L3": 0,
+    "new_standard_ci": 1,
+    "new_guest_launched": 0,
+    "existing_guest_audited": 4
+  },
+  "limitations": [
+    "No separate START checkpoint",
+    "Full Word originals and oldest queue age not fully reconciled",
+    "New grant must wait for merge/CI/postmerge/readback",
+    "No automation configuration changes"
+  ]
+}
