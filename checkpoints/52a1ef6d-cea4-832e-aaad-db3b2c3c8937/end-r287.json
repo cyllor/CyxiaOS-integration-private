@@ -1,0 +1,184 @@
+{
+  "round": "R287",
+  "run_id": "52a1ef6d-cea4-832e-aaad-db3b2c3c8937",
+  "prior_run_id": "661860b6-d950-8323-80f8-82af479b569c",
+  "checkpoint": "END",
+  "start_checkpoint": "NOT_WRITTEN",
+  "source": {
+    "before": "76254672824e88a17ae4ade6b2568ef9d49b6945",
+    "after": "540b5d4304ad23741e660174193814eb8b946522",
+    "tree": "2fdba015859f19a833bed0254514d188abf1f75f",
+    "branch": "work/v0303-unified-integration",
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "revision": "browser-lac-candidate-integration-r2",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "gates": [
+      "REVIEW_PENDING",
+      "NOT_READY",
+      "NOT_RUN",
+      "NOT_RUN",
+      "NOT_RUN",
+      "NOT_RUN"
+    ]
+  },
+  "ledger": {
+    "blob": "f97b0fbe1b47fa955af40e2b45137e7a3c2bcd5e",
+    "packages": 98,
+    "edges": 73,
+    "legacy_top_level_design": "a4912279823f4cdd7adffb6f390ebd62eb13ee20",
+    "preimage": {
+      "TCP": "10/10 unchanged",
+      "Futex": "4/4 unchanged",
+      "D05": "10/10 unchanged",
+      "COW": "4/4 dependencies unchanged; intended source replaced 7a3eac3bc9eb219964ac12225321ef644d80dce7 -> 3fd6d089fa512b283e1e270cf78a973b774075b9"
+    }
+  },
+  "merge": {
+    "pr": 300,
+    "expected_head": "3d8ed4414c1970878a8327c9434182695ab390b9",
+    "tested_commit": "e3daa132f592e0ee36bf70e7dda44f8ac6b4dcba",
+    "merged_at": "2026-12-10T16:54:47Z",
+    "l1": 1,
+    "l2": 0,
+    "l3": 0,
+    "premerge_runs": [
+      48588137606,
+      48588137701,
+      48588137684,
+      48588138436,
+      48588120832
+    ],
+    "premerge_jobs": "12/12 SUCCESS",
+    "workspace": {
+      "passed": 3362,
+      "failed": 0,
+      "ignored": 1
+    }
+  },
+  "postmerge": {
+    "development": {
+      "run": 48598675587,
+      "attempt": 1,
+      "status": "in_progress",
+      "jobs": {
+        "149338421645": "success",
+        "149338421895": "success",
+        "149338422230": "success",
+        "149340615371": "in_progress"
+      }
+    },
+    "foundation": {
+      "run": 48598675546,
+      "attempt": 1,
+      "status": "success",
+      "jobs": [
+        149338422523,
+        149338423225,
+        149338423848
+      ],
+      "native_window_runs": 16,
+      "arm_retirement_runs": 15
+    },
+    "linux": {
+      "run": 48598675354,
+      "attempt": 1,
+      "job": 149338421442,
+      "status": "success"
+    },
+    "sdk": {
+      "run": 48598675910,
+      "attempt1": {
+        "job": 149338422129,
+        "step": 5,
+        "error": "HTTP 503 Service Unavailable at tools/chromium_cxx.py:168",
+        "artifact": 16429103723,
+        "sha256": "4f1a23a47ae9f496fabb58182d29dbd24459d9a2f7170a105f2b73156c94aa80"
+      },
+      "attempt2": {
+        "job": 149342084199,
+        "status": "success",
+        "artifact": 16431236887,
+        "sha256": "19991622c156497e9d713b1ff25f0a41cd9d0ecb0196e208efb1cb56ec3e8e05"
+      }
+    }
+  },
+  "pr298": {
+    "head": "cfc61b9f0404541f531ab6d998547149841b8a92",
+    "tree": "c7b9270cd2368d6da5b64f88cebf61216659d3c2",
+    "native_runs": [
+      48588319496,
+      48588342861
+    ],
+    "pass": 12,
+    "fail": 8,
+    "independently_verified_pr_failures": {
+      "arena": {
+        "artifact": 16427000056,
+        "overrun_ns": 124108
+      },
+      "parallel": {
+        "artifact": 16426960103,
+        "overrun_ns": 609537
+      },
+      "jit": {
+        "artifact": 16424584121,
+        "overrun_ns": 556729
+      },
+      "fork_vm": {
+        "artifact": 16424434373,
+        "overrun_ns": 0
+      }
+    },
+    "foundation": {
+      "run": 48588343008,
+      "job": 149300982187,
+      "step": 13,
+      "error": "E0609 Vm missing owner_binding/backings",
+      "artifact": 16426249806
+    },
+    "decision": "HOLD"
+  },
+  "pr274": {
+    "historical_artifacts": [
+      16104067549,
+      16364652024,
+      16271490460
+    ],
+    "pr250_artifact": 16223896718,
+    "paused_captures": 4,
+    "unique_pages_per_capture": 519,
+    "leaves_per_capture": 262645,
+    "static_binary_same_as_pr300_x86": true,
+    "dynamic_retirement": "NOT_RUN",
+    "historical_tlb": "epoch 0->3; four ack 3; no dynamic negative/reclaim proof"
+  },
+  "audit": {
+    "archives": 20,
+    "members": 9354,
+    "local_program": "audit.py",
+    "first_execution": "parser expectation fixed; successful rerun exit 0",
+    "sdk_archive_checks": "both matched exact SHA256 and CRC"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_total": 15,
+    "partial_reports": true
+  },
+  "limitations": [
+    "No independent new dynamic Guest experiment for #274/#250; existing static evidence consumed, dynamic protocol still absent.",
+    "No complete new Futex/D05 patch; TCP shared pre-publish token contract HOLD.",
+    "No full Word check or complete candidate inventory age.",
+    "No postmerge reference-register final result at last query."
+  ],
+  "next": [
+    "Consume exact postmerge reference-register result and artifacts; close COW ledger by standard PR when appropriate.",
+    "Prioritize actual dynamic retirement/negative stale access/generation ACK/reclaim #274/#250.",
+    "Recheck four failed PR298 native cases and two host fixture failures; do not merge.",
+    "Preserve historical failures; no gates or automation configuration changed."
+  ]
+}
