@@ -1,0 +1,124 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R280-CPU-V303-FUTEX-EXACT-BASE-RED-01",
+  "task_id": "Automation_c08a1f7cf6ac81919737534f13fc72cd",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "head_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "checkout_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "source_tree_sha": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F02 task generation, exit, wake and unique execution custody; F03 mapping generation",
+    "LAC proposal 0.3 section 8.4 and LA-T05 (Proposed); F15 exact evidence",
+    "R271 assigned baseline; current main 76254672824e88a17ae4ade6b2568ef9d49b6945 standard CI 48540192553 success; preserve old CI 48455906880 failure; no automatic activation"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/futex_diagnostics.rs",
+      "bytes": 1482,
+      "sha256": "64c9e827552fff3ac06e5bc22a0b203cda67c5732610e7b40b320fee3a458dd2"
+    },
+    {
+      "path": "inputs/run_futex_diagnostics.py",
+      "bytes": 1392,
+      "sha256": "28c491bd33ac10e04a9497c267cf406a54fd5ad9280f7feb69c415f40f716ab4"
+    },
+    {
+      "path": "inputs/run_robust_diagnostics.py",
+      "bytes": 4096,
+      "sha256": "b0d699028c27a7731e57b13010b4a96e0834f159dda928c8002b3e4c2dce7055"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "r271-exact-base-existing-29",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "cyxia-posix",
+        "--features",
+        "futex-candidate",
+        "--lib",
+        "futex::tests::"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test",
+      "features": [
+        "futex-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "assertions": [
+        "Use exact clean assigned base and tree; confirm Rust/Cargo 1.95.0, external target directory, all four preimages and no duplicate in-flight test.",
+        "Record actual existing 29 tests individually, raw output and exit code; do not treat count as formal coverage."
+      ]
+    },
+    {
+      "id": "r271-exact-base-r260-red",
+      "argv": [
+        "env",
+        "RUSTUP_TOOLCHAIN=1.95.0",
+        "python3",
+        "-B",
+        "-c",
+        "import os,sys,pathlib,hashlib,ast,subprocess,tempfile; p=pathlib.Path(os.environ[\"CYX_INPUT_DIR\"])/sys.argv[1]; b=p.read_bytes(); pairs=[(b\"70184f3824e7130fca632f3a38eb2eab2a24e643\",b\"91d2883bf7551dc92e82d233546441c47eed5c8e\"),(b\"ab947bf29a013f0c42e5daa6f06a9960418cc0c7\",b\"5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44\")]; assert all(b.count(a)==1 for a,c in pairs); b=b.replace(*pairs[0]).replace(*pairs[1]); print(\"rebound.sha256\",hashlib.sha256(b).hexdigest(),flush=True); exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})",
+        "run_futex_diagnostics.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test",
+      "features": [
+        "futex-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "assertions": [
+        "Coordinator verify original R260 bytes and rebind only the two source identity literals; use clean isolated checkout, external CARGO_TARGET_DIR, absolute CYX_INPUT_DIR; never execute original historical checkout.",
+        "Compute fixture-only test tree independently with temporary Git index before execution; expected 64c43c19708b25327d335ac3013a2c40625be232; actual recorded tree must match.",
+        "Record actual old_clear_child_tid_must_not_mutate_replacement_mapping and clear_child_tid_wake_reports_matching_waitv_index results, expected baseline RED but no forced verdict; preserve original raw logs and exit code; source restored."
+      ]
+    },
+    {
+      "id": "r271-exact-base-r265-red",
+      "argv": [
+        "env",
+        "RUSTUP_TOOLCHAIN=1.95.0",
+        "python3",
+        "-B",
+        "-c",
+        "import os,sys,pathlib,hashlib,ast,subprocess,tempfile; p=pathlib.Path(os.environ[\"CYX_INPUT_DIR\"])/sys.argv[1]; b=p.read_bytes(); pairs=[(b\"70184f3824e7130fca632f3a38eb2eab2a24e643\",b\"91d2883bf7551dc92e82d233546441c47eed5c8e\"),(b\"ab947bf29a013f0c42e5daa6f06a9960418cc0c7\",b\"5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44\")]; assert all(b.count(a)==1 for a,c in pairs); b=b.replace(*pairs[0]).replace(*pairs[1]); print(\"rebound.sha256\",hashlib.sha256(b).hexdigest(),flush=True); exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})",
+        "run_robust_diagnostics.py"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "test",
+      "features": [
+        "futex-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "result": "NOT_RUN",
+      "exit_code": null,
+      "assertions": [
+        "Coordinator verify original R265 bytes, extract FIXTURE via AST; expected Rust fixture SHA-256 cc53c4b18c16ee3b6e52f38de7243ab610055940f0df202fc5e1d1f2075b5352. Rebind only two checkout literals; external CARGO_TARGET_DIR, absolute CYX_INPUT_DIR.",
+        "Compute actual fixture-only test tree independently; expected d6c885cdb4b22c60a9727a09f27e5f79fa4f12b2; retain original logs, exit code and source cleanup.",
+        "Record robust_owner_death_reports_matching_waitv_index actual result; characterize_bad_robust_pending_exit_and_retry is historical characterization, not approved desired semantics.",
+        "Do not interpret baseline RED as new production authorization, Guest or formal verdict; retain all prior failures."
+      ]
+    }
+  ]
+}
