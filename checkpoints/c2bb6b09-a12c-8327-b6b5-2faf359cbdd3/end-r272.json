@@ -1,0 +1,137 @@
+{
+  "round": "R272",
+  "date": "2026-12-10",
+  "run_id": "c2bb6b09-a12c-8327-b6b5-2faf359cbdd3",
+  "previous_run_id": "8154e887-5e74-8330-982b-6ef9271f5f33",
+  "stage": "END_AFTER_MERGE_READBACK_AND_RAW_ARTIFACT_AUDIT",
+  "source": {
+    "start_head": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+    "start_tree": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+    "end_head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "end_tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "4e6307f0f83869aa5dee7c31816c9f56186bc805",
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "observed_merge": {
+    "pr": 297,
+    "sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+    "files": 48,
+    "merged_at": "2026-12-10T01:43:56Z",
+    "sdk_run": 48450795138,
+    "sdk_job": 148826186547,
+    "sdk_artifact": 16357405384,
+    "sdk_evidence": "raw log: C/C++ cross-linked NOT_RUN, target adapters compile, native execution NOT_RUN; artifact metadata only"
+  },
+  "coordinator_merge": {
+    "pr": 296,
+    "head": "156a25f3442ee75eb87aac794773bfa6597055f9",
+    "test_commit": "e4849f7a9a39f286c09d68018fb91a909c93820f",
+    "test_tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "run": 48452332524,
+    "attempt": 1,
+    "jobs": [
+      148831433459,
+      148831433916,
+      148831433880,
+      148832729053
+    ],
+    "required_checks": "all SUCCESS, raw logs read",
+    "merge_commit": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "merge_tree_matches": true,
+    "packages": 97,
+    "edges": 72,
+    "original_packages_preserved": 94,
+    "original_edges_preserved": 71,
+    "preimage_checks": {
+      "network": "10/10",
+      "futex": "4/4",
+      "cow": "5/5"
+    },
+    "packages_pending_postmerge": [
+      "R269-NET-V303-TCP-RETIREMENT-01",
+      "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+      "R271-PHYS-V303-COW-ATOMIC-PROMISE-01"
+    ],
+    "postmerge": {
+      "run": 48455906880,
+      "attempt": 1,
+      "status": "in_progress",
+      "native_builds": "success",
+      "host": "in_progress",
+      "app_net": "in_progress",
+      "reference_registers": "in_progress"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16357067777,
+      "sha256": "25defc07e26c1933ee903d1164d749a5cd58becf47a8a4c25136c24a53da7f8d"
+    },
+    {
+      "id": 16357760774,
+      "sha256": "6108d628f221a7df5949f0ef958cd52232fd813a1132ed0a7caedb1cd5e892d2"
+    },
+    {
+      "id": 16358506028,
+      "sha256": "5785a6b25af7b51cba522aefc9c6b24ca01445a6565493f0a83dfca34a25bc84"
+    },
+    {
+      "id": 16357279821,
+      "sha256": "8bdf8456c9270d1b279308600e9fc81f22b1479c48813d69dc010ee3dea19923"
+    },
+    {
+      "id": 16356507174,
+      "sha256": "7874325cb1989c0d6ea1230b58d27d8fe51772e503b29766a6bbaea44f1336cf"
+    }
+  ],
+  "audit": {
+    "five_zip_crc_sha256": "PASS",
+    "members": 1588,
+    "host_workspace_pass": 3357,
+    "host_workspace_ignored": 1,
+    "existing_runtime_run": 48450795088,
+    "job": 148826186644,
+    "step": [
+      5,
+      6
+    ],
+    "window_cases": 16,
+    "retirement_cases": 15,
+    "qmp_pairs": 1501,
+    "retirement_internal_digests": 630,
+    "stable_pairs": 270,
+    "complete_reclaims": 4,
+    "negative_reclaims": 0,
+    "scope": "bounded AArch64 fixture only, not production Linux retirement, not x86 AP #274 or physical platform"
+  },
+  "open": {
+    "pr294": "HOLD; R267 IPC validation-request read and complete encoded ZIP obtained, unpack/audit/remote execution not completed",
+    "pr295": "HOLD; historical reference FAIL, exact new baseline and strict NBD observer pending",
+    "pr274": "ap_entry.S and kernel_space.rs identical to old candidate head; workflow differs and paused AP capture step missing from current workflow; no dynamic x86 retirement evidence",
+    "pr250": "25 changed files, F12 page_transfer/quota overlap; no new unified consumption proof",
+    "futex_cow": "R270 7 failure behaviors/11 failed executions retained, no new implementation",
+    "f12": "HOLD_SHARED_RECOVERY_CONTRACT",
+    "formal": "no gate promotion"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_project_tasks": 15,
+    "report_truncation": true
+  },
+  "limitations": [
+    "No new separately dispatched focused Rust/QEMU run; ordinary postmerge CI triggered by exact ledger merge.",
+    "No full SDK ZIP or complete Word audit; no full private queue age statistics or separate START persisted.",
+    "No candidate activation until postmerge CI and final preimages/ownership checks."
+  ],
+  "counts": {
+    "observed_public_merges": 1,
+    "coordinator_public_merges": 1,
+    "L2": 0,
+    "L3": 0,
+    "new_directed_runtime": 0
+  }
+}
