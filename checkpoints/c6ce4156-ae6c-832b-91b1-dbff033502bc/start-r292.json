@@ -1,0 +1,13 @@
+{
+  "phase": "START_RECOVERY_SNAPSHOT",
+  "recorded_utc": "2026-12-10T22:05:06Z",
+  "note": "Written after initial live reads; not a claim that an initial checkpoint was saved at launch.",
+  "mainline": {
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2"
+  },
+  "prior_checkpoint": "e2f378848d26fcb93e13f9d2983e4c8459693888",
+  "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "dispatch_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+  "planned_scope": "R292 private x86 bounded actual unmap / access fault / TLB ACK diagnostic only; no allocator release or feature enablement; recover R263 F13 existing evidence; review latest PR298."
+}
