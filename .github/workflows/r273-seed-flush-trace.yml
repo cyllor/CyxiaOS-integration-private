@@ -1,7 +1,7 @@
-name: R273 exact V303 seed FLUSH trace differential
+name: R274 exact V303 x86 live AP paging roots capture
 on:
   push:
-    branches: ['validation/r273-seed-flush-trace']
+    branches: ['validation/r274-ap-live-roots']
 permissions:
   contents: read
 env:
@@ -26,12 +26,16 @@ jobs:
       - name: Bind exact candidate and install locked prerequisites
         run: |
           set -euo pipefail
-          o=artifacts/r273-seed
+          o=artifacts/r274-ap
           mkdir -p "$o"
           test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
           test "$(git rev-parse HEAD^{tree})" = 758bbc700fe913e6c49f2cdd93e72592c895022b
           test "$(git hash-object tools/verify_cdcf_media_cut.py)" = 7105282b1456a72e3c7ca59716a1ab786efac20e
           test "$(git hash-object tools/verify_cdcf_pci_recovery.py)" = d97efccba857894c620d67ac759d44b4a22eb9ac
+          test "$(git hash-object crates/arch-x86_64/src/ap_entry.S)" = 79e010bfa6712b896733e362d55ac0c2860451d1
+          test "$(git hash-object crates/arch-x86_64/src/kernel_space.rs)" = d2f9a1880598d4f5ac3030d4ec3055d45ed457af
+          test "$(git hash-object tools/run_qemu.py)" = ff8bb2d602e5ac28f08ec516c0413a3e8efc3321
+          test "$(git hash-object tools/os_x86.py)" = 8eaafec25abe900a8b4a08587d495667864e19f8
           git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
           printf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"
           sudo apt-get update -qq
@@ -42,7 +46,7 @@ jobs:
       - name: Build exact stock QEMU and native image
         run: |
           set -euo pipefail
-          o="$PWD/artifacts/r273-seed"
+          o="$PWD/artifacts/r274-ap"
           qsrc="$RUNNER_TEMP/qemu-source"
           git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
           test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
@@ -52,96 +56,150 @@ jobs:
           export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
           python3 -B tools/os_x86.py build --graphics --profile release --output "$o/build" 2>&1 | tee "$o/native-build.log"
           sha256sum "$o/build/kernel.elf" "$o/build/boot.bin" > "$o/native.sha256"
-      - name: Trace first checkpoint with original semantics and readback contrast
+      - name: Collect paused x86 AP paging structures (development evidence)
         run: |
           set -euo pipefail
-          o="$PWD/artifacts/r273-seed"
-          qsrc="$RUNNER_TEMP/qemu-source"
-          qemu="$qsrc/build/qemu-system-x86_64"
-          export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
-          sha256sum -c "$o/qemu.sha256"
-          "$qemu" -trace help > "$o/trace-help.txt" 2>&1
-          python3 - "$o" <<'PY'
-          import pathlib,re,sys
-          o=pathlib.Path(sys.argv[1])
-          names=set(re.findall(r'(?m)^(virtio_blk_[A-Za-z0-9_]+)\b', (o/'trace-help.txt').read_text()))
-          selected=sorted(n for n in names if any(x in n for x in ('flush','complete','handle','rw','submit')))
-          assert any('flush' in n for n in selected) and any('complete' in n for n in selected), selected
-          (o/'trace-events.txt').write_text('\n'.join(selected)+'\n')
-          PY
-          cat > "$o/seed_trace.py" <<'PY'
-          import hashlib,json,sys,time
+          test "$(git rev-parse HEAD)" = 9feb227e84c753ea39db4c03a7281b69288837a9
+          sha256sum -c artifacts/r274-ap/qemu.sha256
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          PYTHONPATH=tools timeout --kill-after=10s 240 python3 -B - <<'PY'
+          import hashlib
+          import json
+          import os
           from pathlib import Path
-          sys.path.insert(0,str(Path.cwd()/'tools'))
-          import os_smoke, os_x86
-          import verify_cdcf_pci_recovery as p
-          import verify_cdcf_media_cut as m
-          from storage import create_disk
+          import re
+          import struct
+          import subprocess
+          import time
+
+          import os_x86
+          import x86_64 as pc
           from native_session import DEFAULT_NATIVE_LOCK, idle_native_host, native_lease
-          out=Path(sys.argv[1]).resolve()
-          qemu=p.pc.executable(sys.argv[2])
-          build=out/'build'
-          manifest=os_x86.validate_build(build)
-          p.require_pinned_qemu_version(p.pc.qemu_identity(qemu)['version'])
-          original=os_x86.launch_argv
-          def traced(*args,**kwargs):
-              return original(*args,**kwargs)+['-trace','events='+str(out/'trace-events.txt')]
-          results=[]
-          with native_lease(DEFAULT_NATIVE_LOCK):
-              for case,readback in [('original_seed_trace',False),('readback_before_seed_trace',True)]:
+          from storage import create_disk
+          from verify_cdcf_pci_recovery import guest, require_pinned_qemu_version
+
+          # This is a public, disposable reference guest with a new blank test disk.
+          # Capture only paging structures, not arbitrary process or device buffers.
+          # CAPTURED is not a safety verdict or proof of TLB/retirement.
+          out = Path("artifacts/r274-ap/ap-alias-capture").resolve()
+          out.mkdir(exist_ok=False)
+          build = Path("artifacts/r274-ap/build").resolve()
+          qemu = Path(os.environ["RUNNER_TEMP"]) / "qemu-source/build/qemu-system-x86_64"
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def write(name, value):
+              (out / name).write_text(json.dumps(value, indent=2) + "\n")
+          receipt = dict(status="UNKNOWN", formal_verdict=False,
+                         scope="paused reference guest, active roots only",
+                         source_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                         workflow_commit=os.environ["GITHUB_SHA"],
+                         source_tree=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+                         design_commit="af39191ee6028e7fddd29835e881681ea7e6ca1f",
+                         historical_capture_commit="3e831443872b157a1cd8528700bafd598c1fe670",
+                         dynamic_retirement="NOT_RUN",
+                         run_id=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                         expected_cpus=4, ram_bytes=256*1024*1024, max_tables=2048,
+                         max_visits=8192, capture_seconds=180)
+          mask = ((1 << 52) - 1) & ~4095
+          pages = {}
+          try:
+              manifest = os_x86.validate_build(build)
+              receipt.update(build_manifest_sha256=sha(build/"build-manifest.json"),
+                             boot_sha256=sha(build/"boot.bin"), elf_sha256=sha(build/"kernel.elf"),
+                             qemu=pc.qemu_identity(str(qemu)), qemu_sha256=sha(qemu),
+                             control_plane=manifest["control_plane"], features=manifest["features"])
+              require_pinned_qemu_version(receipt["qemu"]["version"])
+              assert receipt["control_plane"] == "off" and "graphics" in receipt["features"]
+              with native_lease(DEFAULT_NATIVE_LOCK):
                   idle_native_host()
-                  directory=out/case
-                  directory.mkdir()
-                  disk=create_disk(directory/'committed.raw')
-                  record=dict(case=case,readback=readback,status='FAIL',formal_verdict=False)
-                  console=None
-                  start=time.monotonic_ns()
-                  os_x86.launch_argv=traced
-                  try:
-                      with p.guest(directory/'seed',build,disk,qemu) as (console,qmp):
-                          console.until(rb'STORAGE_EMPTY BOOTSTRAP')
-                          console.command('write /cdcf-state '+p.OLD)
-                          if readback: p.show_file(console,p.OLD)
-                          m.observe_seed_stats(qmp,record,'before_checkpoint')
-                          record['checkpoint_start_ns']=time.monotonic_ns()
-                          stage='after_failure'
-                          try:
-                              receipt=os_smoke.storage_checkpoint(console)
-                              record['receipt']=receipt
-                              p.pc.require(receipt==dict(generation=1,flushes=2,reused=False),'seed not durable')
-                              stage='after_success'
-                          finally:
-                              record['checkpoint_end_ns']=time.monotonic_ns()
-                              m.observe_seed_stats(qmp,record,stage)
-                          stats=record['seed_blockstats']['after_success']['counters']
-                          p.pc.require(stats['flush_operations']==2 and stats['failed_flush_operations']==0,'seed backend flushes')
-                      record['snapshot']=p.snapshot(disk,1,0)
-                      record['status']='PASS'
-                  except Exception as error:
-                      record['error']=f'{type(error).__name__}: {error}'
-                  finally:
-                      os_x86.launch_argv=original
-                      record['elapsed_ns']=time.monotonic_ns()-start
-                      record['qemu_returncode']=console.process.returncode if console else None
-                      m.observe_seed_image(disk,record)
-                      record['evidence_sha256']={str(f.relative_to(directory)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(directory.rglob('*')) if f.is_file()}
-                      (directory/'result.json').write_text(json.dumps(record,indent=2)+'\n')
-                      results.append(record)
-          (out/'results.json').write_text(json.dumps(results,indent=2)+'\n')
-          print(json.dumps(results,indent=2))
-          sys.exit(0 if all(r['status']=='PASS' for r in results) else 1)
+                  disk = create_disk(out/"blank.raw")
+                  with guest(out/"guest", build, disk, str(qemu)) as (console, qmp):
+                      assert re.search(rb"SYSTEM_CAPACITY[^\r\n]*\bcpus=4\s+dispatch_aps=3\b", console.raw)
+                      qmp.execute("stop")
+                      qmp.deadline = time.monotonic() + receipt["capture_seconds"]
+                      try:
+                          def observe():
+                              state = qmp.execute("query-status")
+                              assert state["status"] == "paused" and state["running"] is False
+                              inv = sorted(qmp.execute("query-cpus-fast"),key=lambda x:x["cpu-index"])
+                              assert [x["cpu-index"] for x in inv] == [0,1,2,3]
+                              assert len({x["qom-path"] for x in inv}) == 4
+                              regs = []
+                              for item in inv:
+                                  idx = item["cpu-index"]
+                                  raw = qmp.execute("human-monitor-command",{"command-line":"info registers","cpu-index":idx})
+                                  row = {"cpu_index":idx,"raw":raw}
+                                  for k in ("CR0","CR3","CR4","EFER"):
+                                      values = re.findall(r"(?<!\w)"+k+r"\s*=\s*([0-9a-fA-F]{1,16})(?!\w)",raw)
+                                      assert len(values)==1, "missing/ambiguous "+k
+                                      row[k.lower()] = int(values[0],16)
+                                  assert row["cr0"] & (1<<31) and row["cr4"] & (1<<5)
+                                  assert not row["cr4"] & (1<<12) and row["efer"] & (1<<10)
+                                  regs.append(row)
+                              return {"state":state,"inventory":inv,"registers":regs}
+                          before=observe()
+                          write("before.json",before)
+                          # Record what QEMU exposes. Missing or zero phys-bits does
+                          # not authorize assuming an effective CPUID address width.
+                          widths=[]
+                          for item in before["inventory"]:
+                              try:
+                                  widths.append({"cpu_index":item["cpu-index"],"value":qmp.execute("qom-get",{"path":item["qom-path"],"property":"phys-bits"})})
+                              except RuntimeError as exc:
+                                  widths.append({"cpu_index":item["cpu-index"],"error":str(exc)})
+                          write("physical-width-observations.json",widths)
+                          def dump(pa,prefix):
+                              assert 0 < pa <= receipt["ram_bytes"]-4096 and pa%4096==0
+                              dest=out/f"{prefix}-{pa:016x}.bin"
+                              assert not dest.exists()
+                              qmp.execute("pmemsave",{"val":pa,"size":4096,"filename":str(dest)})
+                              assert dest.is_file() and dest.stat().st_size==4096
+                              return dest.read_bytes()
+                          visited=set()
+                          active=set()
+                          def walk(pa,level):
+                              assert (pa,level) not in active, "recursive table"
+                              if (pa,level) in visited:
+                                  return
+                              assert len(visited)<receipt["max_visits"]
+                              visited.add((pa,level)); active.add((pa,level))
+                              if pa not in pages:
+                                  assert len(pages)<receipt["max_tables"]
+                                  raw=dump(pa,"table")
+                                  pages[pa]=hashlib.sha256(raw).hexdigest()
+                              else:
+                                  raw=(out/f"table-{pa:016x}.bin").read_bytes()
+                              if level>1:
+                                  for entry in struct.unpack("<512Q",raw):
+                                      if not entry&1:
+                                          continue
+                                      assert level!=4 or not entry&128, "invalid root PS"
+                                      if level in (2,3) and entry&128:
+                                          continue
+                                      walk(entry&mask,level-1)
+                              active.remove((pa,level))
+                          for row in before["registers"]:
+                              walk(row["cr3"]&mask,4)
+                          for pa,digest in pages.items():
+                              assert hashlib.sha256(dump(pa,"recheck")).hexdigest()==digest, "changed page"
+                          after=observe()
+                          write("after.json",after)
+                          # Require identical parsed registers and full register text.
+                          assert before==after, "CPU state changed during capture"
+                          receipt["status"]="CAPTURED"
+                      finally:
+                          qmp.deadline=None
+          except Exception as exc:
+              receipt["error"]=repr(exc)
+              raise
+          finally:
+              receipt["page_sha256"]={hex(pa):digest for pa,digest in pages.items()}
+              write("capture-receipt.json",receipt)
+              print(json.dumps(receipt,indent=2))
           PY
-          set +e
-          timeout --kill-after=10s 240 python3 -B "$o/seed_trace.py" "$o" "$qemu" > "$o/seed-trace.log" 2>&1
-          rc=$?
-          set -e
-          cat "$o/seed-trace.log"
-          printf '%s\n' "$rc" > "$o/exit.txt"
-          test -z "$(git status --porcelain --untracked-files=no)"
-          exit "$rc"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r273-seed-flush-trace
-          path: src/artifacts/r273-seed/
+          name: r274-ap-live-roots
+          path: src/artifacts/r274-ap/
           if-no-files-found: error
