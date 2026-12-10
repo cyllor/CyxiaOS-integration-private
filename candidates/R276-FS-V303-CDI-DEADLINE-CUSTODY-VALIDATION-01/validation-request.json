@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R276-FS-V303-CDI-DEADLINE-CUSTODY-VALIDATION-01",
+  "task_id": "Automation_c1574819ec688191962a21ef76cab01f",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "9feb227e84c753ea39db4c03a7281b69288837a9",
+  "head_sha": "9feb227e84c753ea39db4c03a7281b69288837a9",
+  "checkout_sha": "9feb227e84c753ea39db4c03a7281b69288837a9",
+  "source_tree_sha": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F05: durable commit and UNKNOWN/BOUND custody; F06 section 9.8: protected history, no release while DMA/unknown obligations remain.",
+    "F15 F-to-D boundary SEC-F05 + SEC-D05; HOST_TEST only, no G1 freeze or formal verdict.",
+    "R269 production Reference run 48455906880 job 148844939380 step 6 FAIL; R278 diagnostic run 48499706875 job 148990677965 step 5, delay UNKNOWN_STOP_TIMEOUT. New question: expiry at the CDI/desktop consumer boundary, not a repeat of 0/750ms Guest runs."
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/probe.py",
+      "bytes": 9430,
+      "sha256": "8e62009f9717c674ba9d4da350bdcaa499c102a07054e2e35b3812d094d0defa"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "R276-CDI-DEADLINE-CUSTODY",
+      "argv": [
+        "bash",
+        "-c",
+        "set -eu; test -n \"$REQUEST_DIR\"; test -n \"$OUT\"; printf '%s  %s\\n' 8e62009f9717c674ba9d4da350bdcaa499c102a07054e2e35b3812d094d0defa \"$REQUEST_DIR/inputs/probe.py\" | sha256sum -c -; python3 -B \"$REQUEST_DIR/inputs/probe.py\" --source \"$PWD\" --output \"$OUT/r276-cdi-deadline\""
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Cargo test default debug; Rust/Cargo 1.95.0; isolated detached test-only worktree; locked/offline after coordinator dependency preparation",
+      "features": [],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 600,
+      "assertions": [
+        "Coordinator reviews F05/F06/F08 applicability, HAL owner boundary, exact bytes, preimages and no equivalent pending run before any execution. OUT must be outside the product checkout; no product or workflow changes.",
+        "Characterize four existing-source fixture cases: completion during idle ACK at the deadline; same case with caller abandon; genuinely empty fresh deadline observation; already-visible FLUSH at deadline. Preserve exact results, including any mismatch or failure.",
+        "A CDI wait timeout may leave Pending until abandon; original key must remain UNKNOWN after abandon and must not be ACKed/cancelled/reissued. No proposed change to expiry policy or reset deadline.",
+        "Record exact original and test-only trees, actual command, actual Cargo exit and four named results, raw log and digests. This fixture uses emulated MMIO, not a Guest or physical DMA witness; no proof of production root cause or approval."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
