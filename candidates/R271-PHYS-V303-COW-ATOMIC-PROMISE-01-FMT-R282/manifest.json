@@ -1,0 +1,45 @@
+{
+  "schema_version": 4,
+  "package_id": "R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "target_branch": "work/v0303-unified-integration",
+  "files": [
+    "crates/kernel-core/src/security/linux_vm.rs"
+  ],
+  "patch_sha256": "1c138c27290e1a715eb30a46d3be0522b5e67a1258a8de5c3d6b7b7166079be2",
+  "evidence_sha256": "17ec56f764e3424845fc58ff78c97875d10a1ab44314a09fd8716901707e925b",
+  "tests": [
+    {
+      "command": "python3 -B inputs/cow_probe.py . on",
+      "exit_code": 101,
+      "source_tree_sha": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+      "result": "FAIL"
+    },
+    {
+      "command": "python3 -B inputs/cow_probe.py . off",
+      "exit_code": 101,
+      "source_tree_sha": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+      "result": "FAIL"
+    },
+    {
+      "command": "python3 -B evidence/R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282/green_probe.py CHECKOUT on",
+      "exit_code": null,
+      "source_tree_sha": "3e48516f71408545aa844898e2c2309502854cc0",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "python3 -B evidence/R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282/green_probe.py CHECKOUT off",
+      "exit_code": null,
+      "source_tree_sha": "3e48516f71408545aa844898e2c2309502854cc0",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "rustfmt +1.95.0 --edition 2024 --check crates/kernel-core/src/security/linux_vm.rs",
+      "exit_code": null,
+      "source_tree_sha": "3e48516f71408545aa844898e2c2309502854cc0",
+      "result": "NOT_RUN"
+    }
+  ]
+}

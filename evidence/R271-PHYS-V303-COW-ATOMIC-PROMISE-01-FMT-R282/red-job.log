@@ -1,0 +1,536 @@
+﻿2026-12-10T12:57:49.1607965Z Current runner version: '2.338.2'
+2026-12-10T12:57:49.1632542Z ##[group]Runner Image Provisioner
+2026-12-10T12:57:49.1633189Z Hosted Compute Agent
+2026-12-10T12:57:49.1633581Z Version: 20261111.635
+2026-12-10T12:57:49.1634047Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T12:57:49.1634534Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T12:57:49.1635339Z Worker ID: {35d39cf5-c8cd-4ee3-97bd-4a0d29aa69f7}
+2026-12-10T12:57:49.1636130Z Region: centralus
+2026-12-10T12:57:49.1636676Z Cloud: Azure
+2026-12-10T12:57:49.1637093Z ##[endgroup]
+2026-12-10T12:57:49.1638068Z ##[group]Operating System
+2026-12-10T12:57:49.1638493Z Ubuntu
+2026-12-10T12:57:49.1638898Z 24.04.5
+2026-12-10T12:57:49.1639241Z LTS
+2026-12-10T12:57:49.1639604Z ##[endgroup]
+2026-12-10T12:57:49.1640006Z ##[group]Runner Image
+2026-12-10T12:57:49.1640431Z Image: ubuntu-24.04
+2026-12-10T12:57:49.1640879Z Version: 20261129.29.1
+2026-12-10T12:57:49.1641756Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T12:57:49.1642787Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T12:57:49.1643435Z ##[endgroup]
+2026-12-10T12:57:49.1644227Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T12:57:49.1646141Z Contents: read
+2026-12-10T12:57:49.1646688Z Metadata: read
+2026-12-10T12:57:49.1647114Z ##[endgroup]
+2026-12-10T12:57:49.1648827Z Secret source: Actions
+2026-12-10T12:57:49.1649452Z Cache mode: write
+2026-12-10T12:57:49.1650152Z Prepare workflow directory
+2026-12-10T12:57:49.1961404Z Prepare all required actions
+2026-12-10T12:57:49.2014094Z Getting action download info
+2026-12-10T12:57:49.5823719Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-10T12:57:49.6960034Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T12:57:49.9660013Z Complete job name: exact-red (cow)
+2026-12-10T12:57:50.0332070Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-10T12:57:50.0332651Z with:
+2026-12-10T12:57:50.0333255Z   repository: cyllor/CyxiaOS
+2026-12-10T12:57:50.0333732Z   ref: 91d2883bf7551dc92e82d233546441c47eed5c8e
+2026-12-10T12:57:50.0334250Z   path: src
+2026-12-10T12:57:50.0334629Z   persist-credentials: false
+2026-12-10T12:57:50.0338747Z   token: ***
+2026-12-10T12:57:50.0339023Z   ssh-strict: true
+2026-12-10T12:57:50.0339279Z   ssh-user: git
+2026-12-10T12:57:50.0339524Z   clean: true
+2026-12-10T12:57:50.0339783Z   sparse-checkout-cone-mode: true
+2026-12-10T12:57:50.0340089Z   fetch-depth: 1
+2026-12-10T12:57:50.0340340Z   fetch-tags: false
+2026-12-10T12:57:50.0340599Z   show-progress: true
+2026-12-10T12:57:50.0340856Z   lfs: false
+2026-12-10T12:57:50.0341095Z   submodules: false
+2026-12-10T12:57:50.0341358Z   set-safe-directory: true
+2026-12-10T12:57:50.0341951Z env:
+2026-12-10T12:57:50.0342195Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-10T12:57:50.0342554Z   CARGO_TERM_COLOR: never
+2026-12-10T12:57:50.0342841Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T12:57:50.0343123Z ##[endgroup]
+2026-12-10T12:57:50.3603898Z Syncing repository: cyllor/CyxiaOS
+2026-12-10T12:57:50.3605811Z ##[group]Getting Git version info
+2026-12-10T12:57:50.3609166Z Working directory is '/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src'
+2026-12-10T12:57:50.3610671Z [command]/usr/bin/git version
+2026-12-10T12:57:50.4161644Z git version 2.56.1
+2026-12-10T12:57:50.4225258Z ##[endgroup]
+2026-12-10T12:57:50.4234949Z Temporarily overriding HOME='/home/runner/work/_temp/cbcde560-1f5c-4dc1-9d3f-619b5f69a3c7' before making global git config changes
+2026-12-10T12:57:50.4239214Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T12:57:50.4240664Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src
+2026-12-10T12:57:50.4243466Z ##[group]Initializing the repository
+2026-12-10T12:57:50.4244460Z [command]/usr/bin/git init /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src
+2026-12-10T12:57:50.4245631Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T12:57:50.4247212Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T12:57:50.4248185Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T12:57:50.4249029Z hint: call:
+2026-12-10T12:57:50.4249501Z hint:
+2026-12-10T12:57:50.4250074Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T12:57:50.4250789Z hint:
+2026-12-10T12:57:50.4251448Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T12:57:50.4252486Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T12:57:50.4253274Z hint:
+2026-12-10T12:57:50.4253748Z hint: 	git branch -m <name>
+2026-12-10T12:57:50.4254329Z hint:
+2026-12-10T12:57:50.4255144Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T12:57:50.4257089Z Initialized empty Git repository in /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/.git/
+2026-12-10T12:57:50.4259918Z [command]/usr/bin/git remote add origin https://github.com/cyllor/CyxiaOS
+2026-12-10T12:57:50.4261933Z ##[endgroup]
+2026-12-10T12:57:50.4263163Z ##[group]Disabling automatic garbage collection
+2026-12-10T12:57:50.4264019Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T12:57:50.4265854Z ##[endgroup]
+2026-12-10T12:57:50.4266836Z ##[group]Setting up auth
+2026-12-10T12:57:50.4267655Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T12:57:50.4327461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T12:57:50.5596730Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T12:57:50.5599468Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T12:57:50.5602237Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T12:57:50.5604291Z ##[endgroup]
+2026-12-10T12:57:50.5605112Z ##[group]Fetching the repository
+2026-12-10T12:57:50.5606397Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 91d2883bf7551dc92e82d233546441c47eed5c8e
+2026-12-10T12:57:54.1023111Z From https://github.com/cyllor/CyxiaOS
+2026-12-10T12:57:54.1025718Z  * branch            91d2883bf7551dc92e82d233546441c47eed5c8e -> FETCH_HEAD
+2026-12-10T12:57:54.1027858Z ##[endgroup]
+2026-12-10T12:57:54.1028402Z ##[group]Determining the checkout info
+2026-12-10T12:57:54.1029269Z ##[endgroup]
+2026-12-10T12:57:54.1029676Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T12:57:54.1924624Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T12:57:54.2836429Z ##[group]Checking out the ref
+2026-12-10T12:57:54.2837531Z [command]/usr/bin/git checkout --progress --force 91d2883bf7551dc92e82d233546441c47eed5c8e
+2026-12-10T12:57:54.7513932Z Note: switching to '91d2883bf7551dc92e82d233546441c47eed5c8e'.
+2026-12-10T12:57:54.7524716Z 
+2026-12-10T12:57:54.7543248Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T12:57:54.7544155Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T12:57:54.7550692Z state without impacting any branches by switching back to a branch.
+2026-12-10T12:57:54.7551713Z 
+2026-12-10T12:57:54.7587584Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T12:57:54.7588805Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T12:57:54.7590072Z 
+2026-12-10T12:57:54.7590430Z   git switch -c <new-branch-name>
+2026-12-10T12:57:54.7591006Z 
+2026-12-10T12:57:54.7591356Z Or undo this operation with:
+2026-12-10T12:57:54.7591917Z 
+2026-12-10T12:57:54.7593964Z   git switch -
+2026-12-10T12:57:54.7594116Z 
+2026-12-10T12:57:54.7594318Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T12:57:54.7594599Z 
+2026-12-10T12:57:54.7594886Z HEAD is now at 91d2883 Merge pull request #297 from cyllor/work/v0303-browser-runtime-jit-shell-20261210
+2026-12-10T12:57:54.7596205Z ##[endgroup]
+2026-12-10T12:57:54.7917518Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T12:57:54.7969689Z 91d2883bf7551dc92e82d233546441c47eed5c8e
+2026-12-10T12:57:54.7978601Z ##[group]Removing auth
+2026-12-10T12:57:54.7982451Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T12:57:54.8028816Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T12:57:54.8254571Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T12:57:54.8298640Z http.https://github.com/.extraheader
+2026-12-10T12:57:54.8305531Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T12:57:54.8423794Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T12:57:54.8747964Z ##[endgroup]
+2026-12-10T12:57:54.9496671Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-10T12:57:54.9497043Z with:
+2026-12-10T12:57:54.9497271Z   ref: 627af0c285919a47b147a2b457c92bdc2e47e387
+2026-12-10T12:57:54.9497530Z   path: handoff
+2026-12-10T12:57:54.9497733Z   persist-credentials: false
+2026-12-10T12:57:54.9498010Z   repository: cyllor/CyxiaOS-integration-private
+2026-12-10T12:57:54.9500849Z   token: ***
+2026-12-10T12:57:54.9501052Z   ssh-strict: true
+2026-12-10T12:57:54.9501249Z   ssh-user: git
+2026-12-10T12:57:54.9501439Z   clean: true
+2026-12-10T12:57:54.9501660Z   sparse-checkout-cone-mode: true
+2026-12-10T12:57:54.9501910Z   fetch-depth: 1
+2026-12-10T12:57:54.9502116Z   fetch-tags: false
+2026-12-10T12:57:54.9502318Z   show-progress: true
+2026-12-10T12:57:54.9502525Z   lfs: false
+2026-12-10T12:57:54.9502725Z   submodules: false
+2026-12-10T12:57:54.9502942Z   set-safe-directory: true
+2026-12-10T12:57:54.9503173Z env:
+2026-12-10T12:57:54.9503377Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-10T12:57:54.9503670Z   CARGO_TERM_COLOR: never
+2026-12-10T12:57:54.9503903Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T12:57:54.9504152Z ##[endgroup]
+2026-12-10T12:57:55.0257464Z Syncing repository: cyllor/CyxiaOS-integration-private
+2026-12-10T12:57:55.0279065Z ##[group]Getting Git version info
+2026-12-10T12:57:55.0280074Z Working directory is '/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff'
+2026-12-10T12:57:55.0366964Z [command]/usr/bin/git version
+2026-12-10T12:57:55.0417054Z git version 2.56.1
+2026-12-10T12:57:55.0482801Z ##[endgroup]
+2026-12-10T12:57:55.0521028Z Temporarily overriding HOME='/home/runner/work/_temp/9a007f39-0866-49ac-bbaa-f37dbb64c7d0' before making global git config changes
+2026-12-10T12:57:55.0521951Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T12:57:55.0557974Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff
+2026-12-10T12:57:55.0913476Z ##[group]Initializing the repository
+2026-12-10T12:57:55.0932978Z [command]/usr/bin/git init /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff
+2026-12-10T12:57:55.5632832Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T12:57:55.5634318Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T12:57:55.5634904Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T12:57:55.5635376Z hint: call:
+2026-12-10T12:57:55.5635674Z hint:
+2026-12-10T12:57:55.5636182Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T12:57:55.5636567Z hint:
+2026-12-10T12:57:55.5636936Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T12:57:55.5638782Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T12:57:55.5639229Z hint:
+2026-12-10T12:57:55.5639511Z hint: 	git branch -m <name>
+2026-12-10T12:57:55.5639833Z hint:
+2026-12-10T12:57:55.5640207Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T12:57:55.5640919Z Initialized empty Git repository in /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff/.git/
+2026-12-10T12:57:55.5642652Z [command]/usr/bin/git remote add origin https://github.com/cyllor/CyxiaOS-integration-private
+2026-12-10T12:57:55.7843610Z ##[endgroup]
+2026-12-10T12:57:55.7844009Z ##[group]Disabling automatic garbage collection
+2026-12-10T12:57:55.7844384Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T12:57:55.7897518Z ##[endgroup]
+2026-12-10T12:57:55.7897887Z ##[group]Setting up auth
+2026-12-10T12:57:55.7899358Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T12:57:55.7947018Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T12:57:55.8189209Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T12:57:55.8237197Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T12:57:55.8465131Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T12:57:55.9653608Z ##[endgroup]
+2026-12-10T12:57:55.9689047Z ##[group]Fetching the repository
+2026-12-10T12:57:55.9706914Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 627af0c285919a47b147a2b457c92bdc2e47e387
+2026-12-10T12:57:56.5850942Z From https://github.com/cyllor/CyxiaOS-integration-private
+2026-12-10T12:57:56.5851608Z  * branch            627af0c285919a47b147a2b457c92bdc2e47e387 -> FETCH_HEAD
+2026-12-10T12:57:56.5856743Z ##[endgroup]
+2026-12-10T12:57:56.5857226Z ##[group]Determining the checkout info
+2026-12-10T12:57:56.5858191Z ##[endgroup]
+2026-12-10T12:57:56.5864317Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T12:57:56.5940567Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T12:57:56.5978123Z ##[group]Checking out the ref
+2026-12-10T12:57:56.5981725Z [command]/usr/bin/git checkout --progress --force 627af0c285919a47b147a2b457c92bdc2e47e387
+2026-12-10T12:57:56.6293798Z Note: switching to '627af0c285919a47b147a2b457c92bdc2e47e387'.
+2026-12-10T12:57:56.6294054Z 
+2026-12-10T12:57:56.6294223Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T12:57:56.6294507Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T12:57:56.6294805Z state without impacting any branches by switching back to a branch.
+2026-12-10T12:57:56.6294962Z 
+2026-12-10T12:57:56.6295110Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T12:57:56.6295374Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T12:57:56.6295521Z 
+2026-12-10T12:57:56.6295592Z   git switch -c <new-branch-name>
+2026-12-10T12:57:56.6295696Z 
+2026-12-10T12:57:56.6295760Z Or undo this operation with:
+2026-12-10T12:57:56.6296290Z 
+2026-12-10T12:57:56.6296343Z   git switch -
+2026-12-10T12:57:56.6296421Z 
+2026-12-10T12:57:56.6296545Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T12:57:56.6296723Z 
+2026-12-10T12:57:56.6296891Z HEAD is now at 627af0c validation(phys): hand off exact R271 base COW RED reproduction, non-integrable
+2026-12-10T12:57:56.6307116Z ##[endgroup]
+2026-12-10T12:57:56.6399106Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T12:57:56.6440777Z 627af0c285919a47b147a2b457c92bdc2e47e387
+2026-12-10T12:57:56.6449209Z ##[group]Removing auth
+2026-12-10T12:57:56.6453247Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T12:57:56.6507775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T12:57:56.6728138Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T12:57:56.6762729Z http.https://github.com/.extraheader
+2026-12-10T12:57:56.6771373Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T12:57:56.6819089Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T12:57:56.7033689Z ##[endgroup]
+2026-12-10T12:57:56.7182614Z ##[group]Run set -euo pipefail
+2026-12-10T12:57:56.7182939Z [36;1mset -euo pipefail[0m
+2026-12-10T12:57:56.7183126Z [36;1mo="$GITHUB_WORKSPACE/evidence"[0m
+2026-12-10T12:57:56.7183304Z [36;1mmkdir -p "$o"[0m
+2026-12-10T12:57:56.7183525Z [36;1mtest "$(git rev-parse HEAD)" = 91d2883bf7551dc92e82d233546441c47eed5c8e[0m
+2026-12-10T12:57:56.7183864Z [36;1mtest "$(git rev-parse HEAD^{tree})" = 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44[0m
+2026-12-10T12:57:56.7184174Z [36;1mtest -z "$(git status --porcelain --untracked-files=all)"[0m
+2026-12-10T12:57:56.7184441Z [36;1mgit rev-parse HEAD HEAD^{tree} > "$o/source.txt"[0m
+2026-12-10T12:57:56.7184668Z [36;1mprintf '%s\n' "$GITHUB_SHA" > "$o/workflow-sha.txt"[0m
+2026-12-10T12:57:56.7184897Z [36;1mtest "$(git -C ../handoff rev-parse HEAD)" = "$HANDOFF"[0m
+2026-12-10T12:57:56.7185133Z [36;1mcp -r "../handoff/candidates/$PACKAGE/" "$o/request"[0m
+2026-12-10T12:57:56.7185437Z [36;1mcp ../handoff/schema/validation-request-v3.json "$o/schema.json"[0m
+2026-12-10T12:57:56.7185751Z [36;1mtest "$(git hash-object "$o/request/validation-request.json")" = "$REQUEST_BLOB"[0m
+2026-12-10T12:57:56.7186396Z [36;1mtest "$(git hash-object "$o/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6[0m
+2026-12-10T12:57:56.7186689Z [36;1mpython3 -B - <<'PY'[0m
+2026-12-10T12:57:56.7186909Z [36;1mimport os, pathlib, json, hashlib, subprocess, jsonschema, ast, tempfile[0m
+2026-12-10T12:57:56.7187189Z [36;1mo=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'[0m
+2026-12-10T12:57:56.7187482Z [36;1mreq=json.loads((o/'request/validation-request.json').read_text())[0m
+2026-12-10T12:57:56.7187841Z [36;1mjsonschema.Draft202012Validator(json.loads((o/'schema.json').read_text())).validate(req)[0m
+2026-12-10T12:57:56.7188164Z [36;1massert req['request_id']==os.environ['PACKAGE'][0m
+2026-12-10T12:57:56.7188487Z [36;1massert req['base_sha']==req['head_sha']==req['checkout_sha']=='91d2883bf7551dc92e82d233546441c47eed5c8e'[0m
+2026-12-10T12:57:56.7188840Z [36;1massert req['source_tree_sha']=='5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44'[0m
+2026-12-10T12:57:56.7189074Z [36;1mfor f in req['inputs']:[0m
+2026-12-10T12:57:56.7189253Z [36;1m    p=o/'request'/f['path']; b=p.read_bytes()[0m
+2026-12-10T12:57:56.7189514Z [36;1m    assert len(b)==f['bytes'] and hashlib.sha256(b).hexdigest()==f['sha256'][0m
+2026-12-10T12:57:56.7189753Z [36;1mblobs = {[0m
+2026-12-10T12:57:56.7189936Z [36;1m    'Cargo.lock':'446b501726f62d157e4c790ec96c7c3908adb448'[0m
+2026-12-10T12:57:56.7190337Z [36;1m}[0m
+2026-12-10T12:57:56.7190471Z [36;1mif os.environ['KIND']=='futex':[0m
+2026-12-10T12:57:56.7190704Z [36;1m    assert req['related_package']=='R271-CPU-V303-FUTEX-EXIT-CUSTODY-01'[0m
+2026-12-10T12:57:56.7190996Z [36;1m    assert req['task_id']=='Automation_c08a1f7cf6ac81919737534f13fc72cd'[0m
+2026-12-10T12:57:56.7191581Z [36;1m    blobs.update({'crates/posix/src/futex.rs':'37cb403aef003ee9f2ef2cf49c9b60478efd0dda','crates/posix/src/lib.rs':'e4f12b50ccec5ff26fbc2c0729003ef35f82899e','crates/posix/Cargo.toml':'c429079e5fbb2223718c3f944c47809e833c58d5'})[0m
+2026-12-10T12:57:56.7192103Z [36;1m    inputs=o/'request/inputs'[0m
+2026-12-10T12:57:56.7192313Z [36;1m    fixture=(inputs/'futex_diagnostics.rs').read_bytes()[0m
+2026-12-10T12:57:56.7192905Z [36;1m    robust=next(ast.literal_eval(n.value) for n in ast.parse((inputs/'run_robust_diagnostics.py').read_text()).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FIXTURE' for t in n.targets)).encode()[0m
+2026-12-10T12:57:56.7193553Z [36;1m    assert hashlib.sha256(robust).hexdigest()=='cc53c4b18c16ee3b6e52f38de7243ab610055940f0df202fc5e1d1f2075b5352'[0m
+2026-12-10T12:57:56.7194128Z [36;1m    for name,data,expected in [('r260_futex_diagnostics.rs',fixture,'64c43c19708b25327d335ac3013a2c40625be232'),('r265_robust_diagnostics.rs',robust,'d6c885cdb4b22c60a9727a09f27e5f79fa4f12b2')]:[0m
+2026-12-10T12:57:56.7194599Z [36;1m        with tempfile.TemporaryDirectory() as tmp:[0m
+2026-12-10T12:57:56.7194965Z [36;1m            env={**os.environ,'GIT_INDEX_FILE':tmp+'/index'}[0m
+2026-12-10T12:57:56.7195296Z [36;1m            def git(*a,input=None): return subprocess.check_output(['git',*a],env=env,input=input).decode().strip()[0m
+2026-12-10T12:57:56.7195602Z [36;1m            git('read-tree','HEAD')[0m
+2026-12-10T12:57:56.7195807Z [36;1m            blob=git('hash-object','-w','--stdin',input=data)[0m
+2026-12-10T12:57:56.7196220Z [36;1m            path='crates/posix/tests/'+name[0m
+2026-12-10T12:57:56.7196430Z [36;1m            assert not pathlib.Path(path).exists()[0m
+2026-12-10T12:57:56.7196672Z [36;1m            git('update-index','--add','--cacheinfo','100644,'+blob+','+path)[0m
+2026-12-10T12:57:56.7196907Z [36;1m            tree=git('write-tree')[0m
+2026-12-10T12:57:56.7197108Z [36;1m            assert tree==expected,(tree,expected)[0m
+2026-12-10T12:57:56.7197328Z [36;1m            (o/(name+'.tree')).write_text(tree+'\n')[0m
+2026-12-10T12:57:56.7197514Z [36;1melse:[0m
+2026-12-10T12:57:56.7197726Z [36;1m    assert req['related_package']=='R271-PHYS-V303-COW-ATOMIC-PROMISE-01'[0m
+2026-12-10T12:57:56.7198034Z [36;1m    assert req['task_id']=='Automation_cfbfd23e5914819188ef9a2d75fc62e3'[0m
+2026-12-10T12:57:56.7198840Z [36;1m    blobs.update({'crates/kernel-core/src/security/linux_vm.rs':'7a3eac3bc9eb219964ac12225321ef644d80dce7','crates/kernel-core/src/security/mod.rs':'7c4f725eda685733cf51cb700b545678f0fe7d63','crates/kernel-core/src/lib.rs':'c5a429d4d4a1e2d6ee196b66900fb6792798b8c1','crates/kernel-core/Cargo.toml':'d74369f6bd8e22a817ec8fd482a107de7cd11053'})[0m
+2026-12-10T12:57:56.7199598Z [36;1mfor p,b in blobs.items():[0m
+2026-12-10T12:57:56.7199867Z [36;1m    assert subprocess.check_output(['git','hash-object',p],text=True).strip()==b,p[0m
+2026-12-10T12:57:56.7200183Z [36;1m(o/'preimages.json').write_text(json.dumps(blobs,indent=2))[0m
+2026-12-10T12:57:56.7200468Z [36;1mprint('Schema and all input and source preimages verified',flush=True)[0m
+2026-12-10T12:57:56.7200701Z [36;1mPY[0m
+2026-12-10T12:57:56.7200892Z [36;1mrustup toolchain install 1.95.0 --profile minimal --no-self-update[0m
+2026-12-10T12:57:56.7201129Z [36;1mrustc -vV > "$o/rust.txt"[0m
+2026-12-10T12:57:56.7201293Z [36;1mcargo -V > "$o/cargo.txt"[0m
+2026-12-10T12:57:56.7201485Z [36;1mif [ "$KIND" = futex ]; then cargo fetch --locked; fi[0m
+2026-12-10T12:57:56.7242877Z shell: /usr/bin/bash -e {0}
+2026-12-10T12:57:56.7243052Z env:
+2026-12-10T12:57:56.7243186Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-10T12:57:56.7243518Z   CARGO_TERM_COLOR: never
+2026-12-10T12:57:56.7243672Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T12:57:56.7243823Z   KIND: cow
+2026-12-10T12:57:56.7243964Z   HANDOFF: 627af0c285919a47b147a2b457c92bdc2e47e387
+2026-12-10T12:57:56.7244163Z   PACKAGE: R270-PHYS-R271-EXACT-BASE-RED-01
+2026-12-10T12:57:56.7244367Z   REQUEST_BLOB: c6f238f1ea7ad7213950fb41a3b7db11fce29935
+2026-12-10T12:57:56.7244553Z ##[endgroup]
+2026-12-10T12:57:57.0507291Z Schema and all input and source preimages verified
+2026-12-10T12:57:57.6878434Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+2026-12-10T12:57:58.0818897Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+2026-12-10T12:57:58.0819529Z info: downloading 3 components
+2026-12-10T12:58:05.0550210Z 
+2026-12-10T12:58:05.0645090Z   1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-10T12:58:05.0676422Z 
+2026-12-10T12:58:05.1211285Z ##[group]Run set -euo pipefail
+2026-12-10T12:58:05.1211643Z [36;1mset -euo pipefail[0m
+2026-12-10T12:58:05.1211879Z [36;1mpython3 -B - <<'PY'[0m
+2026-12-10T12:58:05.1212171Z [36;1mimport pathlib, os, json, subprocess, shutil, re[0m
+2026-12-10T12:58:05.1212571Z [36;1mo=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'[0m
+2026-12-10T12:58:05.1213015Z [36;1mreq=json.loads((o/'request/validation-request.json').read_text())[0m
+2026-12-10T12:58:05.1213690Z [36;1menv={**os.environ,'CYX_INPUT_DIR':str(o/'request/inputs'),'CARGO_TARGET_DIR':str(o.parent/'isolated-target'),'CARGO_NET_OFFLINE':'true'}[0m
+2026-12-10T12:58:05.1214511Z [36;1m# COW argv refers to a relative inputs path, replace only that path by its exact archived absolute path.[0m
+2026-12-10T12:58:05.1214985Z [36;1mresults=[][0m
+2026-12-10T12:58:05.1215215Z [36;1mfor exp in req['experiments']:[0m
+2026-12-10T12:58:05.1215489Z [36;1m    argv=list(exp['argv'])[0m
+2026-12-10T12:58:05.1215841Z [36;1m    if argv[0]=='python3' and argv[2]=='inputs/cow_probe.py':[0m
+2026-12-10T12:58:05.1216619Z [36;1m        argv[2]=str(o/'request'/argv[2])[0m
+2026-12-10T12:58:05.1216900Z [36;1m    ident=exp['id'][0m
+2026-12-10T12:58:05.1217193Z [36;1m    (o/(ident+'.argv.json')).write_text(json.dumps(argv))[0m
+2026-12-10T12:58:05.1217551Z [36;1m    with (o/(ident+'.log')).open('wb') as out:[0m
+2026-12-10T12:58:05.1217835Z [36;1m        try:[0m
+2026-12-10T12:58:05.1218304Z [36;1m            rc=subprocess.run(argv,env=env,stdout=out,stderr=subprocess.STDOUT,timeout=exp['timeout_seconds']).returncode[0m
+2026-12-10T12:58:05.1218868Z [36;1m        except subprocess.TimeoutExpired:[0m
+2026-12-10T12:58:05.1219154Z [36;1m            rc=None[0m
+2026-12-10T12:58:05.1219436Z [36;1m    log=(o/(ident+'.log')).read_text(errors='replace')[0m
+2026-12-10T12:58:05.1219768Z [36;1m    print(ident,rc,log,flush=True)[0m
+2026-12-10T12:58:05.1220227Z [36;1m    matches=re.findall(r'test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored',log)[0m
+2026-12-10T12:58:05.1220777Z [36;1m    results.append({'id':ident,'exit_code':rc,'test_summaries':matches})[0m
+2026-12-10T12:58:05.1221235Z [36;1m    (o/'results.json').write_text(json.dumps(results,indent=2))[0m
+2026-12-10T12:58:05.1221687Z [36;1m    subprocess.run(['git','rev-parse','HEAD','HEAD^{tree}'],check=True)[0m
+2026-12-10T12:58:05.1222256Z [36;1m    assert not subprocess.check_output(['git','status','--porcelain','--untracked-files=all']).strip()[0m
+2026-12-10T12:58:05.1222821Z [36;1m# Keep actual failures as failures; reject missing test execution.[0m
+2026-12-10T12:58:05.1223354Z [36;1massert all(r['test_summaries'] for r in results), 'experiment did not reach a test summary'[0m
+2026-12-10T12:58:05.1223891Z [36;1mraise SystemExit(0 if all(r['exit_code']==0 for r in results) else 1)[0m
+2026-12-10T12:58:05.1224251Z [36;1mPY[0m
+2026-12-10T12:58:05.1270282Z shell: /usr/bin/bash -e {0}
+2026-12-10T12:58:05.1270531Z env:
+2026-12-10T12:58:05.1270754Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-10T12:58:05.1270991Z   CARGO_TERM_COLOR: never
+2026-12-10T12:58:05.1271508Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T12:58:05.1271748Z ##[endgroup]
+2026-12-10T12:58:05.6849883Z exact-base-cow-on 101 source 91d2883bf7551dc92e82d233546441c47eed5c8e 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44 7a3eac3bc9eb219964ac12225321ef644d80dce7 b7675730194f54384eb8e8483552b94a344bf06ecb2d9f68b05c3254faff0e1e
+2026-12-10T12:58:05.6850992Z rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-10T12:58:05.6851343Z binary: rustc
+2026-12-10T12:58:05.6851688Z commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+2026-12-10T12:58:05.6855064Z commit-date: 2026-04-14
+2026-12-10T12:58:05.6855643Z host: x86_64-unknown-linux-gnu
+2026-12-10T12:58:05.6856360Z release: 1.95.0
+2026-12-10T12:58:05.6856648Z LLVM version: 22.1.2
+2026-12-10T12:58:05.6857813Z compile argv: ["rustc", "+1.95.0", "--edition=2024", "--target=x86_64-unknown-linux-gnu", "--test", "-C", "overflow-checks=on", "-C", "opt-level=0", "/tmp/cyxia-cow-probe-8ahc5w8v/probe.rs", "-o", "/tmp/cyxia-cow-probe-8ahc5w8v/probe"]
+2026-12-10T12:58:05.6858853Z warning: variants `Access`, `Fault`, and `Io` are never constructed
+2026-12-10T12:58:05.6859749Z   --> /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/kernel-core/src/security/linux_vm.rs:68:5
+2026-12-10T12:58:05.6860404Z    |
+2026-12-10T12:58:05.6860691Z 64 | pub enum Error {
+2026-12-10T12:58:05.6861021Z    |          ----- variants in this enum
+2026-12-10T12:58:05.6861399Z ...
+2026-12-10T12:58:05.6861685Z 68 |     Access = -13,
+2026-12-10T12:58:05.6861986Z    |     ^^^^^^
+2026-12-10T12:58:05.6862278Z 69 |     Fault = -14,
+2026-12-10T12:58:05.6862575Z    |     ^^^^^
+2026-12-10T12:58:05.6862859Z ...
+2026-12-10T12:58:05.6863138Z 75 |     Io = -5,
+2026-12-10T12:58:05.6863433Z    |     ^^
+2026-12-10T12:58:05.6863702Z    |
+2026-12-10T12:58:05.6864243Z    = note: `Error` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+2026-12-10T12:58:05.6864923Z    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T12:58:05.6865279Z 
+2026-12-10T12:58:05.6865475Z warning: 1 warning emitted
+2026-12-10T12:58:05.6865720Z 
+2026-12-10T12:58:05.6866047Z compile_exit: 0
+2026-12-10T12:58:05.6866573Z test argv: ["/tmp/cyxia-cow-probe-8ahc5w8v/probe", "r260_", "--nocapture", "--test-threads=1"]
+2026-12-10T12:58:05.6866996Z 
+2026-12-10T12:58:05.6867169Z running 5 tests
+2026-12-10T12:58:05.6867477Z test r260_fork_conflict_atomic ... 
+2026-12-10T12:58:05.6867996Z thread 'r260_fork_conflict_atomic' (2256) panicked at /tmp/cyxia-cow-probe-8ahc5w8v/probe.rs:15:5:
+2026-12-10T12:58:05.6868624Z assertion `left == right` failed: denied fork must leave entire ledger unchanged
+2026-12-10T12:58:05.6870292Z   left: CowPromises { limit: 100, objects: [Some(SharedObject { id: 10, generation: 1, pages: 4 }), Some(SharedObject { id: 20, generation: 1, pages: 4 }), None, None, None, None, None, None], promises: [Some(WritePromise { subject: 1, object: 10, generation: 1, pages: 2 }), Some(WritePromise { subject: 1, object: 20, generation: 1, pages: 3 }), Some(WritePromise { subject: 2, object: 20, generation: 1, pages: 1 }), Some(WritePromise { subject: 2, object: 10, generation: 1, pages: 2 }), None, None, None, None] }
+2026-12-10T12:58:05.6872997Z  right: CowPromises { limit: 100, objects: [Some(SharedObject { id: 10, generation: 1, pages: 4 }), Some(SharedObject { id: 20, generation: 1, pages: 4 }), None, None, None, None, None, None], promises: [Some(WritePromise { subject: 1, object: 10, generation: 1, pages: 2 }), Some(WritePromise { subject: 1, object: 20, generation: 1, pages: 3 }), Some(WritePromise { subject: 2, object: 20, generation: 1, pages: 1 }), None, None, None, None, None] }
+2026-12-10T12:58:05.6874522Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-10T12:58:05.6874970Z FAILED
+2026-12-10T12:58:05.6875264Z test r260_fork_overflow ... 
+2026-12-10T12:58:05.6876162Z thread 'r260_fork_overflow' (2257) panicked at /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/kernel-core/src/security/linux_vm.rs:527:12:
+2026-12-10T12:58:05.6877196Z attempt to add with overflow
+2026-12-10T12:58:05.6877528Z FAILED
+2026-12-10T12:58:05.6877728Z test r260_fresh_child_exact_boundary ... ok
+2026-12-10T12:58:05.6877990Z test r260_promise_overflow ... 
+2026-12-10T12:58:05.6878635Z thread 'r260_promise_overflow' (2259) panicked at /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/kernel-core/src/security/linux_vm.rs:492:12:
+2026-12-10T12:58:05.6879301Z attempt to add with overflow
+2026-12-10T12:58:05.6879509Z FAILED
+2026-12-10T12:58:05.6879687Z test r260_share_overflow ... 
+2026-12-10T12:58:05.6880320Z thread 'r260_share_overflow' (2260) panicked at /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/kernel-core/src/security/linux_vm.rs:443:12:
+2026-12-10T12:58:05.6880967Z attempt to add with overflow
+2026-12-10T12:58:05.6881359Z FAILED
+2026-12-10T12:58:05.6881455Z 
+2026-12-10T12:58:05.6881529Z failures:
+2026-12-10T12:58:05.6881633Z 
+2026-12-10T12:58:05.6881699Z failures:
+2026-12-10T12:58:05.6881818Z     r260_fork_conflict_atomic
+2026-12-10T12:58:05.6881959Z     r260_fork_overflow
+2026-12-10T12:58:05.6882091Z     r260_promise_overflow
+2026-12-10T12:58:05.6882224Z     r260_share_overflow
+2026-12-10T12:58:05.6882305Z 
+2026-12-10T12:58:05.6882459Z test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s
+2026-12-10T12:58:05.6882660Z 
+2026-12-10T12:58:05.6882720Z test_exit: 101
+2026-12-10T12:58:05.6882791Z 
+2026-12-10T12:58:05.6882855Z 91d2883bf7551dc92e82d233546441c47eed5c8e
+2026-12-10T12:58:05.6883024Z 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44
+2026-12-10T12:58:06.3797123Z exact-base-cow-off 101 source 91d2883bf7551dc92e82d233546441c47eed5c8e 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44 7a3eac3bc9eb219964ac12225321ef644d80dce7 b7675730194f54384eb8e8483552b94a344bf06ecb2d9f68b05c3254faff0e1e
+2026-12-10T12:58:06.3798360Z rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-10T12:58:06.3798919Z binary: rustc
+2026-12-10T12:58:06.3799272Z commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+2026-12-10T12:58:06.3799660Z commit-date: 2026-04-14
+2026-12-10T12:58:06.3799984Z host: x86_64-unknown-linux-gnu
+2026-12-10T12:58:06.3800473Z release: 1.95.0
+2026-12-10T12:58:06.3800771Z LLVM version: 22.1.2
+2026-12-10T12:58:06.3801631Z compile argv: ["rustc", "+1.95.0", "--edition=2024", "--target=x86_64-unknown-linux-gnu", "--test", "-C", "overflow-checks=off", "-C", "opt-level=3", "/tmp/cyxia-cow-probe-hjeccxdi/probe.rs", "-o", "/tmp/cyxia-cow-probe-hjeccxdi/probe"]
+2026-12-10T12:58:06.3802636Z warning: variants `Access`, `Fault`, and `Io` are never constructed
+2026-12-10T12:58:06.3803417Z   --> /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/kernel-core/src/security/linux_vm.rs:68:5
+2026-12-10T12:58:06.3804061Z    |
+2026-12-10T12:58:06.3804351Z 64 | pub enum Error {
+2026-12-10T12:58:06.3804693Z    |          ----- variants in this enum
+2026-12-10T12:58:06.3805041Z ...
+2026-12-10T12:58:06.3805329Z 68 |     Access = -13,
+2026-12-10T12:58:06.3805632Z    |     ^^^^^^
+2026-12-10T12:58:06.3806049Z 69 |     Fault = -14,
+2026-12-10T12:58:06.3806547Z    |     ^^^^^
+2026-12-10T12:58:06.3815758Z ...
+2026-12-10T12:58:06.3816330Z 75 |     Io = -5,
+2026-12-10T12:58:06.3816637Z    |     ^^
+2026-12-10T12:58:06.3816922Z    |
+2026-12-10T12:58:06.3817529Z    = note: `Error` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+2026-12-10T12:58:06.3818191Z    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+2026-12-10T12:58:06.3818540Z 
+2026-12-10T12:58:06.3818737Z warning: 1 warning emitted
+2026-12-10T12:58:06.3818985Z 
+2026-12-10T12:58:06.3819181Z compile_exit: 0
+2026-12-10T12:58:06.3819644Z test argv: ["/tmp/cyxia-cow-probe-hjeccxdi/probe", "r260_", "--nocapture", "--test-threads=1"]
+2026-12-10T12:58:06.3820073Z 
+2026-12-10T12:58:06.3820287Z running 5 tests
+2026-12-10T12:58:06.3820594Z test r260_fork_conflict_atomic ... 
+2026-12-10T12:58:06.3821419Z thread 'r260_fork_conflict_atomic' (2303) panicked at /tmp/cyxia-cow-probe-hjeccxdi/probe.rs:15:5:
+2026-12-10T12:58:06.3822037Z assertion `left == right` failed: denied fork must leave entire ledger unchanged
+2026-12-10T12:58:06.3823820Z   left: CowPromises { limit: 100, objects: [Some(SharedObject { id: 10, generation: 1, pages: 4 }), Some(SharedObject { id: 20, generation: 1, pages: 4 }), None, None, None, None, None, None], promises: [Some(WritePromise { subject: 1, object: 10, generation: 1, pages: 2 }), Some(WritePromise { subject: 1, object: 20, generation: 1, pages: 3 }), Some(WritePromise { subject: 2, object: 20, generation: 1, pages: 1 }), Some(WritePromise { subject: 2, object: 10, generation: 1, pages: 2 }), None, None, None, None] }
+2026-12-10T12:58:06.3826898Z  right: CowPromises { limit: 100, objects: [Some(SharedObject { id: 10, generation: 1, pages: 4 }), Some(SharedObject { id: 20, generation: 1, pages: 4 }), None, None, None, None, None, None], promises: [Some(WritePromise { subject: 1, object: 10, generation: 1, pages: 2 }), Some(WritePromise { subject: 1, object: 20, generation: 1, pages: 3 }), Some(WritePromise { subject: 2, object: 20, generation: 1, pages: 1 }), None, None, None, None, None] }
+2026-12-10T12:58:06.3828477Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-10T12:58:06.3828935Z FAILED
+2026-12-10T12:58:06.3829234Z test r260_fork_overflow ... 
+2026-12-10T12:58:06.3829713Z thread 'r260_fork_overflow' (2304) panicked at /tmp/cyxia-cow-probe-hjeccxdi/probe.rs:39:5:
+2026-12-10T12:58:06.3830222Z assertion `left == right` failed
+2026-12-10T12:58:06.3830556Z   left: Ok(())
+2026-12-10T12:58:06.3830856Z  right: Err(NoMemory)
+2026-12-10T12:58:06.3831165Z FAILED
+2026-12-10T12:58:06.3831470Z test r260_fresh_child_exact_boundary ... ok
+2026-12-10T12:58:06.3831849Z test r260_promise_overflow ... 
+2026-12-10T12:58:06.3832354Z thread 'r260_promise_overflow' (2306) panicked at /tmp/cyxia-cow-probe-hjeccxdi/probe.rs:30:5:
+2026-12-10T12:58:06.3832885Z assertion `left == right` failed
+2026-12-10T12:58:06.3833226Z   left: Ok(())
+2026-12-10T12:58:06.3833520Z  right: Err(NoMemory)
+2026-12-10T12:58:06.3833822Z FAILED
+2026-12-10T12:58:06.3834109Z test r260_share_overflow ... 
+2026-12-10T12:58:06.3834590Z thread 'r260_share_overflow' (2307) panicked at /tmp/cyxia-cow-probe-hjeccxdi/probe.rs:22:5:
+2026-12-10T12:58:06.3835118Z assertion `left == right` failed
+2026-12-10T12:58:06.3835462Z   left: Ok(())
+2026-12-10T12:58:06.3835762Z  right: Err(NoMemory)
+2026-12-10T12:58:06.3836240Z FAILED
+2026-12-10T12:58:06.3836454Z 
+2026-12-10T12:58:06.3836646Z failures:
+2026-12-10T12:58:06.3836859Z 
+2026-12-10T12:58:06.3837045Z failures:
+2026-12-10T12:58:06.3837340Z     r260_fork_conflict_atomic
+2026-12-10T12:58:06.3837680Z     r260_fork_overflow
+2026-12-10T12:58:06.3837999Z     r260_promise_overflow
+2026-12-10T12:58:06.3838328Z     r260_share_overflow
+2026-12-10T12:58:06.3838569Z 
+2026-12-10T12:58:06.3838929Z test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s
+2026-12-10T12:58:06.3839381Z 
+2026-12-10T12:58:06.3839569Z test_exit: 101
+2026-12-10T12:58:06.3839795Z 
+2026-12-10T12:58:06.3840074Z 91d2883bf7551dc92e82d233546441c47eed5c8e
+2026-12-10T12:58:06.3840458Z 5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44
+2026-12-10T12:58:06.4074906Z ##[error]Process completed with exit code 1.
+2026-12-10T12:58:06.4167054Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-10T12:58:06.4167299Z with:
+2026-12-10T12:58:06.4167431Z   name: r283-exact-red-cow
+2026-12-10T12:58:06.4167579Z   path: evidence/
+2026-12-10T12:58:06.4167718Z   if-no-files-found: error
+2026-12-10T12:58:06.4167865Z   compression-level: 6
+2026-12-10T12:58:06.4168000Z   overwrite: false
+2026-12-10T12:58:06.4168137Z   include-hidden-files: false
+2026-12-10T12:58:06.4168284Z env:
+2026-12-10T12:58:06.4168417Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-10T12:58:06.4168567Z   CARGO_TERM_COLOR: never
+2026-12-10T12:58:06.4168717Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T12:58:06.4169046Z ##[endgroup]
+2026-12-10T12:58:06.5477814Z (node:2319) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T12:58:06.5478677Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T12:58:06.5687519Z With the provided path, there will be 13 files uploaded
+2026-12-10T12:58:06.5705477Z Artifact name is valid!
+2026-12-10T12:58:06.5705885Z Root directory input is valid!
+2026-12-10T12:58:06.8343387Z Beginning upload of artifact content to blob storage
+2026-12-10T12:58:06.8661338Z (node:2319) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T12:58:07.0137040Z Uploaded bytes 8956
+2026-12-10T12:58:07.0574092Z Finished uploading artifact content to blob storage!
+2026-12-10T12:58:07.0574783Z SHA256 digest of uploaded artifact zip is cc88c5a2f62259eb3dab851a061c249cee1fb3bf665bc592845c64688b1792a2
+2026-12-10T12:58:07.0575485Z Finalizing artifact upload
+2026-12-10T12:58:07.4618612Z Artifact r283-exact-red-cow.zip successfully finalized. Artifact ID 16408034782
+2026-12-10T12:58:07.4619368Z Artifact r283-exact-red-cow has been successfully uploaded! Final size is 8956 bytes. Artifact ID is 16408034782
+2026-12-10T12:58:07.4619939Z Artifact download URL: https://github.com/cyllor/CyxiaOS-integration-private/actions/runs/48551057712/artifacts/16408034782
+2026-12-10T12:58:07.4811979Z Post job cleanup.
+2026-12-10T12:58:07.5548439Z [command]/usr/bin/git version
+2026-12-10T12:58:07.5606883Z git version 2.56.1
+2026-12-10T12:58:07.5651670Z Temporarily overriding HOME='/home/runner/work/_temp/38e8c893-fde9-4f85-89a3-e0c56efa80d6' before making global git config changes
+2026-12-10T12:58:07.5659508Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T12:58:07.5660513Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff
+2026-12-10T12:58:07.5958047Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T12:58:07.6029891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T12:58:07.6394979Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T12:58:07.6462058Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T12:58:07.6918145Z Post job cleanup.
+2026-12-10T12:58:07.7912695Z [command]/usr/bin/git version
+2026-12-10T12:58:07.7960093Z git version 2.56.1
+2026-12-10T12:58:07.8036212Z Temporarily overriding HOME='/home/runner/work/_temp/d714b500-85ec-4258-8c9b-825a89fe1349' before making global git config changes
+2026-12-10T12:58:07.8036972Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T12:58:07.8037666Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src
+2026-12-10T12:58:07.8104768Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T12:58:07.8227775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T12:58:07.8781451Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T12:58:07.8900674Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T12:58:07.9344389Z Cleaning up orphan processes
+2026-12-10T12:58:07.9574228Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

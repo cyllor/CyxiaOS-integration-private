@@ -1,0 +1,99 @@
+{
+  "package_id": "R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282",
+  "task_id": "Automation_cfbfd23e5914819188ef9a2d75fc62e3",
+  "checkpoint": "b9feb886f8a671ff104c036308a9d5a5325add55",
+  "base_sha": "91d2883bf7551dc92e82d233546441c47eed5c8e",
+  "base_tree": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+  "current_head": "76254672824e88a17ae4ade6b2568ef9d49b6945",
+  "current_tree": "a46e4dbbde688ed03681a6398f1206e910a73a88",
+  "candidate_commit": null,
+  "candidate_tree": "3e48516f71408545aa844898e2c2309502854cc0",
+  "candidate_blob": "3fd6d089fa512b283e1e270cf78a973b774075b9",
+  "candidate_source_sha256": "dc3b428367c92862f7dcc528411e9ba2a1af106bc4932852efbf4e3096bf4646",
+  "tree_reconstruction": [
+    {
+      "segment": "linux_vm.rs",
+      "old": "30baae18cb6a46f879040b6760c3d920f890400f",
+      "new": "3a907231bf8cd7e2b5f6235ce0f6d76108355811"
+    },
+    {
+      "segment": "security",
+      "old": "31d73306991b6f0419cc83a72eed6a6b00025f99",
+      "new": "077f7fdeafc1f4331ba4dedfcaf2892d77721d48"
+    },
+    {
+      "segment": "src",
+      "old": "f3deb60e6ea7129f54a954273631ef1c27f7b209",
+      "new": "19eaf2d36a60716924a16e2e8c886f624c350043"
+    },
+    {
+      "segment": "kernel-core",
+      "old": "f1e0b8d2d773633a3a347a06ae894f7c643b7e4a",
+      "new": "1cc163a2a442961c39230bcdc1bf578fe859ca9b"
+    },
+    {
+      "segment": "crates",
+      "old": "5fa4c26ea1d1fc926a7f0ad1c048714353ba5b44",
+      "new": "3e48516f71408545aa844898e2c2309502854cc0"
+    }
+  ],
+  "design_refs": "F03 shared unique physical accounting, checked counts, F12 unique authority, LAC LA-T03/LA-T06 Proposed; existing CowPromises only.",
+  "patch_bytes": 7884,
+  "patch_sha256": "1c138c27290e1a715eb30a46d3be0522b5e67a1258a8de5c3d6b7b7166079be2",
+  "evidence": {
+    "run_id": 48551057712,
+    "job_id": 149167877660,
+    "attempt": 1,
+    "step": 5,
+    "artifact_id": 16408034782,
+    "artifact_sha256": "cc88c5a2f62259eb3dab851a061c249cee1fb3bf665bc592845c64688b1792a2",
+    "raw_job_log_bytes": 45629,
+    "raw_job_log_sha256": "17ec56f764e3424845fc58ff78c97875d10a1ab44314a09fd8716901707e925b",
+    "compile_exit": [
+      0,
+      0
+    ],
+    "test_exit": [
+      101,
+      101
+    ],
+    "tests_passed": 2,
+    "tests_failed": 8
+  },
+  "candidate_test_state": "NOT_RUN",
+  "commands": [
+    "git checkout --detach 91d2883bf7551dc92e82d233546441c47eed5c8e",
+    "git apply --index /absolute/path/patch.diff",
+    "git write-tree",
+    "python3 -B evidence/R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282/green_probe.py CHECKOUT on",
+    "python3 -B evidence/R271-PHYS-V303-COW-ATOMIC-PROMISE-01-FMT-R282/green_probe.py CHECKOUT off",
+    "rustfmt +1.95.0 --edition 2024 --check crates/kernel-core/src/security/linux_vm.rs"
+  ],
+  "target": "x86_64-unknown-linux-gnu",
+  "profiles": [
+    "overflow-checks=on opt-level=0",
+    "overflow-checks=off opt-level=3"
+  ],
+  "expected": "Original five r260 assertions and 32 existing module tests plus five new tests: 42 passed per profile, no failed. Verify normal workspace and native builds separately with main coordinator.",
+  "native_guest_hardware": "NOT_RUN",
+  "decision": "R284 checkpoint requests a separately identified immutable formatting-only successor to R271. Apply exactly two rustfmt line wraps; original candidate and its HOST GREEN and format FAIL retained. No new production authority or PASS inheritance. No native/Guest/hardware execution.",
+  "parent_package": "R271-PHYS-V303-COW-ATOMIC-PROMISE-01",
+  "predecessor_private_commit": "1e3ae8518032a90efe49f836e08a6024724968d2",
+  "predecessor_candidate_tree": "a05569a34f94ccf2e7ea8f01b7e782ef63817a0f",
+  "previous_candidate_host": {
+    "run_id": 48563085395,
+    "job_id": 149210389114,
+    "attempt": 1,
+    "steps": {
+      "4": "SUCCESS",
+      "5": "84 passed",
+      "6": "FAIL rustfmt exit 1"
+    },
+    "source_tree": "a05569a34f94ccf2e7ea8f01b7e782ef63817a0f",
+    "artifact_id": 16413364960,
+    "artifact_sha256": "7eff4d68989b919e7b8c751ac9e8500f3f9091145f5e695455245678a74ad5d7",
+    "raw_log_blob": "e1d687f863347b33de71f813299c78e11c8981ee",
+    "raw_log_chars": 46783,
+    "no_pass_inheritance": true
+  }
+}
