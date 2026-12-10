@@ -1,0 +1,113 @@
+{
+  "round": "R280",
+  "source": {
+    "repo": "cyllor/CyxiaOS",
+    "branch": "work/v0303-unified-integration",
+    "head": "9feb227e84c753ea39db4c03a7281b69288837a9",
+    "tree": "758bbc700fe913e6c49f2cdd93e72592c895022b",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "4e6307f0f83869aa5dee7c31816c9f56186bc805"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "previous_checkpoint": "0af25ce6c3b8363958bde89abef3bc5dfcabe597",
+  "completed_evidence": [
+    {
+      "package": "R82-IPC-D05-TRANSITION-EFFECT-01",
+      "run": 48510490348,
+      "job": 149027182678,
+      "attempt": 1,
+      "artifact": 16386495470,
+      "artifact_bytes": 14471,
+      "sha256": "7c1100c23f02c83117a990746467d5046b39cdeb4e2c27ce0f9f565836dcdc75",
+      "red_tree": "361e10ffc2f202fbd0176253c4b078b5d31c5dd7",
+      "green_tree": "cab6f279946bdd2d6dc7b032b8d2ddf699746a4b",
+      "red": {
+        "exit": 101,
+        "pass": 4,
+        "fail": 11
+      },
+      "green": {
+        "exit": 0,
+        "pass": 30
+      },
+      "unit": {
+        "exit": 0,
+        "pass": 3
+      },
+      "classification": "HOST_TEST historical diagnostic; no production activation; PR247 predecessor interval difference remains"
+    },
+    {
+      "request": "R276-FS-V303-CDI-DEADLINE-CUSTODY-VALIDATION-01",
+      "commit": "c68f7e75781466e57fdbda864bfd8a9f461742d2",
+      "request_blob": "77e38f0723b13ea3c86d5fa88347b1f6c9101a0b",
+      "probe_blob": "d7ac8e42c10cd31a997a5099f0e603a29ee681b5",
+      "probe_sha256": "8e62009f9717c674ba9d4da350bdcaa499c102a07054e2e35b3812d094d0defa",
+      "workflow_commit": "df390cc3935476e051ed77dbd1ecdabb445065a4",
+      "workflow_blob": "da10d4f82a603beae14558dd274ffa0759d426ac",
+      "run": 48519426844,
+      "job": 149057959449,
+      "attempt": 1,
+      "artifact": 16390754925,
+      "artifact_bytes": 10089,
+      "sha256": "9f8d1ee810748e6e2daff7bf6f3a763f1fa9f7e4e187dccdbd0e2b461b331220",
+      "test_tree": "2b86351412494de97e53c0c2906b7ddcaa7267ef",
+      "exit": 0,
+      "pass": 4,
+      "fail": 0,
+      "classification": "HOST_CHARACTERIZATION_ONLY; emulated MMIO, no Guest or physical DMA evidence; original failure remains"
+    }
+  ],
+  "in_progress": [
+    {
+      "purpose": "Compare recovered R82 against exact PR247 predecessor expiry test; isolated minimal previous_until guard diagnostic",
+      "workflow_commit": "d9f3a1fc63a168f9ce36ab068c2ec4d993d94f51",
+      "workflow_blob": "1a0704fc06c5f79a1c91c34f759854afffeeeec4",
+      "run": 48519918888,
+      "job": 149059665083,
+      "attempt": 1,
+      "last_observed": "Step5 success; Step6 in_progress; Step7/8 pending",
+      "verdict": "UNKNOWN"
+    }
+  ],
+  "holds": {
+    "post_merge_ci": 48455906880,
+    "conclusion": "failure",
+    "packages": [
+      "R269-NET-V303-TCP-RETIREMENT-01",
+      "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+      "R271-PHYS-V303-COW-ATOMIC-PROMISE-01"
+    ],
+    "r82": "REBIND_PENDING; compare #247 and previous lease interval; no direct merge",
+    "pr294": "HOLD",
+    "pr295": "HOLD",
+    "pr274": "dynamic retirement NOT_RUN",
+    "pr250": "unclosed"
+  },
+  "counts": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "new_host_pass": 4,
+    "new_guest": 0,
+    "new_remote_runs": 2,
+    "completed_new_runs": 1,
+    "specialists_queried": 14
+  },
+  "limitations": [
+    "R82 and R157 historical original manifest/log missing",
+    "No independent native D05 or physical DMA proof",
+    "No complete Word or all candidate archive/queue age review",
+    "No independent START checkpoint",
+    "No production changes or gate relaxation"
+  ],
+  "next": [
+    "Consume 48519918888 exact test logs and archive; reconcile PR247 predecessor custody, then narrow R82 successor dispatch",
+    "Use CDI characterization to coordinate HAL/storage deadline and stop custody, do not infer production root cause",
+    "Consume outstanding specialist validation inputs, particularly network R237 and F15; keep exact activation gates"
+  ]
+}
