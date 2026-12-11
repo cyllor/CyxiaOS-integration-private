@@ -1,0 +1,9 @@
+{
+  "phase": "START_REMOTE_BOUND",
+  "source_commit": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+  "source_tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+  "design_commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+  "prior_run": "8fe6e640-5c0c-8327-bdb2-85a97b1a0198",
+  "purpose": "#274 exact current active paging capture; only paused active roots, not full retirement or formal proof"
+}
