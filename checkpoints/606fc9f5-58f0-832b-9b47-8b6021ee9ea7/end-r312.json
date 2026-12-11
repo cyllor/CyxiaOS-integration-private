@@ -1,0 +1,102 @@
+{
+  "round": "R312",
+  "run_id": "606fc9f5-58f0-832b-9b47-8b6021ee9ea7",
+  "previous": "40a607f4-ce24-8320-98a6-bb4fa0eb5121",
+  "started_at": "2026-12-11T18:00:05Z",
+  "checkpoint_at": "2026-12-11T18:12Z",
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "revision": "browser-lac-candidate-integration-r2",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402"
+  },
+  "source": {
+    "before": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "before_tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "after": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+    "after_tree": "8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "ipc": {
+    "prior_native_run": 48832146055,
+    "job": 150149117345,
+    "attempt": 1,
+    "tree": "1c2edb7fe76e936c4637b059fd9055bf1e7d496b",
+    "artifact": 16548141748,
+    "sha256": "c665783e4718f9d1aee4f7f430d45e5a557c1c5eed49c064b01318c9e5f4011d",
+    "checks": 5,
+    "guest_exit": 0,
+    "qemu_exit": 0,
+    "serial_eof": true,
+    "cpu_billing": false,
+    "production_retirement": "NOT_RUN"
+  },
+  "pr309": {
+    "head": "703331a0b95e9ba905f7f88cc8f897b382cbfd17",
+    "test_commit": "d4ff3de96b49acbdb342ada27d88ce28977ea673",
+    "tree": "8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978",
+    "run": 48843257942,
+    "attempt": 1,
+    "checks": "4/4 success; raw logs read; four archive SHA256 and CRC checked",
+    "artifacts": [
+      16555142836,
+      16554767588,
+      16554688815,
+      16553829865
+    ],
+    "merge": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+    "post_merge_run": 48845129460,
+    "post_merge_status": "in_progress",
+    "scope": "auxiliary verifier only, public independent synthetic regressions; prior storage FAIL and physical evidence remain"
+  },
+  "pr310": {
+    "package": "R312-F12-V303-ROOT-HEADROOM-01",
+    "head": "227896a97bd5ad0687a09a34c5cf48d90e2c0028",
+    "test_commit": "2c3aff022201c29d9b0223e1cf02eb29fe15a2e3",
+    "tree": "c34dd308d0840fbe4e9379e950b6fb0de0ade9c2",
+    "ledger_candidate": "9619cf02b042358f68ca3adcfc691f0d4a614d34",
+    "run": 48844148849,
+    "state": "draft, base moved after #309; re-read actual new combination and applicable checks before merge; not effective dispatch",
+    "current_ledger": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+    "scope": "one file internal root version headroom, seven readonly dependencies; no shared or native credit authority"
+  },
+  "diagnostic": {
+    "run": 48844905538,
+    "attempt": 1,
+    "job": 150194512174,
+    "workflow_commit": "8cfc3a508571a604d3f351565385dc7d99c8b81e",
+    "checkout": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "source_tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "step5": "in_progress",
+    "test_exit": null,
+    "test_tree": "UNKNOWN pending artifact",
+    "proof": "HOST_TEST only",
+    "cases": 2
+  },
+  "l1_new": 1,
+  "l2_new": 0,
+  "l3_new": 0,
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "detailed branch protection API 403; no changes to protection",
+    "separate START checkpoint absent",
+    "specialist reports truncated; complete queue age unknown",
+    "PR304 historical failures remain; PR308 Arena unresolved; #250 native billing and #274 retirement/DMA open",
+    "no formal Word review closure",
+    "original private R311 QEMU executable not independently rehashed"
+  ],
+  "next": [
+    "read post-merge CI 48845129460",
+    "read exact F12 diagnostic raw fixture/tree/logs/exit and artifact; no RED unless actual assertions run",
+    "rebind PR310 actual combination to live main; merge and post-merge CI before limited dispatch activation",
+    "retain previous storage failures and UNKNOWN DMA; no formal gate promotion"
+  ]
+}
