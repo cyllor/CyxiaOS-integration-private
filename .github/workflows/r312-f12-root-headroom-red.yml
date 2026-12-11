@@ -1,0 +1,122 @@
+name: R312 exact F12 root headroom RED diagnostic
+on:
+  push:
+    branches: ['validation/r312-f12-root-headroom-red']
+permissions:
+  contents: read
+jobs:
+  root-headroom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 3b218a8882b4e72e540125db04c1d053147cf9fb
+          path: source
+      - name: Bind original source and prepare isolated fixture
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence
+          git rev-parse HEAD HEAD^{tree} | tee ../evidence/source.txt
+          test "$(git rev-parse HEAD)" = 3b218a8882b4e72e540125db04c1d053147cf9fb
+          test "$(git rev-parse HEAD^{tree})" = 4f737788ee92ea4ccb279e6ee255e56180396f47
+          p=crates/kernel-core/src/v0301_candidate/page_transfer.rs
+          test "$(git hash-object "$p")" = e8e0b37b857409d3db89e4a6b68288ba8c105c8d
+          test "$(git hash-object crates/kernel-core/Cargo.toml)" = b019ce9c6f1c4c849170551862adb7dcfa2f7028
+          test "$(git hash-object Cargo.lock)" = 446b501726f62d157e4c790ec96c7c3908adb448
+          cat > ../evidence/fixture.rs <<'RS'
+
+              #[test]
+              fn r312_root_headroom_rejects_unclosable_export() {
+                  let mut rows = vec![FrameMeta::ZERO; COUNT];
+                  let l = ledger(&mut rows);
+                  let mut book = Custody::<4>::new(1).unwrap();
+                  let first = (90 * 1024 * 1024 / PAGE) as u32;
+                  let mut root = book.register::<8>(&l, Owner::Root, 1, &[first, first + 1]).unwrap();
+                  let cpu = book.register::<8>(&l, Owner::Cpu1, 1, &[]).unwrap();
+                  book.generation = u64::MAX - 3;
+                  let free = root.free();
+                  let seq = root.sequence();
+                  let batch = root.tail(1).unwrap();
+                  let result = book.export(&l, 1, &mut root, cpu.identity(), batch);
+                  assert_eq!(result.err(), Some(Error::Exhausted), "admitted export cannot reserve all possible root transitions");
+                  assert_eq!(book.generation, u64::MAX - 3);
+                  assert_eq!(root.free(), free);
+                  assert_eq!(root.sequence(), seq);
+                  assert_eq!(book.query(1).err(), Some(Error::Stale));
+              }
+
+              #[test]
+              fn r312_root_headroom_preserves_admitted_receipt() {
+                  let mut rows = vec![FrameMeta::ZERO; COUNT];
+                  let l = ledger(&mut rows);
+                  let mut book = Custody::<4>::new(1).unwrap();
+                  let first = (90 * 1024 * 1024 / PAGE) as u32;
+                  let mut root = book.register::<8>(&l, Owner::Root, 1, &[first, first + 1]).unwrap();
+                  let cpu = book.register::<8>(&l, Owner::Cpu1, 1, &[]).unwrap();
+                  book.generation = u64::MAX - 4;
+                  let free = root.free();
+                  let batch = root.tail(1).unwrap();
+                  book.export(&l, 1, &mut root, cpu.identity(), batch).unwrap();
+                  assert_eq!(book.generation, u64::MAX - 3);
+                  assert_eq!(book.bind_group_quota(0, 1, 1, 1).err(), Some(QuotaError::Exhausted), "ordinary mutation consumed receipt recovery headroom");
+                  assert_eq!(book.generation, u64::MAX - 3);
+                  book.mark_unknown(1).unwrap();
+                  book.reconcile_cancel(&l, 1, &mut root, || Ok(())).unwrap();
+                  book.ack(1).unwrap();
+                  assert_eq!(book.generation, u64::MAX);
+                  assert_eq!(root.free(), free);
+                  assert_eq!(book.query(1).err(), Some(Error::Stale));
+              }
+          RS
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('crates/kernel-core/src/v0301_candidate/page_transfer.rs')
+          b=p.read_bytes()
+          assert b.endswith(b'\n}\n')
+          p.write_bytes(b[:-2]+Path('../evidence/fixture.rs').read_bytes()+b'}\n')
+          PY
+          git diff --check
+          git diff -- "$p" > ../evidence/fixture.patch
+          git add -- "$p"
+          git write-tree | tee ../evidence/test-tree.txt
+          sha256sum ../evidence/fixture.rs ../evidence/fixture.patch > ../evidence/fixture.sha256
+      - name: Locked toolchain and dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc +1.95.0 -Vv | tee ../evidence/rustc.txt
+          cargo +1.95.0 -V | tee ../evidence/cargo.txt
+          cargo +1.95.0 fetch --locked
+      - name: Execute actual isolated root diagnostics
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r312-f12-target"
+          cmd=(cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate --lib r312_root_headroom)
+          printf '%q ' "${cmd[@]}" > ../evidence/command.txt
+          printf '%s\n' '-- --nocapture --test-threads=1' >> ../evidence/command.txt
+          set +e
+          "${cmd[@]}" -- --list > ../evidence/test-list.log 2>&1
+          list_rc=$?
+          "${cmd[@]}" -- --nocapture --test-threads=1 > ../evidence/test.log 2>&1
+          rc=$?
+          set -e
+          printf 'list_exit=%s\ntest_exit=%s\n' "$list_rc" "$rc" | tee ../evidence/exit.txt
+          cat ../evidence/test-list.log ../evidence/test.log
+          git write-tree | tee ../evidence/test-tree-after.txt
+          cmp ../evidence/test-tree.txt ../evidence/test-tree-after.txt
+          test "$list_rc" = 0
+          test "$(grep -c 'r312_root_headroom_.*: test$' ../evidence/test-list.log)" = 2
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r312-f12-root-headroom-evidence
+          path: evidence/
+          if-no-files-found: error
