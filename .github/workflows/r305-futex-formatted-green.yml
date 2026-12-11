@@ -1,0 +1,128 @@
+name: R305 Futex exact PR combined tree GREEN after formatting
+on:
+  push:
+    branches: ['validation/r305-futex-formatted-green']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b4085db32af720dfea327a6581867bde58837c0f
+          path: original
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 71b594ce58418df8715a64bf25a0deefb46ba994
+          path: src
+          persist-credentials: false
+      - name: Bind exact PR test tree and immutable original fixture bytes
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence
+          git rev-parse HEAD HEAD^{tree} > ../evidence/source.txt
+          test "$(cat ../evidence/source.txt)" = "$(printf '%s\n' 71b594ce58418df8715a64bf25a0deefb46ba994 ff023785c56051d907c7a6ca92afa7234a0918af)"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git -C ../original rev-parse HEAD)" = b4085db32af720dfea327a6581867bde58837c0f
+          test "$(git hash-object docs/design/v0.30.3/包清单.json)" = 4af343225e6174daeebd22ea4327a6ec8458a402
+          test "$(git hash-object crates/posix/src/futex.rs)" = 180f9a1ff58754ee2deee47b0928f4cae0961d40
+          test "$(git hash-object crates/posix/src/lib.rs)" = b5e15dcb55b7fe437b11196c862ed6e19135322b
+          test "$(git hash-object crates/posix/Cargo.toml)" = 64c6b5c66e2cd8e3427b40222670b6d981000c2c
+          test "$(git hash-object Cargo.lock)" = 446b501726f62d157e4c790ec96c7c3908adb448
+          python3 -B - <<'PY'
+          import ast, hashlib, pathlib
+          P=pathlib.Path
+          root=P('../original/candidates/R301-CPU-V303-FUTEX-EXACT-BASE-RED-01/inputs')
+          o=P('../evidence')
+          def checked(p,n,h):
+              assert p.is_file() and not p.is_symlink(),p
+              b=p.read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==h,p
+              return b
+          a=checked(root/'futex_diagnostics.rs',1482,'64c9e827552fff3ac06e5bc22a0b203cda67c5732610e7b40b320fee3a458dd2')
+          b=checked(root/'run_robust_diagnostics.py',4096,'b0d699028c27a7731e57b13010b4a96e0834f159dda928c8002b3e4c2dce7055')
+          c=checked(root/'r286_futex_exit_binding.rs',3769,'c647615d191c3a369f41b6b257f6c2215b93211be9a82987a7ebff2ba22d0406')
+          node=next(n for n in ast.parse(b).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FIXTURE' for t in n.targets))
+          robust=ast.literal_eval(node.value).encode()
+          assert len(robust)==2459
+          for name,data in [('r260_futex_diagnostics.rs',a),('r265_robust_diagnostics.rs',robust),('r286_futex_exit_binding.rs',c)]:
+              (o/name).write_bytes(data)
+          PY
+          sha256sum ../evidence/*.rs > ../evidence/fixtures.sha256
+      - name: Prepare pinned toolchain and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Execute 37 inline tests and 8 unchanged external diagnostics
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import os, pathlib, subprocess, re, json, shutil
+          o=pathlib.Path('../evidence').resolve()
+          base='ff023785c56051d907c7a6ca92afa7234a0918af'
+          specs=[
+              ('library',37,['--lib','futex::tests::'],None,base),
+              ('r260',2,['--test','r260_futex_diagnostics'],'r260_futex_diagnostics.rs',None),
+              ('r265',2,['--test','r265_robust_diagnostics'],'r265_robust_diagnostics.rs',None),
+              ('r286',4,['--test','r286_futex_exit_binding'],'r286_futex_exit_binding.rs',None)]
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          results=[]
+          for name,n,args,fixture,tree in specs:
+              assert git('write-tree')==base
+              f=None
+              if fixture:
+                  f=pathlib.Path('crates/posix/tests')/fixture
+                  assert not f.exists()
+                  f.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(o/fixture,f)
+                  git('add','-f','--',str(f))
+              actual=git('write-tree')
+              assert tree is None or actual==tree,(name,actual,tree)
+              env={**os.environ,'CARGO_TARGET_DIR':os.environ['RUNNER_TEMP']+'/futex-green-'+name,'CARGO_NET_OFFLINE':'true'}
+              command=['cargo','+1.95.0','test','--locked','--offline','--target','x86_64-unknown-linux-gnu','-p','cyxia-posix','--features','futex-candidate',*args]
+              def run(argv,filename):
+                  with (o/filename).open('wb') as fp:
+                      try: rc=subprocess.run(argv,stdout=fp,stderr=subprocess.STDOUT,env=env,timeout=720).returncode
+                      except subprocess.TimeoutExpired: rc=None
+                  print((o/filename).read_text(errors='replace'),flush=True)
+                  return rc
+              discover=command+['--','--list']
+              execute=command+['--','--nocapture','--test-threads=1']
+              a=run(discover,name+'.discovery.log')
+              b=run(execute,name+'.log')
+              found=re.findall(r'^(.+): test$',(o/(name+'.discovery.log')).read_text(),re.M)
+              log=(o/(name+'.log')).read_text()
+              counts=re.findall(r'^test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored; (\d+) measured;',log,re.M)
+              started=re.findall(r'^running (\d+) tests?$',log,re.M)
+              ok=a==b==0 and len(found)==len(set(found))==n and counts==[('ok',str(n),'0','0','0')] and started==[str(n)]
+              results.append(dict(name=name,expected=n,tree=actual,discovery_exit=a,exit_code=b,discovered=found,counts=counts,started=started,pass_exact=ok,discovery_argv=discover,argv=execute))
+              (o/'results.json').write_text(json.dumps(results,indent=2)+'\n')
+              subprocess.run(['git','diff','--exit-code'],check=True)
+              assert git('write-tree')==actual
+              if f: git('rm','-f','--',str(f))
+          assert git('write-tree')==base
+          (o/'candidate-after.tree').write_text(base+'\n')
+          (o/'source-after.txt').write_text(git('rev-parse','HEAD','HEAD^{tree}')+'\n')
+          assert all(r['pass_exact'] for r in results),results
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r305-futex-formatted-green
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
