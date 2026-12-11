@@ -1,0 +1,95 @@
+name: R299 F13 saved UID capability view order diagnostic
+on:
+  push:
+    branches: ['validation/r299-f13-saved-uid']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  f13:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 474e9f83568b3282eb35ba51d0e1ec1b75082cdc
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 49b99b22cd8aff84cdf26fba5e064e33301db60d
+          path: handoff
+          persist-credentials: false
+      - name: Bind exact source, immutable request and schema
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C source rev-parse HEAD)" = 474e9f83568b3282eb35ba51d0e1ec1b75082cdc
+          test "$(git -C source rev-parse HEAD^{tree})" = 804d2ad261df5c28298a49b54888c6a564f48ce2
+          test "$(git -C handoff rev-parse HEAD)" = 49b99b22cd8aff84cdf26fba5e064e33301db60d
+          test -z "$(git -C source status --porcelain --untracked-files=all)"
+          git -C source rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          cp -r handoff/candidates/F13-R295-474E9F83-SAVED-UID-VIEW-ORDER-HOST-01 evidence/request
+          cp handoff/schema/validation-request-v3.json evidence/schema.json
+          test "$(git hash-object evidence/request/validation-request.json)" = 44f967ed3bbc4911c181b0ad035de88113ba852d
+          test "$(git hash-object evidence/schema.json)" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git hash-object evidence/request/inputs/probe.py)" = 20e879d8392482588e0a572dd6fe50363365a2c2
+          python3 -B - <<'PY'
+          import pathlib, json, hashlib, jsonschema
+          root=pathlib.Path('evidence/request')
+          def pairs(items):
+              d={}
+              for k,v in items:
+                  if k in d: raise ValueError('duplicate key')
+                  d[k]=v
+              return d
+          req=json.loads((root/'validation-request.json').read_bytes(),object_pairs_hook=pairs)
+          schema=json.loads(pathlib.Path('evidence/schema.json').read_bytes(),object_pairs_hook=pairs)
+          jsonschema.Draft202012Validator(schema).validate(req)
+          assert req['request_id']=='F13-R295-474E9F83-SAVED-UID-VIEW-ORDER-HOST-01'
+          assert req['task_id']=='Automation_18d70ddff7e0819185d1f55b7485c3ba'
+          assert req['base_sha']==req['head_sha']==req['checkout_sha']=='474e9f83568b3282eb35ba51d0e1ec1b75082cdc'
+          assert req['source_tree_sha']=='804d2ad261df5c28298a49b54888c6a564f48ce2'
+          assert req['design_sha']=='af39191ee6028e7fddd29835e881681ea7e6ca1f'
+          assert req['inputs']==[{'path':'inputs/probe.py','bytes':3903,'sha256':'b9b27b5f9fc16acab871a8d3726fb3f4ae69921500490850ccf956c7b4e574ea'}]
+          assert not any(p.is_symlink() for p in root.rglob('*'))
+          assert {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}=={'validation-request.json','inputs/probe.py'}
+          b=(root/'inputs/probe.py').read_bytes()
+          assert len(b)==3903 and hashlib.sha256(b).hexdigest()==req['inputs'][0]['sha256']
+          assert len(req['experiments'])==1 and req['experiments'][0]['argv']==['python3','-I','-B','inputs/probe.py','source']
+          print('SCHEMA_AND_INPUT_BYTES_OK')
+          PY
+      - name: Prepare locked Rust dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          cargo +1.95.0 fetch --locked
+          rustc +1.95.0 -vV > ../evidence/rust.txt
+          cargo +1.95.0 -V > ../evidence/cargo.txt
+      - name: Execute approved isolated diagnostic
+        env:
+          CARGO_NET_OFFLINE: 'true'
+        run: |
+          set -euo pipefail
+          # The immutable probe creates its own temporary target and checks clean checkout.
+          set +e
+          timeout --kill-after=10s 1800 python3 -I -B evidence/request/inputs/probe.py source > evidence/probe.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > evidence/probe.exit
+          cat evidence/probe.log
+          git -C source rev-parse HEAD HEAD^{tree} > evidence/source-after.txt
+          cmp evidence/source.txt evidence/source-after.txt
+          test -z "$(git -C source status --porcelain --untracked-files=all)"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r299-f13-saved-uid-evidence
+          path: evidence/
+          if-no-files-found: error
