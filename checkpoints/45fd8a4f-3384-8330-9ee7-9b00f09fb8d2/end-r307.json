@@ -1,0 +1,119 @@
+{
+  "round": "R307",
+  "previous_checkpoint": "53c6581271502ff4b7901e82a506d748a5093ee3",
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "dispatch_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+    "dispatch_base": "68747b257fde136d7cf981f96bde708ee6fd911c",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "pr309": {
+    "head": "c5eaab79bcb03b8350d08922fdd50f71060d74a0",
+    "merge_test_commit": "4dfa3abd18f7baaa372f0b131b362b9ec3439f8c",
+    "tree": "3395dac6cee3626d5cedfb11fa9ba472e009d2de",
+    "status": "HOLD",
+    "native_run": 48783845878,
+    "native_job": 149978927928,
+    "attempt": 1,
+    "signal_checks": 10,
+    "signal_exit": 0,
+    "signal_pid": 1,
+    "signal_artifact": 16522369438,
+    "signal_ai_direct": 5,
+    "full_os_verified": false,
+    "standard_run": 48783075492,
+    "host_job": 149976278200,
+    "reference_job": 149977803684,
+    "reference_step": 6,
+    "reference_exit": 1,
+    "reference_artifact": 16522184950,
+    "pci_recovery": "PASS_LIMITED",
+    "media_cut": "FAIL",
+    "cut_cases": "NOT_RUN",
+    "a06": "SKIPPED",
+    "host_artifact": 16521009764
+  },
+  "media": {
+    "seed": "PASS",
+    "complete": "FAIL",
+    "requests": 14,
+    "acks": 13,
+    "first_flush_id": 8,
+    "first_flush_host_request_to_ack_ns": 277150110,
+    "late_flush_ids": [
+      12,
+      13
+    ],
+    "changed_sectors": [
+      769,
+      770,
+      771
+    ],
+    "changed_bytes": 595,
+    "prior_and_new_headers_unchanged": true,
+    "guest_flush_status": "UNKNOWN",
+    "guest_read_only_generation": 1,
+    "baseline_run": 48743059812,
+    "baseline_artifact": 16500301678,
+    "baseline_media": "PASS",
+    "kernel_boot_manifest_equal": true,
+    "host_guest_clock_map": "UNKNOWN",
+    "guest_deadline_ns": 250000000
+  },
+  "new_diagnostic": {
+    "branch": "validation/r307-media-flush-delay",
+    "workflow_commit": "467f7550bd7c19bb72a4fed74b6a039083b7fbac",
+    "workflow_blob": "829f5734e8b990ff2352376e589c570bb61a8993",
+    "run": 48787274440,
+    "job": 149990785794,
+    "status": "IN_PROGRESS",
+    "planned_host_delays_ms": [
+      0,
+      400
+    ],
+    "scope": "first armed FLUSH, in-memory host wrapper only, no production change or budget relaxation, exact PR309 checkout, same seed, original receipt and cold validation preserved",
+    "guest": "NOT_RUN"
+  },
+  "audit": {
+    "exit": 0,
+    "archives": 4,
+    "members": 636,
+    "sha256": {
+      "16522369438": "d9d41cc5536f3803d13c2cdaee92f957c4de10ba0a6d60a6822d9c257e90ee39",
+      "16522184950": "93c17c4117a90cd5fb2964fb6c84ad301ff885c86120f250083e09b7ca512007",
+      "16521009764": "2281035f10cbca68401d3f6e3b8eaf5ac4b219641365b4f7100a8f0af4c312df",
+      "16500301678": "fe52839eeefb9237bef08dd8160882bf39eb60e66a7a401df92adf0e47f880ea"
+    },
+    "script_sha256": "aa696ac4630601a016660563c0bc1aa4b53e12a8b0e732c74a38341a5f46ef0f",
+    "result_sha256": "1db0c91583030672322ba4ecffae0226ab6419797324e885a6f9b825e91c71a9"
+  },
+  "pr308": "HOLD_ARENA",
+  "pr304": "HOLD",
+  "specialists_queried": 14,
+  "automations_enabled": 15,
+  "merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "limitations": [
+    "no separate START checkpoint",
+    "403 branch protection detail",
+    "specialist results partly truncated; full candidates and age not closed",
+    "Word semantic review incomplete",
+    "QEMU/firmware binaries not independently rehashed",
+    "no proof of host-guest clock correspondence"
+  ],
+  "next": [
+    "consume exact R307 controlled delay observation; don't rerun same inputs",
+    "keep PR309 reference failure and A06 missing evidence; determine applicability without bypassing server",
+    "PR308 Arena cause and applicable checks",
+    "F12 R2 rebind and #274 production DMA retirement"
+  ]
+}
