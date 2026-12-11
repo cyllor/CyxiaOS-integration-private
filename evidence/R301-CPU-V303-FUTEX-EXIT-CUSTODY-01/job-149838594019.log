@@ -1,0 +1,476 @@
+﻿2026-12-11T08:12:05.7279519Z Current runner version: '2.338.2'
+2026-12-11T08:12:05.7321136Z ##[group]Runner Image Provisioner
+2026-12-11T08:12:05.7322613Z Hosted Compute Agent
+2026-12-11T08:12:05.7323551Z Version: 20261111.635
+2026-12-11T08:12:05.7324576Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T08:12:05.7325860Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T08:12:05.7327424Z Worker ID: {8968bafc-67a8-4b7b-97e3-6659a0fda6af}
+2026-12-11T08:12:05.7328644Z Region: westcentralus
+2026-12-11T08:12:05.7329528Z Cloud: Azure
+2026-12-11T08:12:05.7330380Z ##[endgroup]
+2026-12-11T08:12:05.7332681Z ##[group]Operating System
+2026-12-11T08:12:05.7333655Z Ubuntu
+2026-12-11T08:12:05.7334541Z 24.04.5
+2026-12-11T08:12:05.7335360Z LTS
+2026-12-11T08:12:05.7336540Z ##[endgroup]
+2026-12-11T08:12:05.7338047Z ##[group]Runner Image
+2026-12-11T08:12:05.7339063Z Image: ubuntu-24.04
+2026-12-11T08:12:05.7339977Z Version: 20261129.29.1
+2026-12-11T08:12:05.7342085Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T08:12:05.7344751Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T08:12:05.7346811Z ##[endgroup]
+2026-12-11T08:12:05.7348650Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T08:12:05.7351972Z Contents: read
+2026-12-11T08:12:05.7353004Z Metadata: read
+2026-12-11T08:12:05.7353922Z ##[endgroup]
+2026-12-11T08:12:05.7357373Z Secret source: Actions
+2026-12-11T08:12:05.7359060Z Cache mode: write
+2026-12-11T08:12:05.7360532Z Prepare workflow directory
+2026-12-11T08:12:05.8523551Z Prepare all required actions
+2026-12-11T08:12:05.8724708Z Getting action download info
+2026-12-11T08:12:06.1673850Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-11T08:12:06.2704530Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T08:12:06.5022271Z Complete job name: robust-exit
+2026-12-11T08:12:06.5867936Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-11T08:12:06.5868952Z with:
+2026-12-11T08:12:06.5869425Z   ref: 11a6248c55827277c263837c96bf3d61148d22aa
+2026-12-11T08:12:06.5870001Z   path: handoff
+2026-12-11T08:12:06.5870453Z   persist-credentials: false
+2026-12-11T08:12:06.5871019Z   repository: cyllor/CyxiaOS-integration-private
+2026-12-11T08:12:06.5875197Z   token: ***
+2026-12-11T08:12:06.5875638Z   ssh-strict: true
+2026-12-11T08:12:06.5876249Z   ssh-user: git
+2026-12-11T08:12:06.5876680Z   clean: true
+2026-12-11T08:12:06.5877124Z   sparse-checkout-cone-mode: true
+2026-12-11T08:12:06.5877647Z   fetch-depth: 1
+2026-12-11T08:12:06.5878083Z   fetch-tags: false
+2026-12-11T08:12:06.5878533Z   show-progress: true
+2026-12-11T08:12:06.5878982Z   lfs: false
+2026-12-11T08:12:06.5879411Z   submodules: false
+2026-12-11T08:12:06.5879872Z   set-safe-directory: true
+2026-12-11T08:12:06.5880537Z env:
+2026-12-11T08:12:06.5880953Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-11T08:12:06.5881497Z   CARGO_TERM_COLOR: never
+2026-12-11T08:12:06.5881995Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T08:12:06.5882546Z ##[endgroup]
+2026-12-11T08:12:06.8418959Z Syncing repository: cyllor/CyxiaOS-integration-private
+2026-12-11T08:12:06.8421931Z ##[group]Getting Git version info
+2026-12-11T08:12:06.8423644Z Working directory is '/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff'
+2026-12-11T08:12:06.8425890Z [command]/usr/bin/git version
+2026-12-11T08:12:06.8427046Z git version 2.56.1
+2026-12-11T08:12:06.8429425Z ##[endgroup]
+2026-12-11T08:12:06.8459747Z Temporarily overriding HOME='/home/runner/work/_temp/3abb2185-e5e2-47d7-a506-ca76c26b4bf8' before making global git config changes
+2026-12-11T08:12:06.8462652Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T08:12:06.8465249Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff
+2026-12-11T08:12:06.8470016Z ##[group]Initializing the repository
+2026-12-11T08:12:06.8471475Z [command]/usr/bin/git init /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff
+2026-12-11T08:12:06.9943750Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T08:12:06.9973201Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T08:12:06.9979169Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T08:12:06.9997303Z hint: call:
+2026-12-11T08:12:07.0013382Z hint:
+2026-12-11T08:12:07.0039871Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T08:12:07.0043521Z hint:
+2026-12-11T08:12:07.0049633Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T08:12:07.0051365Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T08:12:07.0052726Z hint:
+2026-12-11T08:12:07.0053555Z hint: 	git branch -m <name>
+2026-12-11T08:12:07.0054543Z hint:
+2026-12-11T08:12:07.0055693Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T08:12:07.0058315Z Initialized empty Git repository in /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff/.git/
+2026-12-11T08:12:07.0062261Z [command]/usr/bin/git remote add origin https://github.com/cyllor/CyxiaOS-integration-private
+2026-12-11T08:12:07.0065402Z ##[endgroup]
+2026-12-11T08:12:07.0066958Z ##[group]Disabling automatic garbage collection
+2026-12-11T08:12:07.0068269Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T08:12:07.0070938Z ##[endgroup]
+2026-12-11T08:12:07.0072215Z ##[group]Setting up auth
+2026-12-11T08:12:07.0073683Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T08:12:07.0077735Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T08:12:07.0082597Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T08:12:07.0087280Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T08:12:07.0314140Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T08:12:07.0375087Z ##[endgroup]
+2026-12-11T08:12:07.0377038Z ##[group]Fetching the repository
+2026-12-11T08:12:07.0388202Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 11a6248c55827277c263837c96bf3d61148d22aa
+2026-12-11T08:12:07.7629809Z From https://github.com/cyllor/CyxiaOS-integration-private
+2026-12-11T08:12:07.7632514Z  * branch            11a6248c55827277c263837c96bf3d61148d22aa -> FETCH_HEAD
+2026-12-11T08:12:07.7651056Z ##[endgroup]
+2026-12-11T08:12:07.7652963Z ##[group]Determining the checkout info
+2026-12-11T08:12:07.7654932Z ##[endgroup]
+2026-12-11T08:12:07.7656540Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T08:12:07.7711144Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T08:12:07.7756620Z ##[group]Checking out the ref
+2026-12-11T08:12:07.7762123Z [command]/usr/bin/git checkout --progress --force 11a6248c55827277c263837c96bf3d61148d22aa
+2026-12-11T08:12:07.8144981Z Note: switching to '11a6248c55827277c263837c96bf3d61148d22aa'.
+2026-12-11T08:12:07.8147035Z 
+2026-12-11T08:12:07.8148243Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T08:12:07.8152132Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T08:12:07.8154796Z state without impacting any branches by switching back to a branch.
+2026-12-11T08:12:07.8156625Z 
+2026-12-11T08:12:07.8157875Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T08:12:07.8161074Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T08:12:07.8162741Z 
+2026-12-11T08:12:07.8163494Z   git switch -c <new-branch-name>
+2026-12-11T08:12:07.8164883Z 
+2026-12-11T08:12:07.8165860Z Or undo this operation with:
+2026-12-11T08:12:07.8167444Z 
+2026-12-11T08:12:07.8168384Z   git switch -
+2026-12-11T08:12:07.8169839Z 
+2026-12-11T08:12:07.8171925Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T08:12:07.8175712Z 
+2026-12-11T08:12:07.8177822Z HEAD is now at 11a6248 validation: supplement R260 with exact robust exit diagnostics (non-integrable)
+2026-12-11T08:12:07.8184822Z ##[endgroup]
+2026-12-11T08:12:07.8229615Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T08:12:07.8284921Z 11a6248c55827277c263837c96bf3d61148d22aa
+2026-12-11T08:12:07.8302554Z ##[group]Removing auth
+2026-12-11T08:12:07.8305415Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T08:12:07.8351115Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T08:12:07.8622350Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T08:12:07.8660837Z http.https://github.com/.extraheader
+2026-12-11T08:12:07.8672880Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T08:12:07.8724673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T08:12:07.9017293Z ##[endgroup]
+2026-12-11T08:12:07.9439977Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-11T08:12:07.9441633Z with:
+2026-12-11T08:12:07.9442539Z   repository: cyllor/CyxiaOS
+2026-12-11T08:12:07.9443768Z   ref: 68747b257fde136d7cf981f96bde708ee6fd911c
+2026-12-11T08:12:07.9445061Z   path: src
+2026-12-11T08:12:07.9446139Z   persist-credentials: false
+2026-12-11T08:12:07.9539503Z   token: ***
+2026-12-11T08:12:07.9540879Z   ssh-strict: true
+2026-12-11T08:12:07.9542291Z   ssh-user: git
+2026-12-11T08:12:07.9543614Z   clean: true
+2026-12-11T08:12:07.9545063Z   sparse-checkout-cone-mode: true
+2026-12-11T08:12:07.9547014Z   fetch-depth: 1
+2026-12-11T08:12:07.9548401Z   fetch-tags: false
+2026-12-11T08:12:07.9549841Z   show-progress: true
+2026-12-11T08:12:07.9551306Z   lfs: false
+2026-12-11T08:12:07.9552673Z   submodules: false
+2026-12-11T08:12:07.9553937Z   set-safe-directory: true
+2026-12-11T08:12:07.9555000Z env:
+2026-12-11T08:12:07.9555887Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-11T08:12:07.9557306Z   CARGO_TERM_COLOR: never
+2026-12-11T08:12:07.9558407Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T08:12:07.9559515Z ##[endgroup]
+2026-12-11T08:12:08.0616676Z Syncing repository: cyllor/CyxiaOS
+2026-12-11T08:12:08.0626916Z ##[group]Getting Git version info
+2026-12-11T08:12:08.0632521Z Working directory is '/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src'
+2026-12-11T08:12:08.0667942Z [command]/usr/bin/git version
+2026-12-11T08:12:08.0731798Z git version 2.56.1
+2026-12-11T08:12:08.0779529Z ##[endgroup]
+2026-12-11T08:12:08.0800337Z Temporarily overriding HOME='/home/runner/work/_temp/a545dd7b-b300-4628-89ff-4dddab326a42' before making global git config changes
+2026-12-11T08:12:08.0805304Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T08:12:08.0822533Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src
+2026-12-11T08:12:08.0891276Z ##[group]Initializing the repository
+2026-12-11T08:12:08.0928908Z [command]/usr/bin/git init /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src
+2026-12-11T08:12:08.0967907Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T08:12:08.0978094Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T08:12:08.0988600Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T08:12:08.0992697Z hint: call:
+2026-12-11T08:12:08.0994235Z hint:
+2026-12-11T08:12:08.1024689Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T08:12:08.1037249Z hint:
+2026-12-11T08:12:08.1059881Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T08:12:08.1091091Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T08:12:08.1100570Z hint:
+2026-12-11T08:12:08.1123018Z hint: 	git branch -m <name>
+2026-12-11T08:12:08.1160537Z hint:
+2026-12-11T08:12:08.1168044Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T08:12:08.1172315Z Initialized empty Git repository in /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/.git/
+2026-12-11T08:12:08.1178484Z [command]/usr/bin/git remote add origin https://github.com/cyllor/CyxiaOS
+2026-12-11T08:12:08.1183459Z ##[endgroup]
+2026-12-11T08:12:08.1185772Z ##[group]Disabling automatic garbage collection
+2026-12-11T08:12:08.1208774Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T08:12:08.1216451Z ##[endgroup]
+2026-12-11T08:12:08.1218708Z ##[group]Setting up auth
+2026-12-11T08:12:08.1220979Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T08:12:08.1254876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T08:12:08.1651607Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T08:12:08.1810823Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T08:12:08.2367442Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T08:12:08.2424227Z ##[endgroup]
+2026-12-11T08:12:08.2425880Z ##[group]Fetching the repository
+2026-12-11T08:12:08.2437769Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 68747b257fde136d7cf981f96bde708ee6fd911c
+2026-12-11T08:12:12.4368199Z From https://github.com/cyllor/CyxiaOS
+2026-12-11T08:12:12.4369711Z  * branch            68747b257fde136d7cf981f96bde708ee6fd911c -> FETCH_HEAD
+2026-12-11T08:12:12.4383704Z ##[endgroup]
+2026-12-11T08:12:12.4384840Z ##[group]Determining the checkout info
+2026-12-11T08:12:12.4392497Z ##[endgroup]
+2026-12-11T08:12:12.4393297Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T08:12:12.4454444Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T08:12:12.4501187Z ##[group]Checking out the ref
+2026-12-11T08:12:12.4506568Z [command]/usr/bin/git checkout --progress --force 68747b257fde136d7cf981f96bde708ee6fd911c
+2026-12-11T08:12:13.0510911Z Note: switching to '68747b257fde136d7cf981f96bde708ee6fd911c'.
+2026-12-11T08:12:13.0533259Z 
+2026-12-11T08:12:13.0553138Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T08:12:13.0554249Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T08:12:13.0570469Z state without impacting any branches by switching back to a branch.
+2026-12-11T08:12:13.0571645Z 
+2026-12-11T08:12:13.0586849Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T08:12:13.0592961Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T08:12:13.0617757Z 
+2026-12-11T08:12:13.0618248Z   git switch -c <new-branch-name>
+2026-12-11T08:12:13.0623363Z 
+2026-12-11T08:12:13.0625502Z Or undo this operation with:
+2026-12-11T08:12:13.0626580Z 
+2026-12-11T08:12:13.0626985Z   git switch -
+2026-12-11T08:12:13.0627644Z 
+2026-12-11T08:12:13.0628283Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T08:12:13.0628944Z 
+2026-12-11T08:12:13.0629543Z HEAD is now at 68747b2 Merge pull request #305 from cyllor/fix/v0303-host-retirement-coverage-r300
+2026-12-11T08:12:13.0631684Z ##[endgroup]
+2026-12-11T08:12:13.0645030Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T08:12:13.0699912Z 68747b257fde136d7cf981f96bde708ee6fd911c
+2026-12-11T08:12:13.0708090Z ##[group]Removing auth
+2026-12-11T08:12:13.0712586Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T08:12:13.0759653Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T08:12:13.1046818Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T08:12:13.1094848Z http.https://github.com/.extraheader
+2026-12-11T08:12:13.1106361Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T08:12:13.1153933Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T08:12:13.1435422Z ##[endgroup]
+2026-12-11T08:12:13.1594360Z ##[group]Run set -euo pipefail
+2026-12-11T08:12:13.1594827Z [36;1mset -euo pipefail[0m
+2026-12-11T08:12:13.1595097Z [36;1mo=../evidence[0m
+2026-12-11T08:12:13.1595333Z [36;1mmkdir -p "$o"[0m
+2026-12-11T08:12:13.1595707Z [36;1mp=../handoff/candidates/R265-CPU-FUTEX-ROBUST-EXIT-DIAGNOSTICS-01[0m
+2026-12-11T08:12:13.1596738Z [36;1mtest "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 68747b257fde136d7cf981f96bde708ee6fd911c 778a5e7e08992cac0560df27fdf57d7735b6999f)"[0m
+2026-12-11T08:12:13.1597423Z [36;1mgit rev-parse HEAD HEAD^{tree} > "$o/source.txt"[0m
+2026-12-11T08:12:13.1597982Z [36;1mtest "$(git hash-object docs/design/v0.30.3/包清单.json)" = 4af343225e6174daeebd22ea4327a6ec8458a402[0m
+2026-12-11T08:12:13.1598673Z [36;1mtest "$(git hash-object crates/posix/src/futex.rs)" = 37cb403aef003ee9f2ef2cf49c9b60478efd0dda[0m
+2026-12-11T08:12:13.1599320Z [36;1mtest "$(git hash-object crates/posix/src/lib.rs)" = b5e15dcb55b7fe437b11196c862ed6e19135322b[0m
+2026-12-11T08:12:13.1599989Z [36;1mtest "$(git hash-object crates/posix/Cargo.toml)" = 64c6b5c66e2cd8e3427b40222670b6d981000c2c[0m
+2026-12-11T08:12:13.1600567Z [36;1mtest "$(git hash-object Cargo.lock)" = 446b501726f62d157e4c790ec96c7c3908adb448[0m
+2026-12-11T08:12:13.1601165Z [36;1mtest "$(git hash-object "$p/validation-request.json")" = 192aded27c7ac4dc135efe43fe7562f32d443eab[0m
+2026-12-11T08:12:13.1601934Z [36;1mtest "$(git hash-object ../handoff/schema/validation-request-v2.json)" = c772c586adda494ea52cb38de8fc55009ff8d27d[0m
+2026-12-11T08:12:13.1602513Z [36;1mpython3 -B - "$p" <<'PY'[0m
+2026-12-11T08:12:13.1602798Z [36;1mimport ast,json,sys,hashlib[0m
+2026-12-11T08:12:13.1603075Z [36;1mfrom pathlib import Path[0m
+2026-12-11T08:12:13.1603378Z [36;1mfrom jsonschema import Draft202012Validator[0m
+2026-12-11T08:12:13.1603813Z [36;1mp=Path(sys.argv[1]); m=json.loads((p/'validation-request.json').read_text())[0m
+2026-12-11T08:12:13.1604473Z [36;1mDraft202012Validator(json.loads(Path('../handoff/schema/validation-request-v2.json').read_text())).validate(m)[0m
+2026-12-11T08:12:13.1605119Z [36;1massert m['request_id']=='R265-CPU-FUTEX-ROBUST-EXIT-DIAGNOSTICS-01'[0m
+2026-12-11T08:12:13.1605610Z [36;1massert m['checkout_sha']=='70184f3824e7130fca632f3a38eb2eab2a24e643'[0m
+2026-12-11T08:12:13.1606380Z [36;1massert m['source_tree_sha']=='ab947bf29a013f0c42e5daa6f06a9960418cc0c7'[0m
+2026-12-11T08:12:13.1606865Z [36;1massert m['integrable'] is False and m['production_patch'] is None[0m
+2026-12-11T08:12:13.1607498Z [36;1mn='inputs/run_robust_diagnostics.py'[0m
+2026-12-11T08:12:13.1607892Z [36;1mh='b0d699028c27a7731e57b13010b4a96e0834f159dda928c8002b3e4c2dce7055'[0m
+2026-12-11T08:12:13.1608332Z [36;1massert m['inputs']==[dict(path=n,bytes=4096,sha256=h)][0m
+2026-12-11T08:12:13.1608681Z [36;1mf=p/n; raw=f.read_bytes()[0m
+2026-12-11T08:12:13.1609129Z [36;1massert f.is_file() and not f.is_symlink() and len(raw)==4096 and hashlib.sha256(raw).hexdigest()==h[0m
+2026-12-11T08:12:13.1609924Z [36;1mnode=next(n for n in ast.parse(raw).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FIXTURE' for t in n.targets))[0m
+2026-12-11T08:12:13.1610711Z [36;1mPath('../evidence/r265_robust_diagnostics.rs').write_bytes(ast.literal_eval(node.value).encode())[0m
+2026-12-11T08:12:13.1611188Z [36;1mPY[0m
+2026-12-11T08:12:13.1611559Z [36;1mcp "$p/validation-request.json" "$p/inputs/run_robust_diagnostics.py" "$o/"[0m
+2026-12-11T08:12:13.1612069Z [36;1mtest -z "$(git status --porcelain --untracked-files=all)"[0m
+2026-12-11T08:12:13.1612509Z [36;1m([0m
+2026-12-11T08:12:13.1612774Z [36;1m  export GIT_INDEX_FILE="$RUNNER_TEMP/robust-index"[0m
+2026-12-11T08:12:13.1613103Z [36;1m  git read-tree HEAD[0m
+2026-12-11T08:12:13.1613445Z [36;1m  blob="$(git hash-object -w "$o/r265_robust_diagnostics.rs")"[0m
+2026-12-11T08:12:13.1613991Z [36;1m  git update-index --add --cacheinfo 100644,"$blob",crates/posix/tests/r265_robust_diagnostics.rs[0m
+2026-12-11T08:12:13.1614767Z [36;1m  printf 'fixture blob: %s\nfixture tree: %s\n' "$blob" "$(git write-tree)"[0m
+2026-12-11T08:12:13.1615168Z [36;1m) > "$o/fixture-tree.txt"[0m
+2026-12-11T08:12:13.1667652Z shell: /usr/bin/bash -e {0}
+2026-12-11T08:12:13.1667935Z env:
+2026-12-11T08:12:13.1668170Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-11T08:12:13.1668466Z   CARGO_TERM_COLOR: never
+2026-12-11T08:12:13.1668729Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T08:12:13.1668978Z ##[endgroup]
+2026-12-11T08:12:13.4010656Z ##[group]Run set -euo pipefail
+2026-12-11T08:12:13.4011027Z [36;1mset -euo pipefail[0m
+2026-12-11T08:12:13.4011515Z [36;1mrustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu[0m
+2026-12-11T08:12:13.4012027Z [36;1mrustc -Vv > ../evidence/rustc.txt[0m
+2026-12-11T08:12:13.4012329Z [36;1mcargo -V > ../evidence/cargo.txt[0m
+2026-12-11T08:12:13.4012612Z [36;1mcargo fetch --locked[0m
+2026-12-11T08:12:13.4061194Z shell: /usr/bin/bash -e {0}
+2026-12-11T08:12:13.4061453Z env:
+2026-12-11T08:12:13.4061668Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-11T08:12:13.4061914Z   CARGO_TERM_COLOR: never
+2026-12-11T08:12:13.4062164Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T08:12:13.4062411Z ##[endgroup]
+2026-12-11T08:12:13.4450874Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+2026-12-11T08:12:13.7101119Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+2026-12-11T08:12:13.7102078Z info: downloading 3 components
+2026-12-11T08:12:22.8475071Z 
+2026-12-11T08:12:22.8559929Z   1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-11T08:12:22.8560972Z 
+2026-12-11T08:12:22.9318062Z     Updating crates.io index
+2026-12-11T08:12:23.3151357Z  Downloading crates ...
+2026-12-11T08:12:23.3929142Z   Downloaded block-buffer v0.10.4
+2026-12-11T08:12:23.4067989Z   Downloaded crypto-common v0.1.7
+2026-12-11T08:12:23.4086162Z   Downloaded cpufeatures v0.2.17
+2026-12-11T08:12:23.4103178Z   Downloaded digest v0.10.7
+2026-12-11T08:12:23.4144692Z   Downloaded version_check v0.9.5
+2026-12-11T08:12:23.4159170Z   Downloaded generic-array v0.14.7
+2026-12-11T08:12:23.4214994Z   Downloaded sha2 v0.10.9
+2026-12-11T08:12:23.4244801Z   Downloaded managed v0.8.0
+2026-12-11T08:12:23.4280919Z   Downloaded zeroize v1.9.2
+2026-12-11T08:12:23.4390994Z   Downloaded cfg-if v1.0.5
+2026-12-11T08:12:23.4407799Z   Downloaded curve25519-dalek-derive v0.1.1
+2026-12-11T08:12:23.4424572Z   Downloaded signature v2.2.0
+2026-12-11T08:12:23.4442164Z   Downloaded windows-targets v0.52.6
+2026-12-11T08:12:23.4453541Z   Downloaded untrusted v0.9.0
+2026-12-11T08:12:23.4472860Z   Downloaded rustc_version v0.4.1
+2026-12-11T08:12:23.4496921Z   Downloaded subtle v2.6.1
+2026-12-11T08:12:23.4543116Z   Downloaded stable_deref_trait v1.2.1
+2026-12-11T08:12:23.4577132Z   Downloaded hash32 v0.3.1
+2026-12-11T08:12:23.4595229Z   Downloaded wasi v0.11.1+wasi-snapshot-preview1
+2026-12-11T08:12:23.4617388Z   Downloaded shlex v2.0.1
+2026-12-11T08:12:23.4634152Z   Downloaded bitflags v1.3.2
+2026-12-11T08:12:23.4675379Z   Downloaded byteorder v1.5.0
+2026-12-11T08:12:23.4693875Z   Downloaded ed25519 v2.2.3
+2026-12-11T08:12:23.4714277Z   Downloaded quote v1.0.47
+2026-12-11T08:12:23.4751163Z   Downloaded find-msvc-tools v0.1.15
+2026-12-11T08:12:23.4777911Z   Downloaded getrandom v0.2.17
+2026-12-11T08:12:23.4818643Z   Downloaded once_cell v1.21.4
+2026-12-11T08:12:23.4855595Z   Downloaded rustls-webpki v0.103.17
+2026-12-11T08:12:23.4904445Z   Downloaded proc-macro2 v1.0.107
+2026-12-11T08:12:23.4948440Z   Downloaded ed25519-dalek v2.2.0
+2026-12-11T08:12:23.4988401Z   Downloaded typenum v1.20.1
+2026-12-11T08:12:23.5032786Z   Downloaded cc v1.11.3
+2026-12-11T08:12:23.5082682Z   Downloaded heapless v0.9.4
+2026-12-11T08:12:23.5144986Z   Downloaded rustls-pki-types v1.16.0
+2026-12-11T08:12:23.5178795Z   Downloaded unicode-ident v1.0.27
+2026-12-11T08:12:23.5215316Z   Downloaded semver v1.0.28
+2026-12-11T08:12:23.5265779Z   Downloaded syn v2.0.119
+2026-12-11T08:12:23.5383577Z   Downloaded curve25519-dalek v4.1.3
+2026-12-11T08:12:23.5481118Z   Downloaded smoltcp v0.14.0
+2026-12-11T08:12:23.5622516Z   Downloaded rustls v0.23.45
+2026-12-11T08:12:23.5747364Z   Downloaded windows_aarch64_gnullvm v0.52.6
+2026-12-11T08:12:23.5836638Z   Downloaded windows_x86_64_gnullvm v0.52.6
+2026-12-11T08:12:23.5922264Z   Downloaded windows_i686_gnullvm v0.52.6
+2026-12-11T08:12:23.6012240Z   Downloaded fiat-crypto v0.2.9
+2026-12-11T08:12:23.6139551Z   Downloaded windows_aarch64_msvc v0.52.6
+2026-12-11T08:12:23.6268045Z   Downloaded libc v0.2.191
+2026-12-11T08:12:23.6765695Z   Downloaded windows_x86_64_msvc v0.52.6
+2026-12-11T08:12:23.6891840Z   Downloaded windows_x86_64_gnu v0.52.6
+2026-12-11T08:12:23.7089955Z   Downloaded windows_i686_gnu v0.52.6
+2026-12-11T08:12:23.7298667Z   Downloaded windows_i686_msvc v0.52.6
+2026-12-11T08:12:23.7465383Z   Downloaded windows-sys v0.52.0
+2026-12-11T08:12:23.8338891Z ##[group]Run set -euo pipefail
+2026-12-11T08:12:23.8339264Z [36;1mset -euo pipefail[0m
+2026-12-11T08:12:23.8339504Z [36;1mo=../evidence[0m
+2026-12-11T08:12:23.8339810Z [36;1mexport CARGO_TARGET_DIR="$RUNNER_TEMP/robust-target"[0m
+2026-12-11T08:12:23.8340855Z [36;1msed -e "s/70184f3824e7130fca632f3a38eb2eab2a24e643/68747b257fde136d7cf981f96bde708ee6fd911c/g" -e "s/ab947bf29a013f0c42e5daa6f06a9960418cc0c7/778a5e7e08992cac0560df27fdf57d7735b6999f/g" "$o/run_robust_diagnostics.py" > "$o/rebound.py"[0m
+2026-12-11T08:12:23.8341847Z [36;1msha256sum "$o/rebound.py" > "$o/rebound.sha256"[0m
+2026-12-11T08:12:23.8342168Z [36;1mset +e[0m
+2026-12-11T08:12:23.8342548Z [36;1mtimeout --kill-after=5s 600 python3 -B "$o/rebound.py" > "$o/diagnostics.log" 2>&1[0m
+2026-12-11T08:12:23.8342975Z [36;1mrc=$?[0m
+2026-12-11T08:12:23.8343172Z [36;1mset -e[0m
+2026-12-11T08:12:23.8343413Z [36;1mprintf '%s\n' "$rc" > "$o/diagnostics.exit"[0m
+2026-12-11T08:12:23.8343751Z [36;1mcat "$o/diagnostics.log"[0m
+2026-12-11T08:12:23.8344079Z [36;1mgit rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"[0m
+2026-12-11T08:12:23.8344420Z [36;1mgit diff --exit-code[0m
+2026-12-11T08:12:23.8344743Z [36;1mtest -z "$(git status --porcelain --untracked-files=all)"[0m
+2026-12-11T08:12:23.8345183Z [36;1m(cd "$o"; sha256sum *.log *.exit *.txt *.rs *.py *.json > results.sha256)[0m
+2026-12-11T08:12:23.8345539Z [36;1mexit "$rc"[0m
+2026-12-11T08:12:23.8399508Z shell: /usr/bin/bash -e {0}
+2026-12-11T08:12:23.8399769Z env:
+2026-12-11T08:12:23.8399979Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-11T08:12:23.8400227Z   CARGO_TERM_COLOR: never
+2026-12-11T08:12:23.8400488Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T08:12:23.8400935Z ##[endgroup]
+2026-12-11T08:12:48.3633490Z fixture sha256: cc53c4b18c16ee3b6e52f38de7243ab610055940f0df202fc5e1d1f2075b5352
+2026-12-11T08:12:48.3638012Z argv: ['cargo', 'test', '--locked', '--offline', '-p', 'cyxia-posix', '--features', 'futex-candidate', '--test', 'r265_robust_diagnostics', '--', '--nocapture', '--test-threads=1']
+2026-12-11T08:12:48.3639488Z    Compiling version_check v0.9.5
+2026-12-11T08:12:48.3640106Z    Compiling typenum v1.20.1
+2026-12-11T08:12:48.3640711Z    Compiling generic-array v0.14.7
+2026-12-11T08:12:48.3641313Z    Compiling proc-macro2 v1.0.107
+2026-12-11T08:12:48.3642043Z    Compiling unicode-ident v1.0.27
+2026-12-11T08:12:48.3642650Z    Compiling quote v1.0.47
+2026-12-11T08:12:48.3643204Z    Compiling semver v1.0.28
+2026-12-11T08:12:48.3643776Z    Compiling rustc_version v0.4.1
+2026-12-11T08:12:48.3644374Z    Compiling crypto-common v0.1.7
+2026-12-11T08:12:48.3644965Z    Compiling block-buffer v0.10.4
+2026-12-11T08:12:48.3645545Z    Compiling curve25519-dalek v4.1.3
+2026-12-11T08:12:48.3646335Z    Compiling syn v2.0.119
+2026-12-11T08:12:48.3646877Z    Compiling digest v0.10.7
+2026-12-11T08:12:48.3647424Z    Compiling cfg-if v1.0.5
+2026-12-11T08:12:48.3647978Z    Compiling cpufeatures v0.2.17
+2026-12-11T08:12:48.3649134Z    Compiling cyxia-contracts v0.1.0 (/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/contracts)
+2026-12-11T08:12:48.3650315Z    Compiling signature v2.2.0
+2026-12-11T08:12:48.3650884Z    Compiling subtle v2.6.1
+2026-12-11T08:12:48.3651429Z    Compiling ed25519 v2.2.3
+2026-12-11T08:12:48.3651997Z    Compiling sha2 v0.10.9
+2026-12-11T08:12:48.3653058Z    Compiling cyxia-ai-fs v0.1.0 (/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/ai-fs)
+2026-12-11T08:12:48.3654205Z    Compiling curve25519-dalek-derive v0.1.1
+2026-12-11T08:12:48.3654837Z    Compiling zeroize v1.9.2
+2026-12-11T08:12:48.3656209Z    Compiling cyxia-control-model v0.1.0 (/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/control-model)
+2026-12-11T08:12:48.3657495Z    Compiling ed25519-dalek v2.2.0
+2026-12-11T08:12:48.3658663Z    Compiling cyxia-kernel-core v0.1.0 (/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/kernel-core)
+2026-12-11T08:12:48.3663157Z    Compiling cyxia-posix v0.1.0 (/home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src/crates/posix)
+2026-12-11T08:12:48.3664743Z     Finished `test` profile [optimized + debuginfo] target(s) in 24.36s
+2026-12-11T08:12:48.3666487Z      Running tests/r265_robust_diagnostics.rs (/home/runner/work/_temp/robust-target/debug/deps/r265_robust_diagnostics-a9404cb2fb8b68ea)
+2026-12-11T08:12:48.3667563Z 
+2026-12-11T08:12:48.3667881Z running 2 tests
+2026-12-11T08:12:48.3668832Z test characterize_bad_robust_pending_exit_and_retry ... first=Err(Fault) cpu=Ok(0) tid_word=Ok(10) parked_b=1 parked_c=1
+2026-12-11T08:12:48.3670378Z second=Ok(ExitReport { robust_processed: 0, robust_woken: 0, tid_cleared: true, waiters_completed: 1 }) cpu=Err(Srch) tid_word=Ok(0)
+2026-12-11T08:12:48.3671467Z ok
+2026-12-11T08:12:48.3672887Z test robust_owner_death_reports_matching_waitv_index ... report=ExitReport { robust_processed: 1, robust_woken: 1, tid_cleared: false, waiters_completed: 0 } completion=Completion { cause: OwnerDied, waitv_index: 0 }
+2026-12-11T08:12:48.3674344Z 
+2026-12-11T08:12:48.3675142Z thread 'robust_owner_death_reports_matching_waitv_index' (2959) panicked at crates/posix/tests/r265_robust_diagnostics.rs:22:5:
+2026-12-11T08:12:48.3676481Z assertion `left == right` failed
+2026-12-11T08:12:48.3677050Z   left: 0
+2026-12-11T08:12:48.3677500Z  right: 1
+2026-12-11T08:12:48.3678168Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-11T08:12:48.3678952Z FAILED
+2026-12-11T08:12:48.3679301Z 
+2026-12-11T08:12:48.3679597Z failures:
+2026-12-11T08:12:48.3679942Z 
+2026-12-11T08:12:48.3680240Z failures:
+2026-12-11T08:12:48.3680774Z     robust_owner_death_reports_matching_waitv_index
+2026-12-11T08:12:48.3681605Z 
+2026-12-11T08:12:48.3682230Z test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-11T08:12:48.3682987Z 
+2026-12-11T08:12:48.3683544Z error: test failed, to rerun pass `-p cyxia-posix --test r265_robust_diagnostics`
+2026-12-11T08:12:48.4098675Z ##[error]Process completed with exit code 101.
+2026-12-11T08:12:48.4206746Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-11T08:12:48.4207234Z with:
+2026-12-11T08:12:48.4207440Z   name: r302-robust-exit
+2026-12-11T08:12:48.4207696Z   path: evidence/
+2026-12-11T08:12:48.4207904Z   retention-days: 90
+2026-12-11T08:12:48.4208125Z   if-no-files-found: warn
+2026-12-11T08:12:48.4208347Z   compression-level: 6
+2026-12-11T08:12:48.4208562Z   overwrite: false
+2026-12-11T08:12:48.4208774Z   include-hidden-files: false
+2026-12-11T08:12:48.4209011Z env:
+2026-12-11T08:12:48.4209200Z   RUSTUP_TOOLCHAIN: 1.95.0
+2026-12-11T08:12:48.4209433Z   CARGO_TERM_COLOR: never
+2026-12-11T08:12:48.4209671Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T08:12:48.4209903Z ##[endgroup]
+2026-12-11T08:12:48.5962959Z (node:3002) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T08:12:48.5964380Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T08:12:48.6387005Z With the provided path, there will be 13 files uploaded
+2026-12-11T08:12:48.6426339Z Artifact name is valid!
+2026-12-11T08:12:48.6426965Z Root directory input is valid!
+2026-12-11T08:12:48.9980005Z Beginning upload of artifact content to blob storage
+2026-12-11T08:12:49.0394303Z (node:3002) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T08:12:49.2383320Z Uploaded bytes 8913
+2026-12-11T08:12:49.2955447Z Finished uploading artifact content to blob storage!
+2026-12-11T08:12:49.2957152Z SHA256 digest of uploaded artifact zip is bacfa56582e3fe3a39de5c9a33f1a1b9cd756fbaa4aace38fb2fe0b95bf2a40c
+2026-12-11T08:12:49.2958318Z Finalizing artifact upload
+2026-12-11T08:12:49.6626998Z Artifact r302-robust-exit.zip successfully finalized. Artifact ID 16499511962
+2026-12-11T08:12:49.6628399Z Artifact r302-robust-exit has been successfully uploaded! Final size is 8913 bytes. Artifact ID is 16499511962
+2026-12-11T08:12:49.6635238Z Artifact download URL: https://github.com/cyllor/CyxiaOS-integration-private/actions/runs/48742700700/artifacts/16499511962
+2026-12-11T08:12:49.6872523Z Post job cleanup.
+2026-12-11T08:12:49.7884988Z [command]/usr/bin/git version
+2026-12-11T08:12:49.7957102Z git version 2.56.1
+2026-12-11T08:12:49.8002154Z Temporarily overriding HOME='/home/runner/work/_temp/3019566e-531c-4e03-b5a2-7ad1639c5696' before making global git config changes
+2026-12-11T08:12:49.8005433Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T08:12:49.8009030Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/src
+2026-12-11T08:12:49.8096401Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T08:12:49.8157183Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T08:12:49.8611034Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T08:12:49.8687129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T08:12:49.9344894Z Post job cleanup.
+2026-12-11T08:12:50.0816800Z [command]/usr/bin/git version
+2026-12-11T08:12:50.0896585Z git version 2.56.1
+2026-12-11T08:12:50.1006605Z Temporarily overriding HOME='/home/runner/work/_temp/fbcbc145-8ea9-482d-b9ba-312a63a4bf53' before making global git config changes
+2026-12-11T08:12:50.1030032Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T08:12:50.1080228Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CyxiaOS-integration-private/CyxiaOS-integration-private/handoff
+2026-12-11T08:12:50.1117431Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T08:12:50.1119687Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T08:12:50.1872973Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T08:12:50.1997633Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T08:12:50.2983248Z Cleaning up orphan processes
+2026-12-11T08:12:50.3478352Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

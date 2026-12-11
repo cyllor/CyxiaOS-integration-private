@@ -1,0 +1,150 @@
+{
+  "package_id": "R301-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+  "task_id": "Automation_c08a1f7cf6ac81919737534f13fc72cd",
+  "run_id": null,
+  "proof_class": "HOST_TEST",
+  "base_sha": "68747b257fde136d7cf981f96bde708ee6fd911c",
+  "base_tree": "778a5e7e08992cac0560df27fdf57d7735b6999f",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": "F02 task generation/exit/wake, F03 mapping generation and LAC proposal §8.4 / LA-T05 (Proposed)",
+  "ledger_commit": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+  "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+  "main_tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+  "activation_ci": [
+    48732960850,
+    48740845341,
+    48743059812
+  ],
+  "preimages": {
+    "crates/posix/src/futex.rs": "37cb403aef003ee9f2ef2cf49c9b60478efd0dda",
+    "crates/posix/src/lib.rs": "b5e15dcb55b7fe437b11196c862ed6e19135322b",
+    "crates/posix/Cargo.toml": "64c6b5c66e2cd8e3427b40222670b6d981000c2c",
+    "Cargo.lock": "446b501726f62d157e4c790ec96c7c3908adb448"
+  },
+  "authority": [
+    "Existing feature-gated FutexDomain internal mapping and waiter/exit custody only; no native scheduler authority"
+  ],
+  "dependencies": [],
+  "red": {
+    "run": 48742700700,
+    "attempt": 1,
+    "validation_workflow_sha": "7098ac3fc2c1d5250fd35b1de7e9578f6a9c5e92",
+    "base": "68747b257fde136d7cf981f96bde708ee6fd911c",
+    "tree": "778a5e7e08992cac0560df27fdf57d7735b6999f",
+    "jobs": [
+      {
+        "job": 149838594105,
+        "step": 6,
+        "artifact": 16499464159,
+        "bytes": 9458,
+        "sha256": "903736d8bc5ca0961509c59e3843e0dd04f6447ce808e5cd0dd619c467726d86",
+        "tree": "1a70c09fe94bcd339a1a82f1e405b44e61bdfd6d",
+        "counts": "29 library PASS; 2 diagnostic FAIL",
+        "cargo_exit": 101,
+        "job_step_exit": 1,
+        "log": {
+          "path": "evidence/R301-CPU-V303-FUTEX-EXIT-CUSTODY-01/job-149838594105.log",
+          "bytes": 46828,
+          "sha256": "242562b8418011da4a4690e62a0eee7965f3b36c32f5a181232785c3d721e47d"
+        },
+        "url": "https://github.com/cyllor/CyxiaOS-integration-private/actions/runs/48742700700/job/149838594105"
+      },
+      {
+        "job": 149838594019,
+        "step": 6,
+        "artifact": 16499511962,
+        "bytes": 8913,
+        "sha256": "bacfa56582e3fe3a39de5c9a33f1a1b9cd756fbaa4aace38fb2fe0b95bf2a40c",
+        "tree": "4d7a841406002656d88544228ed0dee74808f995",
+        "counts": "1 characterization PASS; 1 diagnostic FAIL",
+        "cargo_exit": 101,
+        "job_step_exit": 101,
+        "log": {
+          "path": "evidence/R301-CPU-V303-FUTEX-EXIT-CUSTODY-01/job-149838594019.log",
+          "bytes": 38496,
+          "sha256": "b57370edf6ab2f7c583957c859f67b8e451a987d7d2faab95b1eceaff84d153d"
+        },
+        "url": "https://github.com/cyllor/CyxiaOS-integration-private/actions/runs/48742700700/job/149838594019"
+      },
+      {
+        "job": 149838593564,
+        "step": 5,
+        "artifact": 16499018776,
+        "bytes": 12424,
+        "sha256": "1e39b4d3802f09c89c9fc891a55971e901b80a4365b74c3790086aada032de8c",
+        "tree": "1f7505ea36d1971246db4b7ed01c4325ebca1876",
+        "counts": "4 diagnostic FAIL",
+        "cargo_exit": 101,
+        "job_step_exit": 1,
+        "log": {
+          "path": "evidence/R301-CPU-V303-FUTEX-EXIT-CUSTODY-01/job-149838593564.log",
+          "bytes": 44116,
+          "sha256": "e7687c07fb96b7ff0dbc7f1f99a41ab9b14873fcfd5ed698e1a7d9248244e05c"
+        },
+        "url": "https://github.com/cyllor/CyxiaOS-integration-private/actions/runs/48742700700/job/149838593564"
+      }
+    ],
+    "counts": {
+      "old_tests_pass": 29,
+      "original_diagnostic_fail": 7,
+      "characterization_pass": 1
+    }
+  },
+  "candidate": {
+    "source_head_sha": null,
+    "base_sha": "68747b257fde136d7cf981f96bde708ee6fd911c",
+    "derived_tree": "cc8b3efc55001f49470cded17540c762b94397e3",
+    "new_blob": "63367ddbbeb2d74edb9f1215e8010cdd94fbaab3",
+    "patch_bytes": 20640,
+    "patch_sha256": "8bf7fbb395c732515b5365e5a6f54808b2430d4eb1f9c7d08f35dd704a9251be",
+    "added_tests": 8,
+    "expected_library_tests": 37,
+    "fixture_overlays": {
+      "r260": "38960fd657b235b630e1652d33594fff31536e5c",
+      "r265": "a522c6c93a5da0d87858607434870c08c6c8a871",
+      "r286": "0a6ce6a6a3761264018e0071e3bc96cc3f5fd8b7"
+    },
+    "tests": [
+      {
+        "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --features futex-candidate --lib futex::tests:: -- --test-threads=1",
+        "exit_code": null,
+        "source_tree_sha": "cc8b3efc55001f49470cded17540c762b94397e3",
+        "result": "NOT_RUN"
+      },
+      {
+        "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --features futex-candidate --test r260_futex_diagnostics -- --nocapture --test-threads=1",
+        "exit_code": null,
+        "source_tree_sha": "38960fd657b235b630e1652d33594fff31536e5c",
+        "result": "NOT_RUN"
+      },
+      {
+        "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --features futex-candidate --test r265_robust_diagnostics -- --nocapture --test-threads=1",
+        "exit_code": null,
+        "source_tree_sha": "a522c6c93a5da0d87858607434870c08c6c8a871",
+        "result": "NOT_RUN"
+      },
+      {
+        "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --features futex-candidate --test r286_futex_exit_binding -- --nocapture --test-threads=1",
+        "exit_code": null,
+        "source_tree_sha": "0a6ce6a6a3761264018e0071e3bc96cc3f5fd8b7",
+        "result": "NOT_RUN"
+      }
+    ],
+    "actual_green": "NOT_RUN",
+    "native_guest": "NOT_RUN"
+  },
+  "fixture_source": {
+    "commit": "b4085db32af720dfea327a6581867bde58837c0f",
+    "root": "candidates/R301-CPU-V303-FUTEX-EXACT-BASE-RED-01/inputs/"
+  },
+  "policy": [
+    "Use key plus original slot/generation. Unresolved registrations retain an explicit unbound marker and never acquire a later mapping.",
+    "For this bounded candidate only, a proven retired/unresolved binding reports Fault once and is terminal for that binding; later obligations and accumulated successes stay in the original thread until retry. Unknown external mapping/stop is not treated as retired. No new ABI or native hook.",
+    "Freeze exit registration/new waits after the first exit attempt; allow migration of the same retained thread. Duplicate pending/list binding is processed once. Stale clear_tid is best-effort and does not touch a replacement.",
+    "Characterization is not frozen Linux semantics. Historical fixtures must be rerun unchanged and separately classified; 7 original safety assertions and 37 inline tests expected PASS. All actual results remain NOT_RUN until coordinator executes."
+  ],
+  "remaining": [
+    "No Rust compilation/test of candidate yet; no native integration, no physical stop proof, no LA-T05/G0-G5 elevation.",
+    "Main must verify patched checkout and overlay trees, run original diagnostics unchanged, retain all raw logs and enforce exact test counts. Any new ABI/recovery ownership contract requires separate approval."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 4,
+  "package_id": "R301-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "68747b257fde136d7cf981f96bde708ee6fd911c",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "target_branch": "work/v0303-unified-integration",
+  "files": [
+    "crates/posix/src/futex.rs"
+  ],
+  "patch_sha256": "8bf7fbb395c732515b5365e5a6f54808b2430d4eb1f9c7d08f35dd704a9251be",
+  "evidence_sha256": "352c564d74c09e7ce3d2a2f9fd549c67886adebe81565bc5e5cb028da5a90969",
+  "tests": [
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --features futex-candidate --lib futex::tests:: -- --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "cc8b3efc55001f49470cded17540c762b94397e3",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --features futex-candidate --test r260_futex_diagnostics -- --nocapture --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "38960fd657b235b630e1652d33594fff31536e5c",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --features futex-candidate --test r265_robust_diagnostics -- --nocapture --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "a522c6c93a5da0d87858607434870c08c6c8a871",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --features futex-candidate --test r286_futex_exit_binding -- --nocapture --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "0a6ce6a6a3761264018e0071e3bc96cc3f5fd8b7",
+      "result": "NOT_RUN"
+    }
+  ]
+}
