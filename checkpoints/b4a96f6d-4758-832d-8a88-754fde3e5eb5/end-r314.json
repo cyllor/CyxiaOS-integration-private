@@ -1,0 +1,126 @@
+{
+  "round": "R314",
+  "date": "2026-12-11",
+  "run_id": "b4a96f6d-4758-832d-8a88-754fde3e5eb5",
+  "prior_checkpoint": {
+    "commit": "c3071207322c9cd4f7afe4059f39424c8be06ba9",
+    "blob": "705f4e2cf52d312dcd9b6c273935895b37b6ec17",
+    "readback": true
+  },
+  "source_start": {
+    "head": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+    "tree": "8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978"
+  },
+  "source_end": {
+    "head": "528f537a1755703708734a7b108d0bd4a7314be3",
+    "tree": "b00a2ce76b21767e8c0caaa7f6beff612df408f0"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "revision": "browser-lac-candidate-integration-r2"
+  },
+  "pr310": {
+    "head": "99c38b4376453946b2051dfffba2072e84fad6ea",
+    "test_commit": "ae7565ca155257252ffb7425de53550a757422d5",
+    "test_tree": "b00a2ce76b21767e8c0caaa7f6beff612df408f0",
+    "merge": "528f537a1755703708734a7b108d0bd4a7314be3",
+    "run": 48853370497,
+    "attempt": 1,
+    "jobs": [
+      150224538336,
+      150224538987,
+      150224539015,
+      150226263155
+    ],
+    "conclusion": "success",
+    "raw_log_chars": [
+      61930,
+      846786,
+      472584,
+      855642
+    ],
+    "artifacts": [
+      {
+        "id": 16560106383,
+        "sha256": "43787c8d6331c0230e100a0d165e066f5015d322da0e15324494d2a94346ed91"
+      },
+      {
+        "id": 16560006489,
+        "sha256": "d1c1330aa3d394f0f8fd8c6ae82d22465b408d099bcf3b2728bfb334ae9d7788"
+      },
+      {
+        "id": 16558773641,
+        "sha256": "c629172f5814884a60528dc66c919b9f36488740b4a0f89524c9876af7f2e2f5"
+      },
+      {
+        "id": 16557829796,
+        "sha256": "fca7ae63b828e5a74a09100886cd31ffa237911896b9fada074e90a2ab4a1904"
+      }
+    ],
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db",
+    "packages": 100,
+    "edges": 74,
+    "preimages": "8/8 match; only ledger changed in merge",
+    "candidate_schema": "89cc8a9acad9a5d8a75c95b41e6387de2e602cc1",
+    "postmerge_run": 48863125403,
+    "postmerge_status": "in_progress; native-builds success; host, app-net, reference pending final result",
+    "activation": "PENDING_POSTMERGE_CI; no new implementation permission yet"
+  },
+  "ipc": {
+    "request": "R312-IPC-RECLAIM-ERROR-PREFIX-01",
+    "request_commit": "259cf15227ac17cf52940b5f06b1b0c4f92dc84f",
+    "request_tree": "2a7a6e8665a1f0b26c296189fb560c317e55a253",
+    "request_blob": "4dd28672e7cc24fa02f908d6af8e451eb4861628",
+    "request_bytes": 7376,
+    "request_sha256": "84f555c8d6e2fbdfe5c8f7279628c34ba28120aba4a0f0e5f232a9be624d0952",
+    "schema_blob": "bca8176320527ead5ecaac434df77e146c8490d6",
+    "workflow_commit": "8da6f5f2367f62646c791f4a9e446dca112b8547",
+    "workflow_blob": "9ac98b702c66241588ece2a809f7438c70795517",
+    "workflow_tree": "0131d8220ecb00fcf689663d9db84a9a4eb51fa6",
+    "run": 48863302689,
+    "attempt": 1,
+    "job": 150259772021,
+    "step": 6,
+    "source_blob": "2a0b36a7e1b63c020c7f97167fb50952180d5208",
+    "source_unchanged_after_merge": true,
+    "compile_exit": 0,
+    "diagnostic_exit": 1,
+    "cases": 9,
+    "positive": 1,
+    "early_return_observations": 8,
+    "artifact": 16563741829,
+    "artifact_sha256": "fc7fe96536f8eadadcf82c7a6a8919255b7d832b768424da011cbda49865f651",
+    "classification": "AUXILIARY only; actual backend reachability, per-object retained custody and durable receipts NOT_RUN. Do not blindly continue suffix or retry all."
+  },
+  "counts": {
+    "l1": 1,
+    "l2": 0,
+    "l3": 0,
+    "specialists_queried": 14,
+    "private_runs_new": 1,
+    "raw_archives_verified": 5,
+    "zip_members_verified": 479,
+    "host_workspace_pass": 3392,
+    "host_workspace_fail": 0,
+    "host_workspace_ignored": 1,
+    "new_guest_independent": 0
+  },
+  "limitations": [
+    "Detailed branch protection API 403; ruleset reads succeeded, no settings changed",
+    "No separate START checkpoint",
+    "Some specialist results truncated; all candidate bytes, oldest queue age, complete Word semantics and remaining rebinds not closed",
+    "No product implementation patch this round; not a native IPC failure",
+    "Premerge CI raw logs and archive hashes/CRC checked; not all underlying Guest binary traces independently replayed"
+  ],
+  "next": [
+    "Consume PR310 postmerge run; recheck eight preimages, dependency and owner before activation",
+    "IPC: trace actual release callers and per-backend pre/post-effect outcomes; retain exact receipt/remaining obligation, avoid double release; coordinate D05 contract before any product patch",
+    "PR304/308 new base, original failures retained; #250/#274 outstanding native evidence"
+  ]
+}
