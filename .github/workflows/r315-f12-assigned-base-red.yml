@@ -1,0 +1,89 @@
+name: R315 F12 exact assigned base diagnostic
+on:
+  push:
+    branches: ['validation/r315-f12-assigned-base-red']
+permissions:
+  contents: read
+jobs:
+  root-headroom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5ac2af9095e4808f80d3465bf6bba888116517ab
+          path: request
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e4bf2086d6082636ba5f52cb5cf32a17830fc06a
+          path: source
+          persist-credentials: false
+      - name: Validate immutable request and exact bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C request rev-parse HEAD)" = 5ac2af9095e4808f80d3465bf6bba888116517ab
+          test "$(git -C request hash-object schema/validation-request-v3.json)" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git -C request hash-object candidates/R313-F12-V303-ROOT-BASE-RED-01/validation-request.json)" = 20686474d01e7812e36348fa3fbe84af79d07ec6
+          python3 -B - <<'PY'
+          import hashlib,json,pathlib,shutil
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path('request')
+          p=root/'candidates/R313-F12-V303-ROOT-BASE-RED-01'
+          def strict(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate JSON key')
+                  d[k]=v
+              return d
+          r=json.loads((p/'validation-request.json').read_bytes(), object_pairs_hook=strict)
+          s=json.loads((root/'schema/validation-request-v3.json').read_bytes(), object_pairs_hook=strict)
+          Draft202012Validator.check_schema(s)
+          Draft202012Validator(s).validate(r)
+          assert r['request_id']=='R313-F12-V303-ROOT-BASE-RED-01'
+          assert r['related_package']=='R312-F12-V303-ROOT-HEADROOM-01'
+          assert r['checkout_sha']=='e4bf2086d6082636ba5f52cb5cf32a17830fc06a'
+          assert r['source_tree_sha']=='8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978'
+          expected={'inputs/fixture.patch':(2593,'d6c6bbd07bfae8c1ab5b6ca5e15bb330a2ce4aca6f0a018763ccb7f29a80063c'),'inputs/fixture.rs':(2132,'cde3b39c577005ec60f7a0b70185c97899c269c60f81a212cfec69872d0f737a'),'inputs/run-red.sh':(3129,'b1e78a3e02fcfa25455e8bb545e2e328f84f6fe468b40bc92efe3db830e55449')}
+          assert len(r['inputs'])==len(expected)
+          assert {i['path']:(i['bytes'],i['sha256']) for i in r['inputs']}==expected
+          for n,(size,digest) in expected.items():
+              f=p/n
+              assert not f.is_symlink() and f.is_file()
+              b=f.read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+          for f in [p/'validation-request.json',root/'schema/validation-request-v3.json',p/'inputs/run-red.sh']:
+              shutil.copyfile(f,pathlib.Path('evidence')/f.name)
+          print('schema and three exact input hashes PASS')
+          PY
+      - name: Install pinned Rust and fetch locked dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          cargo +1.95.0 fetch --locked
+      - name: Run the two original assertions on assigned base
+        working-directory: source
+        shell: bash
+        run: |
+          export F12_INPUT_DIR="$GITHUB_WORKSPACE/request/candidates/R313-F12-V303-ROOT-BASE-RED-01/inputs"
+          export F12_OUTPUT_DIR="$GITHUB_WORKSPACE/evidence"
+          timeout --kill-after=5s 1800 bash "$F12_INPUT_DIR/run-red.sh"
+      - name: Confirm cleanup and archive identity
+        if: always()
+        working-directory: source
+        run: |
+          git rev-parse HEAD HEAD^{tree} > ../evidence/source-after.txt
+          git status --porcelain --untracked-files=all > ../evidence/status-after.txt
+          test ! -s ../evidence/status-after.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r315-f12-exact-assigned-base-evidence
+          path: |
+            evidence/
+            !evidence/target/**
+          if-no-files-found: error
