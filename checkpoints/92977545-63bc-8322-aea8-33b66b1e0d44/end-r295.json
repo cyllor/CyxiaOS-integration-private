@@ -1,0 +1,140 @@
+{
+  "round": "R295",
+  "date": "2026-12-11",
+  "stage": "END_BOUNDED_WITH_CI_IN_FLIGHT",
+  "previous_checkpoint": "6f347d316315142967230e44b9cb9ed5d3ae5f68",
+  "start_checkpoint": "6e88663ed1ee0d95d2b1c63af61d9f58a682fde4",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "ledger_packages": 98,
+    "ledger_dependencies": 73
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "specialists": {
+    "read": 14,
+    "enabled_total": 15,
+    "complete_new_handoff_confirmed": 0,
+    "limitation": "Some report text truncated; queue and age not exhaustively verified."
+  },
+  "new_experiment": {
+    "branch": "validation/r295-x86-missing-ack",
+    "workflow_commit": "87f77a7f49c22838e90f77a87ecf826c16eb1fb2",
+    "workflow_blob": "b58decbb0af19d6afbaaef5b7efa61d2943b9b27",
+    "run": 48686515619,
+    "attempt": 1,
+    "job": 149650605168,
+    "step3": "success",
+    "step4": "success",
+    "step5": "in_progress",
+    "step6": "pending",
+    "test_tree": null,
+    "artifact": null,
+    "guest_verdict": "NOT_RUN",
+    "scope": "Isolated four-vCPU missing CPU2 ACK by redirect after actual flush, real synchronize_tlb timeout expected, fresh epoch retry and fault, no allocator release. Does not prove physical CPU failure or full retirement."
+  },
+  "pr298": {
+    "head": "c063c2d037a0037d6d4837097adc76bfed0285d6",
+    "test_commit": "2db8cfa40edc3f1fe1997b18a0ab4fa6aa239395",
+    "tree": "b7cb4ffa3c9b020e3f31ea5538eb802f6ae53fd0",
+    "draft": true,
+    "mergeable_state": "unstable",
+    "development_run": 48684455061,
+    "development_jobs_success": 4,
+    "foundation_run": 48684454836,
+    "source_guard_job": 149643445615,
+    "source_guard_two_tests": "ok",
+    "push_native_run": 48684446868,
+    "pr_native_run": 48684454960,
+    "attempt": 1,
+    "guest_job_success": 15,
+    "guest_failure": 3,
+    "pre_guest_sdk_503": 2,
+    "host_contract_success": 2,
+    "decision": "HOLD",
+    "failed_jobs": [
+      149643419142,
+      149643419190,
+      149643419451,
+      149643419535,
+      149643446600
+    ]
+  },
+  "audit": {
+    "archives": [
+      16472579369,
+      16474437068,
+      16473358787,
+      16472394540,
+      16473792346,
+      16473572294
+    ],
+    "members": 312,
+    "qmp_pairs": 6555,
+    "inline_reads": 3208,
+    "final_inline_matches_stopped": 4,
+    "program_sha256": "588f541e57793f3ba1c53f94745539e13ae9be11a49d63f0f554e16d412fd98d",
+    "result_sha256": "a40011d277a06c2c3dae46f9d3647ca3b2b18f86a74c7429024bbd63f5390112",
+    "exit": 0,
+    "child_failure": {
+      "artifact": 16473358787,
+      "actor": 288,
+      "generation": 1,
+      "cpu": 3,
+      "reserved_ns": 2000000,
+      "actual_ns": 3040942,
+      "settled": 2,
+      "raw_d01_error": 5,
+      "child_exit": 125,
+      "parent_exit": 8
+    },
+    "arena": {
+      "push_artifact": 16472579369,
+      "pr_artifact": 16474437068,
+      "retired_both": 3,
+      "waits_push": 1,
+      "waits_pr": 2,
+      "exit_push": 125,
+      "exit_pr": 0
+    },
+    "thread": {
+      "artifact": 16472394540,
+      "inline_zero_reads": 1156,
+      "report": "all zero; timeout; no protected business progress proven"
+    }
+  },
+  "merges": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "No public mutation or task setting change",
+    "No duplicate runner retry; SDK 503 case has successful counterpart, original failures preserved",
+    "No full Word or candidate queue review",
+    "New diagnostic build completed; actual guest and exact test tree pending artifact",
+    "Older failures and UNKNOWN custody remain"
+  ],
+  "next": [
+    "Consume 48686515619 result; verify exact tree and missing-ACK raw evidence",
+    "PR298: child D01 settlement, arena wait/exit, thread startup timeout, locked SDK access",
+    "FS orphan media UNKNOWN; D05, Futex, TCP, F12 existing holds and immutable handoffs",
+    "Actual multi-CPU resident, production allocator retirement, #250 unique metering remain outstanding"
+  ]
+}
