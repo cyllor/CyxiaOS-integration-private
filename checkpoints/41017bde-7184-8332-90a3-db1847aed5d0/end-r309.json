@@ -1,0 +1,69 @@
+{
+  "round": "R309",
+  "run_id": "41017bde-7184-8332-90a3-db1847aed5d0",
+  "previous_run": "8fe6e640-5c0c-8327-bdb2-85a97b1a0198",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "revision": "browser-lac-candidate-integration-r2"
+  },
+  "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+  "specialist_queries": 14,
+  "enabled_tasks": 15,
+  "observed_completed": [
+    {
+      "run": 48797274901,
+      "job": 150025651371,
+      "step": 6,
+      "artifact": 16528631817,
+      "sha256": "b1462b8c4025f7e95dc17a777d72e05ff6a945851f735de75dfb8e9f1a1fdbc1",
+      "verdict": "isolated cold read PASS; prior DMA UNKNOWN and original receipt FAIL unchanged"
+    },
+    {
+      "run": 48808118094,
+      "job": 150063949784,
+      "step": 6,
+      "artifact": 16534309694,
+      "sha256": "0c5abcc2bfbb95936897c04851a0b89caec5080ce5f2a6fa4bb7adcabca3cc29",
+      "verdict": "bounded paused active-root capture; 519 table pages and rechecks; no observed writable/executable physical overlap; no retirement proof"
+    }
+  ],
+  "new_run": {
+    "run": 48811433022,
+    "job": 150075529002,
+    "attempt": 1,
+    "checkout": "7f4ecb829966b8b5e8624bc0ea73191f88f68622",
+    "tree": "c61e5cb683969270658bda4971f9461b3edd5fb6",
+    "artifact": 16537328846,
+    "sha256": "a88a6b6b1b5ea07a6eb7754da1bbb1777ffa9a6585c77aa91d2c715f4854368d",
+    "command": "PYTHONPATH=tools:. python3 -B -m unittest -v tools.test_v020_signed_budget",
+    "exit": 0,
+    "pass": 10,
+    "proof": "AUXILIARY"
+  },
+  "pr304": {
+    "head": "aa203be5228a57c854476066b3cbdcef3814a1d4",
+    "prior": "f0c64e8c7745b2695f464f003c40c7a0a2279b3c",
+    "arena_elf_identical": true,
+    "qemu_binary_identical": false,
+    "verdict": "HOLD pending bounded authority/effect review; preserve old failures"
+  },
+  "remaining": [
+    "274 runtime permission denial, user roots, retirement/TLB/DMA",
+    "250 F12 shared headroom/unique charging",
+    "308 Arena applicability",
+    "309 Reference failure",
+    "complete specialist handoffs and Word review"
+  ],
+  "public_writes": 0,
+  "l1_merges": 0,
+  "l2_merges": 0,
+  "l3_closures": 0,
+  "start_checkpoint_written": false,
+  "protection_read": "403 Resource not accessible by integration"
+}
