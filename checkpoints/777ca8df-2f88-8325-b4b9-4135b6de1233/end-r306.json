@@ -1,0 +1,101 @@
+{
+  "round": "R306",
+  "date": "2026-12-11",
+  "last_success": "independent audit of exact formatted Futex and paired terminal GREEN; PR309 created; exact signal native run started; final remote readback",
+  "design_commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+  "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+  "branches": {
+    "v303": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "futex": {
+    "pr": 308,
+    "head": "3b75625b9250499ec76c35927216580915a9e8bd",
+    "merge_test": "71b594ce58418df8715a64bf25a0deefb46ba994",
+    "tree": "ff023785c56051d907c7a6ca92afa7234a0918af",
+    "host_run": 48768418183,
+    "host_artifact": 16514156428,
+    "private_run": 48769054008,
+    "job": 149928160604,
+    "artifact": 16515960398,
+    "tests": 45,
+    "red_to_green": 7,
+    "native_run": 48768418253,
+    "native_result": "9 success 1 failure",
+    "linux_process_run": 48768418201,
+    "decision": "HOLD; Arena failure not closed"
+  },
+  "arena": {
+    "job": 149926017264,
+    "artifact": 16514016575,
+    "actual_ns": 13192,
+    "reserved_ns": 2000000,
+    "settled": 1,
+    "root_exit": 125,
+    "guest_exit": 1,
+    "qemu_exit": 0,
+    "terminal_actor": 258,
+    "wait_actor": 288,
+    "expected_child": 289,
+    "copy_completed": 0,
+    "delivery_valid": false,
+    "kernel_identical_r305": true
+  },
+  "ipc": {
+    "pr": 309,
+    "head": "c5eaab79bcb03b8350d08922fdd50f71060d74a0",
+    "merge_test": "4dfa3abd18f7baaa372f0b131b362b9ec3439f8c",
+    "tree": "3395dac6cee3626d5cedfb11fa9ba472e009d2de",
+    "files": [
+      "tools/os_signal_restart.py",
+      "tools/test_os_signal_restart.py"
+    ],
+    "standard_run": 48783075492,
+    "private_run": 48783294523,
+    "job": 149977033330,
+    "artifact": 16522525863,
+    "tests": 22,
+    "red_to_green": 9,
+    "scope": "SIGNAL_RESTART_PROBE only; optional START retained; other generic callers unmodified",
+    "native_run": 48783845878,
+    "native_job": 149978927928,
+    "native_workflow_commit": "6c813e8826e7670d03250803f294d30c77185a47",
+    "native_guest": "NOT_RUN"
+  },
+  "audit": {
+    "archives": 4,
+    "members": 125,
+    "exit": 0,
+    "artifact_sha256": {
+      "16515960398": "cdcefe26850acbbfc88f53affd6c865f0d2067904cf83a80595fb66f2e1cab53",
+      "16514016575": "76e45167f4091c7235bbb9ae2357724904ac11cba51a684e3ebf0d29d0fca855",
+      "16514156428": "a5fe336d207750b3b6c06991368ae455b036539c531f152828c8a59955c0bfcc",
+      "16522525863": "b5d4c3cbbe5f5e8439a20402e0f6105f941343e25e2879ea4a5e9b61a1588129"
+    }
+  },
+  "specialists_queried": 14,
+  "automations_enabled": 15,
+  "merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "limitations": [
+    "branch protection detail returned 403",
+    "no separate START checkpoint",
+    "full Word and all candidates/oldest age not closed",
+    "no final current native signal result",
+    "not all generic run_probe caller contracts reviewed"
+  ],
+  "next": [
+    "consume PR309 exact CI and native signal experiment; no duplicate",
+    "PR308 hold and investigate conservative close/wait/earlier budget history",
+    "shared object and other generic callers separate review",
+    "F12 R2 rebind and actual budget, #274 complete production DMA and retirement"
+  ],
+  "formal_gates_unchanged": true
+}
