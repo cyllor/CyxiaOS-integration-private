@@ -1,0 +1,73 @@
+{
+  "round": "R300",
+  "run_id": "28a3d8c2-8978-8331-9198-ce9ce2ced6ad",
+  "stage": "END",
+  "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "source": {
+    "head": "51044e9900639f468391d3b2e6165e0839c02bc9",
+    "tree": "fbcf8e2836e499bb77405cace97e18576657eff7"
+  },
+  "previous_head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+  "observed_merges": [
+    302,
+    303,
+    298,
+    294,
+    295
+  ],
+  "note": "Observed remote merges, not performed in this run. No formal acceptance; latest Native owner failure persists.",
+  "host": {
+    "run": 48717574089,
+    "job": 149755762880,
+    "artifact": 16487923524,
+    "sha256": "7396c745cefeb9aef489f38d5b23e940c8e91b5e88308b9b20b5c646a286130a",
+    "pass_instances": 144,
+    "scope": "old exact source + isolated fixture changes; not current mainline"
+  },
+  "native": {
+    "run": 48723283182,
+    "arena": {
+      "job": 149774635932,
+      "artifact": 16492170609,
+      "guest_exit": 1
+    },
+    "parallel": {
+      "job": 149774635974,
+      "artifact": 16491062537,
+      "guest_exit": 1
+    },
+    "provider_jobs": [
+      149774635938,
+      149774636086
+    ],
+    "matrix_job_success": 8,
+    "matrix_job_failure": 2
+  },
+  "pr305": {
+    "head": "c8fcd301203daa31a52691901493da1f7839f268",
+    "tree": "778a5e7e08992cac0560df27fdf57d7735b6999f",
+    "merge_test_commit": "0ba02527adbeb0d8e46a24c1ae5489584d810f8c",
+    "merge_test_tree": "778a5e7e08992cac0560df27fdf57d7735b6999f",
+    "run": 48725288452,
+    "status": "IN_PROGRESS; draft; no merge"
+  },
+  "pr304": {
+    "head": "f0c64e8c7745b2695f464f003c40c7a0a2279b3c",
+    "native_run": 48723371480,
+    "status": "in progress at observation"
+  },
+  "ledger": {
+    "blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "f12": "6/6 unchanged, R1 identity",
+    "tcp": "10/10 unchanged direct only",
+    "futex": "2/4 unchanged; lib.rs and Cargo.toml changed",
+    "d05": "9/10 unchanged; kernel-core Cargo.toml changed"
+  },
+  "limitations": [
+    "No START checkpoint in this run",
+    "Branch protection detail 403",
+    "Full candidate bytes and Word documents not all read",
+    "No formal gate changes, no L2 writes"
+  ],
+  "next": "Consume PR305 exact CI and raw logs, inspect latest PR304 result without duplicate trigger; rebind impacted direct dependencies in actual ledger PR; retain native arena/parallel failures and investigate actual budget/custody; production #274 and #250 evidence incomplete."
+}
