@@ -1,0 +1,134 @@
+{
+  "round": "R305",
+  "recorded_at": "2026-12-11T11:02:19Z",
+  "run_id": "e7bd8375-40b4-832e-bc7e-d642d19d16ca",
+  "prior_run_id": "1f00926a-a7d4-8321-bdab-b7f748a3b94b",
+  "stage": "END_BOUNDED",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+    "history_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "history_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "initial_id_format_error_corrected": true,
+    "reported_new_request": "R303-IPC-GENERIC-TERMINAL-EXACT-01",
+    "truncation": true
+  },
+  "pr308": {
+    "state": "DRAFT_HOLD",
+    "original_head": "c948b740e94ad63520abb99b68cd76a6a2051628",
+    "original_pr_test": "d5be8d3ccf9c8265fa2b403ed126694707935406",
+    "original_tree": "e172864858b950f815c0ab990891d8cad1f4c03e",
+    "original_runs": {
+      "development": 48760784716,
+      "native_owner": 48760784539,
+      "linux_process": 48760784509
+    },
+    "host_failure": {
+      "job": 149899848428,
+      "step": 3,
+      "exit": 1,
+      "reason": "rustfmt differences in seven test-only hunks; later steps skipped"
+    },
+    "native_contract_failure": {
+      "job": 149899849265,
+      "step": 7,
+      "exit": 1,
+      "reason": "format preservation"
+    },
+    "arena_failure": {
+      "job": 149899849943,
+      "step": 7,
+      "exit": 125,
+      "qemu_exit": 0,
+      "artifact": 16510792953,
+      "sha256": "16c0b0456f50cdbdd4efc50921775eacc6eac495df327332c005ded30e035b94",
+      "elf": "88ea26efd38ebe8b250bacd849b2e7e22f8f52f0435e69a34c0fcd062755a220",
+      "qemu": "77f7ca13b15a63eb5144b5b5d74a0669213d6833501e5432699e939f4e875e67",
+      "reserved_ns": 2000000,
+      "observed_ns": 2010248,
+      "settlement": 2,
+      "retired": 3,
+      "successful_waits": 0
+    },
+    "new_head": "3b75625b9250499ec76c35927216580915a9e8bd",
+    "new_blob": "180f9a1ff58754ee2deee47b0928f4cae0961d40",
+    "new_pr_test": "71b594ce58418df8715a64bf25a0deefb46ba994",
+    "new_tree": "ff023785c56051d907c7a6ca92afa7234a0918af",
+    "format_only": {
+      "hunks": 7,
+      "additions": 64,
+      "deletions": 19,
+      "production_prefix_unchanged": true
+    },
+    "new_runs": {
+      "development": 48768418183,
+      "native_owner": 48768418253,
+      "linux_process": 48768418201
+    },
+    "private_exact_green": {
+      "workflow_commit": "375f9feb1792f1475722b72ff2c3e2191a00bf1a",
+      "run": 48769054008,
+      "job": 149928160604,
+      "status": "in_progress_step6",
+      "test_count_planned": 45,
+      "result": "NOT_RUN_or_not_yet_observed"
+    }
+  },
+  "ipc": {
+    "request_commit": "32ed5cf981f1235b4a2b2a7d4f06449b90c1310d",
+    "request_tree": "60d72426c8382ef635fb90f1f3aec2f1c99479f8",
+    "request_blob": "8f4191946f679ddce6822245659fcb9c1cc052f7",
+    "request_bytes": 3907,
+    "request_sha256": "8026808fc529565768e0da3583327b6876ce514f6948420429bf9b1cabb2762f",
+    "schema_sha256": "03ee5b5b2dee9dd3e5c90a2f009dd380544b18c02705f863dea0d431a392636f",
+    "workflow_commit": "bd987758ac6ad5776c4e9345b3729809cacdbfbb",
+    "run": 48768589203,
+    "attempt": 1,
+    "job": 149926612800,
+    "step": 5,
+    "exit": 1,
+    "proof_class": "AUXILIARY",
+    "scm_match": 11,
+    "generic_match": 2,
+    "generic_false_accept": 9,
+    "artifact": 16514206708,
+    "artifact_sha256": "17394caa41e722eb9fed931d8032d022104133658456b32a5fd9c9a198901c88",
+    "result": "RED_AUXILIARY_SYNTHETIC_ONLY",
+    "production_changes": false
+  },
+  "local_audit": {
+    "exit": 0,
+    "artifacts": 2,
+    "zip_members": 90,
+    "script_sha256": "ee527394072d211830c803f30f17250562e868665947dfa63bde3092355a6ceb",
+    "json_sha256": "9b3f80b017ac63bf4255b287b2b5a2fccfe2307e9d91d5c8c7d575e950e39c3d"
+  },
+  "merges": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "blockers": [
+    "PR308 Arena historical real failure remains; new combined CI unfinished",
+    "IPC generic callers need contract review before auxiliary changes",
+    "V303 branch protection detail 403",
+    "No complete Word review/all candidates/oldest age",
+    "No separate START record"
+  ],
+  "next": [
+    "consume exact formatted PR combined CI and private 45-test run; retain prior failures",
+    "coordinate IPC generic terminal contract and bounded fix plus negative controls",
+    "review F12 and other rebinding obligations; no broad activation",
+    "continue #274 production custody DMA and #250 real consumption proofs"
+  ],
+  "formal_gates_unchanged": true
+}
