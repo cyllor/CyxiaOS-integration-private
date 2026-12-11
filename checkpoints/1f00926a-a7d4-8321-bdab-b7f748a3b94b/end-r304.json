@@ -1,0 +1,150 @@
+{
+  "round": "R304",
+  "date": "2026-12-11",
+  "previous_checkpoint": {
+    "commit": "0f11da6b99f2f4c2c3945f5406702c1f771df23b",
+    "blob": "5a1facb72a9e8c0b730ace9358abca5abdfa7254"
+  },
+  "head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+  "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+  "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+  "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+  "ledger_packages": 99,
+  "ledger_edges": 73,
+  "historical_heads": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "new_integrations": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "ipc": {
+    "run": 48749494657,
+    "attempt": 1,
+    "job": 149861394372,
+    "workflow_sha": "1d1bee167644282b0d2c99c6b60cbb2406a26c86",
+    "source": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "artifact": 16503073251,
+    "bytes": 1308328,
+    "sha256": "0f0e3a27bc6329171737d3ea93bcb69f3d79b92993b05e2e95d9bee89781dc85",
+    "raw_log_chars": 349241,
+    "host_audit_exit": 0,
+    "guests": 3,
+    "checks": 25,
+    "proof": "RUNTIME_QEMU limited",
+    "resources": {
+      "scm_messages": [
+        26,
+        26
+      ],
+      "scm_refs": [
+        32,
+        32
+      ],
+      "socket_messages": [
+        202,
+        202
+      ],
+      "socket_refs": [
+        203,
+        203
+      ],
+      "shared_pages": [
+        2048,
+        2048
+      ],
+      "shared_objects": [
+        33,
+        33
+      ]
+    },
+    "full_os_verified": false,
+    "cold_off": "NOT_RUN; actual AI_DIRECT markers and nonzero model counters, OFF configuration not proof of model-free",
+    "qemu_firmware": "runner digests only; executable binaries not in artifact",
+    "remaining": "production per-object authority, DMA, physical retirement, full cold OFF"
+  },
+  "futex": {
+    "package": "R301-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+    "private_candidate_commit": "47e9bfebfa92b5d4f44b46afdb3d79551412e422",
+    "private_candidate_tree": "c42836d79ef7a958368785a6c803a6d983cc4eea",
+    "authorized_base": "68747b257fde136d7cf981f96bde708ee6fd911c",
+    "authorized_tree": "778a5e7e08992cac0560df27fdf57d7735b6999f",
+    "patch_bytes": 20640,
+    "patch_sha256": "8bf7fbb395c732515b5365e5a6f54808b2430d4eb1f9c7d08f35dd704a9251be",
+    "evidence_bytes": 7221,
+    "evidence_sha256": "352c564d74c09e7ce3d2a2f9fd549c67886adebe81565bc5e5cb028da5a90969",
+    "preimages": "4/4 matched live; no PR304 overlap",
+    "candidate_blob": "63367ddbbeb2d74edb9f1215e8010cdd94fbaab3",
+    "candidate_tree": "cc8b3efc55001f49470cded17540c762b94397e3",
+    "run": 48760010246,
+    "attempt": 1,
+    "job": 149897193649,
+    "workflow_sha": "97285f0f090dc3d8700fb1291235b4faead7be55",
+    "workflow_blob": "f2d595c9159cd98c77b1951596cbc435b09ec51d",
+    "artifact": 16510286449,
+    "artifact_bytes": 20836,
+    "artifact_sha256": "833e68e065ba26d0a5f80e26436913e88bc07db0065fdde51572213ee80602d5",
+    "log_chars": 72279,
+    "audit_exit": 0,
+    "old_regression": 29,
+    "new_inline": 8,
+    "original_red_green": 7,
+    "characterization": 1,
+    "total_host_pass": 45,
+    "suite_trees": [
+      "cc8b3efc55001f49470cded17540c762b94397e3",
+      "38960fd657b235b630e1652d33594fff31536e5c",
+      "a522c6c93a5da0d87858607434870c08c6c8a871",
+      "0a6ce6a6a3761264018e0071e3bc96cc3f5fd8b7"
+    ],
+    "native_guest": "NOT_RUN",
+    "pr": 308,
+    "head": "c948b740e94ad63520abb99b68cd76a6a2051628",
+    "pr_tree": "e172864858b950f815c0ab990891d8cad1f4c03e",
+    "merge_test_commit": "d5be8d3ccf9c8265fa2b403ed126694707935406",
+    "pr_state": "Draft/Open; blocked until applicable CI and review",
+    "ci": [
+      {
+        "run": 48760784716,
+        "status": "in_progress"
+      },
+      {
+        "run": 48760784539,
+        "status": "queued"
+      },
+      {
+        "run": 48760784509,
+        "status": "in_progress"
+      }
+    ]
+  },
+  "specialists": {
+    "queried": 14,
+    "all_15_enabled": true,
+    "initial_bad_id_format_corrected": true,
+    "all_latest_reports_truncated": true
+  },
+  "rulesets": "Read; Single Writer disabled; production and historical rules active; branch protection detail 403",
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "remaining": [
+    "Read PR308 exact combined-tree CI; do not merge before applicable evidence and conflict recheck",
+    "Futex original diagnostics on authorized base pass; retain old RED and classify proposed/internal scope; current combined tree requires CI",
+    "R252 auxiliary migration: IPC guest limited success, no full IPC retirement or DMA closure",
+    "F12 #250 unique multi-CPU accounting/recovery authority contract remains HOLD",
+    "Futex, IPC, physical retirement and storage failures remain distinct",
+    "PR304 old Arena and Continuation failures retained",
+    "Full Word semantic review, full candidate queue oldest age and full per-package authority rebind not complete"
+  ]
+}
