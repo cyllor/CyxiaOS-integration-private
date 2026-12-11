@@ -1,0 +1,83 @@
+{
+  "round": "R301",
+  "date": "2026-12-11",
+  "previous": "28a3d8c2-8978-8331-9198-ce9ce2ced6ad",
+  "start": {
+    "head": "51044e9900639f468391d3b2e6165e0839c02bc9",
+    "tree": "fbcf8e2836e499bb77405cace97e18576657eff7"
+  },
+  "end": {
+    "head": "68747b257fde136d7cf981f96bde708ee6fd911c",
+    "tree": "778a5e7e08992cac0560df27fdf57d7735b6999f"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest": "4af343225e6174daeebd22ea4327a6ec8458a402"
+  },
+  "l1": {
+    "pr": 305,
+    "head": "c8fcd301203daa31a52691901493da1f7839f268",
+    "tested": "0ba02527adbeb0d8e46a24c1ae5489584d810f8c",
+    "run": 48725288452,
+    "attempt": 1,
+    "jobs": [
+      149781198952,
+      149781199368,
+      149781199491,
+      149782532198
+    ],
+    "host_artifact": 16491703879,
+    "sha256": "ccc1ae622f1432ed7fda63cb4dfce25409cbf53dcb0d61a605e97dab261fe81a",
+    "host_tests": {
+      "python_aggregate": 13,
+      "details": "1 mapping aggregate, 12 R72; no inherited 144 count"
+    },
+    "merge": "68747b257fde136d7cf981f96bde708ee6fd911c",
+    "post_merge_run": 48732231696,
+    "post_merge_status": "in_progress"
+  },
+  "ledger": {
+    "pr": 306,
+    "head": "e0dda3ea82de86a29d2ac9bfc87481bbea4cd73d",
+    "blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+    "test_commit": "00bdb69f665cc9ef43ff02385ff4e2131f3d9ba4",
+    "test_tree": "fb502b5f66f6574c1b2fbf2767588cd0e8dabf64",
+    "run": 48732960850,
+    "status": "queued",
+    "grant": "PROPOSED_NOT_ACTIVE",
+    "package": "R301-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+    "historical_package": "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01"
+  },
+  "pr304": {
+    "head": "f0c64e8c7745b2695f464f003c40c7a0a2279b3c",
+    "run": 48723371480,
+    "pass_jobs": 8,
+    "fail_jobs": [
+      149774930183,
+      149774930206
+    ],
+    "state": "HOLD",
+    "actual_checkout": "candidate head, not combined tree"
+  },
+  "other": {
+    "specialists_queried": 14,
+    "enabled": 15,
+    "l2": 0,
+    "l3": 0,
+    "branch_protection": "403 Resource not accessible by integration; actual standard server merge gate applied",
+    "new_guest_experiment": 0,
+    "local": "ZIP CRC, SHA256, raw source and log check; no local Cargo/QEMU",
+    "limits": "No standalone START saved; complete Word, private candidate queue and oldest age not independently closed; no new production write grant; no new targeted Guest experiment. Existing in-flight jobs preserved."
+  },
+  "next": [
+    "Read post-merge 305 CI and exact 306 PR CI before activation",
+    "Reconcile R252 migrated snapshot terminal source and old failures",
+    "Read exact 304 failure artifacts; no merge while applicable failure remains",
+    "Current-tree Futex RED before implementation; F12/TCP/D05 shared contracts remain held"
+  ]
+}
