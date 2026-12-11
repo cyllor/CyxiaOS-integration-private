@@ -1,0 +1,123 @@
+name: R308 isolated cold boot of exact R307 failed media
+on:
+  push:
+    branches: ['validation/r308-media-cold-exact']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  media-delay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: combined
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 4dfa3abd18f7baaa372f0b131b362b9ec3439f8c
+          path: combined
+          persist-credentials: false
+      - name: Bind exact current mainline and merged auxiliary evidence sources
+        run: |
+          set -euo pipefail
+          o=artifacts/r308media
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 4dfa3abd18f7baaa372f0b131b362b9ec3439f8c 3395dac6cee3626d5cedfb11fa9ba472e009d2de)"
+          test "$(git hash-object tools/os_signal_restart.py)" = c42f15c86d56e063035f41da428d50606ea1745c
+          test "$(git hash-object tools/test_os_signal_restart.py)" = 266e53cad84d5c28e8a1ac8d6ebb4ef904018083
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          git diff --exit-code
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none --component llvm-tools-preview
+          rustc -Vv > "$o/rustc.txt"
+          cargo -V > "$o/cargo.txt"
+          cargo fetch --locked
+      - name: Build unchanged desktop storage kernel
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang lld llvm make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          test "$(git hash-object tools/verify_cdcf_media_cut.py)" = 7105282b1456a72e3c7ca59716a1ab786efac20e
+          test "$(git hash-object tools/v13_fault_disk.py)" = c772f7a1a2a8e39f4cbe4fe789008d3f78a091da
+          test "$(git hash-object kernel/src/desktop/storage.rs)" = 3cee349e7add503b6209de7ea05f2a79190984f9
+          python3 -B tools/os_x86.py build --graphics --profile release --output artifacts/r308media/build 2>&1 | tee artifacts/r308media/build.log
+          sha256sum artifacts/r308media/build/{boot.bin,kernel.elf,build-manifest.json} > artifacts/r308media/image.sha256
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(cat artifacts/r308media/source.txt)"
+          git diff --exit-code
+      - name: Build pinned QEMU and firmware identity
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          (cd "$qsrc"; ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror; ninja -C build qemu-system-x86_64) 2>&1 | tee artifacts/r308media/qemu-build.log
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/r308media/qemu.sha256
+          "$qsrc/build/qemu-system-x86_64" --version
+      - name: Cold read of isolated exact failed image (not prior DMA retirement)
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/r308media/{image,qemu}.sha256
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          export R308_QEMU="$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64"
+          cat > artifacts/r308media/cold.py <<'PY'
+          import base64, hashlib, json, os, shutil, zlib
+          from pathlib import Path
+          import verify_cdcf_media_cut as media
+          import x86_64 as pc
+          from native_session import DEFAULT_NATIVE_LOCK, idle_native_host, native_lease
+          root=Path('artifacts/r308media').resolve()
+          build=root/'build'
+          expected='f4d2c430d1fb093fe20fbdda6fc3096c1bfc2c035233a4a354c08fc2a5c5919a'
+          data=bytearray(2097152)
+          sectors=[0,1,769,770,771]
+          sparse=zlib.decompress(base64.b64decode('eNpzjowI9nMMMGRkAAImBgYwDQRLgHhXct9nhlEwbMG/d+9NnCMjghx9DcDxzwhJAiiAkXsbI0xMBIj1k1OS03SLSxJLUmniJrDxBUWZ+UW6yfm5uZklJakpozFFO4Ac/5xAzI0n/sXpFf/Fqcn5eSm6pXnwJMDItY2RBarEBO6MgsQUA9oEiyMZAORGVmxuNKSNG53IACA3smFzoxGNkhcZAORGdmxuNKaNG13IACA3cmBzowlt3OhKBgC5kRObG01p40Y3MgDIjVzY3GhGGze6kwFAbuTG5kZz2rjRgwxAtmUA6ja5yg=='))
+          assert len(sparse)==len(sectors)*512
+          for j,i in enumerate(sectors):
+              data[i*512:(i+1)*512]=sparse[j*512:(j+1)*512]
+          original=root/'failed-image.raw'
+          original.write_bytes(data)
+          assert pc.sha(original)==expected
+          assert pc.sha(build/'kernel.elf')=='407ad521f422d4c60f453b3245c40b87a33027fb4f9d3b3667d8892fffd7529b'
+          assert pc.sha(build/'build-manifest.json')=='9d415850a05a807c18a13f2b8b3123e661cf19e7ab13eb528d8c782dae7d9935'
+          media.os_x86.validate_build(build)
+          qemu=pc.executable(os.environ['R308_QEMU'])
+          media.require_pinned_qemu_version(pc.qemu_identity(qemu)['version'])
+          disk=root/'isolated-cold-copy.raw'
+          shutil.copyfile(original,disk)
+          result=dict(scope='new isolated VM on exact archived failed bytes; not recovery of prior live authority',formal_verdict=False,prior_dma_stop='UNKNOWN',prior_receipt='FAIL',artifact_id=16523538734,artifact_sha256='1be80f41b67afcf76bd7058c478796831b0c733dbecdee5f190dce3415bed039',image_sha256=expected,cold_status='NOT_RUN',qemu=pc.qemu_identity(qemu))
+          try:
+              pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)
+              with native_lease(DEFAULT_NATIVE_LOCK):
+                  idle_native_host()
+                  result['cold_status']='STARTED'
+                  result['cold']=media.cold_read(build,qemu,root/'cold',disk,1)
+              result['cold_status']='PASS'
+          except Exception as exc:
+              result.update(cold_status='FAIL' if result['cold_status']=='STARTED' else 'NOT_RUN',error=f'{type(exc).__name__}: {exc}')
+              raise
+          finally:
+              result['original_after_sha256']=pc.sha(original)
+              result['copy_after_sha256']=pc.sha(disk)
+              pc.write_json(root/'cold-summary.json',result)
+          assert pc.sha(original)==pc.sha(disk)==expected
+          PY
+          set +e
+          PYTHONPATH=tools timeout --kill-after=5s 180 python3 -B artifacts/r308media/cold.py > artifacts/r308media/cold.log 2>&1
+          rc=$?
+          printf '%s\n' "$rc" > artifacts/r308media/cold.exit
+          cat artifacts/r308media/cold.log
+          git diff --exit-code || exit 1
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r308-media-cold-exact
+          path: combined/artifacts/r308media/
+          retention-days: 7
