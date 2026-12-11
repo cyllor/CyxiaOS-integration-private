@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R312-IPC-RECLAIM-ERROR-PREFIX-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+  "head_sha": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+  "checkout_sha": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+  "source_tree_sha": "8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F04 §8.5 original operation key, committed prefix and reference custody; no product authority change",
+    "F15 §11.9 exact evidence identity; AUXILIARY only"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "reclaim-error-prefix-extracted",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import sys; code=''.join(sys.argv[1:3]); sys.argv=[sys.argv[0]]+sys.argv[3:]; exec(compile(code,'<ipc-diagnostic>','exec'))",
+        "import hashlib,pathlib,subprocess,tempfile,sys,re\ndef git(*a): return subprocess.check_output([\"git\",*a],text=True).strip()\nassert git(\"rev-parse\",\"HEAD\")==\"e4bf2086d6082636ba5f52cb5cf32a17830fc06a\"\nassert git(\"rev-parse\",\"HEAD^{tree}\")==\"8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978\"\nassert not git(\"status\",\"--porcelain\",\"--untracked-files=all\")\np=pathlib.Path(\"kernel/src/desktop/user/objects.rs\")\nraw=p.read_bytes()\nassert hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()==\"2a0b36a7e1b63c020c7f97167fb50952180d5208\"\ns=raw.decode()\nstart=s.index(\"pub(super) fn finish_reclaim(\")\nassert s.count(\"pub(super) fn finish_reclaim(\")==1\nend=start+s[start:].index(\"\\n}\")+2\nexact=s[start:end]+\"\\n\"\nassert \"reclaimed.external.into_iter().flatten()\" in exact and \"reclaimed.receipts.into_iter().flatten()\" in exact\nstub=\"\".join(sys.argv[1:])\nprint(\"exact_sha256=\"+hashlib.sha256(exact.encode()).hexdigest(),\"stub_sha256=\"+hashlib.sha256(stub.encode()).hexdigest(),flush=True)\nprint(subprocess.",
+        "check_output([\"rustc\",\"+1.95.0\",\"-vV\"],text=True),flush=True)\nwith tempfile.TemporaryDirectory(prefix=\"ipc-reclaim-\") as td:\n d=pathlib.Path(td)\n (d/\"exact.rs\").write_text(exact)\n (d/\"main.rs\").write_text(stub)\n rc=subprocess.run([\"rustc\",\"+1.95.0\",\"--edition=2021\",str(d/\"main.rs\"),\"-o\",str(d/\"probe\")],cwd=d,timeout=60).returncode\n print(\"compile_exit=\"+str(rc),flush=True)\n if rc: raise SystemExit(rc)\n rc=subprocess.run([str(d/\"probe\")],cwd=d,timeout=10).returncode\n print(\"diagnostic_exit=\"+str(rc),flush=True)\nassert p.read_bytes()==raw and git(\"rev-parse\",\"HEAD^{tree}\")==\"8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978\" and not git(\"status\",\"--porcelain\",\"--untracked-files=all\")\nraise SystemExit(rc)\n",
+        "use std::sync::{Mutex,atomic::{AtomicU64,Ordering}};\nstatic FAIL: AtomicU64=AtomicU64::new(0);\nstatic AFTER: AtomicU64=AtomicU64::new(0);\nstatic EVENTS: Mutex<Vec<String>>=Mutex::new(Vec::new());\nfn event(s:String){EVENTS.lock().unwrap().push(s);}\nmod cyxia_ai_fs {pub struct FileSystem;}\nmod cyxia_posix {\n #[derive(Debug,PartialEq,Eq)] pub enum Errno {Io,Badf}\n #[derive(Clone,Copy)] pub enum Released {Socket{owner:u32,handle:u64},InetSocket{owner:u32,handle:u64},Pipe{owner:u32,handle:u64},Pty{owner:u32,handle:u64},Memfd{handle:u64}}\n pub mod ancillary {use super::Released; #[derive(Clone,Copy)] pub struct Receipt{pub references:usize,pub cancelled:bool} pub struct Reclaimed{pub external:[Option<Released>;4],pub receipts:[Option<Receipt>;2]}}\n}\nuse cyxia_posix::Errno;\nfn backend(h:u64)->Result<(),Errno>{\n event(format!(\"attempt:{h}\"));\n let fail=FAIL.load(Ordering::SeqCst)==h;\n if fail &&",
+        " AFTER.load(Ordering::SeqCst)==0{return Err(Errno::Badf)}\n event(format!(\"complete:{h}\"));\n if fail {Err(Errno::Io)} else {Ok(())}\n}\nmod inet{use super::*;pub fn close(_:u32,h:u64)->Result<(),Errno>{backend(h)}}\nmod pipes{use super::*;pub struct Pool; impl Pool{pub fn close(&mut self,_:u32,h:u64)->Result<(),Errno>{backend(h)}}pub fn with<T>(f:impl FnOnce(&mut Pool)->Result<T,Errno>)->Result<T,Errno>{f(&mut Pool)}}\nmod pty{use super::*;pub struct Pool; impl Pool{pub fn close(&mut self,_:u32,h:u64)->Result<(),Errno>{backend(h)}}pub fn with<T>(f:impl FnOnce(&mut Pool)->Result<T,Errno>)->Result<T,Errno>{f(&mut Pool)}}\nmod shared_memory{use super::*;pub fn release_description(h:u64)->Result<(),Errno>{backend(h)}}\nmod unix{use super::*;pub fn receipt_release(n:usize,c:bool){event(format!(\"receipt:{n}:{c}\"));}}\nmod owner{use crate::{cyxia_ai_fs,cyxia_posix};use crate::cyxia_posix::{Errno,Releas",
+        "ed};\ninclude!(\"exact.rs\");}\nfn main(){\n use cyxia_posix::{Released::*,ancillary::*};\n let mut gaps=0;\n for (fail,after) in std::iter::once((0,0)).chain((1..=4).flat_map(|n|[(n,0),(n,1)])){\n  FAIL.store(fail,Ordering::SeqCst);AFTER.store(after,Ordering::SeqCst);EVENTS.lock().unwrap().clear();\n  let r=owner::finish_reclaim(&mut cyxia_ai_fs::FileSystem,Reclaimed{external:[Some(InetSocket{owner:7,handle:1}),Some(Pipe{owner:7,handle:2}),Some(Pty{owner:7,handle:3}),Some(Memfd{handle:4})],receipts:[Some(Receipt{references:1,cancelled:false}),Some(Receipt{references:2,cancelled:true})]});\n  let ev=EVENTS.lock().unwrap().clone();\n  let attempted=ev.iter().filter(|s|s.starts_with(\"attempt:\")).count();\n  let completed=ev.iter().filter(|s|s.starts_with(\"complete:\")).count();\n  let receipts=ev.iter().filter(|s|s.starts_with(\"receipt:\")).count();\n  if fail==0 {assert!(r.is_ok());assert_eq!((attempted,",
+        "completed,receipts),(4,4,2));}\n  else {assert!(r.is_err());if attempted!=4 || receipts!=2 {gaps+=1;}}\n  println!(\"failure_handle={fail} after_effect={after} result={r:?} attempted={attempted} completed={completed} receipts={receipts} events={ev:?}\");\n }\n println!(\"AUXILIARY_ONLY cases=9 early_return_observations={gaps}\");\n std::process::exit(if gaps==0{0}else{1});\n}\n"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "standalone rustc 1.95.0, synthetic backend injection; no product build or Guest",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Run exact extracted finish_reclaim body with four deterministic mock backends and two synthetic receipts; control must complete all four releases and both receipts.",
+        "Inject one pre-effect and one post-effect error at each external release position; record every attempt/completion/receipt and actual Result, without inventing a terminal disposition.",
+        "Exit 1 is proposed diagnostic signal for early return with unattempted suffix or omitted receipt callbacks, not a product FAIL or proof of real backend error reachability. The mock does not implement durable recovery or actual resource authority.",
+        "Preserve actual checkout, exact source and harness SHA-256, compiler version, compile exit, raw stdout/stderr and diagnostic exit; verify checkout remains clean. Do not modify production files or trigger a public PR."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
