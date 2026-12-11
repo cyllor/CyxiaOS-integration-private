@@ -1,0 +1,91 @@
+{
+  "round": "R294",
+  "stage": "REMOTE_VALIDATION_IN_PROGRESS",
+  "run_id": "f75e75ca-c804-832d-bd2b-64ba35c859ef",
+  "actual_start_utc": "2026-12-10T23:55:53.535416Z",
+  "previous_completed_run": "354d5d73-2a48-8322-945f-1531a8f59681",
+  "previous_checkpoint": "470758f3ba059c2d198e79c0c3001ef1478b6a88",
+  "record_kind": "mid-run recovery snapshot, not a start-instant record, not authorization",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "ledger": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "read_specialists": 14,
+  "fs": {
+    "request": "R290-FS-V303-ORPHAN-SEED-COLD-GATE-VALIDATION-01",
+    "commit": "fc55d438d6f43309fea6acd49fabee5f956aaa5e",
+    "tree": "89f7eaf41df1c67015547fcb721b63d9c6f47279",
+    "manifest_blob": "f511c3ffe43976b822dc8d611b3a6b12ad5ae116",
+    "scope": "non-integrable disposable-media-only validation; original UNKNOWN and R15/R91 production HOLD preserved",
+    "workflow": "71e77eb3a88912e2591c4027ffa2ec6023b3a1fa",
+    "workflow_blob": "3b153b3dceae7ae94ddc8c039fe3f1e92eafb4c6",
+    "run_id": 48677632998,
+    "job_id": 149619774383,
+    "steps": {
+      "4": "success",
+      "5": "success",
+      "6": "in_progress",
+      "7": "pending",
+      "8": "pending"
+    },
+    "input_artifacts": [
+      16358762710,
+      16442787884
+    ],
+    "runtime_rebind": "fresh validated build manifest may differ only in environment binding; exact source, reference code sources/producers/features, ELF, boot and BIOS remain checked; fresh stock QEMU 10.2.2 exact upstream source and prior configure flags; explicit actual binary digest record; no silent substitution, stop on mismatch",
+    "guest": "NOT_RUN_OR_PENDING; no result yet"
+  },
+  "pr298": {
+    "head": "d300226f2fa6911b6ab9419cfc32e3fedc8a3758",
+    "test_commit": "d9a05df36ac9cdbe8c9a9a04f0aa98cd7ed3bea2",
+    "tree": "e84104835f9dfcfcf4d988e3d7d2f804d8987a50",
+    "draft": true,
+    "hold": "three source checker failures across push/PR/Development and new continuation Guest SECURE_DEGRADED",
+    "source_guard": {
+      "test": "test_signed_lifecycle_exit_retires_the_root_with_prepaid_recovery",
+      "failure": "2373 not less than 1984",
+      "lifecycle_branch": {
+        "step": 2373,
+        "settle": 2531,
+        "publish": 2767
+      },
+      "arena_branch": {
+        "step": 1889,
+        "settle": 1984,
+        "complete": 2049
+      },
+      "verdict": "same function first textual settlement belongs to distinct returning arena branch; source observation only, keep guard failure, require branch-specific strict check and actual evidence"
+    },
+    "continuation": {
+      "run": 48676785186,
+      "job": 149616829627,
+      "artifact": 16469933788,
+      "sha256": "d55a6b4b277d9cab46beaba88a01370cd4ca8648ca70e6cad5ac7dffc95aeabb",
+      "guest_exit": 1,
+      "marker": "SECURE_DEGRADED before_linux_retirement",
+      "stop_confirmed_mask": 0,
+      "stop_authoritative": false
+    }
+  },
+  "local_audit": {
+    "archives": 7,
+    "members": 732,
+    "exit": 0,
+    "program_sha256": "6df18018963bbcb1b4fff7de62e05d6b805e99d18f8116e1a5209e8dfe9d8706",
+    "result_sha256": "320cb15826ee2638459a20d64041db2f58f4cc0f4238df6c45a70dec0136bbfe"
+  },
+  "merges": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "next": "Consume exact run 48677632998; no duplicate dispatch; inspect strict oracle outcomes and preserve all failed/UNKNOWN samples; consume candidate 298 current native matrix; #274 actual multi-CPU residency and missing ACK and allocator retirement remain NOT_RUN; no change to task settings or formal verdict."
+}
