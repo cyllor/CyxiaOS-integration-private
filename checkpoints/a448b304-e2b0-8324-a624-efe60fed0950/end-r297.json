@@ -1,0 +1,178 @@
+{
+  "round": "R297",
+  "date": "2026-12-11",
+  "stage": "END_BOUNDED_WITH_NEW_CI",
+  "previous_checkpoint": "30a4eb6e7b580558493d19013d2c033a848e868a",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "revision": "browser-lac-candidate-integration-r2",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "ledger_packages": 98,
+    "ledger_dependencies": 73,
+    "tree_entries": 5262,
+    "protected_checks": [
+      "host",
+      "native-builds",
+      "reference-registers"
+    ]
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_total": 15,
+    "private_branch_entries": 425,
+    "complete_new_production_candidate_confirmed": 0,
+    "preimages": {
+      "F12": "6/6",
+      "TCP": "10/10",
+      "Futex": "4/4",
+      "D05": "10/10"
+    },
+    "limitation": "Several latest reports truncated; complete candidate queue ages not established."
+  },
+  "completed_experiment": {
+    "run": 48695159854,
+    "attempt": 1,
+    "job": 149680303077,
+    "workflow_commit": "9454f9d740298af9852b1f12beb9555bfef7e541",
+    "test_tree": "a23ee9d6dc22bae5deb6eb7a04f876530f609a61",
+    "artifact": 16479935300,
+    "artifact_bytes": 218769,
+    "artifact_sha256": "557cd8afc5e5c535446c84dab98197636e2ff5ddf33a254d2ed6d21966280469",
+    "log_characters": 319284,
+    "build_exit": 0,
+    "driver_exit": 0,
+    "qemu_exit": 33,
+    "guest": "PASS_LIMITED_DIAGNOSTIC",
+    "root": "0x13e000",
+    "kernel_root": "0x3ba000",
+    "resident_cpus": [
+      1,
+      2
+    ],
+    "resident_mask": [
+      6,
+      0
+    ],
+    "stack_virtual": [
+      "0x403ff0",
+      "0x404ff0"
+    ],
+    "stack_physical": [
+      "0x149000",
+      "0x14a000"
+    ],
+    "sentinel": "0x3141592653589793",
+    "mapping_epoch": [
+      6,
+      7
+    ],
+    "tlb_epoch": [
+      1,
+      2
+    ],
+    "ack": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "pte_before": "0x8000000000147025",
+    "pte_after": "0x0",
+    "byte_delta_active_pre": 0,
+    "byte_delta_pre_post": 4,
+    "qmp_pairs": 28,
+    "registers": 12,
+    "walks": 15,
+    "fault_vector": 14,
+    "error": 4,
+    "cr2": "0x401000",
+    "boot_sha256": "0f6287c8113a7d9da3b84c16aa78b5734cd19b293b9dad831f25cd9b1c93e8fd",
+    "kernel_sha256": "e90ced4fa50b45c18cbb5b69a6f339181e9c7d1b407d1caecc79dfa3e6b92946",
+    "qemu_sha256_reported": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+    "audit_program_sha256": "d3c58d48eb3e46329ee01721f891c684356d6653ffd911ad8d45935683fe016f",
+    "audit_result_sha256": "4ceea03f6bc9e61400ed13007ead73828d7af41e18496bca0ea526d7897996a7",
+    "audit_exit": 0,
+    "scope": "Concurrent immutable shared AddressSpace execution under AP1/AP2, actual join before unmap, pinned frame; not a concurrent revoke or full production scheduler/allocator proof."
+  },
+  "new_experiment": {
+    "branch": "validation/r297-x86-frame-custody",
+    "workflow_commit": "ef0a3dd3666bca1216e67495cce71896d346bd26",
+    "workflow_blob": "16f89de0d90436e1bcd5af752bc0c053a8885290",
+    "run": 48703153534,
+    "attempt": 1,
+    "job": 149707499399,
+    "steps": {
+      "3": "SUCCESS",
+      "4": "SUCCESS",
+      "5": "IN_PROGRESS",
+      "6": "PENDING",
+      "7": "PENDING"
+    },
+    "test_tree": null,
+    "artifact": null,
+    "guest_verdict": "NOT_RUN",
+    "scope": "Actual FramePool and PoolBridge over one exclusively reserved diagnostic page; begin_revoke, failed TLB confirmation and attempted allocation/clean denial, fresh ACK and old CPL3 fault, then unsafe completion token only after proof, zeroed reallocation to new owner, stale handle refusal, old CPL3 fault and raw 4KiB data captures. Not full-os caller gating, general ledger cutover, DMA, physical fault or production authority proof."
+  },
+  "pr250": {
+    "head": "f641b27f0d7c5220d024fc4625fcd698b37c77ce",
+    "base": "6c3899fc0e9536d385507f19fbfa556a02b74888",
+    "files": 25,
+    "matching_blobs": 16,
+    "differing_blobs": 9,
+    "missing": 0,
+    "scope": "Exact file comparison; do not merge wholesale or transfer old PASS. Native budget ledger dispatch/settlement and independent recovery remain open."
+  },
+  "pr298": {
+    "head": "c063c2d037a0037d6d4837097adc76bfed0285d6",
+    "base": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "test_commit": "2db8cfa40edc3f1fe1997b18a0ab4fa6aa239395",
+    "tree": "b7cb4ffa3c9b020e3f31ea5538eb802f6ae53fd0",
+    "draft": true,
+    "development_run": 48684455061,
+    "development_jobs_success": 4,
+    "native_runs": [
+      48684446868,
+      48684454960
+    ],
+    "guest_success": 15,
+    "guest_failure": 3,
+    "dependency_failure": 2,
+    "decision": "HOLD"
+  },
+  "merges": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "No public mutation or task/settings change",
+    "No separate START checkpoint; prior R296 restored",
+    "Full Word and complete private queue ages not audited",
+    "QEMU and firmware binaries not present in consumed ZIP; hashes runner-recorded",
+    "No new local Rust/QEMU run; local evidence audit only",
+    "No duplicate run or formal verdict"
+  ],
+  "next": [
+    "Consume 48703153534 exact diagnostic tree and raw data/metadata results",
+    "Production full-os caller gate and DMA proof remain independent",
+    "Continue #250 native unique accounting; reconcile 9 changed paths and complete F12 dependencies",
+    "Maintain Futex/D05/TCP/FS and #298 failure obligations"
+  ]
+}
