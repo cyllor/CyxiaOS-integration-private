@@ -1,0 +1,131 @@
+name: R311 exact R310 shared snapshot late receipt EOF diagnostic
+on:
+  push:
+    branches: ['validation/r311-ipc-late-snapshot-eof']
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  shared-object:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 4dfa3abd18f7baaa372f0b131b362b9ec3439f8c
+          path: combined
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: overlay
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8b82d77393fe1215c227d70eac0ea20085715664
+          path: request
+          persist-credentials: false
+      - name: Bind source and overlay, stage only two auxiliary files
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C combined rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 4dfa3abd18f7baaa372f0b131b362b9ec3439f8c 3395dac6cee3626d5cedfb11fa9ba472e009d2de)"
+          test "$(git -C overlay rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C request rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 8b82d77393fe1215c227d70eac0ea20085715664 f6ad8e9e387d32202c12e2b285b13e4b49177d0e)"
+          req=request/candidates/R308-IPC-SHARED-OBJECT-FULL-HARNESS-01/validation-request.json
+          test "$(git hash-object "$req")" = 5532e7e40f13d6c09b3656cb4c3dd49e0e95ebca
+          test "$(sha256sum "$req" | cut -d' ' -f1)" = 0b44e51c2d694a4a585db6b1ee1cc324e399edcc5c6f801ac2c847d66ec36b06
+          test "$(git -C combined hash-object tools/os_signal_restart.py)" = c42f15c86d56e063035f41da428d50606ea1745c
+          test "$(git -C combined hash-object tools/os_shared_object_probe.py)" = ef90b52a7e3c4dc5ba9db33108f4df105c4a9adc
+          test "$(git -C combined hash-object tools/test_os_signal_restart.py)" = 266e53cad84d5c28e8a1ac8d6ebb4ef904018083
+          test "$(git -C combined hash-object user/ported/shared_object_probe.c)" = ba9466575f918f7abfe4a62d0ea8d3326e72181f
+          test "$(git hash-object overlay/validation-inputs/r310-shared-object-green/os_signal_restart.py)" = bb68af70356d8dffca82204097343d9e8495603e
+          test "$(git hash-object overlay/validation-inputs/r310-shared-object-green/os_shared_object_probe.py)" = dea2827fb85482e0b9ffbf236e37c2ed49234d4c
+          cp overlay/validation-inputs/r310-shared-object-green/os_signal_restart.py combined/tools/os_signal_restart.py
+          cp overlay/validation-inputs/r310-shared-object-green/os_shared_object_probe.py combined/tools/os_shared_object_probe.py
+          git -C combined add -- tools/os_signal_restart.py tools/os_shared_object_probe.py
+          git -C combined diff --cached --check
+          test "$(git -C combined diff --cached --name-only)" = "$(printf '%s\n' tools/os_shared_object_probe.py tools/os_signal_restart.py)"
+          git -C combined diff --cached --binary > evidence/overlay.patch
+          git -C combined rev-parse HEAD > evidence/source.txt
+          git -C combined write-tree >> evidence/source.txt
+          git -C overlay rev-parse HEAD HEAD^{tree} > evidence/overlay-source.txt
+          cp "$req" evidence/validation-request.json
+          cp request/schema/validation-request-v3.json evidence/
+          cp overlay/validation-inputs/r310-shared-object-green/manifest.json evidence/
+          sha256sum combined/tools/os_signal_restart.py combined/tools/os_shared_object_probe.py combined/tools/test_os_signal_restart.py combined/user/ported/shared_object_probe.c > evidence/inputs.sha256
+          python3 --version > evidence/python.txt
+      - name: Execute new pre-quit and post-quit snapshot receipt controls
+        run: |
+          set -euo pipefail
+          test "$(git -C combined write-tree)" = 22e1a92fdffac2bcb2b917322075d0afe4a0e3b2
+          python3 -B - <<'PY'
+          import json, pathlib, subprocess
+          root=pathlib.Path.cwd()
+          r=json.loads((root/'evidence/validation-request.json').read_text())
+          e,=r['experiments']
+          argv=e['argv'].copy()
+          changes={'13c5254c63a941f7eb5567d6ac35c1f199500aa5':'bb68af70356d8dffca82204097343d9e8495603e',
+                   'ef90b52a7e3c4dc5ba9db33108f4df105c4a9adc':'dea2827fb85482e0b9ffbf236e37c2ed49234d4c',
+                   '7be3afc6300ed0499cbf74423bb3a056e2f1c2db':'266e53cad84d5c28e8a1ac8d6ebb4ef904018083'}
+          i,=[i for i,a in enumerate(argv) if a.startswith('expected={')]
+          for old,new in changes.items():
+              assert argv[i].count(old)==1
+              argv[i]=argv[i].replace(old,new)
+          # Keep production candidate and the original source-bound adapter;
+          # inject bytes only in the mock console after the first snapshot read.
+          k,=[i for i,a in enumerate(argv) if a=="exec(compile(s,'synthetic_fixture_adapter','exec'),ns)"]
+          adapter=[
+              'pre=next(line for line in s.splitlines() if "if scenario == \'late_failure\':" in line)',
+              'post=next(line for line in s.splitlines() if "if scenario == \'post_quit_duplicate_terminal\':" in line)',
+              'replace(pre,pre+"\\n"+pre[:len(pre)-len(pre.lstrip())]+"if scenario == \'late_prequit_snapshot\': self.append(late_bytes)")',
+              'replace(post,post+"\\n"+post[:len(post)-len(post.lstrip())]+"if scenario == \'late_postquit_snapshot\': self.append(late_bytes)")',
+          ]
+          argv[k:k]=adapter
+          begin,=[i for i,a in enumerate(argv) if a.startswith("cases=[('original'")]
+          end,=[i for i,a in enumerate(argv) if a=="bad=False"]
+          argv[begin:end]=[
+              "cases=[('clean','clean',base,frame,0,b''),"
+              "('unrelated_postquit','late_postquit_snapshot',base,frame,0,b'UNRELATED_DIAGNOSTIC done\\n'),"
+              "('duplicate_shared_prequit','late_prequit_snapshot',base,frame,1,row),"
+              "('duplicate_shared_postquit','late_postquit_snapshot',base,frame,1,row),"
+              "('conflicting_shared_postquit','late_postquit_snapshot',base,frame,1,row.replace(b'objects=0',b'objects=1',1)),"
+              "('duplicate_snapshot_postquit','late_postquit_snapshot',base,frame,1,frame),"
+              "('duplicate_ofd_postquit','late_postquit_snapshot',base,frame,1,fixture.OBJECTS+b'\\n'),"
+              "('duplicate_end_postquit','late_postquit_snapshot',base,frame,1,b'AI_SYSTEM_END\\n')]",
+              "assert len(cases)==8 and len({x[0] for x in cases})==8",
+          ]
+          k,=[i for i,a in enumerate(argv) if a=='for name,scenario,record,data,want in cases:']
+          argv[k]='for name,scenario,record,data,want,late in cases:'
+          argv.insert(k+2," ns['late_bytes']=late")
+          k,=[i for i,a in enumerate(argv) if a.startswith(' match=')]
+          argv[k]+=' and (not late or raw.endswith(late))'
+          k,=[i for i,a in enumerate(argv) if a.startswith(' print(json.dumps')]
+          argv[k]=argv[k].replace('frame=data.hex(),','frame=data.hex(),late=late.hex(),')
+          (root/'evidence/diagnostic-argv.json').write_text(json.dumps(argv,indent=2)+'\n')
+          with (root/'evidence/stdout.jsonl').open('wb') as out,(root/'evidence/stderr.log').open('wb') as err:
+              rc=subprocess.run(argv,cwd=root/'combined',stdout=out,stderr=err,timeout=120,check=False).returncode
+          (root/'evidence/exit.json').write_text(json.dumps(dict(diagnostic=rc))+'\n')
+          for name in ('stdout.jsonl','stderr.log'):
+              print((root/'evidence'/name).read_text())
+          rows=[json.loads(l) for l in (root/'evidence/stdout.jsonl').read_text().splitlines()]
+          assert len(rows)==8 and len({a['case'] for a in rows})==8
+          raise SystemExit(int(rc!=0 or not all(a['match'] for a in rows)))
+          PY
+      - name: Preserve combined tree and evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          git -C combined rev-parse HEAD > evidence/source-after.txt
+          git -C combined write-tree >> evidence/source-after.txt
+          cmp evidence/source.txt evidence/source-after.txt
+          git -C combined diff --exit-code
+          (cd evidence && sha256sum *.txt *.json *.jsonl *.log *.sha256 *.patch > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r311-ipc-late-snapshot-eof
+          path: evidence/
+          retention-days: 7
