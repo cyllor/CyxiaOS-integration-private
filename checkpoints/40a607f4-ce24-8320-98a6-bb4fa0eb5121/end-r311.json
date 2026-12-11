@@ -1,0 +1,131 @@
+{
+  "round": "R311",
+  "date": "2026-12-11",
+  "run_id": "40a607f4-ce24-8320-98a6-bb4fa0eb5121",
+  "previous_run": "d8938cee-3ab4-8329-8da8-7c690b48d156",
+  "stage": "END",
+  "mainline": {
+    "branch": "work/v0303-unified-integration",
+    "head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "revision": "browser-lac-candidate-integration-r2",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+    "authorization_base": "68747b257fde136d7cf981f96bde708ee6fd911c"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "runs": [
+    {
+      "id": 48831312283,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "a1e30747473439e1db09e8c6eb2c77c8dbabbf38"
+    },
+    {
+      "id": 48831890316,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "d3bf40cc6ec189f5c79a36e30336b671fe6060d8"
+    },
+    {
+      "id": 48832146055,
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "head_sha": "6c6920f8bf371ae0e259953c5b61055ccfc1b5f7"
+    },
+    {
+      "id": 48821489690,
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "86232eecee6ee56212f59382b539a2be26983fb0"
+    }
+  ],
+  "prior_native": {
+    "run": 48821489690,
+    "job": 150111237450,
+    "artifact": 16543144001,
+    "sha256": "67c7909a4c8c91d58a42c5a7e38ca919ddefb4a4908a98ac1400f296d31ce824",
+    "tree": "22e1a92fdffac2bcb2b917322075d0afe4a0e3b2",
+    "guests": 3,
+    "checks": 25
+  },
+  "asid": {
+    "run": 48794155488,
+    "job": 150014762473,
+    "artifact": 16527740936,
+    "sha256": "31e092ba247364d9cdf4c36090441c1e5b62e1115372b0688b1656d805802fb5",
+    "tree": "c61e5cb683969270658bda4971f9461b3edd5fb6",
+    "historical_samples_reaudited": 15,
+    "frames_reclaimed": 12,
+    "frames_retained": 48
+  },
+  "red": {
+    "run": 48831312283,
+    "job": 150146204115,
+    "artifact": 16545898868,
+    "sha256": "d935ee6d78aec5205053888a3024c1c7b46727f135560422a9e76aa3f9587456",
+    "tree": "22e1a92fdffac2bcb2b917322075d0afe4a0e3b2",
+    "inputs": 8,
+    "incorrect_acceptances": 6,
+    "exit": 1
+  },
+  "green": {
+    "run": 48831890316,
+    "job": 150148206926,
+    "artifact": 16548665205,
+    "sha256": "49b3efc544311a02c21334e5157e06755cf210c15e8825ff1ff209681ab3c99c",
+    "overlay_commit": "d3bf40cc6ec189f5c79a36e30336b671fe6060d8",
+    "tree": "1c2edb7fe76e936c4637b059fd9055bf1e7d496b",
+    "patch_sha256": "7473c908204f2870c8f03d1ba7f45333edec6e8a5080d5246ac2822cf75f0057",
+    "new_checks": 8,
+    "prior_checks": 20,
+    "host_tests": 45,
+    "exit": 0
+  },
+  "new_native": {
+    "run": 48832146055,
+    "job": 150149117345,
+    "workflow_commit": "6c6920f8bf371ae0e259953c5b61055ccfc1b5f7",
+    "tree": "1c2edb7fe76e936c4637b059fd9055bf1e7d496b",
+    "guest_verdict": "NOT_RUN at last job-step observation"
+  },
+  "pr": {
+    "304": "HOLD review authority/failure applicability",
+    "308": "HOLD Arena failure",
+    "309": "HOLD reference failure and dependent private overlay"
+  },
+  "counts": {
+    "new_actions": 3,
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "limits": [
+    "No public writes; no new production dispatch",
+    "New auxiliary tests use synthetic console, not Guest",
+    "No full A06 or production Linux retirement or DMA closure",
+    "New EOF regression remains private; permanent public regression and actual new Guest evidence required",
+    "403 detailed branch protection",
+    "No separate START checkpoint",
+    "Full candidate queue and Word review incomplete"
+  ],
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  }
+}
