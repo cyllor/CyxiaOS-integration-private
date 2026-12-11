@@ -1,0 +1,163 @@
+name: R294 disposable cold orphan checkpoint admission
+on:
+  push:
+    branches: ['validation/r294-fs-cold-gate']
+permissions:
+  contents: read
+  actions: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  cold-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 474e9f83568b3282eb35ba51d0e1ec1b75082cdc
+          path: src
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fc55d438d6f43309fea6acd49fabee5f956aaa5e
+          path: handoff
+          persist-credentials: false
+      - name: Bind exact source, request and schema
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 474e9f83568b3282eb35ba51d0e1ec1b75082cdc
+          test "$(git rev-parse HEAD^{tree})" = 804d2ad261df5c28298a49b54888c6a564f48ce2
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git -C ../handoff rev-parse HEAD)" = fc55d438d6f43309fea6acd49fabee5f956aaa5e
+          cp -r ../handoff/candidates/R290-FS-V303-ORPHAN-SEED-COLD-GATE-VALIDATION-01 "$o/request"
+          cp ../handoff/schema/validation-request-v3.json "$o/schema.json"
+          test "$(git hash-object "$o/request/validation-request.json")" = f511c3ffe43976b822dc8d611b3a6b12ad5ae116
+          test "$(git hash-object "$o/schema.json")" = bca8176320527ead5ecaac434df77e146c8490d6
+          python3 -B - <<'PY'
+          import os,pathlib,json,hashlib,jsonschema
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'evidence'
+          def pairs(items):
+              d={}
+              for k,v in items:
+                  if k in d: raise ValueError('duplicate key')
+                  d[k]=v
+              return d
+          req=json.loads((o/'request/validation-request.json').read_text(),object_pairs_hook=pairs)
+          jsonschema.Draft202012Validator(json.loads((o/'schema.json').read_text(),object_pairs_hook=pairs)).validate(req)
+          assert req['request_id']=='R290-FS-V303-ORPHAN-SEED-COLD-GATE-VALIDATION-01'
+          assert req['related_package']=='R15-FS-NATIVE-REOPEN-01'
+          assert req['task_id']=='Automation_c1574819ec688191962a21ef76cab01f'
+          assert req['base_sha']==req['head_sha']==req['checkout_sha']=='474e9f83568b3282eb35ba51d0e1ec1b75082cdc'
+          assert req['source_tree_sha']=='804d2ad261df5c28298a49b54888c6a564f48ce2'
+          expected={'inputs/cold_gate_probe.py':(7942,'fcc079e46011c36e7ee53fe9b9f7922f44459a39f6e106401c675ac8a8c1d74b'),'inputs/strict_oracle.py':(4286,'48a63e8facd91d4742bfa7ec6ea0978be496e343c2e849f07e3f1efe85c2700e'),'inputs/probe_v2.py':(2114,'e26c81dd1db45cb1a6efd278eea722b966291d757350142b241490fe208a02c6')}
+          assert len(req['inputs'])==len(expected)
+          assert {x['path']:(x['bytes'],x['sha256']) for x in req['inputs']}==expected
+          assert not any(p.is_symlink() for p in (o/'request').rglob('*'))
+          assert {p.relative_to(o/'request').as_posix() for p in (o/'request').rglob('*') if p.is_file()}==set(expected)|{'validation-request.json'}
+          for p,(n,h) in expected.items():
+              b=(o/'request'/p).read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==h
+          PY
+      - name: Fetch exact public original and reference build artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p prior
+          for id in 16358762710 16442787884; do
+            curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/cyllor/CyxiaOS/actions/artifacts/$id/zip" -o "prior/$id.zip"
+          done
+          printf '%s  %s\n' f36d2bfd70e281759bae1bb02dbfeefc4059525d317d4b971d0e36dd60912ec1 prior/16358762710.zip eae1848740ff708ab61b577b5b77edb42e96645c4030d4074b02a7c7a2a5a18b prior/16442787884.zip | sha256sum -c
+          python3 -B - <<'PY'
+          import zipfile,hashlib,pathlib,json
+          o=pathlib.Path('evidence')
+          with zipfile.ZipFile('prior/16442787884.zip') as z:
+              assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+              expect={'build-manifest.json':'6a6e49266ecdfb28ab8a1bb1452de9fb7ed181e16703450a6deeaad7b91b5044','kernel.elf':'04fc48d0d23bd46b8268f82990ed328290789ad0651b0fd4c1774e8a0feb1056','boot.bin':'04f670598a90d7412b775afab5f3ed6bdc8177fbb1bada6be32a84c0792ace44'}
+              for p,d in expect.items():
+                  b=z.read('cdcf/x86-off/build/'+p)
+                  assert hashlib.sha256(b).hexdigest()==d
+                  if p.endswith('.json'): (o/'reference-build-manifest.json').write_bytes(b)
+          PY
+      - name: Matching native rebuild and pinned QEMU source
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          cargo +1.95.0 fetch --locked
+          rustc +1.95.0 -vV > "$o/rustc.txt"
+          cargo +1.95.0 -V > "$o/cargo.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          export CYXIA_CONTROL_PLANE=off
+          python3 -B tools/os_x86.py build --graphics --profile release --output "$o/build" 2>&1 | tee "$o/build.log"
+          printf '%s  %s\n' 04fc48d0d23bd46b8268f82990ed328290789ad0651b0fd4c1774e8a0feb1056 "$o/build/kernel.elf" 04f670598a90d7412b775afab5f3ed6bdc8177fbb1bada6be32a84c0792ace44 "$o/build/boot.bin" | sha256sum -c
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > "$o/qemu-source.txt"
+          (cd "$qsrc"; ./configure --target-list=aarch64-softmmu,x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$o/qemu-configure.log"; ninja -C build qemu-system-aarch64 qemu-system-x86_64 2>&1 | tee "$o/qemu-build.log")
+          printf '%s  %s\n' ae6f6aa973aaccc143f57aa960fb035fd9de4daee4ad0cd713322f8c259e7650 "$qsrc/pc-bios/bios-256k.bin" | sha256sum -c
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > "$o/qemu.sha256"
+          "$qsrc/build/qemu-system-x86_64" --version > "$o/qemu-version.txt"
+      - name: Explicit diagnostic environment rebind and two disposable Guest runs
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          qsrc="$RUNNER_TEMP/qemu-source"
+          sha256sum -c "$o/qemu.sha256"
+          export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
+          export CYXIA_CONTROL_PLANE=off
+          export PYTHONPATH="$o/request/inputs:$PWD/tools"
+          cat > "$o/coordinator_rebind.py" <<'PY'
+          # Main-coordinator explicit rebind: only locally rebuilt manifest and QEMU
+          # digest change; original request, media, firmware, ELF and boot bytes,
+          # source tree, strict oracle and two-scratch experiment remain pinned.
+          import sys,pathlib,json,hashlib,runpy
+          import cold_gate_probe as prior
+          import os_x86,x86_64 as pc
+          o=pathlib.Path(sys.argv[1]); archive=pathlib.Path(sys.argv[2]); qemu=pc.executable(sys.argv[3])
+          build=o/'build'
+          m=os_x86.validate_build(build)
+          ref=json.loads((o/'reference-build-manifest.json').read_text())
+          for key in ('target','features','profile','control_plane','sources','source_sha256','producer_sources','artifacts','rustflags'):
+              assert m[key]==ref[key],key
+          assert m['control_plane']=='off' and m['features']==['os-runtime','graphics']
+          for p in ('kernel.elf','boot.bin'):
+              assert prior.sha((build/p).read_bytes())==prior.BUILD[p]
+          ident=pc.qemu_identity(qemu)
+          assert ident['firmware']['bios256_sha256']==prior.BIOS
+          from verify_cdcf_pci_recovery import require_pinned_qemu_version
+          require_pinned_qemu_version(ident['version'])
+          old={'manifest':prior.BUILD['build-manifest.json'],'qemu':prior.QEMU}
+          new={'manifest':prior.sha((build/'build-manifest.json').read_bytes()),'qemu':ident['sha256']}
+          (o/'environment-rebind.json').write_text(json.dumps({'original':old,'actual':new,'qemu_source':'f8ed81651e61d9c2166df6121ce2af0f44f06b3e','qemu_identity':ident,'scope':'new diagnostic runtime identity only; original UNKNOWN and formal gate unchanged'},indent=2)+'\n')
+          prior.BUILD['build-manifest.json']=new['manifest']
+          prior.QEMU=new['qemu']
+          sys.argv=[str(o/'request/inputs/probe_v2.py'),str(archive),'--build',str(build),'--qemu',str(qemu),'--output',str(o/'r290-cold-gate')]
+          runpy.run_path(sys.argv[0],run_name='__main__')
+          PY
+          set +e
+          timeout --kill-after=10s 300 python3 -B "$o/coordinator_rebind.py" "$o" "$GITHUB_WORKSPACE/prior/16358762710.zip" "$qsrc/build/qemu-system-x86_64" 2>&1 | tee "$o/probe.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$o/probe.exit"
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          printf '%s  %s\n' f36d2bfd70e281759bae1bb02dbfeefc4059525d317d4b971d0e36dd60912ec1 "$GITHUB_WORKSPACE/prior/16358762710.zip" | sha256sum -c
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r294-fs-cold-gate-evidence
+          path: evidence/
+          if-no-files-found: error
