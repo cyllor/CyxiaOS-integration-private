@@ -1,0 +1,104 @@
+{
+  "round": "R303",
+  "source_head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+  "source_tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+  "historical_heads": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design_commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+  "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+  "packages": 99,
+  "edges": 73,
+  "previous_checkpoint": {
+    "commit": "587549162c7bdaf2bf422c3c3b4f31712aa48dec",
+    "blob": "a0c7accbaa2cf5e615ad50094a3144ea314811d5"
+  },
+  "post307": {
+    "run": 48743059812,
+    "jobs": [
+      149839808150,
+      149839808685,
+      149839808955,
+      149841284560
+    ],
+    "status": "4/4 success",
+    "host_entries": 14,
+    "python_aggregate": 214,
+    "artifact": 16500706644,
+    "sha256": "e9c159ff050134b9e2032ad50d15dab09cea331b671bec73ee1b57da2b1d2fa1"
+  },
+  "f13": {
+    "request": "F13-R260-70184F38-LAC-FEATURE-HOST-01",
+    "handoff": "1bc9f7089b64145493a9eb52008ac72985ec576d",
+    "request_blob": "051e361642b71a64a38c88e5fc63cd51ff32282a",
+    "checkout": "70184f3824e7130fca632f3a38eb2eab2a24e643",
+    "tree": "ab947bf29a013f0c42e5daa6f06a9960418cc0c7",
+    "run": 48368172303,
+    "job": 148532751193,
+    "step": 6,
+    "artifact": 16316480831,
+    "sha256": "278f472d7625865e9678d17f557f19d5fb51681095a5b31699abc6002b1e5e39",
+    "status": "historical 7+1 host PASS, no new execution; both direct source blobs still match, no PASS inheritance",
+    "saved_uid_run": 48717110397,
+    "saved_uid_job": 149754241107,
+    "saved_uid_status": "prior 3 PASS, not new"
+  },
+  "r252": {
+    "original_handoff": "0bdf32b9226b0c9777906e8ac448f77c1399026d",
+    "merged_pr": 294,
+    "merge": "843a05b913f2f3f075080473e696e08a2a83986a",
+    "merged_head": "59a2076a7da50718538780b4ad22ed8f1c75ee9f",
+    "source_blobs": [
+      "13c5254c63a941f7eb5567d6ac35c1f199500aa5",
+      "7be3afc6300ed0499cbf74423bb3a056e2f1c2db"
+    ],
+    "historical_native_run": 48355843222,
+    "job": 148488707133,
+    "test_tree": "6839c2f1b03960aa7f222accb87a67f4058279a8",
+    "artifact": 16310917543,
+    "sha256": "6d35dd3a20ec52dfb4f785c8efdf3d34ff45f845a4728957e3e23572f59c8ee2",
+    "host_aux": 44,
+    "host_adjacent": 22,
+    "guest_checks": [
+      10,
+      10,
+      5
+    ],
+    "status": "merged auxiliary sources match current; current-tree native regression pending; no new production grant, historical failures retained; AI_DIRECT present in off build, no cold-OFF proof",
+    "new_workflow": {
+      "branch": "validation/r303-ipc-current-tree",
+      "commit": "1d1bee167644282b0d2c99c6b60cbb2406a26c86",
+      "blob": "44430c14110e3a184d4da834c9772549b7921c81",
+      "run": 48749494657,
+      "job": 149861394372,
+      "attempt": 1,
+      "step3": "success",
+      "step4": "in_progress",
+      "guest": "NOT_RUN"
+    }
+  },
+  "counts": {
+    "new_l1": 0,
+    "new_l2": 0,
+    "new_l3": 0,
+    "new_actions": 1,
+    "new_guest_completed": 0,
+    "archives": 3,
+    "members": 83
+  },
+  "limitations": [
+    "branch protection GET 403; protected true, no rules changed",
+    "specialist results truncated; 14 queried, no confirmed new Futex production candidate",
+    "no new host or Guest execution completed by this run; independent archival audit exit 0",
+    "full Word semantic review and candidate queue age not completed",
+    "no separate START checkpoint; original R302 retained"
+  ],
+  "next": [
+    "consume R303 IPC current-tree job and artifacts; reconcile R252 exact remaining scope without redundant implementation",
+    "Futex private candidate full bytes then exact seven RED to GREEN and regression; retain old failure",
+    "F12 R2 rebind and shared recovery contract, D05/TCP completion authority, #274 production caller and DMA; retain #304 failures"
+  ]
+}
