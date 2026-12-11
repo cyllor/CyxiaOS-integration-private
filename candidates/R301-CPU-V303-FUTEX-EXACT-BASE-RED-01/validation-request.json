@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R301-CPU-V303-FUTEX-EXACT-BASE-RED-01",
+  "task_id": "Automation_c08a1f7cf6ac81919737534f13fc72cd",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "68747b257fde136d7cf981f96bde708ee6fd911c",
+  "head_sha": "68747b257fde136d7cf981f96bde708ee6fd911c",
+  "checkout_sha": "68747b257fde136d7cf981f96bde708ee6fd911c",
+  "source_tree_sha": "778a5e7e08992cac0560df27fdf57d7735b6999f",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F02 task generation/exit/wake; F03 mapping generation; LAC proposal 8.4 / LA-T05 (Proposed)",
+    "PR #306 R301: diagnostic only, coordinator must review and deduplicate; implementation requires applicable successful post-merge CI and rechecked preimages, ownership and dependencies"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R301-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/futex_diagnostics.rs",
+      "bytes": 1482,
+      "sha256": "64c9e827552fff3ac06e5bc22a0b203cda67c5732610e7b40b320fee3a458dd2"
+    },
+    {
+      "path": "inputs/run_futex_diagnostics.py",
+      "bytes": 1392,
+      "sha256": "28c491bd33ac10e04a9497c267cf406a54fd5ad9280f7feb69c415f40f716ab4"
+    },
+    {
+      "path": "inputs/run_robust_diagnostics.py",
+      "bytes": 4096,
+      "sha256": "b0d699028c27a7731e57b13010b4a96e0834f159dda928c8002b3e4c2dce7055"
+    },
+    {
+      "path": "inputs/r286_futex_exit_binding.rs",
+      "bytes": 3769,
+      "sha256": "c647615d191c3a369f41b6b257f6c2215b93211be9a82987a7ebff2ba22d0406"
+    },
+    {
+      "path": "inputs/run_diagnostic.py",
+      "bytes": 3446,
+      "sha256": "27065528e21234fb81cd6dd3f864bd25d25e9e7657f065475b083dc85230f0e7"
+    },
+    {
+      "path": "inputs/run_r301.py",
+      "bytes": 5951,
+      "sha256": "a8feded304101b5daa63616936b5135ea6c8c2082457f66312d2111599ae2c75"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "r301-exact-base-seven-red-and-29-regression",
+      "argv": [
+        "python3",
+        "-B",
+        "inputs/run_r301.py",
+        "ISOLATED_CHECKOUT"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "Cargo test; Rust/Cargo 1.95.0; locked offline dependencies",
+      "features": [
+        "futex-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 2700,
+      "assertions": [
+        "Coordinator independently verifies prerequisites and deduplicates before scheduling.",
+        "Execute 29 existing library tests plus 8 historical fixture tests: seven original negative assertions and one characterization; preserve actual outcomes including unexpected PASS.",
+        "Retain complete raw logs, actual per-suite argv/exit codes, run/job/attempt, toolchain versions and overlay tree; missing cases and failed preparation are not RED.",
+        "Verify original fixture bytes and four preimages, clean exact checkout before and after each suite. No production modification.",
+        "No Guest or formal acceptance claim."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
