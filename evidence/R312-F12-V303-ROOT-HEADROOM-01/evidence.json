@@ -1,0 +1,71 @@
+{
+  "package_id": "R312-F12-V303-ROOT-HEADROOM-01",
+  "task_id": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+  "base_sha": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+  "base_tree": "8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978",
+  "live_head": "528f537a1755703708734a7b108d0bd4a7314be3",
+  "live_tree": "b00a2ce76b21767e8c0caaa7f6beff612df408f0",
+  "candidate_source_head": null,
+  "candidate_head_note": "No public product commit created. Exact candidate source tree reconstructed from base and single-file patch; coordinator creates actual candidate commit and checks tree.",
+  "candidate_tree": "53bf3cbad6d7612680783c06108d9f67cce1e508",
+  "candidate_blob": "2f9b70f923d3b9de6fc6e2752aa469b4d4c6a5f3",
+  "candidate_fixture_overlay_tree": "1f0a26acc486a1d2715186cc64854cc281d0a44a",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": "F12 §7.5.2–7.5.6; F03 retained custody; F15 evidence boundaries",
+  "activation_checkpoint": "40bfde9352eb3b3ca8b40be1712a03ebdd3161e1",
+  "authority": "Existing isolated Custody root semantic version only",
+  "red": {
+    "run": 48874321970,
+    "attempt": 1,
+    "job": 150298871759,
+    "step": 6,
+    "workflow_commit": "b1a2c3fc89ec0a4b9778095060a3417f856ceee3",
+    "checkout": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+    "product_tree": "8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978",
+    "test_tree": "364101ba21dbbbbcd405ede31f1af12e5c4e2447",
+    "list_exit": 0,
+    "test_exit": 101,
+    "artifact": 16567918861,
+    "artifact_sha256": "abf130c2c1828fe9252860655419799268d74df07a6fc677d2d459341c3e5f02",
+    "tests": [
+      "r312_root_headroom_preserves_admitted_receipt",
+      "r312_root_headroom_rejects_unclosable_export"
+    ]
+  },
+  "files": [
+    {
+      "path": "red-job.log",
+      "bytes": 37741,
+      "sha256": "ffe8f380ca53514b2ec9e2966ea59c74d098cb644489e09247f0b467253c5589"
+    },
+    {
+      "path": "original-fixture.patch",
+      "bytes": 2593,
+      "sha256": "d6c6bbd07bfae8c1ab5b6ca5e15bb330a2ce4aca6f0a018763ccb7f29a80063c"
+    },
+    {
+      "path": "original-fixture.rs",
+      "bytes": 2132,
+      "sha256": "cde3b39c577005ec60f7a0b70185c97899c269c60f81a212cfec69872d0f737a"
+    },
+    {
+      "path": "original-validation-request.json",
+      "bytes": 3099,
+      "sha256": "306d86e98f24e33e3e9302dd058e0afc8102cf54f4be4644a3f94733a8442ab2"
+    }
+  ],
+  "patch_bytes": 8666,
+  "patch_sha256": "3891b45069210c0da5c04ba5407fb2e36a6c4d3ac22aa107438937c6d88dafaa",
+  "candidate_source_bytes": 30829,
+  "candidate_source_sha256": "23634defcafeb3f1a401526288ed8c081ffbdd2139f127f9372061cddf45de2c",
+  "expected": "Original fixture bytes unchanged; apply original-fixture.patch as a test-only overlay on candidate (context shifted; do not use --index unless rebase patch index; independently verify overlay tree). Both original assertions PASS, inline mixed and old root saturation controls PASS, exact read-only regression suites PASS, cargo fmt check. No new root version spent for replay or failed callbacks. Retain historical negative evidence and unrelated local/landing/CPU HOLD.",
+  "not_run": [
+    "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate --lib r312_root_headroom -- --nocapture --test-threads=1",
+    "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate --lib root_version_tests -- --nocapture --test-threads=1",
+    "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_page_transfer -- --nocapture --test-threads=1",
+    "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_candidate -- --nocapture --test-threads=1",
+    "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_atomic_admission -- --nocapture --test-threads=1",
+    "cargo +1.95.0 fmt --all -- --check"
+  ],
+  "limitations": "Candidate not compiled or executed. Root version proof is conditional on existing legal physical/landing/sequence constraints; no actual local headroom, ROOT capacity or native proof. Hash verified in isolated source transformation; product commit not created. Main coordinates all tests. No formal gate changes."
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 4,
+  "package_id": "R312-F12-V303-ROOT-HEADROOM-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "target_branch": "work/v0303-unified-integration",
+  "files": [
+    "crates/kernel-core/src/v0301_candidate/page_transfer.rs"
+  ],
+  "patch_sha256": "3891b45069210c0da5c04ba5407fb2e36a6c4d3ac22aa107438937c6d88dafaa",
+  "evidence_sha256": "a0c4972ff6df93f368c65963fb2212517684445aeb0db745d5e249d53d3528c9",
+  "tests": [
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate --lib r312_root_headroom -- --nocapture --test-threads=1",
+      "exit_code": 101,
+      "source_tree_sha": "364101ba21dbbbbcd405ede31f1af12e5c4e2447",
+      "result": "FAIL"
+    },
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate --lib r312_root_headroom -- --nocapture --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "1f0a26acc486a1d2715186cc64854cc281d0a44a",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate --lib root_version_tests -- --nocapture --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "53bf3cbad6d7612680783c06108d9f67cce1e508",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_page_transfer -- --nocapture --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "53bf3cbad6d7612680783c06108d9f67cce1e508",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_candidate -- --nocapture --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "53bf3cbad6d7612680783c06108d9f67cce1e508",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate,v0302-candidate --test v0301_atomic_admission -- --nocapture --test-threads=1",
+      "exit_code": null,
+      "source_tree_sha": "53bf3cbad6d7612680783c06108d9f67cce1e508",
+      "result": "NOT_RUN"
+    },
+    {
+      "command": "cargo +1.95.0 fmt --all -- --check",
+      "exit_code": null,
+      "source_tree_sha": "53bf3cbad6d7612680783c06108d9f67cce1e508",
+      "result": "NOT_RUN"
+    }
+  ]
+}
