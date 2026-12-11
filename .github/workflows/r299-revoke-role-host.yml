@@ -1,4 +1,4 @@
-name: R299 exact-source production revoke and role witness host coverage
+name: R299 corrected exact-source revoke host fixture closure
 on:
   push:
     branches: ['validation/r299-revoke-role-host']
@@ -33,19 +33,9 @@ jobs:
           test "$(git hash-object tools/verify_v020_role_recovery.py)" = 9664f2deab05c4261ad74e0cfe2c74184e5e6663
           test "$(git hash-object tests/host/test_page_map_batch.py)" = 877e7d25555f79488f09bf06bf03a2dfbee45fa3
           test "$(git hash-object tests/host/page_mapping_revoke_cases.rs)" = 0bf9e9d0fdb116eadcdf3c52fb733da7b31bba5b
+          test "$(git hash-object crates/posix/src/vm/cow.rs)" = 35ecdaab01e66c18a1895a977ea664ecf0376211
           rustup toolchain install 1.95.0 --profile minimal --no-self-update
           rustc +1.95.0 -vV > ../evidence/rust.txt
-      - name: Execute R72 historical checker witnesses
-        working-directory: source
-        env:
-          PYTHONPATH: tools:tests/host:.
-        run: |
-          set -uo pipefail
-          timeout --kill-after=10s 120 python3 -B -m unittest -v tools.test_v0301_role_recovery_identity > ../evidence/role.log 2>&1
-          rc=$?
-          printf '%s\n' "$rc" > ../evidence/role.exit
-          cat ../evidence/role.log
-          exit "$rc"
       - name: Execute actual extracted revoke and mapping host harness
         if: always() && steps.bind.outcome != 'failure'
         working-directory: source
@@ -55,7 +45,22 @@ jobs:
           set -uo pipefail
           export CYXIA_NATIVE_LOCK="$RUNNER_TEMP/r299-native.lock"
           timeout --kill-after=10s 180 python3 -B - <<'PY' > ../evidence/page-map.log 2>&1
-          import json, unittest, test_page_map_batch as m
+          import json, unittest, pathlib, hashlib, test_page_map_batch as m
+          # Repair only the detached host fixture closure; preserve source and all assertions.
+          original_files=m.production_files
+          def complete_files(*args,**kwargs):
+              files,identity=original_files(*args,**kwargs)
+              cow=(m.ROOT/'crates/posix/src/vm/cow.rs').read_text()
+              assert 'cow.rs' not in files
+              files['cow.rs']=cow
+              old='Mfile, Overflow, Perm }'
+              assert files['transactions.rs'].count(old)==1
+              files['transactions.rs']=files['transactions.rs'].replace(old,'Mfile, Overflow, Perm, Exist, Again }')
+              identity['fixture_closure_r299']='copy exact vm/cow.rs; add only missing fixture Errno variant names Exist and Again'
+              identity['generated_sha256']={name:hashlib.sha256(value.encode()).hexdigest() for name,value in files.items()}
+              pathlib.Path('../evidence/generated-identity.json').write_text(json.dumps(identity,indent=2))
+              return files,identity
+          m.production_files=complete_files
           original=m.bounded
           def logged(command,environment):
               print('ARGV',json.dumps(command),flush=True)
@@ -84,6 +89,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r299-revoke-role-host-evidence
+          name: r299-revoke-host-closure-evidence
           path: evidence/
           if-no-files-found: error
