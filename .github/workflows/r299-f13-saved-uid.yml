@@ -74,6 +74,8 @@ jobs:
       - name: Execute approved isolated diagnostic
         env:
           CARGO_NET_OFFLINE: 'true'
+          # Standalone rustc --test harness requires unwind-compatible host library.
+          CARGO_PROFILE_DEV_PANIC: 'unwind'
         run: |
           set -euo pipefail
           # The immutable probe creates its own temporary target and checks clean checkout.
