@@ -1,0 +1,136 @@
+{
+  "round": "R298",
+  "date": "2026-12-11",
+  "stage": "END_BOUNDED_EVIDENCE_CONSUMED",
+  "previous_checkpoint": "2f253f8bfa38afdefb5a8d2e813c201a5e167f25",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "ledger_packages": 98,
+    "ledger_dependencies": 73,
+    "tree_entries": 5262
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "completed_experiment": {
+    "run": 48703153534,
+    "attempt": 1,
+    "job": 149707499399,
+    "workflow_commit": "ef0a3dd3666bca1216e67495cce71896d346bd26",
+    "test_tree": "5d604e6b47abcfe37d7b213bd9252872976e4944",
+    "artifact": 16482686212,
+    "bytes": 239105,
+    "sha256": "9783c3b0aac83cdf5c4537b84748b2b357213cbd5cbda3ae109b9917093852ca",
+    "members": 59,
+    "log_characters": 325442,
+    "build_exit": 0,
+    "driver_exit": 0,
+    "qemu_exit": 33,
+    "guest": "PASS_LIMITED_COMPONENT_DIAGNOSTIC",
+    "qmp_pairs": 41,
+    "registers": 16,
+    "backing_nonzero_bytes": [
+      8,
+      8,
+      8,
+      0
+    ],
+    "backing_sha256_before": "f733c81afa7d9eb5adbb6fda39c3bd848fed10c99b9b455bf236fa1ae0909ab9",
+    "backing_sha256_after": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "pte": [
+      "0x800000000014a025",
+      "0x0",
+      "0x0",
+      "0x0"
+    ],
+    "ack_timeout": [
+      2,
+      2,
+      1,
+      2
+    ],
+    "ack_retry": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "quarantine": 1,
+    "alloc_denied": 1,
+    "stale_handle": 1,
+    "boot_sha256": "6123a8dc2013da9cc56aef3083ffcb213163991dcd50921e6929942288516e57",
+    "kernel_sha256": "74e9ba3b587e30be07b69fca9f1ad98ecc2dd96d5a58b4c0d4958e37e2834e00",
+    "audit_program_sha256": "82202fc5352c35b5d8c386dc2509a1f286d9524d23578313ba88fa57962b55ca",
+    "audit_result_sha256": "8896f5055eedd4c6c804c288c7305746f19ab5d355f38a7a6039dd3288f38259",
+    "audit_exit": 0,
+    "scope": "Actual FramePool and PoolBridge; caller constructs unsafe completion only after actual proof, exclusive one-page fixture; not full-os caller or DMA. Only eight original bytes nonzero; whole page observed zero on reuse but not all-byte dirty pattern."
+  },
+  "production_audit": {
+    "user_heap_blob": "81cded7acfc90c121305d18943047fc3c50f7f2c",
+    "pool_blob": "c39b387069d89a135657f138f5c2b161e87904db",
+    "user_blob": "527b9c850e6fd96bb59914ee6a7ffef78b844ff7",
+    "finding": "Live x86 Runner::unmap_heap calls revoke_range with expect; UserHeap invokes FnOnce callback before unmap_into/backing release and ReleaseReceipt; pool::release itself does not validate actual TLB ACK; teardown invokes space.retire before heap.clear. Actual production failure/teardown caller evidence pending; no new product FAIL assigned."
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_total": 15,
+    "private_branches": 425,
+    "latest_new_complete_production_candidate_confirmed": 0,
+    "limits": "Most reports truncated, queue age unknown; F15 reports proof matrix, not independently verified this round"
+  },
+  "pr298": {
+    "head": "c063c2d037a0037d6d4837097adc76bfed0285d6",
+    "test_commit": "2db8cfa40edc3f1fe1997b18a0ab4fa6aa239395",
+    "draft": true,
+    "development_run": 48684455061,
+    "development_jobs_success": 4,
+    "native_runs": [
+      48684446868,
+      48684454960
+    ],
+    "guest_success": 15,
+    "guest_failure": 3,
+    "dependency_failure": 2,
+    "decision": "HOLD"
+  },
+  "rules": {
+    "single_writer": "disabled",
+    "l2_ruleset": 28390350,
+    "history_ruleset": 28390443,
+    "branch_protected": true,
+    "branch_protection_read": "403 Resource not accessible by integration; branch rules endpoint rejected 400; do not assert current exact L1 required contexts from this read"
+  },
+  "merges": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "new_runs": 0,
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "No separate START checkpoint; previous checkpoint read",
+    "No public or automation mutation",
+    "No new Rust or QEMU execution initiated; consumed prior completed run",
+    "QEMU and firmware binary hashes runner recorded only",
+    "Full Word, complete candidate queue and all successful PR298 artifacts not revalidated"
+  ],
+  "next": [
+    "Production full-os caller gating test and actual DMA retirement independent; no duplicate isolated frame experiment",
+    "F12/#250 native unique accounting and recovery supply",
+    "Preserve existing Futex/D05/TCP/FS and PR298 failure obligations"
+  ]
+}
