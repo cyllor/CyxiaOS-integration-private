@@ -1,0 +1,89 @@
+name: R299 exact-source production revoke and role witness host coverage
+on:
+  push:
+    branches: ['validation/r299-revoke-role-host']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  PYTHONDONTWRITEBYTECODE: '1'
+  CARGO_NET_OFFLINE: 'true'
+jobs:
+  host-coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 474e9f83568b3282eb35ba51d0e1ec1b75082cdc
+          path: source
+          persist-credentials: false
+      - name: Bind source and existing test bytes
+        id: bind
+        working-directory: source
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence
+          git rev-parse HEAD HEAD^{tree} > ../evidence/source.txt
+          test "$(git rev-parse HEAD)" = 474e9f83568b3282eb35ba51d0e1ec1b75082cdc
+          test "$(git rev-parse HEAD^{tree})" = 804d2ad261df5c28298a49b54888c6a564f48ce2
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git hash-object tools/test_v0301_role_recovery_identity.py)" = b9bfefef34fc3face58ff88f04b7f4dc9a031902
+          test "$(git hash-object tools/verify_v020_role_recovery.py)" = 9664f2deab05c4261ad74e0cfe2c74184e5e6663
+          test "$(git hash-object tests/host/test_page_map_batch.py)" = 877e7d25555f79488f09bf06bf03a2dfbee45fa3
+          test "$(git hash-object tests/host/page_mapping_revoke_cases.rs)" = 0bf9e9d0fdb116eadcdf3c52fb733da7b31bba5b
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc +1.95.0 -vV > ../evidence/rust.txt
+      - name: Execute R72 historical checker witnesses
+        working-directory: source
+        env:
+          PYTHONPATH: tools:tests/host:.
+        run: |
+          set -uo pipefail
+          timeout --kill-after=10s 120 python3 -B -m unittest -v tools.test_v0301_role_recovery_identity > ../evidence/role.log 2>&1
+          rc=$?
+          printf '%s\n' "$rc" > ../evidence/role.exit
+          cat ../evidence/role.log
+          exit "$rc"
+      - name: Execute actual extracted revoke and mapping host harness
+        if: always() && steps.bind.outcome != 'failure'
+        working-directory: source
+        env:
+          PYTHONPATH: tools:tests/host:.
+        run: |
+          set -uo pipefail
+          export CYXIA_NATIVE_LOCK="$RUNNER_TEMP/r299-native.lock"
+          timeout --kill-after=10s 180 python3 -B - <<'PY' > ../evidence/page-map.log 2>&1
+          import json, unittest, test_page_map_batch as m
+          original=m.bounded
+          def logged(command,environment):
+              print('ARGV',json.dumps(command),flush=True)
+              code,output=original(command,environment)
+              print(output,flush=True)
+              print('EXIT',code,flush=True)
+              return code,output
+          m.bounded=logged
+          suite=unittest.defaultTestLoader.loadTestsFromModule(m)
+          result=unittest.TextTestRunner(verbosity=2).run(suite)
+          raise SystemExit(0 if result.wasSuccessful() else 1)
+          PY
+          rc=$?
+          printf '%s\n' "$rc" > ../evidence/page-map.exit
+          cat ../evidence/page-map.log
+          exit "$rc"
+      - name: Verify unchanged checkout
+        if: always()
+        working-directory: source
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree} > ../evidence/source-after.txt
+          cmp ../evidence/source.txt ../evidence/source-after.txt
+          git status --porcelain --untracked-files=all > ../evidence/status-after.txt
+          test -z "$(cat ../evidence/status-after.txt)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r299-revoke-role-host-evidence
+          path: evidence/
+          if-no-files-found: error
