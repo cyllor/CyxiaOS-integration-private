@@ -1,0 +1,24 @@
+{
+  "kind": "private_coordinator_auxiliary_overlay",
+  "scope": "R310-dependent final snapshot command-window replay; not production approval",
+  "base": "4dfa3abd18f7baaa372f0b131b362b9ec3439f8c",
+  "base_tree": "3395dac6cee3626d5cedfb11fa9ba472e009d2de",
+  "parent_overlay_tree": "22e1a92fdffac2bcb2b917322075d0afe4a0e3b2",
+  "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "red_run": 48831312283,
+  "red_artifact": 16545898868,
+  "files": [
+    {
+      "path": "tools/os_signal_restart.py",
+      "preimage": "bb68af70356d8dffca82204097343d9e8495603e",
+      "blob": "a5e7f59738c9cc1336602a1b48f7018beca09c0b"
+    },
+    {
+      "path": "tools/os_shared_object_probe.py",
+      "preimage": "dea2827fb85482e0b9ffbf236e37c2ed49234d4c",
+      "blob": "ca2971327204a928d578dca0c38966cb420048c8"
+    }
+  ],
+  "status": "PENDING",
+  "proof": "AUXILIARY"
+}
