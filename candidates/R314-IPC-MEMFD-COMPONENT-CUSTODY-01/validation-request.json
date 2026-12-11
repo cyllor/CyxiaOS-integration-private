@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R314-IPC-MEMFD-COMPONENT-CUSTODY-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "528f537a1755703708734a7b108d0bd4a7314be3",
+  "head_sha": "528f537a1755703708734a7b108d0bd4a7314be3",
+  "checkout_sha": "528f537a1755703708734a7b108d0bd4a7314be3",
+  "source_tree_sha": "b00a2ce76b21767e8c0caaa7f6beff612df408f0",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F04 lines 281,291,293: original request/effect custody, bounded SCM reclaim",
+    "F15 evidence separation; browser-lac-candidate-integration-r2 manifest 4af343225e6174daeebd22ea4327a6ec8458a402"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/probe.rs",
+      "bytes": 4025,
+      "sha256": "e082f3d018ce62ec8444bb2d9b276d6372a091bd10b8a72c9940764d955c399c"
+    },
+    {
+      "path": "inputs/run.py",
+      "bytes": 3018,
+      "sha256": "98e7680376eef99cd0eb655f182397162a109103b559487dad551c669a909ac4"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "memfd-component-custody",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import os,runpy;runpy.run_path(os.environ['CYXIA_VALIDATION_REQUEST_DIR']+'/inputs/run.py',run_name='__main__')"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "dev",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Coordinator must verify both immutable input hashes, stage request outside source checkout and set CYXIA_VALIDATION_REQUEST_DIR to its absolute directory; use locked Rust 1.95.0 and verified offline cache.",
+        "Compile actual cyxia-posix, cyxia-kernel-core, cyxia-contracts libraries; no production source edit; verify exact source before and after.",
+        "Legal full-capacity control: description close preserves live mapping, final drop reports exact slots, release completes at zero spare capacity, old handle and duplicate receipt reject.",
+        "Injected wrong-owner receipt must reject before ledger changes; separately observe backing metadata free and possible slot reselection with spare ledger capacity. Deliberately injected mismatch is not evidence of reachable production Store state.",
+        "Host metadata only: synthetic trusted admission and revoke proof; no Store::release_batch execution, no physical mapping or actual Guest; exit zero means diagnostic assertions held, not a product PASS. Preserve raw stdout/stderr, build and probe exits and input identity."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
