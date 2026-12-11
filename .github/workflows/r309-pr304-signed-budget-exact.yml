@@ -1,0 +1,50 @@
+name: R309 exact PR304 signed budget replay
+on:
+  push:
+    branches: ['validation/r309-pr304-signed-budget-exact']
+    paths: ['.github/workflows/r309-pr304-signed-budget-exact.yml']
+permissions:
+  contents: read
+jobs:
+  signed-budget-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 7f4ecb829966b8b5e8624bc0ea73191f88f68622
+          persist-credentials: false
+          path: combined
+      - name: Verify exact PR merge tree and unchanged test input
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r309budget
+          git rev-parse HEAD HEAD^{tree} > artifacts/r309budget/source.txt
+          test "$(git rev-parse HEAD)" = 7f4ecb829966b8b5e8624bc0ea73191f88f68622
+          test "$(git rev-parse HEAD^{tree})" = c61e5cb683969270658bda4971f9461b3edd5fb6
+          test "$(git hash-object tools/test_v020_signed_budget.py)" = 4f8501877ba342171a712e3ab931da0187276251
+          git hash-object tools/v0199_budget_trace.py tools/verify_v020_signed_resident.py tools/test_v020_signed_budget.py > artifacts/r309budget/blobs.txt
+          python3 --version > artifacts/r309budget/python.txt
+          sha256sum tools/v0199_budget_trace.py tools/verify_v020_signed_resident.py tools/test_v020_signed_budget.py > artifacts/r309budget/inputs.sha256
+      - name: Replay exact signed budget suite (auxiliary evidence only)
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          set +e
+          PYTHONPATH=tools:. python3 -B -m unittest -v tools.test_v020_signed_budget > artifacts/r309budget/replay.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > artifacts/r309budget/replay.exit
+          cat artifacts/r309budget/replay.log
+          sha256sum -c artifacts/r309budget/inputs.sha256
+          git diff --exit-code
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r309-pr304-signed-budget-replay
+          path: combined/artifacts/r309budget/
+          retention-days: 7
+          if-no-files-found: error
