@@ -1,0 +1,126 @@
+{
+  "round": "R313",
+  "previous": "606fc9f5-58f0-832b-9b47-8b6021ee9ea7",
+  "source": {
+    "head": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+    "tree": "8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "revision": "browser-lac-candidate-integration-r2",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "active_ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7"
+  },
+  "previous_checkpoint": {
+    "commit": "68e4aa4cbc1b20233f7e98a1c58f0522ced4182f",
+    "blob": "b83847c2a5ff2f240433707b49a84f30cd6437b1",
+    "characters": 4003
+  },
+  "pr309": {
+    "merged_previous_round": true,
+    "post_merge_run": 48845129460,
+    "attempt": 1,
+    "conclusion": "success",
+    "jobs": [
+      150195319875,
+      150195320086,
+      150195319419,
+      150196929014
+    ],
+    "workspace_pass": 3392,
+    "workspace_fail": 0,
+    "workspace_ignored": 1,
+    "python": 219
+  },
+  "f12_red": {
+    "run": 48844905538,
+    "attempt": 1,
+    "job": 150194512174,
+    "step": 5,
+    "checkout": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "base_tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "fixture_tree": "8ceaab2d2db2ce5679fa42cce66afdb1ad4a8502",
+    "source_blob": "e8e0b37b857409d3db89e4a6b68288ba8c105c8d",
+    "fixture_sha256": "cde3b39c577005ec60f7a0b70185c97899c269c60f81a212cfec69872d0f737a",
+    "patch_sha256": "d6c6bbd07bfae8c1ab5b6ca5e15bb330a2ce4aca6f0a018763ccb7f29a80063c",
+    "command": "cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core --features v0301-candidate --lib r312_root_headroom -- --nocapture --test-threads=1",
+    "list_exit": 0,
+    "test_exit": 101,
+    "red": 2,
+    "green": "NOT_RUN",
+    "classification": "HOST_TEST; injected near-limit state, not native"
+  },
+  "pr310": {
+    "old_head": "227896a97bd5ad0687a09a34c5cf48d90e2c0028",
+    "old_run": 48844148849,
+    "old_conclusion": "success",
+    "head": "99c38b4376453946b2051dfffba2072e84fad6ea",
+    "tree": "b00a2ce76b21767e8c0caaa7f6beff612df408f0",
+    "test_commit": "ae7565ca155257252ffb7425de53550a757422d5",
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db",
+    "run": 48853370497,
+    "status": "in_progress",
+    "draft": true,
+    "authorization_effective": false,
+    "preimages_match": 8,
+    "previous_R255_parked": true
+  },
+  "artifacts": [
+    {
+      "id": 16555149006,
+      "sha256": "361b2a6af075c176e22e06d77fc18f8ea3a346037616e093a70b25aa4c5603ec",
+      "members": 12
+    },
+    {
+      "id": 16555522367,
+      "sha256": "f7bc2483034ffe43d7b70fa16e31a6033a1644582ff2f3056194489a37fcee0b",
+      "members": 17
+    },
+    {
+      "id": 16556611207,
+      "sha256": "dc0312dc87da97cb9f3a6feef9fc65322cdc47fce634c1126d2740a87cf93677",
+      "members": 347
+    }
+  ],
+  "local_auxiliary": {
+    "state_weight": {
+      "empty": 0,
+      "pending": 3,
+      "unknown": 2,
+      "imported": 1,
+      "cancelled": 1
+    },
+    "slots": 4,
+    "headroom_max": 16,
+    "valid_pairs": 7125,
+    "allowed_transitions": 42800,
+    "denied": 2625,
+    "old_next_only_violations": 2620,
+    "exit": 0,
+    "scope": "arithmetic abstraction only, no Rust/native/model-check proof"
+  },
+  "counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "new_private_runs": 0,
+    "new_pr_ci": 1
+  },
+  "limitations": [
+    "No separate START checkpoint",
+    "branch protection detail 403; no changes to rules",
+    "specialist reports partly truncated; not all candidate bytes consumed",
+    "reference archive summary review only, no independent decoding of all registers/NBD",
+    "F12 production patch not authorized before ledger merge and post-merge checks",
+    "no new native experiment triggered; consume existing results and avoid duplicate inputs"
+  ],
+  "next": [
+    "consume PR310 exact new CI then normal merge if all applicable conditions satisfied, check post-merge CI and direct preimages before activation",
+    "F12 bounded root-only remediation, original RED preserved, exact candidate GREEN and regression",
+    "PR304/308 new combination review, preserve original Arena failures",
+    "274 native retirement and DMA custody; 250 actual CPU accounting"
+  ]
+}
