@@ -1,0 +1,98 @@
+name: R310 exact shared object full harness auxiliary diagnostic
+on:
+  push:
+    branches: ['validation/r310-ipc-shared-object-full']
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  paired-terminal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 3b218a8882b4e72e540125db04c1d053147cf9fb
+          path: combined
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8b82d77393fe1215c227d70eac0ea20085715664
+          path: request
+          persist-credentials: false
+      - name: Bind immutable request, schema, exact source and reviewed fixture
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          req=request/candidates/R308-IPC-SHARED-OBJECT-FULL-HARNESS-01/validation-request.json
+          schema=request/schema/validation-request-v3.json
+          test "$(git -C request rev-parse HEAD)" = 8b82d77393fe1215c227d70eac0ea20085715664
+          test "$(git hash-object "$req")" = 5532e7e40f13d6c09b3656cb4c3dd49e0e95ebca
+          test "$(git hash-object "$schema")" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git -C combined rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 3b218a8882b4e72e540125db04c1d053147cf9fb 4f737788ee92ea4ccb279e6ee255e56180396f47)"
+          test "$(git -C combined hash-object tools/os_signal_restart.py)" = 13c5254c63a941f7eb5567d6ac35c1f199500aa5
+          test "$(git -C combined hash-object tools/test_os_signal_restart.py)" = 7be3afc6300ed0499cbf74423bb3a056e2f1c2db
+          test "$(wc -c < "$req")" = 7565
+          test "$(sha256sum "$req" | cut -d' ' -f1)" = 0b44e51c2d694a4a585db6b1ee1cc324e399edcc5c6f801ac2c847d66ec36b06
+          test "$(git -C request rev-parse HEAD^{tree})" = f6ad8e9e387d32202c12e2b285b13e4b49177d0e
+          test "$(git -C combined hash-object tools/os_shared_object_probe.py)" = ef90b52a7e3c4dc5ba9db33108f4df105c4a9adc
+          test "$(git -C combined hash-object user/ported/shared_object_probe.c)" = ba9466575f918f7abfe4a62d0ea8d3326e72181f
+          git -C combined rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          git -C request rev-parse HEAD HEAD^{tree} > evidence/request-source.txt
+          cp "$req" evidence/validation-request.json
+          cp "$schema" evidence/validation-request-v3.json
+          sha256sum "$req" "$schema" combined/tools/{os_signal_restart,test_os_signal_restart,os_shared_object_probe}.py combined/user/ported/shared_object_probe.c > evidence/inputs.sha256
+          python3 --version > evidence/python.txt
+      - name: Execute reviewed exact 20-case synthetic request without Guest
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, pathlib, subprocess
+          root=pathlib.Path.cwd()
+          def no_duplicate(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate JSON key')
+                  d[k]=v
+              return d
+          p=root/'evidence/validation-request.json'
+          r=json.loads(p.read_text(),object_pairs_hook=no_duplicate)
+          assert r['schema_version']==3 and r['request_id']=='R308-IPC-SHARED-OBJECT-FULL-HARNESS-01'
+          assert r['checkout_sha']==r['head_sha']==r['base_sha']=='3b218a8882b4e72e540125db04c1d053147cf9fb'
+          assert r['source_tree_sha']=='4f737788ee92ea4ccb279e6ee255e56180396f47'
+          assert r['integrable'] is False and r['production_patch'] is None and r['inputs']==[]
+          assert r['task_id']=='Automation_2200c0719acc8191a7c0e6e666e8a1e6' and r['design_sha']=='af39191ee6028e7fddd29835e881681ea7e6ca1f'
+          assert r['status']=='REQUESTED_NOT_RUN' and r['target_branch']=='work/v0303-unified-integration'
+          e,=r['experiments']
+          assert e['id']=='shared-object-terminal-and-reclamation-full-harness' and e['proof_class']=='AUXILIARY'
+          assert e['argv'][:3]==['python3','-B','-c'] and len(e['argv'])==51 and e['timeout_seconds']==120
+          assert e['result']=='NOT_RUN' and e['exit_code'] is None
+          compile(e['argv'][3],'<reviewed launcher>','exec')
+          compile('\n'.join(e['argv'][4:]),'<reviewed diagnostic>','exec')
+          with (root/'evidence/stdout.jsonl').open('wb') as out,(root/'evidence/stderr.log').open('wb') as err:
+              try:
+                  p=subprocess.run(e['argv'],cwd=root/'combined',stdout=out,stderr=err,timeout=120,check=False)
+                  rc=p.returncode
+              except subprocess.TimeoutExpired:
+                  rc=124
+          (root/'evidence/exit.txt').write_text(str(rc)+'\n')
+          print((root/'evidence/stdout.jsonl').read_text())
+          print((root/'evidence/stderr.log').read_text())
+          raise SystemExit(rc)
+          PY
+      - name: Preserve source identity after execution
+        if: always()
+        run: |
+          set -euo pipefail
+          git -C combined rev-parse HEAD HEAD^{tree} > evidence/source-after.txt
+          cmp evidence/source.txt evidence/source-after.txt
+          git -C combined diff --exit-code
+          (cd evidence && sha256sum *.txt *.json *.jsonl *.log *.sha256 > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r310-ipc-shared-object-full
+          path: evidence/
+          retention-days: 7
