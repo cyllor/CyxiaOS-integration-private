@@ -1,0 +1,81 @@
+name: R314 exact IPC reclaim error prefix diagnostic
+on:
+  push:
+    branches: ['validation/r314-ipc-reclaim-error-prefix']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: handoff
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e4bf2086d6082636ba5f52cb5cf32a17830fc06a
+          persist-credentials: false
+          path: source
+      - name: Bind exact source and immutable request
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          p=handoff/candidates/R312-IPC-RECLAIM-ERROR-PREFIX-01/validation-request.json
+          s=handoff/schema/validation-request-v3.json
+          test "$(git hash-object "$p")" = 4dd28672e7cc24fa02f908d6af8e451eb4861628
+          test "$(git hash-object "$s")" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git -C source rev-parse HEAD)" = e4bf2086d6082636ba5f52cb5cf32a17830fc06a
+          test "$(git -C source rev-parse HEAD^{tree})" = 8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978
+          test "$(git -C source hash-object kernel/src/desktop/user/objects.rs)" = 2a0b36a7e1b63c020c7f97167fb50952180d5208
+          git -C source rev-parse HEAD HEAD^{tree} > evidence/source.txt
+          git -C handoff rev-parse HEAD HEAD^{tree} > evidence/handoff.txt
+          cp "$p" evidence/validation-request.json
+          cp "$s" evidence/schema.json
+          sha256sum evidence/validation-request.json evidence/schema.json > evidence/inputs.sha256
+          python3 - <<'PY'
+          import json, pathlib
+          import jsonschema
+          p=pathlib.Path('evidence')
+          r=json.loads((p/'validation-request.json').read_bytes())
+          s=json.loads((p/'schema.json').read_bytes())
+          jsonschema.Draft202012Validator(s).validate(r)
+          assert r['request_id']=='R312-IPC-RECLAIM-ERROR-PREFIX-01'
+          assert r['inputs']==[] and r['production_patch'] is None and not r['integrable']
+          assert len(r['experiments'])==1
+          e=r['experiments'][0]
+          assert e['id']=='reclaim-error-prefix-extracted' and e['proof_class']=='AUXILIARY'
+          print('schema and request binding PASS')
+          PY
+      - name: Install locked Rust toolchain
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc +1.95.0 -vV | tee evidence/rustc.txt
+      - name: Execute reviewed request with synthetic backends
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess, sys
+          p=pathlib.Path('evidence')
+          e=json.loads((p/'validation-request.json').read_bytes())['experiments'][0]
+          (p/'argv.json').write_text(json.dumps(e['argv'],ensure_ascii=False))
+          with (p/'diagnostic.log').open('wb') as f:
+              r=subprocess.run(e['argv'],cwd='source',stdout=f,stderr=subprocess.STDOUT,timeout=e['timeout_seconds'])
+          (p/'exit.txt').write_text(str(r.returncode)+'\n')
+          print((p/'diagnostic.log').read_text(errors='replace'))
+          after=subprocess.check_output(['git','-C','source','rev-parse','HEAD','HEAD^{tree}'])
+          (p/'source-after.txt').write_bytes(after)
+          assert after==(p/'source.txt').read_bytes()
+          assert not subprocess.check_output(['git','-C','source','status','--porcelain','--untracked-files=all'])
+          sys.exit(r.returncode)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r314-ipc-reclaim-error-prefix-evidence
+          path: evidence/
+          if-no-files-found: error
