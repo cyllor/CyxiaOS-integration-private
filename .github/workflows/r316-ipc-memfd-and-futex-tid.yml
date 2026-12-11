@@ -1,0 +1,138 @@
+name: R316 exact Memfd custody and Futex TID characterization
+on:
+  push:
+    branches: ['validation/r316-ipc-memfd-and-futex-tid']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: memfd
+            request: R314-IPC-MEMFD-COMPONENT-CUSTODY-01
+            request_commit: 52689661052f8319416598e21e66b6c9a8ddbb31
+            request_tree: d94e57ce18bec20c9e76bd070a68b65610d257c8
+            request_blob: 95d81808536de3adcee49aa287128e851f25de0e
+            source: 528f537a1755703708734a7b108d0bd4a7314be3
+            tree: b00a2ce76b21767e8c0caaa7f6beff612df408f0
+          - name: futex
+            request: R313-CPU-FUTEX-TID-ADAPTER-BOUNDARY-01
+            request_commit: e19fcdec7ef4f9db8ad20150430d22dbdb923888
+            request_tree: 8e34c081bd3bc355f06fbfb90dcc9dbb68f86632
+            request_blob: fb8e5ff6d92dcff2b317fb89b0d4918659a2978d
+            source: 71b594ce58418df8715a64bf25a0deefb46ba994
+            tree: ff023785c56051d907c7a6ca92afa7234a0918af
+    env:
+      CASE: ${{ matrix.name }}
+      REQUEST: ${{ matrix.request }}
+      REQUEST_COMMIT: ${{ matrix.request_commit }}
+      REQUEST_TREE: ${{ matrix.request_tree }}
+      REQUEST_BLOB: ${{ matrix.request_blob }}
+      SOURCE_COMMIT: ${{ matrix.source }}
+      SOURCE_TREE: ${{ matrix.tree }}
+      CARGO_TERM_COLOR: never
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.request_commit }}
+          path: request
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: ${{ matrix.source }}
+          path: source
+          persist-credentials: false
+      - name: Bind exact request, schema, files and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(git -C request rev-parse HEAD)" = "$REQUEST_COMMIT"
+          test "$(git -C request rev-parse HEAD^{tree})" = "$REQUEST_TREE"
+          test "$(git -C request hash-object schema/validation-request-v3.json)" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git -C request hash-object candidates/$REQUEST/validation-request.json)" = "$REQUEST_BLOB"
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git -C source rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          test -z "$(git -C source status --porcelain --untracked-files=all)"
+          python3 -B - <<'PY'
+          import hashlib,json,os,pathlib,shutil
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path('request')
+          p=root/'candidates'/os.environ['REQUEST']
+          def strict(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate JSON key')
+                  d[k]=v
+              return d
+          r=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=strict)
+          s=json.loads((root/'schema/validation-request-v3.json').read_bytes(),object_pairs_hook=strict)
+          Draft202012Validator.check_schema(s)
+          Draft202012Validator(s).validate(r)
+          assert r['request_id']==os.environ['REQUEST']
+          assert r['checkout_sha']==os.environ['SOURCE_COMMIT']
+          assert r['source_tree_sha']==os.environ['SOURCE_TREE']
+          assert r['integrable'] is False and r['production_patch'] is None
+          expected={
+              'memfd': {'inputs/probe.rs':(4025,'e082f3d018ce62ec8444bb2d9b276d6372a091bd10b8a72c9940764d955c399c'),'inputs/run.py':(3018,'98e7680376eef99cd0eb655f182397162a109103b559487dad551c669a909ac4')},
+              'futex': {'inputs/probe.py':(3280,'f371c3bc342e68bcef0bea4351ec8c97a036c033c60b64c3a41097cede6668f8'),'inputs/tid_identity.rs':(3018,'758cbd1503ed6fbff44ef81b4fdad12ff977f5417037d9912e6b4a5ba88665bc')}
+          }[os.environ['CASE']]
+          assert len(r['inputs'])==len(expected)
+          assert {i['path']:(i['bytes'],i['sha256']) for i in r['inputs']}==expected
+          assert {str(f.relative_to(p)) for f in p.rglob('*') if f.is_file() or f.is_symlink()}==set(expected)|{'validation-request.json'}
+          for n,(size,digest) in expected.items():
+              f=p/n
+              assert f.is_file() and not f.is_symlink() and not f.parent.is_symlink()
+              b=f.read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+          shutil.copytree(p,'evidence/request')
+          shutil.copyfile(root/'schema/validation-request-v3.json','evidence/schema.json')
+          print('exact immutable request and two input hashes PASS')
+          PY
+          git -C source rev-parse HEAD HEAD^{tree} > evidence/source-before.txt
+      - name: Install pinned Rust and fetch locked dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          cargo +1.95.0 fetch --locked
+      - name: Execute reviewed immutable diagnostic
+        shell: bash
+        run: |
+          set -uo pipefail
+          export CYXIA_VALIDATION_REQUEST_DIR="$GITHUB_WORKSPACE/request/candidates/$REQUEST"
+          export CYXIA_SOURCE_DIR="$GITHUB_WORKSPACE/source"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r316-$CASE-target"
+          if [ "$CASE" = memfd ]; then
+            cd "$CYXIA_SOURCE_DIR"
+            timeout --kill-after=5s 900 python3 -B -c "import os,runpy;runpy.run_path(os.environ['CYXIA_VALIDATION_REQUEST_DIR']+'/inputs/run.py',run_name='__main__')" 2>&1 | tee "$GITHUB_WORKSPACE/evidence/diagnostic.log"
+            rc=${PIPESTATUS[0]}
+          else
+            cd "$CYXIA_VALIDATION_REQUEST_DIR"
+            timeout --kill-after=5s 600 python3 -B inputs/probe.py 2>&1 | tee "$GITHUB_WORKSPACE/evidence/diagnostic.log"
+            rc=${PIPESTATUS[0]}
+          fi
+          printf '%s\n' "$rc" > "$GITHUB_WORKSPACE/evidence/exit.txt"
+          exit "$rc"
+      - name: Verify source and archive identity
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git -C source rev-parse HEAD HEAD^{tree} > evidence/source-after.txt
+          git -C source status --porcelain --untracked-files=all > evidence/status-after.txt
+          test ! -s evidence/status-after.txt
+          cmp evidence/source-before.txt evidence/source-after.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r316-${{ matrix.name }}-exact-evidence
+          path: evidence/
+          if-no-files-found: error
