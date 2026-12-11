@@ -1,0 +1,138 @@
+{
+  "round": "R310",
+  "stage": "END after exact auxiliary RED/GREEN and native run launch; no standalone START checkpoint",
+  "observed_at": "2026-12-11T16:08:48Z",
+  "previous_checkpoint": {
+    "commit": "e8db4bc66a606676520a47329cd07ce783813201",
+    "blob": "5731cd07273355dcf5f99a4d473fbd10aab4126c"
+  },
+  "mainline": {
+    "head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+    "workflow_blob": "31ce661b513a7fba5f2ac6749b8533e8560f966e"
+  },
+  "historical_heads": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "request": {
+    "id": "R308-IPC-SHARED-OBJECT-FULL-HARNESS-01",
+    "commit": "8b82d77393fe1215c227d70eac0ea20085715664",
+    "tree": "f6ad8e9e387d32202c12e2b285b13e4b49177d0e",
+    "blob": "5532e7e40f13d6c09b3656cb4c3dd49e0e95ebca",
+    "bytes": 7565,
+    "sha256": "0b44e51c2d694a4a585db6b1ee1cc324e399edcc5c6f801ac2c847d66ec36b06",
+    "schema_blob": "bca8176320527ead5ecaac434df77e146c8490d6",
+    "schema_checked_locally": true,
+    "kind": "nonintegrable auxiliary, no production grant"
+  },
+  "red": {
+    "run": 48820247629,
+    "job": 150106811989,
+    "attempt": 1,
+    "step": 5,
+    "workflow_commit": "85f5dc3fe0e35a893cca0b57791071276f31d007",
+    "workflow_blob": "66dcc26b3a830bb509b1a568e8d0f6c5714cfe39",
+    "artifact": 16542835157,
+    "artifact_sha256": "4f29ef21f311d41f8c4e1b0a31a845b86c2bce6da1e62f51e6aae21415aae929",
+    "artifact_bytes": 10329,
+    "exit": 1,
+    "matched": 6,
+    "false_accepts": 14,
+    "resource_false_accepts": 5,
+    "terminal_false_accepts": 9
+  },
+  "green": {
+    "run": 48821019343,
+    "job": 150109544524,
+    "attempt": 1,
+    "step": 6,
+    "overlay_commit": "ef943cc19893bad709dc5178cd700a4bd9181e95",
+    "overlay_tree": "5813a1b1605372233ff4eb16f363ef39d5e0dc5a",
+    "workflow_blob": "aba8fec84f725b82c262bec7cc547e775a93c000",
+    "manifest_blob": "ab5fccf88d666ebdbf244c63fcc3579efff90363",
+    "base": "4dfa3abd18f7baaa372f0b131b362b9ec3439f8c",
+    "base_tree": "3395dac6cee3626d5cedfb11fa9ba472e009d2de",
+    "test_tree": "22e1a92fdffac2bcb2b917322075d0afe4a0e3b2",
+    "patch_bytes": 8604,
+    "patch_sha256": "db0d30672e73ba68476364c92913be5cc620c54ad5eb1f2d167d9a13a59873d7",
+    "artifact": 16543870670,
+    "artifact_bytes": 17924,
+    "artifact_sha256": "89899f3114bd4004e1c58daa947418952a2e7960cc7b134e3df22479e630421b",
+    "diagnostic_exit": 0,
+    "host_exit": 0,
+    "diagnostic_match": 20,
+    "original_red_to_green": 14,
+    "host_tests": 45,
+    "raw_and_frame_identical": 20,
+    "scope": "Private PR309-dependent overlay; not merged or authorized as production"
+  },
+  "native": {
+    "run": 48821489690,
+    "job": 150111237450,
+    "attempt": 1,
+    "workflow_commit": "86232eecee6ee56212f59382b539a2be26983fb0",
+    "workflow_blob": "a9893aa9415ae06453d572da23023e98a8e2f914",
+    "test_tree": "22e1a92fdffac2bcb2b917322075d0afe4a0e3b2",
+    "status": "IN_PROGRESS; source binding Step 4 SUCCESS, Step 5 in progress; Guest NOT_RUN at observation",
+    "actual_local_commit": null,
+    "exit": null,
+    "artifact": null
+  },
+  "prs": {
+    "304": {
+      "head": "aa203be5228a57c854476066b3cbdcef3814a1d4",
+      "state": "OPEN clean, five workflow successes retained; remaining signature/authority and failure applicability review"
+    },
+    "308": {
+      "head": "3b75625b9250499ec76c35927216580915a9e8bd",
+      "state": "HOLD historical Arena FAIL"
+    },
+    "309": {
+      "head": "c5eaab79bcb03b8350d08922fdd50f71060d74a0",
+      "state": "HOLD Reference registers FAIL; new overlay depends on this PR, no competing public PR"
+    }
+  },
+  "dispatch": {
+    "specialists_queried": 14,
+    "enabled_count": 15,
+    "f12_preimage": "6/6, F12 R1/R2 Markdown same blob; dependency outputs and shared recovery contract not closed; no activation",
+    "tcp": "10/10 direct only; cross-layer completion contract HOLD",
+    "d05": "9/10 Cargo drift; effect contract HOLD",
+    "r252": "0/2 historical preimages; prior migration and current PR309; no expanded authority",
+    "futex": "4/4 direct, candidate open",
+    "ledger_changed": false
+  },
+  "counts": {
+    "new_private_runs": 3,
+    "completed_aux_runs": 2,
+    "new_aux_case_executions": 40,
+    "host_python_tests": 45,
+    "new_rust": 0,
+    "new_guest_completed": 0,
+    "local_audits": 2,
+    "artifact_members_verified": 27,
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "limits": [
+    "Detailed branch protection returned 403; no bypass",
+    "13 specialist summaries may be truncated; IPC complete; full queue oldest age and Word semantics not closed",
+    "No new production code, public PR or task changes",
+    "Native run has not executed Guest; no inherited runtime PASS",
+    "Shared-object snapshot late rows after asynchronous arrival beyond capture not independently verified",
+    "R255/R269/R281 not rebound/activated",
+    "No formal gate promotion"
+  ],
+  "next": [
+    "Consume 48821489690 actual 3 native probes and original artifacts; no duplicate run",
+    "PR309 shared CI failure remains, no new overlapping public PR; review overlay before standard PR integration",
+    "PR304 complete remaining source/authority and applicable proof review; PR308 original Arena failure applicability",
+    "274 actual permission denial/TLB/retirement; 250 F12 unique ledger and recovery"
+  ]
+}
