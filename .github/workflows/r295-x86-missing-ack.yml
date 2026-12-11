@@ -1,0 +1,428 @@
+name: R295 x86 missing ACK and retry diagnostic (pinned private fixture)
+on:
+  push:
+    branches: ['validation/r295-x86-missing-ack']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  missing-ack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 474e9f83568b3282eb35ba51d0e1ec1b75082cdc
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and prepare isolated diagnostic tree
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = 474e9f83568b3282eb35ba51d0e1ec1b75082cdc
+          test "$(git rev-parse HEAD^{tree})" = 804d2ad261df5c28298a49b54888c6a564f48ce2
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          f=kernel/src/arch/x86_64/runtime.rs
+          test "$(git hash-object "$f")" = 01d29ec528777b004473218e883af2cb7ec17239
+          test "$(git hash-object crates/arch-x86_64/src/space.rs)" = dc72ff3399a9f1822d8d51c8ee04b4376076c7d3
+          cat > "$o/diagnostic.rs" <<'RUST'
+          /* R295 isolated diagnostic: redirect CPU2 ACK to a private observation sink. No allocator reuse. */
+          static R295_SUPPRESS_ACK: AtomicBool = AtomicBool::new(false);
+          static R295_SHADOW_ACK: AtomicU64 = AtomicU64::new(0);
+          #[repr(C, align(4096))]
+          struct R292Pages {
+              tables: [u8; 8 * 4096],
+              code: [u8; 4096],
+              data: [u8; 4096],
+              stack: [u8; 4096],
+          }
+          static mut R292_PAGES: R292Pages = R292Pages {
+              tables: [0; 8 * 4096],
+              code: [0; 4096],
+              data: [0; 4096],
+              stack: [0; 4096],
+          };
+          
+          fn r292_emit(args: core::fmt::Arguments<'_>) {
+              use core::fmt::Write;
+              struct Line { bytes: [u8; 512], len: usize }
+              impl Write for Line {
+                  fn write_str(&mut self, value: &str) -> core::fmt::Result {
+                      let end = self.len.checked_add(value.len()).ok_or(core::fmt::Error)?;
+                      if end > self.bytes.len() { return Err(core::fmt::Error); }
+                      self.bytes[self.len..end].copy_from_slice(value.as_bytes());
+                      self.len = end;
+                      Ok(())
+                  }
+              }
+              let mut line = Line { bytes: [0; 512], len: 0 };
+              line.write_fmt(args).unwrap();
+              log(&line.bytes[..line.len]);
+          }
+          fn r292_barrier() {
+              let end = now_ns().checked_add(30_000_000_000).unwrap();
+              while super::console::log_pending() != 0 {
+                  super::console::flush_logs(4096).expect("diagnostic UART drain");
+                  assert!(now_ns() < end, "diagnostic UART drain timeout");
+              }
+              loop {
+                  match super::console::try_read().expect("diagnostic UART read") {
+                      Some(b'g') => return,
+                      None => {},
+                      _ => panic!("unexpected diagnostic barrier input"),
+                  }
+                  assert!(now_ns() < end, "diagnostic host barrier timeout");
+                  core::hint::spin_loop();
+              }
+          }
+          fn r292_resume(context: &mut arch::user::Context, space: &arch::space::AddressSpace<'_>) -> arch::user::UserExit {
+              for _ in 0..8 {
+                  let deadline = now_ns().checked_add(100_000_000).unwrap();
+                  let observed = unsafe { arch::user::resume(context, space, deadline) };
+                  cancel_timer();
+                  let exit = observed.expect("diagnostic CPL3 entry");
+                  if !matches!(exit, arch::user::UserExit::Preempted(_)) {
+                      return exit;
+                  }
+              }
+              panic!("diagnostic entry did not finish within bounded attempts");
+          }
+          fn r292_retirement_probe() {
+              use arch::space::{AddressSpace, SpaceId, TableArena, UserPermissions};
+              use arch::user::{Access, Context, FaultReason, UserAbi, UserExit};
+              const CODE: u64 = 0x400000;
+              const DATA: u64 = 0x401000;
+              const STACK: u64 = 0x402000;
+              const VALUE: u64 = 0x3141592653589793;
+              let raw = core::ptr::addr_of_mut!(R292_PAGES);
+              let (tables, code, data, stack) = unsafe {
+                  (core::ptr::addr_of_mut!((*raw).tables).cast::<u8>(),
+                   core::ptr::addr_of_mut!((*raw).code).cast::<u8>(),
+                   core::ptr::addr_of_mut!((*raw).data).cast::<u8>(),
+                   core::ptr::addr_of_mut!((*raw).stack).cast::<u8>())
+              };
+              let arena_pa = kernel_phys(tables as usize, 8 * 4096).unwrap();
+              let code_pa = kernel_phys(code as usize, 4096).unwrap();
+              let data_pa = kernel_phys(data as usize, 4096).unwrap();
+              let stack_pa = kernel_phys(stack as usize, 4096).unwrap();
+              // mov (%rdi),%rax; int $0x80; ud2. The diagnostic observes the actual
+              // returned register at the trusted trap boundary; no OS syscall dispatched.
+              let instruction = [0x48u8, 0x8b, 0x07, 0xcd, 0x80, 0x0f, 0x0b];
+              unsafe {
+                  core::ptr::copy_nonoverlapping(instruction.as_ptr(), code, instruction.len());
+                  data.cast::<u64>().write_volatile(VALUE);
+                  seal_user_code(code_pa, 4096).expect("diagnostic code seal");
+              }
+              let arena = unsafe { TableArena::from_raw(tables, arena_pa, 8).unwrap() };
+              let id = SpaceId { id: 0x292, generation: 1 };
+              let mut space = unsafe { AddressSpace::new(arena, kernel_mappings(), id).unwrap() };
+              space.map(CODE, code_pa, UserPermissions::RX).unwrap();
+              space.map(DATA, data_pa, UserPermissions::RO).unwrap();
+              space.map(STACK, stack_pa, UserPermissions::RW).unwrap();
+              let root = space.root_phys();
+              let kernel = KERNEL_ROOT.load(Ordering::Acquire);
+              let online = online_cpus();
+              let mut context = Context::empty();
+              context.initialize(CODE, STACK + 4096 - 16, UserAbi::NativeOs).unwrap();
+              context.set_argument(0, DATA).unwrap();
+              let read = match r292_resume(&mut context, &space) {
+                  UserExit::Syscall(call) => call,
+                  other => panic!("diagnostic positive read failed: {:?}", other),
+              };
+              assert_eq!(read.number, VALUE);
+              assert_eq!(read.args[0], DATA);
+              assert_eq!(space.resident_cpus(), 0);
+              assert_eq!(arch::cpu::read_cr3(), kernel);
+              let epoch = space.epoch();
+              r292_emit(format_args!("R292_PRE arena={arena_pa:x} root={root:x} data={data_pa:x} va={DATA:x} id={:x} gen={:x} epoch={epoch:x} cr3={kernel:x} residents=0 online={online:x} value={:x}\n", id.id, id.generation, read.number));
+              r292_barrier();
+          
+              let retired = space.unmap(DATA).expect("actual unmap");
+              assert_eq!(retired.space, id);
+              assert_eq!(retired.virtual_address, DATA);
+              assert_eq!(retired.physical, data_pa);
+              assert_eq!(retired.epoch, epoch + 1);
+              assert_eq!(space.epoch(), retired.epoch);
+              assert!(space.translate(DATA).is_none());
+              assert_eq!(online, 0xf);
+              let failed_before = TLB_EPOCH.load(Ordering::Acquire);
+              R295_SUPPRESS_ACK.store(true, Ordering::Release);
+              let failed = synchronize_tlb();
+              assert!(matches!(failed, Err(Error::Timeout)), "missing acknowledgement must fail the actual synchronization");
+              let failed_epoch = TLB_EPOCH.load(Ordering::Acquire);
+              assert_eq!(failed_epoch, failed_before + 1);
+              let failed_ack: [u64; 4] = core::array::from_fn(|cpu| TLB_ACK[cpu].load(Ordering::Acquire));
+              let shadow = R295_SHADOW_ACK.load(Ordering::Acquire);
+              assert_eq!(shadow, failed_epoch, "CPU2 must actually execute the flush but not acknowledge the authoritative request");
+              assert!(failed_ack[2] < failed_epoch);
+              assert_eq!(failed_ack[0], failed_epoch);
+              assert_eq!(failed_ack[1], failed_epoch);
+              assert_eq!(failed_ack[3], failed_epoch);
+              assert!(space.translate(DATA).is_none());
+              assert_eq!(retired.physical, data_pa);
+              assert_eq!(unsafe { data.cast::<u64>().read_volatile() }, VALUE);
+              r292_emit(format_args!("R295_TIMEOUT arena={arena_pa:x} root={root:x} data={data_pa:x} va={DATA:x} id={:x} gen={:x} epoch={:x} cr3={kernel:x} residents=0 online={online:x} tlb_before={failed_before:x} tlb_after={failed_epoch:x} ack0={:x} ack1={:x} ack2={:x} ack3={:x} shadow={shadow:x} value={VALUE:x}\n", retired.space.id, retired.space.generation, retired.epoch, failed_ack[0], failed_ack[1], failed_ack[2], failed_ack[3]));
+              r292_barrier();
+              R295_SUPPRESS_ACK.store(false, Ordering::Release);
+              let tlb_before = TLB_EPOCH.load(Ordering::Acquire);
+              assert_eq!(tlb_before, failed_epoch);
+              synchronize_tlb().expect("fresh actual cross CPU TLB synchronization");
+              let tlb_after = TLB_EPOCH.load(Ordering::Acquire);
+              assert_eq!(tlb_after, tlb_before + 1);
+              let ack: [u64; 4] = core::array::from_fn(|cpu| TLB_ACK[cpu].load(Ordering::Acquire));
+              for cpu in 0..4 {
+                  if online & (1 << cpu) != 0 {
+                      assert_eq!(ack[cpu], tlb_after, "wrong operation ACK");
+                  }
+              }
+              context.set_pc(CODE).unwrap();
+              context.set_argument(0, DATA).unwrap();
+              let fault = match r292_resume(&mut context, &space) {
+                  UserExit::Fault(fault) => fault,
+                  other => panic!("old mapping still accessible or unexpected exit: {:?}", other),
+              };
+              assert_eq!(fault.vector, 14);
+              assert_eq!(fault.error, 4);
+              assert_eq!(fault.address, DATA);
+              assert_eq!(fault.instruction, CODE);
+              assert_eq!(fault.access, Access::Read);
+              assert_eq!(fault.reason, FaultReason::NotPresent);
+              assert_eq!(space.resident_cpus(), 0);
+              assert_eq!(arch::cpu::read_cr3(), kernel);
+              assert_eq!(unsafe { data.cast::<u64>().read_volatile() }, VALUE);
+              r292_emit(format_args!("R292_POST arena={arena_pa:x} root={root:x} data={data_pa:x} va={DATA:x} id={:x} gen={:x} epoch={:x} cr3={kernel:x} residents=0 online={online:x} tlb_before={tlb_before:x} tlb_after={tlb_after:x} ack0={:x} ack1={:x} ack2={:x} ack3={:x} vector={:x} error={:x} address={:x} ip={:x} value={VALUE:x}\n", retired.space.id, retired.space.generation, retired.epoch, ack[0], ack[1], ack[2], ack[3], fault.vector, fault.error, fault.address, fault.instruction));
+              r292_barrier();
+              log(b"R292_PINNED_NO_RECLAIM\n");
+              // No FrameMeta release, no production OS startup. Keep every fixture frame
+              // in dedicated pinned kernel storage through the end of the diagnostic.
+              exit(true);
+          }
+          RUST
+          python3 -B - "$o/diagnostic.rs" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path('kernel/src/arch/x86_64/runtime.rs')
+          old=p.read_text()
+          hook='    crate::os::run(&info)\n'
+          assert old.count(hook)==1
+          irq='                arch::trap::flush_tlb_request(&TLB_EPOCH, &TLB_ACK[cpu_slot()], || unsafe {'
+          assert old.count(irq)==1
+          inject='                let ack = if cpu_slot() == 2 && R295_SUPPRESS_ACK.load(Ordering::Acquire) { &R295_SHADOW_ACK } else { &TLB_ACK[cpu_slot()] };\n                arch::trap::flush_tlb_request(&TLB_EPOCH, ack, || unsafe {'
+          p.write_text(old.replace(irq,inject).replace(hook,'    r292_retirement_probe();\n'+hook)+ '\n'+Path(sys.argv[1]).read_text())
+          PY
+          git add "$f"
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = "$f"
+          git write-tree > "$o/test-tree.txt"
+          git diff --cached --full-index > "$o/diagnostic.diff"
+          sha256sum "$o/diagnostic.rs" "$o/diagnostic.diff" > "$o/input.sha256"
+          cat > "$o/driver.py" <<'PYTHON'
+          import json, os, pathlib, re, select, socket, struct, subprocess, sys, tempfile, time
+          import os_x86
+          import x86_64 as pc
+          
+          root = pathlib.Path(sys.argv[1]).resolve()
+          build = root / 'build'
+          qemu = sys.argv[2]
+          manifest = os_x86.validate_build(build)
+          assert manifest['target'] == 'x86_64-unknown-none'
+          assert manifest['features'] == ['os-runtime', 'v0302-candidate']
+          VALUE = 0x3141592653589793
+          def walk(raw, arena, root_pa, va):
+              table=root_pa
+              result=[]
+              for shift in (39,30,21,12):
+                  off=table-arena+((va>>shift)&511)*8
+                  assert table%4096==0 and 0<=table-arena<=len(raw)-4096 and 0<=off<=len(raw)-8
+                  item=struct.unpack_from('<Q',raw,off)[0]
+                  result.append(item)
+                  if shift!=12:
+                      assert item&5==5 and not item&(1<<7)
+                      table=item&0x000ffffffffff000
+              return result
+          
+          def run(cpus):
+              out=root / ('cpu'+str(cpus))
+              out.mkdir()
+              capture=bytearray()
+              with tempfile.TemporaryDirectory(prefix='r292-') as tmp:
+                  qmp=pathlib.Path(tmp)/'qmp.sock'
+                  argv=os_x86.launch_argv(qemu,build/'boot.bin',cpus=cpus,qmp=qmp)
+                  (out/'argv.json').write_text(json.dumps(argv,indent=2))
+                  with (out/'qemu.stderr').open('wb') as err, (out/'qmp.jsonl').open('w') as trace:
+                      vm=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err,bufsize=0)
+                      conn=None
+                      deadline=time.monotonic()+120
+                      def wait_marker(tag):
+                          while True:
+                              m=re.search(rb'(?:^|\n)'+tag+rb' ([^\r\n]+)\r?\n',capture)
+                              if m:
+                                  row=dict((k.decode(),int(v,16)) for k,v in re.findall(rb'([a-z0-9_]+)=([0-9a-f]+)',m[1]))
+                                  assert len(row)==len(m[1].split()), m[1]
+                                  return row
+                              rem=deadline-time.monotonic()
+                              assert rem>0 and select.select([vm.stdout],[],[],rem)[0], 'UART marker timeout'
+                              b=os.read(vm.stdout.fileno(),65536)
+                              assert b, 'guest exited before diagnostic marker'
+                              capture.extend(b)
+                              assert len(capture)<1024*1024
+                      try:
+                          while not qmp.exists():
+                              assert vm.poll() is None and time.monotonic()<deadline, 'QMP missing'
+                              time.sleep(.02)
+                          conn=socket.socket(socket.AF_UNIX)
+                          conn.settimeout(10)
+                          conn.connect(str(qmp))
+                          stream=conn.makefile('rwb',buffering=0)
+                          serial=0
+                          def receive():
+                              line=stream.readline()
+                              assert line, 'QMP EOF'
+                              msg=json.loads(line)
+                              trace.write(json.dumps({'recv':msg})+'\n'); trace.flush()
+                              return msg
+                          assert 'QMP' in receive()
+                          def cmd(name,args=None):
+                              nonlocal serial
+                              serial+=1
+                              req={'execute':name,'id':serial}
+                              if args is not None: req['arguments']=args
+                              trace.write(json.dumps({'send':req})+'\n'); trace.flush()
+                              stream.write((json.dumps(req)+'\r\n').encode())
+                              while True:
+                                  response=receive()
+                                  if response.get('id')!=serial:
+                                      assert 'event' in response,response
+                                      continue
+                                  assert 'return' in response,response
+                                  return response['return']
+                          cmd('qmp_capabilities')
+                          def snap(phase,row):
+                              cmd('stop')
+                              assert cmd('query-status')['status']=='paused'
+                              cpu_info=cmd('query-cpus-fast')
+                              assert sorted(c['cpu-index'] for c in cpu_info)==list(range(cpus))
+                              for cpu in range(cpus):
+                                  registers=cmd('human-monitor-command',{'command-line':'info registers','cpu-index':cpu})
+                                  (out/f'{phase}-cpu{cpu}.registers.txt').write_text(registers)
+                                  m=re.search(r'\bCR3=([0-9a-fA-F]+)\b',registers)
+                                  assert m and int(m[1],16)==row['cr3'],(cpu,registers)
+                              dest=out/f'{phase}-tables.bin'
+                              cmd('pmemsave',{'val':row['arena'],'size':8*4096,'filename':str(dest)})
+                              raw=dest.read_bytes()
+                              assert len(raw)==8*4096
+                              entries=walk(raw,row['arena'],row['root'],row['va'])
+                              (out/f'{phase}-walk.json').write_text(json.dumps(entries))
+                              cmd('cont')
+                              vm.stdin.write(b'g'); vm.stdin.flush()
+                              return entries
+                          pre=wait_marker(b'R292_PRE')
+                          assert pre['online']==(1<<cpus)-1 and pre['residents']==0 and pre['value']==VALUE
+                          assert pre['id']==0x292 and pre['gen']==1 and pre['va']==0x401000
+                          entries=snap('pre',pre)
+                          assert entries[-1]&7==5 and entries[-1]&(1<<63)
+                          assert entries[-1]&0x000ffffffffff000==pre['data']
+                          timeout=wait_marker(b'R295_TIMEOUT')
+                          for k in ('arena','root','data','va','id','gen','cr3','online','residents','value'):
+                              assert pre[k]==timeout[k],k
+                          assert timeout['epoch']==pre['epoch']+1
+                          assert timeout['tlb_after']==timeout['tlb_before']+1
+                          assert timeout['shadow']==timeout['tlb_after'] and timeout['ack2']<timeout['tlb_after']
+                          assert all(timeout['ack'+str(c)]==timeout['tlb_after'] for c in (0,1,3))
+                          assert snap('timeout',timeout)[-1]==0
+                          post=wait_marker(b'R292_POST')
+                          assert post['tlb_before']==timeout['tlb_after']
+                          for k in ('arena','root','data','va','id','gen','cr3','online','residents','value'):
+                              assert pre[k]==post[k],k
+                          assert post['epoch']==pre['epoch']+1 and post['tlb_after']==post['tlb_before']+1
+                          assert all(post['ack'+str(c)]==post['tlb_after'] for c in range(cpus))
+                          assert post['vector']==14 and post['error']==4 and post['address']==pre['va'] and post['ip']==0x400000
+                          assert snap('post',post)[-1]==0
+                          tail,_=vm.communicate(timeout=15)
+                          capture.extend(tail)
+                          assert vm.returncode==33 and b'R292_PINNED_NO_RECLAIM' in capture, (vm.returncode,capture[-1000:])
+                          (out/'observations.json').write_text(json.dumps({'pre':pre,'missing_ack':timeout,'post':post,'qemu_exit':vm.returncode,'scope':'CPU2 ACK redirected after actual flush; actual timeout; pinned backing; fresh epoch retry; CPL3 fault; no allocator retirement'},indent=2))
+                          return {'cpus':cpus,'status':'PASS','qemu_exit':vm.returncode}
+                      finally:
+                          if conn is not None: conn.close()
+                          if vm.poll() is None:
+                              vm.terminate()
+                              try: vm.wait(timeout=3)
+                              except subprocess.TimeoutExpired: vm.kill(); vm.wait(timeout=3)
+                          (out/'uart.log').write_bytes(capture)
+                          (out/'qemu-exit.txt').write_text(str(vm.returncode)+'\n')
+          
+          results=[]
+          for cpus in (4,):
+              try: results.append(run(cpus))
+              except Exception as e:
+                  results.append({'cpus':cpus,'status':'FAIL','error':repr(e)})
+          report={'scope':'diagnostic-only: deliberately missing CPU2 ACK despite actual flush, followed by fresh retry; no allocator or physical CPU failure proof','proof_class':'RUNTIME_QEMU','formal_verdict':False,'runs':results,'qemu':pc.qemu_identity(qemu),'boot_sha256':manifest['artifacts']['boot.bin'],'source_sha256':manifest['source_sha256']}
+          (root/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          raise SystemExit(int(any(r['status']!='PASS' for r in results)))
+          PYTHON
+      - name: Install locked target and build exact diagnostic kernel
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          cargo +1.95.0 fetch --locked
+          rustc +1.95.0 -vV > "$o/rustc.txt"
+          cargo +1.95.0 -V > "$o/cargo.txt"
+          clang --version > "$o/clang.txt"
+          printf '%s\n' 'python3 -B tools/os_x86.py build --feature v0302-candidate --profile release --output evidence/build' > "$o/build-command.txt"
+          set +e
+          python3 -B tools/os_x86.py build --feature v0302-candidate --profile release --output "$o/build" 2>&1 | tee "$o/build-wrapper.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$o/build.exit"
+          test "$(git write-tree)" = "$(cat "$o/test-tree.txt")"
+          exit "$rc"
+      - name: Build exact pinned x86 QEMU
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > "$o/qemu-source.txt"
+          cd "$qsrc"
+          ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$o/qemu-configure.log"
+          ninja -C build qemu-system-x86_64 2>&1 | tee "$o/qemu-build.log"
+          sha256sum build/qemu-system-x86_64 pc-bios/bios-256k.bin > "$o/qemu.sha256"
+          build/qemu-system-x86_64 --version > "$o/qemu-version.txt"
+      - name: Run actual CPL3 access, missing ACK timeout, fresh retry and fault (4 CPUs)
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          qsrc="$RUNNER_TEMP/qemu-source"
+          (cd "$qsrc"; sha256sum -c "$o/qemu.sha256")
+          export CYXIA_PINNED_QEMU_FIRMWARE="$qsrc/pc-bios"
+          export PYTHONPATH="$PWD/tools"
+          set +e
+          python3 -B "$o/driver.py" "$o" "$qsrc/build/qemu-system-x86_64" 2>&1 | tee "$o/driver.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$o/driver.exit"
+          git rev-parse HEAD HEAD^{tree} > "$o/source-after.txt"
+          test "$(git write-tree)" = "$(cat "$o/test-tree.txt")"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r295-x86-missing-ack-evidence
+          path: evidence/
+          if-no-files-found: error
