@@ -1,0 +1,169 @@
+name: R304 exact authorized Futex candidate GREEN and unchanged RED fixtures
+on:
+  push:
+    branches: ['validation/r304-futex-candidate-green']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 47e9bfebfa92b5d4f44b46afdb3d79551412e422
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b4085db32af720dfea327a6581867bde58837c0f
+          path: original
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 68747b257fde136d7cf981f96bde708ee6fd911c
+          path: src
+          persist-credentials: false
+      - name: Verify immutable handoff schema bytes preimages and exact candidate tree
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence
+          git rev-parse HEAD HEAD^{tree} > ../evidence/source.txt
+          test "$(cat ../evidence/source.txt)" = "$(printf '%s\n' 68747b257fde136d7cf981f96bde708ee6fd911c 778a5e7e08992cac0560df27fdf57d7735b6999f)"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test "$(git -C ../candidate rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 47e9bfebfa92b5d4f44b46afdb3d79551412e422 c42836d79ef7a958368785a6c803a6d983cc4eea)"
+          test "$(git -C ../original rev-parse HEAD)" = b4085db32af720dfea327a6581867bde58837c0f
+          test "$(git hash-object docs/design/v0.30.3/包清单.json)" = 4af343225e6174daeebd22ea4327a6ec8458a402
+          test "$(git hash-object ../candidate/schema/candidate-v4.json)" = 89cc8a9acad9a5d8a75c95b41e6387de2e602cc1
+          test "$(git hash-object ../candidate/candidates/R301-CPU-V303-FUTEX-EXIT-CUSTODY-01/manifest.json)" = 82d2664636ef1bc3aed8e6dd4f37c633a03d7f1f
+          python3 -B - <<'PY'
+          import ast, hashlib, json, pathlib, subprocess
+          from jsonschema import Draft202012Validator
+          P=pathlib.Path
+          pkg='R301-CPU-V303-FUTEX-EXIT-CUSTODY-01'
+          c=P('../candidate/candidates')/pkg
+          e=P('../candidate/evidence')/pkg
+          o=P('../evidence')
+          def pairs(items):
+              d={}
+              for k,v in items:
+                  if k in d: raise ValueError('duplicate JSON key '+k)
+                  d[k]=v
+              return d
+          def load(p): return json.loads(p.read_text(), object_pairs_hook=pairs)
+          def checked(p,n,h):
+              assert p.is_file() and not p.is_symlink(),p
+              b=p.read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==h,p
+              return b
+          m=load(c/'manifest.json')
+          Draft202012Validator(load(P('../candidate/schema/candidate-v4.json'))).validate(m)
+          assert m['package_id']==pkg and m['base_sha']=='68747b257fde136d7cf981f96bde708ee6fd911c'
+          assert m['files']==['crates/posix/src/futex.rs']
+          raw=checked(c/'patch.diff',20640,'8bf7fbb395c732515b5365e5a6f54808b2430d4eb1f9c7d08f35dd704a9251be')
+          assert m['patch_sha256']==hashlib.sha256(raw).hexdigest()
+          ev=checked(e/'evidence.json',7221,'352c564d74c09e7ce3d2a2f9fd549c67886adebe81565bc5e5cb028da5a90969')
+          assert m['evidence_sha256']==hashlib.sha256(ev).hexdigest()
+          d=load(e/'evidence.json')
+          assert d['task_id']=='Automation_c08a1f7cf6ac81919737534f13fc72cd'
+          assert d['base_tree']=='778a5e7e08992cac0560df27fdf57d7735b6999f'
+          assert d['design_sha']==m['design_sha'] and d['package_id']==pkg
+          blobs={'crates/posix/src/futex.rs':'37cb403aef003ee9f2ef2cf49c9b60478efd0dda','crates/posix/src/lib.rs':'b5e15dcb55b7fe437b11196c862ed6e19135322b','crates/posix/Cargo.toml':'64c6b5c66e2cd8e3427b40222670b6d981000c2c','Cargo.lock':'446b501726f62d157e4c790ec96c7c3908adb448'}
+          assert blobs==d['preimages']
+          for p,b in blobs.items():
+              assert subprocess.check_output(['git','hash-object',p],text=True).strip()==b,p
+          assert [x for x in raw.decode().splitlines() if x.startswith('diff --git ')]==['diff --git a/crates/posix/src/futex.rs b/crates/posix/src/futex.rs']
+          for j in d['red']['jobs']:
+              log=j['log']; checked(P('../candidate')/log['path'],log['bytes'],log['sha256'])
+          root=P('../original/candidates/R301-CPU-V303-FUTEX-EXACT-BASE-RED-01/inputs')
+          a=checked(root/'futex_diagnostics.rs',1482,'64c9e827552fff3ac06e5bc22a0b203cda67c5732610e7b40b320fee3a458dd2')
+          b=checked(root/'run_robust_diagnostics.py',4096,'b0d699028c27a7731e57b13010b4a96e0834f159dda928c8002b3e4c2dce7055')
+          c0=checked(root/'r286_futex_exit_binding.rs',3769,'c647615d191c3a369f41b6b257f6c2215b93211be9a82987a7ebff2ba22d0406')
+          node=next(n for n in ast.parse(b).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='FIXTURE' for t in n.targets))
+          robust=ast.literal_eval(node.value).encode()
+          assert len(robust)==2459
+          for name,data in [('r260_futex_diagnostics.rs',a),('r265_robust_diagnostics.rs',robust),('r286_futex_exit_binding.rs',c0),('manifest.json',(c/'manifest.json').read_bytes()),('candidate-evidence.json',ev),('patch.diff',raw)]:
+              (o/name).write_bytes(data)
+          PY
+          git apply --check --index ../evidence/patch.diff
+          git apply --index ../evidence/patch.diff
+          test "$(git diff --cached --name-only)" = crates/posix/src/futex.rs
+          test "$(git hash-object crates/posix/src/futex.rs)" = 63367ddbbeb2d74edb9f1215e8010cdd94fbaab3
+          git diff --cached --check
+          git write-tree | tee ../evidence/candidate.tree
+          test "$(cat ../evidence/candidate.tree)" = cc8b3efc55001f49470cded17540c762b94397e3
+          git diff --exit-code
+      - name: Prepare pinned toolchain and locked dependencies
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../evidence/rustc.txt
+          cargo -V > ../evidence/cargo.txt
+          cargo fetch --locked
+      - name: Execute 37 inline tests and 8 unchanged external diagnostics
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import os, pathlib, subprocess, re, json, shutil
+          o=pathlib.Path('../evidence').resolve()
+          base='cc8b3efc55001f49470cded17540c762b94397e3'
+          specs=[
+              ('library',37,['--lib','futex::tests::'],None,base),
+              ('r260',2,['--test','r260_futex_diagnostics'],'r260_futex_diagnostics.rs','38960fd657b235b630e1652d33594fff31536e5c'),
+              ('r265',2,['--test','r265_robust_diagnostics'],'r265_robust_diagnostics.rs','a522c6c93a5da0d87858607434870c08c6c8a871'),
+              ('r286',4,['--test','r286_futex_exit_binding'],'r286_futex_exit_binding.rs','0a6ce6a6a3761264018e0071e3bc96cc3f5fd8b7')]
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          results=[]
+          for name,n,args,fixture,tree in specs:
+              assert git('write-tree')==base
+              f=None
+              if fixture:
+                  f=pathlib.Path('crates/posix/tests')/fixture
+                  assert not f.exists()
+                  f.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(o/fixture,f)
+                  git('add','-f','--',str(f))
+              actual=git('write-tree')
+              assert actual==tree,(name,actual,tree)
+              env={**os.environ,'CARGO_TARGET_DIR':os.environ['RUNNER_TEMP']+'/futex-green-'+name,'CARGO_NET_OFFLINE':'true'}
+              command=['cargo','+1.95.0','test','--locked','--offline','--target','x86_64-unknown-linux-gnu','-p','cyxia-posix','--features','futex-candidate',*args]
+              def run(argv,filename):
+                  with (o/filename).open('wb') as fp:
+                      try: rc=subprocess.run(argv,stdout=fp,stderr=subprocess.STDOUT,env=env,timeout=720).returncode
+                      except subprocess.TimeoutExpired: rc=None
+                  print((o/filename).read_text(errors='replace'),flush=True)
+                  return rc
+              discover=command+['--','--list']
+              execute=command+['--','--nocapture','--test-threads=1']
+              a=run(discover,name+'.discovery.log')
+              b=run(execute,name+'.log')
+              found=re.findall(r'^(.+): test$',(o/(name+'.discovery.log')).read_text(),re.M)
+              log=(o/(name+'.log')).read_text()
+              counts=re.findall(r'^test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored; (\d+) measured;',log,re.M)
+              started=re.findall(r'^running (\d+) tests?$',log,re.M)
+              ok=a==b==0 and len(found)==len(set(found))==n and counts==[('ok',str(n),'0','0','0')] and started==[str(n)]
+              results.append(dict(name=name,expected=n,tree=actual,discovery_exit=a,exit_code=b,discovered=found,counts=counts,started=started,pass_exact=ok,discovery_argv=discover,argv=execute))
+              (o/'results.json').write_text(json.dumps(results,indent=2)+'\n')
+              subprocess.run(['git','diff','--exit-code'],check=True)
+              assert git('write-tree')==actual
+              if f: git('rm','-f','--',str(f))
+          assert git('write-tree')==base
+          (o/'candidate-after.tree').write_text(base+'\n')
+          (o/'source-after.txt').write_text(git('rev-parse','HEAD','HEAD^{tree}')+'\n')
+          assert all(r['pass_exact'] for r in results),results
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r304-futex-candidate-green
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
