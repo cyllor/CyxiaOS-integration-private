@@ -1,7 +1,7 @@
-name: R303 exact current V303 SCM Socket Shared Object
+name: R306 exact PR309 signal restart native regression
 on:
   push:
-    branches: ['validation/r303-ipc-current-tree']
+    branches: ['validation/r306-signal-native-exact']
 permissions:
   contents: read
 env:
@@ -20,30 +20,30 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: cyllor/CyxiaOS
-          ref: 3b218a8882b4e72e540125db04c1d053147cf9fb
+          ref: 4dfa3abd18f7baaa372f0b131b362b9ec3439f8c
           path: combined
           persist-credentials: false
       - name: Bind exact current mainline and merged auxiliary evidence sources
         run: |
           set -euo pipefail
-          o=artifacts/r303native
+          o=artifacts/r306native
           mkdir -p "$o"
-          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 3b218a8882b4e72e540125db04c1d053147cf9fb 4f737788ee92ea4ccb279e6ee255e56180396f47)"
-          test "$(git hash-object tools/os_signal_restart.py)" = 13c5254c63a941f7eb5567d6ac35c1f199500aa5
-          test "$(git hash-object tools/test_os_signal_restart.py)" = 7be3afc6300ed0499cbf74423bb3a056e2f1c2db
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 4dfa3abd18f7baaa372f0b131b362b9ec3439f8c 3395dac6cee3626d5cedfb11fa9ba472e009d2de)"
+          test "$(git hash-object tools/os_signal_restart.py)" = c42f15c86d56e063035f41da428d50606ea1745c
+          test "$(git hash-object tools/test_os_signal_restart.py)" = 266e53cad84d5c28e8a1ac8d6ebb4ef904018083
           git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
           git diff --exit-code
           rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none --component llvm-tools-preview
           rustc -Vv > "$o/rustc.txt"
           cargo -V > "$o/cargo.txt"
           cargo fetch --locked
-      - name: Build pinned SDK and isolated SCM Socket Shared Object catalog
+      - name: Build pinned SDK and isolated signal restart catalog
         working-directory: combined
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends clang lld llvm make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
-          PYTHONPATH=tools python3 -B - <<'PY' 2>&1 | tee artifacts/r303native/acquisition.log
+          PYTHONPATH=tools python3 -B - <<'PY' 2>&1 | tee artifacts/r306native/acquisition.log
           import hashlib,json,subprocess,tempfile
           from pathlib import Path
           import desktop_ports
@@ -55,30 +55,25 @@ jobs:
                   assert f.stat().st_size<=8*1024*1024 and hashlib.sha256(f.read_bytes()).hexdigest()==p['expected_sha256']
                   print(desktop_ports.fetch(p,desktop_ports.DEFAULT_CACHE,offline_file=f,max_bytes=8*1024*1024))
           PY
-          python3 -B tools/build_sysroot.py build --arch x86_64 --jobs 4 2>&1 | tee artifacts/r303native/sysroot.log
-          python3 -B tools/build_sysroot.py probes --arch x86_64 --jobs 4 --probe scm-probe 2>&1 | tee artifacts/r303native/probes.log
+          python3 -B tools/build_sysroot.py build --arch x86_64 --jobs 4 2>&1 | tee artifacts/r306native/sysroot.log
           PYTHONPATH=tools python3 -B - <<'PY'
           import json,shutil,subprocess
           from pathlib import Path
           import os_x86
           sdk=Path('artifacts/sysroot/x86_64-musl').resolve()
-          catalog=Path('artifacts/r303native/catalog').resolve()
+          catalog=Path('artifacts/r306native/catalog').resolve()
           original=os_x86.catalog_inputs(sdk)
-          assert 'scm-probe.elf' in original and 'socket-rights-probe.elf' not in original
+          assert 'signal-restart-probe.elf' not in original
           catalog.mkdir()
           for n in original:
               d=catalog/n; d.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(sdk/n,d)
-          args=[str(sdk/'bin/x86_64-linux-musl-cc'),'-O2','-Wall','-Wextra','-Werror','user/ported/socket_rights_probe.c','-o',str(catalog/'socket-rights-probe.elf')]
+          args=[str(sdk/'bin/x86_64-linux-musl-cc'),'-O2','-Wall','-Wextra','-Werror','-pthread','user/ported/signal_restart_probe.c','-o',str(catalog/'signal-restart-probe.elf')]
           subprocess.run(args,check=True,timeout=120)
-          shared_args=[str(sdk/'bin/x86_64-linux-musl-cc'),'-O2','-Wall','-Wextra','-Werror','user/ported/shared_object_probe.c','-o',str(catalog/'notifications-peer-probe.elf')]
-          assert not (catalog/'notifications-peer-probe.elf').exists()
-          subprocess.run(shared_args,check=True,timeout=120)
-          (catalog/'shared-object-command.json').write_text(json.dumps(shared_args))
           (catalog/'identity.json').write_text(json.dumps(dict(argv=args,inputs=os_x86.catalog_inputs(catalog)),indent=2))
           PY
-          python3 -B tools/os_x86.py build --profile release --graphics --ported --feature full-os --feature v0302-candidate --sysroot artifacts/r303native/catalog --output artifacts/r303native/build 2>&1 | tee artifacts/r303native/build.log
-          sha256sum artifacts/r303native/build/{boot.bin,kernel.elf,build-manifest.json} > artifacts/r303native/image.sha256
-          test "$(git rev-parse HEAD HEAD^{tree})" = "$(cat artifacts/r303native/source.txt)"
+          python3 -B tools/os_x86.py build --profile release --graphics --ported --feature full-os --feature v0302-candidate --sysroot artifacts/r306native/catalog --output artifacts/r306native/build 2>&1 | tee artifacts/r306native/build.log
+          sha256sum artifacts/r306native/build/{boot.bin,kernel.elf,build-manifest.json} > artifacts/r306native/image.sha256
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(cat artifacts/r306native/source.txt)"
           git diff --exit-code
       - name: Build pinned QEMU and firmware identity
         working-directory: combined
@@ -87,28 +82,26 @@ jobs:
           qsrc="$RUNNER_TEMP/qemu-source"
           git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
           test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
-          (cd "$qsrc"; ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror; ninja -C build qemu-system-x86_64) 2>&1 | tee artifacts/r303native/qemu-build.log
-          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/r303native/qemu.sha256
+          (cd "$qsrc"; ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror; ninja -C build qemu-system-x86_64) 2>&1 | tee artifacts/r306native/qemu-build.log
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/r306native/qemu.sha256
           "$qsrc/build/qemu-system-x86_64" --version
-      - name: Actual SCM Socket and Shared Object Guest (separate exit receipts)
+      - name: Actual signal restart Guest (exact terminal verifier)
         working-directory: combined
         run: |
           set -euo pipefail
-          sha256sum -c artifacts/r303native/{image,qemu}.sha256
+          sha256sum -c artifacts/r306native/{image,qemu}.sha256
           export PATH="$RUNNER_TEMP/qemu-source/build:$PATH"
           export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
           PYTHONPATH=tools python3 -B -c 'import x86_64 as pc; from native_session import DEFAULT_NATIVE_LOCK; pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)'
           set +e
-          for probe in scm socket_rights shared_object; do
-            timeout --kill-after=5s 180 python3 -B "tools/os_${probe}_probe.py" --build artifacts/r303native/build --output "artifacts/r303native/$probe" > "artifacts/r303native/$probe.log" 2>&1
-            rc=$?
-            printf '%s\n' "$rc" > "artifacts/r303native/$probe.exit"
-            cat "artifacts/r303native/$probe.log"
-          done
-          test "$(cat artifacts/r303native/scm.exit)" = 0 && test "$(cat artifacts/r303native/socket_rights.exit)" = 0 && test "$(cat artifacts/r303native/shared_object.exit)" = 0
+          timeout --kill-after=5s 180 python3 -B tools/os_signal_restart.py --build artifacts/r306native/build --output artifacts/r306native/signal > artifacts/r306native/signal.log 2>&1
+          rc=$?
+          printf '%s\n' "$rc" > artifacts/r306native/signal.exit
+          cat artifacts/r306native/signal.log
+          exit "$rc"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r303-ipc-current-tree
-          path: combined/artifacts/r303native/
+          name: r306-signal-native-exact
+          path: combined/artifacts/r306native/
           retention-days: 7
