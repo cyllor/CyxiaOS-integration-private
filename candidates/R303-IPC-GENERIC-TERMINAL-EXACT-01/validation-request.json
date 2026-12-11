@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R303-IPC-GENERIC-TERMINAL-EXACT-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+  "head_sha": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+  "checkout_sha": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+  "source_tree_sha": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F04 §8.5; LAC F04 original operation/custody",
+    "F15 §11.9 exact evidence; R252 auxiliary verification only"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": "R252-IPC-V303-SNAPSHOT-TERMINAL-01",
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [],
+  "experiments": [
+    {
+      "id": "generic-terminal-vs-strict-scm",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import sys,json,hashlib\nsys.path.insert(0,'tools')\nfrom test_os_signal_restart import TerminalTests\nbase=b'USER pid=7 Exited code=0'\ncases=[('clean',base,0),('other_pid_lifetime',base,0)]\ncases += [('clean',base+s,1) for s in (b'.5',b'-1',b' code=7')]\ncases += [(s,base,1) for s in ('stages_before_launch','stages_after_exit','duplicate_launch','prefixed_stage','post_quit_duplicate_launch','post_quit_duplicate_terminal')]\nbad=False\nfor marker in ('SCM_PROBE','SIGNAL_RESTART_PROBE'):\n for scenario,record,want in cases:\n  rc,result,raw,actual=TerminalTests().exercise(scenario,False,marker=marker,terminal_record=record)\n  ok=(rc==want and result['status']==('PASS' if want==0 else 'FAIL') and actual==0 and result.get('serial_eof') is True and result.get('serial_sha256')==hashlib.sha256(raw).hexdigest())\n  print(json.dumps(dict(marker=marker,scenario=scenario,record=record.hex(),want=want,rc=rc,result=result,raw=raw.hex(),actual=actual,match=ok)),flush=True)\n  bad |= not ok\nsys.exit(int(bad))"
+      ],
+      "target": "x86_64-unknown-linux-gnu host synthetic Python harness only",
+      "profile": "Exact merged PR294 helper; no Guest; paired existing TerminalTests.exercise",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 120,
+      "assertions": [
+        "Coordinator verifies exact checkout HEAD/tree and Git blobs tools/os_signal_restart.py=13c5254c63a941f7eb5567d6ac35c1f199500aa5, tools/test_os_signal_restart.py=7be3afc6300ed0499cbf74423bb3a056e2f1c2db before execution. Review against prior R225/R261/R265 and current R303 real Guest results; no duplicate runs. R304 main checkpoint e078970fa6d15b6905574d702b65edbfb9839251 preserves the 25 actual guest checks separately.",
+        "Two synthetic markers; 11 inputs per marker: two positive controls, three malformed zero-status records and six misplaced/duplicate/prefixed lifetime cases. Use existing unmodified harness and identical raw scenario for both marker classes. Expected safe diagnostic assertions: valid controls accepted, malformed or ambiguous lifetime rejected; record observed statuses even if different. Generic marker uses synthetic SELF_CYCLE stage, not actual signal application output.",
+        "Preserve full stdout JSONL, stderr, actual exit code, Python version, raw bytes (hex), actual serial digest, EOF and QEMU mock exit. Nonzero diagnostic exit is auxiliary RED only, not real QEMU/Guest failure. No implementation edit, no policy or schema freeze. Main decides if any generic caller has a distinct documented contract before interpreting evidence.",
+        "Existing R252 auxiliary scope only. Do not modify other callers, shared workflow, product code or TestRegistry. No new production patch or capability; any needed expansion requires main coordination."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
