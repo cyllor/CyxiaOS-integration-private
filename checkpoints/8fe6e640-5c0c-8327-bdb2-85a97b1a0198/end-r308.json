@@ -1,0 +1,90 @@
+{
+  "round": "R308",
+  "status": "bounded_partial",
+  "last_stage": "isolated cold diagnostic running; public refs reread",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7"
+  },
+  "history": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "media": {
+    "run": 48787274440,
+    "job": 149990785794,
+    "step": 6,
+    "exit": 1,
+    "artifact": 16523538734,
+    "artifact_sha256": "1be80f41b67afcf76bd7058c478796831b0c733dbecdee5f190dce3415bed039",
+    "zero": {
+      "receipt": "PASS",
+      "cold": "PASS",
+      "ack_ns": 1243861
+    },
+    "delay400": {
+      "receipt": "FAIL",
+      "cold_precondition": "FAIL",
+      "cold_execution": "NOT_RUN",
+      "dma_stop": "UNKNOWN",
+      "ack_ns": 401586484,
+      "media_sha256": "f4d2c430d1fb093fe20fbdda6fc3096c1bfc2c035233a4a354c08fc2a5c5919a",
+      "sectors": [
+        769,
+        770,
+        771
+      ]
+    }
+  },
+  "cold": {
+    "run": 48797274901,
+    "job": 150025651371,
+    "workflow": "bcf5714d11e07007584030b9d4e543b89e41dfde",
+    "blob": "cf22e9fa12e092fd5d33e981e8cdc8ec3f03cc04",
+    "status": "in_progress",
+    "scope": "isolated fresh VM reading byte-identical archived failed media; no old DMA retirement or receipt promotion"
+  },
+  "pr304": {
+    "head": "aa203be5228a57c854476066b3cbdcef3814a1d4",
+    "merge_test": "7f4ecb829966b8b5e8624bc0ea73191f88f68622",
+    "tree": "c61e5cb683969270658bda4971f9461b3edd5fb6",
+    "development": 48794156043,
+    "native": 48794155482,
+    "arena_job": 150014763010,
+    "artifact": 16527625983,
+    "artifact_sha256": "10574b217d108e0d30782caa0da5339651e434105e35d8b109df82c64d866d78",
+    "arena": "PASS_LIMITED",
+    "waits": 2,
+    "retired": 3,
+    "exit": 0,
+    "decision": "no merge this round; scope/authority and remaining original run evidence not closed"
+  },
+  "pr308": "HOLD existing Arena failure",
+  "pr309": "HOLD Reference failure",
+  "counts": {
+    "new_private_actions": 1,
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "specialists_read": 14,
+    "archives": 2,
+    "members": 117
+  },
+  "limits": [
+    "branch protection detail 403",
+    "specialist results truncated; no full queue age",
+    "no START checkpoint",
+    "no original QEMU executable for media archive; no guest/host clock mapping",
+    "no new production authorization"
+  ],
+  "next": [
+    "consume cold run exact media and original bytes unchanged",
+    "review PR304 source and all applicable CI and package boundary before any merge",
+    "preserve old failures; evaluate independent PR308/309 gates",
+    "rebind outstanding dispatch and #274/#250 evidence"
+  ]
+}
