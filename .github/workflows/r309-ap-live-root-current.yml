@@ -1,0 +1,208 @@
+name: R309 exact V303 active AP paging capture
+on:
+  push:
+    branches: ['validation/r309-ap-live-root-current']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  ap-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: combined
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 3b218a8882b4e72e540125db04c1d053147cf9fb
+          path: combined
+          persist-credentials: false
+      - name: Bind exact current mainline and merged auxiliary evidence sources
+        run: |
+          set -euo pipefail
+          o=artifacts/r309ap
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 3b218a8882b4e72e540125db04c1d053147cf9fb 4f737788ee92ea4ccb279e6ee255e56180396f47)"
+          test "$(git hash-object crates/arch-x86_64/src/ap_entry.S)" = 79e010bfa6712b896733e362d55ac0c2860451d1
+          test "$(git hash-object crates/arch-x86_64/src/kernel_space.rs)" = d2f9a1880598d4f5ac3030d4ec3055d45ed457af
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          git diff --exit-code
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none --component llvm-tools-preview
+          rustc -Vv > "$o/rustc.txt"
+          cargo -V > "$o/cargo.txt"
+          cargo fetch --locked
+      - name: Build unchanged desktop storage kernel
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang lld llvm make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          test "$(git hash-object tools/verify_cdcf_media_cut.py)" = 7105282b1456a72e3c7ca59716a1ab786efac20e
+          test "$(git hash-object tools/v13_fault_disk.py)" = c772f7a1a2a8e39f4cbe4fe789008d3f78a091da
+          test "$(git hash-object kernel/src/desktop/storage.rs)" = 3cee349e7add503b6209de7ea05f2a79190984f9
+          python3 -B tools/os_x86.py build --graphics --profile release --output artifacts/r309ap/build 2>&1 | tee artifacts/r309ap/build.log
+          sha256sum artifacts/r309ap/build/{boot.bin,kernel.elf,build-manifest.json} > artifacts/r309ap/image.sha256
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(cat artifacts/r309ap/source.txt)"
+          git diff --exit-code
+      - name: Build pinned QEMU and firmware identity
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          (cd "$qsrc"; ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror; ninja -C build qemu-system-x86_64) 2>&1 | tee artifacts/r309ap/qemu-build.log
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/r309ap/qemu.sha256
+          "$qsrc/build/qemu-system-x86_64" --version
+      - name: Collect paused x86 AP paging structures (development evidence)
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(cat artifacts/r309ap/source.txt)"
+          sha256sum -c artifacts/r309ap/qemu.sha256
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          PYTHONPATH=tools python3 -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import struct
+          import subprocess
+          import time
+
+          import os_x86
+          import x86_64 as pc
+          from native_session import DEFAULT_NATIVE_LOCK, idle_native_host, native_lease
+          from storage import create_disk
+          from verify_cdcf_pci_recovery import guest, require_pinned_qemu_version
+
+          # This is a public, disposable reference guest with a new blank test disk.
+          # Capture only paging structures, not arbitrary process or device buffers.
+          # CAPTURED is not a safety verdict or proof of TLB/retirement.
+          out = Path("artifacts/r309ap/ap-alias-capture").resolve()
+          out.mkdir(exist_ok=False)
+          build = Path("artifacts/r309ap/build").resolve()
+          qemu = Path(os.environ["RUNNER_TEMP"]) / "qemu-source/build/qemu-system-x86_64"
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def write(name, value):
+              (out / name).write_text(json.dumps(value, indent=2) + "\n")
+          receipt = dict(status="UNKNOWN", formal_verdict=False,
+                         scope="paused reference guest, active roots only",
+                         source_commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                         source_tree=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+                         design_commit="af39191ee6028e7fddd29835e881681ea7e6ca1f",
+                         run_id=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+                         expected_cpus=4, ram_bytes=256*1024*1024, max_tables=2048,
+                         max_visits=8192, capture_seconds=180)
+          mask = ((1 << 52) - 1) & ~4095
+          pages = {}
+          try:
+              manifest = os_x86.validate_build(build)
+              receipt.update(build_manifest_sha256=sha(build/"build-manifest.json"),
+                             boot_sha256=sha(build/"boot.bin"), elf_sha256=sha(build/"kernel.elf"),
+                             qemu=pc.qemu_identity(str(qemu)), qemu_sha256=sha(qemu),
+                             control_plane=manifest["control_plane"], features=manifest["features"])
+              require_pinned_qemu_version(receipt["qemu"]["version"])
+              assert receipt["control_plane"] == "off" and "graphics" in receipt["features"]
+              pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)
+              with native_lease(DEFAULT_NATIVE_LOCK):
+                  idle_native_host()
+                  disk = create_disk(out/"blank.raw")
+                  with guest(out/"guest", build, disk, str(qemu)) as (console, qmp):
+                      assert re.search(rb"SYSTEM_CAPACITY[^\r\n]*\bcpus=4\s+dispatch_aps=3\b", console.raw)
+                      qmp.execute("stop")
+                      qmp.deadline = time.monotonic() + receipt["capture_seconds"]
+                      try:
+                          def observe():
+                              state = qmp.execute("query-status")
+                              assert state["status"] == "paused" and state["running"] is False
+                              inv = sorted(qmp.execute("query-cpus-fast"),key=lambda x:x["cpu-index"])
+                              assert [x["cpu-index"] for x in inv] == [0,1,2,3]
+                              assert len({x["qom-path"] for x in inv}) == 4
+                              regs = []
+                              for item in inv:
+                                  idx = item["cpu-index"]
+                                  raw = qmp.execute("human-monitor-command",{"command-line":"info registers","cpu-index":idx})
+                                  row = {"cpu_index":idx,"raw":raw}
+                                  for k in ("CR0","CR3","CR4","EFER"):
+                                      values = re.findall(r"(?<!\w)"+k+r"\s*=\s*([0-9a-fA-F]{1,16})(?!\w)",raw)
+                                      assert len(values)==1, "missing/ambiguous "+k
+                                      row[k.lower()] = int(values[0],16)
+                                  assert row["cr0"] & (1<<31) and row["cr4"] & (1<<5)
+                                  assert not row["cr4"] & (1<<12) and row["efer"] & (1<<10)
+                                  regs.append(row)
+                              return {"state":state,"inventory":inv,"registers":regs}
+                          before=observe()
+                          write("before.json",before)
+                          # Record what QEMU exposes. Missing or zero phys-bits does
+                          # not authorize assuming an effective CPUID address width.
+                          widths=[]
+                          for item in before["inventory"]:
+                              try:
+                                  widths.append({"cpu_index":item["cpu-index"],"value":qmp.execute("qom-get",{"path":item["qom-path"],"property":"phys-bits"})})
+                              except RuntimeError as exc:
+                                  widths.append({"cpu_index":item["cpu-index"],"error":str(exc)})
+                          write("physical-width-observations.json",widths)
+                          def dump(pa,prefix):
+                              assert 0 < pa <= receipt["ram_bytes"]-4096 and pa%4096==0
+                              dest=out/f"{prefix}-{pa:016x}.bin"
+                              assert not dest.exists()
+                              qmp.execute("pmemsave",{"val":pa,"size":4096,"filename":str(dest)})
+                              assert dest.is_file() and dest.stat().st_size==4096
+                              return dest.read_bytes()
+                          visited=set()
+                          active=set()
+                          def walk(pa,level):
+                              assert (pa,level) not in active, "recursive table"
+                              if (pa,level) in visited:
+                                  return
+                              assert len(visited)<receipt["max_visits"]
+                              visited.add((pa,level)); active.add((pa,level))
+                              if pa not in pages:
+                                  assert len(pages)<receipt["max_tables"]
+                                  raw=dump(pa,"table")
+                                  pages[pa]=hashlib.sha256(raw).hexdigest()
+                              else:
+                                  raw=(out/f"table-{pa:016x}.bin").read_bytes()
+                              if level>1:
+                                  for entry in struct.unpack("<512Q",raw):
+                                      if not entry&1:
+                                          continue
+                                      assert level!=4 or not entry&128, "invalid root PS"
+                                      if level in (2,3) and entry&128:
+                                          continue
+                                      walk(entry&mask,level-1)
+                              active.remove((pa,level))
+                          for row in before["registers"]:
+                              walk(row["cr3"]&mask,4)
+                          for pa,digest in pages.items():
+                              assert hashlib.sha256(dump(pa,"recheck")).hexdigest()==digest, "changed page"
+                          after=observe()
+                          write("after.json",after)
+                          # Require identical parsed registers and full register text.
+                          assert before==after, "CPU state changed during capture"
+                          receipt["status"]="CAPTURED"
+                      finally:
+                          qmp.deadline=None
+          except Exception as exc:
+              receipt["error"]=repr(exc)
+              raise
+          finally:
+              receipt["page_sha256"]={hex(pa):digest for pa,digest in pages.items()}
+              write("capture-receipt.json",receipt)
+              print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r309-ap-live-root-current
+          path: combined/artifacts/r309ap/
+          if-no-files-found: error
+          retention-days: 7
