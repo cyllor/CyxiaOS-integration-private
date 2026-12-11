@@ -1,0 +1,174 @@
+name: R307 exact PR309 NBD first FLUSH host-delay diagnostic
+on:
+  push:
+    branches: ['validation/r307-media-flush-delay']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+  CYXIA_CONTROL_PLANE: off
+jobs:
+  media-delay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: combined
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 4dfa3abd18f7baaa372f0b131b362b9ec3439f8c
+          path: combined
+          persist-credentials: false
+      - name: Bind exact current mainline and merged auxiliary evidence sources
+        run: |
+          set -euo pipefail
+          o=artifacts/r307media
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(printf '%s\n' 4dfa3abd18f7baaa372f0b131b362b9ec3439f8c 3395dac6cee3626d5cedfb11fa9ba472e009d2de)"
+          test "$(git hash-object tools/os_signal_restart.py)" = c42f15c86d56e063035f41da428d50606ea1745c
+          test "$(git hash-object tools/test_os_signal_restart.py)" = 266e53cad84d5c28e8a1ac8d6ebb4ef904018083
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          git diff --exit-code
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none --component llvm-tools-preview
+          rustc -Vv > "$o/rustc.txt"
+          cargo -V > "$o/cargo.txt"
+          cargo fetch --locked
+      - name: Build unchanged desktop storage kernel
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang lld llvm make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          test "$(git hash-object tools/verify_cdcf_media_cut.py)" = 7105282b1456a72e3c7ca59716a1ab786efac20e
+          test "$(git hash-object tools/v13_fault_disk.py)" = c772f7a1a2a8e39f4cbe4fe789008d3f78a091da
+          test "$(git hash-object kernel/src/desktop/storage.rs)" = 3cee349e7add503b6209de7ea05f2a79190984f9
+          python3 -B tools/os_x86.py build --graphics --profile release --output artifacts/r307media/build 2>&1 | tee artifacts/r307media/build.log
+          sha256sum artifacts/r307media/build/{boot.bin,kernel.elf,build-manifest.json} > artifacts/r307media/image.sha256
+          test "$(git rev-parse HEAD HEAD^{tree})" = "$(cat artifacts/r307media/source.txt)"
+          git diff --exit-code
+      - name: Build pinned QEMU and firmware identity
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          (cd "$qsrc"; ./configure --target-list=x86_64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror; ninja -C build qemu-system-x86_64) 2>&1 | tee artifacts/r307media/qemu-build.log
+          sha256sum "$qsrc/build/qemu-system-x86_64" "$qsrc/pc-bios/bios-256k.bin" > artifacts/r307media/qemu.sha256
+          "$qsrc/build/qemu-system-x86_64" --version
+      - name: Controlled NBD first FLUSH delay and cold read observation
+        working-directory: combined
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/r307media/{image,qemu}.sha256
+          export CYXIA_PINNED_QEMU_FIRMWARE="$RUNNER_TEMP/qemu-source/pc-bios"
+          export R307_QEMU="$RUNNER_TEMP/qemu-source/build/qemu-system-x86_64"
+          cat > artifacts/r307media/diagnostic.py <<'PY'
+          import json, os, time
+          from pathlib import Path
+          import verify_cdcf_media_cut as media
+          import os_smoke
+          import x86_64 as pc
+          from native_session import DEFAULT_NATIVE_LOCK, idle_native_host, native_lease
+          root = Path('artifacts/r307media').resolve()
+          build = root / 'build'
+          qemu = pc.executable(os.environ['R307_QEMU'])
+          media.os_x86.validate_build(build)
+          media.require_pinned_qemu_version(pc.qemu_identity(qemu)['version'])
+          result = dict(scope='diagnostic only: first armed NBD FLUSH host delay; guest and host clocks distinct',
+                        formal_verdict=False, planned_delays_ms=[0,400], cases={},
+                        kernel_sha256=pc.sha(build/'kernel.elf'), build_manifest_sha256=pc.sha(build/'build-manifest.json'),
+                        qemu=pc.qemu_identity(qemu))
+          def save():
+              pc.write_json(root/'diagnostic-summary.json',result)
+          orig=media.Backend.apply
+          try:
+              pc.prepare_native_lock(DEFAULT_NATIVE_LOCK)
+              with native_lease(DEFAULT_NATIVE_LOCK):
+                  idle_native_host()
+                  seed=media.create_disk(root/'committed.raw')
+                  with media.guest(root/'seed',build,seed,qemu) as (console,qmp):
+                      console.until(rb'STORAGE_EMPTY BOOTSTRAP')
+                      console.command('write /cdcf-state '+media.OLD)
+                      media.observe_seed_stats(qmp,result,'before_checkpoint')
+                      stage='after_failure'
+                      try:
+                          pc.require(os_smoke.storage_checkpoint(console)==dict(generation=1,flushes=2,reused=False),'seed not durable')
+                          stage='after_success'
+                      finally:
+                          media.observe_seed_stats(qmp,result,stage)
+                  media.snapshot(seed,1,0)
+                  result['seed_sha256']=pc.sha(seed)
+                  save()
+                  for delay in result['planned_delays_ms']:
+                      directory=root/f'delay-{delay}ms'
+                      case=result['cases'][str(delay)]=dict(receipt_status='NOT_RUN',cold_status='NOT_RUN',injection=[])
+                      def injected(self, request, body):
+                          if request['kind']==3 and request.get('scope')=='armed' and not case['injection']:
+                              rec=dict(request_id=request['id'],mutation=request['mutation'],planned_delay_ms=delay,
+                                       before_sleep_ns=time.monotonic_ns())
+                              case['injection'].append(rec)
+                              if delay:
+                                  time.sleep(delay/1000)
+                              rec['after_sleep_ns']=time.monotonic_ns()
+                              try:
+                                  return orig(self,request,body)
+                              finally:
+                                  rec['after_apply_ns']=time.monotonic_ns()
+                          return orig(self,request,body)
+                      media.Backend.apply=injected
+                      try:
+                          disk,proof,ops=media.capture_nbd(build,qemu,directory,seed)
+                          new=media.snapshot(disk,2,1,expected=media.NEW,excluded=media.OLD)
+                          media.check_schedule(ops,new['length'])
+                          pc.require(media.snapshot(disk,1,0)==media.snapshot(seed,1,0),'prior slot changed')
+                          case.update(receipt_status='PASS',ops=ops)
+                      except Exception as exc:
+                          case.update(receipt_status='FAIL',error=f'{type(exc).__name__}: {exc}')
+                      finally:
+                          media.Backend.apply=orig
+                          save()
+                      disk=directory/'disk.raw'
+                      try:
+                          pc.require(bool(case['injection']),'first armed FLUSH not observed')
+                          if case['receipt_status']=='PASS':
+                              case['cold']=media.cold_read(build,qemu,root/f'cold-{delay}ms',disk,2)
+                          else:
+                              raw=(directory/'guest/serial.raw').read_bytes()
+                              pc.require(b'STORAGE_RECOVERY operation=Flush result=unknown' in raw and b'STORAGE_VERIFIED_READ_ONLY generation=1 slot=0' in raw and b'STORAGE_DURABLE generation=2' not in raw,'safe failure not established')
+                              case['cold']=media.cold_read(build,qemu,root/f'cold-{delay}ms',disk,1)
+                          case['cold_status']='PASS'
+                      except Exception as exc:
+                          case.update(cold_status='FAIL',cold_error=f'{type(exc).__name__}: {exc}')
+                      if disk.exists(): case['final_disk_sha256']=pc.sha(disk)
+                      save()
+                  pc.require(pc.sha(seed)==result['seed_sha256'],'seed changed')
+          except Exception as exc:
+              result['setup_error']=f'{type(exc).__name__}: {exc}'
+              raise
+          finally:
+              media.Backend.apply=orig
+              save()
+          print(json.dumps(result,indent=2))
+          # Do not turn the original receipt failure into a success: the
+          # delayed sample is diagnostic, and the original test is unchanged.
+          if any(c['receipt_status']!='PASS' or c['cold_status']!='PASS' for c in result['cases'].values()) or len(result['cases'])!=2:
+              raise SystemExit(1)
+          PY
+          set +e
+          PYTHONPATH=tools timeout --kill-after=5s 240 python3 -B artifacts/r307media/diagnostic.py > artifacts/r307media/diagnostic.log 2>&1
+          rc=$?
+          printf '%s\n' "$rc" > artifacts/r307media/diagnostic.exit
+          cat artifacts/r307media/diagnostic.log
+          git diff --exit-code || exit 1
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r307-media-flush-delay
+          path: combined/artifacts/r307media/
+          retention-days: 7
