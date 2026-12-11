@@ -1,0 +1,178 @@
+{
+  "round": "R296",
+  "date": "2026-12-11",
+  "stage": "END_BOUNDED_WITH_NEW_CI",
+  "previous_checkpoint": "04a1c2c2d513043ffa8b254d450c47b690e3d2d4",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e",
+    "ledger_packages": 98,
+    "ledger_dependencies": 73,
+    "tree_entries": 5262
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled_total": 15,
+    "private_branch_entries": 424,
+    "complete_new_production_candidate_confirmed": 0,
+    "limitation": "Most specialist summaries truncated; not every candidate byte reviewed; no age claim."
+  },
+  "completed_experiment": {
+    "run": 48686515619,
+    "attempt": 1,
+    "job": 149650605168,
+    "workflow_commit": "87f77a7f49c22838e90f77a87ecf826c16eb1fb2",
+    "test_tree": "ae1953584719476fe76dc3aca9875a8839bddf4f",
+    "artifact": 16474788433,
+    "artifact_bytes": 215869,
+    "artifact_sha256": "7b36b676c66b3b16137c5442fe904a367027f2ecbbfbd97c4f948ac08b70597c",
+    "log_characters": 316185,
+    "build_exit": 0,
+    "driver_exit": 0,
+    "qemu_exit": 33,
+    "guest": "PASS_LIMITED_DIAGNOSTIC",
+    "tlb_epoch": [
+      1,
+      2,
+      3
+    ],
+    "timeout_ack": [
+      2,
+      2,
+      1,
+      2
+    ],
+    "shadow_ack": 2,
+    "retry_ack": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "mapping_epoch": [
+      4,
+      5
+    ],
+    "leaf_before": "0x8000000000146025",
+    "leaf_after": "0x0",
+    "changed_bytes": 4,
+    "timeout_post_identical": true,
+    "qmp_pairs": 28,
+    "registers": 12,
+    "post_cr2": "0x401000",
+    "fault_vector": 14,
+    "error": 4,
+    "boot_sha256": "876c7316836ac2e9229e34fa4c27326590148f4500c8e4f70323bfc75eaf8f2c",
+    "kernel_sha256": "99ecf821b877254eef927b04cfbe4505022e8ec5b8bf748309fe74627302b624",
+    "qemu_sha256_reported": "395dc7cd0b8078980b508fe379165c2f8e66a63d4a2a5cce0070957cb62b84b5",
+    "audit_program_sha256": "e4bd12c070fdfebed6c68dfe11b9d72cdaff5f6bf98537a7d15d12e142a81417",
+    "audit_result_sha256": "cc71d3d256b89dbf21dbbfcb0d7fa9392e64727e80b454ee3ec7855b896fc0a8",
+    "audit_exit": 0,
+    "scope": "Actual flush with missing published ACK, timeout and fresh retry on fixed pinned pages. No allocator, actual physical failure, concurrent user residency or formal verdict."
+  },
+  "new_experiment": {
+    "branch": "validation/r296-x86-resident-retirement",
+    "workflow_commit": "9454f9d740298af9852b1f12beb9555bfef7e541",
+    "workflow_blob": "a66632bfe74108ddf975d66a592e27d19aa53413",
+    "run": 48695159854,
+    "attempt": 1,
+    "job": 149680303077,
+    "steps": [
+      {
+        "n": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "n": 2,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "n": 3,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "n": 4,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "n": 5,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "n": 6,
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "n": 7,
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "n": 14,
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "test_tree": null,
+    "artifact": null,
+    "guest_verdict": "NOT_RUN",
+    "scope": "AP1/AP2 immutable shared AddressSpace and separate contexts/stacks, QMP simultaneous CPL3 and CR3/sentinel, join before mutable unmap, normal TLB/fault; pinned backing, no production scheduler/allocator proof. Private harness only."
+  },
+  "pr298": {
+    "head": "c063c2d037a0037d6d4837097adc76bfed0285d6",
+    "base": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "test_commit": "2db8cfa40edc3f1fe1997b18a0ab4fa6aa239395",
+    "tree": "b7cb4ffa3c9b020e3f31ea5538eb802f6ae53fd0",
+    "draft": true,
+    "development_run": 48684455061,
+    "development_jobs_success": 4,
+    "native_runs": [
+      48684446868,
+      48684454960
+    ],
+    "guest_success": 15,
+    "guest_failure": 3,
+    "dependency_failure": 2,
+    "decision": "HOLD"
+  },
+  "merges": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limits": [
+    "No public mutation or settings change",
+    "No new standalone START checkpoint; recovery based on actual R295 checkpoint",
+    "Full Word and full candidate handoffs/ages not exhaustively read",
+    "QEMU and firmware hash are runner-recorded; binaries not in evidence ZIP",
+    "No duplicate completed run, no full FrameMeta/DMA/reallocation proof"
+  ],
+  "next": [
+    "Read 48695159854 exact Tree, compilation, actual simultaneous residency captures and join/fault results",
+    "Production FrameMeta retirement and missing ACK custody gate; #250 unique budget accounting",
+    "PR298 real failures and SDK 503, Futex/D05/TCP/FS/F12 handoff and contract closure"
+  ]
+}
