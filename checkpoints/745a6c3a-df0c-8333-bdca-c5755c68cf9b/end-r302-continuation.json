@@ -1,0 +1,147 @@
+{
+  "round": "R302-continuation",
+  "date": "2026-12-11",
+  "stage": "END",
+  "previous_checkpoint_path": "checkpoints/745a6c3a-df0c-8333-bdca-c5755c68cf9b/end-r302.json",
+  "previous_checkpoint_preserved": true,
+  "start_main": {
+    "head": "d9c877d4b51c853f2efa23ee546609274cf0f7dc",
+    "tree": "fb502b5f66f6574c1b2fbf2767588cd0e8dabf64"
+  },
+  "end_main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+    "tree": "4f737788ee92ea4ccb279e6ee255e56180396f47"
+  },
+  "history": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "revision": "browser-lac-candidate-integration-r2",
+    "design_blobs_match": 196
+  },
+  "ledger": {
+    "blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+    "packages": 99,
+    "edges": 73,
+    "observed_merge_pr": 306,
+    "pr_run": 48732960850,
+    "postmerge_run": 48740845341,
+    "postmerge_ci": "SUCCESS",
+    "package": "R301-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+    "base": "68747b257fde136d7cf981f96bde708ee6fd911c",
+    "base_tree": "778a5e7e08992cac0560df27fdf57d7735b6999f",
+    "scope": "Only crates/posix/src/futex.rs feature-gated FutexDomain internal exit/waiter custody; no shared ABI, native hooks, enablement or public specialist write",
+    "preimages": {
+      "crates/posix/src/futex.rs": "37cb403aef003ee9f2ef2cf49c9b60478efd0dda",
+      "crates/posix/src/lib.rs": "b5e15dcb55b7fe437b11196c862ed6e19135322b",
+      "crates/posix/Cargo.toml": "64c6b5c66e2cd8e3427b40222670b6d981000c2c",
+      "Cargo.lock": "446b501726f62d157e4c790ec96c7c3908adb448"
+    },
+    "preimages_matched_after_307": 4,
+    "other_futex_package": "R271 parked; no overlap with #304/#307; candidate-v4 schema inspected",
+    "activation": "Exact ledger merged, pre/post CI success, four preimages, recorded file/authority and empty dependency list checked; exact-base RED reproduced. Eligible for bounded private candidate implementation on recorded base; recheck before consumption."
+  },
+  "private_validation": {
+    "commit": "7098ac3fc2c1d5250fd35b1de7e9578f6a9c5e92",
+    "workflow_blob": "ea13718714a0d4ff98a20fc361fbd59939985603",
+    "branch": "validation/r302-futex-rebound-red",
+    "run": 48742700700,
+    "attempt": 1,
+    "proof_class": "HOST_TEST",
+    "existing_pass": 29,
+    "characterization_pass": 1,
+    "red": 7,
+    "jobs": [
+      {
+        "job": 149838594105,
+        "artifact": 16499464159,
+        "tree": "1a70c09fe94bcd339a1a82f1e405b44e61bdfd6d",
+        "exit": 101,
+        "diagnostic_fail": 2,
+        "sha256": "903736d8bc5ca0961509c59e3843e0dd04f6447ce808e5cd0dd619c467726d86"
+      },
+      {
+        "job": 149838594019,
+        "artifact": 16499511962,
+        "tree": "4d7a841406002656d88544228ed0dee74808f995",
+        "exit": 101,
+        "diagnostic_fail": 1,
+        "sha256": "bacfa56582e3fe3a39de5c9a33f1a1b9cd756fbaa4aace38fb2fe0b95bf2a40c"
+      },
+      {
+        "job": 149838593564,
+        "artifact": 16499018776,
+        "tree": "1f7505ea36d1971246db4b7ed01c4325ebca1876",
+        "exit": 101,
+        "diagnostic_fail": 4,
+        "sha256": "1e39b4d3802f09c89c9fc891a55971e901b80a4365b74c3790086aada032de8c"
+      }
+    ],
+    "note": "Historical immutable requests and inputs preserved; only wrapper identity constants rebound; characterization PASS not normative. No product modifications."
+  },
+  "integration": {
+    "observed_l1_merge": 306,
+    "executed_l1_merge": 307,
+    "pr307": {
+      "head": "faf61da9273f99467abe7d124dbe83216dd11bfc",
+      "test_commit": "4784f630ffe765aa018a6b71afa69b26e4dbe2f3",
+      "test_tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+      "ci": 48741125432,
+      "ci_status": "4/4 SUCCESS",
+      "host_artifact": 16499996446,
+      "host_entries": 14,
+      "merge": "3b218a8882b4e72e540125db04c1d053147cf9fb",
+      "postmerge_run": 48743059812,
+      "postmerge": "IN_PROGRESS"
+    },
+    "l2": 0,
+    "l3": 0
+  },
+  "pr304": {
+    "head": "f0c64e8c7745b2695f464f003c40c7a0a2279b3c",
+    "tested_tree": "ed9ce62e3ae448f4da486aef472b62c632357d39",
+    "run": 48723371480,
+    "arena": {
+      "artifact": 16491053398,
+      "guest_exit": 1,
+      "retired_report": 3,
+      "wait_success": 0,
+      "terminal_actor": 258,
+      "expected_child": 288,
+      "diagnostic_reserved_ns": 2000000,
+      "actual_ns": 2359457
+    },
+    "continuation": {
+      "artifact": 16491078505,
+      "guest_exit": 1,
+      "all_zero_process_and_continuation_reports": true,
+      "last_uart": "V020_W11_MEDIA_STEP a=1 b=1 c=1"
+    },
+    "disposition": "HOLD"
+  },
+  "audit": {
+    "archives": 9,
+    "members": 270,
+    "exit": 0,
+    "script_sha256": "3dffe69594fd6e22b0e7632227e67ac104f53dff8d190fb6f30c502af4efe987",
+    "json_sha256": "fc96f8dc34650a7a6eddde755ca57a69f38e52a0469511e7a3688546426f11db"
+  },
+  "limits": [
+    "14 specialist peeks, several truncated; no complete candidate queue/age",
+    "V303 protected, branch protection detail 403; no rules changed",
+    "No new independent QEMU; exact-base RED and host checker L1 merge prioritized; prior raw native evidence reviewed",
+    "Full Word review, #274 full production caller / DMA release and #250 native unique metering remain open",
+    "Existing end-r302.json read after 422; retained without modification; distinct continuation record"
+  ],
+  "next": [
+    "Consume #307 postmerge exact CI, do not duplicate",
+    "CPU specialist bounded R301 private candidate: seven reproduced RED, 29 original tests, explicit partial exit semantics; main coordinates GREEN",
+    "Review R252 migrated code and D05/F12/TCP shared authority boundaries",
+    "Resolve #304 startup and Arena failures; do not inherit old PASS"
+  ]
+}
