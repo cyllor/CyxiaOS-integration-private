@@ -1,0 +1,127 @@
+{
+  "round": "R316",
+  "phase": "END",
+  "date": "2026-12-12",
+  "previous_checkpoint": "40bfde9352eb3b3ca8b40be1712a03ebdd3161e1",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "528f537a1755703708734a7b108d0bd4a7314be3",
+    "tree": "b00a2ce76b21767e8c0caaa7f6beff612df408f0",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db",
+    "legacy_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "legacy_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "f12": {
+    "package": "R312-F12-V303-ROOT-HEADROOM-01",
+    "activation": "ACTIVE_PRIVATE_CANDIDATE_ONLY",
+    "activation_checkpoint": "40bfde9352eb3b3ca8b40be1712a03ebdd3161e1",
+    "previous_red_run": 48874321970,
+    "green": "NOT_RUN",
+    "candidate_branch_search": "no match for exact package ID; latest readable specialist result predates activation; no new implementation bytes received; do not duplicate specialist work"
+  },
+  "requests": [
+    {
+      "id": "R314-IPC-MEMFD-COMPONENT-CUSTODY-01",
+      "commit": "52689661052f8319416598e21e66b6c9a8ddbb31",
+      "tree": "d94e57ce18bec20c9e76bd070a68b65610d257c8",
+      "blob": "95d81808536de3adcee49aa287128e851f25de0e",
+      "sha256": "9742e0db2d1f3a02451d7140f3eb3225bbf339d1b806d0b8c0ddd30a5c91288f",
+      "bytes": 2843,
+      "source": "528f537a1755703708734a7b108d0bd4a7314be3",
+      "source_tree": "b00a2ce76b21767e8c0caaa7f6beff612df408f0",
+      "first": {
+        "run": 48884143388,
+        "attempt": 1,
+        "job": 150333279395,
+        "step": 6,
+        "build_exit": 0,
+        "job_exit": 1,
+        "probe_exit": null,
+        "artifact": 16573905506,
+        "sha256": "2e01305abb1f8779879c7406126b4b8b8d8fa47af3d328c3ce6a02c90036c04d",
+        "verdict": "FIXTURE_LINK_FAILURE_CASES_NOT_RUN",
+        "error": "rustc E0463 can't find crate for cyxia_kernel_core; archive exit.txt absent"
+      },
+      "corrected": {
+        "workflow_commit": "c511b7ebd93df053056180edcec1fc4e37ed17e3",
+        "workflow_blob": "f07456fd504ca50e4d4a1999273b423d0b00250d",
+        "run": 48884544794,
+        "attempt": 1,
+        "job": 150334728136,
+        "step": 6,
+        "exit": 0,
+        "artifact": 16574066993,
+        "sha256": "bef3422f72f07d22ae65a655e583f7a9bba7264c430d76d2d88d431b4d250db5",
+        "command": "cargo +1.95.0 run --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-posix --example r316_memfd_custody_probe",
+        "fixture_sha256": "e082f3d018ce62ec8444bb2d9b276d6372a091bd10b8a72c9940764d955c399c",
+        "verdict": "AUXILIARY_CHARACTERIZATION_PASS",
+        "observed": "legal full capacity alias close/release/stale checks pass; deliberately injected owner mismatch rejected before ledger change; old_slot=0 new_slot=0 ledger_used=3; conditional metadata boundary, not proof of reachable Store error or actual physical release; fixture preserved old IDs for cleanup",
+        "source_clean": true,
+        "original_inputs_equal": true
+      }
+    },
+    {
+      "id": "R313-CPU-FUTEX-TID-ADAPTER-BOUNDARY-01",
+      "commit": "e19fcdec7ef4f9db8ad20150430d22dbdb923888",
+      "tree": "8e34c081bd3bc355f06fbfb90dcc9dbb68f86632",
+      "blob": "fb8e5ff6d92dcff2b317fb89b0d4918659a2978d",
+      "sha256": "b6320cf305e9bad6f27f61b4640f949788101064b63f873b4cad8455c5e34b6e",
+      "bytes": 3175,
+      "source": "71b594ce58418df8715a64bf25a0deefb46ba994",
+      "source_tree": "ff023785c56051d907c7a6ca92afa7234a0918af",
+      "run": 48884143388,
+      "attempt": 1,
+      "job": 150333279810,
+      "step": 6,
+      "exit": 0,
+      "artifact": 16573376694,
+      "artifact_sha256": "8e59f036daeea75dbb74f5f06153bec2ac8e45b3479d4ea4a32b2d44ae8d3227",
+      "verdict": "HOST_CHARACTERIZATION_PASS",
+      "tests": 4,
+      "observed": "numeric old TID exit affects new incarnation, migration accepts reused numeric TID, unregistered wait accepted then consumed on registered TID exit; old ticket generation control remains isolated. No native adapter reachability proof or SEC-P04 verdict.",
+      "source_clean": true
+    }
+  ],
+  "workflow": {
+    "commit": "497f5189c2a983152fa467f9f4e4a7cba35a8304",
+    "blob": "80716973b40bb9bb73ee9af7d05a58743757afb9",
+    "schema_blob": "bca8176320527ead5ecaac434df77e146c8490d6"
+  },
+  "h03": {
+    "historical_tool_blob": "2bbb6a2affd68f244513c26743ce06fdf5737b19",
+    "f15_blob": "74940fb4db2e8ee5279509385b202dd40b9efeeb",
+    "observation": "Historical V0.20 coverage tool line 986 retains fixed single core; current F15 line 47 explicitly forbids fixed CPU or single control slot. Preserve historical source, current semantic revision needs separate mapping. No rewrite of historic fixture or formal pass."
+  },
+  "audit": {
+    "exit": 0,
+    "archives": 3,
+    "members": 30,
+    "source_after_clean": true
+  },
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "full_requests_consumed": 2
+  },
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "new_guest": 0,
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "No separate START checkpoint recorded. Main and 14 specialist tasks unchanged; initial stripped task IDs failed, exact prefixed IDs from list succeeded.",
+    "Detailed branch protection 403; rulesets read. No public writes or rule changes.",
+    "Only 2 new immutable requests fully consumed; other reports largely truncated, all candidate queue bytes and oldest age not established, Word semantic review incomplete.",
+    "Memfd injected owner mismatch not demonstrated in reachable production Store; Futex characterization on historical PR308 combination only; no new QEMU/physical test or F12 GREEN."
+  ]
+}
