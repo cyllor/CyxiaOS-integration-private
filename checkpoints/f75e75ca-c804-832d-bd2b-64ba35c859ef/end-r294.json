@@ -1,0 +1,134 @@
+{
+  "round": "R294",
+  "stage": "END",
+  "run_id": "f75e75ca-c804-832d-bd2b-64ba35c859ef",
+  "previous_checkpoint": "470758f3ba059c2d198e79c0c3001ef1478b6a88",
+  "progress_checkpoint": "900c886d3e55509f02cbe15588a0bd344cdb31a0",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "ledger": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "specialist_reads": 14,
+  "fs": {
+    "request": "R290-FS-V303-ORPHAN-SEED-COLD-GATE-VALIDATION-01",
+    "handoff": "fc55d438d6f43309fea6acd49fabee5f956aaa5e",
+    "manifest_blob": "f511c3ffe43976b822dc8d611b3a6b12ad5ae116",
+    "run": 48677632998,
+    "attempt": 1,
+    "job": 149619774383,
+    "step": 7,
+    "exit": 1,
+    "artifact": 16471945999,
+    "sha256": "e5379bf5d0c54921caa57470e0671594af4bb33185596d2065ffb30fbb0fbfc3",
+    "original_artifact": 16358762710,
+    "original_sha256": "f36d2bfd70e281759bae1bb02dbfeefc4059525d317d4b971d0e36dd60912ec1",
+    "result": "OBSERVED_NEW_ADMISSION_ON_ORPHAN",
+    "blank": "NEW_DURABLE_G1",
+    "orphan": "NEW_DURABLE_G1",
+    "guest_process_exit": [
+      0,
+      0
+    ],
+    "final_copy_sha256": "97b1f203b429409f7817a8edb2446a2c325d98475f791953ab4374d391786526",
+    "qmp_each": {
+      "boot_reads": 2,
+      "precheckpoint_writes": 0,
+      "checkpoint_writes": 2,
+      "checkpoint_bytes": 1024,
+      "checkpoint_flushes": 2
+    },
+    "original_flush": "UNKNOWN",
+    "formal_verdict": false,
+    "scope": "disposable scratch only; fresh admission finding, not product defect verdict or protected reopen; R15/R91 HOLD; no retry"
+  },
+  "pr298": {
+    "head": "d300226f2fa6911b6ab9419cfc32e3fedc8a3758",
+    "test_commit": "d9a05df36ac9cdbe8c9a9a04f0aa98cd7ed3bea2",
+    "tree": "e84104835f9dfcfcf4d988e3d7d2f804d8987a50",
+    "draft": true,
+    "mergeable": true,
+    "push": {
+      "run": 48676785186,
+      "pass": 9,
+      "fail": 1
+    },
+    "pr": {
+      "run": 48676795568,
+      "pass": 8,
+      "fail": 2
+    },
+    "failures": [
+      {
+        "case": "runtime-continuation",
+        "job": 149616829627,
+        "artifact": 16469933788,
+        "marker": "SECURE_DEGRADED",
+        "report_all_zero": true,
+        "stop_confirmed": 0,
+        "exit": 1
+      },
+      {
+        "case": "runtime-arena",
+        "job": 149616866838,
+        "artifact": 16469974698,
+        "marker": "PANIC_STOP",
+        "stop_expected": 15,
+        "stop_confirmed": 11,
+        "stop_unknown": 4,
+        "exit": 1
+      },
+      {
+        "case": "jit",
+        "job": 149616866879,
+        "artifact": 16469409381,
+        "marker": "SECURE_DEGRADED",
+        "report_all_zero": true,
+        "stop_confirmed": 0,
+        "exit": 1
+      }
+    ],
+    "source_guard": {
+      "jobs": [
+        149616866678,
+        149616867418,
+        149616829499
+      ],
+      "test": "test_signed_lifecycle_exit_retires_the_root_with_prepaid_recovery",
+      "error": "2373 not less than 1984",
+      "verdict": "FAIL; first textual settlement can belong to separate returning arena branch; require branch-specific strict guard preserving prepaid recovery ordering"
+    },
+    "verdict": "HOLD"
+  },
+  "audit": {
+    "archives": 5,
+    "members": 512,
+    "fs_program_sha256": "93811525316eff92fd58ae1a316bcba721b0eb90f759b2a8e6568c8593593253",
+    "fs_result_sha256": "3f15de09c5dce27612f742548c42d8f03076417cb988f908c7b26598dbe13c15",
+    "native_program_sha256": "e08c50a5a04de3fc3acfab4d51b093faba6a05708a9f58bb38e0af54f248bfba",
+    "native_result_sha256": "27ba3252c53f5f726d90c4c64decf5fbf6f22de2e19070679f8e77bf0f3ee9ef"
+  },
+  "merges": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0
+  },
+  "next": [
+    "FS: preserve original UNKNOWN and old stop FAIL; reconcile F05/F06 protected reopen vs restricted RAMFS checkpoint; determine applicable custody and new admission requirements before any production dispatch",
+    "PR298: keep actual 3 native and 3 source-check job failures, examine startup storage refusal and CPU2 stop UNKNOWN, branch-specific check",
+    "274: multi CPU actual residency, missing/old ACK and allocator retirement remain NOT_RUN",
+    "Futex, D05, TCP, F12: prior scope and holds unchanged; require complete handoff"
+  ],
+  "limits": [
+    "No new production patch or merge; no formal gate changes; no task configuration changes",
+    "Word package, complete candidate queue and oldest age not fully checked; start-instant checkpoint unavailable, prior progress preserved",
+    "No duplicate experiment triggered after recovery"
+  ]
+}
