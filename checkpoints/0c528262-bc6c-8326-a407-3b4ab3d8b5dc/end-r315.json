@@ -1,0 +1,114 @@
+{
+  "round": "R315",
+  "phase": "END",
+  "date": "2026-12-12",
+  "previous_checkpoint": "77e3d6137943b62fd45c97beb30df76bdadc2033",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "528f537a1755703708734a7b108d0bd4a7314be3",
+    "tree": "b00a2ce76b21767e8c0caaa7f6beff612df408f0",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db",
+    "legacy_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "legacy_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "f12_activation": {
+    "package": "R312-F12-V303-ROOT-HEADROOM-01",
+    "task": "Automation_f5faa81d9bc081918fe34f8c13951bd5",
+    "state": "ACTIVE_PRIVATE_CANDIDATE_ONLY",
+    "basis": "Exact merged ledger PR310 activation conditions independently reviewed: standard premerge run 48853370497 success (previous evidence), postmerge run 48863125403 attempt 1 success (all four raw logs and four archives rechecked), exact live head/tree, all eight listed preimages match, R53 integrated and PR138 merge ancestor ahead 482 behind 0, only historical inactive whitelist intersections, candidate-v4 exact structural schema reviewed for this package, and assigned-base RED confirmed on actual runner. No new grant outside merged package; no formal schema freeze or product enablement.",
+    "schema_blob": "89cc8a9acad9a5d8a75c95b41e6387de2e602cc1",
+    "schema_review": "Structural handoff only: permissive filenames and integer exit codes require independent whitelist, safe path, exact source/head/tree, actual logs and semantic exit/result checks. No global schema approval.",
+    "assigned_base": "e4bf2086d6082636ba5f52cb5cf32a17830fc06a",
+    "assigned_tree": "8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978",
+    "only_write_file": "crates/kernel-core/src/v0301_candidate/page_transfer.rs",
+    "restrictions": "Keep seven dependencies read-only, no shared quota/request/FrameMeta/native owner/CPU billing/ABI/signature or default enablement changes. Specialist may now prepare bounded private implementation on assigned exact base using verified RED; main coordinates GREEN and regressions. If root-only slice cannot preserve local progress or existing obligations, concrete HOLD, no widening. No task restart. R255, #250 native billing and independent recovery supply remain separately HOLD."
+  },
+  "postmerge": {
+    "run": 48863125403,
+    "attempt": 1,
+    "jobs": [
+      150259136654,
+      150259137253,
+      150259137063,
+      150260460767
+    ],
+    "archives": [
+      {
+        "id": 16564766829,
+        "sha256": "4c334fa610086091254e91f271d9a374da19ce2ffe5aedca715ca4736d1edb77"
+      },
+      {
+        "id": 16563384628,
+        "sha256": "37892c6c4e8ce234898dd36dfe888301730d0dc50eac8847a642654b834f50ae"
+      },
+      {
+        "id": 16564084104,
+        "sha256": "4eaed5ccd9a81b1b22c16d0bb686c546cbcede9a9f1f475d75a65544555d76b9"
+      },
+      {
+        "id": 16563203626,
+        "sha256": "7672d45e2b01c0b303358c20c08f3b165ec8976157bf9d13a79bc8e03f1fe16b"
+      }
+    ],
+    "host": {
+      "passed": 3392,
+      "failed": 0,
+      "ignored": 1
+    },
+    "archive_members": 469,
+    "network_evidence_files": 17,
+    "media_evidence_hashes": 70,
+    "full_a06_verified": false
+  },
+  "f12_red": {
+    "request": "R313-F12-V303-ROOT-BASE-RED-01",
+    "request_commit": "5ac2af9095e4808f80d3465bf6bba888116517ab",
+    "request_tree": "20f82183b6cf218db8da68752e06bf53e7ded56c",
+    "request_blob": "20686474d01e7812e36348fa3fbe84af79d07ec6",
+    "request_sha256": "306d86e98f24e33e3e9302dd058e0afc8102cf54f4be4644a3f94733a8442ab2",
+    "request_bytes": 3099,
+    "workflow_commit": "b1a2c3fc89ec0a4b9778095060a3417f856ceee3",
+    "workflow_blob": "3fce5af3493912302787693c12c966e13fa3207a",
+    "run": 48874321970,
+    "attempt": 1,
+    "job": 150298871759,
+    "step": 6,
+    "artifact": 16567918861,
+    "artifact_sha256": "abf130c2c1828fe9252860655419799268d74df07a6fc677d2d459341c3e5f02",
+    "test_tree": "364101ba21dbbbbcd405ede31f1af12e5c4e2447",
+    "list_exit": 0,
+    "test_exit": 101,
+    "verdict": "HOST_COMPONENT_RED",
+    "tests": 2,
+    "fixture_bytes_match_original": true,
+    "source_restored": true,
+    "green": "NOT_RUN"
+  },
+  "ipc": {
+    "scope": "source review only",
+    "memfd_blob": "3a9161c49e76952342417e0101225a6ae08aebca",
+    "posix_blob": "ceb8094026b4b08f32d938526f10a80f7d5dc8d8",
+    "observation": "backing reclaim clears used slots before kernel release_batch takes per-page token then fallible release_completed; allocation assigns pages[slot]. Actual reachable error and retention must be proved before patch; no product FAIL from simulated backend.",
+    "production_write": "NONE"
+  },
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "formal": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "limitations": [
+    "Detailed branch protection returned 403; rulesets read successfully. No rules modified.",
+    "Most specialist reports truncated; all 14 queried, complete new F12 request verified; remaining private queue not exhaustively read.",
+    "No separate START checkpoint recorded. No new Guest or GREEN; no product or public write.",
+    "Word semantic review and other rebinds remain incomplete."
+  ]
+}
