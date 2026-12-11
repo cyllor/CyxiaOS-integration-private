@@ -1,0 +1,121 @@
+{
+  "round": "R302",
+  "date": "2026-12-11",
+  "previous": "ba2ed8d5-d0e8-8328-b9f3-f26a2f1287cc",
+  "start": {
+    "head": "68747b257fde136d7cf981f96bde708ee6fd911c",
+    "tree": "778a5e7e08992cac0560df27fdf57d7735b6999f"
+  },
+  "end": {
+    "head": "d9c877d4b51c853f2efa23ee546609274cf0f7dc",
+    "tree": "fb502b5f66f6574c1b2fbf2767588cd0e8dabf64"
+  },
+  "historical": {
+    "v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "target": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "revision": "browser-lac-candidate-integration-r2"
+  },
+  "pr305": {
+    "post_merge_run": 48732231696,
+    "status": "4/4 success",
+    "host_artifact": 16496121655,
+    "sha256": "acbaeff48a6b22637de23b14a8fd77568658d0157843e7116e46bc65053150e9",
+    "host_test_entries": 13
+  },
+  "pr306": {
+    "head": "e0dda3ea82de86a29d2ac9bfc87481bbea4cd73d",
+    "test_commit": "00bdb69f665cc9ef43ff02385ff4e2131f3d9ba4",
+    "test_tree": "fb502b5f66f6574c1b2fbf2767588cd0e8dabf64",
+    "run": 48732960850,
+    "attempt": 1,
+    "jobs": [
+      149806426633,
+      149806427010,
+      149806427058,
+      149807488279
+    ],
+    "status": "4/4 success",
+    "host_artifact": 16495956983,
+    "sha256": "07ba27823e991f45599ee9e40b41aa21f22aaa7b4dc825dd0318c1d42f812b40",
+    "host_test_entries": 13,
+    "merge": "d9c877d4b51c853f2efa23ee546609274cf0f7dc",
+    "ledger_blob": "0248cd6c3abd9ef4d893574c497aec92378abda7",
+    "packages": 99,
+    "dependency_edges": 73,
+    "preimages": "4/4",
+    "historical_package": "R271-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+    "package": "R301-CPU-V303-FUTEX-EXIT-CUSTODY-01",
+    "activation": "HOLD_PENDING_POST_MERGE_CI_AND_FINAL_RECHECK",
+    "post_merge_run": 48740845341,
+    "post_merge_status": "in_progress, native-builds success, remaining three jobs running"
+  },
+  "pr307": {
+    "head": "faf61da9273f99467abe7d124dbe83216dd11bfc",
+    "base": "d9c877d4b51c853f2efa23ee546609274cf0f7dc",
+    "test_commit": "4784f630ffe765aa018a6b71afa69b26e4dbe2f3",
+    "test_tree": "4f737788ee92ea4ccb279e6ee255e56180396f47",
+    "file": "tests/host/test_page_map_batch.py",
+    "blob": "53a18fe01e30a59d7ab8e20f77eee1e865f3c4f2",
+    "run": 48741125432,
+    "status": "in_progress; draft; exact-count parser one positive ten negative controls not yet executed"
+  },
+  "pr304": {
+    "head": "f0c64e8c7745b2695f464f003c40c7a0a2279b3c",
+    "actual_tree": "ed9ce62e3ae448f4da486aef472b62c632357d39",
+    "run": 48723371480,
+    "state": "HOLD",
+    "arena": {
+      "job": 149774930183,
+      "artifact": 16491053398,
+      "sha256": "92a228ef655ebc6cf4be701bea38fa1a4858a2b9fd90732328ab8177f85f7d08",
+      "guest_exit": 1,
+      "retired": 3,
+      "wait_success": 0,
+      "root_exit": 125,
+      "reserved_ns": 2000000,
+      "actual_ns": 2359457,
+      "terminal_actor": 258,
+      "expected_child": 288
+    },
+    "continuation": {
+      "job": 149774930206,
+      "artifact": 16491078505,
+      "sha256": "6a154588233b905c80edd5c8e9398d5b7395a25a23a41c7386a6048c93d8bca0",
+      "guest_exit": 1,
+      "report_bytes": 96,
+      "nonzero": 0,
+      "stage": "poll_before/queue_flush",
+      "raw_error": 0
+    }
+  },
+  "counts": {
+    "l1": 1,
+    "l2": 0,
+    "l3": 0,
+    "specialists_queried": 14,
+    "enabled": 15,
+    "private_branch_entries": 428,
+    "new_independent_guest": 0,
+    "raw_archives_audited": 4,
+    "raw_members": 191,
+    "local_audit": "exit 0 after correcting Python test name regex"
+  },
+  "limits": [
+    "branch protection detail 403; standard server gate applied, no changes",
+    "No standalone START checkpoint; no complete Word review, complete candidate queue or oldest age",
+    "No formal acceptance or product feature activation",
+    "PR304 runtime control_plane field UNVERIFIED; compiled cfg disabled, not proof of runtime OFF",
+    "No new targeted QEMU; consume existing exact CI and preserve failures"
+  ],
+  "next": [
+    "Consume 306 post-merge CI and recheck exact file/object authority and candidate-v4 before activating; coordinate seven exact-base RED tests",
+    "Consume 307 exact test tree CI, including parser controls and existing two feature configurations",
+    "Review R252 migrated snapshot terminal files and F12/TCP/D05 shared-contract dependencies; no implicit grants",
+    "274 full-os and actual DMA retirement; 250 unique accounting and recovery supply"
+  ]
+}
