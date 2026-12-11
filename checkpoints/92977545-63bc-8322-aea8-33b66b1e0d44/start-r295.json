@@ -1,0 +1,21 @@
+{
+  "round": "R295",
+  "stage": "START_RECOVERY_READBACK",
+  "run_id": "92977545-63bc-8322-aea8-33b66b1e0d44",
+  "previous_checkpoint": "6f347d316315142967230e44b9cb9ed5d3ae5f68",
+  "source": {
+    "head": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+    "tree": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "ledger": "5e971057f06a27fe46e8b22eb297eaf6c0ee3d1e"
+  },
+  "specialists_read": 14,
+  "previous_failures_preserved": true,
+  "pr298": {
+    "head": "c063c2d037a0037d6d4837097adc76bfed0285d6",
+    "merge": "2db8cfa40edc3f1fe1997b18a0ab4fa6aa239395",
+    "tree": "b7cb4ffa3c9b020e3f31ea5538eb802f6ae53fd0"
+  },
+  "next": "R295 isolated x86 missing-ACK diagnostic; original R292/R293 fixture reused with new fault scenario; no allocator release; prior valid results not rerun",
+  "note": "Saved after initial reads, not at the literal start. Observation only, no grant or lock."
+}
