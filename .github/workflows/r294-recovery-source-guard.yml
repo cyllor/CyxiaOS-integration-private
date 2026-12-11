@@ -1,0 +1,133 @@
+name: R294 isolated branch-specific recovery source guard
+on:
+  push:
+    branches: ['validation/r294-recovery-source-guard']
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source-guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: d300226f2fa6911b6ab9419cfc32e3fedc8a3758
+          path: src
+          persist-credentials: false
+      - name: Exact source guard RED, test-only branch-aware correction, and negative controls
+        working-directory: src
+        run: |
+          set -euo pipefail
+          o="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = d300226f2fa6911b6ab9419cfc32e3fedc8a3758
+          test "$(git rev-parse HEAD^{tree})" = e84104835f9dfcfcf4d988e3d7d2f804d8987a50
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD HEAD^{tree} > "$o/source.txt"
+          test "$(git hash-object tools/test_v19_native_security_source.py)" = f23794bfb2f1c83313fc28c35c1ea31b03927fa9
+          test "$(git hash-object kernel/src/arch/aarch64/production/signed_resident.rs)" = 43d2c90974ceaf77586747270955d5bdfe763a25
+          testname=tools.test_v19_native_security_source.NativeSecurityWiring.test_signed_lifecycle_exit_retires_the_root_with_prepaid_recovery
+          set +e
+          python3 -B -m unittest -v "$testname" > "$o/red.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/red.exit"
+          cat "$o/red.log"
+          test "$rc" = 1
+          grep -F 'AssertionError: 2373 not less than 1984' "$o/red.log"
+          python3 -B - <<'PY'
+          from pathlib import Path
+          p=Path('tools/test_v19_native_security_source.py')
+          old=p.read_text()
+          before='''        self.assertLess(recovery.index("Class::Recovery"), recovery.index("recover_role_step("))
+                  self.assertLess(recovery.index("recover_role_step("), recovery.index("budget.settle(grant"))'''
+          # dedent the second line to the source's exact 8-space indent
+          before=before.replace('\n        ' + '          ', '\n        ')
+          # Use a direct exact two-line preimage, rather than a fuzzy replacement.
+          before='        self.assertLess(recovery.index("Class::Recovery"), recovery.index("recover_role_step("))\n        self.assertLess(recovery.index("recover_role_step("), recovery.index("budget.settle(grant"))'
+          after='''        # Each mutually exclusive recovery branch must pay before publishing.
+                  arena_start = recovery.index('if index == ROLE_COUNT {')
+                  self.assertLess(recovery.index("reserve_kernel_with_wall("), arena_start)
+                  self.assertLess(recovery.index("Class::Recovery"), arena_start)
+                  self.assertIn('#[cfg(feature = "v0303-group-arena-trial")]', recovery[:arena_start])
+                  arena, lifecycle = recovery[arena_start:].split("\\n    }\\n", 1)
+                  self.assertEqual(arena.count("budget.settle(grant"), 1)
+                  self.assertLess(arena.index("signed_business::arena_recovery_step("),
+                                  arena.index("budget.settle(grant"))
+                  self.assertLess(arena.index("budget.settle(grant"),
+                                  arena.index("signed_business::arena_recovery_complete()"))
+                  self.assertLess(arena.index("signed_business::arena_recovery_complete()"),
+                                  arena.index("return match result {"))
+                  self.assertEqual(lifecycle.count("budget.settle(grant"), 1)
+                  self.assertLess(lifecycle.index("recover_role_step("), lifecycle.index("budget.settle(grant"))
+                  self.assertLess(lifecycle.index("budget.settle(grant"), lifecycle.index("tasks[index].recovery = stage"))'''
+          # The embedded YAML indentation is stripped by Python's triple-quote
+          # literal only where explicitly removed here; preserve alignment.
+          lines=after.splitlines()
+          after='\n'.join([lines[0]]+[x[10:] for x in lines[1:]])
+          assert old.count(before)==1
+          p.write_text(old.replace(before,after))
+          PY
+          git diff --check
+          git diff --full-index > "$o/test-only.diff"
+          test "$(git diff --name-only)" = tools/test_v19_native_security_source.py
+          git add tools/test_v19_native_security_source.py
+          git write-tree > "$o/test-tree.txt"
+          sha256sum "$o/test-only.diff" > "$o/patch.sha256"
+          set +e
+          python3 -B -m unittest -v "$testname" > "$o/green.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$o/green.exit"
+          cat "$o/green.log"
+          test "$rc" = 0
+          python3 -B - <<'PY' > "$o/mutation.log"
+          import unittest
+          from unittest.mock import patch
+          import tools.test_v19_native_security_source as mod
+          path=mod.ROOT/'kernel/src/arch/aarch64/production/signed_resident.rs'
+          raw=mod.source(path)
+          start=raw.index('fn recover_one_role(')
+          end=raw.index('fn run_quantum(',start)
+          recovery=raw[start:end]
+          def once(src,a,b):
+              assert src.count(a)==1,a
+              return src.replace(a,b)
+          a='let result = signed_business::arena_recovery_step(grant.deadline_ns(), &mut checkpoint);'
+          s='let used = budget.settle(grant, start, 0)?;'
+          c='if result == Ok(true) { signed_business::arena_recovery_complete(); }'
+          ar='        '+a+'\n        '+s+'\n        '+c
+          l='    let result = recover_role_step('
+          boundary='    }\n'+l
+          cases={
+            'arena_settlement_before_work':once(recovery,ar,'        '+s+'\n        '+a+'\n        '+c),
+            'arena_publish_before_settlement':once(recovery,ar,'        '+a+'\n        '+c+'\n        '+s),
+            'arena_missing_early_return':once(recovery,'return match result {','match result {'),
+            'ordinary_lifecycle_early_settlement':once(recovery,boundary,'    }\n    '+s+'\n'+l),
+            'recovery_class_lost':once(recovery,'Class::Recovery','Class::Decision'),
+          }
+          source=mod.source
+          for name,changed in cases.items():
+              assert changed!=recovery
+              mutated=raw[:start]+changed+raw[end:]
+              with patch.object(mod,'source',side_effect=lambda p:mutated if p==path else source(p)):
+                  result=unittest.TestResult()
+                  mod.NativeSecurityWiring('test_signed_lifecycle_exit_retires_the_root_with_prepaid_recovery').run(result)
+                  assert result.testsRun==1 and len(result.failures)+len(result.errors)==1,name
+                  print(name,'REJECTED', 'assertion' if result.failures else 'missing required structural element')
+          print('5/5 mutation controls rejected; source-level only')
+          PY
+          cat "$o/mutation.log"
+          python3 -B -m unittest -v tools.test_v19_native_security_source > "$o/source-suite.log" 2>&1
+          tail -n 8 "$o/source-suite.log"
+          test "$(git hash-object kernel/src/arch/aarch64/production/signed_resident.rs)" = 43d2c90974ceaf77586747270955d5bdfe763a25
+          test "$(git diff --cached --name-only)" = tools/test_v19_native_security_source.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r294-recovery-source-guard-evidence
+          path: evidence/
+          if-no-files-found: error
