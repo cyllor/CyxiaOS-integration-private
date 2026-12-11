@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "F13-R295-474E9F83-SAVED-UID-VIEW-ORDER-HOST-01",
+  "task_id": "Automation_18d70ddff7e0819185d1f55b7485c3ba",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+  "head_sha": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+  "checkout_sha": "474e9f83568b3282eb35ba51d0e1ec1b75082cdc",
+  "source_tree_sha": "804d2ad261df5c28298a49b54888c6a564f48ce2",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F13 SEC-CAP, current holder and deterministic revocation gate",
+    "F13 Linux credential/native grant intersection; Linux UID 0 is not native ADMIN",
+    "LAC section 12.1 and LA-T10 candidate; saved UID vs explicit revocation remains a diagnostic question"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/probe.py",
+      "bytes": 3903,
+      "sha256": "b9b27b5f9fc16acab871a8d3726fb3f4ae69921500490850ccf956c7b4e574ea"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "SAVED-UID-VIEW-ORDER-DIAGNOSTIC",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "inputs/probe.py",
+        "source"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "cargo dev library; standalone rustc test harness",
+      "features": [
+        "linux-elf",
+        "futex-candidate",
+        "fd-ofd-candidate",
+        "lac-gap3-candidate"
+      ],
+      "proof_class": "HOST_TEST",
+      "timeout_seconds": 1800,
+      "assertions": [
+        "Run only after coordinator deduplication and approval of isolated read-only source checkout. Stage this request directory as cwd, source/ as exact clean checkout, inputs/probe.py as verified input. Use locked cached dependencies and Rust/Cargo 1.95.0; no source patch.",
+        "Require exactly three diagnostic tests, zero ignored/failed, exit 0. Retain actual commands, build artifact hashes, raw stdout/stderr, test output and all failure states.",
+        "Differentiate temporary saved-UID switch without refresh, explicit refresh before saved UID restore, and permanent UID drop. Observed restoration of a Linux-local view in the first case is not approval or proof of native grant.",
+        "This request is distinct from R260 existing seven capability-view and one SCM lineage tests; do not duplicate or close R260. The semantic distinction between temporary UID switching and native revocation, actual caller refresh wiring, current family gate and formal acceptance remain unproved."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
