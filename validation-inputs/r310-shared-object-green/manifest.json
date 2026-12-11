@@ -1,0 +1,25 @@
+{
+  "kind": "private_coordinator_auxiliary_overlay",
+  "scope": "PR309-dependent shared-object validator-only, not active production assignment or merge authorization",
+  "base": "4dfa3abd18f7baaa372f0b131b362b9ec3439f8c",
+  "base_tree": "3395dac6cee3626d5cedfb11fa9ba472e009d2de",
+  "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "original_request_commit": "8b82d77393fe1215c227d70eac0ea20085715664",
+  "original_request_blob": "5532e7e40f13d6c09b3656cb4c3dd49e0e95ebca",
+  "files": [
+    {
+      "path": "tools/os_signal_restart.py",
+      "preimage": "c42f15c86d56e063035f41da428d50606ea1745c",
+      "blob": "bb68af70356d8dffca82204097343d9e8495603e"
+    },
+    {
+      "path": "tools/os_shared_object_probe.py",
+      "preimage": "ef90b52a7e3c4dc5ba9db33108f4df105c4a9adc",
+      "blob": "dea2827fb85482e0b9ffbf236e37c2ed49234d4c"
+    }
+  ],
+  "fixture_blob": "266e53cad84d5c28e8a1ac8d6ebb4ef904018083",
+  "proof": "AUXILIARY",
+  "status": "PENDING",
+  "limits": "Existing shared-object producer grammar; no production/ABI/threshold changes; private test only; no competition with PR309"
+}
