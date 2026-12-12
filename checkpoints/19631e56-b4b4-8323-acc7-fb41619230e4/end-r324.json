@@ -1,0 +1,107 @@
+{
+  "round": "R324",
+  "date": "2026-12-12",
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "revision": "browser-lac-candidate-integration-r2",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "dispatch_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db"
+  },
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "3d7de63790d5e82f9bbc3b905088209f2aa33156",
+    "tree": "33b553840ffdc6a81e0eb82fd0718c949de3a833"
+  },
+  "historical_heads": {
+    "v302": "9277fc98139ba4196b86e775a112e63625ab9830",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "previous_checkpoint": {
+    "commit": "1790e3fbe33e1e9206522ab6653b0aab1c0da9f7",
+    "blob": "5045f8c12ab422d1313c61ff0e7338d914202006"
+  },
+  "pr317": {
+    "old_head": "4cc818ac68a1e8c592eef6baf870c34198ab2c68",
+    "old_test_commit": "a3b32cf4bf980722df10c87c71f4154329bd88a6",
+    "old_test_tree": "f3cc5a2d52e6af2767555c1bd0e9fb0d65b731f8",
+    "old_run": 48934133090,
+    "old_jobs_success": 4,
+    "old_artifact": {
+      "id": 16599728819,
+      "sha256": "75183c8783535f294f5abbf83bf7796a0907698264d28558198cd7f9ca1afde8",
+      "members": 1395
+    },
+    "archive_crc_members": 1517,
+    "workspace": {
+      "passed": 3392,
+      "failed": 0,
+      "ignored": 1
+    },
+    "local_replay": {
+      "positive": 1,
+      "old_inconsistent_accepted": 8,
+      "new_inconsistent_rejected": 8,
+      "exit": 0,
+      "qmp_pairs": 1057,
+      "table_pages": 519,
+      "leaves": 262645,
+      "physical_4k_units": 524275,
+      "physical_wx_units": 0,
+      "outside_configured_ram_bytes": 805306368
+    },
+    "new_head": "9ef2e9a97cfe482738010d01ba47160f0274bee7",
+    "new_test_commit": "726693432d9c2e238a63816ad869408ef459c57d",
+    "new_tree": "a7edcca03a8681b8e150910f49da72526ce2ed94",
+    "verifier_blob": "53d0af1dafa104ebacd38512ac76497d63adb2fd",
+    "workflow_blob": "3de83ae25e6c6692fce82e95803380f54bd79879",
+    "new_run": 48938905448,
+    "state": "DRAFT_IN_PROGRESS",
+    "new_jobs": {
+      "native_builds": "success",
+      "host": "in_progress",
+      "app_net": "in_progress",
+      "reference_registers": "in_progress"
+    },
+    "formal_verdict": false
+  },
+  "historical_pr250": {
+    "files": 25,
+    "blob_matches": 16,
+    "different": 9,
+    "state": "RECONCILE_NOT_RUN"
+  },
+  "pr313": "HOLD prior native failure",
+  "pr312": "HOLD five failed workflows on current head",
+  "pr316": "HOLD three workflow success two in progress",
+  "specialists": {
+    "read": 14,
+    "truncated": 13,
+    "enabled": 15
+  },
+  "formal_gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4_QEMU": "NOT_RUN",
+    "G5_ARCH": "NOT_RUN"
+  },
+  "l1_new": 0,
+  "l2_new": 0,
+  "l3_new": 0,
+  "limitations": [
+    "No full QMP cryptographic origin attestation; capture replay only",
+    "No production permission, TLB, DMA, CPUID proof",
+    "No new independently completed QEMU run",
+    "Branch protection detail HTTP 403",
+    "No full specialist candidate inventory or Word review",
+    "No separate START checkpoint"
+  ],
+  "next": [
+    "Consume exact PR317 new CI and persistent negative controls",
+    "Review x86 RAM-map authority and page-table write protection for narrow dispatch",
+    "Reconcile nine nonmatching PR250 blobs and native evidence",
+    "Review PR313 and PR312/316 actual native failures and dependencies"
+  ]
+}
