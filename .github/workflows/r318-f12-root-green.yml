@@ -1,0 +1,118 @@
+name: R318 F12 exact root headroom GREEN
+on:
+  push:
+    branches: ['validation/r318-f12-root-green']
+permissions:
+  contents: read
+jobs:
+  root-headroom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 59c0f51d77a1dcb5ca8204cc0ac2e8a26085bf65
+          path: input
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e4bf2086d6082636ba5f52cb5cf32a17830fc06a
+          path: source
+          persist-credentials: false
+      - name: Bind reviewed package and reconstruct exact trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C input rev-parse HEAD)" = 59c0f51d77a1dcb5ca8204cc0ac2e8a26085bf65
+          test "$(git -C source rev-parse HEAD)" = e4bf2086d6082636ba5f52cb5cf32a17830fc06a
+          test "$(git -C source rev-parse HEAD^{tree})" = 8ea8a702d861eb2551ff6707dc8b9b5b6d4a5978
+          python3 -B - <<'PY'
+          import hashlib,json,pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path('input')
+          c=root/'candidates/R312-F12-V303-ROOT-HEADROOM-01'
+          e=root/'evidence/R312-F12-V303-ROOT-HEADROOM-01'
+          def read(p):
+              assert p.is_file() and not p.is_symlink()
+              return p.read_bytes()
+          def strict(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate JSON key')
+                  d[k]=v
+              return d
+          def load(p): return json.loads(read(p),object_pairs_hook=strict)
+          m=load(c/'manifest.json')
+          s=load(root/'schema/candidate-v4.json')
+          Draft202012Validator.check_schema(s)
+          Draft202012Validator(s).validate(m)
+          assert m['package_id']=='R312-F12-V303-ROOT-HEADROOM-01'
+          assert m['base_sha']=='e4bf2086d6082636ba5f52cb5cf32a17830fc06a'
+          assert m['files']==['crates/kernel-core/src/v0301_candidate/page_transfer.rs']
+          b=read(c/'patch.diff')
+          assert len(b)==8666 and hashlib.sha256(b).hexdigest()==m['patch_sha256']=='3891b45069210c0da5c04ba5407fb2e36a6c4d3ac22aa107438937c6d88dafaa'
+          b=read(e/'evidence.json')
+          assert hashlib.sha256(b).hexdigest()==m['evidence_sha256']
+          data=load(e/'evidence.json')
+          expected={'original-fixture.patch','original-fixture.rs','original-validation-request.json','red-job.log'}
+          assert len(data['files'])==len(expected) and {x['path'] for x in data['files']}==expected
+          for item in data['files']:
+              b=read(e/item['path'])
+              assert len(b)==item['bytes'] and hashlib.sha256(b).hexdigest()==item['sha256']
+          assert hashlib.sha256(read(e/'original-fixture.patch')).hexdigest()=='d6c6bbd07bfae8c1ab5b6ca5e15bb330a2ce4aca6f0a018763ccb7f29a80063c'
+          print('package hashes and schema PASS')
+          PY
+          test "$(git -C input hash-object schema/candidate-v4.json)" = 89cc8a9acad9a5d8a75c95b41e6387de2e602cc1
+          git -C source apply --check "$GITHUB_WORKSPACE/input/candidates/R312-F12-V303-ROOT-HEADROOM-01/patch.diff"
+          git -C source apply --index "$GITHUB_WORKSPACE/input/candidates/R312-F12-V303-ROOT-HEADROOM-01/patch.diff"
+          test "$(git -C source diff --cached --name-only)" = crates/kernel-core/src/v0301_candidate/page_transfer.rs
+          test "$(git -C source write-tree)" = 53bf3cbad6d7612680783c06108d9f67cce1e508
+          git -C source rev-parse HEAD HEAD^{tree} > results/source.txt
+          git -C source write-tree > results/candidate-tree.txt
+      - name: Install pinned Rust and locked dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --component rustfmt --target x86_64-unknown-linux-gnu
+          cargo +1.95.0 fetch --locked
+          rustc +1.95.0 -vV > ../results/toolchain.txt
+      - name: Run exact candidate regressions and unchanged RED fixture
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r318-target"
+          out="$GITHUB_WORKSPACE/results"
+          run_case() {
+            local name="$1"; shift
+            set +e
+            timeout --kill-after=5s 600 "$@" > "$out/$name.log" 2>&1
+            local code=$?
+            set -e
+            printf '%s\t%s\n' "$name" "$code" | tee -a "$out/exits.tsv"
+            if [ "$code" != 0 ]; then failed=1; fi
+          }
+          failed=0
+          cargo_cmd=(cargo +1.95.0 test --locked --offline --target x86_64-unknown-linux-gnu -p cyxia-kernel-core)
+          run_case fmt cargo +1.95.0 fmt --all -- --check
+          run_case root_version "${cargo_cmd[@]}" --features v0301-candidate --lib root_version_tests -- --nocapture --test-threads=1
+          for name in v0301_page_transfer v0301_candidate v0301_atomic_admission; do
+            run_case "$name" "${cargo_cmd[@]}" --features v0301-candidate,v0302-candidate --test "$name" -- --nocapture --test-threads=1
+          done
+          test "$(git write-tree)" = 53bf3cbad6d7612680783c06108d9f67cce1e508
+          git apply --check "$GITHUB_WORKSPACE/input/evidence/R312-F12-V303-ROOT-HEADROOM-01/original-fixture.patch"
+          git apply "$GITHUB_WORKSPACE/input/evidence/R312-F12-V303-ROOT-HEADROOM-01/original-fixture.patch"
+          git add crates/kernel-core/src/v0301_candidate/page_transfer.rs
+          git write-tree > "$out/fixture-tree.txt"
+          test "$(cat "$out/fixture-tree.txt")" = 1f0a26acc486a1d2715186cc64854cc281d0a44a
+          run_case original_two "${cargo_cmd[@]}" --features v0301-candidate --lib r312_root_headroom -- --nocapture --test-threads=1
+          test "$(git write-tree)" = 1f0a26acc486a1d2715186cc64854cc281d0a44a
+          test "$failed" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r318-f12-root-green-results
+          path: results/
+          if-no-files-found: error
