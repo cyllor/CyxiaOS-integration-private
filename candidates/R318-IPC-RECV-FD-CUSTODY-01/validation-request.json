@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "kind": "validation_request",
+  "request_id": "R318-IPC-RECV-FD-CUSTODY-01",
+  "task_id": "Automation_2200c0719acc8191a7c0e6e666e8a1e6",
+  "run_id": null,
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "e9c584dc3478dde11da95648e78abecdc46548b1",
+  "head_sha": "e9c584dc3478dde11da95648e78abecdc46548b1",
+  "checkout_sha": "e9c584dc3478dde11da95648e78abecdc46548b1",
+  "source_tree_sha": "e59bd2d1ecdcc5ce90d96a8d4b3b4db1981fb969",
+  "design_sha": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+  "design_refs": [
+    "F04 lines 291 and 293: original request key, committed effects and bounded SCM reclaim",
+    "F15 exact evidence separation; browser-lac-candidate-integration-r2 manifest 4af343225e6174daeebd22ea4327a6ec8458a402"
+  ],
+  "target_branch": "work/v0303-unified-integration",
+  "related_package": null,
+  "integrable": false,
+  "production_patch": null,
+  "status": "REQUESTED_NOT_RUN",
+  "inputs": [
+    {
+      "path": "inputs/probe.rs",
+      "bytes": 5297,
+      "sha256": "0d3eef91ed02c7b4d859a5a1224b5fcf801976eae471faeaccba56d432f4aa68"
+    },
+    {
+      "path": "inputs/run.py",
+      "bytes": 2726,
+      "sha256": "9c242b4384c5677da28b58c3078a8ec1f2d39d481b696b01f75f392fe7d5b332"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "ipc-recv-fd-custody-conditional",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import os,runpy;runpy.run_path(os.environ['CYXIA_VALIDATION_REQUEST_DIR']+'/inputs/run.py',run_name='__main__')"
+      ],
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "dev",
+      "features": [],
+      "proof_class": "AUXILIARY",
+      "timeout_seconds": 900,
+      "assertions": [
+        "Verify exact immutable inputs and source; stage outside checkout and set CYXIA_VALIDATION_REQUEST_DIR; temporary Cargo example only.",
+        "Extract unchanged receive branch expression from kernel/src/desktop/user/event.rs socket_message. Use actual UnixSockets, Process, OpenDescriptions, eventfd and Pipes; adapter injects error before or after actual Pipe close; receipt counter is synthetic.",
+        "Send eventfd and pipe read end in one ticket with A; close sender aliases; append B. Control capacity fits one FD. Normal control returns one CLOEXEC eventfd and CTRUNC. Injected failures return Io with a newly installed FD but no Received result and no simulated receipt; distinguish pipe live versus closed.",
+        "Track consumed A, subsequent B, inflight counts, installed FD and original identity; fixture cleanup uses observed identities and does not prove production recovery. No actual guest copyout or legal production failure claimed.",
+        "Preserve exact command, generated source digests, exit and original logs; exit zero is characterization, not product PASS."
+      ],
+      "result": "NOT_RUN",
+      "exit_code": null
+    }
+  ]
+}
