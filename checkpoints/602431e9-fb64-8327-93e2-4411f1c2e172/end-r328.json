@@ -1,0 +1,92 @@
+{
+  "round": "R328",
+  "date": "2026-12-12",
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "65664566319123a6c9e9fd87509b7184b7bb4de7",
+    "tree": "ff5545a839bfbac5f8be8ec5f97b30f75288425c"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "6709c82ddbfae0b8f32330c86e93db1dab8ab4bf"
+  },
+  "historical": {
+    "v302": "9277fc98139ba4196b86e775a112e63625ab9830",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "l1_l2_l3_new": [
+    1,
+    0,
+    0
+  ],
+  "pr318": {
+    "base": "bd00cab051ada6818a219fc2edcaaa0c61f6bb71",
+    "head": "f2678c62427761453079b41f70db3fd702c4cfe3",
+    "merge_test": "55d992e42f11fd70946fc6a6544cdaab303df35f",
+    "merged": true,
+    "package_count": 102,
+    "edges": 75,
+    "preimages": "14/14 match (13 unique)",
+    "run": 48955528992,
+    "attempt": 1,
+    "jobs": [
+      150572502629,
+      150572502923,
+      150572503116,
+      150573732884
+    ],
+    "conclusion": "success",
+    "artifacts": [
+      16608769950,
+      16608594631,
+      16608533566,
+      16608239203
+    ],
+    "crc_members": 1517,
+    "replay": "MATCH; CAPTURE_REPLAY_ONLY",
+    "postmerge_run": 48962633544,
+    "postmerge_status": "in_progress",
+    "activation": "PENDING post-merge CI and ownership/dependency checks; no production patch or formal capability activation"
+  },
+  "dynamic_diagnostic": {
+    "pr": 316,
+    "source": "9b65de7e5a5a648b5df78ef5943c378879388f6d",
+    "tree": "28fe0d3d09aa16502fccce726bab5e42bba1cb44",
+    "run": 48958835397,
+    "attempt": 1,
+    "job": 150583060649,
+    "artifact": 16610821692,
+    "artifact_sha256": "a36f1aeee5b21fcc0e277e71015eae23b58e93ca4923ad305e90787af0be242b",
+    "standard_120": "FAIL",
+    "extended_360": "PASS_DIAGNOSTIC_ONLY",
+    "local_audit_exit": 0,
+    "file_custody_words_12_15": {
+      "standard": 9987,
+      "extended": 15013
+    },
+    "latest_pr_head": "ba673f211fe10548c6a9e34b9409c907792de17c",
+    "latest_runs": [
+      48961938308,
+      48961938301
+    ],
+    "latest_status": "in_progress when queried"
+  },
+  "remaining": [
+    "New HAL and AI candidate activation pending post-merge CI.",
+    "#274 actual RAM range and equivalent page-table writer protection/CPUID/TLB/DMA obligations not closed.",
+    "#250 execution charging and independent recovery supply not proven.",
+    "PR313 native failure remains; no duplicate trigger.",
+    "Specialist inventory incomplete, no new full candidate accepted; handoff repository public, no nonpublic material written.",
+    "Full Word review and remote START checkpoint not completed."
+  ],
+  "formal_gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  }
+}
