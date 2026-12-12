@@ -1,0 +1,77 @@
+{
+  "round": "R327",
+  "date": "2026-12-12",
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "bd00cab051ada6818a219fc2edcaaa0c61f6bb71",
+    "tree": "e139e7af262b4306cf65342f22a23ac0bc80f391"
+  },
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "effective_ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db"
+  },
+  "historical_branches": {
+    "v302": "9277fc98139ba4196b86e775a112e63625ab9830",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "l1_l2_l3_new": [
+    0,
+    0,
+    0
+  ],
+  "postmerge317": {
+    "run": 48949546883,
+    "attempt": 1,
+    "status": "success",
+    "jobs": [
+      150553229039,
+      150553229300,
+      150553229381,
+      150553871697
+    ],
+    "artifact": 16606337480,
+    "sha256": "0ca9617f35bd732dacec06c1e6fd21b73cbeaed7fb855c44ac66aafa1659e2ef",
+    "crc_members": 1395,
+    "local_replay": "MATCH",
+    "status_scope": "CAPTURE_REPLAY_ONLY",
+    "table_pages": 519,
+    "qmp_pairs": 1057,
+    "normal_ram_mapping_beyond_profile": 805306368,
+    "formal_verdict": false
+  },
+  "dispatch318": {
+    "pr": 318,
+    "head": "f2678c62427761453079b41f70db3fd702c4cfe3",
+    "base": "bd00cab051ada6818a219fc2edcaaa0c61f6bb71",
+    "merge_test": "55d992e42f11fd70946fc6a6544cdaab303df35f",
+    "tree": "ff5545a839bfbac5f8be8ec5f97b30f75288425c",
+    "ledger_blob": "6709c82ddbfae0b8f32330c86e93db1dab8ab4bf",
+    "packages": [
+      "R327-HAL-V303-X86-RAM-BOUNDS-01",
+      "R327-AI-V303-SNAPSHOT-HOLDER-READ-01"
+    ],
+    "package_count": 102,
+    "edge_count": 75,
+    "run": 48955528992,
+    "attempt": 1,
+    "status": "in_progress",
+    "conclusion": null,
+    "activation": "PROPOSED; only after exact merge, pre/post-merge CI, compatible preimages, schema and ownership review"
+  },
+  "remaining": [
+    "No production code changed. #274 physical bounds, page-table writer protection, CPUID/TLB/DMA remain distinct.",
+    "#250 actual cross-CPU accounting and independent recovery supply remain NOT_RUN; legacy v3 semantics preserved.",
+    "PR313/312/316 retain historical failures; no new formal verdict.",
+    "No independent new remote experiment; no duplicated existing runs. Partial specialist summaries and complete candidate inventory remain to be reconciled."
+  ],
+  "formal_gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  }
+}
