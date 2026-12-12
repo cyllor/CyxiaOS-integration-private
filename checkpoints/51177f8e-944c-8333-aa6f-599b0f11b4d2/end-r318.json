@@ -1,0 +1,126 @@
+{
+  "round": "R318",
+  "date": "2026-12-12",
+  "classification": "public engineering metadata only; no credential, private log or fixture copy",
+  "previous_report": "R317",
+  "source": {
+    "start": "528f537a1755703708734a7b108d0bd4a7314be3",
+    "start_tree": "b00a2ce76b21767e8c0caaa7f6beff612df408f0",
+    "end": "e9c584dc3478dde11da95648e78abecdc46548b1",
+    "end_tree": "e59bd2d1ecdcc5ce90d96a8d4b3b4db1981fb969",
+    "historical_v302": "b45cf85c8d79dab7247d9f9ac6194d29b5344e22",
+    "historical_v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "L2": "d6f0348fb054d04a532fc0a2886791e2a39d595d",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "ledger": "9391aa309d72559f82a7b7d02eb748fb262c30db"
+  },
+  "visibility": {
+    "repository": "cyllor/CyxiaOS-integration-private",
+    "observed": "public",
+    "user_confirmed_intent": true,
+    "scope": "existing authorized queue; no new private material publication"
+  },
+  "pr311": {
+    "state": "merged",
+    "head": "f20ec4ae376ea14458be1103d94e8ab80ebfa9c6",
+    "test_commit": "f33d28ae64ce43ed3b5b49c7d19746bcb1cd656f",
+    "tree": "e59bd2d1ecdcc5ce90d96a8d4b3b4db1981fb969",
+    "premerge_runs": [
+      48894433071,
+      48894433010
+    ],
+    "jobs_success": 7,
+    "merge": "e9c584dc3478dde11da95648e78abecdc46548b1",
+    "postmerge_runs": [
+      48902921137,
+      48902921146
+    ],
+    "postmerge": "in_progress"
+  },
+  "f12": {
+    "package": "R312-F12-V303-ROOT-HEADROOM-01",
+    "handoff": "59c0f51d77a1dcb5ca8204cc0ac2e8a26085bf65",
+    "run": 48902754773,
+    "attempt": 1,
+    "job": 150397716478,
+    "step": 6,
+    "original_candidate_tree": "53bf3cbad6d7612680783c06108d9f67cce1e508",
+    "fixture_tree": "1f0a26acc486a1d2715186cc64854cc281d0a44a",
+    "tests": {
+      "original_two": 2,
+      "root_version": 4,
+      "page_transfer": 39,
+      "candidate": 6,
+      "atomic_admission": 8,
+      "fmt_exit": 1
+    },
+    "artifact": 16583643462,
+    "artifact_sha256": "a8febf6cce293433148dfffddf0d4f2c7aea6550efc7c73262cac10bc144c23a",
+    "verdict": "HOST assertions GREEN; formatting failed; no merge",
+    "formatted": {
+      "pr": 313,
+      "head": "c4dc6b777bd0d385f872c1e60755a4561b37a4cc",
+      "blob": "9411b25788f766d84949885fe49dde862b2cbac1",
+      "tree": "51d16681e1a291c3a4e2d0bdb802cb3e8f478abc",
+      "test_commit": "3411689936e0d6713d3edcf5fa0f797da10af016",
+      "standard_runs": [
+        48903404746,
+        48903404761,
+        48903404790
+      ],
+      "targeted_run": 48903500123,
+      "targeted_job": 150400313804,
+      "state": "pending exact CI and original fixture replay"
+    }
+  },
+  "ipc": {
+    "request": "R316-IPC-READ-PREFIX-01",
+    "source": "528f537a1755703708734a7b108d0bd4a7314be3",
+    "run": 48903116893,
+    "job": 150398970483,
+    "step": 6,
+    "exit": 0,
+    "artifact": 16584453370,
+    "artifact_sha256": "c719161ec6ec8ba0a9b6fc255671e851730fed0f7faf590697f513b743249483",
+    "result": "3 characterization observations; injected pre/post backend effect returns error after A consumed, B delivered next; not a product verdict"
+  },
+  "pr312": {
+    "state": "HOLD",
+    "head": "c028d18a2e5db91d74faa7225af0adc99d460183",
+    "failed_run": 48900291919,
+    "failed_job": 150392195980,
+    "step": 6,
+    "exit": 100,
+    "reason": "apt repository HTTP 403 before QEMU case; source/base and Cargo.lock dependencies require recheck"
+  },
+  "audit": {
+    "artifacts": [
+      16579064260,
+      16579594268,
+      16583643462,
+      16584453370
+    ],
+    "members": 380,
+    "exit": 0
+  },
+  "L1": 1,
+  "L2": 0,
+  "L3": 0,
+  "gates": {
+    "G0": "REVIEW_PENDING",
+    "G1": "NOT_READY",
+    "G2": "NOT_RUN",
+    "G3": "NOT_RUN",
+    "G4-QEMU": "NOT_RUN",
+    "G5-ARCH": "NOT_RUN"
+  },
+  "remaining": [
+    "PR313 exact targeted GREEN/standard CI, candidate rebind on later head",
+    "PR311 postmerge CI",
+    "IPC production error reachability and retained committed read responsibility",
+    "PR312 exact new base and failed runtime-fork job; overlapping Cargo.lock",
+    "PR304/308 actual combinations and retained failures",
+    "#250 actual cross-CPU metering and independent recovery supply",
+    "#274 live permissions, production retirement and DMA"
+  ]
+}
