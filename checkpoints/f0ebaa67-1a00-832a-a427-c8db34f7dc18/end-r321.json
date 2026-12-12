@@ -1,0 +1,111 @@
+{
+  "round": "R321",
+  "date": "2026-12-12",
+  "last_phase": "PR315 created and exact CI queried; raw evidence audit completed",
+  "main": {
+    "head": "3714f73505058b622ec9239ad7fa6236c2434a0a",
+    "tree": "703f388fbc5961ddfa1104992fa5e89a018f0ed2",
+    "ledger": "9391aa309d72559f82a7b7d02eb748fb262c30db",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest": "4af343225e6174daeebd22ea4327a6ec8458a402"
+  },
+  "historical": {
+    "v302": "ea23e84021a18737b76373f2b07a4e683d9dab58",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "new_integrations": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0
+  },
+  "pr315": {
+    "head": "6667271abdc837db4cf9c6bb2a99243c4463bc16",
+    "merge_test": "1f55ceda4ef18a3f1a426373bc583311e576283a",
+    "tree": "33b553840ffdc6a81e0eb82fd0718c949de3a833",
+    "workflow_blob": "726b941230618e6f0ecbddfd72586e6370b8c38c",
+    "run": 48923381042,
+    "status": "IN_PROGRESS",
+    "capture": "NOT_RUN",
+    "scope": "historical #274 public paused x86 root capture only, no product code or old branch mutation"
+  },
+  "post314": {
+    "runs": [
+      48916618830,
+      48916618842
+    ],
+    "jobs_success": 7,
+    "host_records": [
+      3392,
+      0,
+      1
+    ],
+    "reference_artifact": 16591213826,
+    "reference_sha256": "35498cc342d2eb767d8a31681d0b3dd0220abbf058b2e114d9eeb3e67fd1c440",
+    "terminal_cases": 24,
+    "raw_mmio": 216,
+    "dma_rows": 72
+  },
+  "asid": {
+    "artifact": 16591480929,
+    "sha256": "635a3fc89375e316a556a0e6b55d3973a1ec29e1fdf84dc69901d3e4f6c8050b",
+    "job": 150445089298,
+    "subcases": 15,
+    "qmp_pairs": 991,
+    "pmemsave": 728,
+    "stable_pairs": 270,
+    "reclaimed_frames": 12,
+    "retained_frames": 48,
+    "valid_ack": 26,
+    "cpu_records": 35,
+    "formal_verdict": false,
+    "production_retirement_proven": false
+  },
+  "ipc": {
+    "request": "R318-IPC-RECV-FD-CUSTODY-01",
+    "run": 48916730891,
+    "job": 150445460137,
+    "artifact": 16591480712,
+    "sha256": "5740793d5bcf2936cf1f7decdeb546c578c64c408d0620caf38b2d15d942de72",
+    "exit": 0,
+    "conditional_observations": 3,
+    "unreturned_installed_fd": 2,
+    "product_failure": "NOT_RUN"
+  },
+  "pr313": {
+    "status": "HOLD",
+    "historical_failure_run": 48903404746,
+    "feature_gate": "v0301-candidate absent from actual signed/unsigned kernel-core compiler artifact records; no direct F12 code execution in this Guest; failure retained"
+  },
+  "pr312": {
+    "head": "687dea3707cb4ab35b9cc7fff101c81ae0e48c38",
+    "merge_test": "6148efa77caaabe975890d7fa2b3bd9f172c1943",
+    "tree": "3fefc89a5e50a9c6213e5fcd0a68c4ae67af901f",
+    "sdk_run": 48922484591,
+    "sdk_status": "SUCCESS, cross-linked NOT_RUN",
+    "other_runs": "IN_PROGRESS",
+    "previous_dynamic_and_retirement_failures_preserved": true
+  },
+  "audit": {
+    "local_exit": 0,
+    "archives": 5,
+    "members": 1569,
+    "script_sha256": "7d4bfbb72b0a80e3a819457c75c719a966eca1623a7e89893e58931185675278",
+    "result_sha256": "fd76441c24683e088cc9f382f085bb2f7cdb13a4b44339ff9595061be52f7f3e"
+  },
+  "remaining": [
+    "PR315 exact runner capture and independent replay",
+    "PR313 required native failure and retirement dependency closure",
+    "PR312 latest six workflow results, Cargo.lock and source-binding audit",
+    "production TLB/DMA and #250 native accounting",
+    "RT R1.1 historical branch Proposed; no scope expansion"
+  ],
+  "limits": [
+    "branch protection details 403",
+    "specialist reports mostly truncated",
+    "no standalone START persisted",
+    "no new formal acceptance or new guest completed by this round",
+    "first local audit rejected legitimate repeated polling filenames; corrected to verify address and length, final success"
+  ],
+  "configuration_changed": false
+}
