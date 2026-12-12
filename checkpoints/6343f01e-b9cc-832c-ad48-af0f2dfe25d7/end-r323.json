@@ -1,0 +1,141 @@
+{
+  "round": "R323",
+  "date": "2026-12-12",
+  "previous_checkpoint_commit": "c71353b494ac14e611d2464a4a857d2cc8c05e7f",
+  "source": {
+    "head": "3d7de63790d5e82f9bbc3b905088209f2aa33156",
+    "tree": "33b553840ffdc6a81e0eb82fd0718c949de3a833",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db",
+    "v302": "9277fc98139ba4196b86e775a112e63625ab9830",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "postmerge315": {
+    "run": 48927902389,
+    "attempt": 1,
+    "status": "success",
+    "jobs": [
+      150482770101,
+      150482770353,
+      150482770383,
+      150483603390
+    ],
+    "artifacts": [
+      {
+        "id": 16596931204,
+        "sha256": "6c70dea1f08a2455f494a1286adfe3c4bc57db34ab0e662134aa141fdc44340f"
+      },
+      {
+        "id": 16596437589,
+        "sha256": "fa60ecef0b9ce1585fa440d6ec30fdffa6604ba3d743035cc02945e223250062"
+      },
+      {
+        "id": 16596906997,
+        "sha256": "d9d908e002f7e820cac26c2ccc4b3cfdc555d08b5d03d39df45bc326aedfa687"
+      },
+      {
+        "id": 16596771710,
+        "sha256": "2c5a41768aa59185038b1199c3c3810e686f85fb598fb16ad572c879847adc50"
+      }
+    ],
+    "archive_crc_members": 1516,
+    "host_counts": [
+      3392,
+      0,
+      1
+    ],
+    "replayed_new_guest": 1
+  },
+  "capture": {
+    "previous_artifact": 16594614665,
+    "postmerge_artifact": 16596931204,
+    "cross_run_identical_pages": 519,
+    "postmerge_qmp_pairs": 1057,
+    "postmerge_reads": 1038,
+    "physical_units": 524275,
+    "physical_wx_units": 0,
+    "table_writable": 519,
+    "table_user": 0,
+    "table_executable": 0,
+    "configured_ram": 268435456,
+    "reported_ram": 267894784,
+    "bytes_mapped_above_configured_ram": 805306368,
+    "elf_and_boot_actual_bytes_rehashed": true,
+    "formal_verdict": false,
+    "physical_width_attested": false,
+    "permissions_verified": false,
+    "tlb_verified": false
+  },
+  "pr317": {
+    "number": 317,
+    "head": "4cc818ac68a1e8c592eef6baf870c34198ab2c68",
+    "test_commit": "a3b32cf4bf980722df10c87c71f4154329bd88a6",
+    "test_tree": "f3cc5a2d52e6af2767555c1bd0e9fb0d65b731f8",
+    "tool_blob": "78114eee8c5383ffea96ab2a7900c1d6ecdfae79",
+    "workflow_blob": "293f0725e6052bf9e2c78f7ab4cf1ff3b0c2a95c",
+    "local_replay_controls": {
+      "archives": 2,
+      "rejected_mutations": 6,
+      "physical_alias_controls": 3,
+      "width_unknown": 1
+    },
+    "run": 48934133090,
+    "last_state": "in_progress",
+    "jobs": [
+      150503236741,
+      150503236890,
+      150503236953
+    ],
+    "state": "DRAFT_PENDING_CI"
+  },
+  "pr312": {
+    "head": "3d694279935ca95bd19c6c737695d00a75ddc588",
+    "files": 124,
+    "status": "HOLD",
+    "runs_failed": [
+      48927997330,
+      48927997409,
+      48927997385,
+      48927997414,
+      48927997297
+    ],
+    "failed_jobs": [
+      150483080935,
+      150483081198,
+      150483080671,
+      150483081061,
+      150483081367,
+      150483081420,
+      150483081454,
+      150483081609
+    ]
+  },
+  "pr313": "HOLD previous native failure and stale base",
+  "specialists": {
+    "queried": 14,
+    "enabled_total": 15,
+    "all_reports_truncated": true,
+    "new_complete_handoff_not_confirmed": true
+  },
+  "counts": {
+    "l1": 0,
+    "l2": 0,
+    "l3": 0,
+    "new_pr": 1,
+    "new_auto_ci": 1,
+    "new_direct_guest_completed": 0
+  },
+  "limitations": [
+    "No separate START checkpoint",
+    "QOM width is not CPUID evidence",
+    "One paused active-root snapshot per run, no live permission fault or TLB/production retirement",
+    "Fixed direct-map aperture is not a demonstrated unauthorized access or allocated RAM",
+    "New independent checker is limited evidence replay, not a formal verdict",
+    "New PR317 runner replay step not yet executed",
+    "Detailed branch-protection GET returned 400",
+    "Full candidate inventory, Word review and other native subcase replays incomplete",
+    "No secret or nonpublic material copied into the public handoff repository"
+  ]
+}
