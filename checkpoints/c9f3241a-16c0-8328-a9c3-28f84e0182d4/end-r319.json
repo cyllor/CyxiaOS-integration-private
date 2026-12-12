@@ -1,0 +1,83 @@
+{
+  "round": "R319",
+  "date": "2026-12-12",
+  "public_engineering_checkpoint": true,
+  "mainline": {
+    "branch": "work/v0303-unified-integration",
+    "head": "e9c584dc3478dde11da95648e78abecdc46548b1",
+    "tree": "e59bd2d1ecdcc5ce90d96a8d4b3b4db1981fb969",
+    "design_revision": "browser-lac-candidate-integration-r2",
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db"
+  },
+  "postmerge311": {
+    "runs": [
+      48902921137,
+      48902921146
+    ],
+    "jobs_success": 7
+  },
+  "pr313": {
+    "head": "c4dc6b777bd0d385f872c1e60755a4561b37a4cc",
+    "tree": "51d16681e1a291c3a4e2d0bdb802cb3e8f478abc",
+    "host_targeted_tests": 59,
+    "fmt": "PASS",
+    "status": "HOLD",
+    "failed_run": 48903404746,
+    "failed_job": 150399975961,
+    "step": 7,
+    "artifact": 16585290944,
+    "guest_exit": 1,
+    "qemu_exit": 0,
+    "child_exit": 125,
+    "parent_exit": 8,
+    "reserved_ns": 2000000,
+    "actual_ns": 2600567
+  },
+  "pr312": {
+    "head": "c9c4dc82ea1c59527984c9a350dd67e6546ec6da",
+    "tested_tree": "dc2950d9f22eff8a2744196072b9bc7a13545755",
+    "native_run": 48906324941,
+    "native_job": 150410046444,
+    "artifact": 16586598321,
+    "child_exit": 0,
+    "parent_exit": 0,
+    "status": "HOLD_EXACT_COMBINATION",
+    "not_same_tree_as_313": true
+  },
+  "pr314": {
+    "head": "9f6024c27ad4b31848df35f289de820f20619d36",
+    "merge_test": "822b698ad01741e1654fe05b35e9e7a755cbf4a2",
+    "tree": "703f388fbc5961ddfa1104992fa5e89a018f0ed2",
+    "local_auxiliary_red": 5,
+    "local_auxiliary_green": 5,
+    "standard_runs": [
+      48910217307,
+      48910217102
+    ],
+    "status": "DRAFT_IN_PROGRESS"
+  },
+  "audit": {
+    "archives": 4,
+    "crc_members": 506,
+    "exit": 0,
+    "scope": "CRC and digest, targeted HOST logs and two raw fork-vm diagnostics, terminal artifact inventory only"
+  },
+  "new_l1": 0,
+  "new_l2": 0,
+  "new_l3": 0,
+  "limitations": [
+    "branch protection 403; rulesets read",
+    "specialist reports truncated; not complete candidate inventory",
+    "no full Word review",
+    "no new manual guest runs",
+    "no separate START remote checkpoint",
+    "no production timing causal inference from comparison"
+  ],
+  "next": [
+    "PR314 standard CI plus new raw response records",
+    "PR313 native owner FAIL needs bounded paid retirement dependency review and exact combo",
+    "PR312 current base/lockfile/authority review",
+    "274 activity page tables and DMA retirement",
+    "250 actual cross-CPU accounting"
+  ]
+}
