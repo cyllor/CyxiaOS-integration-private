@@ -1,0 +1,88 @@
+name: R318 exact IPC read prefix characterization
+on:
+  push:
+    branches: ['validation/r318-ipc-read-prefix']
+permissions:
+  contents: read
+jobs:
+  read-prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d6a9407d42070db454bcdd61824d02095672553c
+          path: input
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 528f537a1755703708734a7b108d0bd4a7314be3
+          path: source
+          persist-credentials: false
+      - name: Bind exact request, reviewed inputs and source
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C input rev-parse HEAD)" = d6a9407d42070db454bcdd61824d02095672553c
+          test "$(git -C input hash-object schema/validation-request-v3.json)" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git -C input hash-object candidates/R316-IPC-READ-PREFIX-01/validation-request.json)" = 502efadc91e2547aa90d08439e2cc655cf2dc186
+          test "$(git -C source rev-parse HEAD^{tree})" = b00a2ce76b21767e8c0caaa7f6beff612df408f0
+          git -C source rev-parse HEAD HEAD^{tree} > results/source.txt
+          python3 -B - <<'PY'
+          import hashlib,json,pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path('input')
+          p=root/'candidates/R316-IPC-READ-PREFIX-01'
+          def strict(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate JSON key')
+                  d[k]=v
+              return d
+          r=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=strict)
+          s=json.loads((root/'schema/validation-request-v3.json').read_bytes(),object_pairs_hook=strict)
+          Draft202012Validator.check_schema(s)
+          Draft202012Validator(s).validate(r)
+          assert r['request_id']=='R316-IPC-READ-PREFIX-01' and r['production_patch'] is None
+          assert r['checkout_sha']=='528f537a1755703708734a7b108d0bd4a7314be3'
+          assert r['source_tree_sha']=='b00a2ce76b21767e8c0caaa7f6beff612df408f0'
+          expected={'inputs/probe.rs':(4342,'da07e46c3566516e910b0be80998fbeb098870371084af6eb5beb5654d22ab48'),'inputs/run.py':(2262,'4fd186f78eec3ce673c96f510ffbd03e96f9abe7505190ee98290625746b2716')}
+          assert len(r['inputs'])==2 and {i['path']:(i['bytes'],i['sha256']) for i in r['inputs']}==expected
+          for n,(size,digest) in expected.items():
+              f=p/n
+              assert f.is_file() and not f.is_symlink()
+              b=f.read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+          print('exact inputs and schema PASS')
+          PY
+      - name: Prepare locked Rust and dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          cargo +1.95.0 fetch --locked
+      - name: Run exact reviewed three-case characterization
+        working-directory: source
+        shell: bash
+        run: |
+          set -uo pipefail
+          export CYXIA_VALIDATION_REQUEST_DIR="$GITHUB_WORKSPACE/input/candidates/R316-IPC-READ-PREFIX-01"
+          timeout --kill-after=5s 900 python3 -B -c "import os,runpy;runpy.run_path(os.environ['CYXIA_VALIDATION_REQUEST_DIR']+'/inputs/run.py',run_name='__main__')" 2>&1 | tee ../results/diagnostic.log
+          rc=${PIPESTATUS[0]}
+          printf '%s\n' "$rc" > ../results/exit.txt
+          exit "$rc"
+      - name: Verify source remains clean
+        if: always()
+        working-directory: source
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree} > ../results/source-after.txt
+          git status --porcelain --untracked-files=all > ../results/status-after.txt
+          test ! -s ../results/status-after.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r318-ipc-read-prefix-results
+          path: results/
+          if-no-files-found: error
