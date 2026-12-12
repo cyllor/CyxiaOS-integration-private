@@ -1,0 +1,88 @@
+name: R320 exact IPC receive FD custody characterization
+on:
+  push:
+    branches: ['validation/r320-ipc-recv-custody']
+permissions:
+  contents: read
+jobs:
+  recv-custody:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 26d7d95d3f6402752c0f38d32e40434eb91d8b83
+          path: input
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: e9c584dc3478dde11da95648e78abecdc46548b1
+          path: source
+          persist-credentials: false
+      - name: Bind exact request, reviewed inputs and source
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C input rev-parse HEAD)" = 26d7d95d3f6402752c0f38d32e40434eb91d8b83
+          test "$(git -C input hash-object schema/validation-request-v3.json)" = bca8176320527ead5ecaac434df77e146c8490d6
+          test "$(git -C input hash-object candidates/R318-IPC-RECV-FD-CUSTODY-01/validation-request.json)" = 9c4456a445a6691953b9af9468a4dd69dc1a9d40
+          test "$(git -C source rev-parse HEAD^{tree})" = e59bd2d1ecdcc5ce90d96a8d4b3b4db1981fb969
+          git -C source rev-parse HEAD HEAD^{tree} > results/source.txt
+          python3 -B - <<'PY'
+          import hashlib,json,pathlib
+          from jsonschema import Draft202012Validator
+          root=pathlib.Path('input')
+          p=root/'candidates/R318-IPC-RECV-FD-CUSTODY-01'
+          def strict(pairs):
+              d={}
+              for k,v in pairs:
+                  if k in d: raise ValueError('duplicate JSON key')
+                  d[k]=v
+              return d
+          r=json.loads((p/'validation-request.json').read_bytes(),object_pairs_hook=strict)
+          s=json.loads((root/'schema/validation-request-v3.json').read_bytes(),object_pairs_hook=strict)
+          Draft202012Validator.check_schema(s)
+          Draft202012Validator(s).validate(r)
+          assert r['request_id']=='R318-IPC-RECV-FD-CUSTODY-01' and r['production_patch'] is None
+          assert r['checkout_sha']=='e9c584dc3478dde11da95648e78abecdc46548b1'
+          assert r['source_tree_sha']=='e59bd2d1ecdcc5ce90d96a8d4b3b4db1981fb969'
+          expected={'inputs/probe.rs':(5297,'0d3eef91ed02c7b4d859a5a1224b5fcf801976eae471faeaccba56d432f4aa68'),'inputs/run.py':(2726,'9c242b4384c5677da28b58c3078a8ec1f2d39d481b696b01f75f392fe7d5b332')}
+          assert len(r['inputs'])==2 and {i['path']:(i['bytes'],i['sha256']) for i in r['inputs']}==expected
+          for n,(size,digest) in expected.items():
+              f=p/n
+              assert f.is_file() and not f.is_symlink()
+              b=f.read_bytes()
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+          print('exact inputs and schema PASS')
+          PY
+      - name: Prepare locked Rust and dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          cargo +1.95.0 fetch --locked
+      - name: Run exact reviewed three-case characterization
+        working-directory: source
+        shell: bash
+        run: |
+          set -uo pipefail
+          export CYXIA_VALIDATION_REQUEST_DIR="$GITHUB_WORKSPACE/input/candidates/R318-IPC-RECV-FD-CUSTODY-01"
+          timeout --kill-after=5s 900 python3 -B -c "import os,runpy;runpy.run_path(os.environ['CYXIA_VALIDATION_REQUEST_DIR']+'/inputs/run.py',run_name='__main__')" 2>&1 | tee ../results/diagnostic.log
+          rc=${PIPESTATUS[0]}
+          printf '%s\n' "$rc" > ../results/exit.txt
+          exit "$rc"
+      - name: Verify source remains clean
+        if: always()
+        working-directory: source
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree} > ../results/source-after.txt
+          git status --porcelain --untracked-files=all > ../results/status-after.txt
+          test ! -s ../results/status-after.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r320-ipc-recv-custody-results
+          path: results/
+          if-no-files-found: error
