@@ -1,0 +1,66 @@
+{
+  "round": "R326",
+  "date": "2026-12-12",
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db"
+  },
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "base": "3d7de63790d5e82f9bbc3b905088209f2aa33156",
+    "head": "bd00cab051ada6818a219fc2edcaaa0c61f6bb71",
+    "tree": "e139e7af262b4306cf65342f22a23ac0bc80f391"
+  },
+  "l1_l2_l3_new": [
+    1,
+    0,
+    0
+  ],
+  "pr317": {
+    "head": "ed5478231347b43a3730bf9c5971b6572b60a116",
+    "checkout": "d9f0fcb54c178149b7969936afb68275afa34503",
+    "run": 48945032775,
+    "attempt": 1,
+    "jobs": [
+      150538708547,
+      150538708760,
+      150538708779,
+      150539388090
+    ],
+    "result": "SUCCESS",
+    "artifact": 16604428891,
+    "artifact_sha256": "71b3073c1874a59fa5f32cce774ff89e55d83b01cfc8b2068638d081ac4b3d6f",
+    "crc_members": 1395,
+    "negative_controls": 11,
+    "local_replay_exit": 0,
+    "remote_replay_match": true,
+    "merge": "bd00cab051ada6818a219fc2edcaaa0c61f6bb71",
+    "post_merge_run": 48949546883,
+    "post_merge_status": "in_progress",
+    "formal_verdict": false
+  },
+  "pr316": {
+    "head": "1fef266a9c71ac65b18f6f807e50be5f29a09823",
+    "owner_run": 48947482544,
+    "host": "success",
+    "guest_success": 6,
+    "guest_failed": 4,
+    "dynamic_run": 48947482699,
+    "dynamic": "failure",
+    "decision": "HOLD"
+  },
+  "remaining": [
+    "#274 production page-table authority, actual RAM ranges, CPUID, TLB and DMA",
+    " #250 actual cross-CPU billing and independent recovery supply",
+    "PR313 original failure and exact new combination",
+    "complete specialist candidate inventory and effective production dispatch"
+  ],
+  "limits": [
+    "reference artifact independently downloaded; other three artifact digests only",
+    "no new standalone guest execution",
+    "branch-specific rules endpoint rejected HTTP 400",
+    "START not persisted",
+    "formal gates unchanged"
+  ]
+}
