@@ -1,0 +1,79 @@
+{
+  "round": "R322",
+  "date": "2026-12-12",
+  "previous": "f55e99fcf1cef2d04eca62cb65e5d7e631ec53b8",
+  "source": {
+    "base": "3714f73505058b622ec9239ad7fa6236c2434a0a",
+    "head": "3d7de63790d5e82f9bbc3b905088209f2aa33156",
+    "tree": "33b553840ffdc6a81e0eb82fd0718c949de3a833",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db",
+    "v302": "9277fc98139ba4196b86e775a112e63625ab9830",
+    "v301": "457fe3f2ac32dcaa4c194e4d40426284def83d39",
+    "l2": "d6f0348fb054d04a532fc0a2886791e2a39d595d"
+  },
+  "pr315": {
+    "head": "6667271abdc837db4cf9c6bb2a99243c4463bc16",
+    "tested_commit": "1f55ceda4ef18a3f1a426373bc583311e576283a",
+    "run": 48923381042,
+    "attempt": 1,
+    "jobs": [
+      150467786624,
+      150467786907,
+      150467786958,
+      150468714015
+    ],
+    "result": "MERGED_L1_CAPTURE_ONLY",
+    "postmerge_run": 48927902389,
+    "postmerge_last_status": "queued",
+    "artifact": 16594614665,
+    "sha256": "b1990237828b6cacff74830b7389574b3dbd4df57bf170df26d86a7e1fec2e39",
+    "audit": {
+      "qmp_pairs": 1057,
+      "physical_reads": 1038,
+      "stable_pages": 519,
+      "table_pages_with_writable_mapping": 519,
+      "roots": 1,
+      "formal_verdict": false,
+      "physical_width_attested": false,
+      "tlb_verified": false
+    }
+  },
+  "pr312": {
+    "head": "d70641b0c3c7d61e2f36b6795bdf6915fe44026b",
+    "status": "HOLD",
+    "failed_runs": [
+      48925198379,
+      48925198276,
+      48925198345
+    ],
+    "failed_jobs": [
+      150473879762,
+      150473879365,
+      150473879502,
+      150473879330
+    ]
+  },
+  "pr313": "HOLD: previous native failure and stale base",
+  "specialists": {
+    "queried": 14,
+    "enabled": 15,
+    "results_truncated": true
+  },
+  "counts": {
+    "l1": 1,
+    "l2": 0,
+    "l3": 0,
+    "local_capture_audit_exit": 0,
+    "new_direct_guest_runs": 0
+  },
+  "limitations": [
+    "No remote START checkpoint",
+    "Full independent ELF and boot rehash not performed",
+    "Physical width QOM observation only",
+    "Production retirement, TLB and per-page DMA unproven",
+    "Branch protection endpoint returned 400",
+    "No new independent remote experiment triggered",
+    "No formal gate changes"
+  ]
+}
