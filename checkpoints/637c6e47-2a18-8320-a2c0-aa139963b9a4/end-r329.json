@@ -1,0 +1,75 @@
+{
+  "round": "R329",
+  "date": "2026-12-12",
+  "source": {
+    "branch": "work/v0303-unified-integration",
+    "head": "65664566319123a6c9e9fd87509b7184b7bb4de7",
+    "tree": "ff5545a839bfbac5f8be8ec5f97b30f75288425c",
+    "design": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "6709c82ddbfae0b8f32330c86e93db1dab8ab4bf"
+  },
+  "dispatch": {
+    "pr": 318,
+    "pre": {
+      "run": 48955528992,
+      "attempt": 1,
+      "checkout": "55d992e42f11fd70946fc6a6544cdaab303df35f",
+      "jobs_success": 4
+    },
+    "post": {
+      "run": 48962633544,
+      "attempt": 1,
+      "jobs_success": 4,
+      "raw_logs_read": 4,
+      "reference_artifact": 16611124569,
+      "reference_sha256": "0dd081d500b80dd4cc9a6a3da5c77446e692760fa9be0d2aeb46535c91bbf5cb",
+      "reference_replay": "MATCH",
+      "formal_verdict": false
+    },
+    "candidate_schema": {
+      "version": 4,
+      "blob": "89cc8a9acad9a5d8a75c95b41e6387de2e602cc1",
+      "design_and_target_binding_review": "MATCH",
+      "note": "Schema review limited to existing structural handoff contract; no product ABI freeze."
+    },
+    "packages": [
+      {
+        "id": "R327-HAL-V303-X86-RAM-BOUNDS-01",
+        "preimages": "8/8 MATCH",
+        "dependencies": "none",
+        "ownership": "no overlap with other assigned file whitelists or PR312/316/313/304/308 changed paths"
+      },
+      {
+        "id": "R327-AI-V303-SNAPSHOT-HOLDER-READ-01",
+        "preimages": "6/6 MATCH",
+        "dependencies": "R11-AI-01 INTEGRATED_CANDIDATE_ONLY; code commit 37b1cef106f01aaa7df19d76e9119d667e55b60b is an ancestor; no inherited runtime PASS",
+        "ownership": "no overlap with other assigned file whitelists or PR312/316/313/304/308 changed paths; native adapter remains main-owned"
+      }
+    ],
+    "decision": "Technical activation conditions independently rechecked and satisfied for the exact existing ledger's bounded local candidate preparation only. Preserve original package base/tree. No public specialist writes, no production enablement, no new shared contract or formal verdict. Handoff repository is PUBLIC and its README specifies private-only custody: non-public candidate bytes, logs and credentials must not be uploaded. Complete private handoff remains HOLD until an authorized private channel is available; preserve local candidate and report custody limits. No new remote write permission granted. No candidate refs for these two packages observed."
+  },
+  "dynamic": {
+    "pr": 316,
+    "head": "ba673f211fe10548c6a9e34b9409c907792de17c",
+    "tree": "35a4d34037fe33da473f0ee479169a1a79d5ae2c",
+    "standard_run": 48961938308,
+    "job": 150592924614,
+    "standard": "FAIL",
+    "extended": "PASS_DIAGNOSTIC_ONLY",
+    "artifact": 16612266429,
+    "sha256": "73b38de1d8ea69c1a883c6b8d3b48f768cabd8e97c6b592e6dc610c444f12aca",
+    "standard_phase": 1,
+    "extended_phase": 4,
+    "owner_matrix_run": 48961938301,
+    "owner_success": 5,
+    "owner_fail": 5
+  },
+  "counts": {
+    "L1_new": 0,
+    "L2_new": 0,
+    "L3_new": 0
+  },
+  "next": "Consume exact candidate bytes only via authorized custody, arrange actual directed Actions after intake; keep #274 protection, #250 accounting and recovery, PR313 and PR316 standard failures open.",
+  "limitations": "No new product patch or Guest dispatch; no full candidate inventory or Word review; detailed branch protection endpoint returned 400; rulesets reviewed. Public engineering identifiers and status only; no private candidate material."
+}
