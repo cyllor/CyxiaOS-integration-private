@@ -1,0 +1,80 @@
+{
+  "round": "R325",
+  "design": {
+    "commit": "af39191ee6028e7fddd29835e881681ea7e6ca1f",
+    "manifest_blob": "4af343225e6174daeebd22ea4327a6ec8458a402",
+    "ledger_blob": "9391aa309d72559f82a7b7d02eb748fb262c30db"
+  },
+  "main": {
+    "branch": "work/v0303-unified-integration",
+    "head": "3d7de63790d5e82f9bbc3b905088209f2aa33156",
+    "tree": "33b553840ffdc6a81e0eb82fd0718c949de3a833"
+  },
+  "l1_l2_l3_new": [
+    0,
+    0,
+    0
+  ],
+  "pr317_previous": {
+    "head": "9ef2e9a97cfe482738010d01ba47160f0274bee7",
+    "checkout": "726693432d9c2e238a63816ad869408ef459c57d",
+    "tree": "a7edcca03a8681b8e150910f49da72526ce2ed94",
+    "run": 48938905448,
+    "attempt": 1,
+    "jobs": [
+      150518838268,
+      150518838421,
+      150518838479,
+      150519497527
+    ],
+    "result": "SUCCESS",
+    "artifact": 16601369557,
+    "artifact_sha256": "17ddeed8048ce8ecbc4e05e76034ab4f84ffeaeddb90f043132ace9a1a5ed91e",
+    "crc_members": 1395,
+    "remote_negative_controls": 4,
+    "local_new_red_green": 7,
+    "proof_scope": "CAPTURE_REPLAY_ONLY"
+  },
+  "pr317_next": {
+    "head": "ed5478231347b43a3730bf9c5971b6572b60a116",
+    "checkout": "d9f0fcb54c178149b7969936afb68275afa34503",
+    "tree": "e139e7af262b4306cf65342f22a23ac0bc80f391",
+    "parser_blob": "7f589fa8f9621ffd88fb4a3561690d37605dffed",
+    "workflow_blob": "44d784d00cad7eb28f7e101634ba1b31cf3e2bd2",
+    "run": 48945032775,
+    "attempt": 1,
+    "status": "in_progress",
+    "formal_verdict": false
+  },
+  "pr316": {
+    "head": "a643fe8e5a2fe5c3a9b8bfc0c6b66719bc801758",
+    "actual_checkout": "a643fe8e5a2fe5c3a9b8bfc0c6b66719bc801758",
+    "tree": "5b6061c09a26a5a21f1484a0dc40f6265d970c28",
+    "runs": [
+      48941112904,
+      48941112870
+    ],
+    "failed_jobs": [
+      150526041842,
+      150526042164,
+      150526041505
+    ],
+    "disposition": "HOLD"
+  },
+  "pr250": {
+    "review": "9 differing files scanned; snapshot read CPU0 gate retained; historical x86 candidate verifier/CI not present; no new production dispatch or guest proof"
+  },
+  "limitations": [
+    "no standalone START checkpoint",
+    "detailed branch protection fetch HTTP 400",
+    "specialist results partially truncated; complete candidate inventory not consumed",
+    "three non-Reference artifact ZIPs not independently downloaded this round",
+    "no new formal acceptance; CPUID, TLB, physical DMA and page-table write authority not proven"
+  ],
+  "next": [
+    "consume PR317 new exact CI and 11 controls",
+    "scope RAM direct-map and snapshot placement production packages",
+    "rebind #250 historical verification without copying old evidence",
+    "retain PR313 and PR316 real failures"
+  ]
+}
