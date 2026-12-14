@@ -1,0 +1,94 @@
+name: R385 already-paid control cost occupied-window probe
+on:
+  push:
+    branches: ['validation/r385-record-control-cost-window']
+    paths:
+      - '.github/workflows/r385-record-control-cost-window.yml'
+      - 'validation/r385-record-control-cost-window/**'
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  pair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: b65c460219cdc3845d19cc5f3068c8fdc91b52fc
+          path: source
+          persist-credentials: false
+      - name: Bind exact public source and toolchain
+        id: inputs
+        working-directory: source
+        run: |
+          set -euo pipefail
+          mkdir -p ../artifacts
+          test "$(git rev-parse HEAD)" = b65c460219cdc3845d19cc5f3068c8fdc91b52fc
+          test "$(git rev-parse HEAD^{tree})" = f8bd0cf62bf73e7a6c7be593890d2c29466cee77
+          test "$(git hash-object crates/prototype/src/domains/tasks/scheduler.rs)" = ba8ceef5d9a4f4358c9bf215c33bcb4ef5cf6541
+          test -z "$(git status --porcelain)"
+          test ! -e .cargo/cache.local.toml
+          test ! -e crates/prototype/tests/r385_record_control_cost_window.rs
+          git rev-parse HEAD HEAD^{tree} > ../artifacts/source.txt
+          git -C ../handoff rev-parse HEAD HEAD^{tree} > ../artifacts/validation-source.txt
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -Vv > ../artifacts/rustc.txt
+          cargo -V > ../artifacts/cargo.txt
+          sha256sum "$(rustup which rustc)" "$(rustup which cargo)" > ../artifacts/toolchain.sha256
+          cargo fetch --locked
+          cargo tree --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu -e features > ../artifacts/features.txt
+          cp ../handoff/validation/r385-record-control-cost-window/probe.rs crates/prototype/tests/r385_record_control_cost_window.rs
+          cp ../handoff/validation/r385-record-control-cost-window/probe.rs ../artifacts/probe.rs
+          cp ../handoff/validation/r385-record-control-cost-window/overlay.py ../artifacts/overlay.py
+          cp crates/prototype/src/domains/tasks/scheduler.rs ../artifacts/scheduler.base.rs
+          git add crates/prototype/tests/r385_record_control_cost_window.rs
+          git diff --cached --check
+          git write-tree > ../artifacts/base-overlay-tree.txt
+          sha256sum Cargo.toml Cargo.lock .cargo/config.toml crates/prototype/Cargo.toml crates/prototype/src/domains/tasks/scheduler.rs crates/prototype/tests/r385_record_control_cost_window.rs ../artifacts/overlay.py > ../artifacts/base-input.sha256
+      - name: Execute original source with boundary probe
+        id: base
+        working-directory: source
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r385-base-target"
+          printf '%s\n' 'cargo test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r385_record_control_cost_window -- --nocapture --test-threads=1' > ../artifacts/base.command
+          set +e
+          cargo test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r385_record_control_cost_window -- --nocapture --test-threads=1 2>&1 | tee ../artifacts/base.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > ../artifacts/base.exit
+          exit "$rc"
+      - name: Execute isolated candidate with identical probe and related regressions
+        if: always() && steps.inputs.outcome == 'success'
+        working-directory: source
+        run: |
+          set -euo pipefail
+          python3 -B ../artifacts/overlay.py
+          git add crates/prototype/src/domains/tasks/scheduler.rs
+          git diff --cached --check
+          git diff --cached --binary > ../artifacts/gate.patch
+          git write-tree > ../artifacts/gate-overlay-tree.txt
+          cp crates/prototype/src/domains/tasks/scheduler.rs ../artifacts/scheduler.gate.rs
+          sha256sum crates/prototype/src/domains/tasks/scheduler.rs crates/prototype/tests/r385_record_control_cost_window.rs ../artifacts/gate.patch > ../artifacts/gate-input.sha256
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r385-gate-target"
+          printf '%s\n' 'cargo test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r385_record_control_cost_window --test control_overrun_carry --test completion_window_boundaries --test dispatch_window_boundaries --test native_control_settlement --test control_extra_budget -- --nocapture --test-threads=1' > ../artifacts/gate.command
+          set +e
+          cargo test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r385_record_control_cost_window --test control_overrun_carry --test completion_window_boundaries --test dispatch_window_boundaries --test native_control_settlement --test control_extra_budget -- --nocapture --test-threads=1 2>&1 | tee ../artifacts/gate.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > ../artifacts/gate.exit
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r385-record-control-cost-window
+          path: artifacts/
+          retention-days: 14
