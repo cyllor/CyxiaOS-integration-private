@@ -1,0 +1,121 @@
+name: R373 D16 registry independent public-source observation
+on:
+  push:
+    branches: ['validation/r373-d16-registry-public-probe']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  registry-observation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - side: historical
+            sha: 3120cdbcfc72e876bbd5f940eb68be5f7cc01c19
+            tree: 3069786be6345c7e5bdd4e5cb5f2fbaf1d30ee2c
+            lock: e23e5446b475102912580f6b14a995b9c6b3942c
+          - side: current
+            sha: 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+            tree: a80c422ea1a51e173544c1c954630ab01a2ce481
+            lock: ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: ${{ matrix.sha }}
+          path: source
+          persist-credentials: false
+      - name: Bind source and independent fixture
+        working-directory: source
+        env:
+          EXPECTED_SHA: ${{ matrix.sha }}
+          EXPECTED_TREE: ${{ matrix.tree }}
+          EXPECTED_LOCK: ${{ matrix.lock }}
+          SIDE: ${{ matrix.side }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test "$(git -C ../harness rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree} > ../result/source.txt
+          git -C ../harness rev-parse HEAD HEAD^{tree} > ../result/harness.txt
+          test "$(git hash-object Cargo.toml)" = 3bef95586d8753d4952f301e914303da340c656f
+          test "$(git hash-object Cargo.lock)" = "$EXPECTED_LOCK"
+          test "$(git hash-object crates/prototype/Cargo.toml)" = 8aa5b6cfd2f7622f5e4c3234d56af7e5b031e121
+          test "$(git hash-object crates/prototype/src/policy.rs)" = d0e8994a6798c84c323a9d03d59ad3848dae692d
+          test "$(git hash-object crates/prototype/src/policy_wire.rs)" = f92603ad0760f3fe90dd0ca8ec61d15fe6cdb83c
+          test "$(git hash-object crates/prototype/src/features.rs)" = eebbc28aee20fba0f7d56bc8d97547b6b4d54098
+          test "$(git hash-object crates/prototype/tests/domain_policy.rs)" = 3310067497d2fde0e5941ec55ae8f32fae18a4df
+          test "$(git hash-object crates/prototype/src/domains/types.rs)" = 82017a1823cf8390bfb9c0805d252660c708bff4
+          test "$(git hash-object crates/prototype/src/domains/mod.rs)" = f797a29df07491a9b6526ed5b683fda6f8267f88
+          p=crates/prototype/tests/r373_d16_registry_probe.rs
+          test ! -e "$p"
+          cp ../harness/validation/r373/d16_registry_probe.rs "$p"
+          cmp "$p" ../harness/validation/r373/d16_registry_probe.rs
+          cp "$p" ../result/fixture.rs
+          git add "$p"
+          test "$(git diff --cached --name-only)" = "$p"
+          git write-tree > ../result/overlay-tree.txt
+          sha256sum Cargo.toml Cargo.lock crates/prototype/Cargo.toml crates/prototype/src/policy.rs crates/prototype/src/policy_wire.rs crates/prototype/src/features.rs crates/prototype/tests/domain_policy.rs crates/prototype/src/domains/types.rs crates/prototype/src/domains/mod.rs "$p" > ../result/inputs.sha256
+          python3 -B - <<'PY'
+          import os,json
+          from pathlib import Path
+          Path('../result/request.json').write_text(json.dumps(dict(execution_id='R373-D16-REGISTRY-PUBLIC-PROBE-01',related_request='R345-SINGLE-V303-D16-REGISTRY-PROBE-01',original_request_bytes='not obtained; distinct independent fixture',side=os.environ['SIDE'],source=os.environ['EXPECTED_SHA'],tree=os.environ['EXPECTED_TREE'],proof_class='HOST_TEST_DIAGNOSTIC',formal_verdict=False,scope='registration/readback observation and existing wire negative control; no publication or remote execution'),indent=2)+'\n')
+          PY
+      - name: Prepare pinned toolchain
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+          cargo +1.95.0 tree --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --edges normal,build,dev --prefix none --format '{p} [{f}]' > ../result/feature-tree.txt
+      - name: Run existing wire control and independent observation
+        working-directory: source
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test domain_policy retired_d16_evidence_cannot_create_a_selectable_policy -- --exact --nocapture --test-threads=1' 'cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r373_d16_registry_probe observe_registration_and_readback_without_publication -- --exact --nocapture --test-threads=1' > ../result/commands.txt
+          set +e
+          timeout --kill-after=5s 1200 cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test domain_policy retired_d16_evidence_cannot_create_a_selectable_policy -- --exact --nocapture --test-threads=1 > ../result/wire.log 2>&1
+          wire_rc=$?
+          timeout --kill-after=5s 1200 cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r373_d16_registry_probe observe_registration_and_readback_without_publication -- --exact --nocapture --test-threads=1 > ../result/probe.log 2>&1
+          probe_rc=$?
+          set -e
+          printf '%s\n' "$wire_rc" > ../result/wire-exit.txt
+          printf '%s\n' "$probe_rc" > ../result/probe-exit.txt
+          cat ../result/wire.log ../result/probe.log
+          sha256sum -c ../result/inputs.sha256
+          git diff --exit-code
+          python3 -B - <<'PY'
+          import re,json
+          from pathlib import Path
+          root=Path('../result')
+          wire=(root/'wire.log').read_text(errors='replace')
+          probe=(root/'probe.log').read_text(errors='replace')
+          obs=re.findall(r'OBS (?:LOCAL_CPU_WEIGHT|D16_OFFER|D16_PLACEMENT) (?:direct|staged|baseline) [^\r\n]+',probe)
+          report=dict(wire_exit=int((root/'wire-exit.txt').read_text()),probe_exit=int((root/'probe-exit.txt').read_text()),observations=obs,retired_readback=[x for x in obs if x.startswith('OBS D16') and 'readback=Ok(' in x],formal_verdict=False)
+          (root/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          assert report['wire_exit']==0 and report['probe_exit']==0
+          assert '1 passed; 0 failed; 0 ignored' in wire and '1 passed; 0 failed; 0 ignored' in probe
+          assert len(obs)==9 and len({tuple(x.split()[:3]) for x in obs})==9
+          # Success here means the observations executed; it does not mark retained D16 actions as acceptable.
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r373-d16-registry-${{ matrix.side }}
+          path: result/
+          retention-days: 14
