@@ -1,0 +1,72 @@
+name: R378 historical Echo evidence current-base pair
+on:
+  push:
+    branches: ['validation/r378-echo-wire-pair']
+    paths: ['.github/workflows/r378-echo-wire-pair.yml']
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, gate]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+          persist-credentials: false
+      - name: Verify current and historical inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+          test "$(git rev-parse HEAD^{tree})" = a80c422ea1a51e173544c1c954630ab01a2ce481
+          test -z "$(git status --porcelain)"
+          mkdir -p artifacts/echo
+          git rev-parse HEAD HEAD^{tree} > artifacts/echo/source.txt
+          python3 -VV > artifacts/echo/python.txt
+          sha256sum "$(readlink -f "$(command -v python3)")" > artifacts/echo/python.sha256
+          test "$(git hash-object tools/verify_v020_signed_echo_load.py)" = de89699426e4aae2a92c2a5dff37e03b1545d245
+          test "$(git hash-object tools/test_verify_v020_signed_echo_load.py)" = dcd7bb35a959a3d1ae259684dd5b469a0a72ff3c
+          git fetch --no-tags --depth=1 origin 2f4f9446678f614e3fe8699d48fb723fe739410a
+          git rev-parse FETCH_HEAD FETCH_HEAD^{tree} >> artifacts/echo/source.txt
+          test "$(git rev-parse FETCH_HEAD)" = 2f4f9446678f614e3fe8699d48fb723fe739410a
+          git show FETCH_HEAD:tools/verify_v020_signed_echo_load.py > artifacts/echo/historical-verifier.py
+          git show FETCH_HEAD:tools/test_verify_v020_signed_echo_load.py > artifacts/echo/historical-test.py
+          test "$(git hash-object artifacts/echo/historical-verifier.py)" = 5fc9511e5d4d4f704897e2c4e53cdeb140d5140c
+          test "$(git hash-object artifacts/echo/historical-test.py)" = 480563a61d12bcf705758367d59b209a47aed11b
+          sha256sum tools/verify_v020_signed_echo_load.py tools/test_verify_v020_signed_echo_load.py tools/build_v020_role_recovery_fixture.py tools/check_elf.py tools/run_qemu.py tools/transport.py tools/v020_production_qemu.py tools/v020_tls_peer.py tools/verify_smp.py tools/verify_v020_role_recovery.py tools/verify_v020_sec_f.py > artifacts/echo/current-input.sha256
+      - name: Execute unchanged current control tests
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools python3 -B -m unittest discover -s tools -p test_verify_v020_signed_echo_load.py -v 2>&1 | tee artifacts/echo/current-control.log
+      - name: Execute same historical tests on current and repaired verifier
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          cp artifacts/echo/historical-test.py tools/test_verify_v020_signed_echo_load.py
+          if [ "$VARIANT" = gate ]; then
+            cp artifacts/echo/historical-verifier.py tools/verify_v020_signed_echo_load.py
+          fi
+          git add tools/verify_v020_signed_echo_load.py tools/test_verify_v020_signed_echo_load.py
+          git write-tree > artifacts/echo/overlay-tree.txt
+          git diff --cached --binary > artifacts/echo/overlay.patch
+          sha256sum tools/verify_v020_signed_echo_load.py tools/test_verify_v020_signed_echo_load.py > artifacts/echo/overlay-input.sha256
+          printf '%s\n' 'HOST_TEST; formal_verdict=NOT_RUN; no native load claim' > artifacts/echo/scope.txt
+          printf '%s\n' 'PYTHONPATH=tools python3 -B -m unittest discover -s tools -p test_verify_v020_signed_echo_load.py -v' > artifacts/echo/command.txt
+          set +e
+          PYTHONPATH=tools python3 -B -m unittest discover -s tools -p test_verify_v020_signed_echo_load.py -v 2>&1 | tee artifacts/echo/pair.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" > artifacts/echo/pair.exit
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: echo-${{ matrix.variant }}
+          path: artifacts/echo/
+          retention-days: 14
