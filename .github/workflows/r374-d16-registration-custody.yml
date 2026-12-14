@@ -1,0 +1,172 @@
+name: R374 D16 registration capacity custody and isolated gate
+on:
+  push:
+    branches: ['validation/r374-d16-registration-custody']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [base, gate-overlay]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+          path: source
+          persist-credentials: false
+      - name: Bind source and install public-only diagnostic overlay
+        working-directory: source
+        env:
+          SIDE: ${{ matrix.side }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+          test "$(git rev-parse HEAD^{tree})" = a80c422ea1a51e173544c1c954630ab01a2ce481
+          test "$(git -C ../harness rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree} > ../result/source.txt
+          git -C ../harness rev-parse HEAD HEAD^{tree} > ../result/harness.txt
+          test "$(git hash-object crates/prototype/src/policy.rs)" = d0e8994a6798c84c323a9d03d59ad3848dae692d
+          test "$(git hash-object Cargo.toml)" = 3bef95586d8753d4952f301e914303da340c656f
+          test "$(git hash-object Cargo.lock)" = ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134
+          test ! -e crates/prototype/tests/r374_d16_custody.rs
+          cat > crates/prototype/tests/r374_d16_custody.rs <<'RUST'
+          use cyxia_prototype::{domains::*, features::RawFeatures, policy::*};
+          
+          fn publisher() -> Publisher {
+              Publisher { object: ObjectKey { id: 7, generation: 1 }, controller_epoch: 9 }
+          }
+          fn model() -> ModelBinding {
+              ModelBinding { generation: 1, model_hash: [3; 32], schema_hash: [5; 32] }
+          }
+          fn snapshot(sequence: u64) -> Snapshot {
+              Snapshot { sequence, taken_ns: 10 + sequence, ledger_generation: 3, core_generation: 2 }
+          }
+          fn target() -> ObjectKey { ObjectKey { id: 1, generation: 1 } }
+          
+          fn filled() -> (Registry, Vec<[u8; 32]>) {
+              let mut registry = Registry::new(11, publisher(), model()).unwrap();
+              let mut hashes = Vec::new();
+              for seq in 1..=MAX_REGISTERED as u64 {
+                  hashes.push(registry.register_baseline(publisher(), snapshot(seq), target(), model(), Action::CpuWeight(2)).unwrap());
+              }
+              assert!(hashes.iter().all(|h| registry.registered_action(*h, 0) == Ok(Action::CpuWeight(2))));
+              (registry, hashes)
+          }
+          fn exercise(route: &str, action: Action) {
+              let (mut registry, hashes) = filled();
+              let seq = MAX_REGISTERED as u64 + 1;
+              let choices = [Candidate { action, features: RawFeatures::default() }];
+              let set = CandidateSet::new(snapshot(seq), target(), model(), &choices, Some(action)).unwrap();
+              // Historical construction remains available, but no current registration may consume custody.
+              assert_eq!(set.verify_integrity(), Ok(()));
+              let (status, rejected_hash) = match route {
+                  "direct" => (registry.register(publisher(), &set), Some(set.hash())),
+                  "staged" => {
+                      let p = registry.prepare_candidates(publisher(), snapshot(seq), target(), model(), &choices, Some(action)).unwrap();
+                      (registry.commit_candidates(publisher(), &p), Some(p.candidate_set().hash()))
+                  }
+                  "baseline" => match registry.register_baseline(publisher(), snapshot(seq), target(), model(), action) {
+                      Ok(hash) => (Ok(()), Some(hash)),
+                      Err(err) => (Err(err), None),
+                  },
+                  _ => panic!("unknown route"),
+              };
+              let retained = hashes.iter().filter(|h| registry.registered_action(**h, 0) == Ok(Action::CpuWeight(2))).count();
+              let readback = rejected_hash.map(|h| registry.registered_action(h, 0));
+              println!("CUSTODY route={route} action={action:?} result={status:?} retained={retained}/{} readback={readback:?} version={}", MAX_REGISTERED, registry.version());
+              assert_eq!(registry.version(), 0);
+              assert_eq!((status, retained), (Err(Error::Unsupported), MAX_REGISTERED));
+              if let Some(h) = rejected_hash {
+                  assert_eq!(registry.registered_action(h, 0), Err(Error::Stale));
+              }
+              // The next legitimate registration must evict exactly the original oldest,
+              // not a second slot because of the rejected request.
+              let h = registry.register_baseline(publisher(), snapshot(seq + 1), target(), model(), Action::CpuWeight(2)).unwrap();
+              assert_eq!(registry.registered_action(hashes[0], 0), Err(Error::Stale));
+              assert!(hashes[1..].iter().all(|h| registry.registered_action(*h, 0) == Ok(Action::CpuWeight(2))));
+              assert_eq!(registry.registered_action(h, 0), Ok(Action::CpuWeight(2)));
+          }
+          #[test]
+          fn direct_offer_preserves_full_ring() { exercise("direct", Action::OfferCpu(1000)); }
+          #[test]
+          fn direct_placement_preserves_full_ring() { exercise("direct", Action::Placement(2)); }
+          #[test]
+          fn staged_offer_preserves_full_ring() { exercise("staged", Action::OfferCpu(1000)); }
+          #[test]
+          fn staged_placement_preserves_full_ring() { exercise("staged", Action::Placement(2)); }
+          #[test]
+          fn baseline_offer_preserves_full_ring() { exercise("baseline", Action::OfferCpu(1000)); }
+          #[test]
+          fn baseline_placement_preserves_full_ring() { exercise("baseline", Action::Placement(2)); }
+          RUST
+          if [ "$SIDE" = gate-overlay ]; then
+            python3 -B - <<'PY'
+          from pathlib import Path
+          p=Path('crates/prototype/src/policy.rs')
+          s=p.read_text()
+          anchor='    fn store_registered(&mut self, registered: RegisteredSet) -> Result<(), Error> {\n'
+          gate='        // Reject retired D16 actions before any live registry mutation.\n        for index in 0..registered.count {\n            if registered.action(index).is_some_and(|action| action.domain() == 16) {\n                return Err(Error::Unsupported);\n            }\n        }\n'
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,anchor+gate))
+          PY
+          fi
+          cp crates/prototype/tests/r374_d16_custody.rs ../result/fixture.rs
+          git add crates/prototype/tests/r374_d16_custody.rs crates/prototype/src/policy.rs
+          git diff --cached --check
+          git diff --cached --binary > ../result/overlay.patch
+          git write-tree > ../result/overlay-tree.txt
+          sha256sum Cargo.toml Cargo.lock crates/prototype/Cargo.toml crates/prototype/src/policy.rs crates/prototype/src/domains/types.rs crates/prototype/src/policy_wire.rs crates/prototype/tests/r374_d16_custody.rs > ../result/inputs.sha256
+          printf '%s\n' 'R374-D16-REGISTRY-CUSTODY-PAIR-01' "$SIDE" 'HOST_TEST only; isolated proposed gate; formal_verdict=false' > ../result/request.txt
+      - name: Pinned toolchain and dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../result/rustc.txt
+          cargo -V > ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+      - name: Execute unchanged assertions and preserve real RED or GREEN
+        working-directory: source
+        env:
+          SIDE: ${{ matrix.side }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r374_d16_custody -- --nocapture --test-threads=1' > ../result/commands.txt
+          set +e
+          timeout --kill-after=5s 1200 cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r374_d16_custody -- --nocapture --test-threads=1 > ../result/custody.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > ../result/custody-exit.txt
+          cat ../result/custody.log
+          sha256sum -c ../result/inputs.sha256
+          if [ "$rc" != 0 ]; then exit "$rc"; fi
+          grep -Eq 'test result: ok\. 6 passed; 0 failed; 0 ignored' ../result/custody.log
+          if [ "$SIDE" = gate-overlay ]; then
+            printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --lib --tests -- --test-threads=1' >> ../result/commands.txt
+            set +e
+            timeout --kill-after=5s 1200 cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --lib --tests -- --test-threads=1 > ../result/prototype.log 2>&1
+            regression_rc=$?
+            set -e
+            printf '%s\n' "$regression_rc" > ../result/prototype-exit.txt
+            tail -n 120 ../result/prototype.log
+            exit "$regression_rc"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r374-d16-custody-${{ matrix.side }}
+          path: result/
+          retention-days: 14
