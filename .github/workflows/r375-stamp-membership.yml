@@ -1,0 +1,191 @@
+name: R375 Registry stamp membership isolated pair
+on:
+  push:
+    branches: ['validation/r375-stamp-membership']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  custody:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [base, gate-overlay]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+          path: source
+          persist-credentials: false
+      - name: Bind source and install public-only diagnostic overlay
+        working-directory: source
+        env:
+          SIDE: ${{ matrix.side }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+          test "$(git rev-parse HEAD^{tree})" = a80c422ea1a51e173544c1c954630ab01a2ce481
+          test "$(git -C ../harness rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree} > ../result/source.txt
+          git -C ../harness rev-parse HEAD HEAD^{tree} > ../result/harness.txt
+          test "$(git hash-object crates/prototype/src/policy.rs)" = d0e8994a6798c84c323a9d03d59ad3848dae692d
+          test "$(git hash-object Cargo.toml)" = 3bef95586d8753d4952f301e914303da340c656f
+          test "$(git hash-object Cargo.lock)" = ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134
+          test ! -e crates/prototype/tests/r375_stamp_membership.rs
+          cat > crates/prototype/tests/r375_stamp_membership.rs <<'RUST'
+          use cyxia_prototype::{
+              domains::{Action, Error, ObjectKey, PolicyStamp, WINDOW_NS},
+              features::RawFeatures,
+              policy::{Candidate, CandidateSet, ModelBinding, Publisher, Registry, Snapshot},
+              policy_wire::{Decision, Envelope},
+          };
+          
+          const SNAPSHOT: u64 = 123_000_000;
+          
+          fn setup() -> (Registry, Decision) {
+              let publisher = Publisher {
+                  object: ObjectKey { id: 1, generation: 1 },
+                  controller_epoch: 2,
+              };
+              let model = ModelBinding {
+                  generation: 3, model_hash: [4; 32], schema_hash: [5; 32],
+              };
+              let mut registry = Registry::new(6, publisher, model).unwrap();
+              let action = Action::CpuWeight(2);
+              let set = CandidateSet::new(
+                  Snapshot { sequence: 1, taken_ns: SNAPSHOT, ledger_generation: 7, core_generation: 8 },
+                  ObjectKey { id: 9, generation: 10 },
+                  model,
+                  &[Candidate { action, features: RawFeatures::default() }],
+                  Some(action),
+              ).unwrap();
+              registry.register(publisher, &set).unwrap();
+              let decision = Decision {
+                  action, candidate_index: 0,
+                  envelope: Envelope {
+                      controller_epoch: publisher.controller_epoch,
+                      decision_seq: 1,
+                      snapshot_seq: set.snapshot.sequence,
+                      target: set.target,
+                      ledger_generation: set.snapshot.ledger_generation,
+                      core_generation: set.snapshot.core_generation,
+                      expires_local_ns: SNAPSHOT + WINDOW_NS,
+                      model_hash: model.model_hash,
+                      candidate_set_hash: set.hash(),
+                  },
+              };
+              (registry, decision)
+          }
+          
+          #[test]
+          fn exact_registered_action_stamp_preserves_original_lifetime() {
+              let (registry, decision) = setup();
+              assert_eq!(registry.stamp(decision, 11, SNAPSHOT + 1),
+                  PolicyStamp::for_action(decision.action, 11, SNAPSHOT, SNAPSHOT + 1));
+          }
+          
+          #[test]
+          fn changed_local_action_cannot_borrow_registration() {
+              let (registry, mut decision) = setup();
+              decision.action = Action::CpuWeight(3);
+              assert_eq!(registry.stamp(decision, 11, SNAPSHOT + 1), Err(Error::Conflict));
+          }
+          
+          #[test]
+          fn retired_placement_cannot_borrow_local_registration() {
+              let (registry, mut decision) = setup();
+              decision.action = Action::Placement(2);
+              assert_eq!(registry.stamp(decision, 11, SNAPSHOT + 1), Err(Error::Conflict));
+          }
+          
+          #[test]
+          fn retired_offer_cannot_borrow_local_registration() {
+              let (registry, mut decision) = setup();
+              decision.action = Action::OfferCpu(1000);
+              assert_eq!(registry.stamp(decision, 11, SNAPSHOT + 1), Err(Error::Conflict));
+          }
+          
+          #[test]
+          fn invalid_candidate_index_cannot_borrow_registration() {
+              let (registry, mut decision) = setup();
+              decision.candidate_index = 1;
+              assert_eq!(registry.stamp(decision, 11, SNAPSHOT + 1), Err(Error::Conflict));
+          }
+          
+          #[test]
+          fn historical_action_stamp_interpretation_remains_available() {
+              for action in [Action::Placement(2), Action::OfferCpu(1000)] {
+                  let stamp = PolicyStamp::for_action(action, 11, SNAPSHOT, SNAPSHOT + 1).unwrap();
+                  assert_eq!(stamp.validate_action(action), Ok(()));
+                  assert_eq!(stamp.accepts_action(action, stamp, u64::MAX), Ok(()));
+              }
+          }
+          RUST
+          if [ "$SIDE" = gate-overlay ]; then
+            python3 -B - <<'PY'
+          from pathlib import Path
+          p=Path('crates/prototype/src/policy.rs')
+          s=p.read_text()
+          anchor='        PolicyStamp::for_action(\n            decision.action,\n            version,\n            set.snapshot.taken_ns,\n'
+          gate='        if set.action(usize::from(decision.candidate_index)) != Some(decision.action) {\n            return Err(Error::Conflict);\n        }\n'
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,gate+anchor))
+          PY
+          fi
+          cp crates/prototype/tests/r375_stamp_membership.rs ../result/fixture.rs
+          git add crates/prototype/tests/r375_stamp_membership.rs crates/prototype/src/policy.rs
+          git diff --cached --check
+          git diff --cached --binary > ../result/overlay.patch
+          git write-tree > ../result/overlay-tree.txt
+          sha256sum Cargo.toml Cargo.lock crates/prototype/Cargo.toml crates/prototype/src/policy.rs crates/prototype/src/domains/types.rs crates/prototype/src/policy_wire.rs crates/prototype/tests/r375_stamp_membership.rs > ../result/inputs.sha256
+          printf '%s\n' 'R375-REGISTRY-STAMP-MEMBERSHIP-PAIR-01' "$SIDE" 'HOST_TEST only; membership check only, not D16 admission or authorization; formal_verdict=false' > ../result/request.txt
+      - name: Pinned toolchain and dependencies
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv > ../result/rustc.txt
+          cargo -V > ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+      - name: Execute unchanged assertions and preserve real RED or GREEN
+        working-directory: source
+        env:
+          SIDE: ${{ matrix.side }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r375_stamp_membership -- --nocapture --test-threads=1' > ../result/commands.txt
+          set +e
+          timeout --kill-after=5s 1200 cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --test r375_stamp_membership -- --nocapture --test-threads=1 > ../result/custody.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > ../result/custody-exit.txt
+          cat ../result/custody.log
+          sha256sum -c ../result/inputs.sha256
+          if [ "$rc" != 0 ]; then exit "$rc"; fi
+          grep -Eq 'test result: ok\. 6 passed; 0 failed; 0 ignored' ../result/custody.log
+          if [ "$SIDE" = gate-overlay ]; then
+            printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --lib --tests -- --test-threads=1' >> ../result/commands.txt
+            set +e
+            timeout --kill-after=5s 1200 cargo +1.95.0 test --locked --offline -p cyxia-prototype --target x86_64-unknown-linux-gnu --lib --tests -- --test-threads=1 > ../result/prototype.log 2>&1
+            regression_rc=$?
+            set -e
+            printf '%s\n' "$regression_rc" > ../result/prototype-exit.txt
+            tail -n 120 ../result/prototype.log
+            exit "$regression_rc"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r375-stamp-membership-${{ matrix.side }}
+          path: result/
+          retention-days: 14
