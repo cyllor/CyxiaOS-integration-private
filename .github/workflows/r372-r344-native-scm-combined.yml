@@ -1,0 +1,85 @@
+name: R372 R344 current Native SCM dual-feature host replay
+on:
+  push:
+    branches: ['validation/r344-native-scm-combined']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  native-scm-combined:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+          path: source
+          persist-credentials: false
+      - name: Bind actual mainline and public fixture inputs
+        working-directory: source
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+          test "$(git rev-parse HEAD^{tree})" = a80c422ea1a51e173544c1c954630ab01a2ce481
+          git rev-parse HEAD HEAD^{tree} > ../result/source.txt
+          git ls-tree -r HEAD > ../result/tree.txt
+          test "$(git hash-object Cargo.toml)" = 3bef95586d8753d4952f301e914303da340c656f
+          test "$(git hash-object Cargo.lock)" = ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134
+          test "$(git hash-object crates/posix/Cargo.toml)" = ca218da19a2e1f2fe9f0360be8386f53c7a9e1fa
+          test "$(git hash-object crates/posix/tests/native_ipc_abi.rs)" = b53f4ed1c288f30054b481790c86cc6e874978e0
+          test "$(git hash-object crates/posix/tests/native_stream.rs)" = d17471caed0c75739c28299f354380782db12477
+          sha256sum Cargo.toml Cargo.lock crates/posix/Cargo.toml crates/posix/tests/native_ipc_abi.rs crates/posix/tests/native_stream.rs > ../result/inputs.sha256
+          cat > ../result/request.json <<'JSON'
+          {"request_label":"R344 Native SCM dual-feature","execution_id":"R372-R344-PUBLIC-DUAL-FEATURE-HOST-01","proof_class":"HOST_TEST","source_sha":"4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d","source_tree":"a80c422ea1a51e173544c1c954630ab01a2ce481","original_request_bytes":"not obtained; independent current public-source replay","scope":"existing native IPC and stream tests; no Family revocation or native Guest qualification","formal_verdict":false}
+          JSON
+      - name: Prepare pinned toolchain and locked inputs
+        working-directory: source
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/cargo-fetch.log
+          cargo +1.95.0 tree --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features native-ipc-trial,fd-ofd-candidate --edges normal,build,dev --prefix none --format '{p} [{f}]' > ../result/feature-tree.txt
+      - name: Execute exact two suites without source changes
+        working-directory: source
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features native-ipc-trial,fd-ofd-candidate --test native_ipc_abi --test native_stream -- --nocapture --test-threads=1' > ../result/command.txt
+          set +e
+          timeout --kill-after=5s 1200 cargo +1.95.0 test --locked --offline -p cyxia-posix --target x86_64-unknown-linux-gnu --features native-ipc-trial,fd-ofd-candidate --test native_ipc_abi --test native_stream -- --nocapture --test-threads=1 > ../result/test.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > ../result/exit.txt
+          cat ../result/test.log
+          sha256sum -c ../result/inputs.sha256
+          git diff --exit-code
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          root=Path('../result')
+          log=(root/'test.log').read_text(errors='replace')
+          pattern=r'test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored; (\d+) measured; (\d+) filtered out'
+          results=[dict(status=x[0],passed=int(x[1]),failed=int(x[2]),ignored=int(x[3]),measured=int(x[4]),filtered=int(x[5])) for x in re.findall(pattern,log)]
+          names=re.findall(r'^test ([\w:]+) \.\.\. ok\s*$',log,re.M)
+          expected=set()
+          for path in ('crates/posix/tests/native_ipc_abi.rs','crates/posix/tests/native_stream.rs'):
+              expected.update(re.findall(r'#\[test\]\s*fn (\w+)\(',Path(path).read_text()))
+          rc=int((root/'exit.txt').read_text())
+          report=dict(exit_code=rc,suites=results,actual_pass_names=names,expected_names=sorted(expected),formal_verdict=False)
+          (root/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          assert rc==0 and len(results)==2 and all(r['status']=='ok' and r['passed']==7 and r['failed']==r['ignored']==r['filtered']==0 for r in results)
+          assert len(expected)==14 and len(names)==14 and set(names)==expected
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r372-r344-native-scm-combined
+          path: result/
+          retention-days: 14
