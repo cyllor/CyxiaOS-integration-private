@@ -1,0 +1,171 @@
+name: R371 R342 isolated single-vCPU GIC comparison
+on:
+  push:
+    branches: ['validation/r342-single-gic-isolated']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  isolated-pair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 3ec0b468734c52a8f3b93be48130c4d9c2f649af
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 601a39564919c7175f5e0227bf8a26111e31df22
+          path: head
+          persist-credentials: false
+      - name: Bind public historical pair and exact direct inputs
+        run: |
+          set -euo pipefail
+          mkdir -p result/base result/head
+          test "$(git -C base rev-parse HEAD)" = 3ec0b468734c52a8f3b93be48130c4d9c2f649af
+          test "$(git -C base rev-parse HEAD^{tree})" = d1a1417cb79a5a1f046dae23ccf25a51b875f1e4
+          test "$(git -C head rev-parse HEAD)" = 601a39564919c7175f5e0227bf8a26111e31df22
+          test "$(git -C head rev-parse HEAD^{tree})" = 2efece4fc0df52a2ed5541a302773731a3347c7c
+          for side in base head; do
+            (
+              cd "$side"
+              git rev-parse HEAD HEAD^{tree} > "../result/$side/source.txt"
+              git ls-tree -r HEAD > "../result/$side/tree.txt"
+              test "$(git hash-object Cargo.lock)" = e23e5446b475102912580f6b14a995b9c6b3942c
+              test "$(git hash-object kernel/Cargo.toml)" = b2387d8b2bb1868e69590840ba7a70ccc72089b2
+              test "$(git hash-object tools/build.py)" = d95e752305f8629444756958514ef5d0b85a00ee
+              test "$(git hash-object tools/run_qemu.py)" = ff8bb2d602e5ac28f08ec516c0413a3e8efc3321
+              test "$(git hash-object tools/doctor.py)" = 5fd55e8d5a0ee81d607979aac9c9a2ce9a47e936
+              test "$(git hash-object tools/transport.py)" = a90c18366d1eee55c8ce14cd2910c4d20457f1d1
+              test "$(git hash-object kernel/src/platform/virt/interrupts.rs)" = d2b1b5eebffe2cc1b901e20545db58fc4c13c86b
+              test "$(git hash-object crates/driver-gicv2/Cargo.toml)" = 274611f05490265f458de588a0485b06f83ce23d
+              sha256sum Cargo.lock kernel/Cargo.toml tools/build.py tools/run_qemu.py tools/doctor.py tools/transport.py kernel/src/platform/virt/interrupts.rs crates/driver-gicv2/Cargo.toml crates/driver-gicv2/src/lib.rs crates/driver-gicv2/tests/route.rs > "../result/$side/input.sha256"
+            )
+          done
+          python3 -B - <<'PY'
+          from pathlib import Path
+          def tree(side):
+              return dict((p, v) for v,p in (l.split('\t',1) for l in Path(f'result/{side}/tree.txt').read_text().splitlines()))
+          a,b=tree('base'),tree('head')
+          assert set(a)==set(b)
+          changes=sorted(k for k in a if a[k]!=b[k])
+          assert changes==['crates/driver-gicv2/src/lib.rs','crates/driver-gicv2/tests/route.rs'],changes
+          print(changes)
+          PY
+          cat > result/request.json <<'JSON'
+          {"request_id":"R342-HAL-GIC-SINGLE-ISOLATED-01","execution_id":"R371-R342-PUBLIC-ISOLATED-PAIR-01","source_repo":"cyllor/CyxiaOS","base_sha":"3ec0b468734c52a8f3b93be48130c4d9c2f649af","base_tree":"d1a1417cb79a5a1f046dae23ccf25a51b875f1e4","head_sha":"601a39564919c7175f5e0227bf8a26111e31df22","head_tree":"2efece4fc0df52a2ed5541a302773731a3347c7c","design_commit":"af39191ee6028e7fddd29835e881681ea7e6ca1f","proof_class":"RUNTIME_QEMU","status":"REQUESTED_NOT_RUN","exit_code":null,"original_request_bytes":"not obtained; independent public-source replay","formal_verdict":false,"qemu_source":"f8ed81651e61d9c2166df6121ce2af0f44f06b3e","config":"AArch64 release selftest, virt-10.2 GICv2 cortex-a53 1 vCPU 256 MiB TCG, 30 seconds"}
+          JSON
+      - name: Prepare locked Rust toolchain and one stock pinned QEMU for both sides
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target aarch64-unknown-none-softfloat --target x86_64-unknown-linux-gnu --component llvm-tools-preview
+          rustc -Vv | tee result/rustc.txt
+          cargo -V | tee result/cargo.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang make ninja-build pkg-config libglib2.0-dev libpixman-1-dev libfdt-dev libslirp-dev python3-venv
+          qsrc="$RUNNER_TEMP/qemu-source"
+          git clone --depth=1 --single-branch --branch v10.2.2 https://github.com/qemu/qemu.git "$qsrc"
+          test "$(git -C "$qsrc" rev-parse HEAD)" = f8ed81651e61d9c2166df6121ce2af0f44f06b3e
+          git -C "$qsrc" rev-parse HEAD > result/qemu-source.txt
+          (
+            cd "$qsrc"
+            ./configure --target-list=aarch64-softmmu --enable-slirp --disable-docs --disable-gtk --disable-sdl --disable-opengl --disable-werror 2>&1 | tee "$GITHUB_WORKSPACE/result/qemu-configure.log"
+            ninja -C build qemu-system-aarch64 2>&1 | tee "$GITHUB_WORKSPACE/result/qemu-build.log"
+          )
+          "$qsrc/build/qemu-system-aarch64" --version | tee result/qemu-version.txt
+          sha256sum "$qsrc/build/qemu-system-aarch64" > result/qemu.sha256
+          echo "$qsrc/build" >> "$GITHUB_PATH"
+          (cd head; cargo fetch --locked 2>&1 | tee ../result/cargo-fetch.log)
+      - name: Execute exact base and head on same runner, preserving both outcomes
+        run: |
+          set -euo pipefail
+          sha256sum -c result/qemu.sha256
+          for side in base head; do
+            (
+              set -euo pipefail
+              cd "$side"
+              out="$GITHUB_WORKSPACE/result/$side"
+              python3 -B tools/doctor.py > "$out/doctor.json"
+              printf '%s\n' 'python3 -B tools/build.py --arch aarch64 --profile release' > "$out/build-command.txt"
+              set +e
+              python3 -B tools/build.py --arch aarch64 --profile release > "$out/elf-path.txt" 2> "$out/build-stderr.log"
+              build_rc=$?
+              set -e
+              printf '%s\n' "$build_rc" > "$out/build-exit.txt"
+              if [ "$build_rc" != 0 ]; then
+                exit 0
+              fi
+              elf="$(cat "$out/elf-path.txt")"
+              sha256sum "$elf" > "$out/elf.sha256"
+              cp "$elf" "$out/kernel.elf"
+              cp "${elf%.*}.cdcf.json" "$out/build-receipt.json" 2>/dev/null || cp "$elf.cdcf.json" "$out/build-receipt.json"
+              printf '%s\n' 'python3 -B tools/run_qemu.py --elf <built ELF> --case all --output <result> --timeout 30' > "$out/guest-command.txt"
+              set +e
+              python3 -B tools/run_qemu.py --elf "$elf" --case all --output "$out/guest" --timeout 30 > "$out/guest.log" 2>&1
+              rc=$?
+              set -e
+              printf '%s\n' "$rc" > "$out/guest-exit.txt"
+              cat "$out/guest.log"
+              sha256sum -c "$out/input.sha256"
+              git diff --exit-code
+            ) || printf '%s\n' "$?" > "result/$side/step-error.txt"
+          done
+          sha256sum -c result/qemu.sha256
+      - name: Run existing head route unit suite
+        run: |
+          set -euo pipefail
+          cd head
+          printf '%s\n' 'cargo +1.95.0 test --locked --offline -p cyxia-driver-gicv2 --test route -- --nocapture --test-threads=1' > ../result/head/route-command.txt
+          set +e
+          cargo +1.95.0 test --locked --offline -p cyxia-driver-gicv2 --test route -- --nocapture --test-threads=1 > ../result/head/route.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > ../result/head/route-exit.txt
+          cat ../result/head/route.log
+          test "$rc" = 0
+          grep -E 'test spi_enable_uses_implicit_delivery_only_for_one_interface .* ok' ../result/head/route.log
+      - name: Report actual guest verdicts and ordered marker coverage independently
+        if: always()
+        run: |
+          python3 -B - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          markers='BOOT_ENTRY PLATFORM_OK PAGE_SELFTEST_OK HIGH_VA_OK IDENTITY_UNMAPPED WX_SELFTEST_OK MMU_TIMER_OK IRQ_SELFTEST_OK'.split()
+          result={}
+          for side in ('base','head'):
+              root=Path('result')/side
+              summary=root/'guest/summary.json'
+              if not summary.is_file():
+                  result[side]={'status':'NOT_RUN','build_exit':(root/'build-exit.txt').read_text().strip() if (root/'build-exit.txt').exists() else None}
+                  continue
+              data=json.loads(summary.read_text())
+              raw=(root/'guest/serial.bin').read_bytes()
+              lines=(root/'guest/serial.txt').read_bytes().splitlines()
+              words=[x.split(b' ',1)[0].decode('ascii',errors='replace') for x in lines]
+              positions=[words.index(m) if m in words else None for m in markers]
+              ordered=all(x is not None for x in positions) and positions==sorted(positions)
+              bound=hashlib.sha256(raw).hexdigest()==data.get('serial_sha256') and hashlib.sha256((root/'kernel.elf').read_bytes()).hexdigest()==data.get('elf_sha256')
+              t=data.get('transport',{})
+              complete=t.get('complete') is True and t.get('lost_records')==0 and t.get('corrupt_bytes_or_frames')==0
+              result[side]={'status':data.get('status'),'guest_exit':int((root/'guest-exit.txt').read_text()),'qemu_exit':data.get('qemu_exit'),'markers':dict(zip(markers,positions)),'ordered_all':ordered,'bytes_bound':bound,'transport_complete':complete,'error':data.get('error')}
+          Path('result/comparison.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          a,b=result['base'],result['head']
+          # A failed/missing infrastructure or guest run cannot silently count as a successful comparison.
+          assert a['status'] in ('PASS','FAIL') and a['bytes_bound'] and a['transport_complete']
+          assert b['status']=='PASS' and b['guest_exit']==0 and b['ordered_all'] and b['bytes_bound'] and b['transport_complete']
+          # Do not call a successful base a RED. Preserve both raw outcomes for F15.
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r371-r342-single-gic-comparison
+          path: result/
+          retention-days: 14
