@@ -1,0 +1,92 @@
+name: R370 R341 stored handle and scratch DMA host replay
+on:
+  push:
+    branches: ['validation/r370-r341-stored-dma']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  host:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [stored, scratch]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 0b0fa32a8491e2213b3b5228b1f939f3c3a2553b
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and public fixture inputs
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 0b0fa32a8491e2213b3b5228b1f939f3c3a2553b
+          test "$(git rev-parse HEAD^{tree})" = d0acdd5e1a4c9aa0d2fb1a185a05785c3733c844
+          git rev-parse HEAD HEAD^{tree} > ../result/source.txt
+          test "$(git hash-object Cargo.lock)" = e23e5446b475102912580f6b14a995b9c6b3942c
+          test "$(git hash-object crates/kernel-core/Cargo.toml)" = 077b59334841b72db8025ffbfc15527669da93ee
+          test "$(git hash-object crates/kernel-core/src/frame_meta_v0199.rs)" = 863740eeff090f6d414557e83851de51947b40f9
+          test "$(git hash-object crates/kernel-core/src/frame_meta_v0199/dma.rs)" = ce230a237ee299dfb55f8163ac19683c2c54c8db
+          test "$(git hash-object kernel/src/arch/aarch64/scratch_blk.rs)" = bf863ac815805702bc02ab237085f6a712137b41
+          test "$(git hash-object kernel/src/arch/aarch64/production/signed_resident.rs)" = 268fdf253011769e80a1ae0d42e1f94f6b35d81e
+          test "$(git hash-object tests/host/test_chromium_native_vm.py)" = 12315b295f84a0bfef3629abb07e030038c63375
+          test "$(git hash-object tests/host/test_scratch_block_metered.py)" = 48d2de38f0bbe63f091476149ceb81dcb02abd62
+          test "$(git hash-object tests/host/test_scratch_read_pause.py)" = 6e37e9f54ae2bb07061abbca054639a494d6c2f9
+          test "$(git hash-object tests/host/test_scratch_zero_batch.py)" = 0829bee4ff81a3fa85de0a65900b4b05f01d3568
+          test "$(git hash-object tests/host/test_signed_startup_wait.py)" = 8bb918eae83579767fd90dbcb29223468e4089fd
+          sha256sum Cargo.lock crates/kernel-core/Cargo.toml crates/kernel-core/src/frame_meta_v0199.rs crates/kernel-core/src/frame_meta_v0199/dma.rs kernel/src/arch/aarch64/scratch_blk.rs kernel/src/arch/aarch64/production/signed_resident.rs tests/host/test_chromium_native_vm.py tests/host/test_scratch_block_metered.py tests/host/test_scratch_read_pause.py tests/host/test_scratch_zero_batch.py tests/host/test_signed_startup_wait.py > ../result/input.sha256
+          cat > ../result/request.json <<'JSON'
+          {"request_id":"R341-PHYS-PR333-STORED-DMA-01","execution_id":"R370-R341-PUBLIC-SOURCE-REPLAY-01","source_repo":"cyllor/CyxiaOS","base_sha":"e40d14d98e9ec553f2bf319279fca8df53add841","head_sha":"2fb30b45ace81719c05b387bf0e586483e20c58b","checkout_sha":"0b0fa32a8491e2213b3b5228b1f939f3c3a2553b","tree":"d0acdd5e1a4c9aa0d2fb1a185a05785c3733c844","design_commit":"af39191ee6028e7fddd29835e881681ea7e6ca1f","proof_class":"HOST_TEST","status":"REQUESTED_NOT_RUN","exit_code":null,"production_patch":null,"formal_verdict":false,"original_request_bytes":"not supplied; independent public source replay","inputs":{"Cargo.lock":"e23e5446b475102912580f6b14a995b9c6b3942c","crates/kernel-core/Cargo.toml":"077b59334841b72db8025ffbfc15527669da93ee","crates/kernel-core/src/frame_meta_v0199.rs":"863740eeff090f6d414557e83851de51947b40f9","crates/kernel-core/src/frame_meta_v0199/dma.rs":"ce230a237ee299dfb55f8163ac19683c2c54c8db","kernel/src/arch/aarch64/scratch_blk.rs":"bf863ac815805702bc02ab237085f6a712137b41","kernel/src/arch/aarch64/production/signed_resident.rs":"268fdf253011769e80a1ae0d42e1f94f6b35d81e","tests/host/test_chromium_native_vm.py":"12315b295f84a0bfef3629abb07e030038c63375","tests/host/test_scratch_block_metered.py":"48d2de38f0bbe63f091476149ceb81dcb02abd62","tests/host/test_scratch_read_pause.py":"6e37e9f54ae2bb07061abbca054639a494d6c2f9","tests/host/test_scratch_zero_batch.py":"0829bee4ff81a3fa85de0a65900b4b05f01d3568","tests/host/test_signed_startup_wait.py":"8bb918eae83579767fd90dbcb29223468e4089fd"},"commands":{"stored":"cargo test --locked --offline -p cyxia-kernel-core --lib --features v0303-segmented-runtime-trial pending_frame_preserves_every_generation_and_owner_bit -- --nocapture --test-threads=1","scratch":"python3 -B -m unittest -v tests.host.test_scratch_read_pause.ReadPauseTests.test_delayed_empty_polls"},"assertions":["StoredHandle round trip preserves full owner and generation; foreign/stale handle rejected","Boot and ordinary scratch timeout retain/fence obligations; no fabricated ACK/reset proof"]}
+          JSON
+      - name: Prepare pinned toolchain
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          test "$(rustc -Vv | sed -n 's/^host: //p')" = x86_64-unknown-linux-gnu
+          if [ "${{ matrix.case }}" = stored ]; then
+            cargo fetch --locked 2>&1 | tee ../result/fetch.log
+          fi
+      - name: Run independently selected named existing host test
+        run: |
+          set -euo pipefail
+          case "${{ matrix.case }}" in
+            stored) cmd='cargo test --locked --offline -p cyxia-kernel-core --lib --features v0303-segmented-runtime-trial pending_frame_preserves_every_generation_and_owner_bit -- --nocapture --test-threads=1' ;;
+            scratch) cmd='python3 -B -m unittest -v tests.host.test_scratch_read_pause.ReadPauseTests.test_delayed_empty_polls' ;;
+            *) exit 2 ;;
+          esac
+          printf '%s\n' "$cmd" > ../result/command.txt
+          set +e
+          timeout --kill-after=5s 600 bash -c "$cmd" > ../result/probe.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/probe.log
+          sha256sum -c ../result/input.sha256
+          git diff --exit-code
+          test "$rc" = 0
+          case "${{ matrix.case }}" in
+            stored) grep -E 'test .*pending_frame_preserves_every_generation_and_owner_bit .* ok' ../result/probe.log ;;
+            scratch) grep -E 'test_delayed_empty_polls .*ok' ../result/probe.log
+              grep -F 'zero_scan_timeout_keeps_all_pins_without_a_synchronous_reset' ../result/probe.log
+              grep -F 'timed_out_metered_io_seals_before_reset' ../result/probe.log
+              grep -F 'timed_out_flush_never_gains_a_completion_or_a_reset_proof' ../result/probe.log ;;
+          esac
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r370-r341-${{ matrix.case }}
+          path: result/
+          retention-days: 14
