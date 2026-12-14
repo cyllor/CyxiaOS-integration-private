@@ -1,0 +1,96 @@
+name: R377 H04 historical-compatible host replay
+on:
+  push:
+    branches: ['validation/r377-h04-current-pair']
+    paths: ['.github/workflows/r377-h04-current-pair.yml']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  h04-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: r341-base
+            sha: 3ec0b468734c52a8f3b93be48130c4d9c2f649af
+            tree: d1a1417cb79a5a1f046dae23ccf25a51b875f1e4
+          - label: current
+            sha: 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
+            tree: a80c422ea1a51e173544c1c954630ab01a2ce481
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Verify exact source and locked host toolchain
+        env:
+          EXPECTED_SHA: ${{ matrix.sha }}
+          EXPECTED_TREE: ${{ matrix.tree }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test -z "$(git status --porcelain)"
+          test ! -e .cargo/cache.local.toml
+          test "$(git hash-object crates/kernel-core/examples/v0199_h04_model_check.rs)" = 891c956b145cea5ec831f45437df9338081b5907
+          test "$(git hash-object tools/check_v0199_h04_model.py)" = a786990fab606641581c4f0c8d01b95b48d1d925
+          mkdir -p artifacts/h04
+          git rev-parse HEAD HEAD^{tree} > artifacts/h04/source.txt
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -Vv > artifacts/h04/rustc.txt
+          cargo -V > artifacts/h04/cargo.txt
+          sha256sum "$(rustup which rustc)" "$(rustup which cargo)" > artifacts/h04/toolchain.sha256
+          sha256sum Cargo.toml Cargo.lock .cargo/config.toml crates/kernel-core/Cargo.toml crates/kernel-core/examples/v0199_h04_model_check.rs tools/check_v0199_h04_model.py > artifacts/h04/input.sha256
+          cargo fetch --locked
+      - name: Build and execute historical-compatible harness
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/h04-target"
+          cargo tree --locked --offline -p cyxia-kernel-core --no-default-features --target x86_64-unknown-linux-gnu -e features > artifacts/h04/features.txt
+          cargo build --locked --offline -p cyxia-kernel-core --no-default-features --target x86_64-unknown-linux-gnu --example v0199_h04_model_check 2>&1 | tee artifacts/h04/build.log
+          cp "$CARGO_TARGET_DIR/x86_64-unknown-linux-gnu/debug/examples/v0199_h04_model_check" artifacts/h04/harness
+          sha256sum artifacts/h04/harness > artifacts/h04/harness.sha256
+          set +e
+          timeout 20s artifacts/h04/harness > artifacts/h04/observed.tsv 2> artifacts/h04/harness.stderr
+          rc=$?
+          set -e
+          echo "$rc" > artifacts/h04/harness.exit
+          test "$rc" = 0
+          sha256sum artifacts/h04/observed.tsv > artifacts/h04/observed.sha256
+      - name: Check actual trace without formal promotion
+        run: |
+          set -euo pipefail
+          sha256sum -c artifacts/h04/harness.sha256
+          sha256sum -c artifacts/h04/observed.sha256
+          set +e
+          python3 -B tools/check_v0199_h04_model.py --observed artifacts/h04/observed.tsv --harness artifacts/h04/harness --output artifacts/h04/summary.json 2>&1 | tee artifacts/h04/checker.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" > artifacts/h04/checker.exit
+          test "$rc" = 0
+          python3 -B - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          p=Path('artifacts/h04')
+          s=json.loads((p/'summary.json').read_text())
+          assert s['formal_status']=='NOT_RUN'
+          assert s['coverage']['cases']==1872
+          assert s['bounded_check']=='MATCHED'
+          observed=hashlib.sha256((p/'observed.tsv').read_bytes()).hexdigest()
+          historical='1ed917254fa25761299becc7532a4d28119685481fe05c1507422a3a7c3f845f'
+          comparison={'proof_class':'HOST_TEST','formal_status':'NOT_RUN','observed_sha256':observed,'historical_sha256':historical,'same_as_historical':observed==historical}
+          (p/'comparison.json').write_text(json.dumps(comparison,indent=2)+'\n')
+          print(comparison)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h04-${{ matrix.label }}
+          path: artifacts/h04/
+          retention-days: 14
