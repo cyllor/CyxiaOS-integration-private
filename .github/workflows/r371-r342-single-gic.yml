@@ -1,4 +1,4 @@
-name: R371 R342 isolated single-vCPU GIC comparison
+name: R372 R342 explicit isolated single-vCPU GIC comparison
 on:
   push:
     branches: ['validation/r342-single-gic-isolated']
@@ -60,7 +60,7 @@ jobs:
           print(changes)
           PY
           cat > result/request.json <<'JSON'
-          {"request_id":"R342-HAL-GIC-SINGLE-ISOLATED-01","execution_id":"R371-R342-PUBLIC-ISOLATED-PAIR-01","source_repo":"cyllor/CyxiaOS","base_sha":"3ec0b468734c52a8f3b93be48130c4d9c2f649af","base_tree":"d1a1417cb79a5a1f046dae23ccf25a51b875f1e4","head_sha":"601a39564919c7175f5e0227bf8a26111e31df22","head_tree":"2efece4fc0df52a2ed5541a302773731a3347c7c","design_commit":"af39191ee6028e7fddd29835e881681ea7e6ca1f","proof_class":"RUNTIME_QEMU","status":"REQUESTED_NOT_RUN","exit_code":null,"original_request_bytes":"not obtained; independent public-source replay","formal_verdict":false,"qemu_source":"f8ed81651e61d9c2166df6121ce2af0f44f06b3e","config":"AArch64 release selftest, virt-10.2 GICv2 cortex-a53 1 vCPU 256 MiB TCG, 30 seconds"}
+          {"request_id":"R342-HAL-GIC-SINGLE-ISOLATED-01","execution_id":"R372-R342-EXPLICIT-SELFTEST-PAIR-02","source_repo":"cyllor/CyxiaOS","base_sha":"3ec0b468734c52a8f3b93be48130c4d9c2f649af","base_tree":"d1a1417cb79a5a1f046dae23ccf25a51b875f1e4","head_sha":"601a39564919c7175f5e0227bf8a26111e31df22","head_tree":"2efece4fc0df52a2ed5541a302773731a3347c7c","design_commit":"af39191ee6028e7fddd29835e881681ea7e6ca1f","proof_class":"RUNTIME_QEMU","status":"REQUESTED_NOT_RUN","exit_code":null,"original_request_bytes":"not obtained; independent public-source replay","formal_verdict":false,"qemu_source":"f8ed81651e61d9c2166df6121ce2af0f44f06b3e","config":"AArch64 release --no-default-features --features selftest, virt-10.2 GICv2 cortex-a53 1 vCPU 256 MiB TCG, 30 seconds; previous run 49223911322 failed CPU count before GIC"}
           JSON
       - name: Prepare locked Rust toolchain and one stock pinned QEMU for both sides
         run: |
@@ -93,9 +93,48 @@ jobs:
               cd "$side"
               out="$GITHUB_WORKSPACE/result/$side"
               python3 -B tools/doctor.py > "$out/doctor.json"
-              printf '%s\n' 'python3 -B tools/build.py --arch aarch64 --profile release' > "$out/build-command.txt"
+              printf '%s\n' 'cargo +1.95.0 build --locked --offline -p cyxia-kernel --bin cyxia-kernel --target aarch64-unknown-none-softfloat --release --no-default-features --features selftest --message-format=json-render-diagnostics' > "$out/build-command.txt"
               set +e
-              python3 -B tools/build.py --arch aarch64 --profile release > "$out/elf-path.txt" 2> "$out/build-stderr.log"
+              python3 -B - "$out" > "$out/elf-path.txt" 2> "$out/build-stderr.log" <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path('tools').resolve()))
+          from doctor import ROOT, RUST_BIN, TARGET, env, inspect
+          from check_elf import inspect_elf
+          import cdcf_dpt
+          out = Path(sys.argv[1]).resolve()
+          assert inspect()['ready'], 'pinned environment mismatch'
+          environment = env()
+          common = [str(RUST_BIN / 'cargo'), '--offline', '--locked']
+          # Preserve actual feature resolution and compiler messages, not an assumed profile.
+          tree = [str(RUST_BIN / 'cargo'), 'tree', '--locked', '--offline',
+                  '-p', 'cyxia-kernel', '--target', TARGET, '--no-default-features',
+                  '--features', 'selftest', '--edges', 'normal,build', '--prefix', 'none',
+                  '--format', '{p} [{f}]']
+          with (out / 'feature-tree.txt').open('wb') as log:
+              subprocess.run(tree, cwd=ROOT, env=environment, stdout=log, check=True, timeout=180)
+          args = [str(RUST_BIN / 'cargo'), 'build', '--offline', '--locked',
+                  '-p', 'cyxia-kernel', '--bin', 'cyxia-kernel', '--target', TARGET,
+                  '--release', '--no-default-features', '--features', 'selftest',
+                  '--message-format=json-render-diagnostics']
+          messages = out / 'cargo.jsonl'
+          with messages.open('wb') as log:
+              subprocess.run(args, cwd=ROOT, env=environment, stdout=log, check=True, timeout=180)
+          rows = [json.loads(line) for line in messages.read_text().splitlines()]
+          kernel = [row for row in rows if row.get('reason') == 'compiler-artifact'
+                    and row.get('target', {}).get('name') == 'cyxia-kernel'
+                    and 'bin' in row['target'].get('kind', [])]
+          assert len(kernel) == 1, 'missing or ambiguous kernel artifact'
+          features = set(kernel[0]['features'])
+          assert features == {'selftest', 'legacy-desktop'}, features
+          (out / 'kernel-features.json').write_text(json.dumps(sorted(features)))
+          p = ROOT / environment.get('CARGO_TARGET_DIR', 'target') / TARGET / 'release' / 'cyxia-kernel'
+          raw = p.read_bytes()
+          inspect_elf(raw)
+          receipt = cdcf_dpt.package_receipt(raw, ROOT, cdcf_dpt.compiler(str(RUST_BIN / 'rustc')), messages)
+          cdcf_dpt.write_receipt(p.with_suffix('.cdcf.json'), receipt)
+          print(p)
+          PY
               build_rc=$?
               set -e
               printf '%s\n' "$build_rc" > "$out/build-exit.txt"
@@ -137,7 +176,7 @@ jobs:
           python3 -B - <<'PY'
           import hashlib,json
           from pathlib import Path
-          markers='BOOT_ENTRY PLATFORM_OK PAGE_SELFTEST_OK HIGH_VA_OK IDENTITY_UNMAPPED WX_SELFTEST_OK MMU_TIMER_OK IRQ_SELFTEST_OK'.split()
+          markers='BOOT_ENTRY PLATFORM_OK HIGH_VA_OK IDENTITY_UNMAPPED WX_SELFTEST_OK PAGE_SELFTEST_OK MMU_TIMER_OK IRQ_SELFTEST_OK'.split()
           result={}
           for side in ('base','head'):
               root=Path('result')/side
@@ -166,6 +205,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r371-r342-single-gic-comparison
+          name: r372-r342-explicit-selftest-comparison
           path: result/
           retention-days: 14
