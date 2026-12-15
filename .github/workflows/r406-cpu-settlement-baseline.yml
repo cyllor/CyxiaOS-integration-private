@@ -1,0 +1,110 @@
+name: R406 CPU settlement baseline
+on:
+  push:
+    branches: ['validation/r406-cpu-settlement-baseline']
+    paths: ['.github/workflows/r406-cpu-settlement-baseline.yml']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  settlement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 69810fae33640ec04c6ad1330f00e62e21223606
+          path: src
+          persist-credentials: false
+      - name: Bind source and direct inputs
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 69810fae33640ec04c6ad1330f00e62e21223606
+          test "$(git rev-parse 'HEAD^{tree}')" = a4bcfac44e7d6c68da70810235d92aa710aba9d4
+          test "$(git -C ../handoff rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}' | tee ../result/source.txt
+          git -C ../handoff rev-parse HEAD 'HEAD^{tree}' | tee ../result/handoff.txt
+          cat > ../result/request.json <<'JSON'
+          {
+            "kind": "independent public source diagnostic; no production patch; not complete transitive closure",
+            "request": "R404-CPU-SETTLEMENT-BASELINE-HOST-01",
+            "package": "V303-20261215-CPU-01",
+            "base": "08d316fe4f97582c154111b6b0e3a326ebe9c364",
+            "base_tree": "dcff63a26f620c6cc25598c7d242b65374c817b8",
+            "checkout": "69810fae33640ec04c6ad1330f00e62e21223606",
+            "tree": "a4bcfac44e7d6c68da70810235d92aa710aba9d4",
+            "design_source_set_sha256": "3235af6b3353ed97b069a379d5457236247e6964cbc3697367a5a889b3cd72c1",
+            "inputs": {
+              "tests/host/test_signed_scheduler_settlement.py": "ac7436e0bf1577a5a240cda9dd1224e4dae38ea4",
+              "tests/host/native_scheduler_settlement_harness.rs.in": "f9b11b01db99e77defba36dfdb900834a2524482",
+              "kernel/src/arch/aarch64/production/signed_business.rs": "4bd03e09cbb47abd7143518a953f270fb7d8afb0",
+              "kernel/src/arch/aarch64/production/signed_business/settlement.rs": "aed4c2bb5696840e10ce66332f3e18da6212748e",
+              "kernel/src/arch/aarch64/production/signed_business/settlement/mailbox.rs": "149b74d96d6d680d33fb6295e83ce9499d60ce00",
+              "crates/kernel-core/src/control_plane/dispatch.rs": "5ca963144b41fe741c31685b8532a3d19efb44b3",
+              "crates/kernel-core/src/v0302/time.rs": "c9b9576a4201b9bf857571fc9446b9308813d3b7",
+              "Cargo.lock": "ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134",
+              "crates/prototype/src/domains/tasks.rs": "62bf58d382b5fa300c5c5383b4b477422ce06b4e",
+              "crates/prototype/src/domains/tasks/scheduler.rs": "0068c27b4602657896afbbfe2b000932ba963c66",
+              "crates/prototype/src/domains/tasks/scheduler/realtime.rs": "3390da0cc94040e3e6cc8cddc9aef436de75ffaa",
+              "crates/prototype/src/domains/tasks/scheduler/observation.rs": "42239019f4e9102396504a37470471a96ca50a3f",
+              "crates/prototype/src/domains/tasks/scheduler/telemetry.rs": "90073986c78c585ec64165e2b1858bfdf32f3bb7",
+              "crates/prototype/src/domains/types.rs": "82017a1823cf8390bfb9c0805d252660c708bff4",
+              "crates/contracts/src/realtime.rs": "2b20707c5f170148451aff544bea3ab6cd57d98c",
+              "crates/contracts/src/resource.rs": "bf606638d1bf5ab5582201eb8a71c5b00cffa96c",
+              "tests/host/test_native_arena_recovery.py": "3fcddf5ca5f391526b61aa8b35f3069253aa1a82",
+              "tests/host/test_chromium_native_vm.py": "2647662bb4866cc06b96cc86ca6bb697e0aafb25",
+              "crates/kernel-core/src/control_plane/role_budget_v0199.rs": "561b92fb35348184908329886f4e3bf9d683440b",
+              "tests/host/test_signed_recovery_admission.py": "df9b42512d51c233c12657b77c1a7d48c9ef2067",
+              "kernel/src/arch/aarch64/production/signed_resident.rs": "e9380650e69c0550ab38f9d977e1615abefd1b49",
+              "kernel/src/arch/aarch64/production/signed_business/file_owner.rs": "1b6c96e8318b488ec0cfd7c8e57f532e98d32bd8",
+              "tests/host/test_signed_startup_wait.py": "c47743945d0695c0ea20b4a20cc42ce2187abe99",
+              "crates/kernel-core/src/control_plane/role_manifest_v0199.rs": "eaf16273c0091d5fe66511fdbd0f925a4e9333b4",
+              "crates/kernel-core/src/control_plane/mod.rs": "e45fcc4d84e9c08d2189c2e48bc6b4619a33eb6b"
+            },
+            "command": "PYTHONPATH=tools:tests/host:. RUSTC=rustc python3 -B -m unittest -v tests.host.test_signed_scheduler_settlement"
+          }
+          JSON
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          req=json.loads(pathlib.Path('../result/request.json').read_text())
+          result={}
+          for p,expected in req['inputs'].items():
+              b=pathlib.Path(p).read_bytes()
+              actual=subprocess.check_output(['git','hash-object',p],text=True).strip()
+              assert actual == expected, (p,expected,actual)
+              result[p]={'git_blob':actual,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+          pathlib.Path('../result/inputs.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          python3 -V | tee ../result/python.txt
+      - name: Execute original settlement and polling harness
+        working-directory: src
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'PYTHONPATH=tools:tests/host:. RUSTC=rustc python3 -B -m unittest -v tests.host.test_signed_scheduler_settlement' > ../result/command.txt
+          set +e
+          timeout --kill-after=5s 720 env PYTHONPATH=tools:tests/host:. RUSTC=rustc python3 -B -m unittest -v tests.host.test_signed_scheduler_settlement > ../result/host.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/host.log
+          git diff --exit-code
+          if [ "$rc" = 0 ]; then grep -Eq '^Ran [1-9][0-9]* tests? in ' ../result/host.log; fi
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r406-cpu-settlement-baseline
+          path: result/
+          retention-days: 14
