@@ -16,12 +16,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: r341-base
-            sha: 3ec0b468734c52a8f3b93be48130c4d9c2f649af
-            tree: d1a1417cb79a5a1f046dae23ccf25a51b875f1e4
+          - label: historical-r226
+            sha: 6c3899fc0e9536d385507f19fbfa556a02b74888
+            tree: 04ede22f0c69dce07ea69b1fbb858858ecb50cd1
           - label: current
-            sha: 4cbf7c5a946ab036a4cd0b1545e7dace2f9e500d
-            tree: a80c422ea1a51e173544c1c954630ab01a2ce481
+            sha: c232cf58ca5e49bc6fffbd2d3b2033a675de8a64
+            tree: 432341d1a4aa73bbdc20ebc65b6a192dec8c2225
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
