@@ -1,0 +1,144 @@
+name: R405 isolated OPTIONAL zero-commitment guard
+on:
+  push:
+    branches: ['validation/r405-direct-host']
+    paths: ['.github/workflows/r405-optional-isolated.yml']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 69810fae33640ec04c6ad1330f00e62e21223606
+          path: src
+          persist-credentials: false
+      - name: Verify source and original red fixture; prepare isolated patch
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 69810fae33640ec04c6ad1330f00e62e21223606
+          test "$(git rev-parse 'HEAD^{tree}')" = a4bcfac44e7d6c68da70810235d92aa710aba9d4
+          test "$(git -C ../handoff rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}' | tee ../result/source.txt
+          git -C ../handoff rev-parse HEAD 'HEAD^{tree}' | tee ../result/handoff.txt
+          test "$(git hash-object crates/prototype/src/domains/maintenance.rs)" = 40b3612e29b8944ce26c2fbca3cf7a248817bbab
+          test "$(git hash-object crates/prototype/tests/domain_maintenance.rs)" = f4bbe499dadf9fd3fcabcc88146dcf00047e6b81
+          test "$(git hash-object Cargo.lock)" = ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134
+          cat > ../result/r404-original.rs <<'RS'
+          
+          fn r404_frozen_zero_commitment() -> (BackgroundBudgets, OptionalStatus, u64) {
+              let mut b = BackgroundBudgets::new();
+              let snapshot = WINDOW_NS / 2;
+              let expiry = snapshot + POLICY_NS;
+              b.register(key(), 400, 0, 0).unwrap();
+              b.install(key(), 400, PolicyStamp::new(1, snapshot, snapshot).unwrap(), snapshot).unwrap();
+              let d = b.reserve(key(), 20_000_000, expiry - 40_000_000).unwrap();
+              b.complete(d, 20_000_000, expiry - 10_000_000).unwrap();
+              let before = b.current_status(key(), expiry).unwrap();
+              assert!(before.freeze_admission);
+              assert_eq!(before.committed_milli, 0);
+              assert_eq!(before.spent_ns, 20_000_000);
+              assert_eq!(before.reserved_ns, 0);
+              (b, before, expiry)
+          }
+          #[test]
+          fn r404_frozen_zero_commitment_rejects_fresh_optional_debit() {
+              let (mut b, before, expiry) = r404_frozen_zero_commitment();
+              let result = b.reserve(key(), 1, expiry);
+              println!("before={before:?}; reserve={result:?}; after={:?}", b.status(key()));
+              assert!(result.is_err(), "fresh OPTIONAL debit must be denied during frozen admission with zero commitment");
+          }
+          #[test]
+          fn r404_frozen_zero_commitment_preserves_accounting() {
+              let (mut b, before, expiry) = r404_frozen_zero_commitment();
+              let result = b.reserve(key(), 1, expiry);
+              println!("before={before:?}; reserve={result:?}; after={:?}", b.status(key()));
+              assert_eq!(b.status(key()).unwrap(), before, "denial must preserve spent/reserved/commitment");
+          }
+          RS
+          test "$(git hash-object ../result/r404-original.rs)" = 8eb3cac72be9503ec85b64d9bef6796dc7f78b20
+          cat > ../result/r405-controls.rs <<'RS'
+          
+          #[test]
+          fn r405_unfrozen_zero_commitment_can_reserve_unused_supply() {
+              let mut b = BackgroundBudgets::new();
+              b.register(key(), 100, 0, 0).unwrap();
+              let debit = b.reserve(key(), 1, 0).unwrap();
+              b.complete(debit, 1, 1).unwrap();
+              assert_eq!(b.status(key()).unwrap().spent_ns, 1);
+          }
+          #[test]
+          fn r405_frozen_zero_commitment_keeps_old_debit_and_reopens_on_legal_fallback() {
+              let mut b = BackgroundBudgets::new();
+              let snapshot = WINDOW_NS / 2;
+              let expiry = snapshot + POLICY_NS;
+              b.register(key(), 400, 0, 0).unwrap();
+              b.install(key(), 400, PolicyStamp::new(1, snapshot, snapshot).unwrap(), snapshot).unwrap();
+              let old = b.reserve(key(), 20_000_000, expiry - 40_000_000).unwrap();
+              let before = b.current_status(key(), expiry).unwrap();
+              assert!(before.freeze_admission);
+              assert_eq!(before.reserved_ns, 20_000_000);
+              assert_eq!(b.reserve(key(), 1, expiry), Err(Error::Busy));
+              assert_eq!(b.status(key()).unwrap(), before);
+              b.complete(old, 5_000_000, expiry + 1).unwrap();
+              let after = b.current_status(key(), expiry + 1).unwrap();
+              assert!(!after.freeze_admission);
+              assert_eq!(after.budget_milli, 100);
+              assert_eq!(after.spent_ns, 5_000_000);
+              assert_eq!(after.reserved_ns, 0);
+              assert_eq!(b.complete(old, 0, expiry + 1), Err(Error::Stale));
+              assert!(b.reserve(key(), 1, expiry + 1).is_ok());
+          }
+          RS
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('crates/prototype/src/domains/maintenance.rs')
+          source=p.read_text()
+          start=source.index('    pub fn reserve(')
+          end=source.index('    pub fn complete(',start)
+          section=source[start:end]
+          old='        if g.status.overrun {\n            return Err(Error::Budget);\n        }\n'
+          assert section.count(old)==1
+          new=old+'        if g.status.freeze_admission && g.status.committed_milli == 0 {\n            return Err(Error::Busy);\n        }\n'
+          p.write_text(source[:start]+section.replace(old,new,1)+source[end:])
+          PY
+          cat ../result/r404-original.rs ../result/r405-controls.rs >> crates/prototype/tests/domain_maintenance.rs
+          git diff --check
+          git diff -- crates/prototype/src/domains/maintenance.rs > ../result/isolated-production.patch
+          git diff -- crates/prototype/tests/domain_maintenance.rs > ../result/tests.patch
+          test "$(git diff --name-only | sort)" = "$(printf '%s\n' crates/prototype/src/domains/maintenance.rs crates/prototype/tests/domain_maintenance.rs | sort)"
+          sha256sum ../result/*.rs ../result/*.patch | tee ../result/digests.txt
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked
+      - name: Run all original and new behavior tests
+        working-directory: src
+        run: |
+          set -euo pipefail
+          set +e
+          timeout --kill-after=5s 720 cargo test --locked --offline -p cyxia-prototype --test domain_maintenance -- --nocapture > ../result/host.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/host.log
+          test "$rc" = 0
+          grep -Fq 'test result: ok. 24 passed; 0 failed; 0 ignored;' ../result/host.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r405-optional-isolated
+          path: result/
+          retention-days: 14
