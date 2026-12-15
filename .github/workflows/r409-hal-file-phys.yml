@@ -1,0 +1,273 @@
+name: R409 public exact follow-up validation
+on:
+  push:
+    branches: ['validation/r409-hal-file-phys']
+    paths: ['.github/workflows/r409-hal-file-phys.yml']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  hal-feature:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 8e54232bc2599b16a74abcdc23cad0d618a9dbd1
+          path: src
+          persist-credentials: false
+      - name: Bind public source and toolchain
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 8e54232bc2599b16a74abcdc23cad0d618a9dbd1
+          test "$(git rev-parse 'HEAD^{tree}')" = 08d21cb2f95b2ca2306391d5a973f1b555309e16
+          git rev-parse HEAD 'HEAD^{tree}' > ../result/source.txt
+          git ls-tree -r HEAD > ../result/source-tree.tsv
+          test "$(git hash-object 'crates/arch-x86_64/src/kernel_space.rs')" = 'd2f9a1880598d4f5ac3030d4ec3055d45ed457af'
+          printf '%s\t%s\n' 'crates/arch-x86_64/src/kernel_space.rs' 'd2f9a1880598d4f5ac3030d4ec3055d45ed457af' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/x86_64/runtime.rs')" = '01d29ec528777b004473218e883af2cb7ec17239'
+          printf '%s\t%s\n' 'kernel/src/arch/x86_64/runtime.rs' '01d29ec528777b004473218e883af2cb7ec17239' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/platform-pc/Cargo.toml')" = '16fb2c242bdb8dba6727e374ad55a986ab9bca09'
+          printf '%s\t%s\n' 'crates/platform-pc/Cargo.toml' '16fb2c242bdb8dba6727e374ad55a986ab9bca09' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/arch-x86_64/src/space.rs')" = 'dc72ff3399a9f1822d8d51c8ee04b4376076c7d3'
+          printf '%s\t%s\n' 'crates/arch-x86_64/src/space.rs' 'dc72ff3399a9f1822d8d51c8ee04b4376076c7d3' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/platform-pc/src/boot.rs')" = 'ed346bdf3b0df90491d71d86d6c422518e18a664'
+          printf '%s\t%s\n' 'crates/platform-pc/src/boot.rs' 'ed346bdf3b0df90491d71d86d6c422518e18a664' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/platform-pc/src/acpi.rs')" = 'b3341c06c77eeb00c6a19c2402cb0a2d98458c9c'
+          printf '%s\t%s\n' 'crates/platform-pc/src/acpi.rs' 'b3341c06c77eeb00c6a19c2402cb0a2d98458c9c' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/arch-x86_64/Cargo.toml')" = 'b809fb092a72e20bc6395d11234ac7e623b3b51b'
+          printf '%s\t%s\n' 'crates/arch-x86_64/Cargo.toml' 'b809fb092a72e20bc6395d11234ac7e623b3b51b' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/Cargo.toml')" = '46a8931a837d6131286c85f1b3c777a1103cb0b2'
+          printf '%s\t%s\n' 'kernel/Cargo.toml' '46a8931a837d6131286c85f1b3c777a1103cb0b2' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'Cargo.lock')" = 'ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134'
+          printf '%s\t%s\n' 'Cargo.lock' 'ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'Cargo.toml')" = '3bef95586d8753d4952f301e914303da340c656f'
+          printf '%s\t%s\n' 'Cargo.toml' '3bef95586d8753d4952f301e914303da340c656f' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'rust-toolchain.toml')" = '0033a086b3aa41cd7595065d81465bb2db8ade62'
+          printf '%s\t%s\n' 'rust-toolchain.toml' '0033a086b3aa41cd7595065d81465bb2db8ade62' >> ../result/input-blobs.tsv
+          test "$(git hash-object '.cargo/config.toml')" = '31143f83c710991faff64a020a5eef801ef55851'
+          printf '%s\t%s\n' '.cargo/config.toml' '31143f83c710991faff64a020a5eef801ef55851' >> ../result/input-blobs.tsv
+          printf '%s\n' 'R403-HAL-X86-CARGO-CLOSURE-01 supplement' > ../result/request.txt
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          rustc -Vv > ../result/rustc.txt
+          cargo -V > ../result/cargo.txt
+          sha256sum "$(rustup which rustc)" "$(rustup which cargo)" > ../result/toolchain.sha256
+          sha256sum Cargo.lock > ../result/lock.sha256
+          cargo fetch --locked > ../result/fetch.log 2>&1
+      - name: Execute requested check, preserve original exit code
+        working-directory: src
+        run: |
+          set -euo pipefail
+          cat > ../result/command.sh <<'CYX'
+          cargo tree --locked --offline -p cyxia-kernel --target x86_64-unknown-none --no-default-features --features os-runtime,graphics -e features -i cyxia-arch-x86_64
+          CYX
+          set +e
+          bash -e ../result/command.sh > ../result/command.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/command.log
+          git diff --exit-code
+          sha256sum -c ../result/lock.sha256
+          test "$rc" -eq 0
+          grep -F 'cyxia-arch-x86_64 feature "runtime"' ../result/command.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r409-hal-feature-evidence
+          path: result/
+          retention-days: 14
+  file-transaction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 8e54232bc2599b16a74abcdc23cad0d618a9dbd1
+          path: src
+          persist-credentials: false
+      - name: Bind public source and toolchain
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 8e54232bc2599b16a74abcdc23cad0d618a9dbd1
+          test "$(git rev-parse 'HEAD^{tree}')" = 08d21cb2f95b2ca2306391d5a973f1b555309e16
+          git rev-parse HEAD 'HEAD^{tree}' > ../result/source.txt
+          git ls-tree -r HEAD > ../result/source-tree.tsv
+          test "$(git hash-object 'tests/host/test_signed_runtime_recovery.py')" = 'aa325aaf535988e00f68dfce0d546c3153237cfd'
+          printf '%s\t%s\n' 'tests/host/test_signed_runtime_recovery.py' 'aa325aaf535988e00f68dfce0d546c3153237cfd' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/security/recovery_v1/resident.rs')" = 'd348249618613f1df4499eaf9ea01d6e09bccc99'
+          printf '%s\t%s\n' 'crates/kernel-core/src/security/recovery_v1/resident.rs' 'd348249618613f1df4499eaf9ea01d6e09bccc99' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/tests/file_transactions_v1.rs')" = '66fe13fa70b1705d8dd6069aad4865ff1e1235fd'
+          printf '%s\t%s\n' 'crates/kernel-core/tests/file_transactions_v1.rs' '66fe13fa70b1705d8dd6069aad4865ff1e1235fd' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/security/recovery_v1.rs')" = 'ae3d65e4802299338cc212e85bb4f9b624c07303'
+          printf '%s\t%s\n' 'crates/kernel-core/src/security/recovery_v1.rs' 'ae3d65e4802299338cc212e85bb4f9b624c07303' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/recovery.rs')" = '305495627e588df77d61b7d27da501ce0dcc99e7'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/recovery.rs' '305495627e588df77d61b7d27da501ce0dcc99e7' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/signed_resident.rs')" = 'e9380650e69c0550ab38f9d977e1615abefd1b49'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/signed_resident.rs' 'e9380650e69c0550ab38f9d977e1615abefd1b49' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'Cargo.lock')" = 'ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134'
+          printf '%s\t%s\n' 'Cargo.lock' 'ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tests/host/test_signed_recovery_admission.py')" = 'df9b42512d51c233c12657b77c1a7d48c9ef2067'
+          printf '%s\t%s\n' 'tests/host/test_signed_recovery_admission.py' 'df9b42512d51c233c12657b77c1a7d48c9ef2067' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tests/host/test_signed_startup_wait.py')" = 'c47743945d0695c0ea20b4a20cc42ce2187abe99'
+          printf '%s\t%s\n' 'tests/host/test_signed_startup_wait.py' 'c47743945d0695c0ea20b4a20cc42ce2187abe99' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/scratch_blk.rs')" = '41dfd08e374d31706ed1b7a5b0c47d9a474f33a4'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/scratch_blk.rs' '41dfd08e374d31706ed1b7a5b0c47d9a474f33a4' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/control_plane/role_budget_v0199.rs')" = '561b92fb35348184908329886f4e3bf9d683440b'
+          printf '%s\t%s\n' 'crates/kernel-core/src/control_plane/role_budget_v0199.rs' '561b92fb35348184908329886f4e3bf9d683440b' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/security/epoch_redo_v0199.rs')" = '5eabf1856f165e932cc28cb691a83f16dc41379d'
+          printf '%s\t%s\n' 'crates/kernel-core/src/security/epoch_redo_v0199.rs' '5eabf1856f165e932cc28cb691a83f16dc41379d' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/security/file_mount_v1.rs')" = '9512fce93149f7a347ceab7172fe4f68333f2409'
+          printf '%s\t%s\n' 'crates/kernel-core/src/security/file_mount_v1.rs' '9512fce93149f7a347ceab7172fe4f68333f2409' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/Cargo.toml')" = '10f36ea7e6f834d7400b11ea77e98d4f06b3b9d7'
+          printf '%s\t%s\n' 'crates/kernel-core/Cargo.toml' '10f36ea7e6f834d7400b11ea77e98d4f06b3b9d7' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/contracts/src/resource.rs')" = 'bf606638d1bf5ab5582201eb8a71c5b00cffa96c'
+          printf '%s\t%s\n' 'crates/contracts/src/resource.rs' 'bf606638d1bf5ab5582201eb8a71c5b00cffa96c' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/control_plane/mod.rs')" = 'e45fcc4d84e9c08d2189c2e48bc6b4619a33eb6b'
+          printf '%s\t%s\n' 'crates/kernel-core/src/control_plane/mod.rs' 'e45fcc4d84e9c08d2189c2e48bc6b4619a33eb6b' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/control_plane/role_manifest_v0199.rs')" = 'eaf16273c0091d5fe66511fdbd0f925a4e9333b4'
+          printf '%s\t%s\n' 'crates/kernel-core/src/control_plane/role_manifest_v0199.rs' 'eaf16273c0091d5fe66511fdbd0f925a4e9333b4' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tests/fixtures/v020-signed-scratch/config.bin')" = '319866299635ec9748e18533e877aeec815513bb'
+          printf '%s\t%s\n' 'tests/fixtures/v020-signed-scratch/config.bin' '319866299635ec9748e18533e877aeec815513bb' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'Cargo.toml')" = '3bef95586d8753d4952f301e914303da340c656f'
+          printf '%s\t%s\n' 'Cargo.toml' '3bef95586d8753d4952f301e914303da340c656f' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'rust-toolchain.toml')" = '0033a086b3aa41cd7595065d81465bb2db8ade62'
+          printf '%s\t%s\n' 'rust-toolchain.toml' '0033a086b3aa41cd7595065d81465bb2db8ade62' >> ../result/input-blobs.tsv
+          test "$(git hash-object '.cargo/config.toml')" = '31143f83c710991faff64a020a5eef801ef55851'
+          printf '%s\t%s\n' '.cargo/config.toml' '31143f83c710991faff64a020a5eef801ef55851' >> ../result/input-blobs.tsv
+          printf '%s\n' 'R401-FILE-EXACT-HOST-01 transaction command' > ../result/request.txt
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          rustc -Vv > ../result/rustc.txt
+          cargo -V > ../result/cargo.txt
+          sha256sum "$(rustup which rustc)" "$(rustup which cargo)" > ../result/toolchain.sha256
+          sha256sum Cargo.lock > ../result/lock.sha256
+          cargo fetch --locked > ../result/fetch.log 2>&1
+      - name: Execute requested check, preserve original exit code
+        working-directory: src
+        run: |
+          set -euo pipefail
+          cat > ../result/command.sh <<'CYX'
+          cargo test --locked --offline -p cyxia-kernel-core --test file_transactions_v1
+          CYX
+          set +e
+          bash -e ../result/command.sh > ../result/command.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/command.log
+          git diff --exit-code
+          sha256sum -c ../result/lock.sha256
+          test "$rc" -eq 0
+          true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r409-file-transaction-evidence
+          path: result/
+          retention-days: 14
+  phys-postadmission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 8e54232bc2599b16a74abcdc23cad0d618a9dbd1
+          path: src
+          persist-credentials: false
+      - name: Bind public source and toolchain
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 8e54232bc2599b16a74abcdc23cad0d618a9dbd1
+          test "$(git rev-parse 'HEAD^{tree}')" = 08d21cb2f95b2ca2306391d5a973f1b555309e16
+          git rev-parse HEAD 'HEAD^{tree}' > ../result/source.txt
+          git ls-tree -r HEAD > ../result/source-tree.tsv
+          test "$(git hash-object 'tests/host/test_unmap_preflight_observation.py')" = 'c1f602043cafa35fd0f5b421827bdacba79884b7'
+          printf '%s\t%s\n' 'tests/host/test_unmap_preflight_observation.py' 'c1f602043cafa35fd0f5b421827bdacba79884b7' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/signed_business/task_vm.rs')" = '79158957da391971405e1b74a5148c08a5691b14'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/signed_business/task_vm.rs' '79158957da391971405e1b74a5148c08a5691b14' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/security/memory/asid_retirement.rs')" = 'e9e84396b55b100d3526303336f8ea322cd2cd88'
+          printf '%s\t%s\n' 'crates/kernel-core/src/security/memory/asid_retirement.rs' 'e9e84396b55b100d3526303336f8ea322cd2cd88' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/security/memory/transitions.rs')" = '6e6564f7f4fcf3fa4d2d01ec477dab322953a203'
+          printf '%s\t%s\n' 'crates/kernel-core/src/security/memory/transitions.rs' '6e6564f7f4fcf3fa4d2d01ec477dab322953a203' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/security/memory/mapped_backing.rs')" = '24906b03ab9ca3395cf32f84a211e0b35cdb5032'
+          printf '%s\t%s\n' 'crates/kernel-core/src/security/memory/mapped_backing.rs' '24906b03ab9ca3395cf32f84a211e0b35cdb5032' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tests/host/test_native_arena_retired.py')" = '2bd93d7b4541d31db18d96b1256bf4804828c417'
+          printf '%s\t%s\n' 'tests/host/test_native_arena_retired.py' '2bd93d7b4541d31db18d96b1256bf4804828c417' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime/arena.rs')" = '09e28741d7dc218309a5fb07d7d7384b4952b8d6'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime/arena.rs' '09e28741d7dc218309a5fb07d7d7384b4952b8d6' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime.rs')" = 'f786a5403faa74f2dde7823ae2ed473f7e9c0e6d'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime.rs' 'f786a5403faa74f2dde7823ae2ed473f7e9c0e6d' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/signed_business/task_services/parallel.rs')" = '163865b22bf9d2c020b59bb68f3a95aab415b8fd'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/signed_business/task_services/parallel.rs' '163865b22bf9d2c020b59bb68f3a95aab415b8fd' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/signed_business/task_vm/pool.rs')" = '4dfbee6c9b9f2d45c625ba223911a032a3e2a80d'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/signed_business/task_vm/pool.rs' '4dfbee6c9b9f2d45c625ba223911a032a3e2a80d' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tests/host/test_chromium_native_vm.py')" = '2647662bb4866cc06b96cc86ca6bb697e0aafb25'
+          printf '%s\t%s\n' 'tests/host/test_chromium_native_vm.py' '2647662bb4866cc06b96cc86ca6bb697e0aafb25' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tests/host/test_native_dynamic_sdk_fixture.py')" = '47f4ad69f68de17bd4429fd82fee7de2fe967a0e'
+          printf '%s\t%s\n' 'tests/host/test_native_dynamic_sdk_fixture.py' '47f4ad69f68de17bd4429fd82fee7de2fe967a0e' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tools/doctor.py')" = '5fd55e8d5a0ee81d607979aac9c9a2ce9a47e936'
+          printf '%s\t%s\n' 'tools/doctor.py' '5fd55e8d5a0ee81d607979aac9c9a2ce9a47e936' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tools/native_dynamic_sdk_fixture.py')" = 'beb82c6f0cbb54935692fada2fd43eec52a6dac9'
+          printf '%s\t%s\n' 'tools/native_dynamic_sdk_fixture.py' 'beb82c6f0cbb54935692fada2fd43eec52a6dac9' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tools/v0303_linux_process_fixture.py')" = '05a5e57d4506e5232c658fddede424b8a2168bfe'
+          printf '%s\t%s\n' 'tools/v0303_linux_process_fixture.py' '05a5e57d4506e5232c658fddede424b8a2168bfe' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/signed_business.rs')" = '4bd03e09cbb47abd7143518a953f270fb7d8afb0'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/signed_business.rs' '4bd03e09cbb47abd7143518a953f270fb7d8afb0' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/control_plane/control_rpc_v1.rs')" = '0f4fbc3a857478e2d26d3bdff20e9389016de675'
+          printf '%s\t%s\n' 'crates/kernel-core/src/control_plane/control_rpc_v1.rs' '0f4fbc3a857478e2d26d3bdff20e9389016de675' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'Cargo.toml')" = '3bef95586d8753d4952f301e914303da340c656f'
+          printf '%s\t%s\n' 'Cargo.toml' '3bef95586d8753d4952f301e914303da340c656f' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'rust-toolchain.toml')" = '0033a086b3aa41cd7595065d81465bb2db8ade62'
+          printf '%s\t%s\n' 'rust-toolchain.toml' '0033a086b3aa41cd7595065d81465bb2db8ade62' >> ../result/input-blobs.tsv
+          test "$(git hash-object '.cargo/config.toml')" = '31143f83c710991faff64a020a5eef801ef55851'
+          printf '%s\t%s\n' '.cargo/config.toml' '31143f83c710991faff64a020a5eef801ef55851' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'tests/host/chromium_native_vm_harness.rs.in')" = '2a42045cd818147da0820d9a7477febb83abfeba'
+          printf '%s\t%s\n' 'tests/host/chromium_native_vm_harness.rs.in' '2a42045cd818147da0820d9a7477febb83abfeba' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/signed_business/task_services.rs')" = '662989fa23a519878f0ea2f53010c3c1fa8b9df9'
+          printf '%s\t%s\n' 'kernel/src/arch/aarch64/production/signed_business/task_services.rs' '662989fa23a519878f0ea2f53010c3c1fa8b9df9' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/security/memory/virtual_ranges.rs')" = 'ca2dfb87d171bbe96578660097624643346aa56b'
+          printf '%s\t%s\n' 'crates/kernel-core/src/security/memory/virtual_ranges.rs' 'ca2dfb87d171bbe96578660097624643346aa56b' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/frame_meta_v0199.rs')" = 'cc2aea2f817aabd874c3f434f5046d9a0cbbb4a9'
+          printf '%s\t%s\n' 'crates/kernel-core/src/frame_meta_v0199.rs' 'cc2aea2f817aabd874c3f434f5046d9a0cbbb4a9' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/kernel-core/src/control_plane/pie_image_v0199/placement.rs')" = '70aacdabe19199f91582ad0bf0edf3d542f1deeb'
+          printf '%s\t%s\n' 'crates/kernel-core/src/control_plane/pie_image_v0199/placement.rs' '70aacdabe19199f91582ad0bf0edf3d542f1deeb' >> ../result/input-blobs.tsv
+          printf '%s\n' 'R405-PHYS-UNMAP-POSTADMISSION-HOST-01' > ../result/request.txt
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          rustc -Vv > ../result/rustc.txt
+          cargo -V > ../result/cargo.txt
+          sha256sum "$(rustup which rustc)" "$(rustup which cargo)" > ../result/toolchain.sha256
+          sha256sum Cargo.lock > ../result/lock.sha256
+      - name: Execute requested check, preserve original exit code
+        working-directory: src
+        run: |
+          set -euo pipefail
+          cat > ../result/command.sh <<'CYX'
+          export RUSTC="$(rustup which --toolchain 1.95.0 rustc)"; export CYX_NATIVE_VM_EVIDENCE_DIR="$(realpath ../result)/vm-evidence"; mkdir -p "$CYX_NATIVE_VM_EVIDENCE_DIR"; PYTHONPATH=tools:tests/host:. python3 -B -m unittest -v tests.host.test_chromium_native_vm
+          CYX
+          set +e
+          bash -e ../result/command.sh > ../result/command.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/command.log
+          git diff --exit-code
+          sha256sum -c ../result/lock.sha256
+          test "$rc" -eq 0
+          true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r409-phys-postadmission-evidence
+          path: result/
+          retention-days: 14
