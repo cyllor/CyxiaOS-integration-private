@@ -1,0 +1,107 @@
+name: R407 NET exact public fixture intake
+on:
+  push:
+    branches: ['validation/r407-net-exact']
+    paths: ['.github/workflows/r407-net-exact.yml']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+  CARGO_TERM_COLOR: never
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [r246_app_net_completion_probe, r237_exact_probe, r289_exact_probe]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 22f0dc8588c0e443ddda1d905fb8a65995e40f67
+          path: src
+          persist-credentials: false
+      - name: Bind exact public inputs
+        working-directory: src
+        env:
+          FIXTURE: ${{ matrix.fixture }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 22f0dc8588c0e443ddda1d905fb8a65995e40f67
+          test "$(git rev-parse 'HEAD^{tree}')" = 0f5cf08f4fbdd74ed686b28430354f132cdeb7fc
+          test "$(git -C ../handoff rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object 'crates/net-transport/tests/app_net_pending.rs')" = 'b15685d75870bc277f12af37273b9f8316da39cc'
+          test "$(git hash-object 'crates/net-transport/tests/tcp_contract.rs')" = 'd76a662fd5c3e96da1b92536ee84dd412a15e331'
+          test "$(git hash-object 'crates/net-transport/src/tcp.rs')" = '1124b12c2d87fd142cc36ba34f2992baa4e94394'
+          test "$(git hash-object 'crates/net-transport/src/tcp_set.rs')" = 'd00e236b2f30109a6d46adb7aeb5402a5a8337e5'
+          test "$(git hash-object 'crates/net-transport/src/ingress.rs')" = '154f6aa70046b0d8939fb231664f2761b24afb3d'
+          test "$(git hash-object 'crates/net-transport/src/device.rs')" = '7ab2daa1953b7c651cfaea7a04d6edbbc5ae894d'
+          test "$(git hash-object 'kernel/src/arch/aarch64/production/net_app_backend.rs')" = '113d505f7997ae8d4b6bc8e46f00d0ab330ca351'
+          test "$(git hash-object 'crates/net-transport/Cargo.toml')" = '9aabe1410f1309182c461edf4151a3e7b71138b8'
+          test "$(git hash-object 'Cargo.lock')" = 'ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134'
+          test "$(git hash-object 'Cargo.toml')" = '3bef95586d8753d4952f301e914303da340c656f'
+          test "$(git hash-object 'rust-toolchain.toml')" = '0033a086b3aa41cd7595065d81465bb2db8ade62'
+          test "$(git hash-object '.cargo/config.toml')" = '31143f83c710991faff64a020a5eef801ef55851'
+          case "$FIXTURE" in
+            r246_app_net_completion_probe) expected=41cc626d4a8b03f199269c054d82938b8c2efd7a; filter=r246_;;
+            r237_exact_probe) expected=999c1b9a4dea20f869a3f7241b35ed2b96fb6ed7; filter=r237_;;
+            r289_exact_probe) expected=9aa195f728b384d4f78a8948bf49e17c565ae7c8; filter=r289_;;
+            *) exit 2;;
+          esac
+          f="../handoff/validation/r407-net-exact/$FIXTURE.rs"
+          test "$(git hash-object "$f")" = "$expected"
+          test ! -e "crates/net-transport/tests/$FIXTURE.rs"
+          cp "$f" ../result/
+          git rev-parse HEAD 'HEAD^{tree}' > ../result/source.txt
+          git -C ../handoff rev-parse HEAD 'HEAD^{tree}' > ../result/handoff.txt
+          printf '%s\n' 'R404-NET-V303-EXACT-HOST-REPLAY-01: R407 public source diagnostic; no native or DMA claim' > ../result/request.txt
+          sha256sum Cargo.lock "$f" > ../result/input.sha256
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-linux-gnu
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+      - name: Execute original fixture without production edits
+        working-directory: src
+        env:
+          FIXTURE: ${{ matrix.fixture }}
+        run: |
+          set -euo pipefail
+          case "$FIXTURE" in
+            r246_app_net_completion_probe) expected=41cc626d4a8b03f199269c054d82938b8c2efd7a; filter=r246_;;
+            r237_exact_probe) expected=999c1b9a4dea20f869a3f7241b35ed2b96fb6ed7; filter=r237_;;
+            r289_exact_probe) expected=9aa195f728b384d4f78a8948bf49e17c565ae7c8; filter=r289_;;
+            *) exit 2;;
+          esac
+          f="crates/net-transport/tests/$FIXTURE.rs"
+          test ! -e "$f"
+          cp "../result/$FIXTURE.rs" "$f"
+          trap 'rm -f "$f"' EXIT
+          test "$(git hash-object "$f")" = "$expected"
+          git add "$f"
+          git write-tree | tee ../result/overlay-tree.txt
+          git reset -- "$f"
+          printf '%s\n' "cargo test --locked --offline -p cyxia-net-transport --features tls --test $FIXTURE -- ${filter} --nocapture --test-threads=1" > ../result/command.txt
+          set +e
+          timeout --kill-after=5s 600 env CARGO_NET_OFFLINE=true cargo test --locked --offline -p cyxia-net-transport --features tls --test "$FIXTURE" -- "$filter" --nocapture --test-threads=1 > ../result/probe.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/probe.log
+          rm "$f"
+          git diff --exit-code
+          sha256sum -c ../result/input.sha256
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r407-${{ matrix.fixture }}
+          path: result/
+          retention-days: 14
