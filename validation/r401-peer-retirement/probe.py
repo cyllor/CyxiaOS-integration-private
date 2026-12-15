@@ -31,6 +31,7 @@ tests = r'''
 #[test] fn r401_settled_peer_retirement_with_unrelated_applied_custody() {
     let owner = grant(2);
     let peer = grant(3);
+    CPU.set(2); // publish from the original execution slot, not the last admitted peer
     suspend(owner, 70_000);
     drop(recover().unwrap());
     assert!(settlement::occupied() && !settlement::pending());
@@ -59,7 +60,7 @@ src.write_text(program)
 results = {"proof_class":"HOST_FUNCTION_EXTRACTION_DIAGNOSTIC","formal_verdict":False,"production_patch":None,"generated_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"cases":{}}
 def run(name, argv, limit):
     try:
-        p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=limit)
+        p = subprocess.run(argv, env={**os.environ, "RUST_BACKTRACE":"1"}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=limit)
         (out / (name + ".log")).write_bytes(p.stdout)
         print(p.stdout.decode(errors="replace"), end="")
         return p.returncode
