@@ -34,3 +34,6 @@ jobs:
           /usr/bin/python3 -B schema/test_candidate_v2.py
           /usr/bin/python3 -B schema/test_validation_request_v1.py
           /usr/bin/python3 -B schema/test_v303_handoff.py
+          /usr/bin/python3 -B schema/test_v303_r2_handoff.py
+          sha256sum schema/candidate-v4.json schema/validation-request-v3.json schema/candidate-v5.json schema/validation-request-v4.json schema/test_v303_fusion_handoff.py
+          /usr/bin/python3 -B schema/test_v303_fusion_handoff.py
