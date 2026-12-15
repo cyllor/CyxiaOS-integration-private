@@ -1,0 +1,89 @@
+name: R408 HAL x86 exact cargo commands
+on:
+  push:
+    branches: ['validation/r408-hal-x86-cargo']
+    paths: ['.github/workflows/r408-hal-x86-cargo.yml']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  hal-x86-cargo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 8e54232bc2599b16a74abcdc23cad0d618a9dbd1
+          path: src
+          persist-credentials: false
+      - name: Bind current public source and locked inputs
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 8e54232bc2599b16a74abcdc23cad0d618a9dbd1
+          test "$(git rev-parse 'HEAD^{tree}')" = 08d21cb2f95b2ca2306391d5a973f1b555309e16
+          test "$(git -C ../handoff rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object 'crates/arch-x86_64/src/kernel_space.rs')" = 'd2f9a1880598d4f5ac3030d4ec3055d45ed457af'
+          printf '%s\t%s\n' 'crates/arch-x86_64/src/kernel_space.rs' 'd2f9a1880598d4f5ac3030d4ec3055d45ed457af' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/src/arch/x86_64/runtime.rs')" = '01d29ec528777b004473218e883af2cb7ec17239'
+          printf '%s\t%s\n' 'kernel/src/arch/x86_64/runtime.rs' '01d29ec528777b004473218e883af2cb7ec17239' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/platform-pc/Cargo.toml')" = '16fb2c242bdb8dba6727e374ad55a986ab9bca09'
+          printf '%s\t%s\n' 'crates/platform-pc/Cargo.toml' '16fb2c242bdb8dba6727e374ad55a986ab9bca09' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/arch-x86_64/src/space.rs')" = 'dc72ff3399a9f1822d8d51c8ee04b4376076c7d3'
+          printf '%s\t%s\n' 'crates/arch-x86_64/src/space.rs' 'dc72ff3399a9f1822d8d51c8ee04b4376076c7d3' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/platform-pc/src/boot.rs')" = 'ed346bdf3b0df90491d71d86d6c422518e18a664'
+          printf '%s\t%s\n' 'crates/platform-pc/src/boot.rs' 'ed346bdf3b0df90491d71d86d6c422518e18a664' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/platform-pc/src/acpi.rs')" = 'b3341c06c77eeb00c6a19c2402cb0a2d98458c9c'
+          printf '%s\t%s\n' 'crates/platform-pc/src/acpi.rs' 'b3341c06c77eeb00c6a19c2402cb0a2d98458c9c' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'crates/arch-x86_64/Cargo.toml')" = 'b809fb092a72e20bc6395d11234ac7e623b3b51b'
+          printf '%s\t%s\n' 'crates/arch-x86_64/Cargo.toml' 'b809fb092a72e20bc6395d11234ac7e623b3b51b' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'kernel/Cargo.toml')" = '46a8931a837d6131286c85f1b3c777a1103cb0b2'
+          printf '%s\t%s\n' 'kernel/Cargo.toml' '46a8931a837d6131286c85f1b3c777a1103cb0b2' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'Cargo.lock')" = 'ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134'
+          printf '%s\t%s\n' 'Cargo.lock' 'ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'Cargo.toml')" = '3bef95586d8753d4952f301e914303da340c656f'
+          printf '%s\t%s\n' 'Cargo.toml' '3bef95586d8753d4952f301e914303da340c656f' >> ../result/input-blobs.tsv
+          test "$(git hash-object 'rust-toolchain.toml')" = '0033a086b3aa41cd7595065d81465bb2db8ade62'
+          printf '%s\t%s\n' 'rust-toolchain.toml' '0033a086b3aa41cd7595065d81465bb2db8ade62' >> ../result/input-blobs.tsv
+          test "$(git hash-object '.cargo/config.toml')" = '31143f83c710991faff64a020a5eef801ef55851'
+          printf '%s\t%s\n' '.cargo/config.toml' '31143f83c710991faff64a020a5eef801ef55851' >> ../result/input-blobs.tsv
+          git rev-parse HEAD 'HEAD^{tree}' > ../result/source.txt
+          git -C ../handoff rev-parse HEAD 'HEAD^{tree}' > ../result/handoff.txt
+          git ls-tree -r HEAD | grep -E '(^|/)(Cargo.toml|Cargo.lock|rust-toolchain.toml|config.toml)$' > ../result/manifest-tree.txt || true
+          sha256sum Cargo.lock > ../result/lock.sha256
+          printf '%s\n' 'R403-HAL-X86-CARGO-CLOSURE-01: recovered command pair, current public source diagnostic; original complete request manifest not recovered; no boot or access proof' > ../result/request.txt
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update --target x86_64-unknown-none
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked 2>&1 | tee ../result/fetch.log
+      - name: Execute both locked cargo commands and preserve individual exit status
+        working-directory: src
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'cargo tree --locked --offline -p cyxia-kernel --target x86_64-unknown-none --no-default-features --features os-runtime,graphics -e normal,build,features' 'cargo test --locked --offline -p cyxia-arch-x86_64' > ../result/commands.txt
+          set +e
+          cargo tree --locked --offline -p cyxia-kernel --target x86_64-unknown-none --no-default-features --features os-runtime,graphics -e normal,build,features > ../result/cargo-tree.log 2>&1
+          graph_rc=$?
+          cargo test --locked --offline -p cyxia-arch-x86_64 > ../result/cargo-test.log 2>&1
+          test_rc=$?
+          set -e
+          printf 'cargo_tree=%s\ncargo_test=%s\n' "$graph_rc" "$test_rc" | tee ../result/exit.txt
+          cat ../result/cargo-tree.log ../result/cargo-test.log
+          git diff --exit-code
+          sha256sum -c ../result/lock.sha256
+          test "$graph_rc" -eq 0
+          test "$test_rc" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r408-hal-x86-cargo-evidence
+          path: result/
+          retention-days: 14
