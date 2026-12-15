@@ -1,0 +1,53 @@
+name: R398 exact QEMU decoder reproducibility diagnostic
+on:
+  push:
+    branches: [validation/r398-qemu-decoder-repro]
+    paths:
+      - '.github/workflows/r398-qemu-decoder-repro.yml'
+      - 'validation/r398-qemu-decoder-repro/**'
+permissions:
+  contents: read
+jobs:
+  same-host-pair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 43fcbc3ad8e0635defab30477c916089adf98337
+          path: public-source
+          persist-credentials: false
+      - name: Bind public inputs and install the existing signed dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r398-evidence"
+          out="$RUNNER_TEMP/r398-evidence"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}' > "$out/validation-source.txt"
+          test "$(git -C public-source rev-parse HEAD)" = 43fcbc3ad8e0635defab30477c916089adf98337
+          test "$(git -C public-source rev-parse 'HEAD^{tree}')" = 198ac3776d9ebaef95b3ef5f0d9a9e10c9e82f08
+          git -C public-source rev-parse HEAD 'HEAD^{tree}' > "$out/public-source.txt"
+          cd public-source
+          bash tools/native_owner_qemu_deps.sh build
+          python3 --version > "$out/python.txt"
+          gcc --version > "$out/gcc.txt"
+          ninja --version > "$out/ninja.txt"
+          dpkg-query -W > "$out/packages.txt"
+      - name: Build two fresh same-path QEMUs with different generator hash seeds
+        run: |
+          bash validation/r398-qemu-decoder-repro/build-pair.sh
+      - name: Compare every generated ARM decoder and preserve full binary verdict
+        run: |
+          python3 -B validation/r398-qemu-decoder-repro/compare.py "$RUNNER_TEMP/r398-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r398-qemu-decoder-pair-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r398-evidence/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14

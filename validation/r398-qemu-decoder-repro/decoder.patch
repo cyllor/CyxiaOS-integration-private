@@ -1,0 +1,11 @@
+--- a/scripts/decodetree.py
++++ b/scripts/decodetree.py
+@@ -116,7 +116,7 @@
+             ordered = set(item for item, dep in data.items() if not dep)
+             if not ordered:
+                 break
+-            r.extend(ordered)
++            r.extend(sorted(ordered))
+             data = {item: (dep - ordered)
+                     for item, dep in data.items()
+                         if item not in ordered}
