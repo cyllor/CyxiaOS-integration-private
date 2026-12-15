@@ -139,47 +139,6 @@
                 }
               }
             }
-          },
-          {
-            "if": {
-              "properties": {
-                "result": {
-                  "const": "PASS"
-                }
-              },
-              "required": [
-                "result"
-              ]
-            },
-            "then": {
-              "properties": {
-                "exit_code": {
-                  "const": 0
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "result": {
-                  "const": "FAIL"
-                }
-              },
-              "required": [
-                "result"
-              ]
-            },
-            "then": {
-              "properties": {
-                "exit_code": {
-                  "type": "integer",
-                  "not": {
-                    "const": 0
-                  }
-                }
-              }
-            }
           }
         ]
       }

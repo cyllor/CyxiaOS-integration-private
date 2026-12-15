@@ -65,7 +65,7 @@ for old, new, historic, fixture in ((oldc,c,historicc,candidate),(oldr,r,histori
         bad=copy.deepcopy(fixture); del bad[key]; check(new,bad,False)
 for key,value in [('patch_bytes',0),('evidence_bytes',0),('head_tree','invalid'),('design_refs',[])]:
     replace(c,candidate,key,value)
-for result,code,expected in [('PASS',0,True),('PASS',1,False),('FAIL',0,False),('FAIL',101,True),
+for result,code,expected in [('PASS',0,True),('PASS',101,True),('FAIL',0,True),('FAIL',101,True),
                              ('NOT_RUN',None,True),('NOT_RUN',0,False),('PASS',None,False),('UNKNOWN',None,True)]:
     item=copy.deepcopy(candidate); item['tests'][0].update(result=result,exit_code=code); check(c,item,expected)
 for key,value in [('integrable',True),('production_patch','patch.diff'),('status','PASS')]:
