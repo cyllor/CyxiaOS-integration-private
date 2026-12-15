@@ -1,4 +1,4 @@
-name: R401 exact L1 peer retirement admission diagnostic
+name: R402 exact L1 exited peer retirement isolated guard diagnostic
 on:
   push:
     branches: ['validation/r401-peer-retirement-admission']
@@ -34,9 +34,10 @@ jobs:
           test "$(git hash-object crates/prototype/src/domains/tasks/scheduler.rs)" = 0068c27b4602657896afbbfe2b000932ba963c66
           test "$(git hash-object tests/host/test_signed_scheduler_settlement.py)" = ac7436e0bf1577a5a240cda9dd1224e4dae38ea4
           test "$(git hash-object tests/host/native_scheduler_settlement_harness.rs.in)" = f9b11b01db99e77defba36dfdb900834a2524482
+          test "$(git hash-object kernel/src/arch/aarch64/production/signed_business/settlement.rs)" = aed4c2bb5696840e10ce66332f3e18da6212748e
           git rev-parse HEAD 'HEAD^{tree}' | tee ../result/source.txt
           git -C ../handoff rev-parse HEAD 'HEAD^{tree}' | tee ../result/handoff.txt
-          cp ../handoff/validation/r401-peer-retirement/{probe.py,request.json} ../result/
+          cp ../handoff/validation/r402-peer-retirement/{probe.py,request.json} ../result/
           sha256sum ../result/probe.py ../result/request.json > ../result/input.sha256
           rustup toolchain install 1.95.0 --profile minimal --no-self-update
           rustc -Vv | tee ../result/rustc.txt
@@ -57,6 +58,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r401-peer-retirement-admission
+          name: r402-peer-retirement-isolated
           path: result/
           retention-days: 14
