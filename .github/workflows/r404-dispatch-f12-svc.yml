@@ -1,0 +1,88 @@
+name: R404 exact L1 OPTIONAL and Arena host diagnostics
+on:
+  push:
+    branches: ['validation/r404-dispatch-f12-svc']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [f12, svc]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: bff09f140b47177b312f2741c4bdc628ae56724d
+          path: src
+          persist-credentials: false
+      - name: Bind exact source, declared input blobs and tools
+        working-directory: src
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = bff09f140b47177b312f2741c4bdc628ae56724d
+          test "$(git rev-parse 'HEAD^{tree}')" = 16b36bda6fd3cff7e32db6f68ea91ff23abbe4d6
+          test "$(git -C ../handoff rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}' | tee ../result/source.txt
+          git -C ../handoff rev-parse HEAD 'HEAD^{tree}' | tee ../result/handoff.txt
+          cp ../handoff/validation/r404-dispatch-f12-svc/request.json ../result/
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          req=json.loads(pathlib.Path('../result/request.json').read_text())
+          result={}
+          for p,expected in req['inputs'][os.environ['CASE']].items():
+              b=pathlib.Path(p).read_bytes()
+              actual=subprocess.check_output(['git','hash-object',p],text=True).strip()
+              assert actual == expected, (p,expected,actual)
+              result[p]={'git_blob':actual,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+          pathlib.Path('../result/inputs.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          if [ "$CASE" = f12 ]; then cargo fetch --locked; fi
+      - name: Execute scoped public HOST diagnostics
+        working-directory: src
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          if [ "$CASE" = f12 ]; then
+            cp ../handoff/validation/r404-dispatch-f12-svc/optional-fixture.rs ../result/
+            sha256sum ../result/optional-fixture.rs
+            cat ../result/optional-fixture.rs >> crates/prototype/tests/domain_maintenance.rs
+            git diff -- crates/prototype/tests/domain_maintenance.rs > ../result/test-only.patch
+            set +e
+            timeout --kill-after=5s 720 cargo test --locked --offline -p cyxia-prototype --test domain_maintenance -- --nocapture > ../result/host.log 2>&1
+            rc=$?
+            set -e
+            test "$(git diff --name-only)" = crates/prototype/tests/domain_maintenance.rs
+          else
+            set +e
+            timeout --kill-after=5s 480 env PYTHONPATH=tools:tests/host:. python3 -B -m unittest -v tests.host.test_native_arena_recovery > ../result/host.log 2>&1
+            rc=$?
+            set -e
+            git diff --exit-code
+          fi
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/host.log
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r404-${{ matrix.case }}-host
+          path: result/
+          retention-days: 14
