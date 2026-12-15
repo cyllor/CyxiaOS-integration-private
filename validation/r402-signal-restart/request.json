@@ -1,0 +1,28 @@
+{
+  "request_id": "R402-IPC-NATIVE-SIGNAL-RESTART-HOST-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "08d316fe4f97582c154111b6b0e3a326ebe9c364",
+  "head_sha": "08d316fe4f97582c154111b6b0e3a326ebe9c364",
+  "checkout_sha": "08d316fe4f97582c154111b6b0e3a326ebe9c364",
+  "source_tree": "dcff63a26f620c6cc25598c7d242b65374c817b8",
+  "design_source_status": "SOURCE_PENDING",
+  "production_patch": null,
+  "proof_class": "HOST_FUNCTION_EXTRACTION_DIAGNOSTIC",
+  "formal_verdict": false,
+  "request_status": "REQUESTED_NOT_RUN",
+  "exit_code": null,
+  "toolchain": "1.95.0",
+  "target": "x86_64-unknown-linux-gnu",
+  "source_blobs": {
+    "tests/host/test_native_signal_restart.py": "b446dfcda9f6a5f8e5ad8a2ca3e3d2c8e647f582",
+    "tests/host/native_signal_restart_harness.rs.in": "fd48f11668c879781facda45a958ccf6c3c8ee28",
+    "tests/host/test_native_owner_pipe_continuation.py": "daf338509b96920da58f3a9958cdd9dd8bb7587f",
+    "tests/host/test_native_wait_signal_mask.py": "e5df473dcc0e03861924e98e1a0d31cb09a34810",
+    "tests/host/test_chromium_native_vm.py": "2647662bb4866cc06b96cc86ca6bb697e0aafb25",
+    "kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime.rs": "f786a5403faa74f2dde7823ae2ed473f7e9c0e6d",
+    "kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime/signal_restart.rs": "c3d56530c5dddad54e5311c21c0f5d5663183b87",
+    "Cargo.lock": "ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134"
+  },
+  "command": "PYTHONPATH=tools:tests/host:. python3 -B -m unittest -v tests.host.test_native_signal_restart",
+  "scope": "Existing public product test unchanged; 12 internal cases, 3 mutation negative controls; no production activation or real guest proof"
+}

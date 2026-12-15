@@ -1,0 +1,67 @@
+name: R402 exact L1 native signal restart host diagnostic
+on:
+  push:
+    branches: ['validation/r402-signal-restart']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+jobs:
+  signal-restart:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 08d316fe4f97582c154111b6b0e3a326ebe9c364
+          path: src
+          persist-credentials: false
+      - name: Bind exact source and locked inputs
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 08d316fe4f97582c154111b6b0e3a326ebe9c364
+          test "$(git rev-parse 'HEAD^{tree}')" = dcff63a26f620c6cc25598c7d242b65374c817b8
+          test "$(git -C ../handoff rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object tests/host/test_native_signal_restart.py)" = b446dfcda9f6a5f8e5ad8a2ca3e3d2c8e647f582
+          test "$(git hash-object tests/host/native_signal_restart_harness.rs.in)" = fd48f11668c879781facda45a958ccf6c3c8ee28
+          test "$(git hash-object tests/host/test_native_owner_pipe_continuation.py)" = daf338509b96920da58f3a9958cdd9dd8bb7587f
+          test "$(git hash-object tests/host/test_native_wait_signal_mask.py)" = e5df473dcc0e03861924e98e1a0d31cb09a34810
+          test "$(git hash-object tests/host/test_chromium_native_vm.py)" = 2647662bb4866cc06b96cc86ca6bb697e0aafb25
+          test "$(git hash-object kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime.rs)" = f786a5403faa74f2dde7823ae2ed473f7e9c0e6d
+          test "$(git hash-object kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime/signal_restart.rs)" = c3d56530c5dddad54e5311c21c0f5d5663183b87
+          test "$(git hash-object Cargo.lock)" = ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134
+          git rev-parse HEAD 'HEAD^{tree}' | tee ../result/source.txt
+          git -C ../handoff rev-parse HEAD 'HEAD^{tree}' | tee ../result/handoff.txt
+          cp ../handoff/validation/r402-signal-restart/request.json ../result/
+          sha256sum tests/host/test_native_signal_restart.py tests/host/native_signal_restart_harness.rs.in tests/host/test_native_owner_pipe_continuation.py tests/host/test_native_wait_signal_mask.py tests/host/test_chromium_native_vm.py kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime.rs kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime/signal_restart.rs Cargo.lock > ../result/input.sha256
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          cargo fetch --locked
+      - name: Execute existing native signal restart HOST suite and its negative controls
+        working-directory: src
+        run: |
+          set -euo pipefail
+          export CYXIA_SIGNAL_RESTART_EVIDENCE="$(realpath ../result)/evidence"
+          set +e
+          timeout --kill-after=5s 480 env CARGO_NET_OFFLINE=true PYTHONPATH=tools:tests/host:. python3 -B -m unittest -v tests.host.test_native_signal_restart > ../result/host.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/host.log
+          git diff --exit-code
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r402-signal-restart-host
+          path: result/
+          retention-days: 14
