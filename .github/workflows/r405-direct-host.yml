@@ -1,0 +1,174 @@
+name: R405 exact public HOST intake
+on:
+  push:
+    branches: ['validation/r405-direct-host']
+    paths: ['.github/workflows/r405-direct-host.yml']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [f14, file, phys]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 69810fae33640ec04c6ad1330f00e62e21223606
+          path: src
+          persist-credentials: false
+      - name: Bind actual source, known input blobs and tool identities
+        working-directory: src
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 69810fae33640ec04c6ad1330f00e62e21223606
+          test "$(git rev-parse 'HEAD^{tree}')" = a4bcfac44e7d6c68da70810235d92aa710aba9d4
+          test "$(git -C ../handoff rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}' | tee ../result/source.txt
+          git -C ../handoff rev-parse HEAD 'HEAD^{tree}' | tee ../result/handoff.txt
+          cat > ../result/request.json <<'JSON'
+          {
+            "kind": "public-source diagnostic; no production patch; not a claim of full transitive closure",
+            "checkout": "69810fae33640ec04c6ad1330f00e62e21223606",
+            "tree": "a4bcfac44e7d6c68da70810235d92aa710aba9d4",
+            "cases": {
+              "f14": {
+                "request": "V303-20261215-F14-01-HOST-VERIFY-01",
+                "package_id": "V303-20261215-F14-01",
+                "modules": "tools.test_control_settlement_evidence",
+                "inputs": {
+                  "tools/test_control_settlement_evidence.py": "04a833c091e52776c44487c100b55f4c1ddd76f1",
+                  "kernel/src/arch/aarch64/production/signed_budget_trace.rs": "ad4819acd9de046df164cee3bb9c9931238d7729",
+                  "kernel/src/arch/aarch64/production/signed_resident.rs": "e9380650e69c0550ab38f9d977e1615abefd1b49",
+                  "kernel/src/arch/aarch64/production/signed_business/settlement.rs": "aed4c2bb5696840e10ce66332f3e18da6212748e",
+                  "tools/summarize_control_plane_runtime.py": "1e739950b940b4662795bcf56964327d0cb998a9",
+                  "tools/verify_v0303_realtime_default.py": "a9a90f3e6338fa7efa0b749e85a21c8e49eff543",
+                  "tools/verify_domains.py": "f2754afe934c122de2de552f7aaea738f2e631a1",
+                  "tools/test_verify_domains.py": "e2f9e0fd342039bb5257e106be46897740a37c88",
+                  "tools/build_unified.py": "010d1a6e4bb7279aa6d564831cb3666b2c136b1f",
+                  "tools/check_elf.py": "7af95dd05131a9122f5a2e8a69e16dfae690f72b",
+                  "tools/doctor.py": "5fd55e8d5a0ee81d607979aac9c9a2ce9a47e936",
+                  "tools/verify_smp.py": "c820e121a1ce719fd987b64411f13a0d7131bea8",
+                  "tools/build_sources.py": "605c4af8d1d14eaa1a956afd5037beb86a1ee864",
+                  "tools/check_v13_preparation_stack.py": "69d90a2e5c625c37e57f7000a7384c3aca401d9b",
+                  "tools/elf64.py": "26ec5745b910bf1b50fb668a3168cf96885a89f1",
+                  "Cargo.toml": "3bef95586d8753d4952f301e914303da340c656f",
+                  "rust-toolchain.toml": "0033a086b3aa41cd7595065d81465bb2db8ade62",
+                  ".cargo/config.toml": "31143f83c710991faff64a020a5eef801ef55851"
+                }
+              },
+              "file": {
+                "request": "R401-FILE-EXACT-HOST-01",
+                "package_id": "V303-20261215-FILE-01",
+                "modules": "tests.host.test_signed_runtime_recovery",
+                "inputs": {
+                  "tests/host/test_signed_runtime_recovery.py": "aa325aaf535988e00f68dfce0d546c3153237cfd",
+                  "crates/kernel-core/src/security/recovery_v1/resident.rs": "d348249618613f1df4499eaf9ea01d6e09bccc99",
+                  "crates/kernel-core/tests/file_transactions_v1.rs": "66fe13fa70b1705d8dd6069aad4865ff1e1235fd",
+                  "crates/kernel-core/src/security/recovery_v1.rs": "ae3d65e4802299338cc212e85bb4f9b624c07303",
+                  "kernel/src/arch/aarch64/production/recovery.rs": "305495627e588df77d61b7d27da501ce0dcc99e7",
+                  "kernel/src/arch/aarch64/production/signed_resident.rs": "e9380650e69c0550ab38f9d977e1615abefd1b49",
+                  "Cargo.lock": "ca0981f88d5a40b71bf89c35bc7bc5f0e1f90134",
+                  "tests/host/test_signed_recovery_admission.py": "df9b42512d51c233c12657b77c1a7d48c9ef2067",
+                  "tests/host/test_signed_startup_wait.py": "c47743945d0695c0ea20b4a20cc42ce2187abe99",
+                  "kernel/src/arch/aarch64/scratch_blk.rs": "41dfd08e374d31706ed1b7a5b0c47d9a474f33a4",
+                  "crates/kernel-core/src/control_plane/role_budget_v0199.rs": "561b92fb35348184908329886f4e3bf9d683440b",
+                  "crates/kernel-core/src/security/epoch_redo_v0199.rs": "5eabf1856f165e932cc28cb691a83f16dc41379d",
+                  "crates/kernel-core/src/security/file_mount_v1.rs": "9512fce93149f7a347ceab7172fe4f68333f2409",
+                  "crates/kernel-core/Cargo.toml": "10f36ea7e6f834d7400b11ea77e98d4f06b3b9d7",
+                  "crates/contracts/src/resource.rs": "bf606638d1bf5ab5582201eb8a71c5b00cffa96c",
+                  "crates/kernel-core/src/control_plane/mod.rs": "e45fcc4d84e9c08d2189c2e48bc6b4619a33eb6b",
+                  "crates/kernel-core/src/control_plane/role_manifest_v0199.rs": "eaf16273c0091d5fe66511fdbd0f925a4e9333b4",
+                  "tests/fixtures/v020-signed-scratch/config.bin": "319866299635ec9748e18533e877aeec815513bb",
+                  "Cargo.toml": "3bef95586d8753d4952f301e914303da340c656f",
+                  "rust-toolchain.toml": "0033a086b3aa41cd7595065d81465bb2db8ade62",
+                  ".cargo/config.toml": "31143f83c710991faff64a020a5eef801ef55851"
+                }
+              },
+              "phys": {
+                "request": "R403-PHYS-RENDERER-HOST-01",
+                "package_id": "V303-20261215-PHYS-01",
+                "modules": "tests.host.test_unmap_preflight_observation tests.host.test_native_arena_retired",
+                "inputs": {
+                  "tests/host/test_unmap_preflight_observation.py": "c1f602043cafa35fd0f5b421827bdacba79884b7",
+                  "kernel/src/arch/aarch64/production/signed_business/task_vm.rs": "79158957da391971405e1b74a5148c08a5691b14",
+                  "crates/kernel-core/src/security/memory/asid_retirement.rs": "e9e84396b55b100d3526303336f8ea322cd2cd88",
+                  "crates/kernel-core/src/security/memory/transitions.rs": "6e6564f7f4fcf3fa4d2d01ec477dab322953a203",
+                  "crates/kernel-core/src/security/memory/mapped_backing.rs": "24906b03ab9ca3395cf32f84a211e0b35cdb5032",
+                  "tests/host/test_native_arena_retired.py": "2bd93d7b4541d31db18d96b1256bf4804828c417",
+                  "kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime/arena.rs": "09e28741d7dc218309a5fb07d7d7384b4952b8d6",
+                  "kernel/src/arch/aarch64/production/signed_business/task_services/native_runtime.rs": "f786a5403faa74f2dde7823ae2ed473f7e9c0e6d",
+                  "kernel/src/arch/aarch64/production/signed_business/task_services/parallel.rs": "163865b22bf9d2c020b59bb68f3a95aab415b8fd",
+                  "kernel/src/arch/aarch64/production/signed_business/task_vm/pool.rs": "4dfbee6c9b9f2d45c625ba223911a032a3e2a80d",
+                  "tests/host/test_chromium_native_vm.py": "2647662bb4866cc06b96cc86ca6bb697e0aafb25",
+                  "tests/host/test_native_dynamic_sdk_fixture.py": "47f4ad69f68de17bd4429fd82fee7de2fe967a0e",
+                  "tools/doctor.py": "5fd55e8d5a0ee81d607979aac9c9a2ce9a47e936",
+                  "tools/native_dynamic_sdk_fixture.py": "beb82c6f0cbb54935692fada2fd43eec52a6dac9",
+                  "tools/v0303_linux_process_fixture.py": "05a5e57d4506e5232c658fddede424b8a2168bfe",
+                  "kernel/src/arch/aarch64/production/signed_business.rs": "4bd03e09cbb47abd7143518a953f270fb7d8afb0",
+                  "crates/kernel-core/src/control_plane/control_rpc_v1.rs": "0f4fbc3a857478e2d26d3bdff20e9389016de675",
+                  "Cargo.toml": "3bef95586d8753d4952f301e914303da340c656f",
+                  "rust-toolchain.toml": "0033a086b3aa41cd7595065d81465bb2db8ade62",
+                  ".cargo/config.toml": "31143f83c710991faff64a020a5eef801ef55851"
+                }
+              }
+            }
+          }
+          JSON
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          req=json.loads(pathlib.Path('../result/request.json').read_text())
+          case=req['cases'][os.environ['CASE']]
+          result={}
+          for p,expected in case['inputs'].items():
+              b=pathlib.Path(p).read_bytes()
+              actual=subprocess.check_output(['git','hash-object',p],text=True).strip()
+              assert actual == expected, (p,expected,actual)
+              result[p]={'git_blob':actual,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+          pathlib.Path('../result/inputs.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+          PY
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          python3 -V | tee ../result/python.txt
+      - name: Execute existing public tests without changing source
+        working-directory: src
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          case "$CASE" in
+            f14) modules='tools.test_control_settlement_evidence';;
+            file) modules='tests.host.test_signed_runtime_recovery';;
+            phys) modules='tests.host.test_unmap_preflight_observation tests.host.test_native_arena_retired';;
+            *) exit 2;;
+          esac
+          printf '%s\n' "PYTHONPATH=tools:tests/host:. python3 -B -m unittest -v $modules" > ../result/command.txt
+          set +e
+          timeout --kill-after=5s 720 env PYTHONPATH=tools:tests/host:. python3 -B -m unittest -v $modules > ../result/host.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/host.log
+          git diff --exit-code
+          if [ "$rc" = 0 ]; then grep -Eq '^Ran [1-9][0-9]* tests? in ' ../result/host.log; fi
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r405-${{ matrix.case }}-host
+          path: result/
+          retention-days: 14
