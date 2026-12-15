@@ -1,4 +1,4 @@
-name: R369 V303 reset completion custody diagnostic
+name: R393 R369 exact L1 reset completion custody diagnostic
 on:
   push:
     branches: ['validation/r369-v303-reset-completion']
@@ -24,15 +24,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: cyllor/CyxiaOS
-          ref: f7b842106754e765b943a96fc5090190893b53ee
+          ref: c232cf58ca5e49bc6fffbd2d3b2033a675de8a64
           path: src
           persist-credentials: false
       - name: Bind current source and existing public diagnostic bytes
         run: |
           set -euo pipefail
           mkdir -p ../result
-          test "$(git rev-parse HEAD)" = f7b842106754e765b943a96fc5090190893b53ee
-          test "$(git rev-parse HEAD^{tree})" = 60626aba80eacdd1109fca04107ee1e979ca58b6
+          test "$(git rev-parse HEAD)" = c232cf58ca5e49bc6fffbd2d3b2033a675de8a64
+          test "$(git rev-parse HEAD^{tree})" = 432341d1a4aa73bbdc20ebc65b6a192dec8c2225
           test "$(git -C ../handoff rev-parse HEAD)" = 7875ea51eabbdbd752565fa831a5e1d59457c3da
           p=../handoff/candidates/R246-NET-PR272-ACCEPTED-RESET-COMPLETION-PROBE-01
           test "$(git hash-object "$p/validation-request.json")" = 3945b89e815354c348bb477e62ab7bf8dfa6955f
@@ -49,7 +49,7 @@ jobs:
           cp "$p/validation-request.json" ../result/historical-request.json
           cp "$p/inputs/r246_app_net_completion_probe.rs" ../result/
           printf '%s  %s\n' c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750 ../result/r246_app_net_completion_probe.rs | sha256sum -c -
-          printf '%s\n' '{"request_id":"R369-NET-V303-RESET-COMPLETION-01","source_repo":"cyllor/CyxiaOS","base_sha":"f7b842106754e765b943a96fc5090190893b53ee","head_sha":"f7b842106754e765b943a96fc5090190893b53ee","checkout_sha":"f7b842106754e765b943a96fc5090190893b53ee","source_tree":"60626aba80eacdd1109fca04107ee1e979ca58b6","design_commit":"af39191ee6028e7fddd29835e881681ea7e6ca1f","historical_run":48217885835,"fixture_sha256":"c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750","proof_class":"HOST_TEST","production_patch":null,"formal_verdict":false,"target":"x86_64-unknown-linux-gnu","features":["tls"],"assertion":"accepted RESET synthetic UNKNOWN must not release old slot absent independent custody; completed RESET control permits recovery","status":"REQUESTED_NOT_RUN","exit_code":null}' > ../result/current-request.json
+          printf '%s\n' '{"request_id":"R393-NET-R369-CURRENT-L1-RECHECK-01","parent_request":"R369-NET-V303-RESET-COMPLETION-01","fusion_source_status":"SOURCE_PENDING","historical_recheck_run":49208828744,"source_repo":"cyllor/CyxiaOS","base_sha":"c232cf58ca5e49bc6fffbd2d3b2033a675de8a64","head_sha":"c232cf58ca5e49bc6fffbd2d3b2033a675de8a64","checkout_sha":"c232cf58ca5e49bc6fffbd2d3b2033a675de8a64","source_tree":"432341d1a4aa73bbdc20ebc65b6a192dec8c2225","design_commit":"af39191ee6028e7fddd29835e881681ea7e6ca1f","historical_run":48217885835,"fixture_sha256":"c04b3b9512fb8bce91e854022b8806819255dcd66939f3eae9c5741fef158750","proof_class":"HOST_TEST","production_patch":null,"formal_verdict":false,"target":"x86_64-unknown-linux-gnu","features":["tls"],"assertion":"accepted RESET synthetic UNKNOWN must not release old slot absent independent custody; completed RESET control permits recovery","status":"REQUESTED_NOT_RUN","exit_code":null}' > ../result/current-request.json
           sha256sum ../result/current-request.json ../result/historical-request.json ../result/r246_app_net_completion_probe.rs > ../result/input.sha256
       - name: Prepare locked Rust and dependencies
         run: |
@@ -83,6 +83,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: r369-v303-reset-completion
+          name: r393-r369-current-l1-reset-completion
           path: result/
           retention-days: 14
