@@ -1,0 +1,62 @@
+name: R401 exact L1 peer retirement admission diagnostic
+on:
+  push:
+    branches: ['validation/r401-peer-retirement-admission']
+permissions:
+  contents: read
+env:
+  RUSTUP_TOOLCHAIN: '1.95.0'
+  RUST_MIN_STACK: '16777216'
+jobs:
+  peer-retirement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: handoff
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cyllor/CyxiaOS
+          ref: 08d316fe4f97582c154111b6b0e3a326ebe9c364
+          path: src
+          persist-credentials: false
+      - name: Bind exact public source, toolchain and diagnostic
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 08d316fe4f97582c154111b6b0e3a326ebe9c364
+          test "$(git rev-parse 'HEAD^{tree}')" = dcff63a26f620c6cc25598c7d242b65374c817b8
+          test "$(git -C ../handoff rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object kernel/src/arch/aarch64/production/signed_business.rs)" = 4bd03e09cbb47abd7143518a953f270fb7d8afb0
+          test "$(git hash-object crates/prototype/src/domains/tasks/scheduler.rs)" = 0068c27b4602657896afbbfe2b000932ba963c66
+          test "$(git hash-object tests/host/test_signed_scheduler_settlement.py)" = ac7436e0bf1577a5a240cda9dd1224e4dae38ea4
+          test "$(git hash-object tests/host/native_scheduler_settlement_harness.rs.in)" = f9b11b01db99e77defba36dfdb900834a2524482
+          git rev-parse HEAD 'HEAD^{tree}' | tee ../result/source.txt
+          git -C ../handoff rev-parse HEAD 'HEAD^{tree}' | tee ../result/handoff.txt
+          cp ../handoff/validation/r401-peer-retirement/{probe.py,request.json} ../result/
+          sha256sum ../result/probe.py ../result/request.json > ../result/input.sha256
+          rustup toolchain install 1.95.0 --profile minimal --no-self-update
+          rustc -Vv | tee ../result/rustc.txt
+          cargo -V | tee ../result/cargo.txt
+          test "$(rustc -Vv | sed -n 's/^host: //p')" = x86_64-unknown-linux-gnu
+      - name: Execute actual extracted retirement entry and Scheduler controls
+        working-directory: src
+        run: |
+          set -euo pipefail
+          set +e
+          timeout --kill-after=5s 300 env PYTHONPATH=tools:tests/host:. python3 -B ../result/probe.py ../result > ../result/probe.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" | tee ../result/exit.txt
+          cat ../result/probe.log
+          git diff --exit-code
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r401-peer-retirement-admission
+          path: result/
+          retention-days: 14

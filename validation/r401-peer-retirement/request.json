@@ -1,0 +1,21 @@
+{
+  "request_id": "R401-F12-PEER-RETIREMENT-HOST-01",
+  "source_repo": "cyllor/CyxiaOS",
+  "base_sha": "08d316fe4f97582c154111b6b0e3a326ebe9c364",
+  "head_sha": "08d316fe4f97582c154111b6b0e3a326ebe9c364",
+  "checkout_sha": "08d316fe4f97582c154111b6b0e3a326ebe9c364",
+  "source_tree": "dcff63a26f620c6cc25598c7d242b65374c817b8",
+  "design_source_status": "SOURCE_PENDING",
+  "proof_class": "HOST_FUNCTION_EXTRACTION_DIAGNOSTIC",
+  "production_patch": null,
+  "formal_verdict": false,
+  "request_status": "REQUESTED_NOT_RUN",
+  "exit_code": null,
+  "toolchain": "1.95.0",
+  "target": "x86_64-unknown-linux-gnu",
+  "assertions": [
+    "active dispatch removal refused; after settlement, exact removal succeeds and repeated removal rejected",
+    "settled independent peer retirement does not clear unrelated APPLIED custody or reopen ordinary admission"
+  ],
+  "scope": "Public source diagnostic, not an activation or candidate-v4/validation-request-v3 schema claim"
+}
